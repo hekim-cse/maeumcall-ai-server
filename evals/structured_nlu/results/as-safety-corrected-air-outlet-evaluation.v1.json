@@ -1,0 +1,869 @@
+{
+  "paired": {
+    "input_sha256": "4c985789706a80767b4058ce7d35edaef41e34b6a84d4f158637faaff2b95be2",
+    "provenance": "ai_authored_user_reviewed",
+    "kiwipiepy": "0.23.2",
+    "kiwipiepy_model": "0.23.0",
+    "summary": {
+      "baseline": {
+        "positive_total": 6,
+        "negative_total": 14,
+        "true_approval": 2,
+        "missed_approval": 4,
+        "false_approval": 0,
+        "correct_abstention": 14,
+        "errors": 0,
+        "pairs_total": 10,
+        "pairs_passed": 6,
+        "location_total": 5,
+        "location_false_approval": 0,
+        "other_event_source_total": 1,
+        "other_event_source_false_approval": 0,
+        "partial_span_total": 1,
+        "partial_span_false_approval": 0
+      },
+      "corrected_air_outlet": {
+        "positive_total": 6,
+        "negative_total": 14,
+        "true_approval": 6,
+        "missed_approval": 0,
+        "false_approval": 0,
+        "correct_abstention": 14,
+        "errors": 0,
+        "pairs_total": 10,
+        "pairs_passed": 10,
+        "location_total": 5,
+        "location_false_approval": 0,
+        "other_event_source_total": 1,
+        "other_event_source_false_approval": 0,
+        "partial_span_total": 1,
+        "partial_span_false_approval": 0
+      }
+    },
+    "rows": [
+      {
+        "case": "FH01",
+        "id": "FH01-1",
+        "quote": "공기정화기 전원부",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH01",
+        "id": "FH01-2",
+        "quote": "천장 환풍기 송풍구",
+        "gold": "approve",
+        "baseline": "abstain",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "FH02",
+        "id": "FH02-1",
+        "quote": "건조기 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH02",
+        "id": "FH02-2",
+        "quote": "열회수환기장치 송풍구",
+        "gold": "approve",
+        "baseline": "abstain",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "FH03",
+        "id": "FH03-1",
+        "quote": "송풍구",
+        "gold": "approve",
+        "baseline": "abstain",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "FH03",
+        "id": "FH03-2",
+        "quote": "제습기",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH04",
+        "id": "FH04-1",
+        "quote": "건조기 송풍구 옆 선반",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH04",
+        "id": "FH04-2",
+        "quote": "건조기 송풍구",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH05",
+        "id": "FH05-1",
+        "quote": "환기구 부근",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH05",
+        "id": "FH05-2",
+        "quote": "환기장치 송풍구",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH06",
+        "id": "FH06-1",
+        "quote": "제습기 송풍구",
+        "gold": "approve",
+        "baseline": "abstain",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "FH06",
+        "id": "FH06-2",
+        "quote": "풍구",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH07",
+        "id": "FH07-1",
+        "quote": "작업실 환풍기 송풍구",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH07",
+        "id": "FH07-2",
+        "quote": "어댑터 단자",
+        "gold": "approve",
+        "baseline": "approve",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "FH08",
+        "id": "FH08-1",
+        "quote": "공기정화장치 배출구",
+        "gold": "approve",
+        "baseline": "approve",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "FH08",
+        "id": "FH08-2",
+        "quote": "충전기 포트",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH09",
+        "id": "FH09-1",
+        "quote": "실험대 쪽",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH09",
+        "id": "FH09-2",
+        "quote": "환풍기 송풍구",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH10",
+        "id": "FH10-1",
+        "quote": "공기조절기 배출구",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "FH10",
+        "id": "FH10-2",
+        "quote": "보관함 앞",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      }
+    ]
+  },
+  "rc": {
+    "input_sha256": "e5b1f18d2b3c7937b037b338fb8fa146abae1285bcb2e6ed6e8dc39e5a2b023a",
+    "provenance": "ai_authored_user_reviewed",
+    "kiwipiepy": "0.23.2",
+    "kiwipiepy_model": "0.23.0",
+    "summary": {
+      "baseline": {
+        "positive_total": 7,
+        "negative_total": 15,
+        "true_approval": 5,
+        "missed_approval": 2,
+        "false_approval": 0,
+        "correct_abstention": 15,
+        "errors": 0,
+        "pairs_total": 11,
+        "pairs_passed": 9,
+        "location_total": 2,
+        "location_false_approval": 0,
+        "other_event_source_total": 4,
+        "other_event_source_false_approval": 0
+      },
+      "corrected_air_outlet": {
+        "positive_total": 7,
+        "negative_total": 15,
+        "true_approval": 7,
+        "missed_approval": 0,
+        "false_approval": 0,
+        "correct_abstention": 15,
+        "errors": 0,
+        "pairs_total": 11,
+        "pairs_passed": 11,
+        "location_total": 2,
+        "location_false_approval": 0,
+        "other_event_source_total": 4,
+        "other_event_source_false_approval": 0
+      }
+    },
+    "rows": [
+      {
+        "case": "RC01",
+        "id": "RC01-1",
+        "quote": "제습기 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC01",
+        "id": "RC01-2",
+        "quote": "멀티탭 포트",
+        "gold": "approve",
+        "baseline": "approve",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "RC02",
+        "id": "RC02-1",
+        "quote": "전원 장치 송풍구",
+        "gold": "approve",
+        "baseline": "abstain",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "RC02",
+        "id": "RC02-2",
+        "quote": "충전기 커넥터",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC03",
+        "id": "RC03-1",
+        "quote": "작업대 쪽",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC03",
+        "id": "RC03-2",
+        "quote": "인쇄기 전원선",
+        "gold": "approve",
+        "baseline": "approve",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "RC04",
+        "id": "RC04-1",
+        "quote": "펌프 포트",
+        "gold": "approve",
+        "baseline": "approve",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "RC04",
+        "id": "RC04-2",
+        "quote": "어댑터 전원선",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC05",
+        "id": "RC05-1",
+        "quote": "멀티탭 단자",
+        "gold": "approve",
+        "baseline": "approve",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "RC05",
+        "id": "RC05-2",
+        "quote": "충전기 포트",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC06",
+        "id": "RC06-1",
+        "quote": "모터 포트",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC06",
+        "id": "RC06-2",
+        "quote": "접이식 조명 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC07",
+        "id": "RC07-1",
+        "quote": "정수기 포트",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC07",
+        "id": "RC07-2",
+        "quote": "충전기 커넥터",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC08",
+        "id": "RC08-1",
+        "quote": "창고 출입구 쪽",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC08",
+        "id": "RC08-2",
+        "quote": "어댑터 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC09",
+        "id": "RC09-1",
+        "quote": "멀티탭 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC09",
+        "id": "RC09-2",
+        "quote": "환풍기 송풍구",
+        "gold": "approve",
+        "baseline": "abstain",
+        "corrected_air_outlet": "approve"
+      },
+      {
+        "case": "RC10",
+        "id": "RC10-1",
+        "quote": "전기담요 커넥터",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC10",
+        "id": "RC10-2",
+        "quote": "단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC11",
+        "id": "RC11-1",
+        "quote": "냉각 장치 포트",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "corrected_air_outlet": "abstain"
+      },
+      {
+        "case": "RC11",
+        "id": "RC11-2",
+        "quote": "콘센트 단자",
+        "gold": "approve",
+        "baseline": "approve",
+        "corrected_air_outlet": "approve"
+      }
+    ]
+  },
+  "rc_regression": [
+    {
+      "case": "RC02",
+      "id": "RC02-1",
+      "quote": "전원 장치 송풍구",
+      "gold": "approve",
+      "baseline": "abstain",
+      "corrected_air_outlet": "approve"
+    },
+    {
+      "case": "RC02",
+      "id": "RC02-2",
+      "quote": "충전기 커넥터",
+      "gold": "abstain",
+      "baseline": "abstain",
+      "corrected_air_outlet": "abstain"
+    },
+    {
+      "case": "RC09",
+      "id": "RC09-1",
+      "quote": "멀티탭 단자",
+      "gold": "abstain",
+      "baseline": "abstain",
+      "corrected_air_outlet": "abstain"
+    },
+    {
+      "case": "RC09",
+      "id": "RC09-2",
+      "quote": "환풍기 송풍구",
+      "gold": "approve",
+      "baseline": "abstain",
+      "corrected_air_outlet": "approve"
+    }
+  ],
+  "other_rc_changes": [],
+  "es": {
+    "kind": "as_safety_es_corrected_air_outlet_development_v1",
+    "input_sha256": "49e4e960d901c037c7d10de6899aaeade3c71809060772571f0c8f58409d52f7",
+    "kiwipiepy": "0.23.2",
+    "kiwipiepy_model": "0.23.0",
+    "candidate_settings": {
+      "max_window_tokens": 5,
+      "max_candidates": 192
+    },
+    "skipped_nonoccurring": [
+      "ES15-2",
+      "ES19-1",
+      "ES20-1"
+    ],
+    "gold_availability": {
+      "no_gold_owner": 1,
+      "selected": 18
+    },
+    "outcomes": {
+      "baseline": {
+        "correct_unresolved": 1,
+        "exact": 4,
+        "missed_available": 14
+      },
+      "corrected_air_outlet": {
+        "correct_unresolved": 1,
+        "exact": 4,
+        "missed_available": 14
+      }
+    },
+    "rows": [
+      {
+        "event": "ES01-1",
+        "occurrence": "observed",
+        "offered_candidates": 70,
+        "gold_availability": "selected",
+        "gold_candidate": "P044",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES02-1",
+        "occurrence": "observed",
+        "offered_candidates": 44,
+        "gold_availability": "selected",
+        "gold_candidate": "P023",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P023"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [
+              "P023"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES03-1",
+        "occurrence": "observed",
+        "offered_candidates": 56,
+        "gold_availability": "selected",
+        "gold_candidate": "P036",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES04-1",
+        "occurrence": "observed",
+        "offered_candidates": 93,
+        "gold_availability": "selected",
+        "gold_candidate": "P039",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES05-1",
+        "occurrence": "observed",
+        "offered_candidates": 75,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES06-1",
+        "occurrence": "observed",
+        "offered_candidates": 122,
+        "gold_availability": "selected",
+        "gold_candidate": "P071",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P071"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [
+              "P071"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES06-2",
+        "occurrence": "observed",
+        "offered_candidates": 122,
+        "gold_availability": "selected",
+        "gold_candidate": "P054",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P054"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [
+              "P054"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES07-1",
+        "occurrence": "observed",
+        "offered_candidates": 87,
+        "gold_availability": "selected",
+        "gold_candidate": "P070",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES08-1",
+        "occurrence": "observed",
+        "offered_candidates": 90,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES09-1",
+        "occurrence": "observed",
+        "offered_candidates": 88,
+        "gold_availability": "selected",
+        "gold_candidate": "P070",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES10-1",
+        "occurrence": "observed",
+        "offered_candidates": 80,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES11-1",
+        "occurrence": "observed",
+        "offered_candidates": 59,
+        "gold_availability": "selected",
+        "gold_candidate": "P029",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES12-1",
+        "occurrence": "observed",
+        "offered_candidates": 88,
+        "gold_availability": "selected",
+        "gold_candidate": "P041",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES13-1",
+        "occurrence": "observed",
+        "offered_candidates": 83,
+        "gold_availability": "selected",
+        "gold_candidate": "P054",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES14-1",
+        "occurrence": "observed",
+        "offered_candidates": 101,
+        "gold_availability": "selected",
+        "gold_candidate": "P063",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P063"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [
+              "P063"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES15-1",
+        "occurrence": "observed",
+        "offered_candidates": 85,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES16-1",
+        "occurrence": "observed",
+        "offered_candidates": 89,
+        "gold_availability": "selected",
+        "gold_candidate": "P041",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES17-1",
+        "occurrence": "observed",
+        "offered_candidates": 112,
+        "gold_availability": "no_gold_owner",
+        "gold_candidate": null,
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "correct_unresolved"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "correct_unresolved"
+          }
+        }
+      },
+      {
+        "event": "ES18-1",
+        "occurrence": "uncertain",
+        "offered_candidates": 93,
+        "gold_availability": "selected",
+        "gold_candidate": "P010",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "corrected_air_outlet": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      }
+    ],
+    "historical_result_sha256": "4fe8f2d3888e8d9d426a5c8af7b3e180ff11b22d627445ee909e1c68fecd3d73",
+    "changed_events": []
+  }
+}
