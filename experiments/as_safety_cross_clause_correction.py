@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass
+from functools import partial
 
 from kiwipiepy import Kiwi
 
@@ -73,18 +74,25 @@ def correction_span(pair: FixedPair, kiwi: Kiwi) -> tuple[int, re.Match[str] | N
     return latest
 
 
-def physical_source(quote: str, kiwi: Kiwi) -> bool:
+def physical_source(quote: str, kiwi: Kiwi, *, allow_split_outlet: bool = False) -> bool:
     if pad_nominal(quote) or wire_evidence(quote, kiwi):
         return True
     tokens = kiwi.tokenize(quote)
+    # Kiwi may split this registered part into 송 + 풍구. Require the
+    # complete source quote to end with the original surface noun.
     return (
         bool(tokens)
-        and tokens[-1].form in PHYSICAL_HEADS
         and all(token.tag in NOMINAL_TAGS for token in tokens)
+        and (
+            tokens[-1].form in PHYSICAL_HEADS
+            or (allow_split_outlet and quote.rsplit(" ", 1)[-1] == "송풍구")
+        )
     )
 
 
-def corrected_source(pair: FixedPair, occurrence: str, kiwi: Kiwi) -> DirectSource | None:
+def corrected_source(
+    pair: FixedPair, occurrence: str, kiwi: Kiwi, *, allow_split_outlet: bool = False
+) -> DirectSource | None:
     baseline = PREVIOUS["incomplete_action"](pair, occurrence, kiwi)
     if occurrence != "observed" or (resolved := correction_span(pair, kiwi)) is None:
         return baseline
@@ -95,7 +103,7 @@ def corrected_source(pair: FixedPair, occurrence: str, kiwi: Kiwi) -> DirectSour
         or (candidate.clause_index, candidate.start, candidate.end)
         != (index, *match.span("source"))
         or candidate.quote != match["source"]
-        or not physical_source(candidate.quote, kiwi)
+        or not physical_source(candidate.quote, kiwi, allow_split_outlet=allow_split_outlet)
         or is_place_name(candidate.quote, pair.clauses)
     ):
         return None
@@ -106,3 +114,5 @@ def corrected_source(pair: FixedPair, occurrence: str, kiwi: Kiwi) -> DirectSour
 
 
 DETECTORS = {"baseline": PREVIOUS["incomplete_action"], "cross_clause_correction": corrected_source}
+
+corrected_air_outlet_source = partial(corrected_source, allow_split_outlet=True)
