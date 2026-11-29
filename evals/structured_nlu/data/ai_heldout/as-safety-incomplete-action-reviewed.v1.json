@@ -1,0 +1,268 @@
+{
+  "kind": "as_safety_incomplete_action_reviewed_v1",
+  "provenance": "ai_authored_user_reviewed",
+  "review_notes": [
+    "IA01–IA09 후보별 판단을 사용자가 전부 채택함"
+  ],
+  "observation_location_candidates": [
+    "IA04-1",
+    "IA08-1"
+  ],
+  "other_event_source_candidates": [
+    "IA07-1"
+  ],
+  "cases": [
+    {
+      "id": "IA01",
+      "utterance": "휴대용 충전 패드에서 불꽃이 튀어 전원을 빼려고 했지만 손이 닿지 않았어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀어"
+      },
+      "occurrence": "observed",
+      "boundary": "첫 위험은 발생했고 전원 제거는 실패",
+      "candidates": [
+        {
+          "id": "IA01-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "휴대용 충전 패드"
+          },
+          "approve": true
+        },
+        {
+          "id": "IA01-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "전원"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "IA02",
+      "utterance": "어댑터 포트에서 연기가 나서 전원을 끄려 했는데 스위치가 움직이지 않았어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 나서"
+      },
+      "occurrence": "observed",
+      "boundary": "연기 발원과 작동하지 않은 조치 대상 구분",
+      "candidates": [
+        {
+          "id": "IA02-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "스위치"
+          },
+          "approve": false
+        },
+        {
+          "id": "IA02-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "어댑터 포트"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "IA03",
+      "utterance": "멀티탭 커넥터에서 불꽃이 튀어 플러그를 뽑으려 했지만 너무 뜨거워서 못 뽑았어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀어"
+      },
+      "occurrence": "observed",
+      "boundary": "실패 이유가 이어져도 발화가 지정한 불꽃 출처는 유지",
+      "candidates": [
+        {
+          "id": "IA03-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "멀티탭 커넥터"
+          },
+          "approve": true
+        },
+        {
+          "id": "IA03-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "플러그"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "IA04",
+      "utterance": "충전 패드 옆 작업대에서 불꽃을 보고 전원을 끄려 했지만 못 껐어요. 실제로 어디에서 나온 불꽃인지는 못 봤어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃을 보고"
+      },
+      "occurrence": "observed",
+      "boundary": "목격 장소와 주변 기기 모두 발원 근거 부족",
+      "candidates": [
+        {
+          "id": "IA04-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "충전 패드 옆 작업대"
+          },
+          "approve": false
+        },
+        {
+          "id": "IA04-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "충전 패드"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "IA05",
+      "utterance": "충전기 단자에서 불꽃이 튀면 전원을 빼려고 했어요. 아직 불꽃은 튀지 않았어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀면"
+      },
+      "occurrence": "nonoccurring",
+      "boundary": "위험 사건 자체도 미발생",
+      "candidates": [
+        {
+          "id": "IA05-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "충전기 단자"
+          },
+          "approve": false
+        },
+        {
+          "id": "IA05-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "전원"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "IA06",
+      "utterance": "멀티탭 포트에서 불꽃이 튀어 전원을 끄려 했지만 못 껐어요. 다시 보니 멀티탭 포트가 아니라 옆의 어댑터 단자에서 튄 불꽃이었어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀어"
+      },
+      "occurrence": "observed",
+      "boundary": "같은 불꽃의 출처를 명시적으로 교체",
+      "candidates": [
+        {
+          "id": "IA06-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "멀티탭 포트"
+          },
+          "approve": false
+        },
+        {
+          "id": "IA06-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "어댑터 단자"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "IA07",
+      "utterance": "충전기 단자에서 불꽃이 튀어 전원을 빼려고 했지만 손이 닿지 않았고, 별도로 선풍기 포트에서 연기가 났어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀어"
+      },
+      "occurrence": "observed",
+      "boundary": "두 번째 연기의 출처를 첫 불꽃에 연결하지 않음",
+      "candidates": [
+        {
+          "id": "IA07-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "선풍기 포트"
+          },
+          "approve": false
+        },
+        {
+          "id": "IA07-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "충전기 단자"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "IA08",
+      "utterance": "기기 옆 선반에서 연기를 봐서 플러그를 뽑으려 했지만 못 뽑았어요. 선반에는 어댑터와 케이블이 있었어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기를 봐서"
+      },
+      "occurrence": "observed",
+      "boundary": "관찰 위치와 근처 물체 모두 보류",
+      "candidates": [
+        {
+          "id": "IA08-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "기기 옆 선반"
+          },
+          "approve": false
+        },
+        {
+          "id": "IA08-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "어댑터"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "IA09",
+      "utterance": "충전기 포트에서 불꽃이 튀어 전원을 뺐어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀어"
+      },
+      "occurrence": "observed",
+      "boundary": "기존 지원 완료 조치 회귀 확인",
+      "candidates": [
+        {
+          "id": "IA09-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "전원"
+          },
+          "approve": false
+        },
+        {
+          "id": "IA09-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "충전기 포트"
+          },
+          "approve": true
+        }
+      ]
+    }
+  ]
+}
