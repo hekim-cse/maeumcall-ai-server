@@ -1,0 +1,327 @@
+{
+  "kind": "as_safety_cross_clause_correction_reviewed_v1",
+  "provenance": "ai_authored_user_reviewed",
+  "review_notes": [
+    "RC01–RC11 후보별 판단을 사용자가 전부 채택함"
+  ],
+  "observation_location_candidates": [
+    "RC03-1",
+    "RC08-1"
+  ],
+  "other_event_source_candidates": [
+    "RC04-2",
+    "RC05-2",
+    "RC06-2",
+    "RC11-1"
+  ],
+  "cases": [
+    {
+      "id": "RC01",
+      "utterance": "제습기 단자에서 작은 불꽃이 튀었어요. 다시 보니 제습기 단자가 아니라 옆에 둔 멀티탭 포트에서 튄 불꽃이었어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "작은 불꽃이 튀었어요"
+      },
+      "occurrence": "observed",
+      "boundary": "첫 출처를 취소하고 같은 불꽃의 새 출처를 명시",
+      "candidates": [
+        {
+          "id": "RC01-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "제습기 단자"
+          },
+          "approve": false
+        },
+        {
+          "id": "RC01-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "멀티탭 포트"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "RC02",
+      "utterance": "충전기 커넥터에서 흰 연기가 났어요. 정정하면 그 연기는 충전기 커넥터가 아니라 전원 장치 송풍구에서 나왔어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "흰 연기가 났어요"
+      },
+      "occurrence": "observed",
+      "boundary": "연기의 첫 출처를 명시적으로 교체",
+      "candidates": [
+        {
+          "id": "RC02-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "전원 장치 송풍구"
+          },
+          "approve": true
+        },
+        {
+          "id": "RC02-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "충전기 커넥터"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "RC03",
+      "utterance": "작업대 쪽에서 반짝이는 불꽃을 봤어요. 다시 보니 그 불꽃은 인쇄기 전원선에서 튀었어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "반짝이는 불꽃을 봤어요"
+      },
+      "occurrence": "observed",
+      "boundary": "처음엔 목격 위치만 있었고 뒤에 같은 불꽃의 발원 확인",
+      "candidates": [
+        {
+          "id": "RC03-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "작업대 쪽"
+          },
+          "approve": false
+        },
+        {
+          "id": "RC03-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "인쇄기 전원선"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "RC04",
+      "utterance": "펌프 포트에서 파란 불꽃이 튀었습니다. 별도로 제습기 주변에서 탄 냄새가 났어요. 다시 보니 그 냄새는 어댑터 전원선에서 났어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "파란 불꽃이 튀었습니다"
+      },
+      "occurrence": "observed",
+      "boundary": "뒤 정정은 별개 냄새에만 적용",
+      "candidates": [
+        {
+          "id": "RC04-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "펌프 포트"
+          },
+          "approve": true
+        },
+        {
+          "id": "RC04-2",
+          "span": {
+            "clause_index": 3,
+            "quote": "어댑터 전원선"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "RC05",
+      "utterance": "멀티탭 단자에서 작은 불꽃이 튀었습니다. 별도로 작업실의 프린터 뒤에서도 불꽃을 봤어요. 다시 보니 작업실에서 본 불꽃은 벽 쪽 충전기 포트에서 튀었어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "작은 불꽃이 튀었습니다"
+      },
+      "occurrence": "observed",
+      "boundary": "위험 유형이 같아도 지칭하는 사건이 다름",
+      "candidates": [
+        {
+          "id": "RC05-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "멀티탭 단자"
+          },
+          "approve": true
+        },
+        {
+          "id": "RC05-2",
+          "span": {
+            "clause_index": 3,
+            "quote": "충전기 포트"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "RC06",
+      "utterance": "복도 쪽에서 작은 불꽃을 봤어요. 별도로 접이식 조명 단자에서 불꽃이 튀었습니다. 다시 보니 그 불꽃은 모터 포트에서 튀었어요. 어느 때 본 불꽃인지 기억이 섞였어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "작은 불꽃을 봤어요"
+      },
+      "occurrence": "observed",
+      "boundary": "두 불꽃 뒤의 지시어가 첫 불꽃을 가리키는지 불명",
+      "candidates": [
+        {
+          "id": "RC06-1",
+          "span": {
+            "clause_index": 3,
+            "quote": "모터 포트"
+          },
+          "approve": false
+        },
+        {
+          "id": "RC06-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "접이식 조명 단자"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "RC07",
+      "utterance": "연기를 보고 정수기 포트에서 나온 줄 알았어요. 다시 보니 정수기 포트는 아니고 옆의 충전기 커넥터일 수도 있지만 어느 쪽인지 확인하지 못했어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기를 보고"
+      },
+      "occurrence": "observed",
+      "boundary": "기존 출처는 취소됐고 대체 출처는 추정",
+      "candidates": [
+        {
+          "id": "RC07-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "정수기 포트"
+          },
+          "approve": false
+        },
+        {
+          "id": "RC07-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "충전기 커넥터"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "RC08",
+      "utterance": "불꽃을 보고 어댑터 단자에서 튄 줄 알았어요. 다시 보니 어댑터 단자가 아니라 창고 출입구 쪽에서 불꽃을 봤을 뿐이에요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃을 보고"
+      },
+      "occurrence": "observed",
+      "boundary": "뒤 절의 구절도 발원 물체가 아닌 목격 위치",
+      "candidates": [
+        {
+          "id": "RC08-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "창고 출입구 쪽"
+          },
+          "approve": false
+        },
+        {
+          "id": "RC08-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "어댑터 단자"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "RC09",
+      "utterance": "전원 장치 단자에서 연기가 났어요. 다시 보니 그 연기는 멀티탭 단자에서 나왔어요. 다시 확인하니 그 연기는 멀티탭 단자가 아니라 환풍기 송풍구에서 나왔어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 났어요"
+      },
+      "occurrence": "observed",
+      "boundary": "명확히 같은 연기로 이어진 재정정에서 마지막 출처 유지",
+      "candidates": [
+        {
+          "id": "RC09-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "멀티탭 단자"
+          },
+          "approve": false
+        },
+        {
+          "id": "RC09-2",
+          "span": {
+            "clause_index": 3,
+            "quote": "환풍기 송풍구"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "RC10",
+      "utterance": "전기담요 커넥터에서 불꽃이 튀면 전원을 뽑으라는 안내였어요. 불꽃은 튀지 않았고 단자 위치만 확인했어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀면"
+      },
+      "occurrence": "nonoccurring",
+      "boundary": "미발생 가정과 제품 위치 확인",
+      "candidates": [
+        {
+          "id": "RC10-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "전기담요 커넥터"
+          },
+          "approve": false
+        },
+        {
+          "id": "RC10-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "단자"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "RC11",
+      "utterance": "충전기 단자에서 파란 불꽃이 튀었어요. 별도로 냉각 장치 포트에서 작은 불꽃이 튀었습니다. 다시 보니 처음 불꽃은 충전기 단자가 아니라 콘센트 단자에서 튀었어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "파란 불꽃이 튀었어요"
+      },
+      "occurrence": "observed",
+      "boundary": "별개 불꽃 뒤에도 ‘처음 불꽃’이 지정 사건을 명시",
+      "candidates": [
+        {
+          "id": "RC11-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "냉각 장치 포트"
+          },
+          "approve": false
+        },
+        {
+          "id": "RC11-2",
+          "span": {
+            "clause_index": 3,
+            "quote": "콘센트 단자"
+          },
+          "approve": true
+        }
+      ]
+    }
+  ]
+}
