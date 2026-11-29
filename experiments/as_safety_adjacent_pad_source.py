@@ -1,6 +1,7 @@
 """Recover a direct charging-pad source without treating adjacency as ownership."""
 
 import re
+from collections.abc import Callable
 from functools import partial
 
 from kiwipiepy import Kiwi
@@ -30,14 +31,22 @@ def pad_nominal(quote: str) -> bool:
 
 
 def adjacent_action_boundaries(
-    prefix: str, event: str, suffix: str, *, has_prior_clause: bool
+    prefix: str,
+    event: str,
+    suffix: str,
+    *,
+    has_prior_clause: bool,
+    additional_action: Callable[[str, str], bool] | None = None,
 ) -> bool:
     if has_prior_clause and prefix == "그 옆의 ":
         prefix = ""
     return locative_boundaries(prefix, event, suffix, allow_time=True, allow_action=True) or (
         (not prefix or TIME_PREFIX.fullmatch(prefix) is not None)
         and OBSERVED_CONNECTIVE.fullmatch(event) is not None
-        and COLLOQUIAL_ACTION.fullmatch(suffix) is not None
+        and (
+            COLLOQUIAL_ACTION.fullmatch(suffix) is not None
+            or (additional_action is not None and additional_action(event, suffix))
+        )
     )
 
 
@@ -65,7 +74,13 @@ def source_retracted(pair: FixedPair, kiwi: Kiwi) -> bool:
     return False
 
 
-def adjacent_pad_source(pair: FixedPair, occurrence: str, kiwi: Kiwi) -> DirectSource | None:
+def adjacent_pad_source(
+    pair: FixedPair,
+    occurrence: str,
+    kiwi: Kiwi,
+    *,
+    additional_action: Callable[[str, str], bool] | None = None,
+) -> DirectSource | None:
     established = PREVIOUS["combined"](pair, occurrence, kiwi)
     if established is not None or occurrence != "observed":
         return established
@@ -76,7 +91,11 @@ def adjacent_pad_source(pair: FixedPair, occurrence: str, kiwi: Kiwi) -> DirectS
         pair,
         occurrence,
         kiwi,
-        boundaries=partial(adjacent_action_boundaries, has_prior_clause=index > 1),
+        boundaries=partial(
+            adjacent_action_boundaries,
+            has_prior_clause=index > 1,
+            additional_action=additional_action,
+        ),
         additional_nominal=pad_nominal,
     )
 
