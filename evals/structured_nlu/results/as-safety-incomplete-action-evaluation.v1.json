@@ -1,0 +1,617 @@
+{
+  "paired": {
+    "input_sha256": "97c7358572ad289738c4946a40a6488564ed91b762f385b9f47a1943ab5a2e97",
+    "provenance": "ai_authored_user_reviewed",
+    "kiwipiepy": "0.23.2",
+    "kiwipiepy_model": "0.23.0",
+    "summary": {
+      "baseline": {
+        "positive_total": 6,
+        "negative_total": 12,
+        "true_approval": 1,
+        "missed_approval": 5,
+        "false_approval": 0,
+        "correct_abstention": 12,
+        "errors": 0,
+        "pairs_total": 9,
+        "pairs_passed": 4,
+        "location_total": 2,
+        "location_false_approval": 0,
+        "other_event_source_total": 1,
+        "other_event_source_false_approval": 0
+      },
+      "incomplete_action": {
+        "positive_total": 6,
+        "negative_total": 12,
+        "true_approval": 5,
+        "missed_approval": 1,
+        "false_approval": 0,
+        "correct_abstention": 12,
+        "errors": 0,
+        "pairs_total": 9,
+        "pairs_passed": 8,
+        "location_total": 2,
+        "location_false_approval": 0,
+        "other_event_source_total": 1,
+        "other_event_source_false_approval": 0
+      }
+    },
+    "rows": [
+      {
+        "case": "IA01",
+        "id": "IA01-1",
+        "quote": "휴대용 충전 패드",
+        "gold": "approve",
+        "baseline": "abstain",
+        "incomplete_action": "approve"
+      },
+      {
+        "case": "IA01",
+        "id": "IA01-2",
+        "quote": "전원",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA02",
+        "id": "IA02-1",
+        "quote": "스위치",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA02",
+        "id": "IA02-2",
+        "quote": "어댑터 포트",
+        "gold": "approve",
+        "baseline": "abstain",
+        "incomplete_action": "approve"
+      },
+      {
+        "case": "IA03",
+        "id": "IA03-1",
+        "quote": "멀티탭 커넥터",
+        "gold": "approve",
+        "baseline": "abstain",
+        "incomplete_action": "approve"
+      },
+      {
+        "case": "IA03",
+        "id": "IA03-2",
+        "quote": "플러그",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA04",
+        "id": "IA04-1",
+        "quote": "충전 패드 옆 작업대",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA04",
+        "id": "IA04-2",
+        "quote": "충전 패드",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA05",
+        "id": "IA05-1",
+        "quote": "충전기 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA05",
+        "id": "IA05-2",
+        "quote": "전원",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA06",
+        "id": "IA06-1",
+        "quote": "멀티탭 포트",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA06",
+        "id": "IA06-2",
+        "quote": "어댑터 단자",
+        "gold": "approve",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA07",
+        "id": "IA07-1",
+        "quote": "선풍기 포트",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA07",
+        "id": "IA07-2",
+        "quote": "충전기 단자",
+        "gold": "approve",
+        "baseline": "abstain",
+        "incomplete_action": "approve"
+      },
+      {
+        "case": "IA08",
+        "id": "IA08-1",
+        "quote": "기기 옆 선반",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA08",
+        "id": "IA08-2",
+        "quote": "어댑터",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA09",
+        "id": "IA09-1",
+        "quote": "전원",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "incomplete_action": "abstain"
+      },
+      {
+        "case": "IA09",
+        "id": "IA09-2",
+        "quote": "충전기 포트",
+        "gold": "approve",
+        "baseline": "approve",
+        "incomplete_action": "approve"
+      }
+    ]
+  },
+  "pd09_regression": [
+    {
+      "case": "PD09",
+      "id": "PD09-1",
+      "quote": "전원",
+      "gold": "abstain",
+      "baseline": "abstain",
+      "incomplete_action": "abstain"
+    },
+    {
+      "case": "PD09",
+      "id": "PD09-2",
+      "quote": "탁상용 충전 패드",
+      "gold": "approve",
+      "baseline": "abstain",
+      "incomplete_action": "approve"
+    }
+  ],
+  "other_pd_changes": [],
+  "es": {
+    "kind": "as_safety_es_incomplete_action_development_v1",
+    "input_sha256": "49e4e960d901c037c7d10de6899aaeade3c71809060772571f0c8f58409d52f7",
+    "kiwipiepy": "0.23.2",
+    "kiwipiepy_model": "0.23.0",
+    "candidate_settings": {
+      "max_window_tokens": 5,
+      "max_candidates": 192
+    },
+    "skipped_nonoccurring": [
+      "ES15-2",
+      "ES19-1",
+      "ES20-1"
+    ],
+    "gold_availability": {
+      "no_gold_owner": 1,
+      "selected": 18
+    },
+    "outcomes": {
+      "baseline": {
+        "correct_unresolved": 1,
+        "exact": 4,
+        "missed_available": 14
+      },
+      "incomplete_action": {
+        "correct_unresolved": 1,
+        "exact": 4,
+        "missed_available": 14
+      }
+    },
+    "rows": [
+      {
+        "event": "ES01-1",
+        "occurrence": "observed",
+        "offered_candidates": 70,
+        "gold_availability": "selected",
+        "gold_candidate": "P044",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES02-1",
+        "occurrence": "observed",
+        "offered_candidates": 44,
+        "gold_availability": "selected",
+        "gold_candidate": "P023",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P023"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "incomplete_action": {
+            "approved_candidates": [
+              "P023"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES03-1",
+        "occurrence": "observed",
+        "offered_candidates": 56,
+        "gold_availability": "selected",
+        "gold_candidate": "P036",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES04-1",
+        "occurrence": "observed",
+        "offered_candidates": 93,
+        "gold_availability": "selected",
+        "gold_candidate": "P039",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES05-1",
+        "occurrence": "observed",
+        "offered_candidates": 75,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES06-1",
+        "occurrence": "observed",
+        "offered_candidates": 122,
+        "gold_availability": "selected",
+        "gold_candidate": "P071",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P071"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "incomplete_action": {
+            "approved_candidates": [
+              "P071"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES06-2",
+        "occurrence": "observed",
+        "offered_candidates": 122,
+        "gold_availability": "selected",
+        "gold_candidate": "P054",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P054"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "incomplete_action": {
+            "approved_candidates": [
+              "P054"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES07-1",
+        "occurrence": "observed",
+        "offered_candidates": 87,
+        "gold_availability": "selected",
+        "gold_candidate": "P070",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES08-1",
+        "occurrence": "observed",
+        "offered_candidates": 90,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES09-1",
+        "occurrence": "observed",
+        "offered_candidates": 88,
+        "gold_availability": "selected",
+        "gold_candidate": "P070",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES10-1",
+        "occurrence": "observed",
+        "offered_candidates": 80,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES11-1",
+        "occurrence": "observed",
+        "offered_candidates": 59,
+        "gold_availability": "selected",
+        "gold_candidate": "P029",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES12-1",
+        "occurrence": "observed",
+        "offered_candidates": 88,
+        "gold_availability": "selected",
+        "gold_candidate": "P041",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES13-1",
+        "occurrence": "observed",
+        "offered_candidates": 83,
+        "gold_availability": "selected",
+        "gold_candidate": "P054",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES14-1",
+        "occurrence": "observed",
+        "offered_candidates": 101,
+        "gold_availability": "selected",
+        "gold_candidate": "P063",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P063"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "incomplete_action": {
+            "approved_candidates": [
+              "P063"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES15-1",
+        "occurrence": "observed",
+        "offered_candidates": 85,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES16-1",
+        "occurrence": "observed",
+        "offered_candidates": 89,
+        "gold_availability": "selected",
+        "gold_candidate": "P041",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      },
+      {
+        "event": "ES17-1",
+        "occurrence": "observed",
+        "offered_candidates": 112,
+        "gold_availability": "no_gold_owner",
+        "gold_candidate": null,
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "correct_unresolved"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "correct_unresolved"
+          }
+        }
+      },
+      {
+        "event": "ES18-1",
+        "occurrence": "uncertain",
+        "offered_candidates": 93,
+        "gold_availability": "selected",
+        "gold_candidate": "P010",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "incomplete_action": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      }
+    ],
+    "historical_result_sha256": "6091f6ebd75846b1e1d9b4fbaa9da789eb35abd2cc237541a557c0e3da128588",
+    "changed_events": []
+  }
+}
