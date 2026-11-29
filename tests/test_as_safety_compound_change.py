@@ -1,10 +1,12 @@
 """Keep the compound-change extension anchored to an affirmed original subject."""
 
+from unittest.mock import Mock
+
 import pytest
 
 from experiments.as_safety_atomic_edges_v12.pair_contract import FixedPair
 from experiments.as_safety_atomic_edges_v12.run import _kiwi
-from experiments.as_safety_compound_change import compound_change_source
+from experiments.as_safety_compound_change import compound_change_source, first_change_subject
 from experiments.as_safety_compound_change_evaluation import NEW, evaluate
 from experiments.as_safety_v2.quotes import anchor_span, split_clauses
 from experiments.as_safety_v2.source_lattice import SourceCandidate
@@ -46,6 +48,20 @@ def test_change_assertion_is_decided_in_the_event_context(message, event, approv
     owner = anchor_span({"clause_index": 1, "quote": "조명 덮개"}, clauses, field="owner")
     pair = FixedPair(message, clauses, event, SourceCandidate("test", **owner))
     assert (compound_change_source(pair, "observed", _kiwi()) is not None) == approved
+
+
+def test_subject_is_stable_when_kiwi_splits_the_heat_predicate():
+    phrase = "충전식 손난로"
+    event = "뜨거워져 겉면이 녹았어요"
+    clauses = split_clauses(f"가방에 넣어 둔 {phrase}가 {event}.")
+    source = clauses[0]
+    event = anchor_span({"clause_index": 1, "quote": event}, clauses, field="event")
+    owner = anchor_span({"clause_index": 1, "quote": phrase}, clauses, field="owner")
+    pair = FixedPair(source, clauses, event, SourceCandidate("test", **owner))
+    split = _kiwi().tokenize(source, blocklist={"뜨거워지"})
+    assert any(token.form == "뜨겁" for token in split)
+    analyzer = Mock(tokenize=Mock(return_value=split))
+    assert first_change_subject(pair, analyzer) == (owner["start"], owner["end"])
 
 
 def test_frozen_ch_and_es_reproduce_without_regressions():

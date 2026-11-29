@@ -10,11 +10,11 @@ from experiments.as_safety_cross_clause_correction import (
     corrected_air_outlet_source,
 )
 from experiments.as_safety_explicit_source import DirectSource
-from experiments.as_safety_source_role import CHANGE_VERBS, SOURCE_UNKNOWN
+from experiments.as_safety_source_role import SOURCE_UNKNOWN
 from experiments.as_safety_wire_coordination import NOMINAL_TAGS, is_place_name
 
 CHANGE_PREDICATE = re.compile(
-    r"(?:부풀어(?:\s+올랐(?:는데|고|어요|습니다))?|부풀면서|부풀었(?:고|어요|습니다)"
+    r"(?<!\S)(?:부풀어(?:\s+올랐(?:는데|고|어요|습니다))?|부풀면서|부풀었(?:고|어요|습니다)"
     r"|(?:갈라지|녹|휘)(?:어|아|으면서|면서)|(?:갈라졌|녹았|휘었)(?:는데|고|어요|습니다)"
     r"|뜨거워(?:져|지면서|지며|졌어요|졌습니다)|과열(?:돼|되면서|되었어요|됐어요))"
     r"(?=\s|[,.?!。]|$)"
@@ -25,7 +25,6 @@ UNVERIFIED_CONTINUATION = re.compile(r"\s+(?:보(?:이|였|인)|오[르를른]|�
 SAME_CLAUSE_CORRECTION = re.compile(rf"[\s,，]+{CORRECTION_START.pattern}")
 DEGREE_MODIFIERS = {"갑자기", "심하게", "급격히", "많이"}
 SUBJECT_TAGS = NOMINAL_TAGS | {"JKG"}
-PHYSICAL_CHANGES = CHANGE_VERBS | {"뜨거워지", "과열"}
 
 
 def subject_span(tokens: list[Token], predicate_index: int) -> tuple[int, int] | None:
@@ -58,8 +57,7 @@ def first_change_subject(pair: FixedPair, kiwi: Kiwi) -> tuple[int, int] | None:
             continue
         if token.start >= end:
             break
-        if token.form not in PHYSICAL_CHANGES:
-            continue
+        # The same surface verb can be split differently by Kiwi across platforms.
         predicate = CHANGE_PREDICATE.match(clause, token.start)
         if not predicate:
             continue
