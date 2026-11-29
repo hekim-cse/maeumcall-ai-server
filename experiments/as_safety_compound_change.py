@@ -21,7 +21,8 @@ CHANGE_PREDICATE = re.compile(
 )
 ASSERTION_DOUBT = re.compile(r"(?:것 같|다고 (?:생각|추정)|수도 있|확인하지 못|알 수 없)")
 # Decline short matches ending before a modal or an unrecognized auxiliary.
-UNVERIFIED_CONTINUATION = re.compile(r"\s+(?:보(?:이|였|인)|오[르를른]|올[라랐]|있는지|있는 것)")
+UNVERIFIED_CONTINUATION = re.compile(r"\s+(?:보(?:이|였|인)|오[르를른]|올[라랐]|있|않|것 같)")
+SAME_CLAUSE_CORRECTION = re.compile(rf"\s+{CORRECTION_START.pattern}")
 DEGREE_MODIFIERS = {"갑자기", "심하게", "급격히", "많이"}
 SUBJECT_TAGS = NOMINAL_TAGS | {"JKG"}
 PHYSICAL_CHANGES = CHANGE_VERBS | {"뜨거워지", "과열"}
@@ -67,8 +68,9 @@ def first_change_subject(pair: FixedPair, kiwi: Kiwi) -> tuple[int, int] | None:
             predicate.end() > end
             or subject is None
             or subject[0] > start
-            or ASSERTION_DOUBT.search(clause[token.start :])
+            or ASSERTION_DOUBT.search(clause, token.start, end)
             or UNVERIFIED_CONTINUATION.match(clause, predicate.end())
+            or SAME_CLAUSE_CORRECTION.search(clause, predicate.end())
         ):
             return None
         return subject

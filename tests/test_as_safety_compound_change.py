@@ -11,21 +11,36 @@ from experiments.as_safety_v2.source_lattice import SourceCandidate
 
 
 @pytest.mark.parametrize(
-    ("message", "event"),
+    ("message", "event", "approved"),
     [
-        ("조명 덮개가 부풀어 보였어요.", "조명 덮개가 부풀어"),
-        ("조명 덮개가 부풀어 오르면 가져오겠습니다.", "조명 덮개가 부풀어"),
-        ("조명 덮개가 부풀어 오르지 않았습니다.", "조명 덮개가 부풀어 오르지 않았습니다"),
-        ("조명 덮개가 부풀어 오른 것 같아요.", "조명 덮개가 부풀어"),
-        ("조명 덮개가 부풀어 올랐어요. 다시 확인하니 먼지였어요.", "조명 덮개가 부풀어 올랐어요"),
+        ("조명 덮개가 부풀어 보였어요.", "조명 덮개가 부풀어", False),
+        ("조명 덮개가 부풀어 오르면 가져오겠습니다.", "조명 덮개가 부풀어", False),
+        ("조명 덮개가 부풀어 오르지 않았습니다.", "조명 덮개가 부풀어 오르지 않았습니다", False),
+        ("조명 덮개가 부풀어 있지 않았어요.", "조명 덮개가 부풀어 있지 않았어요", False),
+        ("조명 덮개가 부풀어 오른 것 같아요.", "조명 덮개가 부풀어", False),
+        (
+            "조명 덮개가 부풀어 올랐어요. 다시 확인하니 먼지였어요.",
+            "조명 덮개가 부풀어 올랐어요",
+            False,
+        ),
+        (
+            "조명 덮개가 부풀어 나사가 빠졌는데 다시 확인하니 덮개는 부풀지 않았어요.",
+            "조명 덮개가 부풀어 나사가 빠졌는데",
+            False,
+        ),
+        (
+            "조명 덮개가 부풀어 나사가 빠졌는데 수리가 가능한지는 알 수 없어요.",
+            "조명 덮개가 부풀어 나사가 빠졌는데",
+            True,
+        ),
     ],
 )
-def test_truncated_or_retracted_change_is_not_approved(message, event):
+def test_change_assertion_is_decided_in_the_event_context(message, event, approved):
     clauses = split_clauses(message)
     event = anchor_span({"clause_index": 1, "quote": event}, clauses, field="event")
     owner = anchor_span({"clause_index": 1, "quote": "조명 덮개"}, clauses, field="owner")
     pair = FixedPair(message, clauses, event, SourceCandidate("test", **owner))
-    assert compound_change_source(pair, "observed", _kiwi()) is None
+    assert (compound_change_source(pair, "observed", _kiwi()) is not None) == approved
 
 
 def test_frozen_ch_and_es_reproduce_without_regressions():
