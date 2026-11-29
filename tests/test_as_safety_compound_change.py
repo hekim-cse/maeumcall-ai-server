@@ -29,6 +29,11 @@ from experiments.as_safety_v2.source_lattice import SourceCandidate
             False,
         ),
         (
+            "조명 덮개가 부풀어 나사가 빠졌는데,다시 확인하니 덮개는 부풀지 않았어요.",
+            "조명 덮개가 부풀어 나사가 빠졌는데",
+            False,
+        ),
+        (
             "조명 덮개가 부풀어 나사가 빠졌는데 수리가 가능한지는 알 수 없어요.",
             "조명 덮개가 부풀어 나사가 빠졌는데",
             True,

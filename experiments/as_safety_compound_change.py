@@ -22,7 +22,7 @@ CHANGE_PREDICATE = re.compile(
 ASSERTION_DOUBT = re.compile(r"(?:것 같|다고 (?:생각|추정)|수도 있|확인하지 못|알 수 없)")
 # Decline short matches ending before a modal or an unrecognized auxiliary.
 UNVERIFIED_CONTINUATION = re.compile(r"\s+(?:보(?:이|였|인)|오[르를른]|올[라랐]|있|않|것 같)")
-SAME_CLAUSE_CORRECTION = re.compile(rf"\s+{CORRECTION_START.pattern}")
+SAME_CLAUSE_CORRECTION = re.compile(rf"[\s,，]+{CORRECTION_START.pattern}")
 DEGREE_MODIFIERS = {"갑자기", "심하게", "급격히", "많이"}
 SUBJECT_TAGS = NOMINAL_TAGS | {"JKG"}
 PHYSICAL_CHANGES = CHANGE_VERBS | {"뜨거워지", "과열"}
