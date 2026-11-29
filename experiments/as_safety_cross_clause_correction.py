@@ -61,6 +61,9 @@ def correction_span(pair: FixedPair, kiwi: Kiwi) -> tuple[int, re.Match[str] | N
                 not explicitly_first and not earlier_same and not intervening_same
             ):
                 latest = clause_index, match
+            elif match["ref"] == "그":
+                # The correction may apply to this incident, but its referent is unclear.
+                latest = clause_index, None
         elif kind in event_kinds(kiwi.tokenize(clause)):
             if CORRECTION_START.match(clause):
                 if not earlier_same and not intervening_same:

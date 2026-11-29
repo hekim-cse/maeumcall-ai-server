@@ -21,7 +21,13 @@ EVENT = "불꽃이 튀었습니다"
         (FIRST + CORRECT, "냉각 장치 포트", 1, "abstain"),
         (FIRST + CORRECT, "단자", 2, "abstain"),
         (FIRST + OTHER + CORRECT, "건조기 단자", 3, "abstain"),
-        (FIRST + OTHER + CORRECT, "냉각 장치 포트", 1, "baseline"),
+        (FIRST + OTHER + CORRECT, "냉각 장치 포트", 1, "abstain"),
+        (
+            FIRST + OTHER + CORRECT.replace("그 불꽃", "멀티탭에서 본 불꽃"),
+            "냉각 장치 포트",
+            1,
+            "baseline",
+        ),
         (FIRST + OTHER + CORRECT.replace("그 불꽃", "첫 불꽃"), "건조기 단자", 3, "corrected"),
         (
             FIRST + CORRECT + " 다시 확인하니 그 불꽃은 콘센트 단자에서 튀었습니다.",
