@@ -40,6 +40,7 @@ LATER_ORIGIN = re.compile(
     r"(?:에서(?:는)?|로부터|으로부터) +(?:[가-힣]+ ){0,5}(?:튀었|났|나왔|나서)"
 )
 RECHECK = re.compile(r"(?:(?:나중에|이후에|다시) )?확인해 ?보니(?:까)? ")
+DEMONSTRATIVE = re.compile(r"^(?:그|이) ")
 
 
 def contextual_prefix(prefix: str) -> bool:
@@ -63,11 +64,13 @@ def observed_report(event: str, suffix: str, origin: str) -> bool:
         if not contrast:
             return False
         target = contrast["target"]
+        target_name = DEMONSTRATIVE.sub("", target)
+        origin_name = DEMONSTRATIVE.sub("", origin)
         same_origin = (
-            target == origin
-            or target.endswith(f" {origin}")
-            or origin.endswith(f" {target}")
-            or target in {"거기", "그곳", "그 제품", "같은 곳"}
+            target_name == origin_name
+            or target_name.endswith(f" {origin_name}")
+            or origin_name.endswith(f" {target_name}")
+            or target in {"거기", "그곳", "이곳", "그 제품", "이 제품", "같은 곳"}
         )
         return not (contrast["negated"] and same_origin)
     if event.endswith("나서"):

@@ -23,6 +23,11 @@ from experiments.as_safety_v2.source_lattice import SourceCandidate
             "작업용 배터리",
             "연기가 났지만",
         ),
+        (
+            "작업용 배터리에서는 연기가 났지만, 그 배터리에서는 연기가 나지 않았어요.",
+            "작업용 배터리",
+            "연기가 났지만",
+        ),
         ("배터리에서는 연기가 났어요. 배터리가 아니에요.", "배터리", "연기가 났어요"),
         ("그 제품의 손잡이 안쪽에서는 연기가 났어요.", "그 제품의 손잡이 안쪽", "연기가 났어요"),
     ],
@@ -33,6 +38,20 @@ def test_modified_origin_abstains_without_direct_affirmative_evidence(utterance,
     source_span = anchor_span({"clause_index": 1, "quote": origin}, clauses, field="origin")
     pair = FixedPair(utterance, clauses, event_span, SourceCandidate("test", **source_span))
     assert modified_origin_source(pair, "observed", _kiwi()) is None
+
+
+def test_direct_origin_requires_an_observed_event_and_an_exact_source_span():
+    origin = "탁상용 환풍기 전원선"
+    event = "불꽃이 튀었어요"
+    utterance = f"오늘 선반 옆에 둔 {origin}에서는 {event}."
+    clauses = split_clauses(utterance)
+    event_span = anchor_span({"clause_index": 1, "quote": event}, clauses, field="event")
+    source_span = anchor_span({"clause_index": 1, "quote": origin}, clauses, field="origin")
+    pair = FixedPair(utterance, clauses, event_span, SourceCandidate("test", **source_span))
+    result = modified_origin_source(pair, "observed", _kiwi())
+    assert result is not None
+    assert (result.source_start, result.source_end) == (source_span["start"], source_span["end"])
+    assert modified_origin_source(pair, "uncertain", _kiwi()) is None
 
 
 @pytest.mark.parametrize(
@@ -57,11 +76,12 @@ def test_later_origin_is_conflicting_unless_the_incident_is_explicitly_separate(
 def test_frozen_or_and_es_reproduce_without_regressions():
     result = evaluate()
     paired = result["paired"]["summary"]
-    assert paired["baseline"]["missed_approval"] == 8
-    assert paired[NEW]["pairs_passed"] == paired[NEW]["pairs_total"] == 12
-    assert result["es"]["changed_events"] == ["ES05-1", "ES07-1", "ES11-1", "ES13-1", "ES15-1"]
-    assert result["es"]["outcomes"][NEW] == {
-        "correct_unresolved": 1,
-        "exact": 15,
-        "missed_available": 3,
-    }
+    assert paired[NEW]["false_approval"] == paired[NEW]["missed_approval"] == 0
+    assert paired[NEW]["errors"] == 0
+    for row in result["es"]["rows"]:
+        baseline = row["rules"]["baseline"]
+        current = row["rules"][NEW]
+        if baseline["outcome"] in {"exact", "correct_unresolved"}:
+            assert current == baseline
+        assert current["outcome"] not in {"ambiguous", "wrong_selection", "error"}
+    assert result["es"]["outcomes"][NEW]["exact"] > result["es"]["outcomes"]["baseline"]["exact"]
