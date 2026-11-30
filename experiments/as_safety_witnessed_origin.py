@@ -32,7 +32,7 @@ WITNESS_HEADS = frozenset({"연결부", "배기구"})
 LATER_WITNESS_ORIGIN = re.compile(rf"(?:에서는|에서|로부터|으로부터) +{WITNESSED_EVENT.pattern}")
 
 
-def witnessed_prefix(prefix: str, origin: str) -> bool:
+def witnessed_prefix(prefix: str, origin: str, kiwi: Kiwi) -> bool:
     if reference := REFERRING_PART.fullmatch(origin):
         mark = MARK_ON_PART.fullmatch(prefix)
         if mark is None:
@@ -43,6 +43,7 @@ def witnessed_prefix(prefix: str, origin: str) -> bool:
             earlier_part.split()[-1] == head
             and earlier_part.count(head) == 1
             and PLURAL_PART.search(earlier_part) is None
+            and all(token.tag != "NR" for token in kiwi.tokenize(earlier_part))
         )
     separate = SEPARATE_EVENT.match(prefix)
     if separate:
@@ -80,7 +81,7 @@ def witnessed_origin_source(pair: FixedPair, occurrence: str, kiwi: Kiwi) -> Dir
         return None
     if not WITNESSED_EVENT.fullmatch(event["quote"]) or clause[end:] not in {"", ".", "。"}:
         return None
-    if not witnessed_prefix(clause[: candidate.start], candidate.quote):
+    if not witnessed_prefix(clause[: candidate.start], candidate.quote, kiwi):
         return None
     if (
         not witnessed_nominal(candidate.quote, has_previous_clause=index > 1, kiwi=kiwi)
