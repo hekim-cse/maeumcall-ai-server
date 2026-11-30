@@ -35,6 +35,25 @@ def test_modified_origin_abstains_without_direct_affirmative_evidence(utterance,
     assert modified_origin_source(pair, "observed", _kiwi()) is None
 
 
+@pytest.mark.parametrize(
+    ("followup", "approved"),
+    [
+        ("나중에 확인해 보니 불꽃은 옆 멀티탭에서 튀었어요.", False),
+        ("나중에 확인해 보니 옆 멀티탭에서 튀었어요.", False),
+        ("별도로 옆 멀티탭에서 불꽃이 튀었어요.", True),
+    ],
+)
+def test_later_origin_is_conflicting_unless_the_incident_is_explicitly_separate(followup, approved):
+    origin = "접이식 의자 등받이 뒤쪽"
+    event = "불꽃이 바깥으로 튀었어요"
+    utterance = f"등받이를 움직이다가 {origin}에서 {event}. {followup}"
+    clauses = split_clauses(utterance)
+    event_span = anchor_span({"clause_index": 1, "quote": event}, clauses, field="event")
+    source_span = anchor_span({"clause_index": 1, "quote": origin}, clauses, field="origin")
+    pair = FixedPair(utterance, clauses, event_span, SourceCandidate("test", **source_span))
+    assert (modified_origin_source(pair, "observed", _kiwi()) is not None) == approved
+
+
 def test_frozen_or_and_es_reproduce_without_regressions():
     result = evaluate()
     paired = result["paired"]["summary"]

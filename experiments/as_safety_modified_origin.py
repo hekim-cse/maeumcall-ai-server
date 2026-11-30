@@ -5,7 +5,7 @@ from itertools import pairwise
 
 from kiwipiepy import Kiwi
 
-from experiments.as_safety_adjacent_pad_source import source_retracted
+from experiments.as_safety_adjacent_pad_source import SEPARATE_EVENT, source_retracted
 from experiments.as_safety_atomic_edges_v12.pair_contract import FixedPair
 from experiments.as_safety_compound_change import compound_change_source
 from experiments.as_safety_cross_clause_correction import CORRECTION_START
@@ -36,6 +36,10 @@ STORAGE_POSSESSIVE = re.compile(r"(?:같은 서랍|보관장 안|다른 선반)�
 PART_POINT = re.compile(r"(?:^| )(등받이|손잡이) (?:뒤|뒤쪽|안쪽|바깥쪽)$")
 ORIGIN_HEADS = PHYSICAL_HEADS | {"전원선", "충전대", "손잡이"}
 PART_REFERENCE = "그 제품의 "
+LATER_ORIGIN = re.compile(
+    r"(?:에서(?:는)?|로부터|으로부터) +(?:[가-힣]+ ){0,5}(?:튀었|났|나왔|나서)"
+)
+RECHECK = re.compile(r"(?:(?:나중에|이후에|다시) )?확인해 ?보니(?:까)? ")
 
 
 def contextual_prefix(prefix: str) -> bool:
@@ -90,6 +94,22 @@ def origin_nominal(quote: str, *, has_previous_clause: bool, kiwi: Kiwi) -> bool
     )
 
 
+def conflicting_followup(pair: FixedPair, kiwi: Kiwi) -> bool:
+    event = pair.event
+    following = pair.clauses[event["clause_index"] :]
+    kinds = event_kinds(kiwi.tokenize(event["quote"]))
+    return unresolved_on_same_event(following, kinds, kiwi) or any(
+        CORRECTION_START.match(clause)
+        or RECHECK.match(clause)
+        or (
+            not SEPARATE_EVENT.match(clause)
+            and LATER_ORIGIN.search(clause)
+            and not kinds.isdisjoint(event_kinds(kiwi.tokenize(clause)))
+        )
+        for clause in following
+    )
+
+
 def modified_origin_source(pair: FixedPair, occurrence: str, kiwi: Kiwi) -> DirectSource | None:
     baseline = compound_change_source(pair, occurrence, kiwi)
     if baseline is not None or occurrence != "observed":
@@ -108,12 +128,10 @@ def modified_origin_source(pair: FixedPair, occurrence: str, kiwi: Kiwi) -> Dire
         return None
     if not origin_nominal(candidate.quote, has_previous_clause=index > 1, kiwi=kiwi):
         return None
-    following = pair.clauses[index:]
     if (
         is_place_name(candidate.quote, pair.clauses)
         or source_retracted(pair, kiwi)
-        or any(CORRECTION_START.match(part) for part in following)
-        or unresolved_on_same_event(following, event_kinds(kiwi.tokenize(event["quote"])), kiwi)
+        or conflicting_followup(pair, kiwi)
     ):
         return None
     return DirectSource(index, candidate.start, candidate.end, start, end)
