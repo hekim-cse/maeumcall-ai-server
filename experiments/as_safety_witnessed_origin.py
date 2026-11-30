@@ -27,6 +27,7 @@ VANTAGE = re.compile(rf"(?:{NOMINAL} (?:앞|옆|뒤)에서 |{NOMINAL}에서 (?:�
 PLACEMENT = re.compile(r"(?:그 )?옆에 놓아 둔 ")
 REFERRING_PART = re.compile(r"그 (?P<part>배기구|송풍구)")
 MARK_ON_PART = re.compile(rf"(?P<origin>{NOMINAL})에 검은 자국이 있고,\s*")
+PLURAL_PART = re.compile(r"(?:^| )(?:두|세|네|양쪽|양측|각|여러) ")
 WITNESS_HEADS = frozenset({"연결부", "배기구"})
 LATER_WITNESS_ORIGIN = re.compile(rf"(?:에서는|에서|로부터|으로부터) +{WITNESSED_EVENT.pattern}")
 
@@ -34,7 +35,15 @@ LATER_WITNESS_ORIGIN = re.compile(rf"(?:에서는|에서|로부터|으로부터)
 def witnessed_prefix(prefix: str, origin: str) -> bool:
     if reference := REFERRING_PART.fullmatch(origin):
         mark = MARK_ON_PART.fullmatch(prefix)
-        return mark is not None and mark["origin"].split()[-1] == reference["part"]
+        if mark is None:
+            return False
+        earlier_part = mark["origin"]
+        head = reference["part"]
+        return (
+            earlier_part.split()[-1] == head
+            and earlier_part.count(head) == 1
+            and PLURAL_PART.search(earlier_part) is None
+        )
     separate = SEPARATE_EVENT.match(prefix)
     if separate:
         prefix = prefix[separate.end() :]
