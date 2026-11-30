@@ -1,0 +1,726 @@
+{
+  "paired": {
+    "input_sha256": "3272f718101d1565bb1a2e661d4574567907c4c9fd4b42421c80aa681cc3b4c4",
+    "provenance": "ai_authored_user_reviewed",
+    "kiwipiepy": "0.23.2",
+    "kiwipiepy_model": "0.23.0",
+    "summary": {
+      "baseline": {
+        "positive_total": 7,
+        "negative_total": 17,
+        "true_approval": 0,
+        "missed_approval": 7,
+        "false_approval": 0,
+        "correct_abstention": 17,
+        "errors": 0,
+        "pairs_total": 12,
+        "pairs_passed": 5,
+        "location_total": 6,
+        "location_false_approval": 0,
+        "destination_total": 2,
+        "destination_false_approval": 0,
+        "other_event_source_total": 2,
+        "other_event_source_false_approval": 0,
+        "partial_span_total": 1,
+        "partial_span_false_approval": 0,
+        "uncertain_event_total": 4,
+        "uncertain_event_false_approval": 0
+      },
+      "witnessed_origin": {
+        "positive_total": 7,
+        "negative_total": 17,
+        "true_approval": 7,
+        "missed_approval": 0,
+        "false_approval": 0,
+        "correct_abstention": 17,
+        "errors": 0,
+        "pairs_total": 12,
+        "pairs_passed": 12,
+        "location_total": 6,
+        "location_false_approval": 0,
+        "destination_total": 2,
+        "destination_false_approval": 0,
+        "other_event_source_total": 2,
+        "other_event_source_false_approval": 0,
+        "partial_span_total": 1,
+        "partial_span_false_approval": 0,
+        "uncertain_event_total": 4,
+        "uncertain_event_false_approval": 0
+      }
+    },
+    "rows": [
+      {
+        "case": "WO01",
+        "id": "WO01-1",
+        "quote": "점검대 앞",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO01",
+        "id": "WO01-2",
+        "quote": "모니터 전원 연결부",
+        "gold": "approve",
+        "baseline": "abstain",
+        "witnessed_origin": "approve"
+      },
+      {
+        "case": "WO02",
+        "id": "WO02-1",
+        "quote": "점검대 앞",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO02",
+        "id": "WO02-2",
+        "quote": "모니터 전원 연결부",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO03",
+        "id": "WO03-1",
+        "quote": "무선 스피커 충전 단자",
+        "gold": "approve",
+        "baseline": "abstain",
+        "witnessed_origin": "approve"
+      },
+      {
+        "case": "WO03",
+        "id": "WO03-2",
+        "quote": "충전 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO04",
+        "id": "WO04-1",
+        "quote": "무선 스피커 충전 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO04",
+        "id": "WO04-2",
+        "quote": "싱크대 앞",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO05",
+        "id": "WO05-1",
+        "quote": "작업실 유리문 앞",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO05",
+        "id": "WO05-2",
+        "quote": "휴대용 선풍기 모터",
+        "gold": "approve",
+        "baseline": "abstain",
+        "witnessed_origin": "approve"
+      },
+      {
+        "case": "WO06",
+        "id": "WO06-1",
+        "quote": "작업실 유리문 앞",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO06",
+        "id": "WO06-2",
+        "quote": "휴대용 선풍기 모터",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO07",
+        "id": "WO07-1",
+        "quote": "뒷판 배기구",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO07",
+        "id": "WO07-2",
+        "quote": "그 배기구",
+        "gold": "approve",
+        "baseline": "abstain",
+        "witnessed_origin": "approve"
+      },
+      {
+        "case": "WO08",
+        "id": "WO08-1",
+        "quote": "뒷판 배기구",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO08",
+        "id": "WO08-2",
+        "quote": "뒷판",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO09",
+        "id": "WO09-1",
+        "quote": "제빙기 압축기 단자",
+        "gold": "approve",
+        "baseline": "abstain",
+        "witnessed_origin": "approve"
+      },
+      {
+        "case": "WO09",
+        "id": "WO09-2",
+        "quote": "진열장 안",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO10",
+        "id": "WO10-1",
+        "quote": "통로",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO10",
+        "id": "WO10-2",
+        "quote": "진열장 안",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO11",
+        "id": "WO11-1",
+        "quote": "멀티탭 단자",
+        "gold": "approve",
+        "baseline": "abstain",
+        "witnessed_origin": "approve"
+      },
+      {
+        "case": "WO11",
+        "id": "WO11-2",
+        "quote": "벽걸이 시계 배터리함",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO12",
+        "id": "WO12-1",
+        "quote": "멀티탭 단자",
+        "gold": "abstain",
+        "baseline": "abstain",
+        "witnessed_origin": "abstain"
+      },
+      {
+        "case": "WO12",
+        "id": "WO12-2",
+        "quote": "벽걸이 시계 배터리함",
+        "gold": "approve",
+        "baseline": "abstain",
+        "witnessed_origin": "approve"
+      }
+    ]
+  },
+  "es": {
+    "kind": "as_safety_es_witnessed_origin_development_v1",
+    "input_sha256": "49e4e960d901c037c7d10de6899aaeade3c71809060772571f0c8f58409d52f7",
+    "kiwipiepy": "0.23.2",
+    "kiwipiepy_model": "0.23.0",
+    "candidate_settings": {
+      "max_window_tokens": 5,
+      "max_candidates": 192
+    },
+    "skipped_nonoccurring": [
+      "ES15-2",
+      "ES19-1",
+      "ES20-1"
+    ],
+    "gold_availability": {
+      "no_gold_owner": 1,
+      "selected": 18
+    },
+    "outcomes": {
+      "baseline": {
+        "correct_unresolved": 1,
+        "exact": 15,
+        "missed_available": 3
+      },
+      "witnessed_origin": {
+        "correct_unresolved": 1,
+        "exact": 17,
+        "missed_available": 1
+      }
+    },
+    "rows": [
+      {
+        "event": "ES01-1",
+        "occurrence": "observed",
+        "offered_candidates": 70,
+        "gold_availability": "selected",
+        "gold_candidate": "P044",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P044"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES02-1",
+        "occurrence": "observed",
+        "offered_candidates": 44,
+        "gold_availability": "selected",
+        "gold_candidate": "P023",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P023"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P023"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES03-1",
+        "occurrence": "observed",
+        "offered_candidates": 56,
+        "gold_availability": "selected",
+        "gold_candidate": "P036",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P036"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P036"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES04-1",
+        "occurrence": "observed",
+        "offered_candidates": 93,
+        "gold_availability": "selected",
+        "gold_candidate": "P039",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P039"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P039"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES05-1",
+        "occurrence": "observed",
+        "offered_candidates": 75,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P034"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P034"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES06-1",
+        "occurrence": "observed",
+        "offered_candidates": 122,
+        "gold_availability": "selected",
+        "gold_candidate": "P071",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P071"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P071"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES06-2",
+        "occurrence": "observed",
+        "offered_candidates": 122,
+        "gold_availability": "selected",
+        "gold_candidate": "P054",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P054"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P054"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES07-1",
+        "occurrence": "observed",
+        "offered_candidates": 87,
+        "gold_availability": "selected",
+        "gold_candidate": "P070",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P070"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P070"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES08-1",
+        "occurrence": "observed",
+        "offered_candidates": 90,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P034"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P034"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES09-1",
+        "occurrence": "observed",
+        "offered_candidates": 88,
+        "gold_availability": "selected",
+        "gold_candidate": "P070",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P070"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES10-1",
+        "occurrence": "observed",
+        "offered_candidates": 80,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P034"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P034"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES11-1",
+        "occurrence": "observed",
+        "offered_candidates": 59,
+        "gold_availability": "selected",
+        "gold_candidate": "P029",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P029"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P029"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES12-1",
+        "occurrence": "observed",
+        "offered_candidates": 88,
+        "gold_availability": "selected",
+        "gold_candidate": "P041",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P041"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P041"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES13-1",
+        "occurrence": "observed",
+        "offered_candidates": 83,
+        "gold_availability": "selected",
+        "gold_candidate": "P054",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P054"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P054"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES14-1",
+        "occurrence": "observed",
+        "offered_candidates": 101,
+        "gold_availability": "selected",
+        "gold_candidate": "P063",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P063"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P063"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES15-1",
+        "occurrence": "observed",
+        "offered_candidates": 85,
+        "gold_availability": "selected",
+        "gold_candidate": "P034",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P034"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P034"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES16-1",
+        "occurrence": "observed",
+        "offered_candidates": 89,
+        "gold_availability": "selected",
+        "gold_candidate": "P041",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [
+              "P041"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [
+              "P041"
+            ],
+            "candidate_errors": 0,
+            "outcome": "exact"
+          }
+        }
+      },
+      {
+        "event": "ES17-1",
+        "occurrence": "observed",
+        "offered_candidates": 112,
+        "gold_availability": "no_gold_owner",
+        "gold_candidate": null,
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "correct_unresolved"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "correct_unresolved"
+          }
+        }
+      },
+      {
+        "event": "ES18-1",
+        "occurrence": "uncertain",
+        "offered_candidates": 93,
+        "gold_availability": "selected",
+        "gold_candidate": "P010",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      }
+    ],
+    "historical_result_sha256": "05297c2264db932220c4fb34ff004a99de90f779abb3865c3d29f53999487095",
+    "uncertain_events": [
+      {
+        "event": "ES18-1",
+        "rules": {
+          "baseline": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          },
+          "witnessed_origin": {
+            "approved_candidates": [],
+            "candidate_errors": 0,
+            "outcome": "missed_available"
+          }
+        }
+      }
+    ],
+    "changed_events": [
+      "ES01-1",
+      "ES09-1"
+    ]
+  }
+}
