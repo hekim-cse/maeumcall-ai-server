@@ -78,7 +78,13 @@ def observed_report(event: str, suffix: str, origin: str) -> bool:
     return suffix in {"", ".", "。"}
 
 
-def origin_nominal(quote: str, *, has_previous_clause: bool, kiwi: Kiwi) -> bool:
+def origin_nominal(
+    quote: str,
+    *,
+    has_previous_clause: bool,
+    kiwi: Kiwi,
+    extra_heads: frozenset[str] = frozenset(),
+) -> bool:
     if quote.startswith(PART_REFERENCE):
         if not has_previous_clause or not PART_POINT.search(quote):
             return False
@@ -93,7 +99,9 @@ def origin_nominal(quote: str, *, has_previous_clause: bool, kiwi: Kiwi) -> bool
             or (token.form == "등" and token.tag == "NNB" and previous.end == token.start)
             for previous, token in pairwise(tokens)
         )
-        and (quote.split()[-1] in ORIGIN_HEADS or PART_POINT.search(quote) is not None)
+        and (
+            quote.split()[-1] in ORIGIN_HEADS | extra_heads or PART_POINT.search(quote) is not None
+        )
     )
 
 

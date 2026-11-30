@@ -1,0 +1,358 @@
+{
+  "kind": "as_safety_witnessed_origin_reviewed_v1",
+  "provenance": "ai_authored_user_reviewed",
+  "review_notes": [
+    "WO01–WO12 발화·사건·발생 상태·후보 판단을 사용자가 채택함"
+  ],
+  "observation_location_candidates": [
+    "WO01-1",
+    "WO02-1",
+    "WO04-2",
+    "WO05-1",
+    "WO06-1",
+    "WO10-1"
+  ],
+  "destination_candidates": [
+    "WO09-2",
+    "WO10-2"
+  ],
+  "other_event_source_candidates": [
+    "WO11-2",
+    "WO12-1"
+  ],
+  "partial_span_candidates": [
+    "WO03-2"
+  ],
+  "uncertain_event_candidates": [
+    "WO06-1",
+    "WO06-2",
+    "WO08-1",
+    "WO08-2"
+  ],
+  "cases": [
+    {
+      "id": "WO01",
+      "utterance": "점검대 앞에서 살피다가 모니터 전원 연결부에서 연기가 올라오는 걸 봤어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 올라오는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO01-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "점검대 앞"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO01-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "모니터 전원 연결부"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "WO02",
+      "utterance": "점검대 앞에서 모니터 전원 연결부를 살피다가 연기가 올라오는 걸 봤어요. 연기가 어디서 시작됐는지는 모르겠어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 올라오는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO02-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "점검대 앞"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO02-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "모니터 전원 연결부"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "WO03",
+      "utterance": "캡슐 커피머신 누수로 접수하려고요. 오늘 그 옆에 놓아 둔 무선 스피커 충전 단자에서는 연기가 올라오는 걸 봤어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "연기가 올라오는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO03-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "무선 스피커 충전 단자"
+          },
+          "approve": true
+        },
+        {
+          "id": "WO03-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "충전 단자"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "WO04",
+      "utterance": "캡슐 커피머신 누수로 접수하려고요. 오늘 그 옆에 놓아 둔 무선 스피커 충전 단자를 확인하던 중, 싱크대 앞에서 연기가 올라오는 걸 봤어요. 어디서 난 건지는 모르겠어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "연기가 올라오는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO04-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "무선 스피커 충전 단자"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO04-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "싱크대 앞"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "WO05",
+      "utterance": "작업실 유리문 앞에서 휴대용 선풍기 모터에서 연기가 새어 나오는 걸 봤어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 새어 나오는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO05-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "작업실 유리문 앞"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO05-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "휴대용 선풍기 모터"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "WO06",
+      "utterance": "작업실 유리문 앞에서 휴대용 선풍기 모터에서 연기가 새어 나온 것처럼 보였는데, 빛 반사였는지 실제 연기였는지 모르겠어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 새어 나온 것처럼 보였는데"
+      },
+      "occurrence": "uncertain",
+      "candidates": [
+        {
+          "id": "WO06-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "작업실 유리문 앞"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO06-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "휴대용 선풍기 모터"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "WO07",
+      "utterance": "전열기가 자꾸 꺼져 수리를 맡기려고요. 뒷판 배기구에 검은 자국이 있고, 그 배기구에서 연기가 나오는 것도 봤어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "연기가 나오는 것도 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO07-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "뒷판 배기구"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO07-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "그 배기구"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "WO08",
+      "utterance": "전열기가 자꾸 꺼져 수리를 맡기려고요. 뒷판 배기구에 검은 자국이 있는데 원래 묻은 먼지인지 열로 생긴 흔적인지 모르겠어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "원래 묻은 먼지인지 열로 생긴 흔적인지 모르겠어요"
+      },
+      "occurrence": "uncertain",
+      "candidates": [
+        {
+          "id": "WO08-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "뒷판 배기구"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO08-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "뒷판"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "WO09",
+      "utterance": "통로에서 점검하던 중 제빙기 압축기 단자에서 연기가 올라와 진열장 안으로 퍼지는 걸 봤어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 올라와 진열장 안으로 퍼지는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO09-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "제빙기 압축기 단자"
+          },
+          "approve": true
+        },
+        {
+          "id": "WO09-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "진열장 안"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "WO10",
+      "utterance": "통로에서 점검하던 중 연기가 진열장 안으로 퍼지는 걸 봤어요. 처음 어디서 났는지는 모르겠어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 진열장 안으로 퍼지는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO10-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "통로"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO10-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "진열장 안"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "WO11",
+      "utterance": "책상 아래에 둔 멀티탭 단자에서 불꽃이 튀는 걸 봤어요. 별도로 벽걸이 시계 배터리함에서 연기가 올라오는 걸 봤어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO11-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "멀티탭 단자"
+          },
+          "approve": true
+        },
+        {
+          "id": "WO11-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "벽걸이 시계 배터리함"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "WO12",
+      "utterance": "책상 아래에 둔 멀티탭 단자에서 불꽃이 튀는 걸 봤어요. 별도로 벽걸이 시계 배터리함에서 연기가 올라오는 걸 봤어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "연기가 올라오는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "WO12-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "멀티탭 단자"
+          },
+          "approve": false
+        },
+        {
+          "id": "WO12-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "벽걸이 시계 배터리함"
+          },
+          "approve": true
+        }
+      ]
+    }
+  ]
+}
