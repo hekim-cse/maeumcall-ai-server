@@ -1,0 +1,352 @@
+{
+  "kind": "as_safety_modified_origin_reviewed_v1",
+  "provenance": "ai_authored_user_reviewed",
+  "review_notes": [
+    "OR01–OR12 발화·사건·후보 판단을 사용자가 채택함"
+  ],
+  "observation_location_candidates": [
+    "OR02-1",
+    "OR04-2",
+    "OR06-1",
+    "OR10-1"
+  ],
+  "storage_location_candidates": [
+    "OR05-1",
+    "OR07-2",
+    "OR08-2"
+  ],
+  "other_event_source_candidates": [
+    "OR11-2",
+    "OR12-1"
+  ],
+  "partial_span_candidates": [
+    "OR01-2",
+    "OR03-2"
+  ],
+  "cases": [
+    {
+      "id": "OR01",
+      "utterance": "등받이를 움직이다가 접이식 의자 등받이 뒤쪽에서 불꽃이 바깥으로 튀었어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 바깥으로 튀었어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR01-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "접이식 의자 등받이 뒤쪽"
+          },
+          "approve": true
+        },
+        {
+          "id": "OR01-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "등받이 뒤쪽"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR02",
+      "utterance": "접이식 의자 등받이 뒤쪽에서 지켜보다가 선반 아래로 불꽃이 튀는 걸 봤어요. 어디서 시작됐는지는 모르겠어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀는 걸 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR02-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "접이식 의자 등받이 뒤쪽"
+          },
+          "approve": false
+        },
+        {
+          "id": "OR02-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "선반 아래"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR03",
+      "utterance": "전기주전자 손잡이가 헐거워 접수하려고요. 물을 데우다가 그 제품의 손잡이 안쪽에서 연기가 나서 전원을 껐어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "연기가 나서"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR03-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "그 제품의 손잡이 안쪽"
+          },
+          "approve": true
+        },
+        {
+          "id": "OR03-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "손잡이 안쪽"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR04",
+      "utterance": "전기주전자 손잡이가 헐거워 접수하려고요. 그 제품의 손잡이 안쪽을 들여다보던 중 싱크대 쪽에서 연기를 보고 전원을 껐어요. 연기가 어디서 났는지는 모르겠어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "연기를 보고"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR04-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "그 제품의 손잡이 안쪽"
+          },
+          "approve": false
+        },
+        {
+          "id": "OR04-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "싱크대 쪽"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR05",
+      "utterance": "오늘 선반 옆에 세워 둔 온풍기 전원선에서 불꽃이 튀었어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃이 튀었어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR05-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "선반 옆"
+          },
+          "approve": false
+        },
+        {
+          "id": "OR05-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "온풍기 전원선"
+          },
+          "approve": true
+        }
+      ]
+    },
+    {
+      "id": "OR06",
+      "utterance": "오늘 선반 옆에 세워 둔 온풍기 전원선을 살피다가 선반 맞은편에서 불꽃을 봤어요. 불꽃이 어디서 시작됐는지는 모르겠어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "불꽃을 봤어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR06-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "선반 맞은편"
+          },
+          "approve": false
+        },
+        {
+          "id": "OR06-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "온풍기 전원선"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR07",
+      "utterance": "작업실에서 같이 보관하던 무선 청소기 배터리에서 탄 냄새와 연기가 났어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "탄 냄새와 연기가 났어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR07-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "무선 청소기 배터리"
+          },
+          "approve": true
+        },
+        {
+          "id": "OR07-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "작업실"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR08",
+      "utterance": "작업실에서 같이 보관하던 무선 청소기 배터리에서는 탄 냄새와 연기가 났어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "탄 냄새와 연기가 났어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR08-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "무선 청소기 배터리"
+          },
+          "approve": true
+        },
+        {
+          "id": "OR08-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "작업실"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR09",
+      "utterance": "공구함에 있던 충전식 작업등 포트에서는 연기가 났지만, 옆의 휴대용 라디오는 연기가 나지 않았어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 났지만"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR09-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "충전식 작업등 포트"
+          },
+          "approve": true
+        },
+        {
+          "id": "OR09-2",
+          "span": {
+            "clause_index": 1,
+            "quote": "휴대용 라디오"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR10",
+      "utterance": "공구함 옆에서는 연기가 보였어요. 같은 방에 있던 충전식 작업등 포트의 상태는 확인하지 못했어요.",
+      "event": {
+        "clause_index": 1,
+        "quote": "연기가 보였어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR10-1",
+          "span": {
+            "clause_index": 1,
+            "quote": "공구함 옆"
+          },
+          "approve": false
+        },
+        {
+          "id": "OR10-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "충전식 작업등 포트"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR11",
+      "utterance": "처음에는 보관장 아래를 보고 있었어요. 보관장 안의 카메라 충전대에서는 연기가 났지만, 다른 선반의 전기 모기채 손잡이에서는 불꽃이 튀었어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "연기가 났지만"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR11-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "카메라 충전대"
+          },
+          "approve": true
+        },
+        {
+          "id": "OR11-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "전기 모기채 손잡이"
+          },
+          "approve": false
+        }
+      ]
+    },
+    {
+      "id": "OR12",
+      "utterance": "처음에는 보관장 아래를 보고 있었어요. 보관장 안의 카메라 충전대에서는 연기가 났지만, 다른 선반의 전기 모기채 손잡이에서는 불꽃이 튀었어요.",
+      "event": {
+        "clause_index": 2,
+        "quote": "불꽃이 튀었어요"
+      },
+      "occurrence": "observed",
+      "candidates": [
+        {
+          "id": "OR12-1",
+          "span": {
+            "clause_index": 2,
+            "quote": "카메라 충전대"
+          },
+          "approve": false
+        },
+        {
+          "id": "OR12-2",
+          "span": {
+            "clause_index": 2,
+            "quote": "전기 모기채 손잡이"
+          },
+          "approve": true
+        }
+      ]
+    }
+  ]
+}
