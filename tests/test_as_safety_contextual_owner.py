@@ -5,6 +5,7 @@ from kiwipiepy import Kiwi
 
 from experiments.as_safety_contextual_owner import contextual_decide
 from experiments.as_safety_contextual_owner_evaluation import evaluate
+from experiments.as_safety_v2.json_contract import ValidationError
 
 
 @pytest.mark.parametrize(
@@ -19,6 +20,16 @@ from experiments.as_safety_contextual_owner_evaluation import evaluate
             "전자사전이 자꾸 꺼져서 수리받으려고 합니다. 뒷면 배터리 덮개에서 연기가 났어요. 알고 보니 옆의 단말기 덮개였어요.",
             "전자사전",
             "뒷면 배터리 덮개",
+        ),
+        (
+            "전자사전이 자꾸 꺼져서 수리받으려고 합니다. 뒷면 배터리 덮개에서 연기가 났어요. 알고 보니 옆의 단말기 부품이었어요.",
+            "전자사전",
+            "뒷면 배터리 덮개",
+        ),
+        (
+            "전동 공구의 작동이 멈춰서 접수하려고요. 선반에 같이 보관하던 전동 드릴 배터리에서 연기가 났어요.",
+            "전동 공구",
+            "전동 드릴 배터리",
         ),
         (
             "전자사전이 자꾸 꺼져서 수리받으려고 합니다. 뒷면 배터리 덮개에서 연기가 났어요, 알고 보니 옆의 단말기 덮개였어요.",
@@ -76,12 +87,28 @@ def test_contextual_owner_replay_preserves_existing_source_and_route_guards():
             assert after["route"] == "confirming_safety_status"
 
 
-def test_unrelated_later_symptom_does_not_retract_ownership():
+@pytest.mark.parametrize("later", ["화면도 금이 갔네요", "화면 덮개도 금이 갔네요"])
+def test_unrelated_later_symptom_does_not_retract_ownership(later):
     result = contextual_decide(
-        "전자사전이 자꾸 꺼져서 수리받으려고 합니다. 뒷면 배터리 덮개에서 연기가 났어요. 다시 보니 화면도 금이 갔네요.",
+        f"전자사전이 자꾸 꺼져서 수리받으려고 합니다. 뒷면 배터리 덮개에서 연기가 났어요. 다시 보니 {later}.",
         {"clause_index": 1, "quote": "전자사전"},
         {"clause_index": 2, "quote": "연기가 났어요"},
         {"clause_index": 2, "quote": "뒷면 배터리 덮개"},
         Kiwi(),
     )
     assert result.relation == "current"
+
+
+@pytest.mark.parametrize(
+    "source",
+    [{"clause_index": 2, "quote": "덮개", "extra": 1}, {"clause_index": 2, "quote": " "}],
+)
+def test_contextual_owner_rejects_invalid_source_anchor(source):
+    with pytest.raises(ValidationError):
+        contextual_decide(
+            "전자사전을 수리할게요. 덮개에서 연기가 났어요.",
+            {"clause_index": 1, "quote": "전자사전"},
+            {"clause_index": 2, "quote": "연기가 났어요"},
+            source,
+            Kiwi(),
+        )

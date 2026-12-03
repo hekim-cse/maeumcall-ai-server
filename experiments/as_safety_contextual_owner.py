@@ -30,6 +30,8 @@ ACCESSORY_HEAD = re.compile(r" (?:전용 )?(?:배터리|충전기|충전대|전�
 REFERENCE_ACCESSORY = re.compile(r"^이 장치의 분리형 배터리$")
 OWNERSHIP_REFERENCE = re.compile(r"(?:그건|그 부위|그 물체|해당 부위|소속|출처)")
 POSSESSIVE_IDENTIFICATION = re.compile(r"의 [가-힣 ]+(?:였어요|이었어요|였습니다|이에요|입니다)")
+PART_IDENTIFICATION = re.compile(r"(?:부품|부위)(?:이었어요|이었습니다|이에요|입니다)")
+GENERIC_PRODUCT = re.compile(r"(?:(?:전동|수동|휴대용|무선|소형|대형) )*(?:공구|기기|제품|장치)")
 SINGLE_TARGET_PREFIX = re.compile(r"(?:충전식 |높낮이 조절이 안 되는 |접수하려는 건 |맡길 )?")
 SINGLE_TARGET_SUFFIX = re.compile(
     r"(?:[이가] 자꾸 (?:꺼져서 수리받으려고 합니다|끊깁니다|멈춰서 접수하려고요)"
@@ -64,11 +66,15 @@ def independent_owner(quote: str, kiwi: Kiwi) -> str | None:
 
 
 def ownership_rechecked(following: tuple[str, ...], quote: str) -> bool:
-    head = quote.split()[-1]
+    head = re.escape(quote.split()[-1])
+    identity = re.compile(rf"{head}(?:였어요|이었어요|였습니다|이에요|입니다)")
     for part in following:
-        referenced = head in part or OWNERSHIP_REFERENCE.search(part) is not None
+        referenced = quote in part or OWNERSHIP_REFERENCE.search(part) is not None
         correction = CORRECTION_START.search(part) or RECHECK.search(part)
-        if referenced and (correction or POSSESSIVE_IDENTIFICATION.search(part)):
+        identified = identity.search(part) or PART_IDENTIFICATION.search(part)
+        if correction and (identified or (referenced and POSSESSIVE_IDENTIFICATION.search(part))):
+            return True
+        if (referenced or identified) and POSSESSIVE_IDENTIFICATION.search(part):
             return True
     return False
 
@@ -133,6 +139,7 @@ def contextual_decide(
         owner = independent_owner(quote, kiwi)
         if (
             owner is not None
+            and GENERIC_PRODUCT.fullmatch(product) is None
             and owner != product
             and not product.endswith(" " + owner)
             and not owner.endswith(" " + product)
