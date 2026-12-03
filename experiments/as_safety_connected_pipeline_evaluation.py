@@ -64,6 +64,7 @@ def evaluate():
     observed = [
         row for row in active if row["occurrence"] == "observed" and row["gold_source"] is not None
     ]
+    with_gold_source = [row for row in active if row["gold_source"] is not None]
     return {
         "scope": "exposed_es_conditional_given_reviewed_a_e_occurrence",
         "input_sha256": INPUT_SHA256,
@@ -74,9 +75,13 @@ def evaluate():
             "observed_relation_total": len(observed),
             "relation_exact": sum(row["relation_correct"] for row in active),
             "relation_total": len(active),
-            "oracle_source_relation_exact": sum(
+            "oracle_relation_exact_including_unresolved": sum(
                 row["oracle_source_relation"] == row["gold_relation"] for row in active
             ),
+            "oracle_gold_source_provided_exact": sum(
+                row["oracle_source_relation"] == row["gold_relation"] for row in with_gold_source
+            ),
+            "oracle_gold_source_provided_total": len(with_gold_source),
             "route_exact": sum(row["route_correct"] for row in cases),
             "route_total": len(cases),
             "immediate_route_missed": sum(

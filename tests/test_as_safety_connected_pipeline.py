@@ -38,6 +38,9 @@ def test_es_connection_preserves_source_decisions_and_uncertain_fallback():
     result = evaluate()
     assert result["summary"]["source_exact_observed"] == 17
     assert result["summary"]["candidate_or_relation_errors"] == 0
+    assert result["summary"]["oracle_gold_source_provided_exact"] == 1
+    assert result["summary"]["oracle_gold_source_provided_total"] == 18
+    assert result["summary"]["oracle_relation_exact_including_unresolved"] == 2
     by_event = {item["event"]: item for item in result["events"]}
     assert by_event["ES18-1"]["selected_source"] is None
     assert by_event["ES18-1"]["route"] == "confirming_safety_status"
