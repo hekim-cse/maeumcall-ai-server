@@ -28,6 +28,8 @@ INDEPENDENT_HEAD = re.compile(
 )
 ACCESSORY_HEAD = re.compile(r" (?:전용 )?(?:배터리|충전기|충전대|전원선|케이스)$")
 REFERENCE_ACCESSORY = re.compile(r"^이 장치의 분리형 배터리$")
+OWNERSHIP_REFERENCE = re.compile(r"(?:그건|그 부위|그 물체|해당 부위|소속|출처)")
+POSSESSIVE_IDENTIFICATION = re.compile(r"의 [가-힣 ]+(?:였어요|이었어요|였습니다|이에요|입니다)")
 SINGLE_TARGET_PREFIX = re.compile(r"(?:충전식 |높낮이 조절이 안 되는 |접수하려는 건 |맡길 )?")
 SINGLE_TARGET_SUFFIX = re.compile(
     r"(?:[이가] 자꾸 (?:꺼져서 수리받으려고 합니다|끊깁니다|멈춰서 접수하려고요)"
@@ -61,6 +63,16 @@ def independent_owner(quote: str, kiwi: Kiwi) -> str | None:
     return None
 
 
+def ownership_rechecked(following: tuple[str, ...], quote: str) -> bool:
+    head = quote.split()[-1]
+    for part in following:
+        referenced = head in part or OWNERSHIP_REFERENCE.search(part) is not None
+        correction = CORRECTION_START.search(part) or RECHECK.search(part)
+        if referenced and (correction or POSSESSIVE_IDENTIFICATION.search(part)):
+            return True
+    return False
+
+
 def contextual_decide(
     message: str, target: dict, event: dict, source: dict, kiwi: Kiwi
 ) -> RelationDecision:
@@ -79,7 +91,7 @@ def contextual_decide(
     if OWNER_UNCLEAR.search(message):
         return RelationDecision("unknown", "contextual_owner_uncertain", clause)
     following = (clause[b["end"] :], *clauses[b["clause_index"] :])
-    if any(CORRECTION_START.search(part) or RECHECK.search(part) for part in following):
+    if ownership_rechecked(following, quote):
         return RelationDecision("unknown", "contextual_owner_rechecked", clause)
     if CHAIR_PART.fullmatch(quote) and product.endswith(("의자", "리클라이너")):
         if operation := CHAIR_ACTOR.search(local):

@@ -26,6 +26,11 @@ from experiments.as_safety_contextual_owner_evaluation import evaluate
             "뒷면 배터리 덮개",
         ),
         (
+            "전자사전이 자꾸 꺼져서 수리받으려고 합니다. 뒷면 배터리 덮개에서 연기가 났어요, 그건 옆의 단말기의 덮개였어요.",
+            "전자사전",
+            "뒷면 배터리 덮개",
+        ),
+        (
             "전동 안마 의자를 맡기려고 합니다. 옆에 둔 의자를 움직일 때 등받이 뒤에서 연기가 났어요.",
             "전동 안마 의자",
             "등받이 뒤",
@@ -69,3 +74,14 @@ def test_contextual_owner_replay_preserves_existing_source_and_route_guards():
         if after["event"] in {"ES14-1", "ES18-1"}:
             assert after["relation"] == "unknown"
             assert after["route"] == "confirming_safety_status"
+
+
+def test_unrelated_later_symptom_does_not_retract_ownership():
+    result = contextual_decide(
+        "전자사전이 자꾸 꺼져서 수리받으려고 합니다. 뒷면 배터리 덮개에서 연기가 났어요. 다시 보니 화면도 금이 갔네요.",
+        {"clause_index": 1, "quote": "전자사전"},
+        {"clause_index": 2, "quote": "연기가 났어요"},
+        {"clause_index": 2, "quote": "뒷면 배터리 덮개"},
+        Kiwi(),
+    )
+    assert result.relation == "current"
