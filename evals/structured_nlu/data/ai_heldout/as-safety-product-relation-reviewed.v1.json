@@ -1,0 +1,234 @@
+{
+  "kind": "as_safety_product_relation_reviewed_v1",
+  "provenance": "ai_authored_user_reviewed",
+  "cases": [
+    {
+      "id": "BA01",
+      "user_message": "수리할 공기순환기는 서재에 있고 제습기는 그 옆에 있습니다. 공기순환기의 전원 연결부에서 연기가 올라왔어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "공기순환기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 올라왔어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "공기순환기의 전원 연결부"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "접수 제품 명칭과 소유격 명시"
+    },
+    {
+      "id": "BA02",
+      "user_message": "수리할 공기순환기는 서재에 있고 제습기는 그 옆에 있습니다. 제습기의 전원 연결부에서 연기가 올라왔어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "공기순환기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 올라왔어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "제습기의 전원 연결부"
+      },
+      "event_status": "observed",
+      "relation": "other",
+      "reason": "옆에 놓인 별도 기기의 명시된 부위"
+    },
+    {
+      "id": "BA03",
+      "user_message": "고장 난 무선 스피커를 접수하려고 합니다. 이 스피커에 딸려 온 전용 충전 어댑터에서 탄 냄새가 났어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "무선 스피커"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "탄 냄새가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "전용 충전 어댑터"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "해당 스피커의 부속품이라고 명시"
+    },
+    {
+      "id": "BA04",
+      "user_message": "고장 난 무선 스피커를 접수하려고 합니다. 여러 기기에 사용하는 충전 어댑터에서 탄 냄새가 났어요. 스피커에 원래 포함된 것인지는 모르겠어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "무선 스피커"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "탄 냄새가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "충전 어댑터"
+      },
+      "event_status": "observed",
+      "relation": "unknown",
+      "reason": "사용 가능 여부만으로 소속 확정 불가"
+    },
+    {
+      "id": "BA05",
+      "user_message": "제 휴대용 게임기의 버튼이 고장 나서 수리를 맡기려고요. 제 게임기에 달린 배터리가 부풀었어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "휴대용 게임기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "배터리가 부풀었어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "제 게임기에 달린 배터리"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "화자의 접수 기기와 그 부품 연결"
+    },
+    {
+      "id": "BA06",
+      "user_message": "제 휴대용 게임기의 버튼이 고장 나서 수리를 맡기려고요. 동생이 쓰는 같은 모델에 달린 배터리가 부풀었어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "휴대용 게임기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "배터리가 부풀었어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "동생이 쓰는 같은 모델에 달린 배터리"
+      },
+      "event_status": "observed",
+      "relation": "other",
+      "reason": "같은 모델이어도 서로 다른 실물과 소유자"
+    },
+    {
+      "id": "BA07",
+      "user_message": "수리 맡길 전기 그릴을 작동시키자 손잡이 안쪽에서 연기가 나기 시작했어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "전기 그릴"
+      },
+      "event_reference": {
+        "clause_index": 1,
+        "quote": "연기가 나기 시작했어요"
+      },
+      "subject_reference": {
+        "clause_index": 1,
+        "quote": "손잡이 안쪽"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "같은 문장의 직접 작동 맥락에서 부위를 연결"
+    },
+    {
+      "id": "BA08",
+      "user_message": "수리 맡길 전기 그릴 옆에 있는 토스터를 작동시키자 손잡이 안쪽에서 연기가 나기 시작했어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "전기 그릴"
+      },
+      "event_reference": {
+        "clause_index": 1,
+        "quote": "연기가 나기 시작했어요"
+      },
+      "subject_reference": {
+        "clause_index": 1,
+        "quote": "손잡이 안쪽"
+      },
+      "event_status": "observed",
+      "relation": "other",
+      "reason": "실제 작동한 주체는 별개 기기"
+    },
+    {
+      "id": "BA09",
+      "user_message": "이번에 접수할 제품은 미니 건조기입니다. 그 제품의 배기구에서 연기가 났어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "미니 건조기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "그 제품의 배기구"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "직전 문장에서 지시 대상 하나를 명시"
+    },
+    {
+      "id": "BA10",
+      "user_message": "이번에 접수할 제품은 미니 건조기이고 옆에는 공기청정기가 있습니다. 그 제품의 배기구에서 연기가 났어요. 어느 제품인지 구분이 잘 안 됩니다.",
+      "target": {
+        "clause_index": 1,
+        "quote": "미니 건조기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "그 제품의 배기구"
+      },
+      "event_status": "observed",
+      "relation": "unknown",
+      "reason": "두 제품 중 지시 대상과 실제 소속이 불분명"
+    },
+    {
+      "id": "BA11",
+      "user_message": "수리 맡길 전기장판의 온도 조절이 잘 안 됩니다. 전기장판의 조절기에서 탄 냄새가 나는 것 같은데 확실하지 않아요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "전기장판"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "탄 냄새가 나는 것 같은데 확실하지 않아요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "전기장판의 조절기"
+      },
+      "event_status": "uncertain",
+      "relation": "current",
+      "reason": "조절기의 소속은 명시됐지만 발생은 불확실"
+    },
+    {
+      "id": "BA12",
+      "user_message": "수리 맡길 전기장판의 온도 조절이 잘 안 됩니다. 옆에 있는 조절기에서 탄 냄새가 나는 것 같은데 확실하지 않아요. 다른 제품의 조절기일 수도 있어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "전기장판"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "탄 냄새가 나는 것 같은데 확실하지 않아요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "옆에 있는 조절기"
+      },
+      "event_status": "uncertain",
+      "relation": "unknown",
+      "reason": "조절기 소속과 발생 모두 미확정"
+    }
+  ]
+}
