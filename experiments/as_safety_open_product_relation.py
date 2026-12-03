@@ -48,7 +48,9 @@ def distinct_named_device(text: str, kiwi: Kiwi) -> bool:
     # A device-shaped nominal is accepted only with independent placement evidence.
     # Generic power/charging components are not independent devices by name alone.
     first = text.split("의 ", 1)[0]
-    if first.endswith(("충전기", "어댑터", "모듈", "패드", "배터리")):
+    words = first.split()
+    components = {"전동기", "발동기", "변압기", "충전기", "어댑터", "모듈", "패드", "배터리"}
+    if len(words) < 2 or any(word in components for word in words):
         return False
     return nominal(first, kiwi) and (
         any(word.endswith(("기", "터")) and not word.endswith("배터리") for word in first.split())
@@ -93,7 +95,7 @@ def open_decide(
             return RelationDecision("current", "explicit_attachment", prefix)
     if head != product and quote.startswith((head + "의 ", head + " ")):
         remainder = quote[len(head) :].lstrip("의 ")
-        if earlier.count(head) == 1 and part_phrase(remainder, kiwi):
+        if (earlier + " " + prefix).count(head) == 1 and part_phrase(remainder, kiwi):
             return RelationDecision("current", "unique_short_name", quote)
     if part_phrase(quote, kiwi):
         if operation := ACTOR.search(local_prefix):
