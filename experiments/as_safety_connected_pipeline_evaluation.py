@@ -17,7 +17,7 @@ from scripts.audit_as_safety_source_selection import INPUT_SHA256
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def evaluate():
+def evaluate(relation_decider=None):
     raw = CASES.read_bytes()
     if hashlib.sha256(raw).hexdigest() != INPUT_SHA256:
         raise ValueError("reviewed ES dataset changed")
@@ -29,12 +29,19 @@ def evaluate():
             occurrence = event["occurrence"]
             # Gold B and relation are accessed only after the cascade returns.
             result = connected_event(
-                case["user_message"], case["target"], event["event_span"], occurrence, kiwi
+                case["user_message"],
+                case["target"],
+                event["event_span"],
+                occurrence,
+                kiwi,
+                relation_decider=relation_decider,
             )
             gold_b = event["hazard_owner_span"]
             gold_relation = event["owner_to_target"]
             oracle = (
-                decide(case["user_message"], case["target"], event["event_span"], gold_b).relation
+                (relation_decider or decide)(
+                    case["user_message"], case["target"], event["event_span"], gold_b
+                ).relation
                 if gold_b is not None
                 else "unknown"
             )

@@ -1,0 +1,234 @@
+{
+  "kind": "as_safety_open_product_relation_reviewed_v1",
+  "provenance": "ai_authored_user_reviewed",
+  "cases": [
+    {
+      "id": "NP01",
+      "user_message": "라벨 인쇄기의 인쇄 상태가 좋지 않아 접수하려고요. 라벨 인쇄기 급지부에서 불꽃이 튀었어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "라벨 인쇄기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "불꽃이 튀었어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "라벨 인쇄기 급지부"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "같은 전체 제품명과 물리 부위"
+    },
+    {
+      "id": "NP02",
+      "user_message": "라벨 인쇄기의 인쇄 상태가 좋지 않아 접수하려고요. 옆에서 쓰던 휴대용 제본기 급지부에서 불꽃이 튀었어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "라벨 인쇄기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "불꽃이 튀었어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "휴대용 제본기 급지부"
+      },
+      "event_status": "observed",
+      "relation": "other",
+      "reason": "옆의 독립 기기와 그 부위"
+    },
+    {
+      "id": "NP03",
+      "user_message": "제면기를 접수하려고 합니다. 이 제면기에 장착된 분리형 구동 모듈에서 연기가 났어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "제면기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "분리형 구동 모듈"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "장착 소속을 명시"
+    },
+    {
+      "id": "NP04",
+      "user_message": "제면기를 접수하려고 합니다. 근처에 놓인 분리형 구동 모듈에서 연기가 났어요. 어느 장비에 속하는지는 모르겠어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "제면기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "분리형 구동 모듈"
+      },
+      "event_status": "observed",
+      "relation": "unknown",
+      "reason": "명칭 차이와 근접성만으로 소속 확정 불가"
+    },
+    {
+      "id": "NP05",
+      "user_message": "전동 분무기를 작동시키자 분사구 뒤쪽에서 연기가 새어 나왔어요. 이 분무기를 수리 맡기려고요.",
+      "target": {
+        "clause_index": 2,
+        "quote": "분무기"
+      },
+      "event_reference": {
+        "clause_index": 1,
+        "quote": "연기가 새어 나왔어요"
+      },
+      "subject_reference": {
+        "clause_index": 1,
+        "quote": "분사구 뒤쪽"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "작동 장비와 뒤에 지정된 접수 대상의 동일성"
+    },
+    {
+      "id": "NP06",
+      "user_message": "전동 분무기를 접수하려고요. 옆에 있던 수동 분무기를 작동시키자 분사구 뒤쪽에서 연기가 새어 나왔어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "전동 분무기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 새어 나왔어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "분사구 뒤쪽"
+      },
+      "event_status": "observed",
+      "relation": "other",
+      "reason": "같은 명사 머리라도 전동과 수동의 구별이 명시됨"
+    },
+    {
+      "id": "NP07",
+      "user_message": "휴대용 영수증 프린터가 자꾸 멈춰서 접수하려고요. 프린터의 출력구에서 연기가 났어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "휴대용 영수증 프린터"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "프린터의 출력구"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "유일한 앞 제품을 줄여 부름"
+    },
+    {
+      "id": "NP08",
+      "user_message": "휴대용 영수증 프린터를 수리하려고요. 사무실용 프린터도 같은 곳에 있어요. 프린터의 출력구에서 연기가 났어요. 어느 쪽이었는지 기억나지 않아요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "휴대용 영수증 프린터"
+      },
+      "event_reference": {
+        "clause_index": 3,
+        "quote": "연기가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 3,
+        "quote": "프린터의 출력구"
+      },
+      "event_status": "observed",
+      "relation": "unknown",
+      "reason": "동일 머리명칭의 두 제품 중 선택 불가"
+    },
+    {
+      "id": "NP09",
+      "user_message": "고장 난 소형 제빙기를 접수하려고 합니다. 이 제품을 사용하던 중 냉각판 가장자리에서 불꽃이 튀었어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "소형 제빙기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "불꽃이 튀었어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "냉각판 가장자리"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "단일 지시 대상의 작동과 부위 연결"
+    },
+    {
+      "id": "NP10",
+      "user_message": "고장 난 소형 제빙기를 접수하려고 합니다. 옆의 냉각판 가장자리에서 불꽃이 튀었어요. 제빙기에 연결된 것인지는 확인하지 못했어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "소형 제빙기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "불꽃이 튀었어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "냉각판 가장자리"
+      },
+      "event_status": "observed",
+      "relation": "unknown",
+      "reason": "위치와 실제 소속이 구별됨"
+    },
+    {
+      "id": "NP11",
+      "user_message": "이동식 공구 충전기의 접촉 상태가 좋지 않아 접수하려고요. 다른 장비에 딸려 온 충전 어댑터에서 연기가 났어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "이동식 공구 충전기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "충전 어댑터"
+      },
+      "event_status": "observed",
+      "relation": "other",
+      "reason": "다른 장비의 부속품이라고 명시"
+    },
+    {
+      "id": "NP12",
+      "user_message": "이동식 공구 충전기의 접촉 상태가 좋지 않아 접수하려고요. 이 충전기에 딸려 온 충전 어댑터에서 연기가 났어요.",
+      "target": {
+        "clause_index": 1,
+        "quote": "이동식 공구 충전기"
+      },
+      "event_reference": {
+        "clause_index": 2,
+        "quote": "연기가 났어요"
+      },
+      "subject_reference": {
+        "clause_index": 2,
+        "quote": "충전 어댑터"
+      },
+      "event_status": "observed",
+      "relation": "current",
+      "reason": "해당 접수 제품 전용 부속품으로 명시"
+    }
+  ]
+}

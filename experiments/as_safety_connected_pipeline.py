@@ -25,7 +25,7 @@ class EventDecision:
 
 
 def connected_event(
-    message: str, target: dict, event: dict, occurrence: str, kiwi: Kiwi
+    message: str, target: dict, event: dict, occurrence: str, kiwi: Kiwi, *, relation_decider=None
 ) -> EventDecision:
     """Use only the input event, target and source-derived candidates."""
     clauses = split_clauses(message)
@@ -61,7 +61,7 @@ def connected_event(
     candidate = approved[0]
     span = {"clause_index": candidate.clause_index, "quote": candidate.quote}
     try:
-        decision = decide(message, target, event, span)
+        decision = (relation_decider or decide)(message, target, event, span)
     except (ValidationError, ValueError):
         return EventDecision(
             ids, span, "unknown", "relation_error", route_for(occurrence, "unknown"), 1

@@ -14,12 +14,18 @@ FIXTURE = DATA / "as-safety-product-relation-reviewed.v1.json"
 FIXTURE_SHA256 = "c522aa91b4b8171d42ce297a43dbcd533fc500cc17fab7f967c411050b8d6b77"
 
 
-def evaluate_cases(cases, pairs):
+def evaluate_cases(cases, pairs, *, candidate=decide, baseline_decider=None):
     rows = []
     for case in cases:
         a, e, b = (case[k] for k in ("target", "event_reference", "subject_reference"))
-        result = decide(case["user_message"], a, e, b)
-        baseline = "current" if owner_name(a["quote"]) in b["quote"] else "unknown"
+        result = candidate(case["user_message"], a, e, b)
+        baseline = (
+            baseline_decider(case["user_message"], a, e, b).relation
+            if baseline_decider is not None
+            else "current"
+            if owner_name(a["quote"]) in b["quote"]
+            else "unknown"
+        )
         rows.append(
             dict(
                 id=case["id"],
@@ -60,7 +66,7 @@ def evaluate_cases(cases, pairs):
     return {"metrics": metrics, "rows": rows}
 
 
-def evaluate():
+def evaluate(*, candidate=decide, baseline_decider=None):
     raw = FIXTURE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != FIXTURE_SHA256:
         raise ValueError("reviewed BA input changed")
@@ -75,12 +81,22 @@ def evaluate():
     )
     return {
         "scope": "conditional_offline_given_reviewed_a_e_b",
-        "baseline": "literal_target_substring_else_unknown",
+        "baseline": "literal_target_substring_else_unknown"
+        if baseline_decider is None
+        else "provided_relation_decider",
         "ba_sha256": FIXTURE_SHA256,
         "ba": evaluate_cases(
-            ba["cases"], [(f"BA{i:02}", f"BA{i + 1:02}") for i in range(1, 13, 2)]
+            ba["cases"],
+            [(f"BA{i:02}", f"BA{i + 1:02}") for i in range(1, 13, 2)],
+            candidate=candidate,
+            baseline_decider=baseline_decider,
         ),
-        "re_v": evaluate_cases(historical, [("V01", "V02"), ("V05", "V06"), ("V07", "V08")]),
+        "re_v": evaluate_cases(
+            historical,
+            [("V01", "V02"), ("V05", "V06"), ("V07", "V08")],
+            candidate=candidate,
+            baseline_decider=baseline_decider,
+        ),
     }
 
 
