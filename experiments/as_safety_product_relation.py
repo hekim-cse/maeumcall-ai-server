@@ -35,7 +35,7 @@ DEVICE_NAMES = frozenset(
     }
 )
 BARE_PARTS = {"바닥 틈", "손잡이", "뒤쪽", "표면", "내부", "본체", "바닥", "손잡이 안쪽"}
-OTHER_HOLDER = re.compile(r"(?:친구|동생|가족|지인)(?:의 |(?:가|이) 쓰는 )")
+OTHER_HOLDER = re.compile(r"(?P<holder>친구|동생|가족|지인)(?:의 |(?:가|이) 쓰는 )")
 AMBIGUOUS_ADJACENCY = re.compile(r"(?:^| )(?:옆|근처|주변)(?:에|의|에서)? ")
 REFERENCE = re.compile(r"^그 제품의 ")
 OPERATION = re.compile(r"(?P<device>[가-힣]+)(?:을|를) 작동시키자")
@@ -55,7 +55,9 @@ def names(text: str) -> set[str]:
     return {
         name
         for name in DEVICE_NAMES
-        if re.search(rf"(?<![가-힣]){re.escape(name)}(?:[이가은는의을를에]|\s|$|[.,])", text)
+        if re.search(
+            rf"(?<![가-힣]){re.escape(name)}(?:[이가은는의을를에와과랑]|이랑|\s|$|[.,])", text
+        )
     }
 
 
@@ -83,8 +85,20 @@ def decide(user_message: str, target: dict, event: dict, source: dict) -> Relati
     context = " ".join(clauses)
     if AFFILIATION_UNKNOWN.search(context):
         return RelationDecision("unknown", "explicit_affiliation_uncertainty", context)
-    if OTHER_HOLDER.match(source_quote) and ("같은 모델" in source_quote or names(source_quote)):
-        return RelationDecision("other", "distinct_holder", source_quote)
+    if (holder := OTHER_HOLDER.match(source_quote)) and (
+        "같은 모델" in source_quote or names(source_quote)
+    ):
+        owner_context = target_clause[: a["end"]]
+        target_holder = OTHER_HOLDER.search(owner_context)
+        if target_holder is not None:
+            if target_holder["holder"] != holder["holder"]:
+                return RelationDecision("other", "distinct_holder", source_quote)
+            if names(source_quote) == names(target_name) and names(target_name):
+                return RelationDecision("current", "matching_named_holder", source_quote)
+            return RelationDecision("unknown", "ambiguous_holder_context", source_quote)
+        if re.search(r"(?:^| )(?:제|내) ", owner_context):
+            return RelationDecision("other", "distinct_holder", source_quote)
+        return RelationDecision("unknown", "ambiguous_holder_context", source_quote)
     if any(OTHER_HOLDER.search(part) for part in (prefix, target_clause)):
         return RelationDecision("unknown", "ambiguous_holder_context", source_clause)
     source_names = names(source_quote)
@@ -109,7 +123,11 @@ def decide(user_message: str, target: dict, event: dict, source: dict) -> Relati
     if accessory := ACCESSORY.match(prefix):
         if same_name(accessory["device"], target_name):
             return RelationDecision("current", "explicit_accessory", prefix)
-    if source_quote in BARE_PARTS and (operation := OPERATION.search(prefix)):
+    operations = list(OPERATION.finditer(prefix)) if source_quote in BARE_PARTS else []
+    if operations:
+        operation = operations[-1]
+        if prefix[operation.end() :].strip():
+            return RelationDecision("unknown", "ambiguous_operation_context", prefix)
         relation = "current" if same_name(operation["device"], target_name) else "other"
         if relation == "current" or operation["device"] in DEVICE_NAMES:
             return RelationDecision(relation, "operated_product", operation[0])
