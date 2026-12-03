@@ -100,14 +100,25 @@ def open_decide(
     if part_phrase(quote, kiwi):
         if operation := ACTOR.search(local_prefix):
             actor = strip_actor(operation["actor"]).removeprefix("이 ")
-            if actor == "제품" and earlier.count(product) == 1:
+            # A generic demonstrative needs an immediately preceding,
+            # unambiguous registration statement.
+            registration = (
+                rf"(?:고장 난 )?{re.escape(product)}(?:을|를) 접수하려고 (?:합니다|해요)[.。]?"
+            )
+            if (
+                actor == "제품"
+                and a["clause_index"] == b["clause_index"] - 1
+                and re.fullmatch(registration, clauses[a["clause_index"] - 1])
+            ):
                 return RelationDecision("current", "explicit_operated_reference", prefix)
             if matches_name(actor, product):
-                return RelationDecision("current", "explicit_operated_product", prefix)
+                if actor == product or (earlier + " " + prefix).count(actor) == 2:
+                    return RelationDecision("current", "explicit_operated_product", prefix)
+                return RelationDecision("unknown", "ambiguous_operation_reference", prefix)
             if (
                 " 이 " in actor
                 and matches_name(actor.rsplit(" 이 ", 1)[-1], product)
-                and earlier.count(head) == 1
+                and (earlier + " " + prefix).count(head) == 2
             ):
                 return RelationDecision("current", "explicit_operated_reference", prefix)
             if (
@@ -116,7 +127,7 @@ def open_decide(
                 and clauses[a["clause_index"] - 1].startswith("이 " + product)
             ):
                 return RelationDecision("current", "later_explicit_reference", prefix)
-            if "옆에 있던 " in prefix and nominal(actor, kiwi):
+            if "옆에 있던 " in local_prefix and nominal(actor, kiwi):
                 return RelationDecision("other", "explicit_distinct_operation", prefix)
     if PLACEMENT.search(local_prefix) and distinct_named_device(quote, kiwi):
         return RelationDecision("other", "independent_placed_device", clause)
