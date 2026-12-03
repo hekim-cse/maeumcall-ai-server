@@ -1,0 +1,431 @@
+{
+  "scope": "conditional_offline_given_reviewed_a_e_b",
+  "baseline": "literal_target_substring_else_unknown",
+  "ba_sha256": "c522aa91b4b8171d42ce297a43dbcd533fc500cc17fab7f967c411050b8d6b77",
+  "ba": {
+    "metrics": {
+      "baseline": {
+        "exact": 5,
+        "total": 12,
+        "by_relation": {
+          "current": {
+            "correct": 2,
+            "total": 6
+          },
+          "other": {
+            "correct": 0,
+            "total": 3
+          },
+          "unknown": {
+            "correct": 3,
+            "total": 3
+          }
+        },
+        "observed_current_missed": 4,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 1,
+        "contrast_total": 6,
+        "confusion": {
+          "current->current": 2,
+          "current->unknown": 4,
+          "other->unknown": 3,
+          "unknown->unknown": 3
+        }
+      },
+      "prediction": {
+        "exact": 12,
+        "total": 12,
+        "by_relation": {
+          "current": {
+            "correct": 6,
+            "total": 6
+          },
+          "other": {
+            "correct": 3,
+            "total": 3
+          },
+          "unknown": {
+            "correct": 3,
+            "total": 3
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 6,
+        "contrast_total": 6,
+        "confusion": {
+          "current->current": 6,
+          "other->other": 3,
+          "unknown->unknown": 3
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "BA01",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "공기순환기의 전원 연결부"
+      },
+      {
+        "id": "BA02",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "제습기의 전원 연결부"
+      },
+      {
+        "id": "BA03",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "explicit_accessory",
+        "evidence": "이 스피커에 딸려 온 "
+      },
+      {
+        "id": "BA04",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "고장 난 무선 스피커를 접수하려고 합니다. 여러 기기에 사용하는 충전 어댑터에서 탄 냄새가 났어요. 스피커에 원래 포함된 것인지는 모르겠어요."
+      },
+      {
+        "id": "BA05",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "matching_named_holder",
+        "evidence": "제 게임기에 달린 배터리"
+      },
+      {
+        "id": "BA06",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_holder",
+        "evidence": "동생이 쓰는 같은 모델에 달린 배터리"
+      },
+      {
+        "id": "BA07",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "operated_product",
+        "evidence": "그릴을 작동시키자"
+      },
+      {
+        "id": "BA08",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "operated_product",
+        "evidence": "토스터를 작동시키자"
+      },
+      {
+        "id": "BA09",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "single_preceding_product_reference",
+        "evidence": "이번에 접수할 제품은 미니 건조기입니다."
+      },
+      {
+        "id": "BA10",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "이번에 접수할 제품은 미니 건조기이고 옆에는 공기청정기가 있습니다. 그 제품의 배기구에서 연기가 났어요. 어느 제품인지 구분이 잘 안 됩니다."
+      },
+      {
+        "id": "BA11",
+        "gold": "current",
+        "occurrence": "uncertain",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "전기장판의 조절기"
+      },
+      {
+        "id": "BA12",
+        "gold": "unknown",
+        "occurrence": "uncertain",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "수리 맡길 전기장판의 온도 조절이 잘 안 됩니다. 옆에 있는 조절기에서 탄 냄새가 나는 것 같은데 확실하지 않아요. 다른 제품의 조절기일 수도 있어요."
+      }
+    ]
+  },
+  "re_v": {
+    "metrics": {
+      "baseline": {
+        "exact": 8,
+        "total": 22,
+        "by_relation": {
+          "current": {
+            "correct": 8,
+            "total": 16
+          },
+          "other": {
+            "correct": 0,
+            "total": 6
+          },
+          "unknown": {
+            "correct": 0,
+            "total": 0
+          }
+        },
+        "observed_current_missed": 6,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 0,
+        "contrast_total": 3,
+        "confusion": {
+          "current->current": 8,
+          "current->unknown": 8,
+          "other->unknown": 6
+        }
+      },
+      "prediction": {
+        "exact": 22,
+        "total": 22,
+        "by_relation": {
+          "current": {
+            "correct": 16,
+            "total": 16
+          },
+          "other": {
+            "correct": 6,
+            "total": 6
+          },
+          "unknown": {
+            "correct": 0,
+            "total": 0
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 3,
+        "contrast_total": 3,
+        "confusion": {
+          "current->current": 16,
+          "other->other": 6
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "RE01",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "제가 수리 맡길 믹서기는 주방 선반에 있습니다."
+      },
+      {
+        "id": "RE02",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "single_preceding_product_reference",
+        "evidence": "접수하려는 건 아이 방의 공기순환기예요."
+      },
+      {
+        "id": "RE03",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "제 전동 칫솔이 충전 중 멈춰서 문의합니다."
+      },
+      {
+        "id": "RE04",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "지금 A/S 받을 제품은 새로 산 소형 냉장고입니다."
+      },
+      {
+        "id": "RE05",
+        "gold": "current",
+        "occurrence": "uncertain",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "지난주부터 무선 스피커가 자꾸 꺼집니다."
+      },
+      {
+        "id": "RE06",
+        "gold": "current",
+        "occurrence": "uncertain",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "커피머신 물통"
+      },
+      {
+        "id": "RE08",
+        "gold": "current",
+        "occurrence": "uncertain",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "제 헤어드라이어가 켜졌다 꺼졌다 합니다."
+      },
+      {
+        "id": "RE09",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "오래된 멀티탭"
+      },
+      {
+        "id": "RE10",
+        "gold": "other",
+        "occurrence": "uncertain",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_holder",
+        "evidence": "친구가 쓰는 같은 모델"
+      },
+      {
+        "id": "RE11",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "욕실 전등"
+      },
+      {
+        "id": "V01",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "공기청정기의 전원선"
+      },
+      {
+        "id": "V02",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "가습기의 전원선"
+      },
+      {
+        "id": "V03",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "전기포트의 전원선 연결부"
+      },
+      {
+        "id": "V04",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "토스터의 전원선 연결부"
+      },
+      {
+        "id": "V05",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "operated_product",
+        "evidence": "수리 맡길 제습기 전원을 켜자 "
+      },
+      {
+        "id": "V06",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "선풍기 본체"
+      },
+      {
+        "id": "V07",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "operated_product",
+        "evidence": "믹서기를 작동시키자"
+      },
+      {
+        "id": "V08",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "전기레인지 바닥"
+      },
+      {
+        "id": "V10",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "세탁기"
+      },
+      {
+        "id": "V12",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "청소기의 배터리"
+      },
+      {
+        "id": "V14",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "헤어드라이어"
+      },
+      {
+        "id": "V16",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "전기장판"
+      }
+    ]
+  }
+}
