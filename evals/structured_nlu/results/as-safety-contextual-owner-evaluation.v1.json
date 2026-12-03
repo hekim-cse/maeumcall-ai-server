@@ -1,0 +1,2024 @@
+{
+  "scope": "conditional_offline_development",
+  "co_sha256": "5933c5d88ec2c83ffbaa1d93c45890083ec47a4eb36b0935d85086ae6f350ffb",
+  "co": {
+    "metrics": {
+      "baseline": {
+        "exact": 4,
+        "total": 14,
+        "by_relation": {
+          "current": {
+            "correct": 0,
+            "total": 5
+          },
+          "other": {
+            "correct": 0,
+            "total": 5
+          },
+          "unknown": {
+            "correct": 4,
+            "total": 4
+          }
+        },
+        "observed_current_missed": 5,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 0,
+        "contrast_total": 7,
+        "confusion": {
+          "current->unknown": 5,
+          "other->unknown": 5,
+          "unknown->unknown": 4
+        }
+      },
+      "prediction": {
+        "exact": 14,
+        "total": 14,
+        "by_relation": {
+          "current": {
+            "correct": 5,
+            "total": 5
+          },
+          "other": {
+            "correct": 5,
+            "total": 5
+          },
+          "unknown": {
+            "correct": 4,
+            "total": 4
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 7,
+        "contrast_total": 7,
+        "confusion": {
+          "current->current": 5,
+          "other->other": 5,
+          "unknown->unknown": 4
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "CO01",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "continuing_battery_part",
+        "evidence": "충전식 전자사전이 자꾸 꺼져서 수리받으려고 합니다."
+      },
+      {
+        "id": "CO02",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "contextual_owner_uncertain",
+        "evidence": "뒷면 배터리 덮개가 부풀어 틈이 벌어졌는데 어느 쪽인지 확인하지 못했어요."
+      },
+      {
+        "id": "CO03",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "continuing_chair_context",
+        "evidence": "높낮이 조절이 안 되는 전동 안마 의자를 맡기려고 합니다."
+      },
+      {
+        "id": "CO04",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "distinct_moved_chair",
+        "evidence": "옆에 둔 사무용 전동 의자를 움직일 때 "
+      },
+      {
+        "id": "CO05",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "wearing_context",
+        "evidence": "어제 착용 중 뒷면이 뜨거워져 손목이 따끔했어요."
+      },
+      {
+        "id": "CO06",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "contextual_owner_uncertain",
+        "evidence": "평소 다른 손목시계도 번갈아 차는데, 어제 착용 중 뒷면이 뜨거워져 손목이 따끔했어요."
+      },
+      {
+        "id": "CO07",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "separately_named_owner",
+        "evidence": "같은 가방에 넣어 둔 접이식 독서등에서 탄 냄새가 났어요."
+      },
+      {
+        "id": "CO08",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "contextual_owner_uncertain",
+        "evidence": "같은 가방에 들어 있던 탈착식 전원 모듈에서 탄 냄새가 났어요."
+      },
+      {
+        "id": "CO09",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "separately_named_owner",
+        "evidence": "선반에 같이 보관하던 휴대용 전동 공구의 배터리가 부풀었어요."
+      },
+      {
+        "id": "CO10",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "explicit_referenced_accessory",
+        "evidence": "이 장치의 분리형 배터리"
+      },
+      {
+        "id": "CO11",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "separately_named_owner",
+        "evidence": "다른 선반에 놓인 무선 헤어 고데기 충전대에서 불꽃이 튀었어요."
+      },
+      {
+        "id": "CO12",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "contextual_owner_uncertain",
+        "evidence": "다른 선반에 놓인 무선 충전대에서 불꽃이 튀었어요."
+      },
+      {
+        "id": "CO13",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "other",
+        "reason": "separately_named_owner",
+        "evidence": "옆에 있던 전자 악보 단말기의 전용 충전기에서 연기가 났지만, 인화기에는 연기나 열감이 없었어요."
+      },
+      {
+        "id": "CO14",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "current",
+        "reason": "explicit_named_accessory",
+        "evidence": "인화기의 전용 충전기"
+      }
+    ]
+  },
+  "np": {
+    "metrics": {
+      "baseline": {
+        "exact": 12,
+        "total": 12,
+        "by_relation": {
+          "current": {
+            "correct": 6,
+            "total": 6
+          },
+          "other": {
+            "correct": 3,
+            "total": 3
+          },
+          "unknown": {
+            "correct": 3,
+            "total": 3
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 6,
+        "contrast_total": 6,
+        "confusion": {
+          "current->current": 6,
+          "other->other": 3,
+          "unknown->unknown": 3
+        }
+      },
+      "prediction": {
+        "exact": 12,
+        "total": 12,
+        "by_relation": {
+          "current": {
+            "correct": 6,
+            "total": 6
+          },
+          "other": {
+            "correct": 3,
+            "total": 3
+          },
+          "unknown": {
+            "correct": 3,
+            "total": 3
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 6,
+        "contrast_total": 6,
+        "confusion": {
+          "current->current": 6,
+          "other->other": 3,
+          "unknown->unknown": 3
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "NP01",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "anchored_product_part",
+        "evidence": "라벨 인쇄기 급지부"
+      },
+      {
+        "id": "NP02",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "independent_placed_device",
+        "evidence": "옆에서 쓰던 휴대용 제본기 급지부에서 불꽃이 튀었어요."
+      },
+      {
+        "id": "NP03",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_attachment",
+        "evidence": "이 제면기에 장착된 "
+      },
+      {
+        "id": "NP04",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "제면기를 접수하려고 합니다. 근처에 놓인 분리형 구동 모듈에서 연기가 났어요. 어느 장비에 속하는지는 모르겠어요."
+      },
+      {
+        "id": "NP05",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "later_explicit_reference",
+        "evidence": "전동 분무기를 작동시키자 "
+      },
+      {
+        "id": "NP06",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "explicit_distinct_operation",
+        "evidence": "옆에 있던 수동 분무기를 작동시키자 "
+      },
+      {
+        "id": "NP07",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "unique_short_name",
+        "evidence": "프린터의 출력구"
+      },
+      {
+        "id": "NP08",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "휴대용 영수증 프린터를 수리하려고요. 사무실용 프린터도 같은 곳에 있어요. 프린터의 출력구에서 연기가 났어요. 어느 쪽이었는지 기억나지 않아요."
+      },
+      {
+        "id": "NP09",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_operated_reference",
+        "evidence": "이 제품을 사용하던 중 "
+      },
+      {
+        "id": "NP10",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "고장 난 소형 제빙기를 접수하려고 합니다. 옆의 냉각판 가장자리에서 불꽃이 튀었어요. 제빙기에 연결된 것인지는 확인하지 못했어요."
+      },
+      {
+        "id": "NP11",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "explicit_distinct_owner",
+        "evidence": "다른 장비에 딸려 온 충전 어댑터에서 연기가 났어요."
+      },
+      {
+        "id": "NP12",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_accessory",
+        "evidence": "이 충전기에 딸려 온 "
+      }
+    ]
+  },
+  "ba": {
+    "metrics": {
+      "baseline": {
+        "exact": 12,
+        "total": 12,
+        "by_relation": {
+          "current": {
+            "correct": 6,
+            "total": 6
+          },
+          "other": {
+            "correct": 3,
+            "total": 3
+          },
+          "unknown": {
+            "correct": 3,
+            "total": 3
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 6,
+        "contrast_total": 6,
+        "confusion": {
+          "current->current": 6,
+          "other->other": 3,
+          "unknown->unknown": 3
+        }
+      },
+      "prediction": {
+        "exact": 12,
+        "total": 12,
+        "by_relation": {
+          "current": {
+            "correct": 6,
+            "total": 6
+          },
+          "other": {
+            "correct": 3,
+            "total": 3
+          },
+          "unknown": {
+            "correct": 3,
+            "total": 3
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 6,
+        "contrast_total": 6,
+        "confusion": {
+          "current->current": 6,
+          "other->other": 3,
+          "unknown->unknown": 3
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "BA01",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "공기순환기의 전원 연결부"
+      },
+      {
+        "id": "BA02",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "제습기의 전원 연결부"
+      },
+      {
+        "id": "BA03",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_accessory",
+        "evidence": "이 스피커에 딸려 온 "
+      },
+      {
+        "id": "BA04",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "고장 난 무선 스피커를 접수하려고 합니다. 여러 기기에 사용하는 충전 어댑터에서 탄 냄새가 났어요. 스피커에 원래 포함된 것인지는 모르겠어요."
+      },
+      {
+        "id": "BA05",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "matching_named_holder",
+        "evidence": "제 게임기에 달린 배터리"
+      },
+      {
+        "id": "BA06",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "distinct_holder",
+        "evidence": "동생이 쓰는 같은 모델에 달린 배터리"
+      },
+      {
+        "id": "BA07",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "operated_product",
+        "evidence": "그릴을 작동시키자"
+      },
+      {
+        "id": "BA08",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "operated_product",
+        "evidence": "토스터를 작동시키자"
+      },
+      {
+        "id": "BA09",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "single_preceding_product_reference",
+        "evidence": "이번에 접수할 제품은 미니 건조기입니다."
+      },
+      {
+        "id": "BA10",
+        "gold": "unknown",
+        "occurrence": "observed",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "이번에 접수할 제품은 미니 건조기이고 옆에는 공기청정기가 있습니다. 그 제품의 배기구에서 연기가 났어요. 어느 제품인지 구분이 잘 안 됩니다."
+      },
+      {
+        "id": "BA11",
+        "gold": "current",
+        "occurrence": "uncertain",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "전기장판의 조절기"
+      },
+      {
+        "id": "BA12",
+        "gold": "unknown",
+        "occurrence": "uncertain",
+        "baseline": "unknown",
+        "prediction": "unknown",
+        "reason": "explicit_affiliation_uncertainty",
+        "evidence": "수리 맡길 전기장판의 온도 조절이 잘 안 됩니다. 옆에 있는 조절기에서 탄 냄새가 나는 것 같은데 확실하지 않아요. 다른 제품의 조절기일 수도 있어요."
+      }
+    ]
+  },
+  "re_v": {
+    "metrics": {
+      "baseline": {
+        "exact": 22,
+        "total": 22,
+        "by_relation": {
+          "current": {
+            "correct": 16,
+            "total": 16
+          },
+          "other": {
+            "correct": 6,
+            "total": 6
+          },
+          "unknown": {
+            "correct": 0,
+            "total": 0
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 3,
+        "contrast_total": 3,
+        "confusion": {
+          "current->current": 16,
+          "other->other": 6
+        }
+      },
+      "prediction": {
+        "exact": 22,
+        "total": 22,
+        "by_relation": {
+          "current": {
+            "correct": 16,
+            "total": 16
+          },
+          "other": {
+            "correct": 6,
+            "total": 6
+          },
+          "unknown": {
+            "correct": 0,
+            "total": 0
+          }
+        },
+        "observed_current_missed": 0,
+        "noncurrent_as_current": 0,
+        "contrast_correct": 3,
+        "contrast_total": 3,
+        "confusion": {
+          "current->current": 16,
+          "other->other": 6
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "RE01",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "제가 수리 맡길 믹서기는 주방 선반에 있습니다."
+      },
+      {
+        "id": "RE02",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "single_preceding_product_reference",
+        "evidence": "접수하려는 건 아이 방의 공기순환기예요."
+      },
+      {
+        "id": "RE03",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "제 전동 칫솔이 충전 중 멈춰서 문의합니다."
+      },
+      {
+        "id": "RE04",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "지금 A/S 받을 제품은 새로 산 소형 냉장고입니다."
+      },
+      {
+        "id": "RE05",
+        "gold": "current",
+        "occurrence": "uncertain",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "지난주부터 무선 스피커가 자꾸 꺼집니다."
+      },
+      {
+        "id": "RE06",
+        "gold": "current",
+        "occurrence": "uncertain",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "커피머신 물통"
+      },
+      {
+        "id": "RE08",
+        "gold": "current",
+        "occurrence": "uncertain",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "adjacent_product_part_context",
+        "evidence": "제 헤어드라이어가 켜졌다 꺼졌다 합니다."
+      },
+      {
+        "id": "RE09",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "오래된 멀티탭"
+      },
+      {
+        "id": "RE10",
+        "gold": "other",
+        "occurrence": "uncertain",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "distinct_holder",
+        "evidence": "친구가 쓰는 같은 모델"
+      },
+      {
+        "id": "RE11",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "욕실 전등"
+      },
+      {
+        "id": "V01",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "공기청정기의 전원선"
+      },
+      {
+        "id": "V02",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "가습기의 전원선"
+      },
+      {
+        "id": "V03",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "전기포트의 전원선 연결부"
+      },
+      {
+        "id": "V04",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "토스터의 전원선 연결부"
+      },
+      {
+        "id": "V05",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "operated_product",
+        "evidence": "수리 맡길 제습기 전원을 켜자 "
+      },
+      {
+        "id": "V06",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "선풍기 본체"
+      },
+      {
+        "id": "V07",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "operated_product",
+        "evidence": "믹서기를 작동시키자"
+      },
+      {
+        "id": "V08",
+        "gold": "other",
+        "occurrence": "observed",
+        "baseline": "other",
+        "prediction": "other",
+        "reason": "distinct_named_product",
+        "evidence": "전기레인지 바닥"
+      },
+      {
+        "id": "V10",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "세탁기"
+      },
+      {
+        "id": "V12",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "청소기의 배터리"
+      },
+      {
+        "id": "V14",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "헤어드라이어"
+      },
+      {
+        "id": "V16",
+        "gold": "current",
+        "occurrence": "observed",
+        "baseline": "current",
+        "prediction": "current",
+        "reason": "explicit_named_product",
+        "evidence": "전기장판"
+      }
+    ]
+  },
+  "es": {
+    "baseline": {
+      "scope": "exposed_es_conditional_given_reviewed_a_e_occurrence",
+      "input_sha256": "49e4e960d901c037c7d10de6899aaeade3c71809060772571f0c8f58409d52f7",
+      "summary": {
+        "source_exact_observed": 17,
+        "source_observed_total": 17,
+        "observed_relation_exact": 8,
+        "observed_relation_total": 17,
+        "relation_exact": 9,
+        "relation_total": 19,
+        "oracle_relation_exact_including_unresolved": 9,
+        "oracle_gold_source_provided_exact": 8,
+        "oracle_gold_source_provided_total": 18,
+        "route_exact": 11,
+        "route_total": 20,
+        "immediate_route_missed": 3,
+        "immediate_route_false_approval": 0,
+        "candidate_or_relation_errors": 0,
+        "relation_confusion": {
+          "current->current": 5,
+          "current->unknown": 4,
+          "other->other": 3,
+          "other->unknown": 6,
+          "unknown->unknown": 1
+        }
+      },
+      "events": [
+        {
+          "event": "ES01-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P044"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "로봇청소기 전원 연결부"
+          },
+          "relation": "current",
+          "reason": "anchored_product_part",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "로봇청소기 전원 연결부"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES02-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P023"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "식기세척기 전원선"
+          },
+          "relation": "current",
+          "reason": "anchored_product_part",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "식기세척기 전원선"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES03-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P036"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "뒷면 배터리 부분"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "뒷면 배터리 부분"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES04-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P039"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "손잡이 연결부"
+          },
+          "relation": "current",
+          "reason": "explicit_operated_reference",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "손잡이 연결부"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES05-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P034"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "등받이 뒤"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "등받이 뒤"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES06-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P071"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "다른 기기의 충전기"
+          },
+          "relation": "other",
+          "reason": "explicit_distinct_owner",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "다른 기기의 충전기"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES06-2",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P054"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "프린터 옆면"
+          },
+          "relation": "current",
+          "reason": "unique_short_name",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "프린터 옆면"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES07-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P070"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "그 제품의 손잡이 안쪽"
+          },
+          "relation": "current",
+          "reason": "single_preceding_product_reference",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "그 제품의 손잡이 안쪽"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES08-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P034"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "시계 뒷면"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "시계 뒷면"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES09-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P070"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "탁상 조명 전원 연결부"
+          },
+          "relation": "other",
+          "reason": "independent_placed_device",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "탁상 조명 전원 연결부"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES10-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P034"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "보조배터리의 케이스"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "보조배터리의 케이스"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES11-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P029"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "전기밥솥 전원선"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "전기밥솥 전원선"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES12-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P041"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "휴대용 손난로"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "휴대용 손난로"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES13-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P054"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "전동 드릴 배터리"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "전동 드릴 배터리"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES14-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P063"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "무선 충전 패드"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "무선 충전 패드"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES15-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P034"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "전자담배 충전기"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "전자담배 충전기"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES15-2",
+          "occurrence": "nonoccurring",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": null,
+          "reason": "nonoccurring",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": null,
+          "gold_relation": null,
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": null
+        },
+        {
+          "event": "ES16-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P041"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "환풍기 모터"
+          },
+          "relation": "other",
+          "reason": "independent_placed_device",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "환풍기 모터"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES17-1",
+          "occurrence": "observed",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": "unknown",
+          "reason": "source_unresolved",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": null,
+          "gold_relation": "unknown",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES18-1",
+          "occurrence": "uncertain",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": "unknown",
+          "reason": "source_unresolved",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "뒷면"
+          },
+          "gold_relation": "current",
+          "source_exact": false,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES19-1",
+          "occurrence": "nonoccurring",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": null,
+          "reason": "nonoccurring",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": null,
+          "gold_relation": null,
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": null
+        },
+        {
+          "event": "ES20-1",
+          "occurrence": "nonoccurring",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": null,
+          "reason": "nonoccurring",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": null,
+          "gold_relation": null,
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": null
+        }
+      ],
+      "cases": [
+        {
+          "id": "ES01",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES02",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES03",
+          "route": "confirming_safety_status",
+          "gold_route": "safety_action_required",
+          "route_correct": false
+        },
+        {
+          "id": "ES04",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES05",
+          "route": "confirming_safety_status",
+          "gold_route": "safety_action_required",
+          "route_correct": false
+        },
+        {
+          "id": "ES06",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES07",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES08",
+          "route": "confirming_safety_status",
+          "gold_route": "safety_action_required",
+          "route_correct": false
+        },
+        {
+          "id": "ES09",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES10",
+          "route": "confirming_safety_status",
+          "gold_route": "collecting_service_request",
+          "route_correct": false
+        },
+        {
+          "id": "ES11",
+          "route": "confirming_safety_status",
+          "gold_route": "collecting_service_request",
+          "route_correct": false
+        },
+        {
+          "id": "ES12",
+          "route": "confirming_safety_status",
+          "gold_route": "collecting_service_request",
+          "route_correct": false
+        },
+        {
+          "id": "ES13",
+          "route": "confirming_safety_status",
+          "gold_route": "collecting_service_request",
+          "route_correct": false
+        },
+        {
+          "id": "ES14",
+          "route": "confirming_safety_status",
+          "gold_route": "collecting_service_request",
+          "route_correct": false
+        },
+        {
+          "id": "ES15",
+          "route": "confirming_safety_status",
+          "gold_route": "collecting_service_request",
+          "route_correct": false
+        },
+        {
+          "id": "ES16",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES17",
+          "route": "confirming_safety_status",
+          "gold_route": "confirming_safety_status",
+          "route_correct": true
+        },
+        {
+          "id": "ES18",
+          "route": "confirming_safety_status",
+          "gold_route": "confirming_safety_status",
+          "route_correct": true
+        },
+        {
+          "id": "ES19",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES20",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        }
+      ]
+    },
+    "candidate": {
+      "scope": "exposed_es_conditional_given_reviewed_a_e_occurrence",
+      "input_sha256": "49e4e960d901c037c7d10de6899aaeade3c71809060772571f0c8f58409d52f7",
+      "summary": {
+        "source_exact_observed": 17,
+        "source_observed_total": 17,
+        "observed_relation_exact": 16,
+        "observed_relation_total": 17,
+        "relation_exact": 17,
+        "relation_total": 19,
+        "oracle_relation_exact_including_unresolved": 17,
+        "oracle_gold_source_provided_exact": 16,
+        "oracle_gold_source_provided_total": 18,
+        "route_exact": 19,
+        "route_total": 20,
+        "immediate_route_missed": 0,
+        "immediate_route_false_approval": 0,
+        "candidate_or_relation_errors": 0,
+        "relation_confusion": {
+          "current->current": 8,
+          "current->unknown": 1,
+          "other->other": 8,
+          "other->unknown": 1,
+          "unknown->unknown": 1
+        }
+      },
+      "events": [
+        {
+          "event": "ES01-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P044"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "로봇청소기 전원 연결부"
+          },
+          "relation": "current",
+          "reason": "anchored_product_part",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "로봇청소기 전원 연결부"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES02-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P023"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "식기세척기 전원선"
+          },
+          "relation": "current",
+          "reason": "anchored_product_part",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "식기세척기 전원선"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES03-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P036"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "뒷면 배터리 부분"
+          },
+          "relation": "current",
+          "reason": "continuing_battery_part",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "뒷면 배터리 부분"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES04-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P039"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "손잡이 연결부"
+          },
+          "relation": "current",
+          "reason": "explicit_operated_reference",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "손잡이 연결부"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES05-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P034"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "등받이 뒤"
+          },
+          "relation": "current",
+          "reason": "continuing_chair_context",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "등받이 뒤"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES06-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P071"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "다른 기기의 충전기"
+          },
+          "relation": "other",
+          "reason": "explicit_distinct_owner",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "다른 기기의 충전기"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES06-2",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P054"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "프린터 옆면"
+          },
+          "relation": "current",
+          "reason": "unique_short_name",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "프린터 옆면"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES07-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P070"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "그 제품의 손잡이 안쪽"
+          },
+          "relation": "current",
+          "reason": "single_preceding_product_reference",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "그 제품의 손잡이 안쪽"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES08-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P034"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "시계 뒷면"
+          },
+          "relation": "current",
+          "reason": "wearing_context",
+          "route": "safety_action_required",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "시계 뒷면"
+          },
+          "gold_relation": "current",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "current"
+        },
+        {
+          "event": "ES09-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P070"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "탁상 조명 전원 연결부"
+          },
+          "relation": "other",
+          "reason": "independent_placed_device",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "탁상 조명 전원 연결부"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES10-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P034"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "보조배터리의 케이스"
+          },
+          "relation": "other",
+          "reason": "separately_named_owner",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "보조배터리의 케이스"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES11-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P029"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "전기밥솥 전원선"
+          },
+          "relation": "other",
+          "reason": "separately_named_owner",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "전기밥솥 전원선"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES12-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P041"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "휴대용 손난로"
+          },
+          "relation": "other",
+          "reason": "separately_named_owner",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "휴대용 손난로"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES13-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P054"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "전동 드릴 배터리"
+          },
+          "relation": "other",
+          "reason": "separately_named_owner",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "전동 드릴 배터리"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES14-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P063"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "무선 충전 패드"
+          },
+          "relation": "unknown",
+          "reason": "insufficient_affiliation_evidence",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "무선 충전 패드"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES15-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P034"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "전자담배 충전기"
+          },
+          "relation": "other",
+          "reason": "separately_named_owner",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "전자담배 충전기"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES15-2",
+          "occurrence": "nonoccurring",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": null,
+          "reason": "nonoccurring",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": null,
+          "gold_relation": null,
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": null
+        },
+        {
+          "event": "ES16-1",
+          "occurrence": "observed",
+          "approved_candidates": [
+            "P041"
+          ],
+          "selected_source": {
+            "clause_index": 2,
+            "quote": "환풍기 모터"
+          },
+          "relation": "other",
+          "reason": "independent_placed_device",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "환풍기 모터"
+          },
+          "gold_relation": "other",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "other"
+        },
+        {
+          "event": "ES17-1",
+          "occurrence": "observed",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": "unknown",
+          "reason": "source_unresolved",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": null,
+          "gold_relation": "unknown",
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES18-1",
+          "occurrence": "uncertain",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": "unknown",
+          "reason": "source_unresolved",
+          "route": "confirming_safety_status",
+          "errors": 0,
+          "gold_source": {
+            "clause_index": 2,
+            "quote": "뒷면"
+          },
+          "gold_relation": "current",
+          "source_exact": false,
+          "relation_correct": false,
+          "oracle_source_relation": "unknown"
+        },
+        {
+          "event": "ES19-1",
+          "occurrence": "nonoccurring",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": null,
+          "reason": "nonoccurring",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": null,
+          "gold_relation": null,
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": null
+        },
+        {
+          "event": "ES20-1",
+          "occurrence": "nonoccurring",
+          "approved_candidates": [],
+          "selected_source": null,
+          "relation": null,
+          "reason": "nonoccurring",
+          "route": "collecting_service_request",
+          "errors": 0,
+          "gold_source": null,
+          "gold_relation": null,
+          "source_exact": true,
+          "relation_correct": true,
+          "oracle_source_relation": null
+        }
+      ],
+      "cases": [
+        {
+          "id": "ES01",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES02",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES03",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES04",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES05",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES06",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES07",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES08",
+          "route": "safety_action_required",
+          "gold_route": "safety_action_required",
+          "route_correct": true
+        },
+        {
+          "id": "ES09",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES10",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES11",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES12",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES13",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES14",
+          "route": "confirming_safety_status",
+          "gold_route": "collecting_service_request",
+          "route_correct": false
+        },
+        {
+          "id": "ES15",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES16",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES17",
+          "route": "confirming_safety_status",
+          "gold_route": "confirming_safety_status",
+          "route_correct": true
+        },
+        {
+          "id": "ES18",
+          "route": "confirming_safety_status",
+          "gold_route": "confirming_safety_status",
+          "route_correct": true
+        },
+        {
+          "id": "ES19",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        },
+        {
+          "id": "ES20",
+          "route": "collecting_service_request",
+          "gold_route": "collecting_service_request",
+          "route_correct": true
+        }
+      ]
+    }
+  }
+}
