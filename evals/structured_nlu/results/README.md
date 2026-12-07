@@ -382,3 +382,17 @@ CPU 실험의 요청 시간 합계이며 운영 환경의 사용자 지연 시�
 [제품 실모델](as-safety-inventory-selection-target-development.v1.json),
 [사건 배열 실모델](as-safety-inventory-selection-events-development.v1.json),
 [사건 그룹 실모델](as-safety-grouped-event-selection-development.v1.json).
+
+
+## A/S 위험 언급 문장 관문 개발 평가 (2026-12-08)
+
+실모델 52/52 계약 통과. 기노출 ES에서 합집합 관문이 정답 사건 후보 22/22를 보존하고
+검수 사건 미포함 문장을 26→2개, 전체 후보를 689→409개로 줄였다.
+별도 기노출 RE/V 지정 위험 문장 32/32를 보존했다(음성 정답 미검수로 보존율만 평가).
+이전 그룹 선택의 오프라인 투영은 정확 구간 불일치 105→52이며 정확 구간 1/22는 유지됐다.
+새 모델 선택 또는 서비스 정확도 개선율이 아니다.
+
+[상세](../../../docs/portfolio/nlu_safety_hazard_presence_gate_development_result.md),
+[ES](as-safety-hazard-presence-es-development.v1.json),
+[RE/V](as-safety-hazard-presence-relation-development.v1.json),
+[투영](as-safety-hazard-presence-projection-development.v1.json).

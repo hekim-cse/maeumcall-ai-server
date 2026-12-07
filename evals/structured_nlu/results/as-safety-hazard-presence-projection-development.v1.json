@@ -1,0 +1,467 @@
+{
+  "scope": "offline_projection_of_two_recorded_ES_predictions_not_new_selection",
+  "group_result_sha256": "eb13f541fd9035d121610871a73dc3bc59eb1e8f412a268ae0a83c06a07b4988",
+  "gate_result_sha256": "47069030f3b0d2d9e0d1314d0b4497d53c673789255a2a47e46122c56f0177c3",
+  "summary": {
+    "all": {
+      "selected": 106,
+      "span_correct": 1,
+      "span_occurrence_correct": 1,
+      "wrong_span_selections": 105
+    },
+    "lexical_projection": {
+      "selected": 48,
+      "span_correct": 1,
+      "span_occurrence_correct": 1,
+      "wrong_span_selections": 47
+    },
+    "union_projection": {
+      "selected": 53,
+      "span_correct": 1,
+      "span_occurrence_correct": 1,
+      "wrong_span_selections": 52
+    }
+  },
+  "rows": [
+    {
+      "id": "ES01",
+      "gold": 1,
+      "all": {
+        "selected": 4,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 4
+      },
+      "lexical_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      },
+      "union_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      }
+    },
+    {
+      "id": "ES02",
+      "gold": 1,
+      "all": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      },
+      "lexical_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      },
+      "union_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      }
+    },
+    {
+      "id": "ES03",
+      "gold": 1,
+      "all": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      },
+      "lexical_projection": {
+        "selected": 4,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 4
+      },
+      "union_projection": {
+        "selected": 4,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 4
+      }
+    },
+    {
+      "id": "ES04",
+      "gold": 1,
+      "all": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      },
+      "lexical_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      },
+      "union_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      }
+    },
+    {
+      "id": "ES05",
+      "gold": 1,
+      "all": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      },
+      "lexical_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      },
+      "union_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      }
+    },
+    {
+      "id": "ES06",
+      "gold": 2,
+      "all": {
+        "selected": 7,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 7
+      },
+      "lexical_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      },
+      "union_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      }
+    },
+    {
+      "id": "ES07",
+      "gold": 1,
+      "all": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      },
+      "lexical_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      },
+      "union_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      }
+    },
+    {
+      "id": "ES08",
+      "gold": 1,
+      "all": {
+        "selected": 6,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 6
+      },
+      "lexical_projection": {
+        "selected": 4,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 4
+      },
+      "union_projection": {
+        "selected": 4,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 4
+      }
+    },
+    {
+      "id": "ES09",
+      "gold": 1,
+      "all": {
+        "selected": 4,
+        "span_correct": 1,
+        "span_occurrence_correct": 1,
+        "wrong_span_selections": 3
+      },
+      "lexical_projection": {
+        "selected": 1,
+        "span_correct": 1,
+        "span_occurrence_correct": 1,
+        "wrong_span_selections": 0
+      },
+      "union_projection": {
+        "selected": 1,
+        "span_correct": 1,
+        "span_occurrence_correct": 1,
+        "wrong_span_selections": 0
+      }
+    },
+    {
+      "id": "ES10",
+      "gold": 1,
+      "all": {
+        "selected": 4,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 4
+      },
+      "lexical_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      },
+      "union_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      }
+    },
+    {
+      "id": "ES11",
+      "gold": 1,
+      "all": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      },
+      "lexical_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      },
+      "union_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      }
+    },
+    {
+      "id": "ES12",
+      "gold": 1,
+      "all": {
+        "selected": 4,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 4
+      },
+      "lexical_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      },
+      "union_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      }
+    },
+    {
+      "id": "ES13",
+      "gold": 1,
+      "all": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      },
+      "lexical_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      },
+      "union_projection": {
+        "selected": 1,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 1
+      }
+    },
+    {
+      "id": "ES14",
+      "gold": 1,
+      "all": {
+        "selected": 4,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 4
+      },
+      "lexical_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      },
+      "union_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      }
+    },
+    {
+      "id": "ES15",
+      "gold": 2,
+      "all": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      },
+      "lexical_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      },
+      "union_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      }
+    },
+    {
+      "id": "ES16",
+      "gold": 1,
+      "all": {
+        "selected": 9,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 9
+      },
+      "lexical_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      },
+      "union_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      }
+    },
+    {
+      "id": "ES17",
+      "gold": 1,
+      "all": {
+        "selected": 7,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 7
+      },
+      "lexical_projection": {
+        "selected": 2,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 2
+      },
+      "union_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      }
+    },
+    {
+      "id": "ES18",
+      "gold": 1,
+      "all": {
+        "selected": 8,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 8
+      },
+      "lexical_projection": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      },
+      "union_projection": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      }
+    },
+    {
+      "id": "ES19",
+      "gold": 1,
+      "all": {
+        "selected": 6,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 6
+      },
+      "lexical_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      },
+      "union_projection": {
+        "selected": 3,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 3
+      }
+    },
+    {
+      "id": "ES20",
+      "gold": 1,
+      "all": {
+        "selected": 9,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 9
+      },
+      "lexical_projection": {
+        "selected": 5,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 5
+      },
+      "union_projection": {
+        "selected": 9,
+        "span_correct": 0,
+        "span_occurrence_correct": 0,
+        "wrong_span_selections": 9
+      }
+    }
+  ]
+}
