@@ -201,3 +201,27 @@ def test_failed_runtime_attestation_retains_raw_without_scored_result(tmp_path, 
     assert (raw / "ES01-null.json").is_file()
     assert not (raw / "ES01-null.summary.json").exists()
     assert not (raw / "result.json").exists()
+
+
+def test_published_result_is_exactly_the_frozen_development_run():
+    path = (
+        prior.ROOT
+        / "evals/structured_nlu/results/as-safety-event-abstention-pair-development.v1.json"
+    )
+    assert prior.sha(path) == "45d5e6f9d00f88ca4f8f4e0bf8af852f4cf778e77a607683260f6defba3e09b3"
+    result = json.loads(path.read_bytes())
+    assert result["protocol_sha256"] == prior.sha(runner.PROTOCOL)
+    assert (
+        result["scope"] == "exposed_ES_paired_explicit_abstention_recorded_gate_not_live_end_to_end"
+    )
+    summary = runner.summarize(result["coverage"], result["rows"])
+    assert summary == result["summary"]
+    assert summary["complete"] and summary["valid_paired_cases"] == 20
+    assert summary["attempted_calls"] == 40
+    assert len(result["runtime_checkpoints"]) == 10
+    for arm, expected_abstained, expected_wrong in (("null", 0, 54), ("none", 1, 53)):
+        metrics = summary["arms"][arm]["valid_paired_metrics"]
+        assert metrics["span_occurrence_correct"] == 1
+        assert metrics["abstained_groups"] == expected_abstained
+        assert metrics["wrong_span_selections"] == expected_wrong
+        assert metrics["overlap_conflicts"] == 52
