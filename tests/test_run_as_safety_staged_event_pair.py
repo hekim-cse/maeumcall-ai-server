@@ -227,3 +227,26 @@ def test_runtime_failure_raw_retained_without_final_result(tmp_path, monkeypatch
     assert (directory / "ES01-control-stage0.json").exists()
     assert not (directory / "ES01-control.summary.json").exists()
     assert not (directory / "result.json").exists()
+
+
+def test_published_staged_result_matches_frozen_development_run():
+    path = (
+        prior.ROOT / "evals/structured_nlu/results/as-safety-staged-event-pair-development.v1.json"
+    )
+    assert prior.sha(path) == "2bad2c811dedb1b7c3fa8147600d589e4cc43c23eb29ae458dcc461f6de5b358"
+    result = json.loads(path.read_bytes())
+    assert result["protocol_sha256"] == prior.sha(runner.PROTOCOL)
+    assert result["scope"] == "exposed_ES_staged_event_pair_recorded_gate_not_live_end_to_end"
+    summary = runner.summarize(result["coverage"], result["rows"])
+    assert summary == result["summary"]
+    assert summary["complete"] and summary["valid_paired_cases"] == 20
+    assert summary["physical_calls"] == 100 and len(result["runtime_checkpoints"]) == 40
+    for arm, correct, wrong, overlap in (("control", 1, 54, 52), ("staged", 2, 24, 6)):
+        metrics = summary["arms"][arm]["valid_paired_metrics"]
+        assert metrics["span_correct"] == correct
+        assert metrics["span_occurrence_correct"] == 1
+        assert metrics["wrong_span_selections"] == wrong
+        assert metrics["overlap_conflicts"] == overlap
+    diagnostic = summary["staged_diagnostics"]
+    assert diagnostic["semantic_gold_candidates"] == 18
+    assert diagnostic["cluster_gold_capacity"] == 18
