@@ -412,3 +412,10 @@ V1은 OOM으로 36/40 유효 호출에서 중단했다. 별도 고정 V2는 40/4
 정답 시작 경계 오류 21/22를 분리했다. [명시적 NONE 실모델 짝 비교](as-safety-event-abstention-pair-development.v1.json)는
 40/40 계약 통과, 비정답 끝 33→32, 정확 사건 1/22 및 중첩 충돌 52 유지로 의미 판별 개선을 입증하지 못했다.
 [상세](../../../docs/portfolio/nlu_safety_event_semantic_error_diagnosis.md).
+
+## A/S 단계적 사건 추론 실모델 짝 비교 (2026-12-08)
+
+[공개 결과](as-safety-staged-event-pair-development.v1.json): 100/100 호출 계약 통과, 20/20 짝,
+구간 1/22→2/22, 구간+발생 상태 1/22 유지, 불일치 54→24, 중첩 52→6.
+의미 후보 18/22 및 통합 상한 18/22, 지연 증가. 서비스 미적용·신규 96건 미실행.
+[설계 및 상세 결과](../../../docs/portfolio/nlu_safety_staged_event_pair_development_result.md).
