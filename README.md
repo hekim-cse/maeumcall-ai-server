@@ -312,7 +312,11 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 
 후속 [위험 언급 문장 관문](docs/portfolio/nlu_safety_hazard_presence_gate_development_result.md)은
 기노출 ES의 정답 사건 후보 22/22를 보존하며 후보를 689→409개로 줄였고,
-별도 RE/V 지정 문장 32/32를 보존했다. 실제 사건 선택 및 서비스 정확도 검증은 남아 있다.
+별도 RE/V 지정 문장 32/32를 보존했다.
+[관문 통과 후보 실모델 짝 비교](docs/portfolio/nlu_safety_filtered_event_pair_development_result.md)는
+40/40 호출에서 구간 불일치 선택 105→54, 정밀도 1/106→1/55를 확인했지만
+정확 사건 선택 1/22, 누락 21/22는 그대로였다. 선택 단계 지연은 별도로 기록했으며
+종단 간 성능이나 서비스 정확도 개선으로 해석하지 않는다.
 
 ---
 
@@ -545,6 +549,7 @@ Docker Compose 실행 주소는 `http://127.0.0.1:8001`, API 문서는 `http://1
 | 🧪 [구조화 NLU 모델 평가](evals/structured_nlu/README.md) | 16개 상세 그래프의 상태-행동 계약, 벤치마크 coverage와 현재 구축 단계 |
 | 🔬 [AI 작성 내부 NLU 짝 비교](docs/portfolio/nlu_internal_test80_verified_result.md) | 새 일반 64건과 별도 안전 16건의 로컬 Q5 비교, 원문 재생 검증, 적용 범위와 한계 |
 | 🔎 [A/S 원문 후보 선택 개발 평가](docs/portfolio/nlu_safety_inventory_selection_development_result.md) | 후보 포함률·제품/사건 실모델 선택·구조와 의미 오류 분리, 서비스 미적용 |
+| 🔎 [A/S 관문 통과 후보 짝 비교](docs/portfolio/nlu_safety_filtered_event_pair_development_result.md) | 기노출 ES 실모델 40회, 정확 선택·누락·정밀도·지연 비교 |
 | 🔎 [A/S 위험 언급 문장 관문](docs/portfolio/nlu_safety_hazard_presence_gate_development_result.md) | 기노출 ES·RE/V 실모델 언급 보존·후보 감소·오프라인 투영, 서비스 미적용 |
 | 🔊 [TTS 배역·공급자 경계](docs/architecture/tts_provider_boundary.md) | 배역 버전 2, Qwen·Bark·Voice Clone 모델 전환, 인증된 합성 API와 운영 제약 |
 | 🎚️ [AI Hub 다화자 음향 기준](docs/architecture/tts_voice_reference_data.md) | 50·60대 여성 55명의 익명 집계, 균형 표본, 개인정보·라이선스 경계와 엄마 음성 선정 기준 |

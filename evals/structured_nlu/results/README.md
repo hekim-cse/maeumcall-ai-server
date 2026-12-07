@@ -396,3 +396,12 @@ CPU 실험의 요청 시간 합계이며 운영 환경의 사용자 지연 시�
 [ES](as-safety-hazard-presence-es-development.v1.json),
 [RE/V](as-safety-hazard-presence-relation-development.v1.json),
 [투영](as-safety-hazard-presence-projection-development.v1.json).
+
+## A/S 관문 통과 후보 실모델 짝 비교 (2026-12-08)
+
+V1은 OOM으로 36/40 유효 호출에서 중단했다. 별도 고정 V2는 40/40 유효 호출,
+후보 포함 22/22 유지, 정확 사건 1/22 유지, 구간 불일치 105→54, 정밀도 1/106→1/55였다.
+선택 지연 P50 14.683→9.302초는 관측값이며 종단 간 개선으로 해석하지 않는다.
+[상세](../../../docs/portfolio/nlu_safety_filtered_event_pair_development_result.md),
+[V1 중단](as-safety-filtered-event-pair-interrupted-development.v1.json),
+[V2 결과](as-safety-filtered-event-pair-development.v2.json).
