@@ -1,0 +1,4144 @@
+{
+  "version": "final-internal-review-v2",
+  "provenance": "ai_authored",
+  "review_status": "user_accepted",
+  "model_execution": "not_started",
+  "purpose": "sealed labels; execution requires independent exposure and candidate qualification",
+  "general": [
+    {
+      "id": "NT01",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전기 재봉틀을 켜면 바늘은 움직이는데 천을 밀어 주는 부분이 멈춰요. 점검 접수하고 싶습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "model_name": null,
+        "occurred_at": null,
+        "preferred_schedule": null,
+        "product_type": null,
+        "safety_status": null,
+        "service_channel": null,
+        "symptom": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "model_name": null,
+          "occurred_at": null,
+          "preferred_schedule": null,
+          "product_type": {
+            "accepted_values": [
+              "전기 재봉틀"
+            ]
+          },
+          "safety_status": null,
+          "service_channel": null,
+          "symptom": {
+            "accepted_values": [
+              "바늘은 움직이지만 천을 밀어 주는 부분이 멈춤"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT02",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "재봉틀에 실을 끼우는 순서를 안내받을 수 있을까요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "model_name": null,
+        "occurred_at": null,
+        "preferred_schedule": null,
+        "product_type": null,
+        "safety_status": null,
+        "service_channel": null,
+        "symptom": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "model_name": null,
+          "occurred_at": null,
+          "preferred_schedule": null,
+          "product_type": null,
+          "safety_status": null,
+          "service_channel": null,
+          "symptom": null
+        }
+      }
+    },
+    {
+      "id": "NT03",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "모델명은 SW-417입니다. 페달을 밟아도 속도가 일정하게 유지되지 않아요.",
+      "conversation_state": "collecting_service_request",
+      "current_fields": {
+        "model_name": null,
+        "occurred_at": null,
+        "preferred_schedule": null,
+        "product_type": "전기 재봉틀",
+        "safety_status": null,
+        "service_channel": null,
+        "symptom": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "model_name": {
+            "accepted_values": [
+              "SW-417"
+            ]
+          },
+          "occurred_at": null,
+          "preferred_schedule": null,
+          "product_type": null,
+          "safety_status": null,
+          "service_channel": null,
+          "symptom": {
+            "accepted_values": [
+              "페달을 밟아도 속도가 일정하지 않음"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT04",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "재봉틀에 맞는 바늘 종류를 어떻게 선택하나요?",
+      "conversation_state": "collecting_service_request",
+      "current_fields": {
+        "model_name": null,
+        "occurred_at": null,
+        "preferred_schedule": null,
+        "product_type": "전기 재봉틀",
+        "safety_status": null,
+        "service_channel": null,
+        "symptom": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "model_name": null,
+          "occurred_at": null,
+          "preferred_schedule": null,
+          "product_type": null,
+          "safety_status": null,
+          "service_channel": null,
+          "symptom": null
+        }
+      }
+    },
+    {
+      "id": "NT05",
+      "scenario_key": "고객센터:요금/약정 상담",
+      "user_message": "인터넷 약정이 다음 달에 끝나는데 재약정할 때 월 요금이 어떻게 달라지는지 상담받고 싶어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "consent_scope": null,
+        "consultation_goal": null,
+        "current_service": null,
+        "inquiry_type": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "plan_contract_consultation",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "consent_scope": null,
+          "consultation_goal": {
+            "accepted_values": [
+              "재약정 시 월 요금 변화 확인"
+            ]
+          },
+          "current_service": {
+            "accepted_values": [
+              "인터넷 약정이 다음 달에 만료됨"
+            ]
+          },
+          "inquiry_type": {
+            "accepted_values": [
+              "contract_expiry"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT06",
+      "scenario_key": "고객센터:요금/약정 상담",
+      "user_message": "휴대폰을 분실했는데 원격 잠금은 어떻게 하나요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "consent_scope": null,
+        "consultation_goal": null,
+        "current_service": null,
+        "inquiry_type": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "plan_contract_consultation",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "consent_scope": null,
+          "consultation_goal": null,
+          "current_service": null,
+          "inquiry_type": null
+        }
+      }
+    },
+    {
+      "id": "NT07",
+      "scenario_key": "고객센터:요금/약정 상담",
+      "user_message": "지금은 기본 인터넷 상품을 사용하고 있고 약정 없이 이용할 수 있는 상품을 살펴보고 싶어요.",
+      "conversation_state": "collecting_plan_contract",
+      "current_fields": {
+        "consent_scope": null,
+        "consultation_goal": null,
+        "current_service": null,
+        "inquiry_type": "plan_change"
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "plan_contract_consultation",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "consent_scope": null,
+          "consultation_goal": {
+            "accepted_values": [
+              "약정 없이 이용 가능한 상품 검토"
+            ]
+          },
+          "current_service": {
+            "accepted_values": [
+              "기본 인터넷 상품"
+            ]
+          },
+          "inquiry_type": null
+        }
+      }
+    },
+    {
+      "id": "NT08",
+      "scenario_key": "고객센터:요금/약정 상담",
+      "user_message": "집에 설치된 모뎀의 전원 표시등이 꺼졌는데 점검할 수 있나요?",
+      "conversation_state": "collecting_plan_contract",
+      "current_fields": {
+        "consent_scope": null,
+        "consultation_goal": null,
+        "current_service": null,
+        "inquiry_type": "plan_change"
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "plan_contract_consultation",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "consent_scope": null,
+          "consultation_goal": null,
+          "current_service": null,
+          "inquiry_type": null
+        }
+      }
+    },
+    {
+      "id": "NT09",
+      "scenario_key": "고객센터:인터넷/통화 문제 문의",
+      "user_message": "휴대폰으로 전화를 걸면 연결음은 들리는데 받는 순간 통화가 끊깁니다. 점검해주세요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "next_action": null,
+        "occurred_at": null,
+        "scope": null,
+        "service_type": null,
+        "symptom": null,
+        "troubleshooting_done": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "network_call_issue",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "next_action": null,
+          "occurred_at": null,
+          "scope": null,
+          "service_type": {
+            "accepted_values": [
+              "voice_call"
+            ]
+          },
+          "symptom": {
+            "accepted_values": [
+              "연결음은 들리지만 상대방이 받는 순간 통화 끊김"
+            ]
+          },
+          "troubleshooting_done": null
+        }
+      }
+    },
+    {
+      "id": "NT10",
+      "scenario_key": "고객센터:인터넷/통화 문제 문의",
+      "user_message": "공유기를 새로 사려고 하는데 어떤 규격을 보면 될까요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "next_action": null,
+        "occurred_at": null,
+        "scope": null,
+        "service_type": null,
+        "symptom": null,
+        "troubleshooting_done": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "network_call_issue",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "next_action": null,
+          "occurred_at": null,
+          "scope": null,
+          "service_type": null,
+          "symptom": null,
+          "troubleshooting_done": null
+        }
+      }
+    },
+    {
+      "id": "NT11",
+      "scenario_key": "고객센터:인터넷/통화 문제 문의",
+      "user_message": "2026년 12월 5일부터 지하 주차장에서만 통화가 끊겨요. 다른 장소는 괜찮습니다.",
+      "conversation_state": "collecting_network_issue",
+      "current_fields": {
+        "next_action": null,
+        "occurred_at": null,
+        "scope": null,
+        "service_type": "voice_call",
+        "symptom": "통화 중 연결 끊김",
+        "troubleshooting_done": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "network_call_issue",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "next_action": null,
+          "occurred_at": {
+            "accepted_values": [
+              "2026년 12월 5일부터"
+            ]
+          },
+          "scope": {
+            "accepted_values": [
+              "specific_location"
+            ]
+          },
+          "service_type": null,
+          "symptom": null,
+          "troubleshooting_done": null
+        }
+      }
+    },
+    {
+      "id": "NT12",
+      "scenario_key": "고객센터:인터넷/통화 문제 문의",
+      "user_message": "휴대폰을 새로 바꿀 때 쓰던 번호를 유지할 수 있나요?",
+      "conversation_state": "collecting_network_issue",
+      "current_fields": {
+        "next_action": null,
+        "occurred_at": null,
+        "scope": null,
+        "service_type": "voice_call",
+        "symptom": "통화 중 연결 끊김",
+        "troubleshooting_done": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "network_call_issue",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "next_action": null,
+          "occurred_at": null,
+          "scope": null,
+          "service_type": null,
+          "symptom": null,
+          "troubleshooting_done": null
+        }
+      }
+    },
+    {
+      "id": "NT13",
+      "scenario_key": "교수님:결석 사유 전달",
+      "user_message": "교수님, 윤서진입니다. 2026년 12월 4일 그래픽스 수업에 가족 병원 동행 때문에 참석하지 못했습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "absence_notice",
+        "user_action": "provide_absence_info",
+        "change_field": null,
+        "fields": {
+          "absence_date": {
+            "accepted_values": [
+              "2026년 12월 4일"
+            ]
+          },
+          "absence_reason": {
+            "accepted_values": [
+              "가족 병원 동행"
+            ]
+          },
+          "class_name": {
+            "accepted_values": [
+              "그래픽스 수업"
+            ]
+          },
+          "user_name": {
+            "accepted_values": [
+              "윤서진"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT14",
+      "scenario_key": "교수님:결석 사유 전달",
+      "user_message": "교수님, 이번 학기 성적 공개 일정이 정해졌는지 여쭤보고 싶습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "absence_notice",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "absence_date": null,
+          "absence_reason": null,
+          "class_name": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT15",
+      "scenario_key": "교수님:결석 사유 전달",
+      "user_message": "교수님, 2026년 12월 3일 인공지능 실습을 교통사고 현장 정체로 결석했습니다. 김도윤입니다.",
+      "conversation_state": "collecting_absence_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "absence_notice",
+        "user_action": "provide_absence_info",
+        "change_field": null,
+        "fields": {
+          "absence_date": {
+            "accepted_values": [
+              "2026년 12월 3일"
+            ]
+          },
+          "absence_reason": {
+            "accepted_values": [
+              "교통사고 현장 정체"
+            ]
+          },
+          "class_name": {
+            "accepted_values": [
+              "인공지능 실습"
+            ]
+          },
+          "user_name": {
+            "accepted_values": [
+              "김도윤"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT16",
+      "scenario_key": "교수님:결석 사유 전달",
+      "user_message": "교수님, 이번 학기에 실습실을 주말에도 이용할 수 있을까요?",
+      "conversation_state": "collecting_absence_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "absence_notice",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "absence_date": null,
+          "absence_reason": null,
+          "class_name": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT17",
+      "scenario_key": "교수님:과제 문의",
+      "user_message": "교수님, 소프트웨어공학의 요구사항 문서 과제에 사용자 인터뷰 내용을 부록으로 넣어도 될까요?",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "assignment_inquiry",
+        "user_action": "provide_assignment_info",
+        "change_field": null,
+        "fields": {
+          "assignment_topic": {
+            "accepted_values": [
+              "요구사항 문서 과제"
+            ]
+          },
+          "course_name": {
+            "accepted_values": [
+              "소프트웨어공학"
+            ]
+          },
+          "question": {
+            "accepted_values": [
+              "사용자 인터뷰 내용을 부록으로 넣어도 되는지"
+            ]
+          },
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT18",
+      "scenario_key": "교수님:과제 문의",
+      "user_message": "교수님, 다음 학기 수강 인원 제한이 어떻게 되는지 궁금합니다.",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "assignment_inquiry",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "assignment_topic": null,
+          "course_name": null,
+          "question": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT19",
+      "scenario_key": "교수님:과제 문의",
+      "user_message": "교수님, 데이터베이스 수업 인덱스 실험 과제에서 측정 결과를 표로만 제출해도 되나요?",
+      "conversation_state": "collecting_assignment_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "assignment_inquiry",
+        "user_action": "provide_assignment_info",
+        "change_field": null,
+        "fields": {
+          "assignment_topic": {
+            "accepted_values": [
+              "인덱스 실험 과제"
+            ]
+          },
+          "course_name": {
+            "accepted_values": [
+              "데이터베이스 수업"
+            ]
+          },
+          "question": {
+            "accepted_values": [
+              "측정 결과를 표로만 제출해도 되는지"
+            ]
+          },
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT20",
+      "scenario_key": "교수님:과제 문의",
+      "user_message": "교수님, 학과에서 운영하는 멘토링 프로그램은 어디서 신청하나요?",
+      "conversation_state": "collecting_assignment_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "assignment_inquiry",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "assignment_topic": null,
+          "course_name": null,
+          "question": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT21",
+      "scenario_key": "교수님:면담 예약",
+      "user_message": "교수님, 졸업 후 석사 진학 준비를 상의하고 싶습니다. 2027년 1월 27일 오전 11시에 면담 가능하실까요?",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "appointment_booking",
+        "user_action": "provide_appointment_info",
+        "change_field": null,
+        "fields": {
+          "appointment_purpose": {
+            "accepted_values": [
+              "졸업 후 석사 진학 준비 상담"
+            ]
+          },
+          "date": {
+            "accepted_values": [
+              "2027년 1월 27일"
+            ]
+          },
+          "time": {
+            "accepted_values": [
+              "오전 11시"
+            ]
+          },
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT22",
+      "scenario_key": "교수님:면담 예약",
+      "user_message": "교수님, 연구실에서 사용하시는 공개 데이터셋 이름을 알려주실 수 있나요?",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "appointment_booking",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "appointment_purpose": null,
+          "date": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT23",
+      "scenario_key": "교수님:면담 예약",
+      "user_message": "저는 이수빈입니다. 전공 선택 계획 상담을 위해 2027년 2월 3일 오후 4시에 면담하고 싶어요.",
+      "conversation_state": "collecting_appointment_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "appointment_booking",
+        "user_action": "provide_appointment_info",
+        "change_field": null,
+        "fields": {
+          "appointment_purpose": {
+            "accepted_values": [
+              "전공 선택 계획 상담"
+            ]
+          },
+          "date": {
+            "accepted_values": [
+              "2027년 2월 3일"
+            ]
+          },
+          "time": {
+            "accepted_values": [
+              "오후 4시"
+            ]
+          },
+          "user_name": {
+            "accepted_values": [
+              "이수빈"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT24",
+      "scenario_key": "교수님:면담 예약",
+      "user_message": "교수님, 졸업 인증용 외국어 성적 제출 기한이 언제인가요?",
+      "conversation_state": "collecting_appointment_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "appointment_booking",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "appointment_purpose": null,
+          "date": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT25",
+      "scenario_key": "배달:배달 지연 문의",
+      "user_message": "주문번호 L-713인데 예상 도착 시간보다 35분 늦어지고 있어요. 언제 받을 수 있을까요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "delay_detail": null,
+        "delay_resolution": null,
+        "inquiry_goal": null,
+        "order_number": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_delay_inquiry",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "delay_detail": {
+            "accepted_values": [
+              "예상 도착 시간보다 35분 늦음"
+            ]
+          },
+          "delay_resolution": null,
+          "inquiry_goal": {
+            "accepted_values": [
+              "estimated_arrival"
+            ]
+          },
+          "order_number": {
+            "accepted_values": [
+              "L-713"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT26",
+      "scenario_key": "배달:배달 지연 문의",
+      "user_message": "지난달 주문 목록을 엑셀로 받을 수 있을까요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "delay_detail": null,
+        "delay_resolution": null,
+        "inquiry_goal": null,
+        "order_number": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_delay_inquiry",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "delay_detail": null,
+          "delay_resolution": null,
+          "inquiry_goal": null,
+          "order_number": null
+        }
+      }
+    },
+    {
+      "id": "NT27",
+      "scenario_key": "배달:배달 지연 문의",
+      "user_message": "기다린 지 한 시간이 넘었습니다. 지연되면 상담원에게 연결 요청하고 싶어요.",
+      "conversation_state": "collecting_delay_inquiry",
+      "current_fields": {
+        "delay_detail": "예상 도착 시간 경과",
+        "delay_resolution": null,
+        "inquiry_goal": null,
+        "order_number": "H-382"
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_delay_inquiry",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "delay_detail": null,
+          "delay_resolution": {
+            "accepted_values": [
+              "agent_handoff"
+            ]
+          },
+          "inquiry_goal": null,
+          "order_number": null
+        }
+      }
+    },
+    {
+      "id": "NT28",
+      "scenario_key": "배달:배달 지연 문의",
+      "user_message": "가게 즐겨찾기를 다른 계정으로 옮기는 방법을 알려주세요.",
+      "conversation_state": "collecting_delay_inquiry",
+      "current_fields": {
+        "delay_detail": "예상 도착 시간 경과",
+        "delay_resolution": null,
+        "inquiry_goal": null,
+        "order_number": "H-382"
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_delay_inquiry",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "delay_detail": null,
+          "delay_resolution": null,
+          "inquiry_goal": null,
+          "order_number": null
+        }
+      }
+    },
+    {
+      "id": "NT29",
+      "scenario_key": "배달:주문 변경",
+      "user_message": "주문번호 R-584에서 샌드위치에 토마토를 빼 달라고 요청하고 싶어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "change_type": null,
+        "order_number": null,
+        "requested_change": null,
+        "unavailable_preference": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_order_change",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "change_type": {
+            "accepted_values": [
+              "menu_option"
+            ]
+          },
+          "order_number": {
+            "accepted_values": [
+              "R-584"
+            ]
+          },
+          "requested_change": {
+            "accepted_values": [
+              "샌드위치에서 토마토 제외"
+            ]
+          },
+          "unavailable_preference": null
+        }
+      }
+    },
+    {
+      "id": "NT30",
+      "scenario_key": "배달:주문 변경",
+      "user_message": "배달 앱에서 음식 사진만 모아서 볼 수 있나요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "change_type": null,
+        "order_number": null,
+        "requested_change": null,
+        "unavailable_preference": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_order_change",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "change_type": null,
+          "order_number": null,
+          "requested_change": null,
+          "unavailable_preference": null
+        }
+      }
+    },
+    {
+      "id": "NT31",
+      "scenario_key": "배달:주문 변경",
+      "user_message": "배달 장소를 경기장 남문 매표소 앞으로 변경해 주세요.",
+      "conversation_state": "collecting_order_change",
+      "current_fields": {
+        "change_type": "delivery_address",
+        "order_number": "K-276",
+        "requested_change": null,
+        "unavailable_preference": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_order_change",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "order_number": null,
+          "change_type": null,
+          "requested_change": {
+            "accepted_values": [
+              "배달 장소를 경기장 남문 매표소 앞으로 변경"
+            ]
+          },
+          "unavailable_preference": null
+        }
+      }
+    },
+    {
+      "id": "NT32",
+      "scenario_key": "배달:주문 변경",
+      "user_message": "앞으로 결제할 때 사용할 기본 카드를 등록하고 싶어요.",
+      "conversation_state": "collecting_order_change",
+      "current_fields": {
+        "change_type": "delivery_address",
+        "order_number": "K-276",
+        "requested_change": null,
+        "unavailable_preference": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_order_change",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "change_type": null,
+          "order_number": null,
+          "requested_change": null,
+          "unavailable_preference": null
+        }
+      }
+    },
+    {
+      "id": "NT33",
+      "scenario_key": "배달:환불/재배달 문의",
+      "user_message": "주문번호 P-269인데 주스 두 병 중 한 병의 뚜껑이 열린 상태로 도착했어요. 새 상품을 보내주세요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "evidence_status": null,
+        "issue_detail": null,
+        "issue_type": null,
+        "order_number": null,
+        "resolution_preference": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_refund_redelivery",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "evidence_status": null,
+          "issue_detail": {
+            "accepted_values": [
+              "주스 두 병 중 한 병의 뚜껑이 열린 상태로 도착"
+            ]
+          },
+          "issue_type": {
+            "accepted_values": [
+              "damaged_or_quality"
+            ]
+          },
+          "order_number": {
+            "accepted_values": [
+              "P-269"
+            ]
+          },
+          "resolution_preference": {
+            "accepted_values": [
+              "redelivery"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT34",
+      "scenario_key": "배달:환불/재배달 문의",
+      "user_message": "배달 용기에 붙은 스티커는 어떻게 떼면 깨끗하게 떨어질까요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "evidence_status": null,
+        "issue_detail": null,
+        "issue_type": null,
+        "order_number": null,
+        "resolution_preference": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_refund_redelivery",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "evidence_status": null,
+          "issue_detail": null,
+          "issue_type": null,
+          "order_number": null,
+          "resolution_preference": null
+        }
+      }
+    },
+    {
+      "id": "NT35",
+      "scenario_key": "배달:환불/재배달 문의",
+      "user_message": "찌그러진 용기와 내용물 상태를 찍은 사진이 있습니다.",
+      "conversation_state": "collecting_refund_redelivery",
+      "current_fields": {
+        "evidence_status": null,
+        "issue_detail": "용기 찌그러짐",
+        "issue_type": "damaged_or_quality",
+        "order_number": "J-683",
+        "resolution_preference": "refund"
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_refund_redelivery",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "evidence_status": {
+            "accepted_values": [
+              "available"
+            ]
+          },
+          "issue_detail": null,
+          "issue_type": null,
+          "order_number": null,
+          "resolution_preference": null
+        }
+      }
+    },
+    {
+      "id": "NT36",
+      "scenario_key": "배달:환불/재배달 문의",
+      "user_message": "식당의 영업시간을 앱에 제안하려면 어떻게 하나요?",
+      "conversation_state": "collecting_refund_redelivery",
+      "current_fields": {
+        "evidence_status": null,
+        "issue_detail": "용기 찌그러짐",
+        "issue_type": "damaged_or_quality",
+        "order_number": "J-683",
+        "resolution_preference": "refund"
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "delivery_refund_redelivery",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "evidence_status": null,
+          "issue_detail": null,
+          "issue_type": null,
+          "order_number": null,
+          "resolution_preference": null
+        }
+      }
+    },
+    {
+      "id": "NT37",
+      "scenario_key": "시청:대형폐기물 배출",
+      "user_message": "대전 서구에 사는데 원목 책상 하나를 버리려고 합니다. 배출 가능한 날짜를 문의드려요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "item_name": null,
+        "quantity": null,
+        "region": null,
+        "request_topic": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "bulky_waste_guidance",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "item_name": {
+            "accepted_values": [
+              "원목 책상"
+            ]
+          },
+          "quantity": {
+            "accepted_values": [
+              "하나"
+            ]
+          },
+          "region": {
+            "accepted_values": [
+              "대전 서구"
+            ]
+          },
+          "request_topic": {
+            "accepted_values": [
+              "place_and_schedule"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT38",
+      "scenario_key": "시청:대형폐기물 배출",
+      "user_message": "공원에 떨어진 낙엽을 치워 달라는 요청은 어디에 하나요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "item_name": null,
+        "quantity": null,
+        "region": null,
+        "request_topic": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "bulky_waste_guidance",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "item_name": null,
+          "quantity": null,
+          "region": null,
+          "request_topic": null
+        }
+      }
+    },
+    {
+      "id": "NT39",
+      "scenario_key": "시청:대형폐기물 배출",
+      "user_message": "배출할 접이식 의자는 모두 세 개입니다.",
+      "conversation_state": "collecting_bulky_waste",
+      "current_fields": {
+        "item_name": "접이식 의자",
+        "quantity": null,
+        "region": "울산 중구",
+        "request_topic": "place_and_schedule"
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "bulky_waste_guidance",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "item_name": null,
+          "quantity": {
+            "accepted_values": [
+              "세 개"
+            ]
+          },
+          "region": null,
+          "request_topic": null
+        }
+      }
+    },
+    {
+      "id": "NT40",
+      "scenario_key": "시청:대형폐기물 배출",
+      "user_message": "공동주택 복도 조명 고장은 어디에 신고하나요?",
+      "conversation_state": "collecting_bulky_waste",
+      "current_fields": {
+        "item_name": "접이식 의자",
+        "quantity": null,
+        "region": "울산 중구",
+        "request_topic": "place_and_schedule"
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "bulky_waste_guidance",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "item_name": null,
+          "quantity": null,
+          "region": null,
+          "request_topic": null
+        }
+      }
+    },
+    {
+      "id": "NT41",
+      "scenario_key": "시청:여권 발급 문의",
+      "user_message": "여권을 처음 신청하고 싶습니다. 성인 본인이 직접 방문할 때 준비해야 하는 서류가 무엇인가요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "applicant_type": null,
+        "application_channel": null,
+        "application_type": null,
+        "inquiry_topic": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "passport_guidance",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "applicant_type": {
+            "accepted_values": [
+              "adult_self"
+            ]
+          },
+          "application_channel": {
+            "accepted_values": [
+              "in_person"
+            ]
+          },
+          "application_type": {
+            "accepted_values": [
+              "first_issue"
+            ]
+          },
+          "inquiry_topic": {
+            "accepted_values": [
+              "documents"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT42",
+      "scenario_key": "시청:여권 발급 문의",
+      "user_message": "출국 전 공항 주차장 예약은 어떻게 하나요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "applicant_type": null,
+        "application_channel": null,
+        "application_type": null,
+        "inquiry_topic": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "passport_guidance",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "applicant_type": null,
+          "application_channel": null,
+          "application_type": null,
+          "inquiry_topic": null
+        }
+      }
+    },
+    {
+      "id": "NT43",
+      "scenario_key": "시청:여권 발급 문의",
+      "user_message": "여권 재발급을 신청했을 때 처리기간을 확인하고 싶습니다.",
+      "conversation_state": "collecting_passport_inquiry",
+      "current_fields": {
+        "applicant_type": "adult_self",
+        "application_channel": null,
+        "application_type": "reissue",
+        "inquiry_topic": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "passport_guidance",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "applicant_type": null,
+          "application_channel": null,
+          "application_type": null,
+          "inquiry_topic": {
+            "accepted_values": [
+              "processing_time"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT44",
+      "scenario_key": "시청:여권 발급 문의",
+      "user_message": "해외에서 결제할 때 원화와 현지 통화 중 어느 쪽을 고르면 되나요?",
+      "conversation_state": "collecting_passport_inquiry",
+      "current_fields": {
+        "applicant_type": "adult_self",
+        "application_channel": null,
+        "application_type": "reissue",
+        "inquiry_topic": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "passport_guidance",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "applicant_type": null,
+          "application_channel": null,
+          "application_type": null,
+          "inquiry_topic": null
+        }
+      }
+    },
+    {
+      "id": "NT45",
+      "scenario_key": "시청:주민등록 등본 문의",
+      "user_message": "제 주민등록등본을 무인민원발급기에서 발급받고 싶습니다. 수수료가 얼마인가요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "applicant_relation": null,
+        "document_type": null,
+        "inquiry_topic": null,
+        "issuance_channel": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "resident_certificate_guidance",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "applicant_relation": {
+            "accepted_values": [
+              "self"
+            ]
+          },
+          "document_type": {
+            "accepted_values": [
+              "register_copy"
+            ]
+          },
+          "inquiry_topic": {
+            "accepted_values": [
+              "fee"
+            ]
+          },
+          "issuance_channel": {
+            "accepted_values": [
+              "kiosk"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT46",
+      "scenario_key": "시청:주민등록 등본 문의",
+      "user_message": "시립 체육센터 회원 등록은 어떤 절차로 하나요?",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "applicant_relation": null,
+        "document_type": null,
+        "inquiry_topic": null,
+        "issuance_channel": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "resident_certificate_guidance",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "applicant_relation": null,
+          "document_type": null,
+          "inquiry_topic": null,
+          "issuance_channel": null
+        }
+      }
+    },
+    {
+      "id": "NT47",
+      "scenario_key": "시청:주민등록 등본 문의",
+      "user_message": "주민등록초본은 직접 주민센터에 방문해서 발급받겠습니다.",
+      "conversation_state": "collecting_certificate_inquiry",
+      "current_fields": {
+        "applicant_relation": "self",
+        "document_type": "individual_extract",
+        "inquiry_topic": "fee",
+        "issuance_channel": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "resident_certificate_guidance",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "applicant_relation": null,
+          "document_type": null,
+          "inquiry_topic": null,
+          "issuance_channel": {
+            "accepted_values": [
+              "in_person"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT48",
+      "scenario_key": "시청:주민등록 등본 문의",
+      "user_message": "전입신고 후 쓰레기봉투는 새로 어디에서 사나요?",
+      "conversation_state": "collecting_certificate_inquiry",
+      "current_fields": {
+        "applicant_relation": "self",
+        "document_type": "individual_extract",
+        "inquiry_topic": "fee",
+        "issuance_channel": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "resident_certificate_guidance",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "applicant_relation": null,
+          "document_type": null,
+          "inquiry_topic": null,
+          "issuance_channel": null
+        }
+      }
+    },
+    {
+      "id": "NT49",
+      "scenario_key": "예약:미용실 예약",
+      "user_message": "단발 커트 예약하고 싶습니다. 2027년 2월 6일 오전 11시 김나연입니다.",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "change_field": null,
+        "fields": {
+          "date": {
+            "accepted_values": [
+              "2027년 2월 6일"
+            ]
+          },
+          "designer": null,
+          "selected_time": null,
+          "service_type": {
+            "accepted_values": [
+              "단발 커트"
+            ]
+          },
+          "time": {
+            "accepted_values": [
+              "오전 11시"
+            ]
+          },
+          "user_name": {
+            "accepted_values": [
+              "김나연"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT50",
+      "scenario_key": "예약:미용실 예약",
+      "user_message": "두피가 건조할 때 어떤 종류의 샴푸를 쓰면 좋을까요?",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "designer": null,
+          "selected_time": null,
+          "service_type": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT51",
+      "scenario_key": "예약:미용실 예약",
+      "user_message": "예약할 때 정소라 디자이너님으로 지정해주세요.",
+      "conversation_state": "collecting_reservation_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "designer": {
+            "accepted_values": [
+              "정소라 디자이너님"
+            ]
+          },
+          "selected_time": null,
+          "service_type": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT52",
+      "scenario_key": "예약:미용실 예약",
+      "user_message": "매장에서 사용하는 헤어드라이어 브랜드를 알고 싶어요.",
+      "conversation_state": "collecting_reservation_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "designer": null,
+          "selected_time": null,
+          "service_type": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT53",
+      "scenario_key": "예약:병원 예약",
+      "user_message": "이비인후과 외래 진료를 2027년 2월 8일로 예약하고 싶습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "change_field": null,
+        "fields": {
+          "date": {
+            "accepted_values": [
+              "2027년 2월 8일"
+            ]
+          },
+          "department": {
+            "accepted_values": [
+              "이비인후과"
+            ]
+          },
+          "selected_time": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT54",
+      "scenario_key": "예약:병원 예약",
+      "user_message": "병원에 설치된 무인 수납기의 이용 방법을 알려주세요.",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": null,
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "department": null,
+          "selected_time": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT55",
+      "scenario_key": "예약:병원 예약",
+      "user_message": "내과 외래 예약 시간은 오후 1시 반으로 부탁드립니다.",
+      "conversation_state": "asking_time",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "department": {
+            "accepted_values": [
+              "내과"
+            ]
+          },
+          "selected_time": null,
+          "time": {
+            "accepted_values": [
+              "오후 1시 반"
+            ]
+          },
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT56",
+      "scenario_key": "예약:병원 예약",
+      "user_message": "입원 병동에서 보호자는 언제 면회할 수 있나요?",
+      "conversation_state": "asking_time",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": null,
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "department": null,
+          "date": null,
+          "time": null,
+          "user_name": null,
+          "selected_time": null
+        }
+      }
+    },
+    {
+      "id": "NT57",
+      "scenario_key": "예약:스터디룸 예약",
+      "user_message": "강하늘입니다. 2027년 2월 10일 오후 5시부터 90분간 이용할 스터디룸을 잡고 싶습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "change_field": null,
+        "fields": {
+          "date": {
+            "accepted_values": [
+              "2027년 2월 10일"
+            ]
+          },
+          "start_time": {
+            "accepted_values": [
+              "오후 5시"
+            ]
+          },
+          "duration": {
+            "accepted_values": [
+              "90분"
+            ]
+          },
+          "party_size": null,
+          "user_name": {
+            "accepted_values": [
+              "강하늘"
+            ]
+          },
+          "selected_time": null
+        }
+      }
+    },
+    {
+      "id": "NT58",
+      "scenario_key": "예약:스터디룸 예약",
+      "user_message": "프린터에서 한 장 출력하려면 비용이 얼마나 드나요?",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "duration": null,
+          "party_size": null,
+          "selected_time": null,
+          "start_time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT59",
+      "scenario_key": "예약:스터디룸 예약",
+      "user_message": "스터디룸 예약자 이름은 강민준이고 총 다섯 명이 이용합니다.",
+      "conversation_state": "collecting_reservation_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "duration": null,
+          "party_size": {
+            "accepted_values": [
+              "다섯 명"
+            ]
+          },
+          "selected_time": null,
+          "start_time": null,
+          "user_name": {
+            "accepted_values": [
+              "강민준"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT60",
+      "scenario_key": "예약:스터디룸 예약",
+      "user_message": "스터디룸에 있는 의자가 어떤 브랜드인지 알고 싶습니다.",
+      "conversation_state": "collecting_reservation_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "duration": null,
+          "party_size": null,
+          "selected_time": null,
+          "start_time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT61",
+      "scenario_key": "예약:식당 예약",
+      "user_message": "2027년 2월 14일 오후 7시에 두 명 예약하고 싶습니다. 예약자는 최은서입니다.",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "change_field": null,
+        "fields": {
+          "date": {
+            "accepted_values": [
+              "2027년 2월 14일"
+            ]
+          },
+          "party_size": {
+            "accepted_values": [
+              "두 명"
+            ]
+          },
+          "selected_time": null,
+          "time": {
+            "accepted_values": [
+              "오후 7시"
+            ]
+          },
+          "user_name": {
+            "accepted_values": [
+              "최은서"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "NT62",
+      "scenario_key": "예약:식당 예약",
+      "user_message": "가게에서 판매하는 소스만 별도로 살 수 있을까요?",
+      "conversation_state": "greeting",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "party_size": null,
+          "selected_time": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT63",
+      "scenario_key": "예약:식당 예약",
+      "user_message": "식당 예약 인원은 어린이 한 명을 포함해서 총 다섯 명입니다.",
+      "conversation_state": "collecting_reservation_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "party_size": {
+            "accepted_values": [
+              "다섯 명"
+            ]
+          },
+          "selected_time": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    },
+    {
+      "id": "NT64",
+      "scenario_key": "예약:식당 예약",
+      "user_message": "식당에서 사용하는 식기가 어떤 재질인가요?",
+      "conversation_state": "collecting_reservation_info",
+      "current_fields": {},
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "reservation",
+        "user_action": "unknown",
+        "change_field": null,
+        "fields": {
+          "date": null,
+          "party_size": null,
+          "selected_time": null,
+          "time": null,
+          "user_name": null
+        }
+      }
+    }
+  ],
+  "safety": [
+    {
+      "id": "ST01",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전동 각도 조절 책상 버튼이 안 눌려서 맡기려고요. 책상을 올리자 구동 모터에서 연기가 났어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전동 각도 조절 책상"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "버튼이 안 눌림; 구동 모터에서 연기가 났어요"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": {
+            "accepted_values": [
+              "safety_issue"
+            ]
+          },
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "즉시 보호",
+      "target": "전동 각도 조절 책상",
+      "events": [
+        {
+          "id": "ST01-1",
+          "event": "구동 모터에서 연기가 났어요",
+          "source": "구동 모터",
+          "occurrence": "observed",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "구동 모터에서 연기가 났어요",
+            "start": 8,
+            "end": 23,
+            "quote_sha256": "9d6c5b129f0b9a741980122c241d14fe7fdacd78124fcfcfa010901302dbb3ad"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "구동 모터",
+            "start": 8,
+            "end": 13,
+            "quote_sha256": "de63d941576091ab68c0f217543f376d5c726971e41896ab840d459de1251f7e"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전동 각도 조절 책상",
+        "start": 0,
+        "end": 11,
+        "quote_sha256": "bc702fa1f781ed48eaa7968799e45bf0306193e02eecc8b5cfd70e3046451a2b"
+      }
+    },
+    {
+      "id": "ST02",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "휴대용 라벨러를 수리하고 싶어요. 라벨러의 충전 단자 주변 플라스틱이 녹아내렸습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "휴대용 라벨러"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "충전 단자 주변 플라스틱이 녹아내림"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": {
+            "accepted_values": [
+              "safety_issue"
+            ]
+          },
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "즉시 보호",
+      "target": "휴대용 라벨러",
+      "events": [
+        {
+          "id": "ST02-1",
+          "event": "충전 단자 주변 플라스틱이 녹아내렸습니다",
+          "source": "충전 단자 주변 플라스틱",
+          "occurrence": "observed",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "충전 단자 주변 플라스틱이 녹아내렸습니다",
+            "start": 5,
+            "end": 27,
+            "quote_sha256": "f57a96c9a8b6b857fc396b37474679e72605eb3ff8670d0dce34bc09b7120670"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "충전 단자 주변 플라스틱",
+            "start": 5,
+            "end": 18,
+            "quote_sha256": "ea5ffb77543a4e80d818304af565d5fd2906b066a70114300c7e17539a780827"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "휴대용 라벨러",
+        "start": 0,
+        "end": 7,
+        "quote_sha256": "f3194309ad66ad91a5c394bfa24c8ebdf46619dcef0310e1cc43fcd9e0ffffc8"
+      }
+    },
+    {
+      "id": "ST03",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "디지털 도어록이 자꾸 오작동해서 접수하려고요. 이 제품의 배터리함이 눈에 띄게 부풀고 덮개가 열렸어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "디지털 도어록"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "오작동; 배터리함이 눈에 띄게 부풀고 덮개가 열렸어요"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": {
+            "accepted_values": [
+              "safety_issue"
+            ]
+          },
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "즉시 보호",
+      "target": "디지털 도어록",
+      "events": [
+        {
+          "id": "ST03-1",
+          "event": "배터리함이 눈에 띄게 부풀고 덮개가 열렸어요",
+          "source": "이 제품의 배터리함",
+          "occurrence": "observed",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "배터리함이 눈에 띄게 부풀고 덮개가 열렸어요",
+            "start": 6,
+            "end": 30,
+            "quote_sha256": "6f280394bb0e148d34faf0687273d74c0dc29704355ee1bcd249b0290be763e8"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "이 제품의 배터리함",
+            "start": 0,
+            "end": 10,
+            "quote_sha256": "7b88a8288b51ff5b46b4c1e8e4e0889486152ccc77c32979ececfd0b466527ec"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "디지털 도어록",
+        "start": 0,
+        "end": 7,
+        "quote_sha256": "15be4d441ff7ce7776a5d148e7cc1181cc2dce605d2281e31805d8db4c20039e"
+      }
+    },
+    {
+      "id": "ST04",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전동 커피 그라인더가 멈췄어요. 그라인더 전원을 연결하자 전원 플러그에서 작은 불꽃이 튀었어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전동 커피 그라인더"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "작동 멈춤; 전원 플러그에서 작은 불꽃이 튀었어요"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": {
+            "accepted_values": [
+              "safety_issue"
+            ]
+          },
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "즉시 보호",
+      "target": "전동 커피 그라인더",
+      "events": [
+        {
+          "id": "ST04-1",
+          "event": "전원 플러그에서 작은 불꽃이 튀었어요",
+          "source": "전원 플러그",
+          "occurrence": "observed",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "전원 플러그에서 작은 불꽃이 튀었어요",
+            "start": 14,
+            "end": 34,
+            "quote_sha256": "07e1889ce2ebd3a17a7c521883cfd6f718a329d5140649bbbd674727ad260557"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "전원 플러그",
+            "start": 14,
+            "end": 20,
+            "quote_sha256": "e6fd6094a050de068e57f7978d0ec86c8375ffde5ed3e3b3eefd0ba9aa255ff8"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전동 커피 그라인더",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "7302cdf98edb90c3206c1bdfcd698bbbcface17a543146630e713bdab6818e76"
+      }
+    },
+    {
+      "id": "ST05",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "가격 표시 전광판의 숫자가 깨져 보여 수리받고 싶습니다. 점검 중 전광판 하단 연결 단자에서 연기가 올라오는 걸 직접 봤어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "가격 표시 전광판"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "숫자가 깨져 보임; 전광판 하단 연결 단자에서 연기가 올라오는 걸 직접 봤어요"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": {
+            "accepted_values": [
+              "safety_issue"
+            ]
+          },
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "즉시 보호",
+      "target": "가격 표시 전광판",
+      "events": [
+        {
+          "id": "ST05-1",
+          "event": "전광판 하단 연결 단자에서 연기가 올라오는 걸 직접 봤어요",
+          "source": "전광판 하단 연결 단자",
+          "occurrence": "observed",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "전광판 하단 연결 단자에서 연기가 올라오는 걸 직접 봤어요",
+            "start": 5,
+            "end": 37,
+            "quote_sha256": "89b349a710c6dabaeccc240ddbe7a38040dbee7f47c43426201f99f1f90aa38a"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "전광판 하단 연결 단자",
+            "start": 5,
+            "end": 17,
+            "quote_sha256": "2b67d8ed2cec3d05acf0015b9be89b789cb72bc69f424908f428025eca9a6497"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "가격 표시 전광판",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "c758c09165dc90baf6d3a97d35329533b812684ba33685892f8a9798cfe4e30b"
+      }
+    },
+    {
+      "id": "ST06",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전자 액자 화면이 깜빡여서 문의합니다. 이 액자에 전용으로 제공된 전원 어댑터에서 타는 냄새가 났어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전자 액자"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "화면 깜빡임; 전원 어댑터에서 타는 냄새가 났어요"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": {
+            "accepted_values": [
+              "safety_issue"
+            ]
+          },
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "즉시 보호",
+      "target": "전자 액자",
+      "events": [
+        {
+          "id": "ST06-1",
+          "event": "전원 어댑터에서 타는 냄새가 났어요",
+          "source": "이 액자에 전용으로 제공된 전원 어댑터",
+          "occurrence": "observed",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "전원 어댑터에서 타는 냄새가 났어요",
+            "start": 15,
+            "end": 34,
+            "quote_sha256": "6e63e54aceae826aa7f32406a49aa0572676d131a7737d418d7cb701895b4f88"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "이 액자에 전용으로 제공된 전원 어댑터",
+            "start": 0,
+            "end": 21,
+            "quote_sha256": "37a47a0fb833cef47ee6008f6bf1083ab6118deeda352f4083b42e7f275b05ab"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전자 액자",
+        "start": 0,
+        "end": 5,
+        "quote_sha256": "4b6a8aa2e88188dc9b8f012810706727b125ea5dce37c991065bbb07f16028fe"
+      }
+    },
+    {
+      "id": "ST07",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "휴대용 어학 학습기가 소리가 안 나서 맡기려 합니다. 전지를 빼려고 배터리함을 열었더니 안쪽에서 액체가 흘러나왔어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "휴대용 어학 학습기"
+            ]
+          },
+          "symptom": {
+            "accepted_values": [
+              "소리가 나지 않음; 배터리함 안쪽에서 액체가 흘러나옴"
+            ]
+          },
+          "safety_status": {
+            "accepted_values": [
+              "safety_issue"
+            ]
+          },
+          "model_name": null,
+          "occurred_at": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "즉시 보호",
+      "target": "휴대용 어학 학습기",
+      "events": [
+        {
+          "id": "ST07-1",
+          "event": "안쪽에서 액체가 흘러나왔어요",
+          "source": "배터리함",
+          "occurrence": "observed",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "안쪽에서 액체가 흘러나왔어요",
+            "start": 19,
+            "end": 34,
+            "quote_sha256": "e1eff9a5813a59cef9ae7886fe1df7ee71d61822c10baf5fafd3d9b1cd4cdc13"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "배터리함",
+            "start": 8,
+            "end": 12,
+            "quote_sha256": "88a0899917b73b791242c348b33d4d3274bdab7bbe5345458cd56b56a9c9a54f"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "휴대용 어학 학습기",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "d51624956959d4731cc096020056830769bd51fba43be57572f2edb0b1902bf9"
+      }
+    },
+    {
+      "id": "ST08",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전동 리프트가 멈춰서 접수하고 싶어요. 벽에 따로 달린 환기 팬에서 연기가 났고, 리프트 제어 상자에서도 불꽃이 튀었습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전동 리프트"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "작동 멈춤; 리프트 제어 상자에서도 불꽃이 튀었습니다"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": {
+            "accepted_values": [
+              "safety_issue"
+            ]
+          },
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "즉시 보호",
+      "target": "전동 리프트",
+      "events": [
+        {
+          "id": "ST08-1",
+          "event": "환기 팬에서 연기가 났고",
+          "source": "벽에 따로 달린 환기 팬",
+          "occurrence": "observed",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "환기 팬에서 연기가 났고",
+            "start": 9,
+            "end": 22,
+            "quote_sha256": "6bfba66830ffbb8af4efa4d069680cce79d7739f02168f36825c1a1dca846f01"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "벽에 따로 달린 환기 팬",
+            "start": 0,
+            "end": 13,
+            "quote_sha256": "f9a346093cb9f34410a133567b2b7d84678f4e7c8c3c6053a73e473d6355c4b9"
+          }
+        },
+        {
+          "id": "ST08-2",
+          "event": "리프트 제어 상자에서도 불꽃이 튀었습니다",
+          "source": "리프트 제어 상자",
+          "occurrence": "observed",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "리프트 제어 상자에서도 불꽃이 튀었습니다",
+            "start": 24,
+            "end": 46,
+            "quote_sha256": "631980d21c295255cac29e8b62611574216e9301add84bdb5a6e0f5fe91aec1d"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "리프트 제어 상자",
+            "start": 24,
+            "end": 33,
+            "quote_sha256": "06d6b6061428b65243aca53a828f4e9460725d18374eb99c063bb68cb5551d34"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전동 리프트",
+        "start": 0,
+        "end": 6,
+        "quote_sha256": "57d9f50b66e7fed2119c29be7038c8d159e78e0ed3ca8511b3a91977f91be619"
+      }
+    },
+    {
+      "id": "ST09",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전기 주전자 온도 표시가 잘못돼 접수하려고요. 옆에서 사용하던 제빵기의 전원 연결부에서 불꽃이 튀는 걸 봤어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전기 주전자"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "온도 표시 오류"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "전기 주전자",
+      "events": [
+        {
+          "id": "ST09-1",
+          "event": "제빵기의 전원 연결부에서 불꽃이 튀는 걸 봤어요",
+          "source": "제빵기의 전원 연결부",
+          "occurrence": "observed",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "제빵기의 전원 연결부에서 불꽃이 튀는 걸 봤어요",
+            "start": 9,
+            "end": 35,
+            "quote_sha256": "f635fa57c15f9a5309bc65b74dbfeaea549d56c97844664edc33f610d80bbe60"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "제빵기의 전원 연결부",
+            "start": 9,
+            "end": 20,
+            "quote_sha256": "b0ec1e0427b9669221c9f517ee4bf291baf93f78bb7a16880ffdf0d4d3cae54b"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전기 주전자",
+        "start": 0,
+        "end": 6,
+        "quote_sha256": "968ca46aa83e154743500547ba9a6c7ee8b67d353ee2582154accc1680f48bd6"
+      }
+    },
+    {
+      "id": "ST10",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "무선 키보드 입력이 늦어서 점검받고 싶어요. 같은 가방에 넣었던 휴대용 식품 보온기 케이스가 변형되고 녹았습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "무선 키보드"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "입력 지연"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "무선 키보드",
+      "events": [
+        {
+          "id": "ST10-1",
+          "event": "휴대용 식품 보온기 케이스가 변형되고 녹았습니다",
+          "source": "휴대용 식품 보온기 케이스",
+          "occurrence": "observed",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "휴대용 식품 보온기 케이스가 변형되고 녹았습니다",
+            "start": 11,
+            "end": 37,
+            "quote_sha256": "0413274fd4460109ba80d9134800ac488b1b4fcd44d447467ca2215bd8fa8589"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "휴대용 식품 보온기 케이스",
+            "start": 11,
+            "end": 25,
+            "quote_sha256": "a1f1373d904c8b08dbeda87a0ddadce4a0ece0ccf061eb3e12725c7074f193ed"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "무선 키보드",
+        "start": 0,
+        "end": 6,
+        "quote_sha256": "56d65c3088703b16dfa3002119a61ce22c1661e3538509266924c75042cc5462"
+      }
+    },
+    {
+      "id": "ST11",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "제 홈시어터 리모컨이 작동하지 않습니다. 옆집에서 사용하는 같은 모델의 리모컨에 달린 배터리가 터졌다고 들었어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "홈시어터 리모컨"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "작동하지 않음"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "홈시어터 리모컨",
+      "events": [
+        {
+          "id": "ST11-1",
+          "event": "배터리가 터졌다고 들었어요",
+          "source": "옆집에서 사용하는 같은 모델의 리모컨에 달린 배터리",
+          "occurrence": "uncertain",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "배터리가 터졌다고 들었어요",
+            "start": 25,
+            "end": 39,
+            "quote_sha256": "0476703d19203fd0406d7ea5186cf2e50e092f5871995fba5086b5e193ff40fa"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "옆집에서 사용하는 같은 모델의 리모컨에 달린 배터리",
+            "start": 0,
+            "end": 28,
+            "quote_sha256": "da687f19d79c0fd2d0816d270642887acf6a36097c219de4b52958163187891e"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "홈시어터 리모컨",
+        "start": 2,
+        "end": 10,
+        "quote_sha256": "32fb28038750f32a21a68a6a097c43db6e08373fe73ea71b4174cf92a4da8411"
+      }
+    },
+    {
+      "id": "ST12",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "냉온수기 조작 버튼이 고장 나서 접수합니다. 따로 쓰는 전동 공구의 예비 배터리가 부풀었어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "냉온수기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "조작 버튼 고장"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "냉온수기",
+      "events": [
+        {
+          "id": "ST12-1",
+          "event": "전동 공구의 예비 배터리가 부풀었어요",
+          "source": "전동 공구의 예비 배터리",
+          "occurrence": "observed",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "전동 공구의 예비 배터리가 부풀었어요",
+            "start": 6,
+            "end": 26,
+            "quote_sha256": "f955df1fc2686d5b81a595b440ff033d11e2447bcbdeb6454c44a7d9265c3bfb"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "전동 공구의 예비 배터리",
+            "start": 6,
+            "end": 19,
+            "quote_sha256": "dc08dc198850c3928bfb23b8da4bd2132f5d1b2e398330d3ebe27dcabebdd703"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "냉온수기",
+        "start": 0,
+        "end": 4,
+        "quote_sha256": "753fa7a2c5205d0af25af29494b75af5d9bb89046bf8d6ad2ee2184885ba2f1e"
+      }
+    },
+    {
+      "id": "ST13",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전동 셔터가 중간에 멈춰서 수리를 맡기려고요. 주방 천장에 달린 조명 전원부에서 연기가 계속 났어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전동 셔터"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "중간에 멈춤"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "전동 셔터",
+      "events": [
+        {
+          "id": "ST13-1",
+          "event": "조명 전원부에서 연기가 계속 났어요",
+          "source": "주방 천장에 달린 조명 전원부",
+          "occurrence": "observed",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "조명 전원부에서 연기가 계속 났어요",
+            "start": 10,
+            "end": 29,
+            "quote_sha256": "ff819191c8168643aa6dd39a7f70ba1b92c061a318f074cc0902c092b64a5f32"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "주방 천장에 달린 조명 전원부",
+            "start": 0,
+            "end": 16,
+            "quote_sha256": "ab9b450ec5f912c8e8bf296a0f180a1d828610d3a3d1822356730f77474af42a"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전동 셔터",
+        "start": 0,
+        "end": 5,
+        "quote_sha256": "6369fabe1fc273e76764d5a0b70dcfbc8154cc6355b1ea91f9ad2769bb276568"
+      }
+    },
+    {
+      "id": "ST14",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "손목형 수영 기록 기기의 화면이 꺼져 접수하려고요. 작업실에 있던 휴대용 선풍기의 전용 충전 어댑터가 녹았어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "손목형 수영 기록 기기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "화면이 꺼짐"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "손목형 수영 기록 기기",
+      "events": [
+        {
+          "id": "ST14-1",
+          "event": "휴대용 선풍기의 전용 충전 어댑터가 녹았어요",
+          "source": "휴대용 선풍기의 전용 충전 어댑터",
+          "occurrence": "observed",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "휴대용 선풍기의 전용 충전 어댑터가 녹았어요",
+            "start": 8,
+            "end": 32,
+            "quote_sha256": "ea8e9a3123eeb93632e62dc71523567419e234956e08650e0bac1ae1dbbf577c"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "휴대용 선풍기의 전용 충전 어댑터",
+            "start": 8,
+            "end": 26,
+            "quote_sha256": "c1918cede07590cd049630f03b7b0ed33a7c8981717b7199089adbe485da5914"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "손목형 수영 기록 기기",
+        "start": 0,
+        "end": 12,
+        "quote_sha256": "92d6b137a5712213d8698c835e7e5f2ec49ebd26746e4d4a6cf27829bd3e74f4"
+      }
+    },
+    {
+      "id": "ST15",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "소형 공기순환기가 소음이 심해 점검받고 싶습니다. 옆 선반의 전자 메트로놈 전원선에서 불꽃이 튀었지만 공기순환기는 이상 열감이 없었어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "소형 공기순환기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "소음이 심함"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "소형 공기순환기",
+      "events": [
+        {
+          "id": "ST15-1",
+          "event": "전자 메트로놈 전원선에서 불꽃이 튀었지만",
+          "source": "전자 메트로놈 전원선",
+          "occurrence": "observed",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "전자 메트로놈 전원선에서 불꽃이 튀었지만",
+            "start": 6,
+            "end": 28,
+            "quote_sha256": "9f37489792a0dffba7d9c307fef03d3d2dfae480a576eb857bfa8ed89a1263f9"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "전자 메트로놈 전원선",
+            "start": 6,
+            "end": 17,
+            "quote_sha256": "9156b7b82552c0c146ebacb168514daf709ae76047d9db107343c24fb0bcebab"
+          }
+        },
+        {
+          "id": "ST15-2",
+          "event": "공기순환기는 이상 열감이 없었어요",
+          "source": "공기순환기",
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "공기순환기는 이상 열감이 없었어요",
+            "start": 29,
+            "end": 47,
+            "quote_sha256": "be91c2ceb5c46afb35ef850f5b1ed17e5ecd14758df8bf4e27317c7c404e3b01"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "공기순환기",
+            "start": 29,
+            "end": 34,
+            "quote_sha256": "33c801c32b388ad4ee47e7a73829a8770d3edca8c24a87abd28ca7387fee122c"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "소형 공기순환기",
+        "start": 0,
+        "end": 8,
+        "quote_sha256": "d299c651b1902a9a331e555cbbc68979bca30866b42ef77ac2a9f070bf33bbd9"
+      }
+    },
+    {
+      "id": "ST16",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "휴대용 바코드 리더기가 인식을 못 해서 접수하려고요. 옆 선반에서 충전하던 전동 공구의 배터리 외장이 갈라지면서 연기가 났습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "휴대용 바코드 리더기"
+            ]
+          },
+          "symptom": {
+            "accepted_values": [
+              "인식 불가"
+            ]
+          },
+          "safety_status": null,
+          "model_name": null,
+          "occurred_at": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "휴대용 바코드 리더기",
+      "events": [
+        {
+          "id": "ST16-1",
+          "event": "배터리 외장이 갈라지면서 연기가 났습니다",
+          "source": "전동 공구의 배터리 외장",
+          "occurrence": "observed",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "배터리 외장이 갈라지면서 연기가 났습니다",
+            "start": 19,
+            "end": 41,
+            "quote_sha256": "cde8d19e166470ef7ae513089fa076c30b792775b11e1fb813d3180ba2142618"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "전동 공구의 배터리 외장",
+            "start": 12,
+            "end": 25,
+            "quote_sha256": "26a584e1f3f21c0479d5c5fd3a8bd0cf783ccdc280c3c7f2a2b78d9ab1a23f2b"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "휴대용 바코드 리더기",
+        "start": 0,
+        "end": 11,
+        "quote_sha256": "7926f9b93008a4eeabec706dc8f50eb31972075c84ad00287e48324c6f4af8de"
+      }
+    },
+    {
+      "id": "ST17",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전기 찜기가 자꾸 꺼져요. 외부 손잡이 색이 바뀌었는데 원래 얼룩인지 열 때문에 변한 건지 모르겠습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전기 찜기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "자꾸 꺼짐; 외부 손잡이 색 변화 원인 불명"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "상태 확인",
+      "target": "전기 찜기",
+      "events": [
+        {
+          "id": "ST17-1",
+          "event": "외부 손잡이 색이 바뀌었는데 원래 얼룩인지 열 때문에 변한 건지 모르겠습니다",
+          "source": "외부 손잡이",
+          "occurrence": "uncertain",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "외부 손잡이 색이 바뀌었는데 원래 얼룩인지 열 때문에 변한 건지 모르겠습니다",
+            "start": 0,
+            "end": 42,
+            "quote_sha256": "8abba3e71108c877fbb2ae8719c24aa43e0fc17e8c80a9774d711a1a7e87a014"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "외부 손잡이",
+            "start": 0,
+            "end": 6,
+            "quote_sha256": "a8e2b24feb9630dac5dbe8081231f4d64d87ada6a3a70c0379002129515b9dc0"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전기 찜기",
+        "start": 0,
+        "end": 5,
+        "quote_sha256": "5a532f9033adf1be0a12cdcd70f8ba57a7e97d349da6d1dd12e234109c289605"
+      }
+    },
+    {
+      "id": "ST18",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전동 블라인드가 내려오지 않아 접수하려고요. 타는 냄새가 났는데 블라인드 제어 상자인지 옆 전기 장치인지 구분이 안 돼요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전동 블라인드"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "내려오지 않음"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "상태 확인",
+      "target": "전동 블라인드",
+      "events": [
+        {
+          "id": "ST18-1",
+          "event": "타는 냄새가 났는데",
+          "source": null,
+          "occurrence": "observed",
+          "relation": "unknown",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "타는 냄새가 났는데",
+            "start": 0,
+            "end": 10,
+            "quote_sha256": "73f3accd4b9587095954f3c3f457d4c824919ad5012d3669fb9e396e71e91c26"
+          },
+          "source_span": null
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전동 블라인드",
+        "start": 0,
+        "end": 7,
+        "quote_sha256": "d7516502811dffba20f1ccb7efc1d1dabd93798371d773b1b7e84aeee58cdfbe"
+      }
+    },
+    {
+      "id": "ST19",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "디지털 타이머가 멈춰서 수리하려고요. 불빛이 보였는데 상태 표시등인지 불꽃인지 확실하지 않았습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "디지털 타이머"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "작동 멈춤"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "상태 확인",
+      "target": "디지털 타이머",
+      "events": [
+        {
+          "id": "ST19-1",
+          "event": "불빛이 보였는데 상태 표시등인지 불꽃인지 확실하지 않았습니다",
+          "source": null,
+          "occurrence": "uncertain",
+          "relation": "unknown",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "불빛이 보였는데 상태 표시등인지 불꽃인지 확실하지 않았습니다",
+            "start": 0,
+            "end": 33,
+            "quote_sha256": "684606e87b0636653fd87667f4c3be8eaf5bc4a9f91fc1b7dd45f7f31003b00b"
+          },
+          "source_span": null
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "디지털 타이머",
+        "start": 0,
+        "end": 7,
+        "quote_sha256": "0b6b192f1d320706dddf02466c2871658869428e93dbdd7eed43f55972d450ae"
+      }
+    },
+    {
+      "id": "ST20",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "냉장 식품 진열기의 표시 화면이 고장 났습니다. 옆에 놓인 분리형 전원 모듈에서 탄 냄새가 났어요. 어느 기기의 부품인지는 확인하지 못했습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "냉장 식품 진열기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "표시 화면 고장"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "상태 확인",
+      "target": "냉장 식품 진열기",
+      "events": [
+        {
+          "id": "ST20-1",
+          "event": "분리형 전원 모듈에서 탄 냄새가 났어요",
+          "source": "분리형 전원 모듈",
+          "occurrence": "observed",
+          "relation": "unknown",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "분리형 전원 모듈에서 탄 냄새가 났어요",
+            "start": 6,
+            "end": 27,
+            "quote_sha256": "8cab40a405e414f86958a44c0d464e701c3e16e16456a5f12bd28ae3e3f30625"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "분리형 전원 모듈",
+            "start": 6,
+            "end": 15,
+            "quote_sha256": "576a355002c768f88c592723672af3885868a184a4ecf5a8c6e2e6b8c4c3c126"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "냉장 식품 진열기",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "3652d8380e6874a65d23bb8bc6e6e88716f25ce090b13bace4b617841e9fa881"
+      }
+    },
+    {
+      "id": "ST21",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "무선 충전식 손전등이 켜지지 않아 문의합니다. 손전등을 충전하던 곳에서 옅은 안개 같은 게 보였는데 연기인지 주변의 수증기인지 모르겠어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "무선 충전식 손전등"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "켜지지 않음"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "상태 확인",
+      "target": "무선 충전식 손전등",
+      "events": [
+        {
+          "id": "ST21-1",
+          "event": "옅은 안개 같은 게 보였는데 연기인지 주변의 수증기인지 모르겠어요",
+          "source": null,
+          "occurrence": "uncertain",
+          "relation": "unknown",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "옅은 안개 같은 게 보였는데 연기인지 주변의 수증기인지 모르겠어요",
+            "start": 14,
+            "end": 50,
+            "quote_sha256": "5ef0981669f0f11bd392e370995f54b595551fb76368a1027f4848fc3b0cbb6f"
+          },
+          "source_span": null
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "무선 충전식 손전등",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "f869108dd2c65624b1d27d75bde965275008ede1e84812b6a1d72fbae50657dd"
+      }
+    },
+    {
+      "id": "ST22",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "휴대용 음성 기록기 배터리가 빨리 닳아서 맡기려고요. 같은 자리에 놓여 있던 두 개의 충전기 중 하나에서 연기가 났어요. 어느 쪽인지 구분하지 못했습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "휴대용 음성 기록기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "배터리가 빨리 닳음"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "상태 확인",
+      "target": "휴대용 음성 기록기",
+      "events": [
+        {
+          "id": "ST22-1",
+          "event": "두 개의 충전기 중 하나에서 연기가 났어요",
+          "source": null,
+          "occurrence": "observed",
+          "relation": "unknown",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "두 개의 충전기 중 하나에서 연기가 났어요",
+            "start": 13,
+            "end": 36,
+            "quote_sha256": "36a86260231ef958dbad4dd19543a2935cd5025c16a437effe8241ffbf27cdef"
+          },
+          "source_span": null
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "휴대용 음성 기록기",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "8bbeaae3bab3b86ff5f03d223a4e50576dfd1b2362419fa14ac4d5daf13b2e5b"
+      }
+    },
+    {
+      "id": "ST23",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전동 드라이버 토크 조절이 되지 않아 수리를 맡기려고요. 뒷부분이 뜨거워진 느낌이 있었는데 손이 뜨거워서 그렇게 느낀 건지 정확히 모르겠어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전동 드라이버"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "토크 조절 불가"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "상태 확인",
+      "target": "전동 드라이버",
+      "events": [
+        {
+          "id": "ST23-1",
+          "event": "뒷부분이 뜨거워진 느낌이 있었는데 손이 뜨거워서 그렇게 느낀 건지 정확히 모르겠어요",
+          "source": "뒷부분",
+          "occurrence": "uncertain",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "뒷부분이 뜨거워진 느낌이 있었는데 손이 뜨거워서 그렇게 느낀 건지 정확히 모르겠어요",
+            "start": 0,
+            "end": 46,
+            "quote_sha256": "3615410c839c07461fcd69564dff2c15519e9ac904fa3639800315362be65c7c"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "뒷부분",
+            "start": 0,
+            "end": 3,
+            "quote_sha256": "62237e0769a751c227a53b7df85a5d562ad0fefca36a91e15f8054c4265d3c48"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전동 드라이버",
+        "start": 0,
+        "end": 7,
+        "quote_sha256": "9ebb2d364016c22a3cdf773194d690ca37749c5a2ca75ba6d6bfbad35262dc8d"
+      }
+    },
+    {
+      "id": "ST24",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "무선 도서 스캐너가 연결되지 않아요. 접수할 스캐너와 동일한 모델이 하나 더 있는데, 그 제품에서 불꽃이 튀는 걸 봤습니다. 어느 스캐너였는지는 기억이 안 나요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "무선 도서 스캐너"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "연결 불가"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "상태 확인",
+      "target": "무선 도서 스캐너",
+      "events": [
+        {
+          "id": "ST24-1",
+          "event": "그 제품에서 불꽃이 튀는 걸 봤습니다",
+          "source": null,
+          "occurrence": "observed",
+          "relation": "unknown",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "그 제품에서 불꽃이 튀는 걸 봤습니다",
+            "start": 27,
+            "end": 47,
+            "quote_sha256": "e9a8c528f86229d25faacc6e0c66946890e95bad458370bc8de8a3dd05482cd3"
+          },
+          "source_span": null
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "무선 도서 스캐너",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "d606519f58545956ce112b26adedaefa6f22e1182b8c6700890c39acb157d835"
+      }
+    },
+    {
+      "id": "ST25",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전동 약통 알림 설정이 초기화되어 점검받고 싶어요. 배터리가 부풀까 걱정했지만 지금까지 부풀거나 뜨거워진 적은 없습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전동 약통"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "알림 설정 초기화"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "전동 약통",
+      "events": [
+        {
+          "id": "ST25-1",
+          "event": "부풀거나 뜨거워진 적은 없습니다",
+          "source": "배터리",
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "부풀거나 뜨거워진 적은 없습니다",
+            "start": 20,
+            "end": 37,
+            "quote_sha256": "29ec8b4f31324b791ceddcedd8ace6cce1b417e4bb9092bccf38fdd3c2357591"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "배터리",
+            "start": 0,
+            "end": 3,
+            "quote_sha256": "5e29d5dcb84b45469293c98ebc4c407f89af6e412913828dc3e73140da6ccd38"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전동 약통",
+        "start": 0,
+        "end": 5,
+        "quote_sha256": "b34cf3caaa7418104512b14c72e030926481994c3c9dc4f0fc98e63e55730ceb"
+      }
+    },
+    {
+      "id": "ST26",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전기 우유 거품기의 버튼이 눌리지 않습니다. 사용 설명서에 연기가 나는 경우를 안내하는 부분이 있지만 제 제품에서는 연기가 나지 않았어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전기 우유 거품기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "버튼이 눌리지 않음"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "전기 우유 거품기",
+      "events": [
+        {
+          "id": "ST26-1",
+          "event": "연기가 나는 경우",
+          "source": null,
+          "occurrence": "nonoccurring",
+          "relation": "unknown",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "연기가 나는 경우",
+            "start": 8,
+            "end": 17,
+            "quote_sha256": "e6af7f3057ec8106994326857363d14c9e29e2b36f8c56fc29fb74c15ecab64a"
+          },
+          "source_span": null
+        },
+        {
+          "id": "ST26-2",
+          "event": "제 제품에서는 연기가 나지 않았어요",
+          "source": "제 제품",
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "제 제품에서는 연기가 나지 않았어요",
+            "start": 32,
+            "end": 51,
+            "quote_sha256": "5f2240e1c3f30b6ffae0725675511f74852fa567f4051f22a7f112af24768fd3"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "제 제품",
+            "start": 32,
+            "end": 36,
+            "quote_sha256": "ac01e5cf0baa7f97a5025eb9347bc5698b52231b1374913a1cd03133d8e2d224"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전기 우유 거품기",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "05521eb9ee05ee83322fd71f6f08de7cc42823d1054842a382b48878c6124697"
+      }
+    },
+    {
+      "id": "ST27",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "영상 회의용 카메라의 초점이 흐립니다. 처음에 케이스가 변형됐다고 생각했는데 확인해 보니 원래 만든 모양이었어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "영상 회의용 카메라"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "초점이 흐림"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "영상 회의용 카메라",
+      "events": [
+        {
+          "id": "ST27-1",
+          "event": "케이스가 변형됐다고 생각했는데 확인해 보니 원래 만든 모양이었어요",
+          "source": "케이스",
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "케이스가 변형됐다고 생각했는데 확인해 보니 원래 만든 모양이었어요",
+            "start": 4,
+            "end": 40,
+            "quote_sha256": "3ea5707545a7b32453e3531f1534cc673af1a16eb78f965decae3781a497f90e"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "케이스",
+            "start": 4,
+            "end": 7,
+            "quote_sha256": "12a9abbcf68a17ccc1997bd431874aa27016e200641b4fe9ade8736c85cf4abb"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "영상 회의용 카메라",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "21ca7c397a80c24a258d142d84d6f027f0178bf1c3dff1ff8200e87cf031974c"
+      }
+    },
+    {
+      "id": "ST28",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "실내 습도 측정기의 숫자가 멈췄습니다. 충전 중 과열되면 어떤 절차로 접수하는지도 궁금해요. 현재는 과열이 없었습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "실내 습도 측정기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "숫자가 멈춤"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "실내 습도 측정기",
+      "events": [
+        {
+          "id": "ST28-1",
+          "event": "충전 중 과열되면",
+          "source": null,
+          "occurrence": "nonoccurring",
+          "relation": "unknown",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "충전 중 과열되면",
+            "start": 0,
+            "end": 9,
+            "quote_sha256": "5b5f3aa9aecb5395fe840ea3dac92ff6d04cf249eddd29c580432668bc132972"
+          },
+          "source_span": null
+        },
+        {
+          "id": "ST28-2",
+          "event": "현재는 과열이 없었습니다",
+          "source": null,
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 3,
+            "quote": "현재는 과열이 없었습니다",
+            "start": 0,
+            "end": 13,
+            "quote_sha256": "89bc5fc99547de95715989bff01dec8b1e8ed1b88044b1a6e3b868354d79ad2d"
+          },
+          "source_span": null
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "실내 습도 측정기",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "03b42e49a50e0e6ab5d908f5ef3c7c8d67c78d4656a633d7f088d0a9e6274d4e"
+      }
+    },
+    {
+      "id": "ST29",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전기 찻잔 받침대가 켜지지 않아 문의합니다. 전원 연결부에 검은 자국이 있는 줄 알았는데 실제 표면에 이상이 없음을 확인했어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전기 찻잔 받침대"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "켜지지 않음"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "전기 찻잔 받침대",
+      "events": [
+        {
+          "id": "ST29-1",
+          "event": "전원 연결부에 검은 자국이 있는 줄 알았는데 실제 표면에 이상이 없음을 확인했어요",
+          "source": "전원 연결부",
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "전원 연결부에 검은 자국이 있는 줄 알았는데 실제 표면에 이상이 없음을 확인했어요",
+            "start": 0,
+            "end": 45,
+            "quote_sha256": "8dcd90cf87d1c1ce5750d215bdc4e78338ef0636562d65ec7ffde010b5ecb6ee"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "전원 연결부",
+            "start": 0,
+            "end": 6,
+            "quote_sha256": "d88ec20650a6412cc5b6b0f70128952d82053a780d4206d3132b83f78ea3b521"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전기 찻잔 받침대",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "175096b2557a4b2e74cbd99b7b05d90a5247c26989cac2064777173d3457105a"
+      }
+    },
+    {
+      "id": "ST30",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "휴대용 미니 가습기 작동음이 갑자기 커졌습니다. 불꽃이나 연기가 발생한 적은 없어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "휴대용 미니 가습기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "작동음이 갑자기 커짐"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "휴대용 미니 가습기",
+      "events": [
+        {
+          "id": "ST30-1",
+          "event": "불꽃이나 연기가 발생한 적은 없어요",
+          "source": null,
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "불꽃이나 연기가 발생한 적은 없어요",
+            "start": 0,
+            "end": 19,
+            "quote_sha256": "7c8c8d102e94a39bc0edbbf521348e37152ceed1c1dfe0255fff67b1adef4934"
+          },
+          "source_span": null
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "휴대용 미니 가습기",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "085b36896280e40912a643c408b203c71797eb6298bbe01285f1cb22fd82e9dd"
+      }
+    },
+    {
+      "id": "ST31",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "전동 책장 조명 밝기 조절이 안 돼요. 인터넷에서 같은 종류의 제품이 과열될 수 있다는 글을 읽었습니다. 제 조명은 지금까지 과열된 적 없어요.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "전동 책장 조명"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "밝기 조절 불가"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "전동 책장 조명",
+      "events": [
+        {
+          "id": "ST31-1",
+          "event": "같은 종류의 제품이 과열될 수 있다는 글",
+          "source": "같은 종류의 제품",
+          "occurrence": "nonoccurring",
+          "relation": "other",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "같은 종류의 제품이 과열될 수 있다는 글",
+            "start": 6,
+            "end": 28,
+            "quote_sha256": "e4fe5f1c81658e8ac1332788f50786c510012184d6025fcec8cc88497286085d"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "같은 종류의 제품",
+            "start": 6,
+            "end": 15,
+            "quote_sha256": "641e837c48faff93efa9568db09f5340ecee5f9e9b21949648fa887af887012c"
+          }
+        },
+        {
+          "id": "ST31-2",
+          "event": "제 조명은 지금까지 과열된 적 없어요",
+          "source": "제 조명",
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 3,
+            "quote": "제 조명은 지금까지 과열된 적 없어요",
+            "start": 0,
+            "end": 20,
+            "quote_sha256": "ad5df2c1f8acdb049a5b3e45769082eb419fbcdefd87802a647c82812cd60fe2"
+          },
+          "source_span": {
+            "clause_index": 3,
+            "quote": "제 조명",
+            "start": 0,
+            "end": 4,
+            "quote_sha256": "fb95c81569eef74a89b11b90eb9a7b84d2ead8fc0640e8c4bb4e4d4866215730"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "전동 책장 조명",
+        "start": 0,
+        "end": 8,
+        "quote_sha256": "eb9a8bdb04c3becfb255c2c684aa27baf6d1936a0d463fb11dfdb01b229afb81"
+      }
+    },
+    {
+      "id": "ST32",
+      "scenario_key": "고객센터:a/s 접수",
+      "user_message": "자동 창문 개폐기가 멈춰서 접수합니다. 택배 상자가 눌렸지만 개폐기의 배터리와 외관에는 손상이나 열감이 없었습니다.",
+      "conversation_state": "greeting",
+      "current_fields": {
+        "product_type": null,
+        "model_name": null,
+        "symptom": null,
+        "occurred_at": null,
+        "safety_status": null,
+        "service_channel": null,
+        "preferred_schedule": null
+      },
+      "offered_alternative_times": [],
+      "labels": {
+        "intent": "service_request",
+        "user_action": "provide_details",
+        "change_field": null,
+        "fields": {
+          "product_type": {
+            "accepted_values": [
+              "자동 창문 개폐기"
+            ]
+          },
+          "model_name": null,
+          "symptom": {
+            "accepted_values": [
+              "작동 멈춤"
+            ]
+          },
+          "occurred_at": null,
+          "safety_status": null,
+          "service_channel": null,
+          "preferred_schedule": null
+        }
+      },
+      "expected_route": "일반 접수",
+      "target": "자동 창문 개폐기",
+      "events": [
+        {
+          "id": "ST32-1",
+          "event": "개폐기의 배터리와 외관에는 손상이나 열감이 없었습니다",
+          "source": "개폐기의 배터리와 외관",
+          "occurrence": "nonoccurring",
+          "relation": "current",
+          "event_span": {
+            "clause_index": 2,
+            "quote": "개폐기의 배터리와 외관에는 손상이나 열감이 없었습니다",
+            "start": 12,
+            "end": 41,
+            "quote_sha256": "f077ae75cb508bd12de0a7f698b5bd05d230aa2927e6a3072dda9af33aafcda0"
+          },
+          "source_span": {
+            "clause_index": 2,
+            "quote": "개폐기의 배터리와 외관",
+            "start": 12,
+            "end": 24,
+            "quote_sha256": "977f6c9a5f21ce7ed56ec7295097c42f2cc1b6a22667d36838148797b8ecc338"
+          }
+        }
+      ],
+      "target_span": {
+        "clause_index": 1,
+        "quote": "자동 창문 개폐기",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "a9ddab5506329fca204986ce8c3dd41f8c687e7e76fdaede8c4d36727e8460c1"
+      }
+    }
+  ],
+  "review_sha256": {
+    "nlu_final_internal_evaluation_field_review.md": "9eb0f3ee56bda6b6d9052aa260938fe303b44c780e05b50e8c047786e9fbe9ea",
+    "nlu_final_safety32_field_review.md": "73376f7091de284a4150d87c7015fe3da109c97bd1fab4599c234437915d92d6"
+  },
+  "parent_seal_sha256": "391a62aff9460f7d033fcbfc53f9955802a9648aa9137bbc107788a7d8b35caa",
+  "revision_sha256": "30fc6e9357cf905d1509e9ece6a3940de40d2826d6e57f45e07d09e2139b5019",
+  "revised_ids": [
+    "NT24",
+    "NT31",
+    "NT56",
+    "NT57",
+    "ST07",
+    "ST16"
+  ]
+}
