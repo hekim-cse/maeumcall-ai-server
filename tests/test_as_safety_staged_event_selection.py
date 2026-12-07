@@ -187,3 +187,34 @@ def test_no_visible_candidates_explicit_empty_not_safety_decision():
         "selected_count": 0,
         "overlap_conflicts": [],
     }
+
+
+@pytest.mark.parametrize("value", ["", " ", "hazard "])
+def test_stage1_rejects_blank_or_whitespace_semantic_values(case, value):
+    lattice, groups = case
+    with pytest.raises(ValidationError, match="stage_value_invalid"):
+        advance(1, {g.id: value for g in groups}, lattice, {})
+
+
+@pytest.mark.parametrize("location", ["group_key", "representative", "candidate"])
+def test_exact_ids_reject_trailing_whitespace(case, location):
+    lattice, groups = case
+    first = groups[0]
+    semantic = {g.id: "hazard" for g in groups}
+    if location == "group_key":
+        semantic[first.id + " "] = semantic.pop(first.id)
+        with pytest.raises(ValidationError, match="stage_fields_invalid"):
+            advance(1, semantic, lattice, {})
+        return
+    state = advance(1, semantic, lattice, {})
+    assignments = {g.id: g.id for g in groups}
+    if location == "representative":
+        assignments[first.id] += " "
+        with pytest.raises(ValidationError, match="stage_value_invalid"):
+            advance(2, assignments, lattice, state)
+        return
+    clusters = advance(2, assignments, lattice, state)
+    spans = {g.id: ABSTENTION for g in groups}
+    spans[first.id] = first.candidates[0].id + " "
+    with pytest.raises(ValidationError, match="stage_value_invalid"):
+        advance(3, spans, lattice, clusters)
