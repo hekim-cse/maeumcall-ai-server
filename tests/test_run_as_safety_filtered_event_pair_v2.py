@@ -4,7 +4,7 @@ from unittest.mock import Mock
 import pytest
 
 from experiments.as_safety_hazard_presence_gate import numbered_clauses
-from experiments.as_safety_v2.transport import Completion
+from experiments.as_safety_v2.transport import Completion, TransportError
 from scripts import run_as_safety_filtered_event_pair as v1
 from scripts import run_as_safety_filtered_event_pair_v2 as runner
 from scripts import run_as_safety_inventory_selection as prior
@@ -77,9 +77,10 @@ def test_restart_schedule_and_replay(tmp_path, monkeypatch):
         runner.replay(raw, None)
 
 
-def test_invalid_call_ends_batch_without_restart_or_retry(tmp_path, monkeypatch):
+@pytest.mark.parametrize("transport_failure", [False, True], ids=["invalid-contract", "transport"])
+def test_failed_call_ends_batch_without_restart_or_retry(tmp_path, monkeypatch, transport_failure):
     _, responses, restart = _install_fake_run(tmp_path, monkeypatch)
-    responses[7] = Completion("{}", "stop")
+    responses[7] = TransportError("timeout") if transport_failure else Completion("{}", "stop")
     completion = Mock(side_effect=responses)
     monkeypatch.setattr(runner, "post_json_completion", completion)
     result = runner.run(tmp_path / "raw", None, tmp_path / "model", "mock")
@@ -87,6 +88,12 @@ def test_invalid_call_ends_batch_without_restart_or_retry(tmp_path, monkeypatch)
     assert restart.call_count == 0
     assert result["summary"]["failed_contract_calls"] == 1
     assert result["summary"]["valid_paired_cases"] == 3
+    if transport_failure:
+        raw = json.loads((tmp_path / "raw" / "ES04-all.json").read_bytes())
+        assert raw["raw"] is None
+        assert raw["finish_reason"] == "transport_error"
+        assert raw["transport_error"] == "timeout"
+        assert result["rows"][-1]["error"] == "transport:timeout"
     assert result == runner.replay(tmp_path / "raw", None)
 
 

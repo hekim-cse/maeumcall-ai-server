@@ -59,12 +59,8 @@ def audit(directory, gate_directory, termination):
         for row in rows
         for name in (f"{row['id']}-{row['arm']}.json", f"{row['id']}-{row['arm']}.summary.json")
     }
-    if (
-        {p.name for p in directory.iterdir()} != expected
-        or not missing
-        or not rows
-        or len(rows) % 2
-    ):
+    # A stop can leave one valid but unpaired call; summarize counts only complete pairs.
+    if {p.name for p in directory.iterdir()} != expected or not missing or not rows:
         raise ValueError("interrupted prefix inventory differs")
     return {
         "scope": "interrupted_v1_prefix_only_no_final_attestation",
