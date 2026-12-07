@@ -31,3 +31,26 @@ def test_revision_preserves_unamended_cases_and_reproduces():
     assert [c["expected_route"] for c in old["safety"]] == [
         c["expected_route"] for c in new["safety"]
     ]
+
+
+def test_revision_rejects_tampered_parent(tmp_path):
+    import pytest
+
+    from scripts.freeze_final_internal_revision import build_revision
+
+    parent = tmp_path / "parent.json"
+    parent.write_bytes((DATA / "final-internal-review-anchored-sealed.v1.json").read_bytes() + b" ")
+    with pytest.raises(ValueError, match="parent seal differs"):
+        build_revision(parent, ROOT / "docs/portfolio/nlu_final_independence_revision_review.md")
+
+
+def test_revision_rejects_mismatched_safety_route(tmp_path):
+    import pytest
+
+    from scripts.freeze_final_internal_revision import build_revision
+
+    revision = tmp_path / "revision.md"
+    text = (ROOT / "docs/portfolio/nlu_final_independence_revision_review.md").read_text()
+    revision.write_text(text.replace("| observed | current |", "| observed | other |", 1))
+    with pytest.raises(ValueError, match="revised event route differs"):
+        build_revision(DATA / "final-internal-review-anchored-sealed.v1.json", revision)
