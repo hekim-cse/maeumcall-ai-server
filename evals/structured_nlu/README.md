@@ -6,6 +6,10 @@
 [전용 실행 도구](../../experiments/internal_test_pair_v1/README.md)에 기록한다.
 두 경로의 출처·coverage·점수 발행 조건은 서로 대체하지 않는다.
 
+2026-12-08 [A/S 원문 후보 선택 개발 평가](../../docs/portfolio/nlu_safety_inventory_selection_development_result.md)는
+기노출 ES에서 후보 포함률(제품 20/20, 사건 22/22)과 모델 선택(제품 17/20, 그룹 사건 1/22)을 분리했다.
+사건 의미 판별 실패로 서비스 통합과 신규 내부 96건 평가를 보류했다.
+
 ## 평가 범위
 
 이 평가는 마음콜의 32개 전체 시나리오 중 로컬 Hugging Face 모델이 실제로

@@ -305,6 +305,11 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 출처·분모·검증 조건과 함께 별도로 기록했습니다. 이 결과도 실제 사용자 발화의
 전체 정확도로 일반화하지 않습니다.
 
+2026-12-08 [A/S 원문 후보 선택 개발 평가](docs/portfolio/nlu_safety_inventory_selection_development_result.md)에서는 기존 ES 20건의
+제품·위험 사건 후보 포함률을 각각 20/20, 22/22로 개선했지만 실모델 제품 정확 선택은
+17/20, 그룹 사건 정확 선택은 1/22였다. 후보 포함률과 실제 선택 품질을 분리해 기록했으며,
+사건 개발 관문 실패로 서비스 적용 및 신규 96건 실모델 평가를 보류했다.
+
 ---
 
 ## 9. 프로젝트 구조
@@ -535,6 +540,7 @@ Docker Compose 실행 주소는 `http://127.0.0.1:8001`, API 문서는 `http://1
 | 📈 [LangGraph 관측성 설계](docs/architecture/langgraph_observability.md) | 노드 latency, 재시도, 계약 실패 지표, PromQL과 용어 설명 |
 | 🧪 [구조화 NLU 모델 평가](evals/structured_nlu/README.md) | 16개 상세 그래프의 상태-행동 계약, 벤치마크 coverage와 현재 구축 단계 |
 | 🔬 [AI 작성 내부 NLU 짝 비교](docs/portfolio/nlu_internal_test80_verified_result.md) | 새 일반 64건과 별도 안전 16건의 로컬 Q5 비교, 원문 재생 검증, 적용 범위와 한계 |
+| 🔎 [A/S 원문 후보 선택 개발 평가](docs/portfolio/nlu_safety_inventory_selection_development_result.md) | 후보 포함률·제품/사건 실모델 선택·구조와 의미 오류 분리, 서비스 미적용 |
 | 🔊 [TTS 배역·공급자 경계](docs/architecture/tts_provider_boundary.md) | 배역 버전 2, Qwen·Bark·Voice Clone 모델 전환, 인증된 합성 API와 운영 제약 |
 | 🎚️ [AI Hub 다화자 음향 기준](docs/architecture/tts_voice_reference_data.md) | 50·60대 여성 55명의 익명 집계, 균형 표본, 개인정보·라이선스 경계와 엄마 음성 선정 기준 |
 
