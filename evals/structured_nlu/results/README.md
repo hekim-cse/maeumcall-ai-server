@@ -405,3 +405,10 @@ V1은 OOM으로 36/40 유효 호출에서 중단했다. 별도 고정 V2는 40/4
 [상세](../../../docs/portfolio/nlu_safety_filtered_event_pair_development_result.md),
 [V1 중단](as-safety-filtered-event-pair-interrupted-development.v1.json),
 [V2 결과](as-safety-filtered-event-pair-development.v2.json).
+
+## A/S 사건 의미 판별 실패 진단 및 보류 표현 비교 (2026-12-08)
+
+[V2 원시 응답 독립 진단](as-safety-event-semantic-error-diagnosis.v1.json)은 비정답 끝 선택 33/33과
+정답 시작 경계 오류 21/22를 분리했다. [명시적 NONE 실모델 짝 비교](as-safety-event-abstention-pair-development.v1.json)는
+40/40 계약 통과, 비정답 끝 33→32, 정확 사건 1/22 및 중첩 충돌 52 유지로 의미 판별 개선을 입증하지 못했다.
+[상세](../../../docs/portfolio/nlu_safety_event_semantic_error_diagnosis.md).
