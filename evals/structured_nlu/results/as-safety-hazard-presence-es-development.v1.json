@@ -1,0 +1,1290 @@
+{
+  "scope": "exposed_ES_development_clause_gate_only",
+  "protocol_sha256": "00375edf0421388cbbd0dfbe509c2ae917526dd4f2ae10a74bd3e7af85a58b8c",
+  "offline": {
+    "all": {
+      "cases": 20,
+      "positive_clauses": 20,
+      "negative_clauses": 26,
+      "retained_positive": 20,
+      "retained_negative": 26,
+      "gold_events": 22,
+      "retained_gold_events": 22,
+      "retained_group_count": 111,
+      "retained_candidate_count": 689
+    },
+    "lexical_mentions": {
+      "cases": 20,
+      "positive_clauses": 20,
+      "negative_clauses": 26,
+      "retained_positive": 20,
+      "retained_negative": 0,
+      "gold_events": 22,
+      "retained_gold_events": 22,
+      "retained_group_count": 50,
+      "retained_candidate_count": 383
+    }
+  },
+  "attempted_cases": 20,
+  "valid_cases": 20,
+  "complete": true,
+  "valid_model_rows_metrics": {
+    "all": {
+      "cases": 20,
+      "positive_clauses": 20,
+      "negative_clauses": 26,
+      "retained_positive": 20,
+      "retained_negative": 26,
+      "gold_events": 22,
+      "retained_gold_events": 22,
+      "retained_group_count": 111,
+      "retained_candidate_count": 689
+    },
+    "lexical_mentions": {
+      "cases": 20,
+      "positive_clauses": 20,
+      "negative_clauses": 26,
+      "retained_positive": 20,
+      "retained_negative": 0,
+      "gold_events": 22,
+      "retained_gold_events": 22,
+      "retained_group_count": 50,
+      "retained_candidate_count": 383
+    },
+    "model_mentions": {
+      "cases": 20,
+      "positive_clauses": 20,
+      "negative_clauses": 26,
+      "retained_positive": 17,
+      "retained_negative": 1,
+      "gold_events": 22,
+      "retained_gold_events": 19,
+      "retained_group_count": 41,
+      "retained_candidate_count": 315
+    },
+    "model_retained": {
+      "cases": 20,
+      "positive_clauses": 20,
+      "negative_clauses": 26,
+      "retained_positive": 18,
+      "retained_negative": 2,
+      "gold_events": 22,
+      "retained_gold_events": 20,
+      "retained_group_count": 47,
+      "retained_candidate_count": 361
+    },
+    "union_retained": {
+      "cases": 20,
+      "positive_clauses": 20,
+      "negative_clauses": 26,
+      "retained_positive": 20,
+      "retained_negative": 2,
+      "gold_events": 22,
+      "retained_gold_events": 22,
+      "retained_group_count": 55,
+      "retained_candidate_count": 409
+    }
+  },
+  "rows": [
+    {
+      "id": "ES01",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 22
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 8
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 8
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 8
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 8
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "3de03ca37457a1e29c5a118931e01cc59489fbb1274975b331796acd9b3f433e",
+      "latency_ms": 6028.025
+    },
+    {
+      "id": "ES02",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 23
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 5
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 5
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 5
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 5
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "0833ee8994ba00c07720e5a55438e4b5e167c0c49f9127c9c775a0b39fb2434d",
+      "latency_ms": 4884.187
+    },
+    {
+      "id": "ES03",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 30
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 25
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 25
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 25
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 25
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "b149f7b34aec32d4494fd74f18f37d2cf3aabb212d00f000adcf89763544a5e0",
+      "latency_ms": 4992.928
+    },
+    {
+      "id": "ES04",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 26
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 21
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 21
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 21
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 21
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "aedeac5420080fdb9e523f3d81b597e1eb20ac18733304fd65b36fa303ec3c5c",
+      "latency_ms": 4990.522
+    },
+    {
+      "id": "ES05",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 2,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 19
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 12
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 12
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 12
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 12
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "13a93b0ea23c2c28652e4c66c94954fac99a7e17c6fbe2a369d3b3241cf78fb5",
+      "latency_ms": 5337.139
+    },
+    {
+      "id": "ES06",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 7,
+          "retained_candidate_count": 56
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 3,
+          "retained_candidate_count": 28
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 3,
+          "retained_candidate_count": 28
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 3,
+          "retained_candidate_count": 28
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 3,
+          "retained_candidate_count": 28
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "87378ecb1a7ad4cc773c7d2f7dde062127573fd31e3f376b7a589b4cdb5ed54b",
+      "latency_ms": 5169.709
+    },
+    {
+      "id": "ES07",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 28
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 17
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 17
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 17
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 17
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "dbcdbcfde2af0f3989e270e61957a2393a9de4c9c1336979f28c40bbbb3fbd3d",
+      "latency_ms": 4928.056
+    },
+    {
+      "id": "ES08",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 6,
+          "retained_candidate_count": 49
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 40
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 40
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 40
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 40
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "07943ebae39a9f6746925a4d82a7f224bcc7df972c8311da6a9030eb1305a5ba",
+      "latency_ms": 4910.669
+    },
+    {
+      "id": "ES09",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 25
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 11
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 11
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 11
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 11
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "f4e684d1fb65158ebeb29613d374ba487a6702398b4aac34249184127ebbf7f9",
+      "latency_ms": 4481.496
+    },
+    {
+      "id": "ES10",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 27
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 21
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 21
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 21
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 21
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "aeb7b7baeedc3dde2126d1486bcb8828cd996cb902aa40b22029a72ca48d47c7",
+      "latency_ms": 5162.718
+    },
+    {
+      "id": "ES11",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 25
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 7
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 7
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 7
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 7
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "77bf650999b2b392e68f37a34033c503bb585ade83ca868ab9316406b2544071",
+      "latency_ms": 4501.855
+    },
+    {
+      "id": "ES12",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 2,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 6,
+          "retained_candidate_count": 36
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 22
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 22
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 22
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 22
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "f813a84fb11774c94f637ece3a5f9e1720fbdb009820e564ca849a7ed9f81557",
+      "latency_ms": 5472.753
+    },
+    {
+      "id": "ES13",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 2,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 26
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 10
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 10
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 10
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 1,
+          "retained_candidate_count": 10
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "d7598aa98079a21220a8f197910ccf5662c0c57cd142a654bb517c0e121a82e9",
+      "latency_ms": 5588.93
+    },
+    {
+      "id": "ES14",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 2,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 4,
+          "retained_candidate_count": 28
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 16
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 16
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 16
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 16
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "f38bd8db7b6888326326ceba908f4762a376e94fb4a300d37fca0e2df6d52018",
+      "latency_ms": 5708.119
+    },
+    {
+      "id": "ES15",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 5,
+          "retained_candidate_count": 31
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 2,
+          "retained_candidate_count": 16
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 2,
+          "retained_candidate_count": 16
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 2,
+          "retained_candidate_count": 16
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 2,
+          "retained_gold_events": 2,
+          "retained_group_count": 2,
+          "retained_candidate_count": 16
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "d8e8b4e4ac15b07b77ae05bd82252a85e24f04940245563027ae752e020e1612",
+      "latency_ms": 5088.972
+    },
+    {
+      "id": "ES16",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 2,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 9,
+          "retained_candidate_count": 49
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 14
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 14
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 14
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 14
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "a858e84a7edf2b92b6bb2ea4b8d7633b00c087c9d2978348c4aa7da53679dfb9",
+      "latency_ms": 5628.969
+    },
+    {
+      "id": "ES17",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 2,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 7,
+          "retained_candidate_count": 42
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 20
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 2,
+          "retained_candidate_count": 20
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 24
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 2,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 24
+        }
+      },
+      "model_uncertain_clauses": 1,
+      "raw_sha256": "f88a16308e62bbd7b06d6b51ee96155f808cda252e9ff35f71d2801425d31b0f",
+      "latency_ms": 5662.419
+    },
+    {
+      "id": "ES18",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 8,
+          "retained_candidate_count": 59
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 42
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 0,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 0,
+          "retained_group_count": 0,
+          "retained_candidate_count": 0
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 42
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 42
+        }
+      },
+      "model_uncertain_clauses": 1,
+      "raw_sha256": "b10fccdfe3ce2cdb952a1fd220e12e25d6543339c55a1d62ae11e0b590055efe",
+      "latency_ms": 5075.42
+    },
+    {
+      "id": "ES19",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 6,
+          "retained_candidate_count": 30
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 12
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 0,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 0,
+          "retained_group_count": 0,
+          "retained_candidate_count": 0
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 0,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 0,
+          "retained_group_count": 0,
+          "retained_candidate_count": 0
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 3,
+          "retained_candidate_count": 12
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "45e3c5f7223cb825b30eab28e58081e34d3a2aaef0b2ee210ba053b26e7a8203",
+      "latency_ms": 4828.77
+    },
+    {
+      "id": "ES20",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 9,
+          "retained_candidate_count": 58
+        },
+        "lexical_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 0,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 5,
+          "retained_candidate_count": 36
+        },
+        "model_mentions": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 0,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 0,
+          "retained_group_count": 4,
+          "retained_candidate_count": 22
+        },
+        "model_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 0,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 0,
+          "retained_group_count": 4,
+          "retained_candidate_count": 22
+        },
+        "union_retained": {
+          "positive_clauses": 1,
+          "negative_clauses": 1,
+          "retained_positive": 1,
+          "retained_negative": 1,
+          "gold_events": 1,
+          "retained_gold_events": 1,
+          "retained_group_count": 9,
+          "retained_candidate_count": 58
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "d3d485634f33164ea0cefaec70c1012b204425031639b8337e58f057d2dedfd5",
+      "latency_ms": 5014.396
+    }
+  ]
+}

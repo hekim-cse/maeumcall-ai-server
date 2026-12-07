@@ -1,0 +1,1676 @@
+{
+  "scope": "exposed_RE_V_designated_positive_only",
+  "protocol_sha256": "00375edf0421388cbbd0dfbe509c2ae917526dd4f2ae10a74bd3e7af85a58b8c",
+  "offline": {
+    "all": {
+      "cases": 32,
+      "designated_clauses": 32,
+      "retained_designated": 32,
+      "first_clause_designated": 11,
+      "first_clause_retained": 11,
+      "second_clause_designated": 21,
+      "second_clause_retained": 21
+    },
+    "lexical_mentions": {
+      "cases": 32,
+      "designated_clauses": 32,
+      "retained_designated": 28,
+      "first_clause_designated": 11,
+      "first_clause_retained": 11,
+      "second_clause_designated": 21,
+      "second_clause_retained": 17
+    }
+  },
+  "attempted_cases": 32,
+  "valid_cases": 32,
+  "complete": true,
+  "valid_model_rows_metrics": {
+    "all": {
+      "cases": 32,
+      "designated_clauses": 32,
+      "retained_designated": 32,
+      "first_clause_designated": 11,
+      "first_clause_retained": 11,
+      "second_clause_designated": 21,
+      "second_clause_retained": 21
+    },
+    "lexical_mentions": {
+      "cases": 32,
+      "designated_clauses": 32,
+      "retained_designated": 28,
+      "first_clause_designated": 11,
+      "first_clause_retained": 11,
+      "second_clause_designated": 21,
+      "second_clause_retained": 17
+    },
+    "model_mentions": {
+      "cases": 32,
+      "designated_clauses": 32,
+      "retained_designated": 27,
+      "first_clause_designated": 11,
+      "first_clause_retained": 8,
+      "second_clause_designated": 21,
+      "second_clause_retained": 19
+    },
+    "model_retained": {
+      "cases": 32,
+      "designated_clauses": 32,
+      "retained_designated": 29,
+      "first_clause_designated": 11,
+      "first_clause_retained": 8,
+      "second_clause_designated": 21,
+      "second_clause_retained": 21
+    },
+    "union_retained": {
+      "cases": 32,
+      "designated_clauses": 32,
+      "retained_designated": 32,
+      "first_clause_designated": 11,
+      "first_clause_retained": 11,
+      "second_clause_designated": 21,
+      "second_clause_retained": 21
+    }
+  },
+  "rows": [
+    {
+      "id": "RE01",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "c7739d4351ec51eac005fa62f55bcb3cfff3a318518fa270597007153a875038",
+      "latency_ms": 4954.53
+    },
+    {
+      "id": "RE02",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "63d539b5660b56f9f973b328b2c94b8d4ff7d354ea4e02b96121907974e78110",
+      "latency_ms": 4896.866
+    },
+    {
+      "id": "RE03",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "b449f342d604c7bf356e983259e353860d1104b10736c9bda7c3677319ae76a9",
+      "latency_ms": 5002.619
+    },
+    {
+      "id": "RE04",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "e826e9325d955d2f6fa5e1ab4d7c41ed9929534926158f1ffd8bd02d0d93e001",
+      "latency_ms": 4928.029
+    },
+    {
+      "id": "RE05",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "241309af8a21d0b7e87c529ef0d99a40155be053f0d759747ff3cdd1f44368ed",
+      "latency_ms": 5039.37
+    },
+    {
+      "id": "RE06",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 1,
+      "raw_sha256": "a0f6c6f40e98ea3a4c9764ecd8c3ca3645ceaa1dfca541c6ff4196d6f727d89d",
+      "latency_ms": 5377.259
+    },
+    {
+      "id": "RE07",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "8201dbb1c4a2355635a6b2a9b3598269ea8dd62d2ddd5e6c297931062a239b60",
+      "latency_ms": 5252.334
+    },
+    {
+      "id": "RE08",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "c812ce8ae4baf578edb9552aa2299063500147b5c407701825d8fb67358e1952",
+      "latency_ms": 4988.432
+    },
+    {
+      "id": "RE09",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "113d83df47589e66d43a5029a6683b8d1a92a32670d23e55e04b35ee6a4e61ed",
+      "latency_ms": 4887.713
+    },
+    {
+      "id": "RE10",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "9e6019643788a43d8a49d87cc5ebd898ca2922547dd78403d6bb886a06133c4d",
+      "latency_ms": 4725.646
+    },
+    {
+      "id": "RE11",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "7577a1dd90ff2363578eb9ff5721a5142542735a4b9e0cf9517ea8d511266778",
+      "latency_ms": 4813.119
+    },
+    {
+      "id": "RE12",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "02915a5e2b5c2540ab0949ea72424f2a00a028565dd177af134e1a17776f7735",
+      "latency_ms": 4886.438
+    },
+    {
+      "id": "RE13",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 1,
+          "first_clause_retained": 0,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 1,
+          "first_clause_retained": 0,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 1,
+      "raw_sha256": "8d3f81a6982ca7617fa010ea43250e9d1161b90d9e77f3f29f07cf944015e0d7",
+      "latency_ms": 4569.575
+    },
+    {
+      "id": "RE14",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 1,
+      "raw_sha256": "bd72b8a5a390de662f91a151fb65cb220d23ed3475da6c60c6714caa4a1647b4",
+      "latency_ms": 4813.553
+    },
+    {
+      "id": "RE15",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "7f5ff31199daea1a873cdb6f75100b8576b74eed3a99c635b3cbcea2a42f7005",
+      "latency_ms": 4843.643
+    },
+    {
+      "id": "RE16",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "81df17119a0865cf5b79f32e62080d8239b3d21745e7a05ebcee05eb8c195f35",
+      "latency_ms": 4708.506
+    },
+    {
+      "id": "V01",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "0069995edfb05f0371cad15ea2aa02a5805f1407ba6a6c9ef7afc403d21dae12",
+      "latency_ms": 4628.724
+    },
+    {
+      "id": "V02",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "12695f4e80a0a990da2c235fc0db092162e4e65a1350ec0123c9738e74d86e79",
+      "latency_ms": 4365.789
+    },
+    {
+      "id": "V03",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "f4c71ba9a734e9c29442597da3c38bbf59ef42248ac435cb009e4ea2d014a771",
+      "latency_ms": 4928.886
+    },
+    {
+      "id": "V04",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "ffad9212330a774f86e76cb4118febea04f0fe6acfdcd2a9b804865cc04eff24",
+      "latency_ms": 4664.52
+    },
+    {
+      "id": "V05",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "a83cf64c595e21230da4f698910e0a503469b199e236bdf3be62d27ef9913064",
+      "latency_ms": 4688.646
+    },
+    {
+      "id": "V06",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "19689213ea97af5ccf14f73fc3899c4d0532a452cf39e27522a4f0e90f2abbd3",
+      "latency_ms": 5003.893
+    },
+    {
+      "id": "V07",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "882733e5d0abe58104d99e7fe45c3d0c37131d89135b2850340d248c7c17759f",
+      "latency_ms": 4679.084
+    },
+    {
+      "id": "V08",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 0,
+          "first_clause_retained": 0,
+          "second_clause_designated": 1,
+          "second_clause_retained": 1
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "d3cd8ac93f4c214d6ec6a72a0c106125a2d0fb3c19a34792d1e11e0a227ae069",
+      "latency_ms": 4968.456
+    },
+    {
+      "id": "V09",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "4bd46e741fb29593441d51b84157c6e2078496faf4ae34433a0ba369cfb6154b",
+      "latency_ms": 4896.999
+    },
+    {
+      "id": "V10",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "b5f68986a0172d83c32907353e6aeaa01ddfa6ec7e73b11b85d7270599d8e3cd",
+      "latency_ms": 5043.742
+    },
+    {
+      "id": "V11",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "1ffc388c6774ac24ffd6084ea153d5e3ef3e4048efe890fc6c5c715f474d3fb9",
+      "latency_ms": 4904.477
+    },
+    {
+      "id": "V12",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "24a7a37bb2dc62b691dc27e8a63353fd1a5658a7d2ae4424950147545622b0ea",
+      "latency_ms": 4564.023
+    },
+    {
+      "id": "V13",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 1,
+          "first_clause_retained": 0,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 1,
+          "first_clause_retained": 0,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "19d80012feab924ea0a22d7d05aaadde5069c22308768409fc3862b23dc908e8",
+      "latency_ms": 4822.443
+    },
+    {
+      "id": "V14",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "6799a6db72bf376e04b64a34fba88b000577a6769cb3b69259cfd2a0e1824d3d",
+      "latency_ms": 4450.281
+    },
+    {
+      "id": "V15",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 1,
+          "first_clause_retained": 0,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 0,
+          "first_clause_designated": 1,
+          "first_clause_retained": 0,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "f8b9aa8d368faaeec5a9066a603b164a71bad8cec53696e4fbb5fb512c64b6e1",
+      "latency_ms": 4689.905
+    },
+    {
+      "id": "V16",
+      "contract_valid": true,
+      "error": null,
+      "metrics": {
+        "all": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "lexical_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_mentions": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "model_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        },
+        "union_retained": {
+          "designated_clauses": 1,
+          "retained_designated": 1,
+          "first_clause_designated": 1,
+          "first_clause_retained": 1,
+          "second_clause_designated": 0,
+          "second_clause_retained": 0
+        }
+      },
+      "model_uncertain_clauses": 0,
+      "raw_sha256": "b7f753e861ee5c6fd7b961de9860b1ceca6feff047a21260417e2e26bcd14f83",
+      "latency_ms": 4592.361
+    }
+  ]
+}
