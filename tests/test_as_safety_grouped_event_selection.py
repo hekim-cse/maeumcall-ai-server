@@ -185,3 +185,34 @@ def test_lattice_offset_tampering_is_rejected_even_if_groups_are_valid(kiwi):
     groups = group_event_candidates(forged)
     with pytest.raises(ValidationError, match="candidate_invalid"):
         validate_grouped_events(json.dumps(_empty(groups)), MESSAGE, forged)
+
+
+@pytest.mark.parametrize(
+    "value",
+    (
+        " {id}:observed",
+        "{id} :observed",
+        "{id}: observed",
+        "{id}:observed ",
+        "{id}:nonoccurring\t",
+        "   ",
+    ),
+)
+def test_group_selection_rejects_padded_id_or_occurrence(kiwi, value):
+    lattice = build_event_lattice(MESSAGE, kiwi)
+    groups = group_event_candidates(lattice)
+    answer = _empty(groups)
+    answer[groups[0].id] = value.format(id=groups[0].candidates[0].id)
+    with pytest.raises(ValidationError, match="group_selection_invalid"):
+        validate_grouped_events(json.dumps(answer), MESSAGE, lattice)
+
+
+@pytest.mark.parametrize("pattern", (" {key}", "{key} ", "{key}\t"))
+def test_group_keys_reject_whitespace_padding(kiwi, pattern):
+    lattice = build_event_lattice(MESSAGE, kiwi)
+    groups = group_event_candidates(lattice)
+    answer = _empty(groups)
+    del answer[groups[0].id]
+    answer[pattern.format(key=groups[0].id)] = None
+    with pytest.raises(ValidationError, match="group_fields_invalid"):
+        validate_grouped_events(json.dumps(answer), MESSAGE, lattice)

@@ -55,8 +55,27 @@ ES05의 서술격 조사 결합 제품명과 ES08·ES18의 긴 사건 구간을 
 
 ## 재현 및 기록
 
-`python -m scripts.run_as_safety_inventory_selection --coverage`로 두 생성 방식 포함률을 재현한다. [제품 결과](../../evals/structured_nlu/results/as-safety-inventory-selection-target-development.v1.json), [사건 배열 결과](../../evals/structured_nlu/results/as-safety-inventory-selection-events-development.v1.json), [사건 그룹 결과](../../evals/structured_nlu/results/as-safety-grouped-event-selection-development.v1.json)에 행별 분모와 원시 응답 SHA-256을 기록했다. 공개 결과 SHA-256은 각각 `d53e8bad8abfdde1eabc5b140e734c1048d460fdbe1e59d205a8fe8a5ec29611`, `86169325be2b60053d34646371aa8458113507fbb43b0a878daf87ddeb2f7f4e`, `eb13f541fd9035d121610871a73dc3bc59eb1e8f412a268ae0a83c06a07b4988`이다.
+`python -m scripts.run_as_safety_inventory_selection --coverage`로 두 생성 방식 포함률을 재현한다. [제품 결과](../../evals/structured_nlu/results/as-safety-inventory-selection-target-development.v1.json), [사건 배열 결과](../../evals/structured_nlu/results/as-safety-inventory-selection-events-development.v1.json), [사건 그룹 결과](../../evals/structured_nlu/results/as-safety-grouped-event-selection-development.v1.json)에 행별 분모와 원시 증거 JSON 파일 전체(응답 문자열·요청 해시·호출 지연 포함)의 SHA-256을 기록했다. 응답 문자열만의 해시가 아니다. 공개 결과 SHA-256은 각각 `d53e8bad8abfdde1eabc5b140e734c1048d460fdbe1e59d205a8fe8a5ec29611`, `86169325be2b60053d34646371aa8458113507fbb43b0a878daf87ddeb2f7f4e`, `eb13f541fd9035d121610871a73dc3bc59eb1e8f412a268ae0a83c06a07b4988`이다.
 
-비공개 원시 파일은 사용자 캐시 `maeumcall-evaluation-evidence/2026-12-08-inventory-selection-target-v1`, `2026-12-08-inventory-selection-events-v1`, `2026-12-08-grouped-event-selection-v1`에 각각 디렉터리 0700, 파일 0600으로 저장했다. 세 실행의 원문 해시·요청 해시·재생 집계를 확인했고 별도 검토 에이전트가 원시 선택 오류와 분모를 대조했다. 재생은 동일 구현을 재사용하므로 독립 구현의 정확도 검증은 아니다.
+비공개 원시 파일은 사용자 캐시 `maeumcall-evaluation-evidence/2026-12-08-inventory-selection-target-v1`, `2026-12-08-inventory-selection-events-v1`, `2026-12-08-grouped-event-selection-v1`에 각각 디렉터리 0700, 파일 0600으로 저장했다. 세 실행의 원시 증거 파일 해시·요청 해시·재생 집계를 확인했고 별도 검토 에이전트가 원시 선택 오류와 분모를 대조했다. 재생은 동일 구현을 재사용하므로 독립 구현의 정확도 검증은 아니다.
 
 집중 테스트 42개 통과 및 Ruff/format 검사 통과. 전용 모델 컨테이너 삭제와 Docker 엔진 종료를 확인했으며 AWS·KT cloud는 사용하지 않았다.
+
+
+## 리뷰 후 실행기 보완 및 버전 경계
+
+실행 후 CodeRabbit 리뷰에서 Docker 검사의 활성 context가 로컬 HTTP 모델 호출과 일치하도록 Unix 소켓 고정을 요청했다. 당시 실제 Docker Desktop 모델 컨테이너 기동, 동일 이미지·마운트 파일 바이트·로컬 바인딩 및 HTTP 준비 상태는 확인했지만, 실행기 자체가 context를 고정하는 검사는 없었다. 이 한계를 사후에 소급하여 검증했다고 주장하지 않는다.
+
+향후 실행은 `scripts/as_safety_local_docker.py`에서 로컬 Unix 소켓을 확인하고 각 Docker 검사 명령에 동일 endpoint를 명시한다. 공백·패딩 ID 거부 및 첫 오류 후 추가 호출 금지 테스트도 보강했다. 실행 후 수정된 코드에 기존 프로토콜을 재사용하면 소스 해시 불일치로 중단한다. 기존 정답·프로토콜·결과 파일은 원래 그대로 보존했다.
+
+원래 3개 결과는 **동결 커밋 `190e145`** 에서 모델을 실행하지 않고 재생한다(이 커밋은 선행 `1e3f18b`을 포함). 예를 들어 별도 작업 트리를 생성하고 기존 Python 환경으로 실행한다.
+
+```bash
+git worktree add --detach /tmp/maeum-inventory-replay 190e145
+cd /tmp/maeum-inventory-replay
+/path/to/project/.venv/bin/python -m scripts.run_as_safety_inventory_selection --replay target --raw-directory /path/to/private/2026-12-08-inventory-selection-target-v1
+/path/to/project/.venv/bin/python -m scripts.run_as_safety_inventory_selection --replay events --raw-directory /path/to/private/2026-12-08-inventory-selection-events-v1
+/path/to/project/.venv/bin/python -m scripts.run_as_safety_grouped_event_selection --replay --raw-directory /path/to/private/2026-12-08-grouped-event-selection-v1
+```
+
+실제로 별도 임시 작업 트리에서 세 명령을 실행해 공개 결과와 전부 일치하는 것을 확인했다. 새 실모델 실행은 별도 신규 버전 및 새 프로토콜 사전 고정이 필요하다.

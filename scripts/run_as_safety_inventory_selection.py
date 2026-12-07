@@ -26,6 +26,7 @@ from experiments.as_safety_v2.json_contract import ValidationError
 from experiments.as_safety_v2.quotes import anchor_span, split_clauses
 from experiments.as_safety_v2.source_lattice import generate_source_lattice
 from experiments.as_safety_v2.transport import RequestPolicy, TransportError, post_json_completion
+from scripts.as_safety_local_docker import local_docker
 from scripts.run_as_safety_predicted_inventory_development import save_new, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,7 @@ SOURCES = (
     "experiments/as_safety_v4/contract.py",
     "scripts/run_as_safety_predicted_inventory_development.py",
     "scripts/run_as_safety_inventory_selection.py",
+    "scripts/as_safety_local_docker.py",
 )
 MODEL_SHA = "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d"
 IMAGE = "sha256:17155a3ce4cc906728ec99a2814bf0b4eaffaf3b4872bad8c3affed310cdbc35"
@@ -247,8 +249,8 @@ def committed_protocol():
     return protocol
 
 
-def _runtime_check(container, model_path):
-    data = json.loads(subprocess.check_output(("docker", "inspect", container), text=True))[0]
+def _runtime_check(container, model_path, docker):
+    data = json.loads(docker.output("inspect", container))[0]
     config = data["HostConfig"]
     if (
         data["Image"] != IMAGE
@@ -286,17 +288,16 @@ def model_identity(path):
 
 def run_stage(stage, directory, *, model_path, container):
     protocol = committed_protocol()
+    docker = local_docker()
     if directory.resolve().is_relative_to(ROOT):
         raise ValueError("raw directory must be outside repository")
     identity = model_identity(model_path)
     if model_digest(model_path) != MODEL_SHA or model_identity(model_path) != identity:
         raise ValueError("model digest differs")
-    mounted = subprocess.check_output(
-        ("docker", "exec", container, "sha256sum", "/models/kanana.gguf"), text=True
-    )
+    mounted = docker.output("exec", container, "sha256sum", "/models/kanana.gguf")
     if mounted.split() != [MODEL_SHA, "/models/kanana.gguf"]:
         raise ValueError("mounted model digest differs")
-    runtime = _runtime_check(container, model_path)
+    runtime = _runtime_check(container, model_path, docker)
     directory.mkdir(mode=0o700, parents=False, exist_ok=False)
     if directory.stat().st_mode & 0o777 != 0o700:
         raise ValueError("raw output directory permissions differ")
@@ -312,7 +313,7 @@ def run_stage(stage, directory, *, model_path, container):
         if digest != protocol["request_sha256"][stage][case["id"]]:
             raise ValueError("request differs")
         if (
-            _runtime_check(container, model_path) != runtime
+            _runtime_check(container, model_path, docker) != runtime
             or model_identity(model_path) != identity
         ):
             raise ValueError("runtime or host model changed")
@@ -326,7 +327,7 @@ def run_stage(stage, directory, *, model_path, container):
             raw, finish = None, "transport_error"
         latency_ms = round((time.perf_counter() - started) * 1000, 3)
         if (
-            _runtime_check(container, model_path) != runtime
+            _runtime_check(container, model_path, docker) != runtime
             or model_identity(model_path) != identity
         ):
             raise ValueError("runtime or host model changed")
@@ -350,12 +351,10 @@ def run_stage(stage, directory, *, model_path, container):
             break
     if model_digest(model_path) != MODEL_SHA or model_identity(model_path) != identity:
         raise ValueError("model changed")
-    mounted = subprocess.check_output(
-        ("docker", "exec", container, "sha256sum", "/models/kanana.gguf"), text=True
-    )
+    mounted = docker.output("exec", container, "sha256sum", "/models/kanana.gguf")
     if (
         mounted.split() != [MODEL_SHA, "/models/kanana.gguf"]
-        or _runtime_check(container, model_path) != runtime
+        or _runtime_check(container, model_path, docker) != runtime
     ):
         raise ValueError("mounted model or runtime changed")
     result = {

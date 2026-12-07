@@ -199,3 +199,23 @@ def test_nominal_and_ending_fallbacks_keep_raw_candidates(kiwi):
     assert any(c.quote == "움직여요" for c in target.candidates)
     event = build_event_lattice("연기.", kiwi)
     assert any(c.quote == "연기" for c in event.candidates)
+
+
+@pytest.mark.parametrize("value", (" {id}", "{id} ", "{id}\t", "  "))
+def test_target_and_event_ids_reject_whitespace_padding(kiwi, value):
+    target = build_target_lattice(MESSAGE, kiwi)
+    event = build_event_lattice(MESSAGE, kiwi)
+    target_id = value.format(id=target.candidates[0].id)
+    event_id = value.format(id=event.candidates[0].id)
+    with pytest.raises(ValidationError, match="candidate_id_invalid"):
+        validate_target(json.dumps({"target_id": target_id}), MESSAGE, target)
+    with pytest.raises(ValidationError, match="candidate_id_invalid"):
+        validate_events(_raw_events([event_id]), MESSAGE, event)
+
+
+@pytest.mark.parametrize("occurrence", (" observed", "observed ", "uncertain\t", "  "))
+def test_event_occurrence_rejects_whitespace_padding(kiwi, occurrence):
+    lattice = build_event_lattice(MESSAGE, kiwi)
+    raw = _raw_events([lattice.candidates[0].id], occurrence=occurrence)
+    with pytest.raises(ValidationError, match="occurrence_invalid"):
+        validate_events(raw, MESSAGE, lattice)

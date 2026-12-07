@@ -20,6 +20,7 @@ from experiments.as_safety_inventory_selection import build_event_lattice
 from experiments.as_safety_v2.json_contract import ValidationError
 from experiments.as_safety_v2.transport import TransportError, post_json_completion
 from scripts import run_as_safety_inventory_selection as prior
+from scripts.as_safety_local_docker import local_docker
 
 PROTOCOL = prior.DATA / "as-safety-grouped-event-selection-development-protocol.v1.json"
 SOURCES = (
@@ -139,23 +140,22 @@ def result_for(coverage_rows, rows):
     }
 
 
-def _attest(container, model):
+def _attest(container, model, docker):
     identity = prior.model_identity(model)
     if prior.model_digest(model) != prior.MODEL_SHA or prior.model_identity(model) != identity:
         raise ValueError("host model differs")
-    mounted = subprocess.check_output(
-        ("docker", "exec", container, "sha256sum", "/models/kanana.gguf"), text=True
-    )
+    mounted = docker.output("exec", container, "sha256sum", "/models/kanana.gguf")
     if mounted.split() != [prior.MODEL_SHA, "/models/kanana.gguf"]:
         raise ValueError("mounted bytes differ")
-    return identity, prior._runtime_check(container, model)
+    return identity, prior._runtime_check(container, model, docker)
 
 
 def run(directory, model, container):
     protocol = committed_protocol()
+    docker = local_docker()
     if directory.resolve().is_relative_to(prior.ROOT):
         raise ValueError("raw data must remain outside repository")
-    attestation = _attest(container, model)
+    attestation = _attest(container, model, docker)
     directory.mkdir(mode=0o700, parents=False, exist_ok=False)
     if directory.stat().st_mode & 0o777 != 0o700:
         raise ValueError("raw directory mode differs")
@@ -166,7 +166,10 @@ def run(directory, model, container):
         digest = prior.request_digest(messages, schema)
         if digest != protocol["request_sha256"][case["id"]]:
             raise ValueError("request differs")
-        if (prior.model_identity(model), prior._runtime_check(container, model)) != attestation:
+        if (
+            prior.model_identity(model),
+            prior._runtime_check(container, model, docker),
+        ) != attestation:
             raise ValueError("run attestation changed")
         started = time.perf_counter()
         error = None
@@ -177,7 +180,10 @@ def run(directory, model, container):
             error = exc.code
             raw, finish = None, "transport_error"
         latency = round((time.perf_counter() - started) * 1000, 3)
-        if (prior.model_identity(model), prior._runtime_check(container, model)) != attestation:
+        if (
+            prior.model_identity(model),
+            prior._runtime_check(container, model, docker),
+        ) != attestation:
             raise ValueError("run attestation changed")
         path = directory / f"{case['id']}.json"
         prior.save_new(
@@ -197,7 +203,7 @@ def run(directory, model, container):
         print(json.dumps(row, ensure_ascii=False), flush=True)
         if not row["contract_valid"]:
             break
-    if _attest(container, model) != attestation:
+    if _attest(container, model, docker) != attestation:
         raise ValueError("final attestation differs")
     result = result_for(coverage_rows, rows)
     prior.save_new(directory / "result.json", result)

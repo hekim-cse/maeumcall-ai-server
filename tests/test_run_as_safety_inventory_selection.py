@@ -70,3 +70,95 @@ def test_exact_offsets_not_just_text():
     assert span_key({"clause_index": 1, "start": 0, "end": 3}) != span_key(
         {"clause_index": 1, "start": 4, "end": 7}
     )
+
+
+@pytest.mark.parametrize(
+    "first",
+    [
+        '{"target_id":"BAD"}',
+        '{"target_id":null,"extra":1}',
+        '{"target_id":" "}',
+        "transport",
+    ],
+)
+def test_run_stage_stops_at_first_failure(tmp_path, monkeypatch, kiwi, first):
+    from unittest.mock import Mock
+
+    from experiments.as_safety_v2.transport import Completion, TransportError
+    from scripts import run_as_safety_inventory_selection as runner
+
+    cases = runner.fixture()[:2]
+    monkeypatch.setattr(runner, "fixture", lambda: cases)
+    monkeypatch.setattr(
+        runner,
+        "committed_protocol",
+        lambda: {
+            "request_sha256": {
+                "target": {
+                    c["id"]: runner.request_digest(*runner.request(c, "target", kiwi)[1:])
+                    for c in cases
+                }
+            }
+        },
+    )
+    monkeypatch.setattr(runner, "model_digest", lambda path: runner.MODEL_SHA)
+    monkeypatch.setattr(runner, "model_identity", lambda path: "fixed")
+    monkeypatch.setattr(runner, "_runtime_check", lambda *args: ("id", "start"))
+    docker = Mock()
+    docker.output.return_value = f"{runner.MODEL_SHA} /models/kanana.gguf"
+    monkeypatch.setattr(runner, "local_docker", lambda: docker)
+    completion = (
+        Mock(side_effect=TransportError("timeout"))
+        if first == "transport"
+        else Mock(return_value=Completion(first, "stop"))
+    )
+    monkeypatch.setattr(runner, "post_json_completion", completion)
+    raw = tmp_path / "raw"
+    result = runner.run_stage("target", raw, model_path=tmp_path / "model", container="mock")
+    assert completion.call_count == 1
+    assert result["summary"]["attempted_cases"] == 1
+    assert result["summary"]["contract_valid_cases"] == 0
+    assert len(result["rows"]) == 1
+    assert (raw / "ES01.json").is_file()
+    assert not (raw / "ES02.json").exists()
+
+
+def test_run_stage_advances_after_valid_response(tmp_path, monkeypatch, kiwi):
+    from unittest.mock import Mock
+
+    from experiments.as_safety_v2.transport import Completion
+    from scripts import run_as_safety_inventory_selection as runner
+
+    cases = runner.fixture()[:2]
+    monkeypatch.setattr(runner, "fixture", lambda: cases)
+    monkeypatch.setattr(
+        runner,
+        "committed_protocol",
+        lambda: {
+            "request_sha256": {
+                "target": {
+                    c["id"]: runner.request_digest(*runner.request(c, "target", kiwi)[1:])
+                    for c in cases
+                }
+            }
+        },
+    )
+    monkeypatch.setattr(runner, "model_digest", lambda path: runner.MODEL_SHA)
+    monkeypatch.setattr(runner, "model_identity", lambda path: "fixed")
+    monkeypatch.setattr(runner, "_runtime_check", lambda *args: ("id", "start"))
+    docker = Mock()
+    docker.output.return_value = f"{runner.MODEL_SHA} /models/kanana.gguf"
+    monkeypatch.setattr(runner, "local_docker", lambda: docker)
+    completion = Mock(
+        side_effect=[
+            Completion('{"target_id":null}', "stop"),
+            Completion('{"target_id":"BAD"}', "stop"),
+        ]
+    )
+    monkeypatch.setattr(runner, "post_json_completion", completion)
+    result = runner.run_stage(
+        "target", tmp_path / "raw", model_path=tmp_path / "model", container="mock"
+    )
+    assert completion.call_count == 2
+    assert result["summary"]["attempted_cases"] == 2
+    assert result["summary"]["contract_valid_cases"] == 1
