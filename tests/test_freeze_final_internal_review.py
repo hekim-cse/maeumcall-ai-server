@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_final_review_seal_is_reproducible():
-    path = ROOT / "evals/structured_nlu/data/ai_heldout/final-internal-review-anchored-sealed.v1.json"
+    path = (
+        ROOT / "evals/structured_nlu/data/ai_heldout/final-internal-review-anchored-sealed.v1.json"
+    )
     data = build_seal()
     assert data == json.loads(path.read_text())
     assert len(data["general"]) == 64
