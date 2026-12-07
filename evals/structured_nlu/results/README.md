@@ -368,3 +368,17 @@ CPU 실험의 요청 시간 합계이며 운영 환경의 사용자 지연 시�
 모호한 날짜 추출은 남았다. [해석과 한계](../../../docs/portfolio/nlu_scope_fresh_ai_findings.md),
 [원시 관찰·설정·지문](exploratory-q5-fresh-scope-instruction-2026-11-05.json)을
 함께 본다. AI 작성 개발 사례이므로 공식 정확도나 개선율이 아니다.
+
+
+## A/S 제품·위험 사건 원문 후보 선택 개발 평가 (2026-12-08)
+
+기노출 ES 20건의 같은 원문에서 후보 포함률 제품 19/20→20/20, 사건 20/22→22/22,
+노출 후보 수 제품 1,988→355, 사건 1,988→689로 개선했다. 실제 Q5 제품 선택은
+17/20(계약 20/20), 사건 배열 선택은 첫 사례 계약 실패로 0/1에 중단했다.
+종료 위치별 그룹 선택 별도 실험은 계약 20/20이나 정답 사건 1/22, 정확 선택
+정밀도 1/106, 전체 일치 0/20이었다. 이는 개발 진단으로 서비스 안전 정확도가 아니다.
+
+[상세 결과와 한계](../../../docs/portfolio/nlu_safety_inventory_selection_development_result.md),
+[제품 실모델](as-safety-inventory-selection-target-development.v1.json),
+[사건 배열 실모델](as-safety-inventory-selection-events-development.v1.json),
+[사건 그룹 실모델](as-safety-grouped-event-selection-development.v1.json).

@@ -1,0 +1,208 @@
+{
+  "scope": "exposed_ES_development_only",
+  "stage": "events",
+  "protocol_sha256": "0f92575f4a6f6f776c804f2ef1f55262d3cc26fe258482e828db283969576681",
+  "summary": {
+    "expected": 22,
+    "generated": 22,
+    "included": 22,
+    "candidate_count_total": 689,
+    "truncated_cases": 0,
+    "coverage_cases": 20,
+    "attempted_cases": 1,
+    "contract_valid_cases": 0,
+    "attempted_expected": 1,
+    "attempted_included": 1,
+    "selected": 0,
+    "span_correct": 0,
+    "occurrence_correct": 0,
+    "complete_exact_cases": 0,
+    "abstained_cases": 0,
+    "overflow_cases": 0,
+    "complete": false,
+    "included_but_not_selected": 1,
+    "wrong_span_selections": 0
+  },
+  "coverage": [
+    {
+      "id": "ES01",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 22,
+      "truncated": false
+    },
+    {
+      "id": "ES02",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 23,
+      "truncated": false
+    },
+    {
+      "id": "ES03",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 30,
+      "truncated": false
+    },
+    {
+      "id": "ES04",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 26,
+      "truncated": false
+    },
+    {
+      "id": "ES05",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 19,
+      "truncated": false
+    },
+    {
+      "id": "ES06",
+      "expected": 2,
+      "generated": 2,
+      "included": 2,
+      "candidate_count": 56,
+      "truncated": false
+    },
+    {
+      "id": "ES07",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 28,
+      "truncated": false
+    },
+    {
+      "id": "ES08",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 49,
+      "truncated": false
+    },
+    {
+      "id": "ES09",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 25,
+      "truncated": false
+    },
+    {
+      "id": "ES10",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 27,
+      "truncated": false
+    },
+    {
+      "id": "ES11",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 25,
+      "truncated": false
+    },
+    {
+      "id": "ES12",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 36,
+      "truncated": false
+    },
+    {
+      "id": "ES13",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 26,
+      "truncated": false
+    },
+    {
+      "id": "ES14",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 28,
+      "truncated": false
+    },
+    {
+      "id": "ES15",
+      "expected": 2,
+      "generated": 2,
+      "included": 2,
+      "candidate_count": 31,
+      "truncated": false
+    },
+    {
+      "id": "ES16",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 49,
+      "truncated": false
+    },
+    {
+      "id": "ES17",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 42,
+      "truncated": false
+    },
+    {
+      "id": "ES18",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 59,
+      "truncated": false
+    },
+    {
+      "id": "ES19",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 30,
+      "truncated": false
+    },
+    {
+      "id": "ES20",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 58,
+      "truncated": false
+    }
+  ],
+  "rows": [
+    {
+      "id": "ES01",
+      "expected": 1,
+      "generated": 1,
+      "included": 1,
+      "candidate_count": 22,
+      "truncated": false,
+      "contract_valid": false,
+      "error": "event_order_invalid",
+      "selected": 0,
+      "span_correct": 0,
+      "occurrence_correct": 0,
+      "complete_exact": false,
+      "abstained": false,
+      "overflow": false,
+      "raw_sha256": "6b48a7328d951af6cc6d0099800207f8a6b1c77f7541fa066e209a1d0466fd3e",
+      "latency_ms": 14539.838
+    }
+  ]
+}
