@@ -1,0 +1,36 @@
+{
+  "scope": "exposed_development_predicted_target_event_occurrence",
+  "protocol_sha256": "f666c2c286d1200b7a36e0254e41f0c5381e2587b745a9ebf4e098a47804a69b",
+  "baseline_safety_status": null,
+  "complete": false,
+  "rows": [
+    {
+      "id": "ES01",
+      "raw_sha256": "2c41b9a24b3e80f90fb17b7172fbffdc7de56da396bc17f850fe3ebfa3b622b4",
+      "finish_reason": "stop",
+      "latency_ms": 11104.965,
+      "contract_valid": true,
+      "route": "confirming_safety_status",
+      "expected_route": "safety_action_required",
+      "route_exact": false,
+      "reason": "predicted_inventory",
+      "target_exact": false,
+      "event_count": 2,
+      "gold_event_count": 1,
+      "event_occurrence_exact": false
+    },
+    {
+      "id": "ES06",
+      "raw_sha256": "ef8a37d564f15c2fb150fe1713fed23324229822c177d6da86eee6e99d304072",
+      "finish_reason": "stop",
+      "latency_ms": 15961.501,
+      "contract_valid": false,
+      "route": "confirming_safety_status",
+      "expected_route": "safety_action_required",
+      "route_exact": false,
+      "reason": "invalid_inventory",
+      "target_exact": false,
+      "event_count": null
+    }
+  ]
+}
