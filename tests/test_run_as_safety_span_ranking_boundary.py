@@ -237,3 +237,26 @@ def test_score_boundary_partition_and_wrong_end(monkeypatch):
         assert row[name] == 1
         assert sum(row[k] for k in runner.BOUNDARY_ERRORS[:-1]) == 1
         assert row["gold_end_correct"] == int(name in runner.BOUNDARY_ERRORS[:3])
+
+
+def test_published_span_comparison_matches_frozen_run():
+    path = (
+        prior.ROOT
+        / "evals/structured_nlu/results/as-safety-span-ranking-boundary-development.v1.json"
+    )
+    assert prior.sha(path) == "355b732a7e9e153a66d120e3ff4d573c2bf89db936df6ad97ccb86623c87ca30"
+    result = json.loads(path.read_bytes())
+    assert result["protocol_sha256"] == prior.sha(runner.PROTOCOL)
+    assert result["scope"] == "exposed_ES_frozen_recorded_S1_S2_span_only_not_live_end_to_end"
+    summary = runner.summarize(result["coverage"], result["rows"])
+    assert summary == result["summary"]
+    assert summary["complete"] and summary["valid_triplets"] == 20
+    assert summary["physical_calls"] == 80 and len(result["runtime_checkpoints"]) == 40
+    for arm, correct, wrong in (("direct", 2, 24), ("rank", 3, 23), ("boundary", 1, 25)):
+        metrics = summary["arms"][arm]["valid_triplet_metrics"]
+        assert metrics["expected"] == 22 and metrics["included"] == 18
+        assert metrics["span_correct"] == correct
+        assert metrics["wrong_span_selections"] == wrong
+        assert metrics["overlap_conflicts"] == 6
+    assert summary["arms"]["rank"]["valid_triplet_metrics"]["rank_top3_gold"] == 5
+    assert summary["arms"]["boundary"]["valid_triplet_metrics"]["boundary_end_gold"] == 17

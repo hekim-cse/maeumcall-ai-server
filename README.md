@@ -330,6 +330,9 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 [단계적 사건 추론 비교](docs/portfolio/nlu_safety_staged_event_pair_development_result.md)는
 100회 실모델에서 구간 불일치 54→24, 중첩 52→6, 정확 구간 1/22→2/22였으나
 구간+발생 상태 1/22 유지 및 지연 증가로 서비스 적용은 보류한다.
+[후보 순위화 및 구간 경계 비교](docs/portfolio/nlu_safety_span_ranking_boundary_development_result.md)는
+기노출 ES에서 기존 S1/S2를 고정한 80회 호출로 Direct/Ranking/Boundary 정확 구간 2/22·3/22·1/22를 확인했다.
+발생 상태 및 서비스 성능은 평가하지 않았고, 후보 선택 품질과 지연 기준상 적용은 보류한다.
 
 ---
 
