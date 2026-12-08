@@ -36,6 +36,7 @@ Top3 포함 5/18은 진단 지표이며 발생 상태·서비스 정확도는 �
 [enum 순서 및 후보 ID 통제 비교](../../docs/portfolio/nlu_safety_span_enum_id_development_result.md)는 같은 S1/S2 및 후보를 사용한 80회에서 enum 단독 변경을 통제했다. enum 역순·무작위는 정규화 선택 불변, ID 재부여는 10/26 변경, 정확 구간 2/22→3/22였으며 서비스 적용은 보류한다.
 [시작 경계·구문 후보 축소·선택 보류 비교](../../docs/portfolio/nlu_safety_span_refinement_development_result.md)는 이전 실모델 끝 선택을 고정한 80회 비교다. 구문 축소 242→213개, 포함 정답 16→15, 정확 구간 1/22→4/22이나 동일 요청 변동이 관찰되어 적용 보류했다. 순서 합의는 정확 구간 0/22였다.
 [구문 후보 순위화와 반복 요청 비교](../../docs/portfolio/nlu_safety_span_syntax_rank_development_result.md)는 고정 끝 후보 242개·정답 16/22를 보존한다. 기존·반복·순위·반복 정확 1/22·1/22·2/22·1/22, 동일 요청 반복 선택 변동 1/26 및 2/26; 실제 순위 변경 사례 정확 0/7 유지. 서비스 미적용.
+[후보별 의미 적합성 판별 비교](../../docs/portfolio/nlu_safety_span_pointwise_development_result.md)는 20회 직접 선택 및 242회 개별 판별에서 모든 후보 exact, 비정답 226개 모두 통과, 26개 묶음 동률로 보류했다. 정확 1/22→0/22 및 누락 21/22→22/22. 서비스 미적용.
 
 ## 평가 범위
 
