@@ -440,3 +440,7 @@ V1은 OOM으로 36/40 유효 호출에서 중단했다. 별도 고정 V2는 40/4
 enum 역순·무작위는 원본 선택과 동일(0/26 변경), ID 재부여는 10/26 변경.
 정확 구간 2/22·2/22·2/22·3/22, 시작 과잉 14·14·14·13, 정답 없는 묶음 선택 8 유지.
 [상세](../../../docs/portfolio/nlu_safety_span_enum_id_development_result.md). 공식 서비스 정확도나 안전 성능 향상 근거가 아니다.
+
+## A/S 시작 경계·구문 후보 축소·선택 보류 비교 (2026-12-09)
+
+[공개 결과](as-safety-span-refinement-development.v1.json): 80/80 호출, 20/20 비교. 이전 모델 끝을 고정해 후보 293→242, 정답 포함 18→16; 가지치기 242→213, 정답 포함 16→15. 정확 구간 Original/Start/Prune/Reverse/Selective 1/22·1/22·4/22·0/22·0/22. 동일 Original/Prune 요청 15개 사례에서 2개 묶음 선택 변화; 순서 합의 선택 5건 모두 오답. [상세](../../../docs/portfolio/nlu_safety_span_refinement_development_result.md). 서비스 미적용, 공식 정확도 미평가.
