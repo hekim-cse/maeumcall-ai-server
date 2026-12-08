@@ -337,6 +337,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 60회 실모델에서 역순·무작위가 기존 선택 대비 22/26·20/26 묶음의 선택을 바꿨으나
 정확 구간은 기존 2/22, 역순 0/22, 무작위 1/22로 개선되지 않았다.
 [enum 순서 및 후보 ID 통제 비교](docs/portfolio/nlu_safety_span_enum_id_development_result.md)는 80회에서 enum 순서 변경 시 선택 불변(0/26), ID 재부여 시 10/26 변경 및 정확 구간 2/22→3/22를 확인했다. 기노출 개발 진단이며 서비스 적용은 보류한다.
+[시작 경계·구문 후보 축소·선택 보류 비교](docs/portfolio/nlu_safety_span_refinement_development_result.md)는 고정 끝 후보 242→213개, 정확 구간 1/22→4/22를 관측했으나 정답 후보 1개 손실 및 동일 요청 변동으로 적용을 보류했다. 순서 합의 보류도 정확 구간 0/22였다.
 
 ---
 
