@@ -33,6 +33,7 @@ Top3 포함 5/18은 진단 지표이며 발생 상태·서비스 정확도는 �
 [후보 표시 순서 통제 비교](../../docs/portfolio/nlu_safety_span_order_bias_development_result.md)는
 같은 스키마·후보·S1/S2 상태를 유지한 60회에서 역순·무작위가 기존 대비 22/26·20/26 선택을 바꿨으나
 정확 구간은 2/22·0/22·1/22였다. 프롬프트 표시 순서 효과만 검증했고 서비스 적용은 보류한다.
+[enum 순서 및 후보 ID 통제 비교](../../docs/portfolio/nlu_safety_span_enum_id_development_result.md)는 같은 S1/S2 및 후보를 사용한 80회에서 enum 단독 변경을 통제했다. enum 역순·무작위는 정규화 선택 불변, ID 재부여는 10/26 변경, 정확 구간 2/22→3/22였으며 서비스 적용은 보류한다.
 
 ## 평가 범위
 
