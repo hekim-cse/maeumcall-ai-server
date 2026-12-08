@@ -73,21 +73,39 @@ def test_direct_exact_stage3_request_and_result(case):
     assert advance(case, "direct", spans) == {"spans": spans}
 
 
-def test_initial_rank_and_end_preserve_context_and_candidate_inventory(case):
+def assert_rendered_candidates(result, expected):
+    """Check exact ID-to-quote associations in each visible incident bundle."""
+    content = result["messages"][1]["content"]
+    source = content.split("\n\n원문 후보:\n", 1)[1].split("\n\n", 1)[0]
+    bundles = {}
+    for line in source.splitlines():
+        if line.startswith("사건 묶음 "):
+            rep = line.removeprefix("사건 묶음 ").removesuffix(":")
+            assert rep not in bundles
+            bundles[rep] = []
+        else:
+            bundles[rep].extend(line.split(": ", 1)[1].split(" / "))
+    assert bundles == {
+        rep: [
+            f"{candidate.id}={candidate.quote}"
+            for group in groups
+            for candidate in group.candidates
+        ]
+        for rep, groups in expected.items()
+    }
+
+
+def test_initial_arms_preserve_context_and_candidate_inventory(case):
     _, _, (first, second, third) = case
     baseline = request(case, "direct")
-    for arm in ("rank", "boundary"):
+    for arm in ("direct", "rank", "boundary"):
         result = request(case, arm)
         assert result["messages"][0] == baseline["messages"][0]
         assert result["candidate_ids"] == baseline["candidate_ids"]
         assert result["group_ids"] == baseline["group_ids"] == (first.id, third.id)
         assert "전기포트를 접수해요." in result["messages"][1]["content"]
         assert "상태를 확인해주세요." in result["messages"][1]["content"]
-        assert all(
-            c.quote in result["messages"][1]["content"]
-            for g in (first, second, third)
-            for c in g.candidates
-        )
+        assert_rendered_candidates(result, {first.id: (first, second), third.id: (third,)})
     properties = request(case, "rank")["schema"]["properties"]
     for rep in (first.id, third.id):
         for slot in (1, 2, 3):
@@ -149,6 +167,17 @@ def test_rank_validation_rejects_invalid_ranking(case, invalid):
         advance(case, "rank", payload)
 
 
+@pytest.mark.parametrize("invalid", ["", " ", " \t", "candidate_trailing_space", "NONE "])
+def test_rank_validation_rejects_blank_or_padded_values(case, invalid):
+    _, _, (_, _, third) = case
+    payload = ranked(case)
+    key = f"{third.id}_R1"
+    value = third.candidates[0].id + " " if invalid == "candidate_trailing_space" else invalid
+    payload[key] = value
+    with pytest.raises(ValidationError, match="stage_value_invalid"):
+        advance(case, "rank", payload)
+
+
 def test_boundary_end_then_start_uses_selected_group_and_context(case):
     lattice, _, (first, second, third) = case
     ends = advance(case, "boundary", {first.id: second.id, third.id: ABSTENTION})
@@ -164,6 +193,7 @@ def test_boundary_end_then_start_uses_selected_group_and_context(case):
     }
     assert "전기포트를 접수해요." in start["messages"][1]["content"]
     assert "상태를 확인해주세요." in start["messages"][1]["content"]
+    assert_rendered_candidates(start, {first.id: (second,)})
     assert advance(case, "boundary", {first.id: second.candidates[0].id}, 2, ends) == {
         **ends,
         "spans": {first.id: second.candidates[0].id, third.id: ABSTENTION},

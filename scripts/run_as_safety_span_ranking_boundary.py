@@ -8,8 +8,10 @@ deliberately outside this development ablation.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -30,10 +32,14 @@ REFERENCE_RESULT = (
 )
 REFERENCE_PROTOCOL_SHA = "f1f6a0b566473c3b65da6fac9fe67373c6deb4894c4bb2981b83040bb8be7f17"
 REFERENCE_RESULT_SHA = "2bad2c811dedb1b7c3fa8147600d589e4cc43c23eb29ae458dcc461f6de5b358"
+FROZEN_PROTOCOL_SHA = "e145927fa7777c872324f2dc64e1abe3d0f83d3d0427613e9f082c9fbca58e1a"
+FROZEN_RUNNER_COMMIT = "4a33978f545a62d1dd72039f27cfc286b9bc90c0"
+RUNNER_SOURCE = "scripts/run_as_safety_span_ranking_boundary.py"
+FROZEN_RUNNER_SHA = "607af6090b61bd6e30c4a53743bdcd8ec22645fb3e352e6fc608414618dbbe9c"
 SOURCES = (
     *reference.SOURCES,
     "experiments/as_safety_span_ranking_boundary.py",
-    "scripts/run_as_safety_span_ranking_boundary.py",
+    RUNNER_SOURCE,
 )
 ARMS = ("direct", "rank", "boundary")
 ORDER = tuple(itertools.permutations(ARMS)) * 3 + (ARMS, (ARMS[1], ARMS[2], ARMS[0]))
@@ -186,18 +192,49 @@ def manifest(gate_directory, staged_directory):
     }
 
 
-def committed_protocol(gate_directory, staged_directory):
-    protocol = json.loads(PROTOCOL.read_bytes())
-    if protocol != manifest(gate_directory, staged_directory):
-        raise ValueError("span protocol or frozen inputs differ")
+def committed_protocol(gate_directory, staged_directory, *, historical_replay=False):
+    # Read the exact bytes once; compare that same snapshot to both the
+    # committed blob and the recomputed manifest, then carry its hash forward.
+    raw = PROTOCOL.read_bytes()
+    protocol = json.loads(raw)
+    digest = hashlib.sha256(raw).hexdigest()
     if (
         subprocess.check_output(
             ("git", "show", f"HEAD:{PROTOCOL.relative_to(prior.ROOT)}"), cwd=prior.ROOT
         )
-        != PROTOCOL.read_bytes()
+        != raw
     ):
         raise ValueError("span protocol must be committed")
-    return protocol
+    expected = manifest(gate_directory, staged_directory)
+    if protocol != expected and historical_replay and digest == FROZEN_PROTOCOL_SHA:
+        # This exact v1 run used the earlier runner. Only replay may substitute
+        # its verified historical source hash; every other manifest value,
+        # including the other sources and requests, must still match.
+        frozen_source = subprocess.check_output(
+            ("git", "show", f"{FROZEN_RUNNER_COMMIT}:{RUNNER_SOURCE}"), cwd=prior.ROOT
+        )
+        if hashlib.sha256(frozen_source).hexdigest() != FROZEN_RUNNER_SHA:
+            raise ValueError("frozen span runner source differs")
+        expected = {
+            **expected,
+            "source_manifest": {
+                **expected["source_manifest"],
+                RUNNER_SOURCE: FROZEN_RUNNER_SHA,
+            },
+        }
+    if protocol != expected:
+        raise ValueError("span protocol or frozen inputs differ")
+    return protocol, digest
+
+
+def _save_new(path: Path, payload: dict) -> None:
+    # Encode before creating the evidence file. The exclusive creation and
+    # flush/fsync semantics match the earlier writer, without locale dependence.
+    data = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
 
 
 BOUNDARY_ERRORS = (
@@ -423,10 +460,10 @@ def summarize(coverages, rows):
     return summary
 
 
-def result_for(coverages, rows, checkpoints):
+def result_for(coverages, rows, checkpoints, protocol_sha256):
     return {
         "scope": "exposed_ES_frozen_recorded_S1_S2_span_only_not_live_end_to_end",
-        "protocol_sha256": prior.sha(PROTOCOL),
+        "protocol_sha256": protocol_sha256,
         "summary": summarize(coverages, rows),
         "coverage": coverages,
         "rows": rows,
@@ -446,7 +483,7 @@ def _raw_path(directory, ident, step):
 
 
 def run(directory, gate_directory, staged_directory, model, container):
-    protocol = committed_protocol(gate_directory, staged_directory)
+    protocol, protocol_sha256 = committed_protocol(gate_directory, staged_directory)
     docker = local_docker()
     if directory.resolve().is_relative_to(prior.ROOT):
         raise ValueError("private evidence must be outside repository")
@@ -496,7 +533,7 @@ def run(directory, gate_directory, staged_directory, model, container):
                     "runtime": runtime,
                 }
                 path = _raw_path(directory, ident, step)
-                prior.save_new(path, evidence)
+                _save_new(path, evidence)
                 if (prior.model_identity(model), v2.runtime_check(container, model, docker)) != (
                     identity,
                     runtime,
@@ -510,7 +547,7 @@ def run(directory, gate_directory, staged_directory, model, container):
                 batch=batch, wall_latency_ms=round((time.perf_counter() - started) * 1000, 3)
             )
             calls += row["physical_calls"]
-            prior.save_new(directory / f"{ident}.summary.json", row)
+            _save_new(directory / f"{ident}.summary.json", row)
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False), flush=True)
             if not row["contract_valid"]:
@@ -520,13 +557,15 @@ def run(directory, gate_directory, staged_directory, model, container):
         checkpoints.append(v2._checkpoint(directory, batch, "end", calls, runtime))
         if not rows[-1]["contract_valid"]:
             break
-    result = result_for(coverages, rows, checkpoints)
-    prior.save_new(directory / "result.json", result)
+    result = result_for(coverages, rows, checkpoints, protocol_sha256)
+    _save_new(directory / "result.json", result)
     return result
 
 
 def replay(directory, gate_directory, staged_directory):
-    protocol = committed_protocol(gate_directory, staged_directory)
+    protocol, protocol_sha256 = committed_protocol(
+        gate_directory, staged_directory, historical_replay=True
+    )
     items = items_for(gate_directory, staged_directory)
     result = json.loads((directory / "result.json").read_bytes())
     count = len(result["rows"])
@@ -589,6 +628,7 @@ def replay(directory, gate_directory, staged_directory):
                         evidence["transport_error"] is None
                         and (
                             type(evidence["raw"]) is not str
+                            or not evidence["raw"].strip()
                             or evidence["finish_reason"] not in ("stop", "length")
                         )
                     )
@@ -616,7 +656,7 @@ def replay(directory, gate_directory, staged_directory):
         {p.name for p in directory.iterdir()} != expected
         or any(not r["contract_valid"] for r in rows[:-1])
         or (count < len(items) and rows[-1]["contract_valid"])
-        or result != result_for(coverages, rows, checkpoints)
+        or result != result_for(coverages, rows, checkpoints, protocol_sha256)
     ):
         raise ValueError("span replay differs")
     return result
@@ -635,8 +675,9 @@ def main():
     parser.add_argument("--container", default="maeumcall-span-ranking-boundary-dev")
     args = parser.parse_args()
     if args.prepare:
+        prepared = manifest(args.gate_directory, args.staged_directory)
         with PROTOCOL.open("x", encoding="utf-8") as stream:
-            json.dump(manifest(args.gate_directory, args.staged_directory), stream, indent=2)
+            json.dump(prepared, stream, indent=2)
             stream.write("\n")
         print(prior.sha(PROTOCOL))
     elif args.run:

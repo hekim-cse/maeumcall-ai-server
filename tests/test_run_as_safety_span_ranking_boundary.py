@@ -1,4 +1,6 @@
+import hashlib
 import json
+import sys
 from unittest.mock import Mock
 
 import pytest
@@ -51,9 +53,11 @@ def _protocol(items):
 def _install(tmp_path, monkeypatch, cases=2):
     items = _items(monkeypatch, cases)
     monkeypatch.setattr(runner, "items_for", lambda *_: items)
-    monkeypatch.setattr(runner, "committed_protocol", lambda *_: _protocol(items))
     p = tmp_path / "protocol.json"
     p.write_text("{}")
+    monkeypatch.setattr(
+        runner, "committed_protocol", lambda *_, **__: (_protocol(items), prior.sha(p))
+    )
     monkeypatch.setattr(runner, "PROTOCOL", p)
     monkeypatch.setattr(runner, "local_docker", Mock())
     monkeypatch.setattr(v2, "wait_ready", Mock())
@@ -260,3 +264,115 @@ def test_published_span_comparison_matches_frozen_run():
         assert metrics["overlap_conflicts"] == 6
     assert summary["arms"]["rank"]["valid_triplet_metrics"]["rank_top3_gold"] == 5
     assert summary["arms"]["boundary"]["valid_triplet_metrics"]["boundary_end_gold"] == 17
+
+
+@pytest.mark.parametrize("failure", [Completion("{}", "stop"), TransportError("timeout")])
+def test_boundary_start_failure_stops_after_successful_end_and_replays(
+    tmp_path, monkeypatch, failure
+):
+    items, restart, _ = _install(tmp_path, monkeypatch)
+    successful = [
+        _first(**{key: runner._initial_view(*item)[key] for key in ("messages", "schema")})
+        for item in items[:3]
+    ]
+    completion = Mock(side_effect=[*successful, failure])
+    monkeypatch.setattr(runner, "post_json_completion", completion)
+    d = tmp_path / "raw"
+    result = runner.run(d, None, None, tmp_path / "model", "mock")
+    assert completion.call_count == 4 and restart.call_count == 0
+    assert result["summary"]["valid_triplets"] == 0
+    assert result["summary"]["failed_contract_calls"] == 1
+    failed = result["rows"][-1]
+    assert failed["arm"] == "boundary" and not failed["contract_valid"]
+    assert len(failed["stages"]) == 2
+    assert "state_after_sha256" in failed["stages"][0]
+    assert failed["stages"][1]["raw_sha256"] == prior.sha(d / "ES01-boundary-step2.json")
+    assert result == runner.replay(d, None, None)
+
+
+def test_result_uses_protocol_snapshot_even_if_file_changes_during_run(tmp_path, monkeypatch):
+    _install(tmp_path, monkeypatch, cases=1)
+    original = prior.sha(runner.PROTOCOL)
+
+    def mutate(*args, **kwargs):
+        runner.PROTOCOL.write_text('{"changed":true}')
+        return _none(*args, **kwargs)
+
+    monkeypatch.setattr(runner, "post_json_completion", mutate)
+    result = runner.run(tmp_path / "raw", None, None, tmp_path / "model", "mock")
+    assert result["protocol_sha256"] == original
+    assert prior.sha(runner.PROTOCOL) != original
+
+
+def test_utf8_evidence_writer_is_exclusive_and_private(tmp_path):
+    path = tmp_path / "raw.json"
+    runner._save_new(path, {"raw": "설명"})
+    original = path.read_bytes()
+    assert "설명".encode() in original
+    assert json.loads(original) == {"raw": "설명"}
+    assert path.stat().st_mode & 0o777 == 0o600
+    with pytest.raises(FileExistsError):
+        runner._save_new(path, {"raw": "다른 설명"})
+    assert path.read_bytes() == original
+
+
+def test_prepare_failure_does_not_create_protocol(tmp_path, monkeypatch):
+    path = tmp_path / "protocol.json"
+    monkeypatch.setattr(runner, "PROTOCOL", path)
+    monkeypatch.setattr(runner, "manifest", Mock(side_effect=ValueError("invalid input")))
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "runner",
+            "--prepare",
+            "--gate-directory",
+            str(tmp_path),
+            "--staged-directory",
+            str(tmp_path),
+        ],
+    )
+    with pytest.raises(ValueError, match="invalid input"):
+        runner.main()
+    assert not path.exists()
+
+
+@pytest.mark.parametrize("raw", ["", " ", "\t\r\n"])
+def test_replay_rejects_blank_raw_even_for_length(tmp_path, monkeypatch, raw):
+    _install(tmp_path, monkeypatch, cases=1)
+    monkeypatch.setattr(
+        runner, "post_json_completion", Mock(return_value=Completion("{", "length"))
+    )
+    d = tmp_path / "raw"
+    result = runner.run(d, None, None, tmp_path / "model", "mock")
+    assert result == runner.replay(d, None, None)
+    p = d / "ES01-direct-step1.json"
+    evidence = json.loads(p.read_bytes())
+    evidence["raw"] = raw
+    p.write_text(json.dumps(evidence))
+    with pytest.raises(ValueError, match="dynamic request or evidence differs"):
+        runner.replay(d, None, None)
+
+
+def test_historical_protocol_is_replay_only_and_other_hashes_still_match(monkeypatch):
+    raw = runner.PROTOCOL.read_bytes()
+    frozen = json.loads(raw)
+    assert hashlib.sha256(raw).hexdigest() == runner.FROZEN_PROTOCOL_SHA
+    expected = {
+        **frozen,
+        "source_manifest": {
+            **frozen["source_manifest"],
+            runner.RUNNER_SOURCE: "different current implementation",
+        },
+    }
+    monkeypatch.setattr(runner, "manifest", lambda *_: expected)
+    with pytest.raises(ValueError, match="frozen inputs differ"):
+        runner.committed_protocol(None, None)
+    assert runner.committed_protocol(None, None, historical_replay=True) == (
+        frozen,
+        runner.FROZEN_PROTOCOL_SHA,
+    )
+    other = next(k for k in expected["source_manifest"] if k != runner.RUNNER_SOURCE)
+    expected["source_manifest"][other] = "unexpected source alteration"
+    with pytest.raises(ValueError, match="frozen inputs differ"):
+        runner.committed_protocol(None, None, historical_replay=True)
