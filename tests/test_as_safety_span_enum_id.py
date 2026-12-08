@@ -1,4 +1,5 @@
 import json
+import re
 
 import pytest
 
@@ -20,12 +21,12 @@ from experiments.as_safety_v2.quotes import split_clauses
 
 @pytest.fixture
 def case():
-    message = "기기를 접수해요. 기기에서 갑자기 연기가 나고 불꽃이 튀었어요. 확인해주세요."
+    message = "기기를 접수해요. 기기에서 갑자기 P999 연기가 나고 불꽃이 튀었어요. 확인해주세요."
     clauses = split_clauses(message)
     quotes = (
         "연기가",
-        "기기에서 갑자기 연기가 나고",
-        "갑자기 연기가 나고",
+        "기기에서 갑자기 P999 연기가 나고",
+        "갑자기 P999 연기가 나고",
         "연기가 나고",
         "나고",
         "불꽃이 튀었어요",
@@ -98,3 +99,43 @@ def test_invalid_response_rejected(case, arm, bad):
         payload[next(iter(payload))] = bad
     with pytest.raises(ValidationError):
         validate_response(arm, json.dumps(payload), *case)
+
+
+def test_id_shuffle_prompt_visible_quotes_decode_to_original(case):
+    original = build_request("original", *case)
+    shuffled = build_request("id_shuffle", *case)
+    original_text = original["messages"][1]["content"]
+    shuffled_text = shuffled["messages"][1]["content"]
+    original_header, original_candidates = original_text.split("원문 후보:\n", 1)
+    shuffled_header, shuffled_candidates = shuffled_text.split("원문 후보:\n", 1)
+    assert original_header == shuffled_header
+    assert "P999" in shuffled_header
+
+    def displayed_candidates(source):
+        result = {}
+        rep = None
+        for line in source.split("\n\n", 1)[0].splitlines():
+            if line.startswith("사건 묶음 "):
+                rep = line.removeprefix("사건 묶음 ").removesuffix(":")
+            else:
+                group, options = line.split("]: ", 1)
+                for option in options.split(" / "):
+                    wire, quote = option.split("=", 1)
+                    assert re.fullmatch(r"P[0-9]+", wire)
+                    result[(rep, group, quote)] = wire
+        return result
+
+    original_ids = displayed_candidates(original_candidates)
+    shuffled_ids = displayed_candidates(shuffled_candidates)
+    assert original_ids.keys() == shuffled_ids.keys()
+    assert any("P999" in quote for _, _, quote in shuffled_ids)
+    assert any(original_ids[key] != shuffled_ids[key] for key in original_ids)
+    for key, wire in shuffled_ids.items():
+        rep = key[0]
+        response = dict.fromkeys(shuffled["schema"]["properties"], "NONE")
+        response[rep] = wire
+        assert wire in shuffled["schema"]["properties"][rep]["enum"]
+        assert (
+            validate_response("id_shuffle", json.dumps(response), *case)["spans"][rep]
+            == (original_ids[key])
+        )
