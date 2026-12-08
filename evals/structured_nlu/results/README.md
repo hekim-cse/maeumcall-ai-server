@@ -419,3 +419,10 @@ V1은 OOM으로 36/40 유효 호출에서 중단했다. 별도 고정 V2는 40/4
 구간 1/22→2/22, 구간+발생 상태 1/22 유지, 불일치 54→24, 중첩 52→6.
 의미 후보 18/22 및 통합 상한 18/22, 지연 증가. 서비스 미적용·신규 96건 미실행.
 [설계 및 상세 결과](../../../docs/portfolio/nlu_safety_staged_event_pair_development_result.md).
+
+## A/S 후보 순위화와 구간 경계 분리 실모델 비교 (2026-12-09)
+
+[공개 결과](as-safety-span-ranking-boundary-development.v1.json): 80/80 호출, 20/20 세 조건 비교,
+정답 후보 포함 18/22 동일, Direct/Ranking/Boundary 정확 구간 2/22·3/22·1/22, 순위화 Top3 5/18.
+시작 경계 과잉 14·13·14, 중첩 6 유지. 발생 상태 및 서비스 정확도 미평가.
+[상세](../../../docs/portfolio/nlu_safety_span_ranking_boundary_development_result.md).
