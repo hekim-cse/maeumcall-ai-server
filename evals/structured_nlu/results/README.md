@@ -448,3 +448,7 @@ enum 역순·무작위는 원본 선택과 동일(0/26 변경), ID 재부여는 
 ## A/S 구문 후보 순위화와 동일 요청 반복 비교 (2026-12-09)
 
 [공개 결과](as-safety-span-syntax-rank-development.v1.json): 80/80 호출, 20/20 비교, 고정 후보 242개·정답 16/22 보존. 기존·반복·순위·반복 1/22·1/22·2/22·1/22. 실제 순위 변경 5사례의 정확 0/7 유지; +1건은 동일 요청 ES11 변동. 기존/순위 반복 선택 변경 1/26·2/26. [상세](../../../docs/portfolio/nlu_safety_span_syntax_rank_development_result.md). 서비스 미적용.
+
+## A/S 후보별 의미 적합성 판별 비교 (2026-12-09)
+
+[공개 결과](as-safety-span-pointwise-development.v1.json): 262/262 호출, 20/20 비교, 고정 후보 242개·정답 16/22. 개별 판별 242/242 exact(정답 16·비정답 226), 26/26 동률 전부 보류. 직접 대비 정확 1/22→0/22, 누락 21/22→22/22, 정밀도 1/26→미정의. [상세](../../../docs/portfolio/nlu_safety_span_pointwise_development_result.md). 서비스 미적용.
