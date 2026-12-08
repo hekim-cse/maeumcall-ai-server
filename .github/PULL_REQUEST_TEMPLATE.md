@@ -1,7 +1,7 @@
 <!--
 제목: feat: 한글 작업명 / fix: 한글 작업명 / test: 한글 작업명 /
        refactor: 한글 작업명 / docs: 한글 작업명
-작업 유형에 맞는 라벨을 하나 지정하고 담당자를 지정합니다.
+작업 유형에 맞는 라벨을 하나 지정합니다.
 feat → enhancement, fix → bug, test → test,
 refactor → refactor, docs → documentation
 검증하지 않은 체크박스는 완료로 표시하지 않습니다.
