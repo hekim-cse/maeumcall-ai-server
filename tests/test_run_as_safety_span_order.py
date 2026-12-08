@@ -215,3 +215,25 @@ def test_changed_selected_candidate_counts(tmp_path, monkeypatch):
     assert reverse["selected_group_first"] == 1
     assert reverse["selected_original_group_first"] == 0
     assert reverse["changed_clusters_vs_original"] == reverse["changed_cases_vs_original"] == 1
+
+
+def test_published_order_comparison_matches_frozen_run():
+    path = prior.ROOT / "evals/structured_nlu/results/as-safety-span-order-development.v1.json"
+    assert prior.sha(path) == "9ca639175bb3d736121e43cdd3dd69cf90cb8495be00c1a0b1595cda7447d297"
+    result = json.loads(path.read_bytes())
+    assert result["protocol_sha256"] == prior.sha(runner.PROTOCOL)
+    summary = runner.summarize(result["coverage"], result["rows"])
+    assert summary == result["summary"]
+    assert summary["complete"] and summary["valid_triplets"] == 20
+    assert summary["physical_calls"] == 60 and len(result["runtime_checkpoints"]) == 40
+    for arm, exact, first, overreach, changed in (
+        ("original", 2, 22, 14, 0),
+        ("reverse", 0, 0, 14, 22),
+        ("shuffle", 1, 8, 12, 20),
+    ):
+        metrics = summary["arms"][arm]["valid_triplet_metrics"]
+        assert metrics["included"] == 18 and metrics["expected"] == 22
+        assert metrics["span_correct"] == exact
+        assert metrics["selected_group_first"] == first
+        assert metrics["gold_same_end_overreach"] == overreach
+        assert metrics["changed_clusters_vs_original"] == changed
