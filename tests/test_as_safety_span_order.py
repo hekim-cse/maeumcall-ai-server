@@ -170,3 +170,19 @@ def test_same_response_contract_and_invalid_arm(case):
         assert validate_response(arm, raw, *case) == {"spans": payload}
     with pytest.raises(ValidationError, match="span_order_arm_invalid"):
         build_request("unknown", *case)
+
+
+@pytest.mark.parametrize("arm", ARMS)
+@pytest.mark.parametrize("invalid", ["foreign_candidate", "extra_field", "blank", "whitespace"])
+def test_all_orders_reject_invalid_selection_fields(case, arm, invalid):
+    view = build_request(arm, *case)
+    payload = {rep: options["enum"][-1] for rep, options in view["schema"]["properties"].items()}
+    rep = next(iter(payload))
+    if invalid == "extra_field":
+        payload["UNEXPECTED"] = "NONE"
+        error = "stage_fields_invalid"
+    else:
+        payload[rep] = {"foreign_candidate": "P999", "blank": "", "whitespace": " \t"}[invalid]
+        error = "stage_value_invalid"
+    with pytest.raises(ValidationError, match=error):
+        validate_response(arm, json.dumps(payload), *case)
