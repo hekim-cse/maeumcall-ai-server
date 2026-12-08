@@ -88,3 +88,16 @@ def test_abstention_and_foreign_end_fail_closed():
     ) == {"a": "P1", "b": "NONE", "c": "NONE"}
     with pytest.raises(ValidationError):
         selective_agreement({"a": "P1"}, {"b": "P1"})
+
+
+@pytest.mark.parametrize("arm", ARMS)
+@pytest.mark.parametrize("bad", ["unknown_field", " ", " NONE "])
+def test_reject_unknown_fields_and_whitespace_enum(arm, bad):
+    args = fixture(
+        "기기를 접수하고, 배터리가 부풀었어요.",
+        ["기기를 접수하고, 배터리가 부풀었어요", "배터리가 부풀었어요"],
+    )
+    rep = next(iter(args[-1]))
+    response = {rep: "NONE", "UNKNOWN": "NONE"} if bad == "unknown_field" else {rep: bad}
+    with pytest.raises(ValidationError):
+        validate_response(arm, json.dumps(response), *args)
