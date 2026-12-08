@@ -19,7 +19,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Determine change scope and validate documentation
+        id: scope
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/ci_selective.py
+
       - name: Set up Python
+        if: steps.scope.outputs.mode != 'docs'
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version-file: ".python-version"
@@ -29,15 +37,18 @@ jobs:
             requirements-dev.txt
 
       - name: Install dependencies
+        if: steps.scope.outputs.mode != 'docs'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
       - name: Run offline test suite
+        if: steps.scope.outputs.mode != 'docs'
         run: |
           python -m pytest tests -m "not integration" -v
 
       - name: Check Python style and formatting
+        if: steps.scope.outputs.mode != 'docs'
         run: |
           python -m ruff check .
           python -m ruff format --check .
