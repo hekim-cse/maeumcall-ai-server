@@ -333,6 +333,9 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 [후보 순위화 및 구간 경계 비교](docs/portfolio/nlu_safety_span_ranking_boundary_development_result.md)는
 기노출 ES에서 기존 S1/S2를 고정한 80회 호출로 Direct/Ranking/Boundary 정확 구간 2/22·3/22·1/22를 확인했다.
 발생 상태 및 서비스 성능은 평가하지 않았고, 후보 선택 품질과 지연 기준상 적용은 보류한다.
+[후보 표시 순서 통제 비교](docs/portfolio/nlu_safety_span_order_bias_development_result.md)는
+60회 실모델에서 역순·무작위가 기존 선택 대비 22/26·20/26 묶음의 선택을 바꿨으나
+정확 구간은 기존 2/22, 역순 0/22, 무작위 1/22로 개선되지 않았다.
 
 ---
 

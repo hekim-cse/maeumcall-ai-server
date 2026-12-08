@@ -426,3 +426,10 @@ V1은 OOM으로 36/40 유효 호출에서 중단했다. 별도 고정 V2는 40/4
 정답 후보 포함 18/22 동일, Direct/Ranking/Boundary 정확 구간 2/22·3/22·1/22, 순위화 Top3 5/18.
 시작 경계 과잉 14·13·14, 중첩 6 유지. 발생 상태 및 서비스 정확도 미평가.
 [상세](../../../docs/portfolio/nlu_safety_span_ranking_boundary_development_result.md).
+
+## A/S 후보 표시 순서 통제 비교 (2026-12-09)
+
+[공개 결과](as-safety-span-order-development.v1.json): 60/60 호출, 20/20 세 조건 비교,
+동일 후보 293개·정답 18/22. 정확 구간 기존 2/22·역순 0/22·무작위 1/22.
+실제 표시 그룹 첫 선택 22/26·0/26·8/26, 기존 대비 선택 변경 22/26·20/26.
+순서 민감성 진단이며 서비스 정확도 개선을 입증하지 않았다. [상세](../../../docs/portfolio/nlu_safety_span_order_bias_development_result.md).
