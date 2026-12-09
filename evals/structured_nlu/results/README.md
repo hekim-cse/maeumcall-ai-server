@@ -460,3 +460,7 @@ enum 역순·무작위는 원본 선택과 동일(0/26 변경), ID 재부여는 
 ## A/S 추론 환경 및 교차 모델 비교 (2026-12-09)
 
 [공개 결과](as-safety-inference-runtime-development.v1.json): 64/64 생성 요청, 8/8 대조쌍, Kanana 제약/미제약 균형 정확도 50%/0%, Qwen 56.25%/43.75%. 템플릿 32/32 메시지 반영, 토큰 API 64/64 및 [사후 토큰 분석](as-safety-inference-runtime-token-supplement.v1.json)에서 유효 라벨 51/51 정렬. [상세](../../../docs/portfolio/nlu_safety_inference_runtime_development_result.md). 서비스 미적용.
+
+## A/S 한국어 Cross-Encoder 비교 (2026-12-09)
+
+[공개 결과](as-safety-cross-encoder-development.v1.json): KURE-Reranker-nano 16/16 유효, 고정 logit≥0에서 정확도/정밀도/재현율 50%/50%/100%, 음성 배제 0%, 순위 2/8. 로컬 CPU 토큰화+forward P50/P95 46.337/55.535ms, 과거 #167 HTTP와 측정 범위 다름. [상세](../../../docs/portfolio/nlu_safety_cross_encoder_development_result.md). 서비스 모델 유지.
