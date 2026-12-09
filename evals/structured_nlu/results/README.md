@@ -456,3 +456,7 @@ enum 역순·무작위는 원본 선택과 동일(0/26 변경), ID 재부여는 
 ## A/S 후보 분류 붕괴 원인 진단 (2026-12-09)
 
 [공개 결과](as-safety-pointwise-collapse-development.v1.json): 64/64 계약 통과, 8/8 대조쌍. 기존·enum 역순·이진 각각 exact 16/16, 대조 both 16/16. 음성 배제 0, 균형 정확도 50%, 완전 대조 0/8. [상세](../../../docs/portfolio/nlu_safety_pointwise_collapse_development_result.md). 서비스 미적용, 원인 미확정.
+
+## A/S 추론 환경 및 교차 모델 비교 (2026-12-09)
+
+[공개 결과](as-safety-inference-runtime-development.v1.json): 64/64 생성 요청, 8/8 대조쌍, Kanana 제약/미제약 균형 정확도 50%/0%, Qwen 56.25%/43.75%. 템플릿 32/32 메시지 반영, 토큰 API 64/64 및 [사후 토큰 분석](as-safety-inference-runtime-token-supplement.v1.json)에서 유효 라벨 51/51 정렬. [상세](../../../docs/portfolio/nlu_safety_inference_runtime_development_result.md). 서비스 미적용.
