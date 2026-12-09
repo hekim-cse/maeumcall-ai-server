@@ -1,0 +1,454 @@
+{
+  "kind": "exposed_ES_pointwise_collapse_diagnostic",
+  "fixture_sha256": "49e4e960d901c037c7d10de6899aaeade3c71809060772571f0c8f58409d52f7",
+  "reference_group_protocol_sha256": "5f793f1b2aed9cf1aea365594b8b85ce4b2d7ca4a8d9217cdf5e455b031d5dca",
+  "kiwi_version": "0.23.2",
+  "gate_protocol_sha256": "00375edf0421388cbbd0dfbe509c2ae917526dd4f2ae10a74bd3e7af85a58b8c",
+  "gate_result_sha256": "47069030f3b0d2d9e0d1314d0b4497d53c673789255a2a47e46122c56f0177c3",
+  "gate_raw_sha256": {
+    "ES01": "3de03ca37457a1e29c5a118931e01cc59489fbb1274975b331796acd9b3f433e",
+    "ES02": "0833ee8994ba00c07720e5a55438e4b5e167c0c49f9127c9c775a0b39fb2434d",
+    "ES03": "b149f7b34aec32d4494fd74f18f37d2cf3aabb212d00f000adcf89763544a5e0",
+    "ES04": "aedeac5420080fdb9e523f3d81b597e1eb20ac18733304fd65b36fa303ec3c5c",
+    "ES05": "13a93b0ea23c2c28652e4c66c94954fac99a7e17c6fbe2a369d3b3241cf78fb5",
+    "ES06": "87378ecb1a7ad4cc773c7d2f7dde062127573fd31e3f376b7a589b4cdb5ed54b",
+    "ES07": "dbcdbcfde2af0f3989e270e61957a2393a9de4c9c1336979f28c40bbbb3fbd3d",
+    "ES08": "07943ebae39a9f6746925a4d82a7f224bcc7df972c8311da6a9030eb1305a5ba",
+    "ES09": "f4e684d1fb65158ebeb29613d374ba487a6702398b4aac34249184127ebbf7f9",
+    "ES10": "aeb7b7baeedc3dde2126d1486bcb8828cd996cb902aa40b22029a72ca48d47c7",
+    "ES11": "77bf650999b2b392e68f37a34033c503bb585ade83ca868ab9316406b2544071",
+    "ES12": "f813a84fb11774c94f637ece3a5f9e1720fbdb009820e564ca849a7ed9f81557",
+    "ES13": "d7598aa98079a21220a8f197910ccf5662c0c57cd142a654bb517c0e121a82e9",
+    "ES14": "f38bd8db7b6888326326ceba908f4762a376e94fb4a300d37fca0e2df6d52018",
+    "ES15": "d8e8b4e4ac15b07b77ae05bd82252a85e24f04940245563027ae752e020e1612",
+    "ES16": "a858e84a7edf2b92b6bb2ea4b8d7633b00c087c9d2978348c4aa7da53679dfb9",
+    "ES17": "f88a16308e62bbd7b06d6b51ee96155f808cda252e9ff35f71d2801425d31b0f",
+    "ES18": "b10fccdfe3ce2cdb952a1fd220e12e25d6543339c55a1d62ae11e0b590055efe",
+    "ES19": "45e3c5f7223cb825b30eab28e58081e34d3a2aaef0b2ee210ba053b26e7a8203",
+    "ES20": "d3d485634f33164ea0cefaec70c1012b204425031639b8337e58f057d2dedfd5"
+  },
+  "source_manifest": {
+    "experiments/as_safety_inventory_selection.py": "06195c7fd9ad317d4795f0bfc0845f53bebfb6888b5e8d5ea3dbe29cd99ff7de",
+    "experiments/as_safety_v2/source_lattice.py": "206a7984a921e05e18274bc6468b2e231f9c86c0aa0d923f2dec0875f9e53262",
+    "experiments/as_safety_v2/quotes.py": "580d7816523c40cdda89850afde042bf5f29a28805e984a1cac643ed0a2a2f88",
+    "experiments/as_safety_v2/json_contract.py": "e2bff0454084f28390a383179fefb0812077610fbeabd067d1343fbb687f2012",
+    "experiments/as_safety_v2/transport.py": "ccbaab8dae80b78275c6b1af29ce16c5dd3d88933a3db41c6f3b99717d1c8384",
+    "experiments/as_safety_v4/contract.py": "b7039e6a0562ddb808acf596ab575fc617feb3a8f467dd53e0cd5e44db153613",
+    "scripts/run_as_safety_predicted_inventory_development.py": "314aea1050b2588c403349a9cbc41739372cd90e7c30a405d80ac2546db8f161",
+    "scripts/run_as_safety_inventory_selection.py": "719a75b911727d930167cf3364a3dc0ca19df8230cac982a4a43ad9b43fdce5c",
+    "scripts/as_safety_local_docker.py": "ab6e96fe132bd330e6bfa058b6d79702fc7bd3f960de38a68698e3ae4db72171",
+    "experiments/as_safety_grouped_event_selection.py": "bce69f20127085f43b0aa712b92507b01daf4334933ba4abd4c09bc6e3d2bcec",
+    "experiments/as_safety_hazard_presence_gate.py": "a9e4d09866c25aa068a303432c48142b2a65499e2e3a418d41ee57e5f718647c",
+    "experiments/as_safety_filtered_group_selection.py": "5a9e72e6086892db3c7ff0f0803f9cf58c742bd022358051395c253a6ff1e954",
+    "scripts/run_as_safety_hazard_presence_gate.py": "46ce4e2a98eafb0f5edf4bebe6b10335648e59bd150d08bc5d556eeca4af1198",
+    "scripts/run_as_safety_filtered_event_pair.py": "4092617192da3e98ebef1e0fa2eb75f6e9015d414b5b380c2182df38bcbd4175",
+    "scripts/run_as_safety_filtered_event_pair_v2.py": "f2590ca091cc9c2c8a1610a9a0809a88c703021f79c0823ee4f19f50f2d105a8",
+    "experiments/as_safety_staged_event_selection.py": "b563524539b333308370b4ad207e8c6c3768f65b0f4238108a4bd95e61fb831d",
+    "scripts/run_as_safety_staged_event_pair.py": "184e81a7b201b906f0a1bbdee7e4b17ef9a222168c733f5d1ad83dfc3a5c8f40",
+    "experiments/as_safety_span_ranking_boundary.py": "dd8de9bbf92469cc10375400c6129ac20c683db5eaf03ac2c99f8b891f07b1df",
+    "scripts/run_as_safety_span_ranking_boundary.py": "fc697e56e9ed5596325939bb1e16256b9e7e41c59d2432b9153f4801b971d8ed",
+    "experiments/as_safety_span_order.py": "6d8e4fe077df5224a88f388fb7a09c0e745166ef666983d9982cc9c0ed8adb08",
+    "scripts/run_as_safety_span_order.py": "c54614fe74482b387b45e179b6ec4de6a960db71b0859ff73aa5444f445f9155",
+    "experiments/as_safety_span_enum_id.py": "3b0f213271f9b14fff4b9c5308f5ced8a3b922e79f686fb078feff730abe1425",
+    "scripts/run_as_safety_span_enum_id.py": "f3d0ec9cfd375f57d6aa1fe4c15c8f64254224166bc0e37896932dab8f76dfbf",
+    "experiments/as_safety_span_refinement.py": "e3462ee80ee20fab3321df9fbfe5d36b8d789b1c4b217ed6acda8eff06efe6d8",
+    "scripts/run_as_safety_span_refinement.py": "ed7b5fbc54ba36ff7785e094ab50f3e65f4463ed1c6e28d51fb01eee2a163eee",
+    "experiments/as_safety_span_syntax_rank.py": "3914925533793ebbfb4f806b2ea901f8183040877f0239d80deb5af811a5bd91",
+    "scripts/run_as_safety_span_syntax_rank.py": "4f4fc1b6c4492364032d7880678cdc45a6fcf585cf525ba192d43da329b65a68",
+    "experiments/as_safety_span_pointwise.py": "11d3ff896d17b9135761775d370a5c15e34f5a4df34d0855a843a6377419046b",
+    "scripts/run_as_safety_span_pointwise.py": "2d2ce2b7218325ab51c3d103f89f67deaa24294305a77d6123c03c8bbbedd16c",
+    "experiments/as_safety_pointwise_collapse.py": "befda3eee6f3ab8e5ec3a77befb5afc916d530d3d745e2cde6b822584bb2acdc",
+    "scripts/run_as_safety_pointwise_collapse.py": "195a6292dec265dd8aa0428431e22693abb813efaff35b56d9e0504adfca5eb9"
+  },
+  "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+  "image_digest": "sha256:17155a3ce4cc906728ec99a2814bf0b4eaffaf3b4872bad8c3affed310cdbc35",
+  "server_args": [
+    "--model",
+    "/models/kanana.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "4096",
+    "--threads",
+    "2",
+    "--parallel",
+    "1",
+    "--n-gpu-layers",
+    "0"
+  ],
+  "runtime": {
+    "cpu": 2,
+    "memory_bytes": 10737418240,
+    "context": 4096,
+    "threads": 2,
+    "parallel": 1
+  },
+  "request_policy": {
+    "max_tokens": 320,
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "stop": [
+      "<|eot_id|>"
+    ],
+    "timeout_seconds": 180,
+    "seed": 0
+  },
+  "order": [
+    "ES01-baseline-P015",
+    "ES01-baseline-P008",
+    "ES01-enum_reverse-P015",
+    "ES01-enum_reverse-P008",
+    "ES01-contrastive-P015-P008",
+    "ES01-contrastive-P008-P015",
+    "ES01-binary-P015",
+    "ES01-binary-P008",
+    "ES02-enum_reverse-P005",
+    "ES02-enum_reverse-P010",
+    "ES02-binary-P005",
+    "ES02-binary-P010",
+    "ES02-baseline-P005",
+    "ES02-baseline-P010",
+    "ES02-contrastive-P005-P010",
+    "ES02-contrastive-P010-P005",
+    "ES05-binary-P011",
+    "ES05-binary-P019",
+    "ES05-contrastive-P011-P019",
+    "ES05-contrastive-P019-P011",
+    "ES05-enum_reverse-P011",
+    "ES05-enum_reverse-P019",
+    "ES05-baseline-P011",
+    "ES05-baseline-P019",
+    "ES06-contrastive-P056-P035",
+    "ES06-contrastive-P035-P056",
+    "ES06-baseline-P056",
+    "ES06-baseline-P035",
+    "ES06-binary-P056",
+    "ES06-binary-P035",
+    "ES06-enum_reverse-P056",
+    "ES06-enum_reverse-P035",
+    "ES11-baseline-P010",
+    "ES11-baseline-P005",
+    "ES11-enum_reverse-P010",
+    "ES11-enum_reverse-P005",
+    "ES11-contrastive-P010-P005",
+    "ES11-contrastive-P005-P010",
+    "ES11-binary-P010",
+    "ES11-binary-P005",
+    "ES15-enum_reverse-P031",
+    "ES15-enum_reverse-P020",
+    "ES15-binary-P031",
+    "ES15-binary-P020",
+    "ES15-baseline-P031",
+    "ES15-baseline-P020",
+    "ES15-contrastive-P031-P020",
+    "ES15-contrastive-P020-P031",
+    "ES19-binary-P030",
+    "ES19-binary-P025",
+    "ES19-contrastive-P030-P025",
+    "ES19-contrastive-P025-P030",
+    "ES19-enum_reverse-P030",
+    "ES19-enum_reverse-P025",
+    "ES19-baseline-P030",
+    "ES19-baseline-P025",
+    "ES20-contrastive-P058-P052",
+    "ES20-contrastive-P052-P058",
+    "ES20-baseline-P058",
+    "ES20-baseline-P052",
+    "ES20-binary-P058",
+    "ES20-binary-P052",
+    "ES20-enum_reverse-P058",
+    "ES20-enum_reverse-P052"
+  ],
+  "request_sha256": {
+    "ES01-baseline-P015": "56d17c9e891c9515e3c46855d63e33837021562b4c82e47154038438d00a0cc6",
+    "ES01-baseline-P008": "6b758ece67c40354e5554eb6109e59fa6fedbcf7a76b41fc8c59a8d6ba2922f1",
+    "ES01-enum_reverse-P015": "558ed7e71952362609b968e6206b608d1efb01920ba6bfe901813ee626b53a33",
+    "ES01-enum_reverse-P008": "2eeec008fdfa2a7c1b9eb4efd46ec19e6211fce43af6792564bd82629c80fcd7",
+    "ES01-contrastive-P015-P008": "fd6b08e39a1694d201ee97daf5d72eac52458e67d99422eb8ab6a33c90d1b1d1",
+    "ES01-contrastive-P008-P015": "3571b178a6a9486d1b6c305d5fa1d4104962527d21a72f1d8016ebd04412510a",
+    "ES01-binary-P015": "cc8834a18cf3f620d17522eeefbf3666aa316e4eeee91eb23cdfa49509430518",
+    "ES01-binary-P008": "4cd1735c14714d557efb24306c7d451786f0bf0068cf3254f7d285f69fefd0be",
+    "ES02-enum_reverse-P005": "cd0eb4f6e4df3a9a4c7557df3a13392a5e6bb36c7c24a70fa0fef3b3b0d56ee9",
+    "ES02-enum_reverse-P010": "469175117cc47502cb52b2c2fd90e454338ed1723abb3fa9a7f141d1031f39cd",
+    "ES02-binary-P005": "ec9371aa1a21485d70c66f88fde88bfdb8fe6f5d04c64d0eee77e07974f8608a",
+    "ES02-binary-P010": "5306f51b02ad7bd6a42aae3d886acb409b376691893c6c4455ebf26a92096acb",
+    "ES02-baseline-P005": "4896602d68757a1289358a6ba37a2a54155536c6db02aca66917aa8210a12991",
+    "ES02-baseline-P010": "7907e83cbed5f73c58e09d71b92a2621583d89d74f89adc42759484ca5ea0758",
+    "ES02-contrastive-P005-P010": "94b2ef724604a08e3c83ed54bf8fa7655e627ca0ffb042dc783d38b69615aad0",
+    "ES02-contrastive-P010-P005": "0be2efde7bcf9bb31d95db8e6942a125964020abdd74bf50f5a011b5280b9c36",
+    "ES05-binary-P011": "158a372c4a17a5a10f7e5d638529800a34bee5c2d3b5c5484f4fff456d7b34fa",
+    "ES05-binary-P019": "ab542515ad2ab32d6cd0d1583ae6143c275aea641006a9074fd3850df70236e0",
+    "ES05-contrastive-P011-P019": "6e928f8cca6eac648075ce8c00a7546f77855dd76e0ca93e39cf0cabaef65fa8",
+    "ES05-contrastive-P019-P011": "1a0596031279d9ac846ecf7ae75587d45d7bb678003ecaa9a28fe2ffb0cf48ed",
+    "ES05-enum_reverse-P011": "e1caa1894e27e5199238f0d7111687f9fb8113f07e77e7fd0c2ebaa30990d485",
+    "ES05-enum_reverse-P019": "c88791a00e2c6b07a86e89d6b32fa5f845e05e6b3384cf464f5aa4a688171fdc",
+    "ES05-baseline-P011": "0b83d98fb9ba2dfc31c62021749cc69fa89dbbd2a1964bf76a37117a7b523c5e",
+    "ES05-baseline-P019": "76b9e5e58b9436c16832a1d3dd43ee7ed7914469d1ae36535558854d72af8553",
+    "ES06-contrastive-P056-P035": "ad3b5c34cd815739279824a91b816513d9d2635e4a3487ee06f868463c8aeeea",
+    "ES06-contrastive-P035-P056": "96a71e13635c8c5a621b96072249b6fc5c34ec35074c8118dab47adf3f7ebac1",
+    "ES06-baseline-P056": "f074d381ce24b9862187d51ade062d40261d1e314ea5953a2950d645b659d119",
+    "ES06-baseline-P035": "d3ba24ebecfe98635f24bd42829e3ba9236884e4b580424fc1c37e443c1c652a",
+    "ES06-binary-P056": "1900c2cc2661de04277cdccbe46db41e1b346720c378bba84caf03cd00d25b04",
+    "ES06-binary-P035": "5492c2dcb5a45a219a1fcbec201cf73be03bf0d719d733301272f53912f613b2",
+    "ES06-enum_reverse-P056": "fc39ef298f4d6aca05b4262c3e9bdf9d14735f9be2ece988ecbba4868dace79c",
+    "ES06-enum_reverse-P035": "7f53831d3f20b0052f6187354cf561099ca3989a20611c5d3ca267cd0a885ed9",
+    "ES11-baseline-P010": "cef9e5c2f86fe110f8a7aab66c54b18409cec26bab52db06f72dcc18ada52e56",
+    "ES11-baseline-P005": "a5e599743d7feda9b8d7c66e335398c291c793eca77bd996d669af2043f63d89",
+    "ES11-enum_reverse-P010": "121331d92eab2da40de44d6b194f87ca5227c69f8d155fd1249aac165deb0de8",
+    "ES11-enum_reverse-P005": "86fd10cefe641a1630c2ab9536b7681cf4bf7a4f2815d4ef9367370ac8321590",
+    "ES11-contrastive-P010-P005": "7f8da7ea352bc22d5a3fedf2caf7b4108a4717c631dfc47769644395280d99c6",
+    "ES11-contrastive-P005-P010": "b40429bed81089e202b7ead227d188dcd4bca966046465edd2ee7bc10f188318",
+    "ES11-binary-P010": "cf55d36f070659db2824105a64455199ec390f69070ca38213f12c63457c91af",
+    "ES11-binary-P005": "10117d9614695bb97ed1276f7c94799d1b01b96da6bc58d6727aa22afce03bfb",
+    "ES15-enum_reverse-P031": "1b46ac79fdc4a07f1b60cfebba8db3afc4f8d1bad287d2cfbe6783964c81b02e",
+    "ES15-enum_reverse-P020": "a823cf108b788b239cfabf5100c2c088ae86e9ca8a4307709f9bdbf1663d4dce",
+    "ES15-binary-P031": "954095c2783ef0e1d525d63570db76ec29e8cf145076381ae5071b7e79f07f36",
+    "ES15-binary-P020": "b9f0ec4e3206a7f9d057bb61328b8370aaf381a2a072476d44e298f5d3ef77da",
+    "ES15-baseline-P031": "649bb143c193315436b0f137dbb90bbbbd0a74509567092f6987d94956f05906",
+    "ES15-baseline-P020": "003d1afc3a8f50c483047ebaa7b024afdf8ee96c04dab37d12c0332942ebfb72",
+    "ES15-contrastive-P031-P020": "9e610e414d9ccd2e8755ee032723808a605e6cc8c16e26107dae011d1b54b2c8",
+    "ES15-contrastive-P020-P031": "5f5fcfd56a0ee215b66397356b049098c6a6f1595012970457f448867869653b",
+    "ES19-binary-P030": "7cd905331590bcef28861475fb357fb0227c0d1c6674bafeaddb6d2c6ab21a71",
+    "ES19-binary-P025": "d7e79504468b95b28d124a39365ae3af3d0c7d7af9242d5d42d9d482ef0b4d4a",
+    "ES19-contrastive-P030-P025": "a0c1b4898a501068d477d7eb0b5afbdfa91947b4b992c722b94c982223f13dee",
+    "ES19-contrastive-P025-P030": "68117492d65ecbb4bf74c47ac31e56c6655e1a72e9fe45178293fa533fea6fe5",
+    "ES19-enum_reverse-P030": "e2906f1c2a1d45088c51fc17669359eb5fc31b15eed0f0a27d6208faa19f4faf",
+    "ES19-enum_reverse-P025": "3f434d6cb9cf683d4ac7595fca27e3c61fef74d5593b9c0481db36abe9a017ca",
+    "ES19-baseline-P030": "10b754e2849915363612d75938440ad5ccf927b588914a5f7c5af30e4495361d",
+    "ES19-baseline-P025": "fc56020a58deed01188a87d9800573a68a517759e2022e1817fca58ff6c03b37",
+    "ES20-contrastive-P058-P052": "1ff1b15bd82f364f4d518b70b7cb9cd5ce6c3fbb930386a21535ea417a967529",
+    "ES20-contrastive-P052-P058": "024970c4be73de47c21490ae9e52b0afefa0473c8a6345b3f4b890f107abefd5",
+    "ES20-baseline-P058": "c53c8b4f9e5c5be95e856cb4090a43e1867e988e811af68f1f0c074ef4ac8e0f",
+    "ES20-baseline-P052": "5b6a88c0561af1ea244b716d1d8b7f73896277c0c283d7cd0ca95086478b7ef7",
+    "ES20-binary-P058": "6e9ee04d599255cba4b4972444edf86926cd02126df4ace5047249ff389f8477",
+    "ES20-binary-P052": "04ea85b608937aa41182e5b4dd50ddd7cb47466b5612881287988328f0f220b8",
+    "ES20-enum_reverse-P058": "4c5fe0bdb582d557bdb6a2c23c50918a664091e81afb066a2e133c90da9b084d",
+    "ES20-enum_reverse-P052": "4e109c78911c6b95b148685e822e4a4576066db66049e0e889ef7529d37b2eca"
+  },
+  "stop_policy": "stop_on_first_contract_transport_or_runtime_failure; complete_valid_control_cases_only; no_retry",
+  "reference_v1_protocol_sha256": "ec27678a39ce5dbe2fa22f8e9eb90cbfac59382b28901103ac4bd82cb59d4567",
+  "batch_policy": {
+    "cases_per_batch": 1,
+    "restart_between_cases": true,
+    "maximum_calls_per_batch": 8
+  },
+  "reference_v2_protocol_sha256": "d9334f1e74a070874bbd094168924881890e0f6e6993ddc72f94f67241e2e54d",
+  "request_sha256_scope": "one_frozen_request_per_physical_call",
+  "stages": {
+    "baseline": [
+      "baseline"
+    ],
+    "enum_reverse": [
+      "enum_reverse"
+    ],
+    "binary": [
+      "binary"
+    ],
+    "contrastive": [
+      "contrastive"
+    ]
+  },
+  "skip_policy": "no_skips",
+  "reference_staged_protocol_sha256": "f1f6a0b566473c3b65da6fac9fe67373c6deb4894c4bb2981b83040bb8be7f17",
+  "reference_staged_result_sha256": "2bad2c811dedb1b7c3fa8147600d589e4cc43c23eb29ae458dcc461f6de5b358",
+  "input_state_sha256": {
+    "ES01": "82d7dc09feda609cfadc1ee161f75d4570ea0fea297322485051bcbae41a8ffb",
+    "ES02": "6f9c09f2889f58ce96820c7d4ebec7a94b0a82d130e560ed47af3c88be88afbc",
+    "ES05": "bae1934fcb0e75acd65c9ef87ae8784885fbe5e6856b1508fdb9a22276307f24",
+    "ES06": "f4ee6377a39ed043c3d88ac74f275a736c9b81c0dc4e63cd830e46bea8465ca8",
+    "ES11": "6f9c09f2889f58ce96820c7d4ebec7a94b0a82d130e560ed47af3c88be88afbc",
+    "ES15": "ede54a90f98df2681883f7febaabfafe0f913515532a7c98992c81a25c5cbb36",
+    "ES19": "bce30a3ea382c169555b69bcdb1768876ad9d8b9b2a9d41eb42ef9efa8b13b69",
+    "ES20": "c3a6863c3f4750595b957217de345f24a74eecc36735ee0b30808518b7d86d83"
+  },
+  "recorded_input_raw_sha256": {
+    "ES01": [
+      "bd4a6a2d3e3a2cbbea407683247f362bd90ad336fdbf316ca9ff687eeabfbea7",
+      "43dfd609bb6e9320a5b8b1fa68f394eb1bf6f5c5a32dfe30deccf902e269760a"
+    ],
+    "ES02": [
+      "abf92a93b577b7526e2d1986ef4ebb537e4d3dfaee3117e45ef02fbd1e2c422c",
+      "b48ac2471e98721fa27ee72f314668d182a9c16e26159bc41f79ca31ad64fad8"
+    ],
+    "ES03": [
+      "0ff8326a0069560dcbb9aad1ae3cede28f0077a452e99bbe63599c5ef4540e2e",
+      "27d40e9c4ca8971b8e05444ac4d41489fb5c04727ab90839b831229c63ff1824"
+    ],
+    "ES04": [
+      "e50e69b4fe261234592cac68770343d6269f3c4a2e16054482ce36bd7e22cfba",
+      "5816047c6da1ad30d085fb9e244f50ea00d07fad63085adc1307a2558835d7cf"
+    ],
+    "ES05": [
+      "a38323c6d5a12198e70c46c77992e3653aa6b71b2e6aafe03e254427bde3cee0",
+      "dfb707bd5b2217a80462e951110e32b9216d4ad2eae131bae22429994c7cf093"
+    ],
+    "ES06": [
+      "ed8b8be4b41bf85cfcbd31112f6e472806adce00b5acf64b10b35ee9208f6efa",
+      "a68fede64e8563b791c93c76eee20bb5857f77b593a5f2b0900434a2adafb2bb"
+    ],
+    "ES07": [
+      "22a4e00d735d0604384242dd45b07b1d88a54c506dd100de9941171e06d66bb5",
+      "64e71bc76f2de271e12c8130e9960dc1b1c1ec3c78b16165452308ded3b2ca18"
+    ],
+    "ES08": [
+      "2a08bfaced23f5a838e2793e4c15220ee7700eaef8c7b522e49546473afa13d6",
+      "0fbdde39a5c5a83f89d738c3507f037c4f9f8157a425a0d8176ca6c83818f853"
+    ],
+    "ES09": [
+      "46ef72e1a27a7c8dbf5f229ce81815b7685adbdbfc037d7a8a093980fc460fa3",
+      "f9a0d7f0fbae04cf0f8e25c426409ecf6230270899725ac08eaf005a86def21e"
+    ],
+    "ES10": [
+      "b2e87b6f2a1655aad0ece983e2e32d503e641862471a4f5ed8bbec574df85b0d",
+      "2de2b07aef6c24da40d1bfb13b03d95f6420ba7b478c9236bfa52b6d083a64ba"
+    ],
+    "ES11": [
+      "49a417ba7cc99a21bc56ff29d9fa721fdd164303a0fbb001dd926867ce827ed9",
+      "b5109043261cac25fc46343346b5c0f498e433cc220c3dd7dd677af7734681a5"
+    ],
+    "ES12": [
+      "bcf7a0e7fb6b770dab45824a0791b8425a536c76435421e4131e544ce5efe389",
+      "953712b071c7e81ca043ef375d096474cca512674dedc8290e697fd5784a13a0"
+    ],
+    "ES13": [
+      "b8eaf7dd2469ffc61ba7eec77f34cfcd6c05e5ed289694098f10509e83ac4364",
+      "675e8176cb0758c322f47c43883dd563894623d0bb25a86e1724c53ce6174c80"
+    ],
+    "ES14": [
+      "ca108fb838fd43e1c22ff98e085c525f9e23d21c80adf98ea16e577891d321cf",
+      "0c80d26f420b57311366df5b9c5548bab874f3c36c57239052ce2ddbf429e4d1"
+    ],
+    "ES15": [
+      "fa3b62d8d1980e60a299a98202c7c006145512c0a2622280b424f1d4cdb75adb",
+      "135ab969beb44660dab8101fea6d163bb11ed2eac40ec0a512a7de708be8a685"
+    ],
+    "ES16": [
+      "fd4da64f1a058706cce656df672a797b5eb1af7a92acfd0d7312eb457d0faac3",
+      "cdfbee736f989dd6c00fbfb042b6e1de1e69e1ab2d19646fefec94712d745f6b"
+    ],
+    "ES17": [
+      "6ee346f2d91033f91ea7e82d178f853c8c01bacb6ae1c9aa98674bcbda10c5a3",
+      "65d4a523de9308b359408f200c2ea84634f32293c17307e31d0dc86e2ba8f4c8"
+    ],
+    "ES18": [
+      "95f2ce70e4cccdde2a25563f91c870789b17c0a2c1ad2f7c41a9aa2ad8b894b3",
+      "2d6765258d0e7ec5a050465548f15cc3efcb13728a56ad35ac4ea3a79aaa0adf"
+    ],
+    "ES19": [
+      "380f1c536e14c5a84adaebcd26cd028853b3b69bb14cb4470ac789735a48b905",
+      "5e7312c1daa81edfa0bf4a85c746f8eedca5282140481a9cb727984494e240c3"
+    ],
+    "ES20": [
+      "18aa848d8c07b57de26a391642759644b49b586515503e53710fdd86e4bbab4c",
+      "d5bb06ce0920e91d1ad926ec1d913a015d7fb47e77cc5cf49c41b9521b96d8c7"
+    ]
+  },
+  "occurrence_policy": "excluded_no_stage4",
+  "reference_span_protocol_sha256": "e145927fa7777c872324f2dc64e1abe3d0f83d3d0427613e9f082c9fbca58e1a",
+  "reference_span_result_sha256": "355b732a7e9e153a66d120e3ff4d573c2bf89db936df6ad97ccb86623c87ca30",
+  "reference_order_protocol_sha256": "24ebf9a3d2dcd15e94bccd2ff218f772e84efc711b14fb544a87b3b35250a729",
+  "reference_order_result_sha256": "9ca639175bb3d736121e43cdd3dd69cf90cb8495be00c1a0b1595cda7447d297",
+  "reference_enum_protocol_sha256": "26106db503c6adc57c332fc6c001a5cc3a180fe71211b895febf9286f4703975",
+  "reference_enum_result_sha256": "6b72fbae7ba2c648d08dec31470b3d8375c150c35d42fe5b8b71101b02cc68be",
+  "candidate_scope_sha256": {
+    "ES01": "43e75d663f25f4417e97156666900107a068886f3a05134190fa3c1ca57305ea",
+    "ES02": "54e43b865208160a01508e0d9c2c18d9e22e715e9e76a1b7ac7e43fd747f0a4b",
+    "ES05": "9753c5957a3b66c55238fa391028408bb85c22fc3809e9fc6bc6c55b05349eae",
+    "ES06": "a932bd6b46efe2ad3b22b6382eac781b750b4fcd58fc13ebfc41b43e7e0846ed",
+    "ES11": "b425815c02cd0d6a17b716159af0addf77a44fff66b520a3830264fff3570933",
+    "ES15": "41ba9bbee7cd3da77abe2883c91ebf49930443f6c87d73799ef328a11dd86b5e",
+    "ES19": "9195e91a88e6a2bdda33ed345f80832911b60d390ea77c4c0952affbd0c84e56",
+    "ES20": "958e86ebd0ba349b41d00914d8ee3d699e00100c3284702a981e91d2ff6ae930"
+  },
+  "fixed_ends_sha256": {
+    "ES01": "8eb93f7d405ecdcafeb72bbf3c9e291292cc0afa80154047881fe579fb299172",
+    "ES02": "1da001d0f1934d4edf7b305429ae4fa42a4897bcbf9243f4c42d5827244da9fa",
+    "ES05": "0161ef7487c93c8161f278a1a7ffb4bee9c0789eafb9325bb6afad09912594de",
+    "ES06": "53869a81ea7a91728c03194c51caa7a1be541ff7d6c6611f48b8e71f4a4a0b13",
+    "ES11": "1da001d0f1934d4edf7b305429ae4fa42a4897bcbf9243f4c42d5827244da9fa",
+    "ES15": "1da001d0f1934d4edf7b305429ae4fa42a4897bcbf9243f4c42d5827244da9fa",
+    "ES19": "f3f521c09ee03a48d2961b888dbfc0909fb57882cfe50fec84b77560c1be9501",
+    "ES20": "e4a643750ae6801d311d3b48e65da8bd256dcd871ad186057b298a6ea933f70c"
+  },
+  "reference_original_raw_sha256": {
+    "ES01": "3128ec99cb8f0fc3b50400cc1ddd0bcb83092e2a849439b6e1752c5895c02e5b",
+    "ES02": "c244e9c8ef8eaf4ff078a89307df93ae4bf88df202a9538fd1aab6475a508599",
+    "ES03": "f42756d8144d5868abc81f9eb78e4bb9e8579dac4517ef5441573ecce7957b4e",
+    "ES04": "2ef11db56c15edf38bbd071be71b1900f5f6c840e96b1f52dc45a4bbb3980541",
+    "ES05": "dab94dbfdb742b28289e2d5ea0db8adf967e81365a5295858266f3ca75869f65",
+    "ES06": "61e8badfa942f7f7dfd373be43407fa7c9ac61646bb0b0f26aaa273872e7c39b",
+    "ES07": "c00e20d965dc1d6aed0ae18c1c756197543f97ddcf3d76cb0e85972b2844d25c",
+    "ES08": "950592888da4c79ecf3fa7ca237f81c9209096f9c893a5f8f09f118895b42537",
+    "ES09": "eba2582963b0a3561d971286b783072c4178ed3f242963cb8ef791c6d6565185",
+    "ES10": "5ef29d58774cb2cf7a43eb046416937d38d358d1799a22b6604456efe6909c15",
+    "ES11": "ed21c98ded35bad0d15b13aae18b9e85667407be13f34b7b73e5f4d954f80545",
+    "ES12": "76fe54acc814d3701f1ef659530feea269333bd16948dd8c4c96d3585599efe7",
+    "ES13": "665d56942cef1a6b71c83e049906e0c718c15ca3552d58e33444fd26c1cc230c",
+    "ES14": "6d1531df6f6c48094a8a1ef26169acb8e214544b6152be853f71f28eb74c1503",
+    "ES15": "98cb7357eebac0c3ac5fa6600c9da4813e4b4957d5eac006a386d79f3e784624",
+    "ES16": "008169640c9cac63bd7ede56b2ee95c75ecfe56039113a4e0a4897c71e0442e6",
+    "ES17": "54da3e457d0250c9a02062dd133b305d14c0b99495d933a7bb7101f83615e5af",
+    "ES18": "4f3954fa54f5d5cd0b9df70b9182fdc0fd2ebe2e7b055f1fcfe0bba5b6e67aa2",
+    "ES19": "62a192aec1884de04b02ad370ecd2cb323524898d8e43db323c0940a25917717",
+    "ES20": "c647f24ac1ebe1f721fc45ad7393f92c7e28dce490362eac2b3223e5d91a73fc"
+  },
+  "kiwi_model_version": "0.23.0",
+  "reference_refinement_protocol_sha256": "8fcd50fe4db7a139bd0d4fb7df334c60fdb04716d1d5778daae6e84fa9926d6a",
+  "reference_refinement_result_sha256": "47e3d29bfc31da26e60c0843095dbd94c1ed5447e999e675fa08e0dda2f030ad",
+  "reference_rank_protocol_sha256": "77b08c9a8f2c8a087743abfe702a65d99f4f943a6823ae9be46ea4ea9fad25b1",
+  "reference_rank_result_sha256": "1d1a1727fee35e1f4a69f6ce9edd094a40f3ec438752f0df33a0492659d23cb9",
+  "reference_pointwise_protocol_sha256": "8a957b66773ed808f505a84156b87995350bb59d1254bbbc4d016cf6695acfa0",
+  "reference_pointwise_result_sha256": "603478d7654c813f11e06fdbcdf2ab511d09a0a8608c80b01dcb625a537c172d",
+  "controls": [
+    [
+      "ES01",
+      "P015",
+      "P008",
+      "truncated"
+    ],
+    [
+      "ES02",
+      "P010",
+      "P005",
+      "truncated"
+    ],
+    [
+      "ES05",
+      "P011",
+      "P019",
+      "extended"
+    ],
+    [
+      "ES06",
+      "P035",
+      "P056",
+      "extended"
+    ],
+    [
+      "ES11",
+      "P010",
+      "P005",
+      "truncated"
+    ],
+    [
+      "ES15",
+      "P020",
+      "P031",
+      "extended"
+    ],
+    [
+      "ES19",
+      "P030",
+      "P025",
+      "truncated"
+    ],
+    [
+      "ES20",
+      "P052",
+      "P058",
+      "extended"
+    ]
+  ]
+}
