@@ -464,3 +464,7 @@ enum 역순·무작위는 원본 선택과 동일(0/26 변경), ID 재부여는 
 ## A/S 한국어 Cross-Encoder 비교 (2026-12-09)
 
 [공개 결과](as-safety-cross-encoder-development.v1.json): KURE-Reranker-nano 16/16 유효, 고정 logit≥0에서 정확도/정밀도/재현율 50%/50%/100%, 음성 배제 0%, 순위 2/8. 로컬 CPU 토큰화+forward P50/P95 46.337/55.535ms, 과거 #167 HTTP와 측정 범위 다름. [상세](../../../docs/portfolio/nlu_safety_cross_encoder_development_result.md). 서비스 모델 유지.
+
+## A/S 전용 구간 학습 준비도 감사 (2026-12-09)
+
+[감사 결과](as-safety-span-training-readiness-development.v1.json): 기존 ES 20발화/22검수 구간; 원시 후보 689개·정답 22/22·동일 끝 변형 173개, 고정 끝 후보 242개·16/22·변형 136개. 구조적 대조 기회이며 학습용 음성 정답이 아니다. [자료 계보](../../../docs/portfolio/nlu_safety_span_training_lineage.md) · [설계](../../../docs/portfolio/nlu_safety_span_training_readiness.md). 신규 학습/평가 및 서비스 변경 없음.
