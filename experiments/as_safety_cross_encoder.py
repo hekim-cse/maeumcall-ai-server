@@ -54,7 +54,7 @@ def _ratio(numerator, denominator):
 def _groups(rows):
     groups = {}
     for row in rows:
-        if type(row.get("id")) is not str or not row["id"]:
+        if type(row.get("id")) is not str or not row["id"].strip():
             raise ValueError("invalid control ID")
         if type(row.get("is_positive")) is not bool:
             raise ValueError("invalid control truth")

@@ -132,3 +132,34 @@ def test_metric_edge_cases_reject_duplicates_and_incomplete_ranking():
         binary_metrics([{**row, "contract_valid": True}])
     assert binary_metrics([])["precision"] is None
     assert ranking_metrics([])["accuracy"] is None
+
+
+@pytest.mark.parametrize(
+    "change,error",
+    [
+        ({"label": "maybe"}, "valid contract lacks binary label"),
+        ({"contract_valid": "true"}, "invalid contract status"),
+        ({"contract_valid": 1}, "invalid contract status"),
+    ],
+)
+def test_binary_metrics_rejects_malformed_contract_fields(change, error):
+    row = {"id": "A", "is_positive": True, "score": 1, "label": "exact", "contract_valid": True}
+    with pytest.raises(ValueError, match=error):
+        binary_metrics([{**row, **change}])
+
+
+@pytest.mark.parametrize("metric", [binary_metrics, ranking_metrics])
+@pytest.mark.parametrize(
+    "change,error",
+    [
+        ({"id": " "}, "invalid control ID"),
+        ({"id": "\t\n"}, "invalid control ID"),
+        ({"is_positive": "true"}, "invalid control truth"),
+        ({"is_positive": 1}, "invalid control truth"),
+    ],
+)
+def test_metrics_reject_malformed_control_fields(metric, change, error):
+    row = {"id": "A", "is_positive": True, "score": 1, "label": "exact", "contract_valid": True}
+    negative = {**row, "is_positive": False, "score": -1, "label": "not_exact"}
+    with pytest.raises(ValueError, match=error):
+        metric([{**row, **change}, negative])

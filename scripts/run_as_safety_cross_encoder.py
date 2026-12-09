@@ -18,6 +18,12 @@ from scripts import run_as_safety_inference_runtime as historic
 from scripts import run_as_safety_inventory_selection as prior
 
 PROTOCOL = prior.DATA / "as-safety-cross-encoder-development-protocol.v1.json"
+FROZEN_PROTOCOL_SHA = "5a724ae32ce0a9708227dab657815f1c841770dca4462f4167b89b516a887d31"
+FROZEN_SOURCE_COMMIT = "04c7697"
+FROZEN_SOURCES = {
+    "experiments/as_safety_cross_encoder.py": "b1f876a1459b24113a1bdbab5064b8e424225baac6fad3b9ff9dcbfca24f0787",
+    "scripts/run_as_safety_cross_encoder.py": "4621defb57f96835fb848e0b65c876afd0a1e11d4e978b94dec1af9cab203013",
+}
 REFERENCE_PROTOCOL_SHA = "cc36f1a7508740403d549a8680411be588b4959b7dab1507e33e63906632d6da"
 REFERENCE_RESULT_SHA = "6ba03dd46d8eb427688880a09f457a1a70f1fed1120b0e7dfa869885e9c16462"
 REFERENCE_RESULT = (
@@ -188,6 +194,20 @@ def committed_protocol(probes, model_directory=None):
     raw = PROTOCOL.read_bytes()
     protocol = json.loads(raw)
     expected = _static_manifest(probes)
+    # Only this exact historical protocol may be replayed after review hardening.
+    # Verify both historical code blobs and retain all other live checks.
+    # Running a new model with a changed source still requires a new frozen protocol.
+    if model_directory is None and hashlib.sha256(raw).hexdigest() == FROZEN_PROTOCOL_SHA:
+        for name, digest in FROZEN_SOURCES.items():
+            frozen = subprocess.check_output(
+                ("git", "show", f"{FROZEN_SOURCE_COMMIT}:{name}"), cwd=prior.ROOT
+            )
+            if hashlib.sha256(frozen).hexdigest() != digest:
+                raise ValueError("historical source differs")
+        expected = {
+            **expected,
+            "source_manifest": {**expected["source_manifest"], **FROZEN_SOURCES},
+        }
     if (
         {k: v for k, v in protocol.items() if k != "runtime"} != expected
         or set(protocol) != {*expected, "runtime"}

@@ -5,6 +5,12 @@ from unittest.mock import Mock
 
 import pytest
 
+from experiments.as_safety_grouped_event_selection import group_event_candidates
+from experiments.as_safety_inventory_selection import _make_lattice
+from experiments.as_safety_span_pointwise import candidate_scope
+from experiments.as_safety_span_refinement import derive_ends
+from experiments.as_safety_staged_event_selection import validate_stage_response
+from experiments.as_safety_v2.quotes import split_clauses
 from scripts import run_as_safety_cross_encoder as runner
 
 
@@ -150,3 +156,156 @@ def test_history_checks_identity_while_recomputing_metrics(monkeypatch):
     rows[0]["request_sha256"] = "not_same_input"
     with pytest.raises(ValueError, match="candidate or request differs"):
         runner._history(probes)
+
+
+@pytest.fixture
+def actual_probe():
+    """Build a real candidate from source offsets and stage state, not a mock pair."""
+    message = "기기를 접수하고, 배터리가 부풀었어요."
+    clauses = split_clauses(message)
+    quotes = ("기기를 접수하고, 배터리가 부풀었어요", "배터리가 부풀었어요")
+    positions = [(1, clauses[0].index(q), clauses[0].index(q) + len(q)) for q in quotes]
+    lattice = _make_lattice(message, clauses, positions)
+    labels = {"C001": "hazard_mention"}
+    groups = group_event_candidates(lattice)
+    state = validate_stage_response(
+        1, json.dumps({g.id: "hazard" for g in groups}), message, lattice, labels, {}
+    )
+    state = validate_stage_response(
+        2, json.dumps({g.id: g.id for g in groups}), message, lattice, labels, state
+    )
+    args = (message, lattice, labels, state)
+    fixed_ends = derive_ends(*args, {g.id: g.candidates[0].id for g in groups})
+    scope = candidate_scope("pointwise", *args, fixed_ends)
+    candidates = {c.id: c.quote for c in lattice.candidates}
+    pids = next(iter(scope.values()))
+    positive = next(pid for pid in pids if candidates[pid] == quotes[1])
+    negative = next(pid for pid in pids if candidates[pid] == quotes[0])
+    return SimpleNamespace(
+        case={"id": "ES-test", "user_message": message},
+        candidate_ids=(positive,),
+        positive=positive,
+        negative=negative,
+        negative_kind="overbroad",
+        lattice=lattice,
+        record={"labels": labels},
+        state=state,
+        fixed_ends=fixed_ends,
+    )
+
+
+def _valid_evidence(probe):
+    return {
+        "input_sha256": runner._digest(runner._pair(probe)),
+        "score": 1.0,
+        "token_count": 27,
+        "latency_ms": 0.5,
+        "error": None,
+    }
+
+
+@pytest.mark.parametrize("unexpected", ["unknown", "missing"])
+def test_row_rejects_extra_or_missing_evidence_field(actual_probe, unexpected):
+    evidence = _valid_evidence(actual_probe)
+    if unexpected == "unknown":
+        evidence["extra"] = "unexpected"
+    else:
+        evidence.pop("score")
+    with pytest.raises(ValueError, match="evidence fields differ"):
+        runner._row(actual_probe, evidence, "sha")
+
+
+@pytest.mark.parametrize(
+    "score, token_count, error",
+    [
+        (0.1, None, "inference_failure"),
+        (None, 27, "inference_failure"),
+        (None, None, "unexpected_error"),
+    ],
+)
+def test_row_rejects_inconsistent_failure_evidence(actual_probe, score, token_count, error):
+    evidence = {
+        **_valid_evidence(actual_probe),
+        "score": score,
+        "token_count": token_count,
+        "error": error,
+    }
+    with pytest.raises(ValueError, match="invalid failure evidence"):
+        runner._row(actual_probe, evidence, "sha")
+
+
+def test_row_rejects_hash_from_another_real_candidate(actual_probe):
+    evidence = _valid_evidence(actual_probe)
+    row = runner._row(actual_probe, evidence, "sha")
+    assert row["contract_valid"] and row["label"] == "exact"
+    negative = SimpleNamespace(**{**vars(actual_probe), "candidate_ids": (actual_probe.negative,)})
+    assert runner._pair(actual_probe)["query"] == runner._pair(negative)["query"]
+    assert runner._pair(actual_probe)["document"] != runner._pair(negative)["document"]
+    # Same original message and cluster, wrong candidate hash: fail before classification.
+    evidence["input_sha256"] = runner._digest(runner._pair(negative))
+    with pytest.raises(ValueError, match="evidence input differs"):
+        runner._row(actual_probe, evidence, "sha")
+
+
+@pytest.fixture
+def archived_protocol(tmp_path, monkeypatch):
+    """The reviewed code changed, but exact frozen proof remains replayable."""
+    old_blobs = {"experiment.py": b"old experiment", "runner.py": b"old runner"}
+    old_sha = {name: hashlib.sha256(blob).hexdigest() for name, blob in old_blobs.items()}
+    old_manifest = {"source_manifest": {**old_sha, "stable.py": "same"}, "order": ["ES01-P1"]}
+    current_manifest = {
+        **old_manifest,
+        "source_manifest": {**old_manifest["source_manifest"], "runner.py": "reviewed_hash"},
+    }
+    protocol = {**old_manifest, "runtime": {"threads": 2}}
+    path = tmp_path / "archived-protocol.json"
+    path.write_text(json.dumps(protocol))
+    monkeypatch.setattr(runner, "PROTOCOL", path)
+    monkeypatch.setattr(runner, "FROZEN_PROTOCOL_SHA", runner.prior.sha(path))
+    monkeypatch.setattr(runner, "FROZEN_SOURCE_COMMIT", "frozen")
+    monkeypatch.setattr(runner, "FROZEN_SOURCES", old_sha)
+    monkeypatch.setattr(runner.prior, "ROOT", tmp_path)
+    monkeypatch.setattr(runner, "_static_manifest", lambda _: current_manifest)
+
+    def git_show(args, *, cwd):
+        assert cwd == tmp_path
+        assert args[:2] == ("git", "show")
+        revision, filename = args[2].split(":", 1)
+        if revision == "HEAD":
+            assert filename == path.name
+            return path.read_bytes()
+        assert revision == "frozen"
+        return old_blobs[filename]
+
+    git = Mock(side_effect=git_show)
+    monkeypatch.setattr(runner.subprocess, "check_output", git)
+    return path, old_blobs, git
+
+
+def test_archived_fallback_replays_only_exact_frozen_sources(archived_protocol, tmp_path):
+    path, _, git = archived_protocol
+    protocol, digest = runner.committed_protocol([])
+    assert protocol == json.loads(path.read_text())
+    assert digest == runner.FROZEN_PROTOCOL_SHA
+    assert git.call_count == 3
+    # A new inference run may not use the archived source fallback.
+    git.reset_mock()
+    with pytest.raises(ValueError, match="protocol differs"):
+        runner.committed_protocol([], model_directory=tmp_path / "model")
+    assert git.call_count == 0
+
+
+def test_archived_fallback_rejects_changed_blob(archived_protocol):
+    _, old_blobs, _ = archived_protocol
+    old_blobs["runner.py"] = b"tampered"
+    with pytest.raises(ValueError, match="historical source differs"):
+        runner.committed_protocol([])
+
+
+def test_archived_fallback_rejects_other_protocol_hash(archived_protocol):
+    path, _, git = archived_protocol
+    # Even a semantically identical manifest with changed bytes is not the frozen proof.
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="protocol differs"):
+        runner.committed_protocol([])
+    assert git.call_count == 0
