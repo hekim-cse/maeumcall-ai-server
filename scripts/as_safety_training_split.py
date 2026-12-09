@@ -1,8 +1,10 @@
 """Group-disjoint development allocation of the user-adopted TR review.
 
 No model inference, candidate generation, training, or sealed evaluation data is
-used. Lexical similarity links are conservative grouping constraints, not
-evidence of semantic duplication or independence.
+used. The assigned labels cover only specifically adopted reference/candidate
+pairs, not an exhaustive event inventory. Lexical similarity links are
+conservative grouping constraints, not evidence of semantic duplication or
+independence.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ VALIDATION_NUMERATOR = 1
 VALIDATION_DENOMINATOR = 5
 ORACLE_FAMILY = "RE/V-oracle-revision-family"
 HELD_ID = "TR170-E02-HN01"
+ADDITIONAL_EVENT_REVIEW_IDS = ("TR123",)
 OUTPUT = (
     Path(__file__).resolve().parents[1]
     / "evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v1.json"
@@ -222,6 +225,13 @@ def _partition(cases, audit, ids):
             continue
         if case["training_eligible"] is not True:
             raise ValueError("unapproved case")
+        if (
+            case["all_events_review_status"] != "not_established"
+            or case["ambiguity_review_status"] != "not_established"
+            or case["label_scope"] != "adopted_candidate_reference_boundary_only"
+            or case["complete_inventory_training_eligible"] is not False
+        ):
+            raise ValueError("full event inventory was not established by this adoption")
         by_category[case["category"]] += 1
         for ref in case["references"]:
             reference_id = ref["reference_id"]
@@ -255,6 +265,11 @@ def _partition(cases, audit, ids):
                 by_type[suggestion["direction"]] += 1
     return {
         "case_ids": sorted(ids),
+        "full_event_inventory_established": False,
+        "known_additional_event_review_case_ids": [
+            cid for cid in ADDITIONAL_EVENT_REVIEW_IDS if cid in ids
+        ],
+        "unlisted_candidates_are_negative": False,
         "positive_reference_ids": positives,
         "negative_suggestion_ids": negatives,
         "held_suggestion_ids_excluded": held,
@@ -279,6 +294,9 @@ def _partition(cases, audit, ids):
 def build_split(adopted):
     """Return deterministic assignment manifest without duplicating message text."""
     cases = adopted["cases"]
+    review_cases = tuple(sorted(case["id"] for case in cases if case["all_events_review_notes"]))
+    if review_cases != ADDITIONAL_EVENT_REVIEW_IDS:
+        raise ValueError("known additional event review cases differ")
     audit = audit_groups(cases)
     audit["excluded_exposed_es_comparison"] = audit_exposed_es(cases)
     target, validation_groups = select_validation(
@@ -328,10 +346,19 @@ def build_split(adopted):
         "independent_test_prepared": False,
         "training_authorized_by_this_manifest": False,
         "training_readiness_established": False,
+        "full_event_inventory_established": False,
+        "known_additional_event_review_case_ids": list(ADDITIONAL_EVENT_REVIEW_IDS),
         "note": "Allocation blocks and lexical groups are not verified independent semantic samples.",
     }
     return {
-        "scope": "exposed_user_adopted_TR244_development_train_validation_only",
+        "scope": "exposed_user_adopted_TR244_candidate_pair_train_validation_only",
+        "label_scope": {
+            "assigned_labels": "adopted_reference_and_explicit_candidate_pairs_only",
+            "full_event_inventory_established": False,
+            "unlisted_candidates_are_negative": False,
+            "full_event_evaluation_ready": False,
+            "known_additional_event_review_case_ids": list(ADDITIONAL_EVENT_REVIEW_IDS),
+        },
         "adopted_sha256_canonical_json": hashlib.sha256(
             json.dumps(adopted, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
         ).hexdigest(),

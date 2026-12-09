@@ -84,3 +84,10 @@ def test_tampered_source_hash_rejected(monkeypatch, tmp_path):
 def test_oracle_rejects_missing_or_ambiguous_clauses(message, quote):
     with pytest.raises(ValueError, match="not uniquely located"):
         sources._oracle_span(message, quote)
+
+
+def test_oracle_rejects_blank_quote_in_single_clause():
+    from experiments.as_safety_v2.json_contract import ValidationError
+
+    with pytest.raises(ValidationError, match="quote_blank"):
+        sources._oracle_span("앞 뒤.", " ")

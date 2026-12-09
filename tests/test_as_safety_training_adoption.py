@@ -25,7 +25,10 @@ def test_real_adoption_and_hold_do_not_change_historical_draft(draft):
     assert adoption.DRAFT_PATH.read_bytes() == before
     assert result["adoption"]["user_statement"] == adoption.USER_STATEMENT
     assert result["adoption"]["held_suggestion_ids"] == [adoption.HELD_ID]
-    assert result["adoption"]["complete_inventories_adopted"] == 244
+    assert result["adoption"]["complete_inventories_established"] == 0
+    assert result["summary"]["complete_inventories_established"] == 0
+    assert not result["adoption"]["complete_inventory_training_eligible"]
+    assert result["adoption"]["label_scope"] == adoption.LABEL_SCOPE
     assert result["source_manifest"] == draft["source_manifest"]
     assert result["summary"]["adopted_positive"] == 250
     assert result["summary"]["adopted_negative"] == 474
@@ -36,7 +39,11 @@ def test_real_adoption_and_hold_do_not_change_historical_draft(draft):
     assert not result["adoption"]["service_model_changed"]
     held = []
     for case in result["cases"]:
-        assert case["review_status"] == case["all_events_review_status"] == "adopted"
+        assert case["review_status"] == "adopted"
+        assert case["all_events_review_status"] == adoption.UNVERIFIED_INVENTORY
+        assert case["ambiguity_review_status"] == adoption.UNVERIFIED_INVENTORY
+        assert case["complete_inventory_training_eligible"] is False
+        assert case["label_scope"] == adoption.LABEL_SCOPE
         assert case["training_eligible"] is True
         for ref in case["references"]:
             assert ref["semantic_label"] == "exact"
@@ -95,3 +102,21 @@ def test_reject_geometry_and_unexplained_overlap(draft, source):
     data["cases"][169]["references"][1]["boundary_suggestions"][0]["overlapping_reference_ids"] = []
     with pytest.raises(ValueError, match="multi-event ambiguity"):
         adoption._approve(data, source)
+
+
+def test_potential_second_event_marked_unresolved_without_new_label():
+    result = adoption.load_adopted()
+    assert result["adoption"]["unresolved_inventory_review_case_ids"] == ["TR123"]
+    case = result["cases"][122]
+    assert case["id"] == "TR123"
+    assert len(case["references"]) == 1
+    assert case["references"][0]["reference_id"] == "TR123-E01"
+    note = case["all_events_review_notes"][0]
+    assert "짧은 불꽃이 튀었습니다" in note["description"]
+    assert note["review_status"] == "unresolved_not_adopted"
+    assert note["semantic_label"] is None
+    assert note["training_eligible"] is False
+
+
+def test_committed_adoption_bytes_match_generator():
+    assert adoption.ADOPTED_PATH.read_bytes() == adoption.adoption_bytes()

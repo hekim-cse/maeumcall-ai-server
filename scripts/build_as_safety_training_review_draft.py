@@ -98,7 +98,7 @@ def render_docs(result):
     index = [
         "# 사건 구간 및 Hard Negative 검수 초안",
         "",
-        "기노출 개발 자료의 추가 재검수용 초안이다. 학습 데이터 확정·분할·모델 실행·서비스 변경은 아직 하지 않았다.",
+        "기노출 개발 자료의 채택 전 검수 초안을 보존한다. [현재 채택·보류 및 개발 분할 결과](../nlu_safety_span_training_adoption_split.md)를 별도로 확인한다. 모델 학습과 서비스 변경은 미실행이다.",
         "",
         "## 규모",
         "",
@@ -145,6 +145,31 @@ def build():
     return result, render_docs(result)
 
 
+def write_draft(data, files):
+    """Create all draft outputs exclusively; roll back only this run's own files."""
+    if any(path.exists() or path.is_symlink() for path in (DRAFT_PATH, DOC_DIR)):
+        raise FileExistsError("draft output already exists")
+    created = []
+    own_directory = False
+    try:
+        DOC_DIR.mkdir(exist_ok=False)
+        own_directory = True
+        with DRAFT_PATH.open("xb") as stream:
+            created.append(DRAFT_PATH)
+            stream.write(data)
+        for name, text in files.items():
+            path = DOC_DIR / name
+            with path.open("xb") as stream:
+                created.append(path)
+                stream.write(text.encode("utf-8"))
+    except BaseException:
+        for path in reversed(created):
+            path.unlink()
+        if own_directory:
+            DOC_DIR.rmdir()
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -163,12 +188,7 @@ def main():
         ):
             raise ValueError("draft review sheet differs")
     else:
-        DOC_DIR.mkdir(parents=True, exist_ok=False)
-        with DRAFT_PATH.open("xb") as stream:
-            stream.write(data)
-        for name, text in files.items():
-            with (DOC_DIR / name).open("x", encoding="utf-8") as stream:
-                stream.write(text)
+        write_draft(data, files)
     print(
         json.dumps(
             {"sha256": hashlib.sha256(data).hexdigest(), **result["summary"]}, ensure_ascii=False

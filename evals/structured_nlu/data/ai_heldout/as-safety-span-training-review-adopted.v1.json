@@ -36,8 +36,13 @@
     "held_suggestion_ids": [
       "TR170-E02-HN01"
     ],
-    "training_eligible_definition": "adopted candidate label may enter deduplication and grouping; does not guarantee inclusion in a training split",
-    "complete_inventories_adopted": 244,
+    "label_scope": "adopted_candidate_reference_boundary_only",
+    "training_eligible_definition": "explicitly adopted candidate label may enter deduplication and grouping only; does not establish complete event inventories or inclusion in a training split",
+    "complete_inventories_established": 0,
+    "complete_inventory_training_eligible": false,
+    "unresolved_inventory_review_case_ids": [
+      "TR123"
+    ],
     "training_executed": false,
     "split_executed": false,
     "sealed_data_used": false,
@@ -59,6 +64,7 @@
     "suggestion_truncated": 250,
     "suggestions_overlapping_other_reference": 1,
     "adopted_cases": 244,
+    "complete_inventories_established": 0,
     "adopted_positive": 250,
     "adopted_negative": 474,
     "held_suggestions": 1
@@ -126,8 +132,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -192,8 +201,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -258,8 +270,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -324,8 +339,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -390,8 +408,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -456,8 +477,11 @@
         "visible_count": 32,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -522,8 +546,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -588,8 +615,11 @@
         "visible_count": 25,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -654,8 +684,11 @@
         "visible_count": 41,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -720,8 +753,11 @@
         "visible_count": 17,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -786,8 +822,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -852,8 +891,11 @@
         "visible_count": 15,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -918,8 +960,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -984,8 +1029,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1050,8 +1098,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1116,8 +1167,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1182,8 +1236,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1248,8 +1305,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1314,8 +1374,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1380,8 +1443,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1446,8 +1512,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1497,8 +1566,11 @@
         "visible_count": 30,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1563,8 +1635,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1629,8 +1704,11 @@
         "visible_count": 40,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1695,8 +1773,11 @@
         "visible_count": 26,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1761,8 +1842,11 @@
         "visible_count": 17,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1827,8 +1911,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1893,8 +1980,11 @@
         "visible_count": 31,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -1959,8 +2049,11 @@
         "visible_count": 15,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2010,8 +2103,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2061,8 +2157,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2112,8 +2211,11 @@
         "visible_count": 25,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2163,8 +2265,11 @@
         "visible_count": 46,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2229,8 +2334,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2295,8 +2403,11 @@
         "visible_count": 7,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2361,8 +2472,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2427,8 +2541,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2493,8 +2610,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2559,8 +2679,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2625,8 +2748,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2691,8 +2817,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2757,8 +2886,11 @@
         "visible_count": 23,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2823,8 +2955,11 @@
         "visible_count": 25,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2889,8 +3024,11 @@
         "visible_count": 32,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -2955,8 +3093,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3021,8 +3162,11 @@
         "visible_count": 41,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3087,8 +3231,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3153,8 +3300,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3219,8 +3369,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3285,8 +3438,11 @@
         "visible_count": 22,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3351,8 +3507,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3417,8 +3576,11 @@
         "visible_count": 22,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3483,8 +3645,11 @@
         "visible_count": 23,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3549,8 +3714,11 @@
         "visible_count": 22,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3615,8 +3783,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3681,8 +3852,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3747,8 +3921,11 @@
         "visible_count": 23,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3813,8 +3990,11 @@
         "visible_count": 30,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3864,8 +4044,11 @@
         "visible_count": 62,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3915,8 +4098,11 @@
         "visible_count": 27,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -3981,8 +4167,11 @@
         "visible_count": 33,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4047,8 +4236,11 @@
         "visible_count": 22,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4113,8 +4305,11 @@
         "visible_count": 31,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4179,8 +4374,11 @@
         "visible_count": 7,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4245,8 +4443,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4311,8 +4512,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4377,8 +4581,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4443,8 +4650,11 @@
         "visible_count": 7,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4509,8 +4719,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4575,8 +4788,11 @@
         "visible_count": 17,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4641,8 +4857,11 @@
         "visible_count": 15,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4707,8 +4926,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4773,8 +4995,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4839,8 +5064,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4905,8 +5133,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -4971,8 +5202,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5037,8 +5271,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5103,8 +5340,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5169,8 +5409,11 @@
         "visible_count": 22,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5235,8 +5478,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5301,8 +5547,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5367,8 +5616,11 @@
         "visible_count": 15,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5433,8 +5685,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5499,8 +5754,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5565,8 +5823,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5631,8 +5892,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5697,8 +5961,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5763,8 +6030,11 @@
         "visible_count": 22,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5829,8 +6099,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5895,8 +6168,11 @@
         "visible_count": 15,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -5961,8 +6237,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6027,8 +6306,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6093,8 +6375,11 @@
         "visible_count": 15,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6159,8 +6444,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6225,8 +6513,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6291,8 +6582,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6357,8 +6651,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6423,8 +6720,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6489,8 +6789,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6555,8 +6858,11 @@
         "visible_count": 22,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6621,8 +6927,11 @@
         "visible_count": 23,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6687,8 +6996,11 @@
         "visible_count": 41,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6753,8 +7065,11 @@
         "visible_count": 36,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6819,8 +7134,11 @@
         "visible_count": 37,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6885,8 +7203,11 @@
         "visible_count": 40,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -6951,8 +7272,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7017,8 +7341,11 @@
         "visible_count": 43,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7083,8 +7410,11 @@
         "visible_count": 48,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7149,8 +7479,11 @@
         "visible_count": 34,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7215,8 +7548,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7281,8 +7617,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7347,8 +7686,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7413,8 +7755,11 @@
         "visible_count": 23,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7479,8 +7824,11 @@
         "visible_count": 29,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7545,8 +7893,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7611,8 +7962,11 @@
         "visible_count": 28,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7677,8 +8031,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7743,8 +8100,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7809,8 +8169,11 @@
         "visible_count": 31,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7875,8 +8238,11 @@
         "visible_count": 21,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -7990,8 +8356,11 @@
         "visible_count": 27,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8105,8 +8474,11 @@
         "visible_count": 21,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8171,8 +8543,18 @@
         "visible_count": 26,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [
+        {
+          "description": "Potential additional event mention: 짧은 불꽃이 튀었습니다",
+          "review_status": "unresolved_not_adopted",
+          "semantic_label": null,
+          "training_eligible": false
+        }
+      ],
       "training_eligible": true
     },
     {
@@ -8286,8 +8668,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8352,8 +8737,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8418,8 +8806,11 @@
         "visible_count": 44,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8484,8 +8875,11 @@
         "visible_count": 39,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8550,8 +8944,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8616,8 +9013,11 @@
         "visible_count": 29,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8682,8 +9082,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8748,8 +9151,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8814,8 +9220,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8880,8 +9289,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -8946,8 +9358,11 @@
         "visible_count": 17,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9012,8 +9427,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9078,8 +9496,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9144,8 +9565,11 @@
         "visible_count": 7,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9210,8 +9634,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9276,8 +9703,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9342,8 +9772,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9408,8 +9841,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9474,8 +9910,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9540,8 +9979,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9606,8 +10048,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9672,8 +10117,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9738,8 +10186,11 @@
         "visible_count": 6,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9804,8 +10255,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9870,8 +10324,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -9936,8 +10393,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10002,8 +10462,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10068,8 +10531,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10134,8 +10600,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10200,8 +10669,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10266,8 +10738,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10332,8 +10807,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10398,8 +10876,11 @@
         "visible_count": 35,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10464,8 +10945,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10530,8 +11014,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10596,8 +11083,11 @@
         "visible_count": 21,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10662,8 +11152,11 @@
         "visible_count": 17,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10728,8 +11221,11 @@
         "visible_count": 7,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10794,8 +11290,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10860,8 +11359,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -10926,8 +11428,11 @@
         "visible_count": 4,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11041,8 +11546,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11107,8 +11615,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11173,8 +11684,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11239,8 +11753,11 @@
         "visible_count": 46,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11305,8 +11822,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11422,8 +11942,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11488,8 +12011,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11554,8 +12080,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11620,8 +12149,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11686,8 +12218,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11752,8 +12287,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11818,8 +12356,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11884,8 +12425,11 @@
         "visible_count": 55,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -11950,8 +12494,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12016,8 +12563,11 @@
         "visible_count": 39,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12082,8 +12632,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12148,8 +12701,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12263,8 +12819,11 @@
         "visible_count": 17,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12314,8 +12873,11 @@
         "visible_count": 25,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12365,8 +12927,11 @@
         "visible_count": 55,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12431,8 +12996,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12497,8 +13065,11 @@
         "visible_count": 28,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12563,8 +13134,11 @@
         "visible_count": 33,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12629,8 +13203,11 @@
         "visible_count": 59,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12695,8 +13272,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12761,8 +13341,11 @@
         "visible_count": 25,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12827,8 +13410,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12893,8 +13479,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -12959,8 +13548,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13025,8 +13617,11 @@
         "visible_count": 21,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13091,8 +13686,11 @@
         "visible_count": 26,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13157,8 +13755,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13223,8 +13824,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13289,8 +13893,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13355,8 +13962,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13421,8 +14031,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13487,8 +14100,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13553,8 +14169,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13619,8 +14238,11 @@
         "visible_count": 9,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13685,8 +14307,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13751,8 +14376,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13817,8 +14445,11 @@
         "visible_count": 25,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13883,8 +14514,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -13949,8 +14583,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14015,8 +14652,11 @@
         "visible_count": 17,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14081,8 +14721,11 @@
         "visible_count": 17,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14147,8 +14790,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14213,8 +14859,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14279,8 +14928,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14345,8 +14997,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14411,8 +15066,11 @@
         "visible_count": 15,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14477,8 +15135,11 @@
         "visible_count": 20,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14543,8 +15204,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14609,8 +15273,11 @@
         "visible_count": 26,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14675,8 +15342,11 @@
         "visible_count": 32,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14741,8 +15411,11 @@
         "visible_count": 40,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14793,8 +15466,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14860,8 +15536,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14912,8 +15591,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -14964,8 +15646,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15031,8 +15716,11 @@
         "visible_count": 37,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15083,8 +15771,11 @@
         "visible_count": 31,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15135,8 +15826,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15187,8 +15881,11 @@
         "visible_count": 45,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15254,8 +15951,11 @@
         "visible_count": 13,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15306,8 +16006,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15358,8 +16061,11 @@
         "visible_count": 18,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15410,8 +16116,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15462,8 +16171,11 @@
         "visible_count": 10,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15514,8 +16226,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15566,8 +16281,11 @@
         "visible_count": 11,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15618,8 +16336,11 @@
         "visible_count": 19,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15685,8 +16406,11 @@
         "visible_count": 40,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15737,8 +16461,11 @@
         "visible_count": 14,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15804,8 +16531,11 @@
         "visible_count": 29,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15856,8 +16586,11 @@
         "visible_count": 24,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15908,8 +16641,11 @@
         "visible_count": 12,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -15975,8 +16711,11 @@
         "visible_count": 16,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -16042,8 +16781,11 @@
         "visible_count": 8,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     },
     {
@@ -16109,8 +16851,11 @@
         "visible_count": 23,
         "budget_truncated": false
       },
-      "all_events_review_status": "adopted",
-      "ambiguity_review_status": "adopted",
+      "all_events_review_status": "not_established",
+      "ambiguity_review_status": "not_established",
+      "label_scope": "adopted_candidate_reference_boundary_only",
+      "complete_inventory_training_eligible": false,
+      "all_events_review_notes": [],
       "training_eligible": true
     }
   ]

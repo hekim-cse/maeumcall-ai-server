@@ -22,6 +22,18 @@ DRAFT_PATH = DATA / "as-safety-span-training-review-draft.v1.json"
 ADOPTED_PATH = DATA / "as-safety-span-training-review-adopted.v1.json"
 DRAFT_SHA256 = "066f5344bd0273dacfb470fd2b2d81cce85a7953999d305ea1a0a6c30d13ac6e"
 HELD_ID = "TR170-E02-HN01"
+LABEL_SCOPE = "adopted_candidate_reference_boundary_only"
+UNVERIFIED_INVENTORY = "not_established"
+INVENTORY_REVIEW_NOTES = {
+    "TR123": [
+        {
+            "description": "Potential additional event mention: 짧은 불꽃이 튀었습니다",
+            "review_status": "unresolved_not_adopted",
+            "semantic_label": None,
+            "training_eligible": False,
+        }
+    ]
+}
 USER_STATEMENT = (
     "244건 전부 채택 ㄱㄱ. TR170-E02-HN01은 별도 보류하고, "
     "중복 감사부터 학습·검증 데이터 분할, README·노션 기록, PR 리뷰·CI·병합까지 "
@@ -193,8 +205,13 @@ def _approve(draft, extracted):
                 **case,
                 "references": references,
                 "review_status": "adopted",
-                "all_events_review_status": "adopted",
-                "ambiguity_review_status": "adopted",
+                "all_events_review_status": UNVERIFIED_INVENTORY,
+                "ambiguity_review_status": UNVERIFIED_INVENTORY,
+                "label_scope": LABEL_SCOPE,
+                "complete_inventory_training_eligible": False,
+                "all_events_review_notes": [
+                    dict(note) for note in INVENTORY_REVIEW_NOTES.get(case["id"], [])
+                ],
                 "training_eligible": True,
             }
         )
@@ -211,8 +228,11 @@ def _approve(draft, extracted):
             "user_statement": USER_STATEMENT,
             "provenance": "ai_authored_user_adopted_from_exposed_development_references",
             "held_suggestion_ids": [HELD_ID],
-            "training_eligible_definition": "adopted candidate label may enter deduplication and grouping; does not guarantee inclusion in a training split",
-            "complete_inventories_adopted": 244,
+            "label_scope": LABEL_SCOPE,
+            "training_eligible_definition": "explicitly adopted candidate label may enter deduplication and grouping only; does not establish complete event inventories or inclusion in a training split",
+            "complete_inventories_established": 0,
+            "complete_inventory_training_eligible": False,
+            "unresolved_inventory_review_case_ids": sorted(INVENTORY_REVIEW_NOTES),
             "training_executed": False,
             "split_executed": False,
             "sealed_data_used": False,
@@ -221,6 +241,7 @@ def _approve(draft, extracted):
         "summary": {
             **draft["summary"],
             "adopted_cases": 244,
+            "complete_inventories_established": 0,
             "adopted_positive": 250,
             "adopted_negative": 474,
             "held_suggestions": 1,
@@ -240,12 +261,20 @@ def load_adopted(draft_path=DRAFT_PATH):
     return _approve(parse_model_json(raw.decode("utf-8")), extract_sources())
 
 
+def adoption_bytes(result=None):
+    """Serialize a deterministic, reproducible adoption snapshot."""
+    return (
+        json.dumps(load_adopted() if result is None else result, ensure_ascii=False, indent=2)
+        + "\n"
+    ).encode("utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     result = load_adopted()
-    data = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode()
+    data = adoption_bytes(result)
     if args.check:
         if ADOPTED_PATH.read_bytes() != data:
             raise ValueError("adoption ledger differs")

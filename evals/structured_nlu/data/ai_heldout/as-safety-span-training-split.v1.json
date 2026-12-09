@@ -1,6 +1,15 @@
 {
-  "scope": "exposed_user_adopted_TR244_development_train_validation_only",
-  "adopted_sha256_canonical_json": "0ef2025eaf44588a1b8e7c15f145dcf273da5aef1606b5f87d924b2ff7571c22",
+  "scope": "exposed_user_adopted_TR244_candidate_pair_train_validation_only",
+  "label_scope": {
+    "assigned_labels": "adopted_reference_and_explicit_candidate_pairs_only",
+    "full_event_inventory_established": false,
+    "unlisted_candidates_are_negative": false,
+    "full_event_evaluation_ready": false,
+    "known_additional_event_review_case_ids": [
+      "TR123"
+    ]
+  },
+  "adopted_sha256_canonical_json": "354074cb0e703fb5c4e04d3d63bdda5b4a1c28ef5fca6cc959283c4ddee4428b",
   "selection_policy": "nearest_20_percent_utterances_then_category_balance_no_labels_lexicographic_tie",
   "validation_target_utterances": 49,
   "audit": {
@@ -2163,6 +2172,11 @@
       "TR243",
       "TR244"
     ],
+    "full_event_inventory_established": false,
+    "known_additional_event_review_case_ids": [
+      "TR123"
+    ],
+    "unlisted_candidates_are_negative": false,
     "positive_reference_ids": [
       "TR001-E01",
       "TR002-E01",
@@ -2967,6 +2981,9 @@
       "TR207",
       "TR208"
     ],
+    "full_event_inventory_established": false,
+    "known_additional_event_review_case_ids": [],
+    "unlisted_candidates_are_negative": false,
     "positive_reference_ids": [
       "TR022-E01",
       "TR023-E01",
@@ -3192,6 +3209,10 @@
     "independent_test_prepared": false,
     "training_authorized_by_this_manifest": false,
     "training_readiness_established": false,
+    "full_event_inventory_established": false,
+    "known_additional_event_review_case_ids": [
+      "TR123"
+    ],
     "note": "Allocation blocks and lexical groups are not verified independent semantic samples."
   },
   "training_executed": false,

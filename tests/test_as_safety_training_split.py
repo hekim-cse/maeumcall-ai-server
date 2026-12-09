@@ -1,5 +1,6 @@
 """Regression checks for the exposed TR train/validation split."""
 
+import json
 from copy import deepcopy
 
 import pytest
@@ -99,6 +100,8 @@ def test_frozen_split_counts_and_absent_category(result):
     }
     assert result["readiness"]["validation_missing_source_categories"] == ["oracle_reference"]
     assert not result["readiness"]["training_readiness_established"]
+    assert not result["readiness"]["full_event_inventory_established"]
+    assert result["label_scope"]["known_additional_event_review_case_ids"] == ["TR123"]
 
 
 def test_group_disjoint_and_held_excluded(result):
@@ -111,6 +114,13 @@ def test_group_disjoint_and_held_excluded(result):
     assert not set(train["negative_suggestion_ids"]) & set(val["negative_suggestion_ids"])
     assert split.HELD_ID not in train["negative_suggestion_ids"] + val["negative_suggestion_ids"]
     assert train["held_suggestion_ids_excluded"] == [split.HELD_ID]
+    assert not train["full_event_inventory_established"]
+    assert not val["full_event_inventory_established"]
+    assert not train["unlisted_candidates_are_negative"]
+    assert not val["unlisted_candidates_are_negative"]
+    assert train["known_additional_event_review_case_ids"] + val[
+        "known_additional_event_review_case_ids"
+    ] == ["TR123"]
     for group_type in ("lexical_groups", "source_families", "allocation_groups"):
         for group in result["audit"][group_type].values():
             assert set(group) <= ids or set(group) <= others
@@ -132,7 +142,9 @@ def test_historical_exposed_es_not_assigned(result):
     assert not audit["historical_es_is_assigned"]
 
 
-@pytest.mark.parametrize("failure", ["duplicate", "held_approval", "bad_label"])
+@pytest.mark.parametrize(
+    "failure", ["duplicate", "held_approval", "bad_label", "false_exhaustiveness"]
+)
 def test_invalid_adoption_not_silently_split(failure):
     adopted = deepcopy(load_adopted())
     cases = adopted["cases"]
@@ -148,8 +160,16 @@ def test_invalid_adoption_not_silently_split(failure):
             if suggestion["suggestion_id"] == split.HELD_ID
         )["semantic_label"] = "not_exact"
         message = "held candidate received label"
+    elif failure == "false_exhaustiveness":
+        cases[0]["all_events_review_status"] = "adopted"
+        message = "full event inventory was not established"
     else:
         cases[0]["references"][0]["semantic_label"] = "not_exact"
         message = "unapproved positive"
     with pytest.raises(ValueError, match=message):
         split.build_split(adopted)
+
+
+def test_committed_split_matches_recomputed_bytes(result):
+    expected = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode()
+    assert split.OUTPUT.read_bytes() == expected

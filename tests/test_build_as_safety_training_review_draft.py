@@ -27,3 +27,35 @@ def test_review_sheets_match_draft_cases_and_pending_policy():
         (draft.DOC_DIR / name).read_text(encoding="utf-8") == text for name, text in files.items()
     )
     assert Path(draft.DRAFT_PATH).is_file()
+
+
+def test_draft_existing_json_does_not_create_directory(tmp_path, monkeypatch):
+    import pytest
+
+    target = tmp_path / "draft.json"
+    target.write_bytes(b"keep")
+    folder = tmp_path / "docs"
+    monkeypatch.setattr(draft, "DRAFT_PATH", target)
+    monkeypatch.setattr(draft, "DOC_DIR", folder)
+    with pytest.raises(FileExistsError):
+        draft.write_draft(b"new", {"README.md": "draft"})
+    assert target.read_bytes() == b"keep"
+    assert not folder.exists()
+
+
+def test_draft_write_failure_rolls_back_only_new_files(tmp_path, monkeypatch):
+    import pytest
+
+    target = tmp_path / "draft.json"
+    folder = tmp_path / "docs"
+    unrelated = tmp_path / "unrelated.txt"
+    unrelated.write_text("keep")
+    monkeypatch.setattr(draft, "DRAFT_PATH", target)
+    monkeypatch.setattr(draft, "DOC_DIR", folder)
+    with pytest.raises(UnicodeEncodeError):
+        draft.write_draft(b"new", {"README.md": "draft", "review.md": "\ud800"})
+    assert not target.exists()
+    assert not folder.exists()
+    assert unrelated.read_text() == "keep"
+    draft.write_draft(b"new", {"README.md": "draft"})
+    assert target.read_bytes() == b"new"

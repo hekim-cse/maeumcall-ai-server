@@ -127,7 +127,10 @@ def test_hidden_reference_not_promoted_into_visible_candidate_scope(monkeypatch,
     visible = SourceCandidate("P001", 1, start + 4, end, "났어요", _hash("났어요"))
     hidden = SourceCandidate("P002", 1, start, end, ref, _hash(ref))
     unrelated = SourceCandidate("P003", 1, 0, 2, "어제", _hash("어제"))
-    lattice = SourceLattice(_hash(message), (visible, unrelated), (visible, unrelated, hidden))
+    hidden_negative = SourceCandidate("P004", 1, 0, end, message[:end], _hash(message[:end]))
+    lattice = SourceLattice(
+        _hash(message), (visible, unrelated), (visible, unrelated, hidden, hidden_negative)
+    )
     monkeypatch.setattr(review, "build_event_lattice", lambda *_: lattice)
     result = review.annotate_case(case, kiwi)
     reference = result["references"][0]

@@ -344,7 +344,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 [추론 환경 및 교차 모델 비교](docs/portfolio/nlu_safety_inference_runtime_development_result.md)는 64회에서 Kanana 제약/미제약 균형 정확도 50%/0%, Qwen 56.25%/43.75%를 확인했다. 템플릿 32/32 메시지 반영 및 별도 토큰 분석에서도 채택 근거 부족으로 판단했다.
 [한국어 Cross-Encoder 비교](docs/portfolio/nlu_safety_cross_encoder_development_result.md)는 KURE-Reranker-nano의 고정 후보 16개 CPU 평가에서 정확도 50%, 정밀도 50%, 재현율 100%, 음성 배제 0%, 대조 순위 2/8, 로컬 추론 P50 46.337ms를 기록했다. 기존 HTTP 지연과 측정 범위가 달라 속도 개선율로 해석하지 않으며 서비스 미적용.
 [전용 구간 모델 학습 준비도](docs/portfolio/nlu_safety_span_training_readiness.md)는 기존 검수 ES 20발화·22정답 경계와 구조적 대조 후보 173개, 추가 재검수 후보 244개 고유 원문을 분리했다. 학습용 정답 승인·독립 분할 및 새 test를 먼저 확보하며 학습·서비스 적용은 미실행.
-[구간 학습 검수 채택 및 개발 분할](docs/portfolio/nlu_safety_span_training_adoption_split.md)은 244개 발화·250개 양성·474개 음성 및 보류 1개를 고정하고 NFC/문자 유사도/출처 family 기준으로 195/49 개발 학습·검증에 분리했다. 의미적 독립성 및 학습 준비도는 미입증, 학습 미실행.
+[구간 학습 검수 채택 및 개발 분할](docs/portfolio/nlu_safety_span_training_adoption_split.md)은 244개 발화·250개 양성·474개 음성 및 보류 1개를 고정하고 NFC/문자 유사도/출처 family 기준으로 195/49 개발 학습·검증에 분리했다. 의미적 독립성 및 학습 준비도는 미입증, 전체 사건 목록 미확정, 학습 미실행.
 
 ---
 
