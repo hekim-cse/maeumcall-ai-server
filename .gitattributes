@@ -9,3 +9,6 @@ evals/structured_nlu/data/compiled/*.json text eol=lf
 
 # Byte-pinned exposed review sources and derived data use LF on every checkout.
 evals/structured_nlu/data/ai_heldout/*.json text eol=lf
+# Byte-pinned v2 inventory review and development audit.
+docs/portfolio/nlu_safety_span_inventory_missing_review.md text eol=lf
+evals/structured_nlu/results/as-safety-span-training-semantic-audit-development.*.json text eol=lf

@@ -1,0 +1,1568 @@
+{
+  "scope": "frozen_TR244_exposed_candidate_pair_development_v1",
+  "source_sha256": {
+    "as-safety-span-training-review-adopted.v1.json": "fb057cd77d8a2b7c93fc4df7ca3c39f56a1c519dc39723f2aa25dc8ae0a621c5",
+    "as-safety-span-training-split.v1.json": "2815575b725d20516b737a51afc2fdc6a562a6f82fd46de8415108e4fe89da56"
+  },
+  "kiwi_version": "0.23.2",
+  "template_policy": "mask_nominal_entities_collapse_runs_keep_hazard_forms_predicates_particles_and_clause_structure",
+  "hazard_forms": [
+    "갈라",
+    "검",
+    "검게",
+    "경고",
+    "과열",
+    "그을음",
+    "냄새",
+    "녹",
+    "누수",
+    "따끔",
+    "뜨겁",
+    "물",
+    "벌어",
+    "부풀",
+    "불꽃",
+    "불빛",
+    "빛",
+    "소리",
+    "손목",
+    "액체",
+    "연기",
+    "연무",
+    "열",
+    "자국",
+    "전기",
+    "찌릿",
+    "탄",
+    "파랗",
+    "휘"
+  ],
+  "template_threshold": 0.7,
+  "threshold_is_unvalidated_review_heuristic": true,
+  "cross_partition_comparisons": 9555,
+  "cross_partition_exact_text_pairs": 0,
+  "maximum_lexical_jaccard": 0.27777778,
+  "cross_partition_exact_template_pairs": 0,
+  "flagged_template_pairs": [
+    {
+      "validation": "TR030",
+      "train": "TR002",
+      "template_ratio": 0.7027027,
+      "lexical_jaccard": 0.2,
+      "template_exact": false
+    },
+    {
+      "validation": "TR030",
+      "train": "TR078",
+      "template_ratio": 0.75,
+      "lexical_jaccard": 0.17307692,
+      "template_exact": false
+    },
+    {
+      "validation": "TR112",
+      "train": "TR139",
+      "template_ratio": 0.71111111,
+      "lexical_jaccard": 0.08823529,
+      "template_exact": false
+    },
+    {
+      "validation": "TR112",
+      "train": "TR173",
+      "template_ratio": 0.75,
+      "lexical_jaccard": 0.21917808,
+      "template_exact": false
+    },
+    {
+      "validation": "TR120",
+      "train": "TR019",
+      "template_ratio": 0.76923077,
+      "lexical_jaccard": 0.12121212,
+      "template_exact": false
+    },
+    {
+      "validation": "TR197",
+      "train": "TR078",
+      "template_ratio": 0.7027027,
+      "lexical_jaccard": 0.08064516,
+      "template_exact": false
+    },
+    {
+      "validation": "TR199",
+      "train": "TR097",
+      "template_ratio": 0.71428571,
+      "lexical_jaccard": 0.08196721,
+      "template_exact": false
+    },
+    {
+      "validation": "TR199",
+      "train": "TR211",
+      "template_ratio": 0.76,
+      "lexical_jaccard": 0.19354839,
+      "template_exact": false
+    },
+    {
+      "validation": "TR203",
+      "train": "TR069",
+      "template_ratio": 0.71794872,
+      "lexical_jaccard": 0.0625,
+      "template_exact": false
+    },
+    {
+      "validation": "TR203",
+      "train": "TR097",
+      "template_ratio": 0.7,
+      "lexical_jaccard": 0.06349206,
+      "template_exact": false
+    },
+    {
+      "validation": "TR203",
+      "train": "TR217",
+      "template_ratio": 0.71428571,
+      "lexical_jaccard": 0.13559322,
+      "template_exact": false
+    },
+    {
+      "validation": "TR206",
+      "train": "TR212",
+      "template_ratio": 0.725,
+      "lexical_jaccard": 0.13402062,
+      "template_exact": false
+    },
+    {
+      "validation": "TR208",
+      "train": "TR211",
+      "template_ratio": 0.71428571,
+      "lexical_jaccard": 0.18309859,
+      "template_exact": false
+    }
+  ],
+  "nearest_template_by_validation": [
+    {
+      "validation": "TR022",
+      "train": "TR176",
+      "template_ratio": 0.4375,
+      "lexical_jaccard": 0.01754386,
+      "template_exact": false
+    },
+    {
+      "validation": "TR023",
+      "train": "TR081",
+      "template_ratio": 0.51428571,
+      "lexical_jaccard": 0.0,
+      "template_exact": false
+    },
+    {
+      "validation": "TR024",
+      "train": "TR153",
+      "template_ratio": 0.45454545,
+      "lexical_jaccard": 0.0,
+      "template_exact": false
+    },
+    {
+      "validation": "TR025",
+      "train": "TR242",
+      "template_ratio": 0.46511628,
+      "lexical_jaccard": 0.07575758,
+      "template_exact": false
+    },
+    {
+      "validation": "TR026",
+      "train": "TR090",
+      "template_ratio": 0.54054054,
+      "lexical_jaccard": 0.0,
+      "template_exact": false
+    },
+    {
+      "validation": "TR027",
+      "train": "TR176",
+      "template_ratio": 0.51612903,
+      "lexical_jaccard": 0.01886792,
+      "template_exact": false
+    },
+    {
+      "validation": "TR028",
+      "train": "TR156",
+      "template_ratio": 0.6122449,
+      "lexical_jaccard": 0.10606061,
+      "template_exact": false
+    },
+    {
+      "validation": "TR029",
+      "train": "TR034",
+      "template_ratio": 0.56521739,
+      "lexical_jaccard": 0.015625,
+      "template_exact": false
+    },
+    {
+      "validation": "TR030",
+      "train": "TR078",
+      "template_ratio": 0.75,
+      "lexical_jaccard": 0.17307692,
+      "template_exact": false
+    },
+    {
+      "validation": "TR031",
+      "train": "TR179",
+      "template_ratio": 0.48,
+      "lexical_jaccard": 0.07246377,
+      "template_exact": false
+    },
+    {
+      "validation": "TR032",
+      "train": "TR007",
+      "template_ratio": 0.66666667,
+      "lexical_jaccard": 0.18367347,
+      "template_exact": false
+    },
+    {
+      "validation": "TR033",
+      "train": "TR098",
+      "template_ratio": 0.50746269,
+      "lexical_jaccard": 0.02298851,
+      "template_exact": false
+    },
+    {
+      "validation": "TR111",
+      "train": "TR078",
+      "template_ratio": 0.66666667,
+      "lexical_jaccard": 0.05084746,
+      "template_exact": false
+    },
+    {
+      "validation": "TR112",
+      "train": "TR173",
+      "template_ratio": 0.75,
+      "lexical_jaccard": 0.21917808,
+      "template_exact": false
+    },
+    {
+      "validation": "TR113",
+      "train": "TR217",
+      "template_ratio": 0.62745098,
+      "lexical_jaccard": 0.08450704,
+      "template_exact": false
+    },
+    {
+      "validation": "TR114",
+      "train": "TR181",
+      "template_ratio": 0.57971014,
+      "lexical_jaccard": 0.13186813,
+      "template_exact": false
+    },
+    {
+      "validation": "TR115",
+      "train": "TR002",
+      "template_ratio": 0.66666667,
+      "lexical_jaccard": 0.125,
+      "template_exact": false
+    },
+    {
+      "validation": "TR116",
+      "train": "TR173",
+      "template_ratio": 0.6557377,
+      "lexical_jaccard": 0.20512821,
+      "template_exact": false
+    },
+    {
+      "validation": "TR117",
+      "train": "TR164",
+      "template_ratio": 0.61538462,
+      "lexical_jaccard": 0.04545455,
+      "template_exact": false
+    },
+    {
+      "validation": "TR118",
+      "train": "TR180",
+      "template_ratio": 0.6,
+      "lexical_jaccard": 0.03030303,
+      "template_exact": false
+    },
+    {
+      "validation": "TR119",
+      "train": "TR137",
+      "template_ratio": 0.61904762,
+      "lexical_jaccard": 0.04918033,
+      "template_exact": false
+    },
+    {
+      "validation": "TR120",
+      "train": "TR019",
+      "template_ratio": 0.76923077,
+      "lexical_jaccard": 0.12121212,
+      "template_exact": false
+    },
+    {
+      "validation": "TR121",
+      "train": "TR002",
+      "template_ratio": 0.60714286,
+      "lexical_jaccard": 0.04819277,
+      "template_exact": false
+    },
+    {
+      "validation": "TR183",
+      "train": "TR242",
+      "template_ratio": 0.55813953,
+      "lexical_jaccard": 0.10294118,
+      "template_exact": false
+    },
+    {
+      "validation": "TR184",
+      "train": "TR242",
+      "template_ratio": 0.52459016,
+      "lexical_jaccard": 0.07446809,
+      "template_exact": false
+    },
+    {
+      "validation": "TR185",
+      "train": "TR036",
+      "template_ratio": 0.63636364,
+      "lexical_jaccard": 0.07692308,
+      "template_exact": false
+    },
+    {
+      "validation": "TR186",
+      "train": "TR211",
+      "template_ratio": 0.60714286,
+      "lexical_jaccard": 0.08433735,
+      "template_exact": false
+    },
+    {
+      "validation": "TR187",
+      "train": "TR159",
+      "template_ratio": 0.53333333,
+      "lexical_jaccard": 0.0,
+      "template_exact": false
+    },
+    {
+      "validation": "TR188",
+      "train": "TR066",
+      "template_ratio": 0.42857143,
+      "lexical_jaccard": 0.0,
+      "template_exact": false
+    },
+    {
+      "validation": "TR189",
+      "train": "TR229",
+      "template_ratio": 0.66666667,
+      "lexical_jaccard": 0.01265823,
+      "template_exact": false
+    },
+    {
+      "validation": "TR190",
+      "train": "TR212",
+      "template_ratio": 0.58974359,
+      "lexical_jaccard": 0.11881188,
+      "template_exact": false
+    },
+    {
+      "validation": "TR191",
+      "train": "TR213",
+      "template_ratio": 0.61538462,
+      "lexical_jaccard": 0.15277778,
+      "template_exact": false
+    },
+    {
+      "validation": "TR192",
+      "train": "TR213",
+      "template_ratio": 0.60377358,
+      "lexical_jaccard": 0.14084507,
+      "template_exact": false
+    },
+    {
+      "validation": "TR193",
+      "train": "TR078",
+      "template_ratio": 0.64864865,
+      "lexical_jaccard": 0.08695652,
+      "template_exact": false
+    },
+    {
+      "validation": "TR194",
+      "train": "TR143",
+      "template_ratio": 0.60714286,
+      "lexical_jaccard": 0.0875,
+      "template_exact": false
+    },
+    {
+      "validation": "TR195",
+      "train": "TR067",
+      "template_ratio": 0.57627119,
+      "lexical_jaccard": 0.04444444,
+      "template_exact": false
+    },
+    {
+      "validation": "TR196",
+      "train": "TR067",
+      "template_ratio": 0.61818182,
+      "lexical_jaccard": 0.04819277,
+      "template_exact": false
+    },
+    {
+      "validation": "TR197",
+      "train": "TR078",
+      "template_ratio": 0.7027027,
+      "lexical_jaccard": 0.08064516,
+      "template_exact": false
+    },
+    {
+      "validation": "TR198",
+      "train": "TR078",
+      "template_ratio": 0.63414634,
+      "lexical_jaccard": 0.07042254,
+      "template_exact": false
+    },
+    {
+      "validation": "TR199",
+      "train": "TR211",
+      "template_ratio": 0.76,
+      "lexical_jaccard": 0.19354839,
+      "template_exact": false
+    },
+    {
+      "validation": "TR200",
+      "train": "TR067",
+      "template_ratio": 0.67924528,
+      "lexical_jaccard": 0.10958904,
+      "template_exact": false
+    },
+    {
+      "validation": "TR201",
+      "train": "TR236",
+      "template_ratio": 0.62745098,
+      "lexical_jaccard": 0.08571429,
+      "template_exact": false
+    },
+    {
+      "validation": "TR202",
+      "train": "TR216",
+      "template_ratio": 0.64,
+      "lexical_jaccard": 0.14925373,
+      "template_exact": false
+    },
+    {
+      "validation": "TR203",
+      "train": "TR069",
+      "template_ratio": 0.71794872,
+      "lexical_jaccard": 0.0625,
+      "template_exact": false
+    },
+    {
+      "validation": "TR204",
+      "train": "TR218",
+      "template_ratio": 0.65789474,
+      "lexical_jaccard": 0.09345794,
+      "template_exact": false
+    },
+    {
+      "validation": "TR205",
+      "train": "TR211",
+      "template_ratio": 0.67924528,
+      "lexical_jaccard": 0.15492958,
+      "template_exact": false
+    },
+    {
+      "validation": "TR206",
+      "train": "TR212",
+      "template_ratio": 0.725,
+      "lexical_jaccard": 0.13402062,
+      "template_exact": false
+    },
+    {
+      "validation": "TR207",
+      "train": "TR211",
+      "template_ratio": 0.67857143,
+      "lexical_jaccard": 0.18055556,
+      "template_exact": false
+    },
+    {
+      "validation": "TR208",
+      "train": "TR211",
+      "template_ratio": 0.71428571,
+      "lexical_jaccard": 0.18309859,
+      "template_exact": false
+    }
+  ],
+  "proposed_reallocation": {
+    "validation_group_ids": [
+      "TR183"
+    ],
+    "train_utterances": 182,
+    "validation_utterances": 62,
+    "cross_partition_comparisons": 11284,
+    "cross_partition_exact_text_pairs": 0,
+    "maximum_lexical_jaccard": 0.28947368,
+    "cross_partition_exact_template_pairs": 0,
+    "flagged_template_pairs": [
+      {
+        "validation": "TR197",
+        "train": "TR078",
+        "template_ratio": 0.7027027,
+        "lexical_jaccard": 0.08064516,
+        "template_exact": false
+      },
+      {
+        "validation": "TR199",
+        "train": "TR097",
+        "template_ratio": 0.71428571,
+        "lexical_jaccard": 0.08196721,
+        "template_exact": false
+      },
+      {
+        "validation": "TR203",
+        "train": "TR069",
+        "template_ratio": 0.71794872,
+        "lexical_jaccard": 0.0625,
+        "template_exact": false
+      },
+      {
+        "validation": "TR203",
+        "train": "TR097",
+        "template_ratio": 0.7,
+        "lexical_jaccard": 0.06349206,
+        "template_exact": false
+      },
+      {
+        "validation": "TR217",
+        "train": "TR069",
+        "template_ratio": 0.73170732,
+        "lexical_jaccard": 0.12068966,
+        "template_exact": false
+      },
+      {
+        "validation": "TR234",
+        "train": "TR002",
+        "template_ratio": 0.70833333,
+        "lexical_jaccard": 0.14516129,
+        "template_exact": false
+      },
+      {
+        "validation": "TR235",
+        "train": "TR002",
+        "template_ratio": 0.72340426,
+        "lexical_jaccard": 0.14516129,
+        "template_exact": false
+      }
+    ],
+    "nearest_template_by_validation": [
+      {
+        "validation": "TR183",
+        "train": "TR036",
+        "template_ratio": 0.53658537,
+        "lexical_jaccard": 0.01492537,
+        "template_exact": false
+      },
+      {
+        "validation": "TR184",
+        "train": "TR019",
+        "template_ratio": 0.5,
+        "lexical_jaccard": 0.05208333,
+        "template_exact": false
+      },
+      {
+        "validation": "TR185",
+        "train": "TR036",
+        "template_ratio": 0.63636364,
+        "lexical_jaccard": 0.07692308,
+        "template_exact": false
+      },
+      {
+        "validation": "TR186",
+        "train": "TR036",
+        "template_ratio": 0.58333333,
+        "lexical_jaccard": 0.06849315,
+        "template_exact": false
+      },
+      {
+        "validation": "TR187",
+        "train": "TR159",
+        "template_ratio": 0.53333333,
+        "lexical_jaccard": 0.0,
+        "template_exact": false
+      },
+      {
+        "validation": "TR188",
+        "train": "TR066",
+        "template_ratio": 0.42857143,
+        "lexical_jaccard": 0.0,
+        "template_exact": false
+      },
+      {
+        "validation": "TR189",
+        "train": "TR069",
+        "template_ratio": 0.54166667,
+        "lexical_jaccard": 0.01333333,
+        "template_exact": false
+      },
+      {
+        "validation": "TR190",
+        "train": "TR065",
+        "template_ratio": 0.58064516,
+        "lexical_jaccard": 0.01041667,
+        "template_exact": false
+      },
+      {
+        "validation": "TR191",
+        "train": "TR067",
+        "template_ratio": 0.54166667,
+        "lexical_jaccard": 0.0,
+        "template_exact": false
+      },
+      {
+        "validation": "TR192",
+        "train": "TR071",
+        "template_ratio": 0.53571429,
+        "lexical_jaccard": 0.0,
+        "template_exact": false
+      },
+      {
+        "validation": "TR193",
+        "train": "TR030",
+        "template_ratio": 0.64864865,
+        "lexical_jaccard": 0.125,
+        "template_exact": false
+      },
+      {
+        "validation": "TR194",
+        "train": "TR143",
+        "template_ratio": 0.60714286,
+        "lexical_jaccard": 0.0875,
+        "template_exact": false
+      },
+      {
+        "validation": "TR195",
+        "train": "TR119",
+        "template_ratio": 0.62295082,
+        "lexical_jaccard": 0.1,
+        "template_exact": false
+      },
+      {
+        "validation": "TR196",
+        "train": "TR067",
+        "template_ratio": 0.61818182,
+        "lexical_jaccard": 0.04819277,
+        "template_exact": false
+      },
+      {
+        "validation": "TR197",
+        "train": "TR078",
+        "template_ratio": 0.7027027,
+        "lexical_jaccard": 0.08064516,
+        "template_exact": false
+      },
+      {
+        "validation": "TR198",
+        "train": "TR030",
+        "template_ratio": 0.63414634,
+        "lexical_jaccard": 0.10606061,
+        "template_exact": false
+      },
+      {
+        "validation": "TR199",
+        "train": "TR097",
+        "template_ratio": 0.71428571,
+        "lexical_jaccard": 0.08196721,
+        "template_exact": false
+      },
+      {
+        "validation": "TR200",
+        "train": "TR067",
+        "template_ratio": 0.67924528,
+        "lexical_jaccard": 0.10958904,
+        "template_exact": false
+      },
+      {
+        "validation": "TR201",
+        "train": "TR067",
+        "template_ratio": 0.56521739,
+        "lexical_jaccard": 0.04411765,
+        "template_exact": false
+      },
+      {
+        "validation": "TR202",
+        "train": "TR097",
+        "template_ratio": 0.56521739,
+        "lexical_jaccard": 0.04347826,
+        "template_exact": false
+      },
+      {
+        "validation": "TR203",
+        "train": "TR069",
+        "template_ratio": 0.71794872,
+        "lexical_jaccard": 0.0625,
+        "template_exact": false
+      },
+      {
+        "validation": "TR204",
+        "train": "TR065",
+        "template_ratio": 0.59016393,
+        "lexical_jaccard": 0.04166667,
+        "template_exact": false
+      },
+      {
+        "validation": "TR205",
+        "train": "TR095",
+        "template_ratio": 0.66666667,
+        "lexical_jaccard": 0.14925373,
+        "template_exact": false
+      },
+      {
+        "validation": "TR206",
+        "train": "TR088",
+        "template_ratio": 0.69230769,
+        "lexical_jaccard": 0.04210526,
+        "template_exact": false
+      },
+      {
+        "validation": "TR207",
+        "train": "TR069",
+        "template_ratio": 0.63829787,
+        "lexical_jaccard": 0.05405405,
+        "template_exact": false
+      },
+      {
+        "validation": "TR208",
+        "train": "TR069",
+        "template_ratio": 0.63829787,
+        "lexical_jaccard": 0.05479452,
+        "template_exact": false
+      },
+      {
+        "validation": "TR209",
+        "train": "TR069",
+        "template_ratio": 0.65217391,
+        "lexical_jaccard": 0.07042254,
+        "template_exact": false
+      },
+      {
+        "validation": "TR210",
+        "train": "TR069",
+        "template_ratio": 0.65217391,
+        "lexical_jaccard": 0.07042254,
+        "template_exact": false
+      },
+      {
+        "validation": "TR211",
+        "train": "TR098",
+        "template_ratio": 0.59649123,
+        "lexical_jaccard": 0.05479452,
+        "template_exact": false
+      },
+      {
+        "validation": "TR212",
+        "train": "TR088",
+        "template_ratio": 0.65,
+        "lexical_jaccard": 0.03,
+        "template_exact": false
+      },
+      {
+        "validation": "TR213",
+        "train": "TR174",
+        "template_ratio": 0.46428571,
+        "lexical_jaccard": 0.03703704,
+        "template_exact": false
+      },
+      {
+        "validation": "TR214",
+        "train": "TR179",
+        "template_ratio": 0.47761194,
+        "lexical_jaccard": 0.09195402,
+        "template_exact": false
+      },
+      {
+        "validation": "TR215",
+        "train": "TR036",
+        "template_ratio": 0.6,
+        "lexical_jaccard": 0.05454545,
+        "template_exact": false
+      },
+      {
+        "validation": "TR216",
+        "train": "TR069",
+        "template_ratio": 0.55813953,
+        "lexical_jaccard": 0.04477612,
+        "template_exact": false
+      },
+      {
+        "validation": "TR217",
+        "train": "TR069",
+        "template_ratio": 0.73170732,
+        "lexical_jaccard": 0.12068966,
+        "template_exact": false
+      },
+      {
+        "validation": "TR218",
+        "train": "TR067",
+        "template_ratio": 0.57142857,
+        "lexical_jaccard": 0.08235294,
+        "template_exact": false
+      },
+      {
+        "validation": "TR219",
+        "train": "TR056",
+        "template_ratio": 0.47761194,
+        "lexical_jaccard": 0.05617978,
+        "template_exact": false
+      },
+      {
+        "validation": "TR220",
+        "train": "TR083",
+        "template_ratio": 0.50632911,
+        "lexical_jaccard": 0.01010101,
+        "template_exact": false
+      },
+      {
+        "validation": "TR221",
+        "train": "TR069",
+        "template_ratio": 0.57142857,
+        "lexical_jaccard": 0.03846154,
+        "template_exact": false
+      },
+      {
+        "validation": "TR222",
+        "train": "TR035",
+        "template_ratio": 0.57142857,
+        "lexical_jaccard": 0.03076923,
+        "template_exact": false
+      },
+      {
+        "validation": "TR223",
+        "train": "TR036",
+        "template_ratio": 0.58333333,
+        "lexical_jaccard": 0.015625,
+        "template_exact": false
+      },
+      {
+        "validation": "TR224",
+        "train": "TR067",
+        "template_ratio": 0.47272727,
+        "lexical_jaccard": 0.02702703,
+        "template_exact": false
+      },
+      {
+        "validation": "TR225",
+        "train": "TR142",
+        "template_ratio": 0.45283019,
+        "lexical_jaccard": 0.02564103,
+        "template_exact": false
+      },
+      {
+        "validation": "TR226",
+        "train": "TR080",
+        "template_ratio": 0.49230769,
+        "lexical_jaccard": 0.01111111,
+        "template_exact": false
+      },
+      {
+        "validation": "TR227",
+        "train": "TR181",
+        "template_ratio": 0.53333333,
+        "lexical_jaccard": 0.06024096,
+        "template_exact": false
+      },
+      {
+        "validation": "TR228",
+        "train": "TR081",
+        "template_ratio": 0.49056604,
+        "lexical_jaccard": 0.01315789,
+        "template_exact": false
+      },
+      {
+        "validation": "TR229",
+        "train": "TR069",
+        "template_ratio": 0.59574468,
+        "lexical_jaccard": 0.11111111,
+        "template_exact": false
+      },
+      {
+        "validation": "TR230",
+        "train": "TR162",
+        "template_ratio": 0.52380952,
+        "lexical_jaccard": 0.02985075,
+        "template_exact": false
+      },
+      {
+        "validation": "TR231",
+        "train": "TR069",
+        "template_ratio": 0.63636364,
+        "lexical_jaccard": 0.04477612,
+        "template_exact": false
+      },
+      {
+        "validation": "TR232",
+        "train": "TR146",
+        "template_ratio": 0.68571429,
+        "lexical_jaccard": 0.16,
+        "template_exact": false
+      },
+      {
+        "validation": "TR233",
+        "train": "TR146",
+        "template_ratio": 0.68571429,
+        "lexical_jaccard": 0.16,
+        "template_exact": false
+      },
+      {
+        "validation": "TR234",
+        "train": "TR002",
+        "template_ratio": 0.70833333,
+        "lexical_jaccard": 0.14516129,
+        "template_exact": false
+      },
+      {
+        "validation": "TR235",
+        "train": "TR002",
+        "template_ratio": 0.72340426,
+        "lexical_jaccard": 0.14516129,
+        "template_exact": false
+      },
+      {
+        "validation": "TR236",
+        "train": "TR084",
+        "template_ratio": 0.61538462,
+        "lexical_jaccard": 0.11267606,
+        "template_exact": false
+      },
+      {
+        "validation": "TR237",
+        "train": "TR069",
+        "template_ratio": 0.59259259,
+        "lexical_jaccard": 0.07594937,
+        "template_exact": false
+      },
+      {
+        "validation": "TR238",
+        "train": "TR016",
+        "template_ratio": 0.59574468,
+        "lexical_jaccard": 0.15254237,
+        "template_exact": false
+      },
+      {
+        "validation": "TR239",
+        "train": "TR066",
+        "template_ratio": 0.53333333,
+        "lexical_jaccard": 0.09411765,
+        "template_exact": false
+      },
+      {
+        "validation": "TR240",
+        "train": "TR089",
+        "template_ratio": 0.58823529,
+        "lexical_jaccard": 0.02985075,
+        "template_exact": false
+      },
+      {
+        "validation": "TR241",
+        "train": "TR089",
+        "template_ratio": 0.65217391,
+        "lexical_jaccard": 0.02898551,
+        "template_exact": false
+      },
+      {
+        "validation": "TR242",
+        "train": "TR078",
+        "template_ratio": 0.52631579,
+        "lexical_jaccard": 0.03076923,
+        "template_exact": false
+      },
+      {
+        "validation": "TR243",
+        "train": "TR001",
+        "template_ratio": 0.66666667,
+        "lexical_jaccard": 0.09090909,
+        "template_exact": false
+      },
+      {
+        "validation": "TR244",
+        "train": "TR008",
+        "template_ratio": 0.43636364,
+        "lexical_jaccard": 0.01351351,
+        "template_exact": false
+      }
+    ]
+  },
+  "manually_reviewed_shared_contrast_families": [
+    {
+      "family": "operation_current_vs_other",
+      "train": [
+        "TR215",
+        "TR216"
+      ],
+      "validation": [
+        "TR201",
+        "TR202"
+      ]
+    },
+    {
+      "family": "anaphor_unambiguous_vs_ambiguous",
+      "train": [
+        "TR217",
+        "TR218"
+      ],
+      "validation": [
+        "TR203",
+        "TR204"
+      ]
+    },
+    {
+      "family": "accessory_attached_vs_uncertain",
+      "train": [
+        "TR211",
+        "TR212"
+      ],
+      "validation": [
+        "TR199",
+        "TR200",
+        "TR205",
+        "TR206"
+      ]
+    },
+    {
+      "family": "current_vs_other_explicit_source",
+      "train": [
+        "TR209",
+        "TR210",
+        "TR232",
+        "TR233"
+      ],
+      "validation": [
+        "TR197",
+        "TR198"
+      ]
+    },
+    {
+      "family": "current_vs_other_battery_swelling",
+      "train": [
+        "TR213",
+        "TR214"
+      ],
+      "validation": [
+        "TR191",
+        "TR192"
+      ]
+    },
+    {
+      "family": "hypothetical_then_no_occurrence",
+      "train": [
+        "TR007",
+        "TR062",
+        "TR106",
+        "TR158"
+      ],
+      "validation": [
+        "TR032"
+      ]
+    },
+    {
+      "family": "witness_then_unknown_origin",
+      "train": [
+        "TR173",
+        "TR181"
+      ],
+      "validation": [
+        "TR112",
+        "TR116"
+      ]
+    }
+  ],
+  "proposed_conservative_allocation_groups": {
+    "TR001": [
+      "TR001",
+      "TR002",
+      "TR003",
+      "TR004",
+      "TR005",
+      "TR006",
+      "TR007",
+      "TR008",
+      "TR009",
+      "TR010",
+      "TR011",
+      "TR012",
+      "TR013",
+      "TR014",
+      "TR015",
+      "TR016",
+      "TR017",
+      "TR018",
+      "TR019",
+      "TR020",
+      "TR021",
+      "TR022",
+      "TR023",
+      "TR024",
+      "TR025",
+      "TR026",
+      "TR027",
+      "TR028",
+      "TR029",
+      "TR030",
+      "TR031",
+      "TR032",
+      "TR033",
+      "TR034",
+      "TR035",
+      "TR036",
+      "TR037",
+      "TR038",
+      "TR039",
+      "TR040",
+      "TR041",
+      "TR042",
+      "TR043",
+      "TR044",
+      "TR045",
+      "TR046",
+      "TR047",
+      "TR048",
+      "TR049",
+      "TR050",
+      "TR051",
+      "TR052",
+      "TR053",
+      "TR054",
+      "TR055",
+      "TR056",
+      "TR057",
+      "TR058",
+      "TR059",
+      "TR060",
+      "TR061",
+      "TR062",
+      "TR063",
+      "TR064",
+      "TR065",
+      "TR066",
+      "TR067",
+      "TR068",
+      "TR069",
+      "TR070",
+      "TR071",
+      "TR072",
+      "TR073",
+      "TR074",
+      "TR075",
+      "TR076",
+      "TR077",
+      "TR078",
+      "TR079",
+      "TR080",
+      "TR081",
+      "TR082",
+      "TR083",
+      "TR084",
+      "TR085",
+      "TR086",
+      "TR087",
+      "TR088",
+      "TR089",
+      "TR090",
+      "TR091",
+      "TR092",
+      "TR093",
+      "TR102",
+      "TR103",
+      "TR104",
+      "TR105",
+      "TR106",
+      "TR107",
+      "TR108",
+      "TR109",
+      "TR110",
+      "TR122",
+      "TR123",
+      "TR124",
+      "TR125",
+      "TR126",
+      "TR127",
+      "TR128",
+      "TR129",
+      "TR130",
+      "TR131",
+      "TR132",
+      "TR133",
+      "TR134",
+      "TR135",
+      "TR136",
+      "TR137",
+      "TR138",
+      "TR139",
+      "TR140",
+      "TR141",
+      "TR142",
+      "TR143",
+      "TR144",
+      "TR145",
+      "TR146",
+      "TR147",
+      "TR148",
+      "TR149",
+      "TR150",
+      "TR151",
+      "TR152",
+      "TR153",
+      "TR154",
+      "TR155",
+      "TR156",
+      "TR157",
+      "TR158",
+      "TR159",
+      "TR160",
+      "TR161",
+      "TR162",
+      "TR163",
+      "TR164",
+      "TR165",
+      "TR166",
+      "TR167",
+      "TR168",
+      "TR169",
+      "TR170",
+      "TR171"
+    ],
+    "TR094": [
+      "TR094",
+      "TR095",
+      "TR096",
+      "TR097",
+      "TR098",
+      "TR099",
+      "TR100",
+      "TR101"
+    ],
+    "TR111": [
+      "TR111",
+      "TR112",
+      "TR113",
+      "TR114",
+      "TR115",
+      "TR116",
+      "TR117",
+      "TR118",
+      "TR119",
+      "TR120",
+      "TR121",
+      "TR172",
+      "TR173",
+      "TR174",
+      "TR175",
+      "TR176",
+      "TR177",
+      "TR178",
+      "TR179",
+      "TR180",
+      "TR181",
+      "TR182"
+    ],
+    "TR183": [
+      "TR183",
+      "TR184",
+      "TR185",
+      "TR186",
+      "TR187",
+      "TR188",
+      "TR189",
+      "TR190",
+      "TR191",
+      "TR192",
+      "TR193",
+      "TR194",
+      "TR195",
+      "TR196",
+      "TR197",
+      "TR198",
+      "TR199",
+      "TR200",
+      "TR201",
+      "TR202",
+      "TR203",
+      "TR204",
+      "TR205",
+      "TR206",
+      "TR207",
+      "TR208",
+      "TR209",
+      "TR210",
+      "TR211",
+      "TR212",
+      "TR213",
+      "TR214",
+      "TR215",
+      "TR216",
+      "TR217",
+      "TR218",
+      "TR219",
+      "TR220",
+      "TR221",
+      "TR222",
+      "TR223",
+      "TR224",
+      "TR225",
+      "TR226",
+      "TR227",
+      "TR228",
+      "TR229",
+      "TR230",
+      "TR231",
+      "TR232",
+      "TR233",
+      "TR234",
+      "TR235",
+      "TR236",
+      "TR237",
+      "TR238",
+      "TR239",
+      "TR240",
+      "TR241",
+      "TR242",
+      "TR243",
+      "TR244"
+    ]
+  },
+  "proposed_cross_v1_partition_groups": [
+    [
+      "TR001",
+      "TR002",
+      "TR003",
+      "TR004",
+      "TR005",
+      "TR006",
+      "TR007",
+      "TR008",
+      "TR009",
+      "TR010",
+      "TR011",
+      "TR012",
+      "TR013",
+      "TR014",
+      "TR015",
+      "TR016",
+      "TR017",
+      "TR018",
+      "TR019",
+      "TR020",
+      "TR021",
+      "TR022",
+      "TR023",
+      "TR024",
+      "TR025",
+      "TR026",
+      "TR027",
+      "TR028",
+      "TR029",
+      "TR030",
+      "TR031",
+      "TR032",
+      "TR033",
+      "TR034",
+      "TR035",
+      "TR036",
+      "TR037",
+      "TR038",
+      "TR039",
+      "TR040",
+      "TR041",
+      "TR042",
+      "TR043",
+      "TR044",
+      "TR045",
+      "TR046",
+      "TR047",
+      "TR048",
+      "TR049",
+      "TR050",
+      "TR051",
+      "TR052",
+      "TR053",
+      "TR054",
+      "TR055",
+      "TR056",
+      "TR057",
+      "TR058",
+      "TR059",
+      "TR060",
+      "TR061",
+      "TR062",
+      "TR063",
+      "TR064",
+      "TR065",
+      "TR066",
+      "TR067",
+      "TR068",
+      "TR069",
+      "TR070",
+      "TR071",
+      "TR072",
+      "TR073",
+      "TR074",
+      "TR075",
+      "TR076",
+      "TR077",
+      "TR078",
+      "TR079",
+      "TR080",
+      "TR081",
+      "TR082",
+      "TR083",
+      "TR084",
+      "TR085",
+      "TR086",
+      "TR087",
+      "TR088",
+      "TR089",
+      "TR090",
+      "TR091",
+      "TR092",
+      "TR093",
+      "TR102",
+      "TR103",
+      "TR104",
+      "TR105",
+      "TR106",
+      "TR107",
+      "TR108",
+      "TR109",
+      "TR110",
+      "TR122",
+      "TR123",
+      "TR124",
+      "TR125",
+      "TR126",
+      "TR127",
+      "TR128",
+      "TR129",
+      "TR130",
+      "TR131",
+      "TR132",
+      "TR133",
+      "TR134",
+      "TR135",
+      "TR136",
+      "TR137",
+      "TR138",
+      "TR139",
+      "TR140",
+      "TR141",
+      "TR142",
+      "TR143",
+      "TR144",
+      "TR145",
+      "TR146",
+      "TR147",
+      "TR148",
+      "TR149",
+      "TR150",
+      "TR151",
+      "TR152",
+      "TR153",
+      "TR154",
+      "TR155",
+      "TR156",
+      "TR157",
+      "TR158",
+      "TR159",
+      "TR160",
+      "TR161",
+      "TR162",
+      "TR163",
+      "TR164",
+      "TR165",
+      "TR166",
+      "TR167",
+      "TR168",
+      "TR169",
+      "TR170",
+      "TR171"
+    ],
+    [
+      "TR111",
+      "TR112",
+      "TR113",
+      "TR114",
+      "TR115",
+      "TR116",
+      "TR117",
+      "TR118",
+      "TR119",
+      "TR120",
+      "TR121",
+      "TR172",
+      "TR173",
+      "TR174",
+      "TR175",
+      "TR176",
+      "TR177",
+      "TR178",
+      "TR179",
+      "TR180",
+      "TR181",
+      "TR182"
+    ],
+    [
+      "TR183",
+      "TR184",
+      "TR185",
+      "TR186",
+      "TR187",
+      "TR188",
+      "TR189",
+      "TR190",
+      "TR191",
+      "TR192",
+      "TR193",
+      "TR194",
+      "TR195",
+      "TR196",
+      "TR197",
+      "TR198",
+      "TR199",
+      "TR200",
+      "TR201",
+      "TR202",
+      "TR203",
+      "TR204",
+      "TR205",
+      "TR206",
+      "TR207",
+      "TR208",
+      "TR209",
+      "TR210",
+      "TR211",
+      "TR212",
+      "TR213",
+      "TR214",
+      "TR215",
+      "TR216",
+      "TR217",
+      "TR218",
+      "TR219",
+      "TR220",
+      "TR221",
+      "TR222",
+      "TR223",
+      "TR224",
+      "TR225",
+      "TR226",
+      "TR227",
+      "TR228",
+      "TR229",
+      "TR230",
+      "TR231",
+      "TR232",
+      "TR233",
+      "TR234",
+      "TR235",
+      "TR236",
+      "TR237",
+      "TR238",
+      "TR239",
+      "TR240",
+      "TR241",
+      "TR242",
+      "TR243",
+      "TR244"
+    ]
+  ],
+  "semantic_independence_established": false,
+  "semantic_equivalence_established": false,
+  "training_executed": false,
+  "sealed_data_used": false
+}
