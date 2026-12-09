@@ -340,6 +340,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 [시작 경계·구문 후보 축소·선택 보류 비교](docs/portfolio/nlu_safety_span_refinement_development_result.md)는 고정 끝 후보 242→213개, 정확 구간 1/22→4/22를 관측했으나 정답 후보 1개 손실 및 동일 요청 변동으로 적용을 보류했다. 순서 합의 보류도 정확 구간 0/22였다.
 [구문 후보 순위화와 반복 요청 비교](docs/portfolio/nlu_safety_span_syntax_rank_development_result.md)는 동일 후보 242개 및 정답 16/22를 보존한 80회 실험이다. 정확 구간 1/22·1/22·2/22·1/22, 실제 순위 변경 5사례는 모두 정확 0/7로 적용을 보류했다.
 [후보별 의미 적합성 판별 비교](docs/portfolio/nlu_safety_span_pointwise_development_result.md)는 262회에서 후보 242개 모두 exact로 판정해 26개 묶음 전부 보류했다. 직접 선택 대비 정확 1/22→0/22, 정답 후보 16/22 유지, 선택 정밀도 미정의 및 누적 지연 증가로 적용 보류했다.
+[후보 분류 붕괴 원인 진단](docs/portfolio/nlu_safety_pointwise_collapse_development_result.md)은 8개 대조쌍·64회에서 기존/enum 역순/이진 모두 전부 exact, 대조 양방향 모두 both로 음성 배제 0을 확인했다. 원인은 미확정, 서비스 미적용.
 
 ---
 
