@@ -106,7 +106,12 @@ def test_reject_geometry_and_unexplained_overlap(draft, source):
 
 def test_potential_second_event_marked_unresolved_without_new_label():
     result = adoption.load_adopted()
-    assert result["adoption"]["unresolved_inventory_review_case_ids"] == ["TR123"]
+    assert result["adoption"]["unresolved_inventory_review_case_ids"] == ["TR108", "TR123"]
+    case108 = result["cases"][107]
+    assert case108["id"] == "TR108"
+    assert len(case108["references"]) == 1
+    assert "연기가 났어요" in case108["all_events_review_notes"][0]["description"]
+    assert not case108["all_events_review_notes"][0]["training_eligible"]
     case = result["cases"][122]
     assert case["id"] == "TR123"
     assert len(case["references"]) == 1

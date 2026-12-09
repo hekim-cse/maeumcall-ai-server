@@ -101,7 +101,7 @@ def test_frozen_split_counts_and_absent_category(result):
     assert result["readiness"]["validation_missing_source_categories"] == ["oracle_reference"]
     assert not result["readiness"]["training_readiness_established"]
     assert not result["readiness"]["full_event_inventory_established"]
-    assert result["label_scope"]["known_additional_event_review_case_ids"] == ["TR123"]
+    assert result["label_scope"]["known_additional_event_review_case_ids"] == ["TR108", "TR123"]
 
 
 def test_group_disjoint_and_held_excluded(result):
@@ -118,9 +118,10 @@ def test_group_disjoint_and_held_excluded(result):
     assert not val["full_event_inventory_established"]
     assert not train["unlisted_candidates_are_negative"]
     assert not val["unlisted_candidates_are_negative"]
-    assert train["known_additional_event_review_case_ids"] + val[
-        "known_additional_event_review_case_ids"
-    ] == ["TR123"]
+    assert sorted(
+        train["known_additional_event_review_case_ids"]
+        + val["known_additional_event_review_case_ids"]
+    ) == ["TR108", "TR123"]
     for group_type in ("lexical_groups", "source_families", "allocation_groups"):
         for group in result["audit"][group_type].values():
             assert set(group) <= ids or set(group) <= others

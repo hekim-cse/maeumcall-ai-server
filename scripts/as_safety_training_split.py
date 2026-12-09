@@ -27,7 +27,7 @@ VALIDATION_NUMERATOR = 1
 VALIDATION_DENOMINATOR = 5
 ORACLE_FAMILY = "RE/V-oracle-revision-family"
 HELD_ID = "TR170-E02-HN01"
-ADDITIONAL_EVENT_REVIEW_IDS = ("TR123",)
+ADDITIONAL_EVENT_REVIEW_IDS = ("TR108", "TR123")
 OUTPUT = (
     Path(__file__).resolve().parents[1]
     / "evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v1.json"

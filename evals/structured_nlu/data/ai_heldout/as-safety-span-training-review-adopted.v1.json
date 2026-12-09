@@ -41,6 +41,7 @@
     "complete_inventories_established": 0,
     "complete_inventory_training_eligible": false,
     "unresolved_inventory_review_case_ids": [
+      "TR108",
       "TR123"
     ],
     "training_executed": false,
@@ -7414,7 +7415,14 @@
       "ambiguity_review_status": "not_established",
       "label_scope": "adopted_candidate_reference_boundary_only",
       "complete_inventory_training_eligible": false,
-      "all_events_review_notes": [],
+      "all_events_review_notes": [
+        {
+          "description": "Potential additional event mention: 연기가 났어요",
+          "review_status": "unresolved_not_adopted",
+          "semantic_label": null,
+          "training_eligible": false
+        }
+      ],
       "training_eligible": true
     },
     {

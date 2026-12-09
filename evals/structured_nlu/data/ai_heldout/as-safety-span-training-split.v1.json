@@ -6,10 +6,11 @@
     "unlisted_candidates_are_negative": false,
     "full_event_evaluation_ready": false,
     "known_additional_event_review_case_ids": [
+      "TR108",
       "TR123"
     ]
   },
-  "adopted_sha256_canonical_json": "354074cb0e703fb5c4e04d3d63bdda5b4a1c28ef5fca6cc959283c4ddee4428b",
+  "adopted_sha256_canonical_json": "f48f43408859b8768ae11282a7e5c5b714943e5ee2cdb16f07dc7dc589e75fb0",
   "selection_policy": "nearest_20_percent_utterances_then_category_balance_no_labels_lexicographic_tie",
   "validation_target_utterances": 49,
   "audit": {
@@ -2174,6 +2175,7 @@
     ],
     "full_event_inventory_established": false,
     "known_additional_event_review_case_ids": [
+      "TR108",
       "TR123"
     ],
     "unlisted_candidates_are_negative": false,
@@ -3211,6 +3213,7 @@
     "training_readiness_established": false,
     "full_event_inventory_established": false,
     "known_additional_event_review_case_ids": [
+      "TR108",
       "TR123"
     ],
     "note": "Allocation blocks and lexical groups are not verified independent semantic samples."

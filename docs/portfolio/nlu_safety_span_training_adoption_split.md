@@ -16,11 +16,11 @@
 | 확장 | 225 | 224 음성, 1 보류 |
 | 축소 | 250 | 250 음성 |
 
-TR170-E02-HN01(다른 사건 TR170-E01과 겹침)은 보류 상태 및 공란 의미 라벨을 유지하고 학습·검증 샘플 양쪽에서 제외했다. 나머지는 AI 작성 기존 자료를 사용자가 채택한 개발 학습 후보이며 사람이 직접 새로 작성한 평가 자료가 아니다. 채택은 명시적으로 검수된 참조 경계와 대조 후보에 한정한다. 전체 사건 목록의 완전성이 확정된 발화는 0개다. TR123에는 기존 참조 외 별도 불꽃 사건 가능성이 있어 추가 검수가 필요하며 새 양성이나 음성으로 자동 편입하지 않았다. 나머지 미표기 후보도 음성으로 간주하지 않는다. 채택은 이번 개발 데이터 계약 범위에 한정하고 모델 학습 권한이나 신규 미노출 평가로 확대하지 않는다.
+TR170-E02-HN01(다른 사건 TR170-E01과 겹침)은 보류 상태 및 공란 의미 라벨을 유지하고 학습·검증 샘플 양쪽에서 제외했다. 나머지는 AI 작성 기존 자료를 사용자가 채택한 개발 학습 후보이며 사람이 직접 새로 작성한 평가 자료가 아니다. 채택은 명시적으로 검수된 참조 경계와 대조 후보에 한정한다. 전체 사건 목록의 완전성이 확정된 발화는 0개다. TR108에는 별도 연기, TR123에는 별도 불꽃 사건 가능성이 있어 추가 검수가 필요하며 새 양성이나 음성으로 자동 편입하지 않았다. 나머지 미표기 후보도 음성으로 간주하지 않는다. 채택은 이번 개발 데이터 계약 범위에 한정하고 모델 학습 권한이나 신규 미노출 평가로 확대하지 않는다.
 
 - [불변 검수 초안](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-review-draft.v1.json) SHA-256: `066f5344bd0273dacfb470fd2b2d81cce85a7953999d305ea1a0a6c30d13ac6e`
-- [채택 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-review-adopted.v1.json) SHA-256: `7f7868597cc86fb22d091cd3605b65f03593ab03090ec7807c5e51b11be62e0e`
-- [그룹 분할 매니페스트](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v1.json) SHA-256: `04d287c96dbe4f2ba3a790bd7f2377639c6dcb7776073adb0b2985dca02444b4`
+- [채택 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-review-adopted.v1.json) SHA-256: `fb057cd77d8a2b7c93fc4df7ca3c39f56a1c519dc39723f2aa25dc8ae0a621c5`
+- [그룹 분할 매니페스트](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v1.json) SHA-256: `2815575b725d20516b737a51afc2fdc6a562a6f82fd46de8415108e4fe89da56`
 
 ## 2. 중복 감사 및 분할 정책
 

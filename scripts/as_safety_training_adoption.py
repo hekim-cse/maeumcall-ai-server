@@ -25,6 +25,14 @@ HELD_ID = "TR170-E02-HN01"
 LABEL_SCOPE = "adopted_candidate_reference_boundary_only"
 UNVERIFIED_INVENTORY = "not_established"
 INVENTORY_REVIEW_NOTES = {
+    "TR108": [
+        {
+            "description": "Potential additional event mention: 연기가 났어요",
+            "review_status": "unresolved_not_adopted",
+            "semantic_label": None,
+            "training_eligible": False,
+        }
+    ],
     "TR123": [
         {
             "description": "Potential additional event mention: 짧은 불꽃이 튀었습니다",
@@ -32,7 +40,7 @@ INVENTORY_REVIEW_NOTES = {
             "semantic_label": None,
             "training_eligible": False,
         }
-    ]
+    ],
 }
 USER_STATEMENT = (
     "244건 전부 채택 ㄱㄱ. TR170-E02-HN01은 별도 보류하고, "
