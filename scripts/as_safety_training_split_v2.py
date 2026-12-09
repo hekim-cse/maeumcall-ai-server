@@ -13,11 +13,12 @@ from collections import Counter
 
 from scripts import as_safety_training_semantic_audit as semantic
 from scripts import as_safety_training_split as v1
+from scripts.as_safety_training_artifact_io import publish_bytes
 from scripts.as_safety_training_inventory import load_inventory_adopted
 
 OUTPUT = v1.OUTPUT.with_name("as-safety-span-training-split.v2.json")
 V1_SHA256 = "2815575b725d20516b737a51afc2fdc6a562a6f82fd46de8415108e4fe89da56"
-SEMANTIC_SHA256 = "06510ed8b0787b1780973ce8cd4d60cd5c09de732e483c836c0d28232c4a1796"
+SEMANTIC_SHA256 = "d325a3a7dbf20772ebcfef5ecac6900929bcc13a9ff67f92c71e3bb77e7730c8"
 
 
 def _semantic_audit():
@@ -65,6 +66,9 @@ def _partition(cases, audit, ids):
                 if sid in seen:
                     raise ValueError("duplicate candidate ID")
                 seen.add(sid)
+                direction = candidate.get("direction")
+                if direction not in ("extended", "truncated"):
+                    raise ValueError("invalid candidate direction")
                 status = candidate["review_status"]
                 if sid == v1.HELD_ID or status in ("held", "quarantined"):
                     if (
@@ -79,11 +83,10 @@ def _partition(cases, audit, ids):
                     status != "adopted"
                     or candidate["training_eligible"] is not True
                     or candidate["semantic_label"] != "not_exact"
-                    or candidate["direction"] not in ("extended", "truncated")
                 ):
                     raise ValueError("invalid negative")
                 negative.append(sid)
-                directions[candidate["direction"]] += 1
+                directions[direction] += 1
 
     def group_ids(name):
         return [key for key, members in audit[name].items() if set(members) <= ids]
@@ -262,8 +265,7 @@ def main():
         if OUTPUT.read_bytes() != output:
             raise ValueError("v2 split differs")
     else:
-        with OUTPUT.open("xb") as stream:
-            stream.write(output)
+        publish_bytes(OUTPUT, output)
     print(hashlib.sha256(output).hexdigest())
 
 

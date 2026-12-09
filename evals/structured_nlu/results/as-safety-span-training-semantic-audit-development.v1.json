@@ -5,6 +5,8 @@
     "as-safety-span-training-split.v1.json": "2815575b725d20516b737a51afc2fdc6a562a6f82fd46de8415108e4fe89da56"
   },
   "kiwi_version": "0.23.2",
+  "template_snapshot_sha256": "dd7bf1f758b899f1cdb748cbb5272ca221987a8a6f9affea9fe426fbb8261eee",
+  "template_replay_policy": "frozen_capture_replay_not_runtime_kiwi_regeneration",
   "template_policy": "mask_nominal_entities_collapse_runs_keep_hazard_forms_predicates_particles_and_clause_structure",
   "hazard_forms": [
     "갈라",

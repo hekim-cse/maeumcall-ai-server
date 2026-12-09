@@ -83,7 +83,24 @@ def test_adoption_scope_counts_and_exact_anchors(adopted):
                     == inventory.REVIEW_PATH.relative_to(inventory.ROOT).as_posix()
                 )
                 assert ref["source_id"] == new["id"]
-                assert ref["utterance_source_file"] in {r["source_file"] for r in old_refs}
+                prior = next(
+                    r for r in old_refs if r["reference_id"] == note["previous_reference_id"]
+                )
+                assert ref["utterance_source_file"] == prior.get(
+                    "original_source_file", prior["source_file"]
+                )
+                assert ref["utterance_source_id"] == prior.get(
+                    "original_source_id", prior["source_id"]
+                )
+                original = json.loads((inventory.ROOT / ref["utterance_source_file"]).read_text())
+                matching = [
+                    row for row in original["cases"] if row["id"] == ref["utterance_source_id"]
+                ]
+                assert len(matching) == 1
+                assert (
+                    matching[0].get("user_message", matching[0].get("utterance"))
+                    == new["user_message"]
+                )
                 assert ref["semantic_label"] == "exact"
             else:
                 assert note["semantic_label"] is None
@@ -142,3 +159,34 @@ def test_only_intersecting_prior_negative_quarantined_and_original_hold_preserve
         for sid, candidate in old_negatives.items()
         if sid != "TR179-E01-HN01"
     )
+
+
+@pytest.mark.parametrize(
+    "before,after,error",
+    [
+        ("| 제외 |", "| 모호 |", "unknown boundary review decision"),
+        ("| 제외 |", "| 제외 | extra |", "review columns differ"),
+        ("1절 `불꽃을 봤고`", "1절 `   `", "blank required review value"),
+        ("1절 `연기가 났어요`", "1절 `   `", "blank required review value"),
+    ],
+)
+def test_review_parser_rejects_invalid_row_before_adoption(before, after, error):
+    raw = inventory.REVIEW_PATH.read_text()
+    assert before in raw
+    with pytest.raises(ValueError, match=error):
+        inventory._review_rows(raw.replace(before, after, 1))
+
+
+def test_original_oracle_source_contains_full_utterance(adopted):
+    case = next(case for case in adopted["cases"] if case["id"] == "TR241")
+    ref = case["references"][-1]
+    assert ref["reference_id"] == "TR241-E02"
+    assert ref["utterance_source_file"].endswith("as-safety-relation-v2-fresh-reviewed.v1.json")
+    assert ref["utterance_source_id"] == "V10"
+    prior = case["references"][0]
+    assert inventory._utterance_source(prior, case["user_message"]) == (
+        ref["utterance_source_file"],
+        "V10",
+    )
+    with pytest.raises(ValueError, match="full adopted message"):
+        inventory._utterance_source(prior, "다른 발화")

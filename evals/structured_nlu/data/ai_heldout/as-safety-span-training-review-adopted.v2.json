@@ -18580,7 +18580,7 @@
           "training_eligible": true
         },
         {
-          "utterance_source_file": "evals/structured_nlu/data/ai_heldout/as-safety-oracle-relation-spans-reviewed.v1.json",
+          "utterance_source_file": "evals/structured_nlu/data/ai_heldout/as-safety-relation-v2-fresh-reviewed.v1.json",
           "utterance_source_id": "V10",
           "source_file": "docs/portfolio/nlu_safety_span_inventory_missing_review.md",
           "source_id": "TR241",

@@ -16,6 +16,7 @@ from pathlib import Path
 
 import kiwipiepy
 
+from scripts.as_safety_training_artifact_io import publish_bytes
 from scripts.as_safety_training_split import groups_for, normalize, select_validation, trigrams
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,8 @@ SOURCE_HASHES = {
     SPLIT: "2815575b725d20516b737a51afc2fdc6a562a6f82fd46de8415108e4fe89da56",
 }
 KIWI_VERSION = "0.23.2"
+SNAPSHOT = DATA / "as-safety-span-training-template-snapshot.v1.json"
+SNAPSHOT_SHA256 = "dd7bf1f758b899f1cdb748cbb5272ca221987a8a6f9affea9fe426fbb8261eee"
 HAZARD_FORMS = frozenset(
     "연기 불꽃 냄새 탄 과열 열 누수 물 액체 자국 불빛 빛 파랗 검 뜨겁 부풀 녹 휘 벌어 "
     "갈라 찌릿 전기 소리 경고 연무 검게 그을음 손목 따끔".split()
@@ -117,19 +120,82 @@ def _cross_metrics(train, validation, normalized, grams, templates):
     }
 
 
-def audit(adopted, split, kiwi):
-    messages = {case["id"]: case["user_message"] for case in adopted["cases"]}
-    train, validation = (set(split[key]["case_ids"]) for key in ("train", "validation"))
+def _messages(adopted):
+    cases = adopted["cases"]
+    messages = {case["id"]: case["user_message"] for case in cases}
+    if len(cases) != 244 or len(messages) != len(cases):
+        raise ValueError("unexpected TR244 coverage: duplicate or missing adopted ID")
+    return messages
+
+
+def load_templates(adopted):
+    """Integrity-check the captured masked templates against their source text."""
+    raw = SNAPSHOT.read_bytes()
+    if SNAPSHOT.is_symlink() or _sha(raw) != SNAPSHOT_SHA256:
+        raise ValueError("template snapshot hash differs")
+    snapshot = json.loads(raw)
     if (
-        len(messages) != 244
-        or len(adopted["cases"]) != 244
+        snapshot["source_sha256"] != SOURCE_HASHES[ADOPTED]
+        or snapshot["kiwi_version"] != KIWI_VERSION
+        or snapshot["hazard_forms"] != sorted(HAZARD_FORMS)
+        or snapshot["scope"] != "exposed_TR244_masked_kiwi_templates_capture"
+    ):
+        raise ValueError("template snapshot provenance differs")
+    messages = _messages(adopted)
+    templates = {}
+    for row in snapshot["rows"]:
+        cid = row["id"]
+        tokens = row["template"]
+        if (
+            cid not in messages
+            or cid in templates
+            or row["message_sha256"] != _sha(messages[cid].encode())
+            or type(tokens) is not list
+            or not tokens
+            or any(type(token) is not str or not token for token in tokens)
+        ):
+            raise ValueError("template snapshot row differs")
+        templates[cid] = tuple(tokens)
+    if templates.keys() != messages.keys():
+        raise ValueError("template snapshot coverage differs")
+    return templates
+
+
+def compare_runtime(adopted, frozen, kiwi):
+    """Retokenize for diagnostic only; never modify the frozen capture."""
+    current = {cid: template(kiwi.tokenize(message)) for cid, message in _messages(adopted).items()}
+    differing = sorted(cid for cid in frozen if frozen[cid] != current[cid])
+    return {
+        "scope": "current_runtime_template_drift_diagnostic_only",
+        "frozen_snapshot_sha256": SNAPSHOT_SHA256,
+        "runtime_kiwi_version": kiwipiepy.__version__,
+        "examined": len(current),
+        "differing_template_ids": differing,
+        "differing_template_count": len(differing),
+        "snapshot_modified": False,
+    }
+
+
+def audit(adopted, split, templates):
+    messages = _messages(adopted)
+    train_list = split["train"]["case_ids"]
+    validation_list = split["validation"]["case_ids"]
+    train, validation = set(train_list), set(validation_list)
+    if (
+        len(train_list) != len(train)
+        or len(validation_list) != len(validation)
         or train & validation
         or train | validation != messages.keys()
+        or not train
+        or not validation
     ):
-        raise ValueError("unexpected TR244 coverage")
+        raise ValueError(
+            "unexpected TR244 coverage: duplicate, overlapping or missing partition IDs"
+        )
+    if templates.keys() != messages.keys():
+        raise ValueError("template snapshot coverage differs")
     normalized = {cid: normalize(text) for cid, text in messages.items()}
     grams = {cid: trigrams(text) for cid, text in normalized.items()}
-    templates = {cid: template(kiwi.tokenize(text)) for cid, text in messages.items()}
     v1_metrics = _cross_metrics(train, validation, normalized, grams, templates)
     manual = []
     for name, members in CONTRAST_FAMILIES:
@@ -169,6 +235,8 @@ def audit(adopted, split, kiwi):
         "scope": "frozen_TR244_exposed_candidate_pair_development_v1",
         "source_sha256": {path.name: value for path, value in SOURCE_HASHES.items()},
         "kiwi_version": KIWI_VERSION,
+        "template_snapshot_sha256": SNAPSHOT_SHA256,
+        "template_replay_policy": "frozen_capture_replay_not_runtime_kiwi_regeneration",
         "template_policy": "mask_nominal_entities_collapse_runs_keep_hazard_forms_predicates_particles_and_clause_structure",
         "hazard_forms": sorted(HAZARD_FORMS),
         "template_threshold": TEMPLATE_THRESHOLD,
@@ -187,18 +255,28 @@ def audit(adopted, split, kiwi):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument(
+        "--compare-runtime", action="store_true", help="retokenize only to report drift"
+    )
     args = parser.parse_args()
-    if kiwipiepy.__version__ != KIWI_VERSION:
-        raise ValueError("Kiwi version differs")
-    report = audit(_load(ADOPTED), _load(SPLIT), kiwipiepy.Kiwi(num_workers=1))
+    adopted = _load(ADOPTED)
+    frozen = load_templates(adopted)
+    if args.compare_runtime:
+        print(
+            json.dumps(
+                compare_runtime(adopted, frozen, kiwipiepy.Kiwi(num_workers=1)), ensure_ascii=False
+            )
+        )
+        return
+    report = audit(adopted, _load(SPLIT), frozen)
     data = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()
     if args.check:
         if OUTPUT.read_bytes() != data:
             raise ValueError("semantic audit bytes differ")
     else:
-        with OUTPUT.open("xb") as stream:
-            stream.write(data)
+        publish_bytes(OUTPUT, data)
     print(_sha(data))
 
 

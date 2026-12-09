@@ -90,3 +90,41 @@ def test_rejects_tampered_semantic_groups():
     )
     with pytest.raises(ValueError, match="semantic allocation constraints differ"):
         split.build_split(load_inventory_adopted(), split._previous(), audit)
+
+
+def _candidate(adopted, suggestion_id=None):
+    return next(
+        candidate
+        for case in adopted["cases"]
+        for ref in case["references"]
+        for candidate in ref["boundary_suggestions"]
+        if (
+            candidate["suggestion_id"] == suggestion_id
+            if suggestion_id
+            else candidate["review_status"] == "adopted"
+        )
+    )
+
+
+@pytest.mark.parametrize("direction", ["unknown", "", None])
+@pytest.mark.parametrize("suggestion_id", [None, "TR179-E01-HN01"])
+def test_rejects_malformed_candidate_direction(direction, suggestion_id):
+    adopted = deepcopy(load_inventory_adopted())
+    candidate = _candidate(adopted, suggestion_id)
+    candidate["direction"] = direction
+    with pytest.raises(ValueError, match="invalid candidate direction"):
+        split.build_split(adopted, split._previous(), split._semantic_audit())
+
+
+def test_rejects_missing_candidate_direction():
+    adopted = deepcopy(load_inventory_adopted())
+    del _candidate(adopted)["direction"]
+    with pytest.raises(ValueError, match="invalid candidate direction"):
+        split.build_split(adopted, split._previous(), split._semantic_audit())
+
+
+def test_rejects_quarantine_reenabled():
+    adopted = deepcopy(load_inventory_adopted())
+    _candidate(adopted, "TR179-E01-HN01")["training_eligible"] = True
+    with pytest.raises(ValueError, match="excluded candidate label differs"):
+        split.build_split(adopted, split._previous(), split._semantic_audit())

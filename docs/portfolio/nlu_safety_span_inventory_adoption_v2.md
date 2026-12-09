@@ -28,7 +28,7 @@ TR170-E02-HN01은 기존 보류 그대로 제외했다. TR179-E01-HN01은 새로
 고정 Kiwi 0.23.2의 기존 원문 격자에서 신규 29개 모두 가시 후보에 포함됐다(29/29). 기존 참조까지 합친 검수 경계의 가시 후보 포함은 279/279다. 이 값은 기노출 후보 좌표 포함에 한정되며 실모델 선택 정확도나 전체 사건 재현율이 아니다.
 
 - 검수표 SHA-256: `86c6245ed42552a6a2fd4c757417c6b4e9c8eb341e62b4c050dd67b5be2525b1`
-- [v2 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-review-adopted.v2.json) SHA-256: `8d2c9d40bf9cbc837bc81dfdc4192314c261fd100db541cc539277a94786e317`
+- [v2 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-review-adopted.v2.json) SHA-256: `8a48c4fe59d4af5e91a32287bd458fc476069f1c32048c1f4e2f9b91ee4bb842`
 
 ## 의미 중복 및 독립성
 
@@ -47,7 +47,9 @@ v1의 문자 유사도 및 출처 그룹 분할만으로는 의미적 독립성�
 
 템플릿 후보 수가 13에서 7로 감소했지만 교차 비교 쌍도 달라졌고, 유사 후보가 실제 의미 중복이라는 검증된 기준은 아니다. 7쌍에는 서로 다른 의미의 상황 및 유사 구문이 남아 있다. 임계값은 개발 감사용 휴리스틱이며 별도 의미 임베딩이나 실모델 실행이 아니다. 확인된 개념 대비 그룹은 교차하지 않지만 의미 독립성은 **미입증**이다. 새 발화는 만들거나 삭제하지 않았다.
 
-[의미·템플릿 감사 결과](../../evals/structured_nlu/results/as-safety-span-training-semantic-audit-development.v1.json) SHA-256: `06510ed8b0787b1780973ce8cd4d60cd5c09de732e483c836c0d28232c4a1796`
+[의미·템플릿 감사 결과](../../evals/structured_nlu/results/as-safety-span-training-semantic-audit-development.v1.json) SHA-256: `d325a3a7dbf20772ebcfef5ecac6900929bcc13a9ff67f92c71e3bb77e7730c8`
+
+동일 Kiwi 버전에서도 macOS와 Linux의 토큰화 일부 차이가 CI에서 확인됐다. 최초 실제 감사에 사용된 형태소 마스킹 템플릿 244개를 원문 해시와 실행 환경을 포함한 [스냅샷](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-template-snapshot.v1.json)(SHA-256 `dd7bf1f758b899f1cdb748cbb5272ca221987a8a6f9affea9fe426fbb8261eee`)으로 고정했다. 감사 재현은 고정 템플릿으로 계산을 다시 수행하며, 런타임 토큰화 차이는 별도 비교 명령에서 기록한다. 플랫폼 간 신규 토큰화가 동일하다는 주장은 아니다. 기존 감사 수치와 분할은 변하지 않았다.
 
 ## v2 개발 분할
 
@@ -65,13 +67,14 @@ v1의 문자 유사도 및 출처 그룹 분할만으로는 의미적 독립성�
 
 학습 쪽은 출처 대조 182발화, 검증 쪽은 관계 참조 38 및 RE/V oracle 24발화로 구성된다. 이는 범주 간 분포 차이가 크며 동일 분포의 모델 선택용 검증 자료로도 부적절하다. 보수적 할당 블록 3/1은 [학습 준비도 문서](nlu_safety_span_training_readiness.md)의 제안된 독립 그룹 100/30과 직접 등치할 수 없고 독립 test도 미확보 상태다. **실제 학습은 시작하지 않는다.** 다양한 원문·설계 계열을 별도로 확보하고 전체 사건 범위 및 의미 그룹을 독립 검수해야 한다.
 
-[v2 분할](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v2.json) SHA-256: `40fce794f0fa134b42e3f1691c77e89a49cf7a0784d96083a5eaf7db015f57f4`
+[v2 분할](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v2.json) SHA-256: `f0f9d285d47a397abbcd4e90ec336eee9cd682180d6cc3b50b10d83d09548b0d`
 
 ## 재현
 
 ```sh
 python -m scripts.as_safety_training_inventory --check
 python -m scripts.as_safety_training_semantic_audit --check
+python -m scripts.as_safety_training_semantic_audit --compare-runtime
 python -m scripts.as_safety_training_split_v2 --check
 ```
 

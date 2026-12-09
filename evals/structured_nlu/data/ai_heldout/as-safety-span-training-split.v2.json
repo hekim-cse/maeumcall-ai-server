@@ -6,9 +6,9 @@
     "unlisted_candidates_are_negative": false,
     "full_event_evaluation_ready": false
   },
-  "adopted_sha256_canonical_json": "1532d102e17a5529d1d353a6e99085198e2c7c2dd6ad1d789fb80cf6b94db7a8",
+  "adopted_sha256_canonical_json": "29c0a156efd2d982bf868901aaa6ee7a3c141974ab3ff65ccbe3111c05763d4c",
   "historical_split_sha256": "2815575b725d20516b737a51afc2fdc6a562a6f82fd46de8415108e4fe89da56",
-  "semantic_audit_sha256": "06510ed8b0787b1780973ce8cd4d60cd5c09de732e483c836c0d28232c4a1796",
+  "semantic_audit_sha256": "d325a3a7dbf20772ebcfef5ecac6900929bcc13a9ff67f92c71e3bb77e7730c8",
   "selection_policy": "merge_v1_groups_with_reviewed_contrast_families_then_nearest_20_percent_and_category_balance_no_labels",
   "validation_target_utterances": 49,
   "audit": {

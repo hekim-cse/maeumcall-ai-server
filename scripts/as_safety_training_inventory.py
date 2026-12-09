@@ -21,7 +21,14 @@ from experiments.as_safety_inventory_selection import build_event_lattice
 from experiments.as_safety_v2.json_contract import parse_model_json
 from experiments.as_safety_v2.quotes import split_clauses
 from scripts.as_safety_training_adoption import ADOPTED_PATH, DATA, ROOT, _anchor, _sha
+from scripts.as_safety_training_artifact_io import publish_bytes
 from scripts.as_safety_training_review_candidates import KIWI_VERSION
+from scripts.as_safety_training_review_sources import (
+    ALLOWED_SOURCES,
+    CONTRAST_SOURCES,
+    _read_source,
+    _source_path,
+)
 
 V1_SHA256 = "fb057cd77d8a2b7c93fc4df7ca3c39f56a1c519dc39723f2aa25dc8ae0a621c5"
 REVIEW_PATH = ROOT / "docs/portfolio/nlu_safety_span_inventory_missing_review.md"
@@ -76,11 +83,15 @@ def _review_rows(markdown):
         offsets = re.fullmatch(r"(\d+)–(\d+)", coords)
         if not all((previous, candidate, offsets)):
             raise ValueError("review coordinate syntax differs")
-        decision = (
-            {"보류": "held_boundary_review", "제외": "excluded_boundary_review"}[cells[5]]
-            if section == "C"
-            else DECISIONS[section]
-        )
+        if not previous[2].strip() or not candidate[2].strip() or not reason.strip():
+            raise ValueError("blank required review value")
+        if section == "C":
+            decisions = {"보류": "held_boundary_review", "제외": "excluded_boundary_review"}
+            if cells[5] not in decisions:
+                raise ValueError("unknown boundary review decision")
+            decision = decisions[cells[5]]
+        else:
+            decision = DECISIONS[section]
         rows.append(
             {
                 "case_id": cid,
@@ -105,6 +116,21 @@ def _review_rows(markdown):
 
 def _overlap(a, b):
     return a[0] == b[0] and a[1] < b[2] and b[1] < a[2]
+
+
+def _utterance_source(prior, message):
+    """Resolve only an allowlisted pinned source containing the full utterance."""
+    path = prior.get("original_source_file", prior["source_file"])
+    source_id = prior.get("original_source_id", prior["source_id"])
+    names = [name for name in ALLOWED_SOURCES if _source_path(name) == path]
+    if len(names) != 1:
+        raise ValueError("utterance source outside explicit development allowlist")
+    name = names[0]
+    matches = [row for row in _read_source(name) if row["id"] == source_id]
+    message_field = "utterance" if name in CONTRAST_SOURCES else "user_message"
+    if len(matches) != 1 or matches[0].get(message_field) != message:
+        raise ValueError("utterance source does not contain the full adopted message")
+    return path, source_id
 
 
 def _build(v1, rows):
@@ -182,9 +208,10 @@ def _build(v1, rows):
                 "visible" if key in visible else "generated_only" if key in generated else "absent"
             )
             new_membership[membership] += 1
+            utterance_file, utterance_id = _utterance_source(prior, case["user_message"])
             ref = {
-                "utterance_source_file": prior["source_file"],
-                "utterance_source_id": prior["source_id"],
+                "utterance_source_file": utterance_file,
+                "utterance_source_id": utterance_id,
                 "source_file": REVIEW_PATH.relative_to(ROOT).as_posix(),
                 "source_id": case["id"],
             }
@@ -305,8 +332,7 @@ def main():
         if OUTPUT.read_bytes() != data:
             raise ValueError("inventory adoption differs")
     else:
-        with OUTPUT.open("xb") as stream:
-            stream.write(data)
+        publish_bytes(OUTPUT, data)
     print(json.dumps({"sha256": hashlib.sha256(data).hexdigest(), **result["summary"]}))
 
 

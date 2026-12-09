@@ -1,14 +1,16 @@
 from types import SimpleNamespace
 
-import kiwipiepy
 import pytest
 
+from scripts import as_safety_training_semantic_audit as semantic
 from scripts.as_safety_training_semantic_audit import (
     ADOPTED,
     OUTPUT,
     SPLIT,
     _load,
     audit,
+    compare_runtime,
+    load_templates,
     template,
 )
 
@@ -33,10 +35,15 @@ def test_mask_names_but_keep_hazard_and_control_structure():
     assert template(tokens) == ("<N>", "에서", "불꽃", "이", "튀", "지", "않", "<EP>", "<EF>")
 
 
-def test_frozen_audit_reproduces_result():
+def test_frozen_audit_reproduces_result_without_runtime_tokenizer(monkeypatch):
     import json
 
-    actual = audit(_load(ADOPTED), _load(SPLIT), kiwipiepy.Kiwi(num_workers=1))
+    def broken_tokenizer(*args, **kwargs):
+        pytest.fail("replay must not instantiate runtime Kiwi")
+
+    monkeypatch.setattr(semantic.kiwipiepy, "Kiwi", broken_tokenizer)
+    adopted = _load(ADOPTED)
+    actual = audit(adopted, _load(SPLIT), load_templates(adopted))
     expected = json.loads(OUTPUT.read_text())
     assert json.loads(json.dumps(actual)) == expected
     assert actual["cross_partition_comparisons"] == 9555
@@ -60,3 +67,29 @@ def test_overlapping_partition_rejected():
     split["train"]["case_ids"].append(split["validation"]["case_ids"][0])
     with pytest.raises(ValueError, match="coverage"):
         audit(adopted, split, None)
+
+
+@pytest.mark.parametrize("partition", ["train", "validation"])
+def test_duplicate_partition_rejected(partition):
+    adopted, split = _load(ADOPTED), _load(SPLIT)
+    split[partition]["case_ids"].append(split[partition]["case_ids"][0])
+    with pytest.raises(ValueError, match="duplicate"):
+        audit(adopted, split, None)
+
+
+def test_snapshot_rejects_changed_source_message():
+    adopted = _load(ADOPTED)
+    adopted["cases"][0]["user_message"] += "!"
+    with pytest.raises(ValueError, match="row differs"):
+        load_templates(adopted)
+
+
+def test_runtime_drift_is_diagnostic_only():
+    adopted = _load(ADOPTED)
+    frozen = load_templates(adopted)
+    before = semantic.SNAPSHOT.read_bytes()
+    kiwi = SimpleNamespace(tokenize=lambda _: [_token("다름", "VV")])
+    report = compare_runtime(adopted, frozen, kiwi)
+    assert report["examined"] == report["differing_template_count"] == 244
+    assert report["snapshot_modified"] is False
+    assert semantic.SNAPSHOT.read_bytes() == before
