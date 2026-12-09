@@ -452,3 +452,7 @@ enum 역순·무작위는 원본 선택과 동일(0/26 변경), ID 재부여는 
 ## A/S 후보별 의미 적합성 판별 비교 (2026-12-09)
 
 [공개 결과](as-safety-span-pointwise-development.v1.json): 262/262 호출, 20/20 비교, 고정 후보 242개·정답 16/22. 개별 판별 242/242 exact(정답 16·비정답 226), 26/26 동률 전부 보류. 직접 대비 정확 1/22→0/22, 누락 21/22→22/22, 정밀도 1/26→미정의. [상세](../../../docs/portfolio/nlu_safety_span_pointwise_development_result.md). 서비스 미적용.
+
+## A/S 후보 분류 붕괴 원인 진단 (2026-12-09)
+
+[공개 결과](as-safety-pointwise-collapse-development.v1.json): 64/64 계약 통과, 8/8 대조쌍. 기존·enum 역순·이진 각각 exact 16/16, 대조 both 16/16. 음성 배제 0, 균형 정확도 50%, 완전 대조 0/8. [상세](../../../docs/portfolio/nlu_safety_pointwise_collapse_development_result.md). 서비스 미적용, 원인 미확정.

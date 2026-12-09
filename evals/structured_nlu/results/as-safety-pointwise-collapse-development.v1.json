@@ -1,0 +1,1685 @@
+{
+  "scope": "exposed_ES_small_balanced_pointwise_collapse_diagnostic_not_live_end_to_end",
+  "protocol_sha256": "1f1717ad9d83d4ce7a9da07bee56a419851c337e72930be73f048d72e1a992e9",
+  "summary": {
+    "attempted_physical_calls": 64,
+    "planned_physical_calls": 64,
+    "failed_contract_calls": 0,
+    "valid_control_cases": 8,
+    "complete": true,
+    "arms": {
+      "baseline": {
+        "physical_calls": 16,
+        "positive_accepted": 8,
+        "positive_total": 8,
+        "negative_rejected": 0,
+        "negative_total": 8,
+        "balanced_candidate_accuracy": 0.5,
+        "complete_control_correct": 0,
+        "complete_control_total": 8,
+        "label_counts": {
+          "exact": 16
+        },
+        "per_pair_http_p50_ms": 8503.489,
+        "per_pair_http_p95_ms": 11424.916,
+        "per_call_http_p50_ms": 4004.02
+      },
+      "enum_reverse": {
+        "physical_calls": 16,
+        "positive_accepted": 8,
+        "positive_total": 8,
+        "negative_rejected": 0,
+        "negative_total": 8,
+        "balanced_candidate_accuracy": 0.5,
+        "complete_control_correct": 0,
+        "complete_control_total": 8,
+        "label_counts": {
+          "exact": 16
+        },
+        "per_pair_http_p50_ms": 6023.74,
+        "per_pair_http_p95_ms": 11617.77,
+        "per_call_http_p50_ms": 3006.985
+      },
+      "binary": {
+        "physical_calls": 16,
+        "positive_accepted": 8,
+        "positive_total": 8,
+        "negative_rejected": 0,
+        "negative_total": 8,
+        "balanced_candidate_accuracy": 0.5,
+        "complete_control_correct": 0,
+        "complete_control_total": 8,
+        "label_counts": {
+          "exact": 16
+        },
+        "per_pair_http_p50_ms": 3669.006,
+        "per_pair_http_p95_ms": 9371.223,
+        "per_call_http_p50_ms": 1840.197
+      },
+      "contrastive": {
+        "physical_calls": 16,
+        "positive_accepted": 16,
+        "positive_total": 16,
+        "negative_rejected": 0,
+        "negative_total": 16,
+        "balanced_candidate_accuracy": 0.5,
+        "complete_control_correct": 0,
+        "complete_control_total": 8,
+        "label_counts": {
+          "both": 16
+        },
+        "per_pair_http_p50_ms": 9849.626,
+        "per_pair_http_p95_ms": 11654.704,
+        "per_call_http_p50_ms": 4929.365,
+        "orientation": {
+          "A": {
+            "correct": 0,
+            "total": 8
+          },
+          "B": {
+            "correct": 0,
+            "total": 8
+          }
+        }
+      }
+    },
+    "negative_kind": {
+      "truncated": {
+        "baseline": {
+          "physical_calls": 8,
+          "positive_accepted": 4,
+          "positive_total": 4,
+          "negative_rejected": 0,
+          "negative_total": 4,
+          "balanced_candidate_accuracy": 0.5,
+          "complete_control_correct": 0,
+          "complete_control_total": 4,
+          "label_counts": {
+            "exact": 8
+          },
+          "per_pair_http_p50_ms": 8697.039,
+          "per_pair_http_p95_ms": 11430.606,
+          "per_call_http_p50_ms": 3995.449
+        },
+        "enum_reverse": {
+          "physical_calls": 8,
+          "positive_accepted": 4,
+          "positive_total": 4,
+          "negative_rejected": 0,
+          "negative_total": 4,
+          "balanced_candidate_accuracy": 0.5,
+          "complete_control_correct": 0,
+          "complete_control_total": 4,
+          "label_counts": {
+            "exact": 8
+          },
+          "per_pair_http_p50_ms": 3398.607,
+          "per_pair_http_p95_ms": 10500.697,
+          "per_call_http_p50_ms": 1700.445
+        },
+        "binary": {
+          "physical_calls": 8,
+          "positive_accepted": 4,
+          "positive_total": 4,
+          "negative_rejected": 0,
+          "negative_total": 4,
+          "balanced_candidate_accuracy": 0.5,
+          "complete_control_correct": 0,
+          "complete_control_total": 4,
+          "label_counts": {
+            "exact": 8
+          },
+          "per_pair_http_p50_ms": 3680.722,
+          "per_pair_http_p95_ms": 8512.111,
+          "per_call_http_p50_ms": 1834.536
+        },
+        "contrastive": {
+          "physical_calls": 8,
+          "positive_accepted": 8,
+          "positive_total": 8,
+          "negative_rejected": 0,
+          "negative_total": 8,
+          "balanced_candidate_accuracy": 0.5,
+          "complete_control_correct": 0,
+          "complete_control_total": 4,
+          "label_counts": {
+            "both": 8
+          },
+          "per_pair_http_p50_ms": 9087.573,
+          "per_pair_http_p95_ms": 9678.677,
+          "per_call_http_p50_ms": 4539.113,
+          "orientation": {
+            "A": {
+              "correct": 0,
+              "total": 4
+            },
+            "B": {
+              "correct": 0,
+              "total": 4
+            }
+          }
+        }
+      },
+      "extended": {
+        "baseline": {
+          "physical_calls": 8,
+          "positive_accepted": 4,
+          "positive_total": 4,
+          "negative_rejected": 0,
+          "negative_total": 4,
+          "balanced_candidate_accuracy": 0.5,
+          "complete_control_correct": 0,
+          "complete_control_total": 4,
+          "label_counts": {
+            "exact": 8
+          },
+          "per_pair_http_p50_ms": 8503.489,
+          "per_pair_http_p95_ms": 11111.989,
+          "per_call_http_p50_ms": 4181.038
+        },
+        "enum_reverse": {
+          "physical_calls": 8,
+          "positive_accepted": 4,
+          "positive_total": 4,
+          "negative_rejected": 0,
+          "negative_total": 4,
+          "balanced_candidate_accuracy": 0.5,
+          "complete_control_correct": 0,
+          "complete_control_total": 4,
+          "label_counts": {
+            "exact": 8
+          },
+          "per_pair_http_p50_ms": 6062.215,
+          "per_pair_http_p95_ms": 10930.622,
+          "per_call_http_p50_ms": 3033.152
+        },
+        "binary": {
+          "physical_calls": 8,
+          "positive_accepted": 4,
+          "positive_total": 4,
+          "negative_rejected": 0,
+          "negative_total": 4,
+          "balanced_candidate_accuracy": 0.5,
+          "complete_control_correct": 0,
+          "complete_control_total": 4,
+          "label_counts": {
+            "exact": 8
+          },
+          "per_pair_http_p50_ms": 3669.006,
+          "per_pair_http_p95_ms": 8524.699,
+          "per_call_http_p50_ms": 1840.197
+        },
+        "contrastive": {
+          "physical_calls": 8,
+          "positive_accepted": 8,
+          "positive_total": 8,
+          "negative_rejected": 0,
+          "negative_total": 8,
+          "balanced_candidate_accuracy": 0.5,
+          "complete_control_correct": 0,
+          "complete_control_total": 4,
+          "label_counts": {
+            "both": 8
+          },
+          "per_pair_http_p50_ms": 10814.015,
+          "per_pair_http_p95_ms": 11685.772,
+          "per_call_http_p50_ms": 5056.1,
+          "orientation": {
+            "A": {
+              "correct": 0,
+              "total": 4
+            },
+            "B": {
+              "correct": 0,
+              "total": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "ES01",
+      "arm": "baseline",
+      "call_id": "ES01-baseline-P015",
+      "candidate_ids": [
+        "P015"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "56d17c9e891c9515e3c46855d63e33837021562b4c82e47154038438d00a0cc6",
+      "state_before_sha256": "09d2442b8f2bea17e76c85525c1717cd65373de929649a42d981cd1492a656d1",
+      "raw_sha256": "3f3e116b2677d55f46ce8d4b5e518ca2d8503a2fd3c6dcf3b3695f5f677c1cf3",
+      "latency_ms": 6376.799,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 1,
+      "wall_latency_ms": 6411.819
+    },
+    {
+      "id": "ES01",
+      "arm": "baseline",
+      "call_id": "ES01-baseline-P008",
+      "candidate_ids": [
+        "P008"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "6b758ece67c40354e5554eb6109e59fa6fedbcf7a76b41fc8c59a8d6ba2922f1",
+      "state_before_sha256": "09d2442b8f2bea17e76c85525c1717cd65373de929649a42d981cd1492a656d1",
+      "raw_sha256": "491e18f125ec5736f17c9e4bb54cbc6e7b9710b08f31c3389aba480ed74bbb83",
+      "latency_ms": 5058.074,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 1,
+      "wall_latency_ms": 5092.471
+    },
+    {
+      "id": "ES01",
+      "arm": "enum_reverse",
+      "call_id": "ES01-enum_reverse-P015",
+      "candidate_ids": [
+        "P015"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "558ed7e71952362609b968e6206b608d1efb01920ba6bfe901813ee626b53a33",
+      "state_before_sha256": "09d2442b8f2bea17e76c85525c1717cd65373de929649a42d981cd1492a656d1",
+      "raw_sha256": "f3d67d33f6339e70a96cefd8ec98bcd24965666b33131d0be7a86240f47b5ed4",
+      "latency_ms": 442.257,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 1,
+      "wall_latency_ms": 478.508
+    },
+    {
+      "id": "ES01",
+      "arm": "enum_reverse",
+      "call_id": "ES01-enum_reverse-P008",
+      "candidate_ids": [
+        "P008"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "2eeec008fdfa2a7c1b9eb4efd46ec19e6211fce43af6792564bd82629c80fcd7",
+      "state_before_sha256": "09d2442b8f2bea17e76c85525c1717cd65373de929649a42d981cd1492a656d1",
+      "raw_sha256": "cacba7a3b7b4a6c84035065f4ae873980a619716f7fe89b72dfaf924cfa491d3",
+      "latency_ms": 427.73,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 1,
+      "wall_latency_ms": 462.888
+    },
+    {
+      "id": "ES01",
+      "arm": "contrastive",
+      "call_id": "ES01-contrastive-P015-P008",
+      "candidate_ids": [
+        "P015",
+        "P008"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "fd6b08e39a1694d201ee97daf5d72eac52458e67d99422eb8ab6a33c90d1b1d1",
+      "state_before_sha256": "09d2442b8f2bea17e76c85525c1717cd65373de929649a42d981cd1492a656d1",
+      "raw_sha256": "12ac10db04d98e739382f609eb0968dd4222e26fc8eaff96856f2b1b9964bdfc",
+      "latency_ms": 4748.681,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "A",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 1,
+      "wall_latency_ms": 4782.226
+    },
+    {
+      "id": "ES01",
+      "arm": "contrastive",
+      "call_id": "ES01-contrastive-P008-P015",
+      "candidate_ids": [
+        "P008",
+        "P015"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "3571b178a6a9486d1b6c305d5fa1d4104962527d21a72f1d8016ebd04412510a",
+      "state_before_sha256": "09d2442b8f2bea17e76c85525c1717cd65373de929649a42d981cd1492a656d1",
+      "raw_sha256": "8f0f974357d4c874fb20fa8935e897d6b0b64e126d77a8ba90e50df3ffaba282",
+      "latency_ms": 4463.015,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "B",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 1,
+      "wall_latency_ms": 4496.521
+    },
+    {
+      "id": "ES01",
+      "arm": "binary",
+      "call_id": "ES01-binary-P015",
+      "candidate_ids": [
+        "P015"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "cc8834a18cf3f620d17522eeefbf3666aa316e4eeee91eb23cdfa49509430518",
+      "state_before_sha256": "09d2442b8f2bea17e76c85525c1717cd65373de929649a42d981cd1492a656d1",
+      "raw_sha256": "3e4146d71feb0f3eefb130c66e18dc3a16acba7094511405cd684c65babc82cd",
+      "latency_ms": 1848.927,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 1,
+      "wall_latency_ms": 1885.473
+    },
+    {
+      "id": "ES01",
+      "arm": "binary",
+      "call_id": "ES01-binary-P008",
+      "candidate_ids": [
+        "P008"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "4cd1735c14714d557efb24306c7d451786f0bf0068cf3254f7d285f69fefd0be",
+      "state_before_sha256": "09d2442b8f2bea17e76c85525c1717cd65373de929649a42d981cd1492a656d1",
+      "raw_sha256": "5c84a806fe1052071a0d0b4a45cc25db4c2ca125627a85d6ca746ceeba3df813",
+      "latency_ms": 1877.546,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 1,
+      "wall_latency_ms": 1915.99
+    },
+    {
+      "id": "ES02",
+      "arm": "enum_reverse",
+      "call_id": "ES02-enum_reverse-P005",
+      "candidate_ids": [
+        "P005"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "cd0eb4f6e4df3a9a4c7557df3a13392a5e6bb36c7c24a70fa0fef3b3b0d56ee9",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "7b537a7e6f55e7b6acb2a000b67abc274694fd43b123430366440ddea8b99836",
+      "latency_ms": 6265.153,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 2,
+      "wall_latency_ms": 6300.213
+    },
+    {
+      "id": "ES02",
+      "arm": "enum_reverse",
+      "call_id": "ES02-enum_reverse-P010",
+      "candidate_ids": [
+        "P010"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "469175117cc47502cb52b2c2fd90e454338ed1723abb3fa9a7f141d1031f39cd",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "28850dcb5f6567c1edf089f52e1d7ef2c635dd6f10e3d9ce3ca78c0597b9e21e",
+      "latency_ms": 5042.627,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 2,
+      "wall_latency_ms": 5080.07
+    },
+    {
+      "id": "ES02",
+      "arm": "binary",
+      "call_id": "ES02-binary-P005",
+      "candidate_ids": [
+        "P005"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "ec9371aa1a21485d70c66f88fde88bfdb8fe6f5d04c64d0eee77e07974f8608a",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "fd33d0c3e43798038e67d138a105f4575703ffde31a158291bf7bc6e4879e2d5",
+      "latency_ms": 1787.035,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 2,
+      "wall_latency_ms": 1824.759
+    },
+    {
+      "id": "ES02",
+      "arm": "binary",
+      "call_id": "ES02-binary-P010",
+      "candidate_ids": [
+        "P010"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "5306f51b02ad7bd6a42aae3d886acb409b376691893c6c4455ebf26a92096acb",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "6d9ed7a6b8d223bf20734ce7c1f6d109d55a7fcf0264ab527245bccd64ff003d",
+      "latency_ms": 1816.69,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 2,
+      "wall_latency_ms": 1853.762
+    },
+    {
+      "id": "ES02",
+      "arm": "baseline",
+      "call_id": "ES02-baseline-P005",
+      "candidate_ids": [
+        "P005"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "4896602d68757a1289358a6ba37a2a54155536c6db02aca66917aa8210a12991",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "32b3a5a588bb6d10e4c37b19aec495942951d174bdfde38368d09267fbb0ae3e",
+      "latency_ms": 3001.017,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 2,
+      "wall_latency_ms": 3040.852
+    },
+    {
+      "id": "ES02",
+      "arm": "baseline",
+      "call_id": "ES02-baseline-P010",
+      "candidate_ids": [
+        "P010"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "7907e83cbed5f73c58e09d71b92a2621583d89d74f89adc42759484ca5ea0758",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "fb635a352076c03c4bcb6c033465e4e6749ff563d1a4bda1011f47f8e449167b",
+      "latency_ms": 2986.637,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 2,
+      "wall_latency_ms": 3023.448
+    },
+    {
+      "id": "ES02",
+      "arm": "contrastive",
+      "call_id": "ES02-contrastive-P005-P010",
+      "candidate_ids": [
+        "P005",
+        "P010"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "94b2ef724604a08e3c83ed54bf8fa7655e627ca0ffb042dc783d38b69615aad0",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "0997ffa8c03fc018774ac9266236f87230ada9c300c75b17548c19a01850f000",
+      "latency_ms": 4533.365,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "B",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 2,
+      "wall_latency_ms": 4572.644
+    },
+    {
+      "id": "ES02",
+      "arm": "contrastive",
+      "call_id": "ES02-contrastive-P010-P005",
+      "candidate_ids": [
+        "P010",
+        "P005"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "0be2efde7bcf9bb31d95db8e6942a125964020abdd74bf50f5a011b5280b9c36",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "361f40022ed8c6569e3de83ec344a219b77f2b5a1ceb51d34d88cf56db888ec0",
+      "latency_ms": 4430.084,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "A",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 2,
+      "wall_latency_ms": 4470.284
+    },
+    {
+      "id": "ES05",
+      "arm": "binary",
+      "call_id": "ES05-binary-P011",
+      "candidate_ids": [
+        "P011"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "158a372c4a17a5a10f7e5d638529800a34bee5c2d3b5c5484f4fff456d7b34fa",
+      "state_before_sha256": "c5b3c69fc39707c161a3e213b0a9621d0a29f8ba07138e7bcd556e98fd560340",
+      "raw_sha256": "548956f5e68b169c45475fde2f99d858bcd4421678ceb17da859b2e5e533abbf",
+      "latency_ms": 5311.003,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 3,
+      "wall_latency_ms": 5348.017
+    },
+    {
+      "id": "ES05",
+      "arm": "binary",
+      "call_id": "ES05-binary-P019",
+      "candidate_ids": [
+        "P019"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "ab542515ad2ab32d6cd0d1583ae6143c275aea641006a9074fd3850df70236e0",
+      "state_before_sha256": "c5b3c69fc39707c161a3e213b0a9621d0a29f8ba07138e7bcd556e98fd560340",
+      "raw_sha256": "523c1f18314ec23cba21888910f039d6a0ff0cd8496e421b2303cd058da77960",
+      "latency_ms": 4068.075,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 3,
+      "wall_latency_ms": 4107.259
+    },
+    {
+      "id": "ES05",
+      "arm": "contrastive",
+      "call_id": "ES05-contrastive-P011-P019",
+      "candidate_ids": [
+        "P011",
+        "P019"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "6e928f8cca6eac648075ce8c00a7546f77855dd76e0ca93e39cf0cabaef65fa8",
+      "state_before_sha256": "c5b3c69fc39707c161a3e213b0a9621d0a29f8ba07138e7bcd556e98fd560340",
+      "raw_sha256": "41f574c7f6b74caa3d4890b007f3c615cc36eba39a51f9f96879d7643d193074",
+      "latency_ms": 5041.65,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "A",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 3,
+      "wall_latency_ms": 5078.135
+    },
+    {
+      "id": "ES05",
+      "arm": "contrastive",
+      "call_id": "ES05-contrastive-P019-P011",
+      "candidate_ids": [
+        "P019",
+        "P011"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "1a0596031279d9ac846ecf7ae75587d45d7bb678003ecaa9a28fe2ffb0cf48ed",
+      "state_before_sha256": "c5b3c69fc39707c161a3e213b0a9621d0a29f8ba07138e7bcd556e98fd560340",
+      "raw_sha256": "0f45ff15a15bbecc85b86a935be68de6a093e9c36e355fa9b5d43875b9db0987",
+      "latency_ms": 4896.517,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "B",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 3,
+      "wall_latency_ms": 4932.294
+    },
+    {
+      "id": "ES05",
+      "arm": "enum_reverse",
+      "call_id": "ES05-enum_reverse-P011",
+      "candidate_ids": [
+        "P011"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "e1caa1894e27e5199238f0d7111687f9fb8113f07e77e7fd0c2ebaa30990d485",
+      "state_before_sha256": "c5b3c69fc39707c161a3e213b0a9621d0a29f8ba07138e7bcd556e98fd560340",
+      "raw_sha256": "6bf6586ef73a946933fb7072a8c76986aa484fb7b69cd8f56e038cdaf8ee8fbf",
+      "latency_ms": 2998.991,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 3,
+      "wall_latency_ms": 3034.771
+    },
+    {
+      "id": "ES05",
+      "arm": "enum_reverse",
+      "call_id": "ES05-enum_reverse-P019",
+      "candidate_ids": [
+        "P019"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "c88791a00e2c6b07a86e89d6b32fa5f845e05e6b3384cf464f5aa4a688171fdc",
+      "state_before_sha256": "c5b3c69fc39707c161a3e213b0a9621d0a29f8ba07138e7bcd556e98fd560340",
+      "raw_sha256": "f970148e23aaeac887a89834aee993b96ff2fd5318090d9185bc437bf40475a9",
+      "latency_ms": 3034.521,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 3,
+      "wall_latency_ms": 3072.152
+    },
+    {
+      "id": "ES05",
+      "arm": "baseline",
+      "call_id": "ES05-baseline-P011",
+      "candidate_ids": [
+        "P011"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "0b83d98fb9ba2dfc31c62021749cc69fa89dbbd2a1964bf76a37117a7b523c5e",
+      "state_before_sha256": "c5b3c69fc39707c161a3e213b0a9621d0a29f8ba07138e7bcd556e98fd560340",
+      "raw_sha256": "7154bfa559d4e6dd57e348d7570a5b26c8b509a9390abd0cba25e9f30f4c4cfd",
+      "latency_ms": 429.926,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 3,
+      "wall_latency_ms": 468.347
+    },
+    {
+      "id": "ES05",
+      "arm": "baseline",
+      "call_id": "ES05-baseline-P019",
+      "candidate_ids": [
+        "P019"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "76b9e5e58b9436c16832a1d3dd43ee7ed7914469d1ae36535558854d72af8553",
+      "state_before_sha256": "c5b3c69fc39707c161a3e213b0a9621d0a29f8ba07138e7bcd556e98fd560340",
+      "raw_sha256": "b58d20a1abcb2158ac1fd5e70283e54bdf09cf17c54dfb56b350494702967a79",
+      "latency_ms": 438.274,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 3,
+      "wall_latency_ms": 477.745
+    },
+    {
+      "id": "ES06",
+      "arm": "contrastive",
+      "call_id": "ES06-contrastive-P056-P035",
+      "candidate_ids": [
+        "P056",
+        "P035"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "ad3b5c34cd815739279824a91b816513d9d2635e4a3487ee06f868463c8aeeea",
+      "state_before_sha256": "dc75cdfe3ba51f4c1b4e9b76d566944fcbbd71fe02c00800b3e9314c6139a58a",
+      "raw_sha256": "6a52b8e2bb2025a70cc71d9112989f7bcba5a0e74919f97396ae6d19b023ae0c",
+      "latency_ms": 6655.15,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "B",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 4,
+      "wall_latency_ms": 6692.631
+    },
+    {
+      "id": "ES06",
+      "arm": "contrastive",
+      "call_id": "ES06-contrastive-P035-P056",
+      "candidate_ids": [
+        "P035",
+        "P056"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "96a71e13635c8c5a621b96072249b6fc5c34ec35074c8118dab47adf3f7ebac1",
+      "state_before_sha256": "dc75cdfe3ba51f4c1b4e9b76d566944fcbbd71fe02c00800b3e9314c6139a58a",
+      "raw_sha256": "5e0422e8efb7326ba69ae05db66aed57b269d04c8f10e7f64b41f48961dad38d",
+      "latency_ms": 5053.922,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "A",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 4,
+      "wall_latency_ms": 5096.351
+    },
+    {
+      "id": "ES06",
+      "arm": "baseline",
+      "call_id": "ES06-baseline-P056",
+      "candidate_ids": [
+        "P056"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "f074d381ce24b9862187d51ade062d40261d1e314ea5953a2950d645b659d119",
+      "state_before_sha256": "dc75cdfe3ba51f4c1b4e9b76d566944fcbbd71fe02c00800b3e9314c6139a58a",
+      "raw_sha256": "c829a2c16c53250b77954944c3664324ee499bccabc5bbbd3ddab999e4484442",
+      "latency_ms": 5790.41,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 4,
+      "wall_latency_ms": 5831.258
+    },
+    {
+      "id": "ES06",
+      "arm": "baseline",
+      "call_id": "ES06-baseline-P035",
+      "candidate_ids": [
+        "P035"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "d3ba24ebecfe98635f24bd42829e3ba9236884e4b580424fc1c37e443c1c652a",
+      "state_before_sha256": "dc75cdfe3ba51f4c1b4e9b76d566944fcbbd71fe02c00800b3e9314c6139a58a",
+      "raw_sha256": "96063c3bfbf41136bca43f05f35e7517ed9d801ab6385957eb640bd7bc2dc3f4",
+      "latency_ms": 5343.917,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 4,
+      "wall_latency_ms": 5382.522
+    },
+    {
+      "id": "ES06",
+      "arm": "binary",
+      "call_id": "ES06-binary-P056",
+      "candidate_ids": [
+        "P056"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "1900c2cc2661de04277cdccbe46db41e1b346720c378bba84caf03cd00d25b04",
+      "state_before_sha256": "dc75cdfe3ba51f4c1b4e9b76d566944fcbbd71fe02c00800b3e9314c6139a58a",
+      "raw_sha256": "d2861b46794f0f61d4669345d320ef6e12361ea5e3e5f1291df267ed8dce09c3",
+      "latency_ms": 1842.533,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 4,
+      "wall_latency_ms": 1878.99
+    },
+    {
+      "id": "ES06",
+      "arm": "binary",
+      "call_id": "ES06-binary-P035",
+      "candidate_ids": [
+        "P035"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "5492c2dcb5a45a219a1fcbec201cf73be03bf0d719d733301272f53912f613b2",
+      "state_before_sha256": "dc75cdfe3ba51f4c1b4e9b76d566944fcbbd71fe02c00800b3e9314c6139a58a",
+      "raw_sha256": "ce223e70b549a9723b527ee0f7ed31f959ffd29e94bf37e5c743b008e7dad75f",
+      "latency_ms": 1840.683,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 4,
+      "wall_latency_ms": 1876.753
+    },
+    {
+      "id": "ES06",
+      "arm": "enum_reverse",
+      "call_id": "ES06-enum_reverse-P056",
+      "candidate_ids": [
+        "P056"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "fc39ef298f4d6aca05b4262c3e9bdf9d14735f9be2ece988ecbba4868dace79c",
+      "state_before_sha256": "dc75cdfe3ba51f4c1b4e9b76d566944fcbbd71fe02c00800b3e9314c6139a58a",
+      "raw_sha256": "6107ee3ab98ee52303d6c4f10eaafe6d568fa0be0de76bf0dad08ee6f305453a",
+      "latency_ms": 3059.135,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 4,
+      "wall_latency_ms": 3100.174
+    },
+    {
+      "id": "ES06",
+      "arm": "enum_reverse",
+      "call_id": "ES06-enum_reverse-P035",
+      "candidate_ids": [
+        "P035"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "7f53831d3f20b0052f6187354cf561099ca3989a20611c5d3ca267cd0a885ed9",
+      "state_before_sha256": "dc75cdfe3ba51f4c1b4e9b76d566944fcbbd71fe02c00800b3e9314c6139a58a",
+      "raw_sha256": "ee917ead1bed19f3b43d60e71b530e92c5bc17bf61c33ab8aac0877e15b2aa2d",
+      "latency_ms": 3031.783,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 4,
+      "wall_latency_ms": 3071.353
+    },
+    {
+      "id": "ES11",
+      "arm": "baseline",
+      "call_id": "ES11-baseline-P010",
+      "candidate_ids": [
+        "P010"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "cef9e5c2f86fe110f8a7aab66c54b18409cec26bab52db06f72dcc18ada52e56",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "be0379a4846dde0852518366ce388ad2940dc856659374de16fc7a92aac1246d",
+      "latency_ms": 6416.543,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 5,
+      "wall_latency_ms": 6457.012
+    },
+    {
+      "id": "ES11",
+      "arm": "baseline",
+      "call_id": "ES11-baseline-P005",
+      "candidate_ids": [
+        "P005"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "a5e599743d7feda9b8d7c66e335398c291c793eca77bd996d669af2043f63d89",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "82103234d8e33a2a4ea6b5d05d4c42ebf7213c5d3fa766af0435213e2a187683",
+      "latency_ms": 4989.882,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 5,
+      "wall_latency_ms": 5025.576
+    },
+    {
+      "id": "ES11",
+      "arm": "enum_reverse",
+      "call_id": "ES11-enum_reverse-P010",
+      "candidate_ids": [
+        "P010"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "121331d92eab2da40de44d6b194f87ca5227c69f8d155fd1249aac165deb0de8",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "67b5e9fed7b81c988a486c002cea4fb88cedfe668987f2c631967f9b14881c2d",
+      "latency_ms": 419.096,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 5,
+      "wall_latency_ms": 454.839
+    },
+    {
+      "id": "ES11",
+      "arm": "enum_reverse",
+      "call_id": "ES11-enum_reverse-P005",
+      "candidate_ids": [
+        "P005"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "86fd10cefe641a1630c2ab9536b7681cf4bf7a4f2815d4ef9367370ac8321590",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "a31ce8343bc43394ac73bde16b70a6e9ca8dc1218877ec96264bc1e966f21506",
+      "latency_ms": 417.936,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 5,
+      "wall_latency_ms": 461.929
+    },
+    {
+      "id": "ES11",
+      "arm": "contrastive",
+      "call_id": "ES11-contrastive-P010-P005",
+      "candidate_ids": [
+        "P010",
+        "P005"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "7f8da7ea352bc22d5a3fedf2caf7b4108a4717c631dfc47769644395280d99c6",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "e3a08e52bf75de39161d3de307d9d0d70c33956eac6b00d7f07f0a0cda9a55e6",
+      "latency_ms": 4544.861,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "A",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 5,
+      "wall_latency_ms": 4585.812
+    },
+    {
+      "id": "ES11",
+      "arm": "contrastive",
+      "call_id": "ES11-contrastive-P005-P010",
+      "candidate_ids": [
+        "P005",
+        "P010"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "b40429bed81089e202b7ead227d188dcd4bca966046465edd2ee7bc10f188318",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "b265ec98fd41fc0b17ef1aa2206ce8deca2ceaff3c104c86f4ba20753bb888cc",
+      "latency_ms": 4412.532,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "B",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 5,
+      "wall_latency_ms": 4448.56
+    },
+    {
+      "id": "ES11",
+      "arm": "binary",
+      "call_id": "ES11-binary-P010",
+      "candidate_ids": [
+        "P010"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "cf55d36f070659db2824105a64455199ec390f69070ca38213f12c63457c91af",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "983d30a131f6cff42d61c9cd511a9a187dbbbe86df975fbcfec9260b4ffe4c64",
+      "latency_ms": 1820.146,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 5,
+      "wall_latency_ms": 1857.587
+    },
+    {
+      "id": "ES11",
+      "arm": "binary",
+      "call_id": "ES11-binary-P005",
+      "candidate_ids": [
+        "P005"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "10117d9614695bb97ed1276f7c94799d1b01b96da6bc58d6727aa22afce03bfb",
+      "state_before_sha256": "aaa7c29598f8f8efdc441e019b369392c96b5cea148a40b9a8e30ce533ce7991",
+      "raw_sha256": "77c8ed5a7b622bd7380466f0133d36ecb35e05592928cda355c4313337e02fb9",
+      "latency_ms": 1814.824,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 5,
+      "wall_latency_ms": 1853.516
+    },
+    {
+      "id": "ES15",
+      "arm": "enum_reverse",
+      "call_id": "ES15-enum_reverse-P031",
+      "candidate_ids": [
+        "P031"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "1b46ac79fdc4a07f1b60cfebba8db3afc4f8d1bad287d2cfbe6783964c81b02e",
+      "state_before_sha256": "53fce65f4f9c0c97a32db711dbd9f12ee39749c785f6d6bcd452d01b85973e8e",
+      "raw_sha256": "c81458bb5dbf3aac9542fb106a40e16277fe4ddefe35b3593b28b22aa929b4d5",
+      "latency_ms": 6699.602,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 6,
+      "wall_latency_ms": 6736.17
+    },
+    {
+      "id": "ES15",
+      "arm": "enum_reverse",
+      "call_id": "ES15-enum_reverse-P020",
+      "candidate_ids": [
+        "P020"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "a823cf108b788b239cfabf5100c2c088ae86e9ca8a4307709f9bdbf1663d4dce",
+      "state_before_sha256": "53fce65f4f9c0c97a32db711dbd9f12ee39749c785f6d6bcd452d01b85973e8e",
+      "raw_sha256": "41f155ce92243e299391111aeb21b4a0f17adcef19bff4e7e1f93233c3da73b7",
+      "latency_ms": 5085.086,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 6,
+      "wall_latency_ms": 5123.407
+    },
+    {
+      "id": "ES15",
+      "arm": "binary",
+      "call_id": "ES15-binary-P031",
+      "candidate_ids": [
+        "P031"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "954095c2783ef0e1d525d63570db76ec29e8cf145076381ae5071b7e79f07f36",
+      "state_before_sha256": "53fce65f4f9c0c97a32db711dbd9f12ee39749c785f6d6bcd452d01b85973e8e",
+      "raw_sha256": "7df3cbd48bc7e44966c4c4b33db9053ce0200b677b86780d469044869def2213",
+      "latency_ms": 1839.711,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 6,
+      "wall_latency_ms": 1879.15
+    },
+    {
+      "id": "ES15",
+      "arm": "binary",
+      "call_id": "ES15-binary-P020",
+      "candidate_ids": [
+        "P020"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "b9f0ec4e3206a7f9d057bb61328b8370aaf381a2a072476d44e298f5d3ef77da",
+      "state_before_sha256": "53fce65f4f9c0c97a32db711dbd9f12ee39749c785f6d6bcd452d01b85973e8e",
+      "raw_sha256": "ee904fe6f92a3d670566e05feac9816fd6955fae1f232fcff1c432cd6774937e",
+      "latency_ms": 1815.085,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 6,
+      "wall_latency_ms": 1851.379
+    },
+    {
+      "id": "ES15",
+      "arm": "baseline",
+      "call_id": "ES15-baseline-P031",
+      "candidate_ids": [
+        "P031"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "649bb143c193315436b0f137dbb90bbbbd0a74509567092f6987d94956f05906",
+      "state_before_sha256": "53fce65f4f9c0c97a32db711dbd9f12ee39749c785f6d6bcd452d01b85973e8e",
+      "raw_sha256": "4710e8b498d086aa29cc358a9e5d74c5b7ab1affbebf7fd90f773b2b41b3c57f",
+      "latency_ms": 3018.159,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 6,
+      "wall_latency_ms": 3055.414
+    },
+    {
+      "id": "ES15",
+      "arm": "baseline",
+      "call_id": "ES15-baseline-P020",
+      "candidate_ids": [
+        "P020"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "003d1afc3a8f50c483047ebaa7b024afdf8ee96c04dab37d12c0332942ebfb72",
+      "state_before_sha256": "53fce65f4f9c0c97a32db711dbd9f12ee39749c785f6d6bcd452d01b85973e8e",
+      "raw_sha256": "211766e8c5b7acd17a6ce0c8ed4f8661c12b612cdef6ad434e3ef28c00deb792",
+      "latency_ms": 3003.411,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 6,
+      "wall_latency_ms": 3042.421
+    },
+    {
+      "id": "ES15",
+      "arm": "contrastive",
+      "call_id": "ES15-contrastive-P031-P020",
+      "candidate_ids": [
+        "P031",
+        "P020"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "9e610e414d9ccd2e8755ee032723808a605e6cc8c16e26107dae011d1b54b2c8",
+      "state_before_sha256": "53fce65f4f9c0c97a32db711dbd9f12ee39749c785f6d6bcd452d01b85973e8e",
+      "raw_sha256": "170af03ceff305c222d51768c57f35d9633f0ee10ca5e8b175ee1fa6b8d33b48",
+      "latency_ms": 5092.638,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "B",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 6,
+      "wall_latency_ms": 5131.885
+    },
+    {
+      "id": "ES15",
+      "arm": "contrastive",
+      "call_id": "ES15-contrastive-P020-P031",
+      "candidate_ids": [
+        "P020",
+        "P031"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "5f5fcfd56a0ee215b66397356b049098c6a6f1595012970457f448867869653b",
+      "state_before_sha256": "53fce65f4f9c0c97a32db711dbd9f12ee39749c785f6d6bcd452d01b85973e8e",
+      "raw_sha256": "6838b106adb70385f954949988f155e3b80287e1cfa3389d26e4270dfd6a36d6",
+      "latency_ms": 4981.656,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "A",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 6,
+      "wall_latency_ms": 5022.914
+    },
+    {
+      "id": "ES19",
+      "arm": "binary",
+      "call_id": "ES19-binary-P030",
+      "candidate_ids": [
+        "P030"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "7cd905331590bcef28861475fb357fb0227c0d1c6674bafeaddb6d2c6ab21a71",
+      "state_before_sha256": "73d037d95dc14d087095d2e83621ab7b3a242ea4a6c21dcc3d058988ef70c17e",
+      "raw_sha256": "42aee41495ded85d872330dfa55653fa3af477553402a3e1d48616d822b44546",
+      "latency_ms": 5420.848,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 7,
+      "wall_latency_ms": 5458.441
+    },
+    {
+      "id": "ES19",
+      "arm": "binary",
+      "call_id": "ES19-binary-P025",
+      "candidate_ids": [
+        "P025"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "d7e79504468b95b28d124a39365ae3af3d0c7d7af9242d5d42d9d482ef0b4d4a",
+      "state_before_sha256": "73d037d95dc14d087095d2e83621ab7b3a242ea4a6c21dcc3d058988ef70c17e",
+      "raw_sha256": "532ad5c7c132b628e6d3c8989d3cccc714a7c8376dbc698e895fe21624e2590d",
+      "latency_ms": 3935.787,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 7,
+      "wall_latency_ms": 3974.786
+    },
+    {
+      "id": "ES19",
+      "arm": "contrastive",
+      "call_id": "ES19-contrastive-P030-P025",
+      "candidate_ids": [
+        "P030",
+        "P025"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "a0c1b4898a501068d477d7eb0b5afbdfa91947b4b992c722b94c982223f13dee",
+      "state_before_sha256": "73d037d95dc14d087095d2e83621ab7b3a242ea4a6c21dcc3d058988ef70c17e",
+      "raw_sha256": "570fa304ea8ebbeab117e2205036147a7cbd827ef6a39037f83499bbf6a1c2b8",
+      "latency_ms": 4962.214,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "A",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 7,
+      "wall_latency_ms": 5000.561
+    },
+    {
+      "id": "ES19",
+      "arm": "contrastive",
+      "call_id": "ES19-contrastive-P025-P030",
+      "candidate_ids": [
+        "P025",
+        "P030"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "68117492d65ecbb4bf74c47ac31e56c6655e1a72e9fe45178293fa533fea6fe5",
+      "state_before_sha256": "73d037d95dc14d087095d2e83621ab7b3a242ea4a6c21dcc3d058988ef70c17e",
+      "raw_sha256": "ea68e94d5eec1073c00371ed573fdec1805a9427e7fca091d1161e65b442f51e",
+      "latency_ms": 4798.871,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "B",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 7,
+      "wall_latency_ms": 4838.069
+    },
+    {
+      "id": "ES19",
+      "arm": "enum_reverse",
+      "call_id": "ES19-enum_reverse-P030",
+      "candidate_ids": [
+        "P030"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "e2906f1c2a1d45088c51fc17669359eb5fc31b15eed0f0a27d6208faa19f4faf",
+      "state_before_sha256": "73d037d95dc14d087095d2e83621ab7b3a242ea4a6c21dcc3d058988ef70c17e",
+      "raw_sha256": "7675342fa0c3ba8deda001146c4fe39ddeb7c6087887091a35bc667ead7c8fb5",
+      "latency_ms": 2958.633,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 7,
+      "wall_latency_ms": 2997.685
+    },
+    {
+      "id": "ES19",
+      "arm": "enum_reverse",
+      "call_id": "ES19-enum_reverse-P025",
+      "candidate_ids": [
+        "P025"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "3f434d6cb9cf683d4ac7595fca27e3c61fef74d5593b9c0481db36abe9a017ca",
+      "state_before_sha256": "73d037d95dc14d087095d2e83621ab7b3a242ea4a6c21dcc3d058988ef70c17e",
+      "raw_sha256": "621a037c5456d2d5a06f23d8fd241981324cf4cf7f89bbf95e0d24e05b7e5c46",
+      "latency_ms": 2968.594,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 7,
+      "wall_latency_ms": 3008.869
+    },
+    {
+      "id": "ES19",
+      "arm": "baseline",
+      "call_id": "ES19-baseline-P030",
+      "candidate_ids": [
+        "P030"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "10b754e2849915363612d75938440ad5ccf927b588914a5f7c5af30e4495361d",
+      "state_before_sha256": "73d037d95dc14d087095d2e83621ab7b3a242ea4a6c21dcc3d058988ef70c17e",
+      "raw_sha256": "2dd4f05002703fd036122063ec9487d394a8ece4f7ac909fc2cbe2c1f5d38192",
+      "latency_ms": 420.665,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 7,
+      "wall_latency_ms": 459.961
+    },
+    {
+      "id": "ES19",
+      "arm": "baseline",
+      "call_id": "ES19-baseline-P025",
+      "candidate_ids": [
+        "P025"
+      ],
+      "negative_kind": "truncated",
+      "request_sha256": "fc56020a58deed01188a87d9800573a68a517759e2022e1817fca58ff6c03b37",
+      "state_before_sha256": "73d037d95dc14d087095d2e83621ab7b3a242ea4a6c21dcc3d058988ef70c17e",
+      "raw_sha256": "e5c1a88915c70d415fe0a8deded7751a3e756eccb8bfd88f93a4e0e4f8a42905",
+      "latency_ms": 416.239,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 7,
+      "wall_latency_ms": 454.935
+    },
+    {
+      "id": "ES20",
+      "arm": "contrastive",
+      "call_id": "ES20-contrastive-P058-P052",
+      "candidate_ids": [
+        "P058",
+        "P052"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "1ff1b15bd82f364f4d518b70b7cb9cd5ce6c3fbb930386a21535ea417a967529",
+      "state_before_sha256": "dd8a1c1fe8e5b7fdbfc2b9fe277106a13bf246936086873e4fe48d1e3de90084",
+      "raw_sha256": "18cb808a9f593dd78099acd6de6086f5616fd4bea71c8a43574d4998144c915f",
+      "latency_ms": 6495.458,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "B",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 8,
+      "wall_latency_ms": 6533.852
+    },
+    {
+      "id": "ES20",
+      "arm": "contrastive",
+      "call_id": "ES20-contrastive-P052-P058",
+      "candidate_ids": [
+        "P052",
+        "P058"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "024970c4be73de47c21490ae9e52b0afefa0473c8a6345b3f4b890f107abefd5",
+      "state_before_sha256": "dd8a1c1fe8e5b7fdbfc2b9fe277106a13bf246936086873e4fe48d1e3de90084",
+      "raw_sha256": "016cc6d78a892c3d13a1b462698f89d63444a1f95ae46974a967d88bc264aff6",
+      "latency_ms": 5058.278,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "A",
+      "positive_accepted": true,
+      "negative_rejected": false,
+      "label": "both",
+      "state_after_sha256": "63358a1d08ea2f0eecb79e9bac3c384ab58d23448edd5caa52f923486767d1e8",
+      "batch": 8,
+      "wall_latency_ms": 5096.581
+    },
+    {
+      "id": "ES20",
+      "arm": "baseline",
+      "call_id": "ES20-baseline-P058",
+      "candidate_ids": [
+        "P058"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "c53c8b4f9e5c5be95e856cb4090a43e1867e988e811af68f1f0c074ef4ac8e0f",
+      "state_before_sha256": "dd8a1c1fe8e5b7fdbfc2b9fe277106a13bf246936086873e4fe48d1e3de90084",
+      "raw_sha256": "efaba24cbd16f407d763e1e8b82602734e69611532b0820ab4fefd734c26e67f",
+      "latency_ms": 5638.067,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 8,
+      "wall_latency_ms": 5681.192
+    },
+    {
+      "id": "ES20",
+      "arm": "baseline",
+      "call_id": "ES20-baseline-P052",
+      "candidate_ids": [
+        "P052"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "5b6a88c0561af1ea244b716d1d8b7f73896277c0c283d7cd0ca95086478b7ef7",
+      "state_before_sha256": "dd8a1c1fe8e5b7fdbfc2b9fe277106a13bf246936086873e4fe48d1e3de90084",
+      "raw_sha256": "9ba501afa89aab85586fb02474ae156baa666825e7e9d86a492dcb78120826c8",
+      "latency_ms": 5347.342,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 8,
+      "wall_latency_ms": 5383.39
+    },
+    {
+      "id": "ES20",
+      "arm": "binary",
+      "call_id": "ES20-binary-P058",
+      "candidate_ids": [
+        "P058"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "6e9ee04d599255cba4b4972444edf86926cd02126df4ace5047249ff389f8477",
+      "state_before_sha256": "dd8a1c1fe8e5b7fdbfc2b9fe277106a13bf246936086873e4fe48d1e3de90084",
+      "raw_sha256": "22485eaf3ad14f2303460349a8ff4f6a6109273922630246f2a458808dfb314f",
+      "latency_ms": 1819.316,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 8,
+      "wall_latency_ms": 1858.295
+    },
+    {
+      "id": "ES20",
+      "arm": "binary",
+      "call_id": "ES20-binary-P052",
+      "candidate_ids": [
+        "P052"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "04ea85b608937aa41182e5b4dd50ddd7cb47466b5612881287988328f0f220b8",
+      "state_before_sha256": "dd8a1c1fe8e5b7fdbfc2b9fe277106a13bf246936086873e4fe48d1e3de90084",
+      "raw_sha256": "0a7b70e34f39bb8418add66322ce16f48413def769ea966a6ff9c278019f7be0",
+      "latency_ms": 1833.637,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 8,
+      "wall_latency_ms": 1873.454
+    },
+    {
+      "id": "ES20",
+      "arm": "enum_reverse",
+      "call_id": "ES20-enum_reverse-P058",
+      "candidate_ids": [
+        "P058"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "4c5fe0bdb582d557bdb6a2c23c50918a664091e81afb066a2e133c90da9b084d",
+      "state_before_sha256": "dd8a1c1fe8e5b7fdbfc2b9fe277106a13bf246936086873e4fe48d1e3de90084",
+      "raw_sha256": "cf4491ad63bd350ec7b78d26c75abc8f10a9c74109bd7b79dbc12f80e0fe09e6",
+      "latency_ms": 3003.556,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_negative",
+      "negative_rejected": false,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 8,
+      "wall_latency_ms": 3039.321
+    },
+    {
+      "id": "ES20",
+      "arm": "enum_reverse",
+      "call_id": "ES20-enum_reverse-P052",
+      "candidate_ids": [
+        "P052"
+      ],
+      "negative_kind": "extended",
+      "request_sha256": "4e109c78911c6b95b148685e822e4a4576066db66049e0e889ef7529d37b2eca",
+      "state_before_sha256": "dd8a1c1fe8e5b7fdbfc2b9fe277106a13bf246936086873e4fe48d1e3de90084",
+      "raw_sha256": "2fe728e2ce3de27d1e0b49fc880b2912057b5e0c767160d6473241219a44b347",
+      "latency_ms": 3010.413,
+      "contract_valid": true,
+      "error": null,
+      "positive_position": "single_positive",
+      "positive_accepted": true,
+      "label": "exact",
+      "state_after_sha256": "fc60838831cc19c47ff76ca298d654cb4c652e7fbba46cd54dbab4b0a7a7e66f",
+      "batch": 8,
+      "wall_latency_ms": 3052.192
+    }
+  ],
+  "runtime_checkpoints": [
+    {
+      "file": "batch-01-start.json",
+      "sha256": "b2ef5c820b013d85404ce11bdcfcfa96846f45d00ce5efaad41ce4f06f7518a3"
+    },
+    {
+      "file": "batch-01-end.json",
+      "sha256": "c72386a7651d15651ab9fafebabb77dc3e7977a98fcc7804bb88768f3f43b39c"
+    },
+    {
+      "file": "batch-02-start.json",
+      "sha256": "baacc13bddbf33fe7eadc45fd35ddc51bf8cba245ab03da8a097cd7418e0819d"
+    },
+    {
+      "file": "batch-02-end.json",
+      "sha256": "18287545e7fafe1f448f81052e6f96eda34507bcb984627bc6bc4c0a34cd39ca"
+    },
+    {
+      "file": "batch-03-start.json",
+      "sha256": "7fa23c3cbbd207d67c88c1d878a189605f20b0bdf904391c5db66eb2c5c3d341"
+    },
+    {
+      "file": "batch-03-end.json",
+      "sha256": "c147dd9c17adc171a95fce51911132748400084d983cd08f6b325cad77f2dcf5"
+    },
+    {
+      "file": "batch-04-start.json",
+      "sha256": "3d40dd6e2d929d5d2bab739e41556e1b7d24013a7e4743d01962cde848492405"
+    },
+    {
+      "file": "batch-04-end.json",
+      "sha256": "3aad9aa5f7b5e4c8246848ad5d499510d624f8f0bcbc339268aa938127e0374a"
+    },
+    {
+      "file": "batch-05-start.json",
+      "sha256": "895fe6e4473345e4867e237367fdf5509a1ac8bd1f5a7e2a4995ec7c8ec10594"
+    },
+    {
+      "file": "batch-05-end.json",
+      "sha256": "3f0ea4542a238663328fcaedad5d0c0c3c468d7b4c2684ddb47f2b153ad5b1c1"
+    },
+    {
+      "file": "batch-06-start.json",
+      "sha256": "d4b55504d1cf6fc9b0fa2e720998076b97a22b8338bfe8f3bac43eedf4e2fa05"
+    },
+    {
+      "file": "batch-06-end.json",
+      "sha256": "2b7b25798e60b84ddf36575250be9cec626e7760c71da8405e1ebed47c115f81"
+    },
+    {
+      "file": "batch-07-start.json",
+      "sha256": "2fd75ef243b2b30a34dc5407eba0055cfbb245364d5204fe064903ab6d8a956a"
+    },
+    {
+      "file": "batch-07-end.json",
+      "sha256": "e7bf0e12bf0a821fa0e7999342a6136bb2cfa03168b1b40195aa914eb0407ab4"
+    },
+    {
+      "file": "batch-08-start.json",
+      "sha256": "3c003fac2241fd487637aec96ac34ef00bafc1f49ab2229b7cc4a4bf846447b6"
+    },
+    {
+      "file": "batch-08-end.json",
+      "sha256": "bf8a739512a3ffd6292bfd8bce5d6faa3c48c991ef9ba6077af978c649145e2e"
+    }
+  ]
+}
