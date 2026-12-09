@@ -42,6 +42,7 @@ Top3 포함 5/18은 진단 지표이며 발생 상태·서비스 정확도는 �
 [한국어 Cross-Encoder 비교](../../docs/portfolio/nlu_safety_cross_encoder_development_result.md)는 KURE에서 독립 16/16 출력 유효, 정확도 50%, 정밀도 50%, 재현율 100%, 음성 배제 0%, 순위 2/8을 확인했다. CPU 로컬 지연과 #167 HTTP 지연 분리, 서비스 미적용.
 [전용 구간 학습 준비도](../../docs/portfolio/nlu_safety_span_training_readiness.md)는 ES 원시 후보 689개/정답 22개/동일 끝 대조 기회 173개 및 고정 범위 242/16/136을 재산출하고, 추가 재검수 원문 244개를 학습 라벨과 분리했다. 학습·새 테스트 호출 없음.
 [구간 학습 검수 채택 및 개발 분할](../../docs/portfolio/nlu_safety_span_training_adoption_split.md): 기존 초안 244개, 250 exact·474 not_exact·1 보류로 채택 원장 고정, 정규화 중복 0·유사 링크 116·할당 블록 9, 그룹 비교차 195/49 분할. 전체 사건 목록 미확정, 신규 모델 호출·학습·독립 test 없음.
+[사건 목록 추가 검수와 의미 계열 감사 v2](../../docs/portfolio/nlu_safety_span_inventory_adoption_v2.md): 사용자 채택 54개, 양성 279·음성 473·보류 1·격리 1, 새 양성 가시 후보 29/29. 의미 대비 계열 추가 그룹화로 182/62 발화, 3/1 할당 블록의 개발 분할을 기록했다. 학습 준비도·독립성 미입증, 실제 모델 학습·서비스 변경 없음.
 
 ## 평가 범위
 
