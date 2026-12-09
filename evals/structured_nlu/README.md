@@ -38,6 +38,7 @@ Top3 포함 5/18은 진단 지표이며 발생 상태·서비스 정확도는 �
 [구문 후보 순위화와 반복 요청 비교](../../docs/portfolio/nlu_safety_span_syntax_rank_development_result.md)는 고정 끝 후보 242개·정답 16/22를 보존한다. 기존·반복·순위·반복 정확 1/22·1/22·2/22·1/22, 동일 요청 반복 선택 변동 1/26 및 2/26; 실제 순위 변경 사례 정확 0/7 유지. 서비스 미적용.
 [후보별 의미 적합성 판별 비교](../../docs/portfolio/nlu_safety_span_pointwise_development_result.md)는 20회 직접 선택 및 242회 개별 판별에서 모든 후보 exact, 비정답 226개 모두 통과, 26개 묶음 동률로 보류했다. 정확 1/22→0/22 및 누락 21/22→22/22. 서비스 미적용.
 [후보 분류 붕괴 원인 진단](../../docs/portfolio/nlu_safety_pointwise_collapse_development_result.md)은 고정 대조쌍 8개·64회 비교로 enum 역순/이진에서도 exact만, 두 후보 대조에서도 both만 출력됨을 확인했다. 모든 조건 균형 정확도 50%, 원인 미확정.
+[추론 환경 및 교차 모델 비교](../../docs/portfolio/nlu_safety_inference_runtime_development_result.md)는 같은 16개 후보·64 생성 요청에서 Kanana 50%/0%, Qwen 56.25%/43.75%를 측정했다. 형식 오류 13건, 템플릿 32/32 반영, 토큰 API 64/64 및 별도 분석 51/51 유효 라벨 정렬을 확인했다. 서비스 미적용.
 
 ## 평가 범위
 

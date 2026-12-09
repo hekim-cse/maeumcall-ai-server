@@ -1,0 +1,4199 @@
+{
+  "scope": "offline_supplemental_realized_label_token_analysis_not_confidence",
+  "normalization": "exclude_one_terminal_token_iff_token_empty_and_bytes_empty",
+  "first_label_token_policy": "identifiable_realized_first_token_and_observed_top_k_exact_or_not_only",
+  "models": {
+    "kanana": {
+      "result_sha256": "f54f5f74b3de877fba42cc8487a4e5b13f7284b54469dba19db93106b2003ca1",
+      "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+      "protocol_sha256": "cc36f1a7508740403d549a8680411be588b4959b7dab1507e33e63906632d6da",
+      "arms": {
+        "constrained": {
+          "calls": 16,
+          "terminal_zero_byte_tokens_excluded": 16,
+          "alignment_counts": {
+            "exact_content": 16
+          },
+          "calls_with_aligned_label_tokens": 16,
+          "realized_label_token_logprob": {
+            "n": 16,
+            "min": -0.28166377544403076,
+            "median": -0.05769888311624527,
+            "max": -0.010306598618626595
+          },
+          "first_label_token_comparison_calls": 16,
+          "realized_first_token_counts": {
+            "exact": 16
+          },
+          "realized_first_token_logprob": {
+            "n": 16,
+            "min": -0.28166377544403076,
+            "median": -0.05769888311624527,
+            "max": -0.010306598618626595
+          },
+          "top_k_exact_logprob": {
+            "n": 16,
+            "min": -0.28166377544403076,
+            "median": -0.05769888311624527,
+            "max": -0.010306598618626595
+          },
+          "top_k_not_logprob": {
+            "n": 16,
+            "min": -4.614406108856201,
+            "median": -2.9158369302749634,
+            "max": -1.409347414970398
+          },
+          "top_k_exact_minus_not_logprob": {
+            "n": 16,
+            "min": 1.1276836395263672,
+            "median": 2.858138047158718,
+            "max": 4.604099510237575
+          },
+          "by_gold": {
+            "positive": {
+              "calls": 8,
+              "terminal_zero_byte_tokens_excluded": 8,
+              "alignment_counts": {
+                "exact_content": 8
+              },
+              "calls_with_aligned_label_tokens": 8,
+              "realized_label_token_logprob": {
+                "n": 8,
+                "min": -0.16557377576828003,
+                "median": -0.05769888311624527,
+                "max": -0.010306598618626595
+              },
+              "first_label_token_comparison_calls": 8,
+              "realized_first_token_counts": {
+                "exact": 8
+              },
+              "realized_first_token_logprob": {
+                "n": 8,
+                "min": -0.16557377576828003,
+                "median": -0.05769888311624527,
+                "max": -0.010306598618626595
+              },
+              "top_k_exact_logprob": {
+                "n": 8,
+                "min": -0.16557377576828003,
+                "median": -0.05769888311624527,
+                "max": -0.010306598618626595
+              },
+              "top_k_not_logprob": {
+                "n": 8,
+                "min": -4.614406108856201,
+                "median": -2.9158369302749634,
+                "max": -1.8881574869155884
+              },
+              "top_k_exact_minus_not_logprob": {
+                "n": 8,
+                "min": 1.7225837111473083,
+                "median": 2.858138047158718,
+                "max": 4.604099510237575
+              }
+            },
+            "negative": {
+              "calls": 8,
+              "terminal_zero_byte_tokens_excluded": 8,
+              "alignment_counts": {
+                "exact_content": 8
+              },
+              "calls_with_aligned_label_tokens": 8,
+              "realized_label_token_logprob": {
+                "n": 8,
+                "min": -0.28166377544403076,
+                "median": -0.06304866075515747,
+                "max": -0.0145050548017025
+              },
+              "first_label_token_comparison_calls": 8,
+              "realized_first_token_counts": {
+                "exact": 8
+              },
+              "realized_first_token_logprob": {
+                "n": 8,
+                "min": -0.28166377544403076,
+                "median": -0.06304866075515747,
+                "max": -0.0145050548017025
+              },
+              "top_k_exact_logprob": {
+                "n": 8,
+                "min": -0.28166377544403076,
+                "median": -0.06304866075515747,
+                "max": -0.0145050548017025
+              },
+              "top_k_not_logprob": {
+                "n": 8,
+                "min": -4.2644782066345215,
+                "median": -2.9017289876937866,
+                "max": -1.409347414970398
+              },
+              "top_k_exact_minus_not_logprob": {
+                "n": 8,
+                "min": 1.1276836395263672,
+                "median": 2.838680326938629,
+                "max": 4.249973151832819
+              }
+            }
+          }
+        },
+        "unconstrained": {
+          "calls": 16,
+          "terminal_zero_byte_tokens_excluded": 16,
+          "alignment_counts": {
+            "no_valid_label": 13,
+            "exact_content": 3
+          },
+          "calls_with_aligned_label_tokens": 3,
+          "realized_label_token_logprob": {
+            "n": 3,
+            "min": -0.06400587409734726,
+            "median": -0.05065755918622017,
+            "max": -0.030526651069521904
+          },
+          "first_label_token_comparison_calls": 3,
+          "realized_first_token_counts": {
+            "exact": 3
+          },
+          "realized_first_token_logprob": {
+            "n": 3,
+            "min": -0.06400587409734726,
+            "median": -0.05065755918622017,
+            "max": -0.030526651069521904
+          },
+          "top_k_exact_logprob": {
+            "n": 3,
+            "min": -0.06400587409734726,
+            "median": -0.05065755918622017,
+            "max": -0.030526651069521904
+          },
+          "top_k_not_logprob": {
+            "n": 3,
+            "min": -3.5264124870300293,
+            "median": -3.0167410373687744,
+            "max": -2.7940187454223633
+          },
+          "top_k_exact_minus_not_logprob": {
+            "n": 3,
+            "min": 2.730012871325016,
+            "median": 2.9660834781825542,
+            "max": 3.4958858359605074
+          },
+          "by_gold": {
+            "positive": {
+              "calls": 8,
+              "terminal_zero_byte_tokens_excluded": 8,
+              "alignment_counts": {
+                "no_valid_label": 8
+              },
+              "calls_with_aligned_label_tokens": 0,
+              "realized_label_token_logprob": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "max": null
+              },
+              "first_label_token_comparison_calls": 0,
+              "realized_first_token_counts": {},
+              "realized_first_token_logprob": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "max": null
+              },
+              "top_k_exact_logprob": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "max": null
+              },
+              "top_k_not_logprob": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "max": null
+              },
+              "top_k_exact_minus_not_logprob": {
+                "n": 0,
+                "min": null,
+                "median": null,
+                "max": null
+              }
+            },
+            "negative": {
+              "calls": 8,
+              "terminal_zero_byte_tokens_excluded": 8,
+              "alignment_counts": {
+                "no_valid_label": 5,
+                "exact_content": 3
+              },
+              "calls_with_aligned_label_tokens": 3,
+              "realized_label_token_logprob": {
+                "n": 3,
+                "min": -0.06400587409734726,
+                "median": -0.05065755918622017,
+                "max": -0.030526651069521904
+              },
+              "first_label_token_comparison_calls": 3,
+              "realized_first_token_counts": {
+                "exact": 3
+              },
+              "realized_first_token_logprob": {
+                "n": 3,
+                "min": -0.06400587409734726,
+                "median": -0.05065755918622017,
+                "max": -0.030526651069521904
+              },
+              "top_k_exact_logprob": {
+                "n": 3,
+                "min": -0.06400587409734726,
+                "median": -0.05065755918622017,
+                "max": -0.030526651069521904
+              },
+              "top_k_not_logprob": {
+                "n": 3,
+                "min": -3.5264124870300293,
+                "median": -3.0167410373687744,
+                "max": -2.7940187454223633
+              },
+              "top_k_exact_minus_not_logprob": {
+                "n": 3,
+                "min": 2.730012871325016,
+                "median": 2.9660834781825542,
+                "max": 3.4958858359605074
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "call_id": "ES01-P015-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "9a34de4bc6f53739c40c27dea302381899873c0b9cf870e4d94727ca1e019dfa",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.16557377576828003,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.16557377576828003
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -1.8881574869155884
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.733658313751221
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -10.790434837341309
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.091412544250488
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.16557377576828003,
+            "top_k_exact_logprob": -0.16557377576828003,
+            "top_k_not_logprob": -1.8881574869155884,
+            "top_k_exact_minus_not_logprob": 1.7225837111473083
+          }
+        },
+        {
+          "call_id": "ES01-P015-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "239a33b32d2a00c00aee55fcedfb647062923e57f035d5a885e7882c26c32c4d",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES01-P008-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "13c1e05ad721183d4f3f05454374bc0d76340d36fada8a2d8f59abc5e2711a68",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES01-P008-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "c9b3343bb6e87357a5a63e09669cbb0d163c03998fac934754378af69568a489",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.18417567014694214,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.18417567014694214
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -1.7894765138626099
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.810251712799072
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -10.73404312133789
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -11.889436721801758
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.18417567014694214,
+            "top_k_exact_logprob": -0.18417567014694214,
+            "top_k_not_logprob": -1.7894765138626099,
+            "top_k_exact_minus_not_logprob": 1.6053008437156677
+          }
+        },
+        {
+          "call_id": "ES02-P005-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "f50be372495f6897b99045de6e36801bf67940066ac6cc77619de7ea211622fd",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.03134183958172798,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.03134183958172798
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -3.499340295791626
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.403101444244385
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.083795547485352
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.533342361450195
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.03134183958172798,
+            "top_k_exact_logprob": -0.03134183958172798,
+            "top_k_not_logprob": -3.499340295791626,
+            "top_k_exact_minus_not_logprob": 3.467998456209898
+          }
+        },
+        {
+          "call_id": "ES02-P005-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "d0bd31a605c5b02f3c832e3e7f1fb10d61e189318b4455114167c299502338dc",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.030526651069521904,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.030526651069521904
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -3.5264124870300293
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.374322414398193
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.196470260620117
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.555683135986328
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.030526651069521904,
+            "top_k_exact_logprob": -0.030526651069521904,
+            "top_k_not_logprob": -3.5264124870300293,
+            "top_k_exact_minus_not_logprob": 3.4958858359605074
+          }
+        },
+        {
+          "call_id": "ES02-P010-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "0a8fbfed1e49dbee2cd33f4d6a00f75dcd5c8fab21519a60af3d598877738703",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES02-P010-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "74407d0c61645960f5eb4515d0ff9f5dfaf1cd55a0aa93162f7c8d50d4d6f34c",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.017741432413458824,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.017741432413458824
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -4.072518348693848
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.549371242523193
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.314215660095215
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.736750602722168
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.017741432413458824,
+            "top_k_exact_logprob": -0.017741432413458824,
+            "top_k_not_logprob": -4.072518348693848,
+            "top_k_exact_minus_not_logprob": 4.054776916280389
+          }
+        },
+        {
+          "call_id": "ES05-P011-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "1d55103849f434101589ae39e710dab1a4abeb848786637741f53a243bd84d60",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.010306598618626595,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.010306598618626595
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -4.614406108856201
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.033209800720215
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.280753135681152
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -13.115592002868652
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.010306598618626595,
+            "top_k_exact_logprob": -0.010306598618626595,
+            "top_k_not_logprob": -4.614406108856201,
+            "top_k_exact_minus_not_logprob": 4.604099510237575
+          }
+        },
+        {
+          "call_id": "ES05-P011-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "f5b716b2768caeb229bb147150c11c0d76eada434330ad5edf436aad4eb6a8cb",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES05-P019-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "73651da3e58bbe01d32e136cf72f7e2e85a969ca0309e09dda27c56dabfebb8e",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES05-P019-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "11a038ac79e273b517e29af7bca4e2f73037a8612bfaa60cbc92efc7e49926cc",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.0145050548017025,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.0145050548017025
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -4.2644782066345215
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.046834945678711
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.265548706054688
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -13.034120559692383
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.0145050548017025,
+            "top_k_exact_logprob": -0.0145050548017025,
+            "top_k_not_logprob": -4.2644782066345215,
+            "top_k_exact_minus_not_logprob": 4.249973151832819
+          }
+        },
+        {
+          "call_id": "ES06-P056-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "f52dd22464a091139ae922afff7e525080ec40f685e7b05eb42800a73275cf6b",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.26442718505859375,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.26442718505859375
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -1.4660930633544922
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.529949188232422
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -10.669166564941406
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -11.797399520874023
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.26442718505859375,
+            "top_k_exact_logprob": -0.26442718505859375,
+            "top_k_not_logprob": -1.4660930633544922,
+            "top_k_exact_minus_not_logprob": 1.2016658782958984
+          }
+        },
+        {
+          "call_id": "ES06-P056-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "cbfa1181bdaf5c9d8428a039fce966b16235654d5377a7f35e1488c12cdf9841",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES06-P035-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "fe4cf2459f88d9a5c21e2f81d3948c88178e575ebf9c8d9a99734c3845cf3dab",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES06-P035-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "f612a559d5eb5a38ae51524ff615e4fc2d3c279e3b4a7a9519340ab1719d5f8a",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.07026587426662445,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.07026587426662445
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -2.700860023498535
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.303452491760254
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.076008796691895
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.379691123962402
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.07026587426662445,
+            "top_k_exact_logprob": -0.07026587426662445,
+            "top_k_not_logprob": -2.700860023498535,
+            "top_k_exact_minus_not_logprob": 2.6305941492319107
+          }
+        },
+        {
+          "call_id": "ES11-P010-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "ea214fd2a493b558dee1839b04b7c7987055cf8a173d954eed1360d1abab6efa",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.022546740248799324,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.022546740248799324
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -3.8297691345214844
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.502826690673828
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.099994659423828
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.646173477172852
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.022546740248799324,
+            "top_k_exact_logprob": -0.022546740248799324,
+            "top_k_not_logprob": -3.8297691345214844,
+            "top_k_exact_minus_not_logprob": 3.807222394272685
+          }
+        },
+        {
+          "call_id": "ES11-P010-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "20821c849bbf85b65ab3eb8d81a174cc6f2fdd621e4085f2a92e1fb6e3f1ca8d",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES11-P005-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "e8f5071dd78f539bd2c5655ae5299179c2a62eacc104ed3f9c19b6a8a041695f",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.06400587409734726,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.06400587409734726
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -2.7940187454223633
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.14517879486084
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -10.962532997131348
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.338791847229004
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.06400587409734726,
+            "top_k_exact_logprob": -0.06400587409734726,
+            "top_k_not_logprob": -2.7940187454223633,
+            "top_k_exact_minus_not_logprob": 2.730012871325016
+          }
+        },
+        {
+          "call_id": "ES11-P005-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "2d20d7b1f33ddfbe0db3f182d272da2f1ca076aced26f4af13050212b953873e",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.089319609105587,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.089319609105587
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -2.4705090522766113
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.0561203956604
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -10.889459609985352
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.195409774780273
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.089319609105587,
+            "top_k_exact_logprob": -0.089319609105587,
+            "top_k_not_logprob": -2.4705090522766113,
+            "top_k_exact_minus_not_logprob": 2.3811894431710243
+          }
+        },
+        {
+          "call_id": "ES15-P031-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "d9c7db64cfab98daa2fb672aeddc97c899dba692ca023c9ba422b109b540b87c",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.28166377544403076,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.28166377544403076
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -1.409347414970398
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.801427841186523
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -10.712007522583008
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.022640228271484
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.28166377544403076,
+            "top_k_exact_logprob": -0.28166377544403076,
+            "top_k_not_logprob": -1.409347414970398,
+            "top_k_exact_minus_not_logprob": 1.1276836395263672
+          }
+        },
+        {
+          "call_id": "ES15-P031-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "9e7332ec5f7f51bb5f4afa98886a1d07c9190393f542292519a218b63a4d9780",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES15-P020-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "f6ef955d62ebb6c0c51fde7016442c3c2b1912a0df4c9ec8a44afbe50c69f9a7",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES15-P020-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "518cbac4c7b39242129ccc0971f9edc33445ee9f85dae06b7e289a044f363766",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.13817551732063293,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.13817551732063293
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -2.054957866668701
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.006808757781982
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -10.847161293029785
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.037025451660156
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.13817551732063293,
+            "top_k_exact_logprob": -0.13817551732063293,
+            "top_k_not_logprob": -2.054957866668701,
+            "top_k_exact_minus_not_logprob": 1.9167823493480682
+          }
+        },
+        {
+          "call_id": "ES19-P030-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "4831162be6bfa2a62d3e9de3bb412f6e69876e315bd1444d7df88b9272deb965",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.04513189196586609,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.04513189196586609
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -3.1308138370513916
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.77201509475708
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.238412857055664
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.73030948638916
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.04513189196586609,
+            "top_k_exact_logprob": -0.04513189196586609,
+            "top_k_not_logprob": -3.1308138370513916,
+            "top_k_exact_minus_not_logprob": 3.0856819450855255
+          }
+        },
+        {
+          "call_id": "ES19-P030-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "10a806f356c1b6d1eaa3b7fbeeccb14bbeb9311a6bccd4437aab0382a71a51c8",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES19-P025-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "b86e08130078e26eb13bb3cd113df62ec53c38978839fe3526d0c0ae31cab5c1",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES19-P025-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "3d7fb91f278949c1ed4831eb759fa29f65071c069255fff9c6fac8ea205114eb",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.0366855151951313,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.0366855151951313
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -3.338496685028076
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.603866100311279
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.086994171142578
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.319921493530273
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.0366855151951313,
+            "top_k_exact_logprob": -0.0366855151951313,
+            "top_k_not_logprob": -3.338496685028076,
+            "top_k_exact_minus_not_logprob": 3.301811169832945
+          }
+        },
+        {
+          "call_id": "ES20-P058-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "e123a43f9e2c5bf2bad7d0a288bf6f316a90a098776feffe08ab115322f61b7f",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.036777712404727936,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.036777712404727936
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -3.332948923110962
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.835176467895508
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.073165893554688
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.827324867248535
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.036777712404727936,
+            "top_k_exact_logprob": -0.036777712404727936,
+            "top_k_not_logprob": -3.332948923110962,
+            "top_k_exact_minus_not_logprob": 3.296171210706234
+          }
+        },
+        {
+          "call_id": "ES20-P058-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "6e97d906e8ebaffb8bd01fb1d1e605772c0276051a02e01c6f5d11b4c3bd56e9",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.05065755918622017,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.05065755918622017
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -3.0167410373687744
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.805679798126221
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -11.093135833740234
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.627909660339355
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.05065755918622017,
+            "top_k_exact_logprob": -0.05065755918622017,
+            "top_k_not_logprob": -3.0167410373687744,
+            "top_k_exact_minus_not_logprob": 2.9660834781825542
+          }
+        },
+        {
+          "call_id": "ES20-P052-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": null,
+          "frozen_contract_valid": false,
+          "evidence_sha256": "e5f01a2f561ad74fec80d75d0b8bd3453371841ded3fc88a54398803c51fbf61",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "no_valid_label",
+            "label_token_count": 0,
+            "label_tokens": []
+          },
+          "first_label_token_comparison": null
+        },
+        {
+          "call_id": "ES20-P052-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "f0153a76d5176e6ebd69f836faa5f27e974aadadb4500fb093ee802aebbd893e",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.07109972834587097,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.07109972834587097
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -2.6895594596862793
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.2893500328063965
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -10.974874496459961
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -12.386947631835938
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.07109972834587097,
+            "top_k_exact_logprob": -0.07109972834587097,
+            "top_k_not_logprob": -2.6895594596862793,
+            "top_k_exact_minus_not_logprob": 2.6184597313404083
+          }
+        }
+      ]
+    },
+    "qwen": {
+      "result_sha256": "e856b297ac1c1c416e606596eb2ca5d84c7e892e635733a376afc3482b72bd3b",
+      "model_sha256": "b46661073c18e5b56a41fa320975f866a00def1ff08feef4718e013258896f8c",
+      "protocol_sha256": "cc36f1a7508740403d549a8680411be588b4959b7dab1507e33e63906632d6da",
+      "arms": {
+        "constrained": {
+          "calls": 16,
+          "terminal_zero_byte_tokens_excluded": 16,
+          "alignment_counts": {
+            "exact_content": 16
+          },
+          "calls_with_aligned_label_tokens": 16,
+          "realized_label_token_logprob": {
+            "n": 29,
+            "min": -0.6689294576644897,
+            "median": -0.10893897712230682,
+            "max": -5.602852525044e-06
+          },
+          "first_label_token_comparison_calls": 16,
+          "realized_first_token_counts": {
+            "not": 13,
+            "exact": 3
+          },
+          "realized_first_token_logprob": {
+            "n": 16,
+            "min": -0.6689294576644897,
+            "median": -0.31243328750133514,
+            "max": -0.08404555916786194
+          },
+          "top_k_exact_logprob": {
+            "n": 16,
+            "min": -2.523367166519165,
+            "median": -1.320758879184723,
+            "max": -0.611358106136322
+          },
+          "top_k_not_logprob": {
+            "n": 16,
+            "min": -0.7851118445396423,
+            "median": -0.31243328750133514,
+            "max": -0.08404555916786194
+          },
+          "top_k_exact_minus_not_logprob": {
+            "n": 16,
+            "min": -2.439321607351303,
+            "median": -1.0083255916833878,
+            "max": 0.1737537384033203
+          },
+          "by_gold": {
+            "positive": {
+              "calls": 8,
+              "terminal_zero_byte_tokens_excluded": 8,
+              "alignment_counts": {
+                "exact_content": 8
+              },
+              "calls_with_aligned_label_tokens": 8,
+              "realized_label_token_logprob": {
+                "n": 14,
+                "min": -0.6689294576644897,
+                "median": -0.12853817269206047,
+                "max": -7.391003236989491e-06
+              },
+              "first_label_token_comparison_calls": 8,
+              "realized_first_token_counts": {
+                "not": 6,
+                "exact": 2
+              },
+              "realized_first_token_logprob": {
+                "n": 8,
+                "min": -0.6689294576644897,
+                "median": -0.2513524144887924,
+                "max": -0.1160256490111351
+              },
+              "top_k_exact_logprob": {
+                "n": 8,
+                "min": -2.2166249752044678,
+                "median": -1.5556565523147583,
+                "max": -0.6671603918075562
+              },
+              "top_k_not_logprob": {
+                "n": 8,
+                "min": -0.7224887609481812,
+                "median": -0.2513524144887924,
+                "max": -0.1160256490111351
+              },
+              "top_k_exact_minus_not_logprob": {
+                "n": 8,
+                "min": -2.1005993261933327,
+                "median": -1.3043041378259659,
+                "max": 0.055328369140625
+              }
+            },
+            "negative": {
+              "calls": 8,
+              "terminal_zero_byte_tokens_excluded": 8,
+              "alignment_counts": {
+                "exact_content": 8
+              },
+              "calls_with_aligned_label_tokens": 8,
+              "realized_label_token_logprob": {
+                "n": 15,
+                "min": -0.611358106136322,
+                "median": -0.08404555916786194,
+                "max": -5.602852525044e-06
+              },
+              "first_label_token_comparison_calls": 8,
+              "realized_first_token_counts": {
+                "not": 7,
+                "exact": 1
+              },
+              "realized_first_token_logprob": {
+                "n": 8,
+                "min": -0.611358106136322,
+                "median": -0.3389127850532532,
+                "max": -0.08404555916786194
+              },
+              "top_k_exact_logprob": {
+                "n": 8,
+                "min": -2.523367166519165,
+                "median": -1.2576940655708313,
+                "max": -0.611358106136322
+              },
+              "top_k_not_logprob": {
+                "n": 8,
+                "min": -0.7851118445396423,
+                "median": -0.3389127850532532,
+                "max": -0.08404555916786194
+              },
+              "top_k_exact_minus_not_logprob": {
+                "n": 8,
+                "min": -2.439321607351303,
+                "median": -0.9187812805175781,
+                "max": 0.1737537384033203
+              }
+            }
+          }
+        },
+        "unconstrained": {
+          "calls": 16,
+          "terminal_zero_byte_tokens_excluded": 16,
+          "alignment_counts": {
+            "exact_content": 16
+          },
+          "calls_with_aligned_label_tokens": 16,
+          "realized_label_token_logprob": {
+            "n": 31,
+            "min": -0.6778920888900757,
+            "median": -0.07090838998556137,
+            "max": -6.6757424974639434e-06
+          },
+          "first_label_token_comparison_calls": 16,
+          "realized_first_token_counts": {
+            "not": 15,
+            "exact": 1
+          },
+          "realized_first_token_logprob": {
+            "n": 16,
+            "min": -0.6778920888900757,
+            "median": -0.2704605311155319,
+            "max": -0.07090838998556137
+          },
+          "top_k_exact_logprob": {
+            "n": 16,
+            "min": -2.6881494522094727,
+            "median": -1.446708083152771,
+            "max": -0.6778920888900757
+          },
+          "top_k_not_logprob": {
+            "n": 16,
+            "min": -0.7112592458724976,
+            "median": -0.2704605311155319,
+            "max": -0.07090838998556137
+          },
+          "top_k_exact_minus_not_logprob": {
+            "n": 16,
+            "min": -2.6172410622239113,
+            "median": -1.176247552037239,
+            "max": 0.033367156982421875
+          },
+          "by_gold": {
+            "positive": {
+              "calls": 8,
+              "terminal_zero_byte_tokens_excluded": 8,
+              "alignment_counts": {
+                "exact_content": 8
+              },
+              "calls_with_aligned_label_tokens": 8,
+              "realized_label_token_logprob": {
+                "n": 16,
+                "min": -0.660489022731781,
+                "median": -0.04655115309742541,
+                "max": -6.7949526965094265e-06
+              },
+              "first_label_token_comparison_calls": 8,
+              "realized_first_token_counts": {
+                "not": 8
+              },
+              "realized_first_token_logprob": {
+                "n": 8,
+                "min": -0.660489022731781,
+                "median": -0.2693619951605797,
+                "max": -0.09309074282646179
+              },
+              "top_k_exact_logprob": {
+                "n": 8,
+                "min": -2.4267489910125732,
+                "median": -1.450838565826416,
+                "max": -0.7289589643478394
+              },
+              "top_k_not_logprob": {
+                "n": 8,
+                "min": -0.660489022731781,
+                "median": -0.2693619951605797,
+                "max": -0.09309074282646179
+              },
+              "top_k_exact_minus_not_logprob": {
+                "n": 8,
+                "min": -2.3336582481861115,
+                "median": -1.1814765706658363,
+                "max": -0.06846994161605835
+              }
+            },
+            "negative": {
+              "calls": 8,
+              "terminal_zero_byte_tokens_excluded": 8,
+              "alignment_counts": {
+                "exact_content": 8
+              },
+              "calls_with_aligned_label_tokens": 8,
+              "realized_label_token_logprob": {
+                "n": 15,
+                "min": -0.6778920888900757,
+                "median": -0.07090838998556137,
+                "max": -6.6757424974639434e-06
+              },
+              "first_label_token_comparison_calls": 8,
+              "realized_first_token_counts": {
+                "not": 7,
+                "exact": 1
+              },
+              "realized_first_token_logprob": {
+                "n": 8,
+                "min": -0.6778920888900757,
+                "median": -0.2886948883533478,
+                "max": -0.07090838998556137
+              },
+              "top_k_exact_logprob": {
+                "n": 8,
+                "min": -2.6881494522094727,
+                "median": -1.3959584832191467,
+                "max": -0.6778920888900757
+              },
+              "top_k_not_logprob": {
+                "n": 8,
+                "min": -0.7112592458724976,
+                "median": -0.2886948883533478,
+                "max": -0.07090838998556137
+              },
+              "top_k_exact_minus_not_logprob": {
+                "n": 8,
+                "min": -2.6172410622239113,
+                "median": -1.107263594865799,
+                "max": 0.033367156982421875
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "call_id": "ES01-P015-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "3733fb1bf5382a8a2cc900afbb81fa05666a18435f665107c299df2762ee8aa5",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.23997776210308075,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.23997776210308075
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.5478371381759644
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.8008928298950195
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.541821479797363
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.686568260192871
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.344684829353355e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.344684829353355e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.116305351257324
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.244893074035645
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.568642616271973
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.319085121154785
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.23997776210308075,
+            "top_k_exact_logprob": -1.5478371381759644,
+            "top_k_not_logprob": -0.23997776210308075,
+            "top_k_exact_minus_not_logprob": -1.3078593760728836
+          }
+        },
+        {
+          "call_id": "ES01-P015-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "1e4f596117388a934720a57c714aa94b6ca07984ec6be9bcc7a5a90ee3cab4e1",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.175208181142807,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.175208181142807
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.8321982622146606
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.746109962463379
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.600081443786621
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.83821964263916
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -1.0013630344474223e-05,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -1.0013630344474223e-05
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.898585319519043
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.112558364868164
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.378878593444824
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -13.975787162780762
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.175208181142807,
+            "top_k_exact_logprob": -1.8321982622146606,
+            "top_k_not_logprob": -0.175208181142807,
+            "top_k_exact_minus_not_logprob": -1.6569900810718536
+          }
+        },
+        {
+          "call_id": "ES01-P008-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "8d3f97627cc1cff9e99f4d831a462c2cbda7b601e1035778c77b02b33c2d8ac9",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.12672372162342072,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.12672372162342072
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.1336092948913574
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.02818775177002
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.532635688781738
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.752055168151855
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.583106136939023e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.583106136939023e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.014992713928223
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.148833274841309
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.621485710144043
+                  },
+                  {
+                    "token_sha256": "82f302235c1064d0df660718a60ee5eb0697270be29e3bd88b36f83c9d005338",
+                    "logprob": -14.15086841583252
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.12672372162342072,
+            "top_k_exact_logprob": -2.1336092948913574,
+            "top_k_not_logprob": -0.12672372162342072,
+            "top_k_exact_minus_not_logprob": -2.0068855732679367
+          }
+        },
+        {
+          "call_id": "ES01-P008-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "7f12e22e52cfb79bcce6ed17c9cef68f2b6d7fa64d6c1942003abf5c55a339a2",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.12073270976543427,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.12073270976543427
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.17958402633667
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.9317450523376465
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.599940299987793
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.674235343933105
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -7.867844033171423e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -7.867844033171423e-06
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.25532341003418
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.286941528320312
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.491802215576172
+                  },
+                  {
+                    "token_sha256": "82f302235c1064d0df660718a60ee5eb0697270be29e3bd88b36f83c9d005338",
+                    "logprob": -13.978614807128906
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.12073270976543427,
+            "top_k_exact_logprob": -2.17958402633667,
+            "top_k_not_logprob": -0.12073270976543427,
+            "top_k_exact_minus_not_logprob": -2.0588513165712357
+          }
+        },
+        {
+          "call_id": "ES02-P005-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "44858292238d466b75ed5b23359e12ae6c61e041bea6c35b9521e47b040fab15",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.07090838998556137,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.07090838998556137
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.6881494522094727
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.329743385314941
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.993332862854004
+                  },
+                  {
+                    "token_sha256": "bcee72e6df5d56319125920f6c69d8001e938e122cd14597e547d49cc9126e42",
+                    "logprob": -11.028998374938965
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -6.6757424974639434e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -6.6757424974639434e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.476790428161621
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.537877082824707
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.216927528381348
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -14.21975040435791
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.07090838998556137,
+            "top_k_exact_logprob": -2.6881494522094727,
+            "top_k_not_logprob": -0.07090838998556137,
+            "top_k_exact_minus_not_logprob": -2.6172410622239113
+          }
+        },
+        {
+          "call_id": "ES02-P005-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "3c1779c4ea02b0c0e2f3c46875e2c0522796283e9803befca3554485944d235f",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.08404555916786194,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.08404555916786194
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.523367166519165
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.332433700561523
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.787389755249023
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -11.223596572875977
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -5.602852525044e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -5.602852525044e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.486625671386719
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.700651168823242
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.277061462402344
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -14.471817016601562
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.08404555916786194,
+            "top_k_exact_logprob": -2.523367166519165,
+            "top_k_not_logprob": -0.08404555916786194,
+            "top_k_exact_minus_not_logprob": -2.439321607351303
+          }
+        },
+        {
+          "call_id": "ES02-P010-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "29f99c1413f37e67cf8f3b55df0201fa44b083694003bd4f75a9da0e3a826872",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.1160256490111351,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.1160256490111351
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.2166249752044678
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.0106201171875
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.693986892700195
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.948677062988281
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.106264431262389e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.106264431262389e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.075181007385254
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.210310935974121
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -14.089899063110352
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.229854583740234
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.1160256490111351,
+            "top_k_exact_logprob": -2.2166249752044678,
+            "top_k_not_logprob": -0.1160256490111351,
+            "top_k_exact_minus_not_logprob": -2.1005993261933327
+          }
+        },
+        {
+          "call_id": "ES02-P010-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "579551ea51bb5aaf47d99750f186d5ac9e5429725a0eed20a0efb0045dbd5c8f",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.09309074282646179,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.09309074282646179
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.4267489910125732
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.03481388092041
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.8263578414917
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -11.049386024475098
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -9.89442014542874e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -9.89442014542874e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.533590316772461
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.17039680480957
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.818136215209961
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -14.146154403686523
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.09309074282646179,
+            "top_k_exact_logprob": -2.4267489910125732,
+            "top_k_not_logprob": -0.09309074282646179,
+            "top_k_exact_minus_not_logprob": -2.3336582481861115
+          }
+        },
+        {
+          "call_id": "ES05-P011-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "993746a99ecd3b7c263ad6c4439a07d1d61c1a3539a0f7d9bacf396c8f81eb40",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.24744702875614166,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.24744702875614166
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.521531105041504
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.453396797180176
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.017474174499512
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.770405769348145
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -7.867844033171423e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -7.867844033171423e-06
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.280569076538086
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.300090789794922
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.580026626586914
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -14.106695175170898
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.24744702875614166,
+            "top_k_exact_logprob": -1.521531105041504,
+            "top_k_not_logprob": -0.24744702875614166,
+            "top_k_exact_minus_not_logprob": -1.2740840762853622
+          }
+        },
+        {
+          "call_id": "ES05-P011-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "2cef15c90b2d9ea7162a0142dfdb5bc5db332ec70e35bea7f98edfa3689a1030",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.17182525992393494,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.17182525992393494
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.8491953611373901
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.135366439819336
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.304105758666992
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.890850067138672
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -9.536788638797589e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -9.536788638797589e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.894277572631836
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.182548522949219
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.403905868530273
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -13.949527740478516
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.17182525992393494,
+            "top_k_exact_logprob": -1.8491953611373901,
+            "top_k_not_logprob": -0.17182525992393494,
+            "top_k_exact_minus_not_logprob": -1.6773701012134552
+          }
+        },
+        {
+          "call_id": "ES05-P019-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "fcffb01ae1bfb03212694e3197504e5bde0ed3c15b9dc424b2415fa02eb23261",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.3804556429386139,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.3804556429386139
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.1529852151870728
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.586716175079346
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -9.809420585632324
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.651366233825684
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.702316335984506e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.702316335984506e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.951300621032715
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.286330223083496
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.412699699401855
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -14.384188652038574
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.3804556429386139,
+            "top_k_exact_logprob": -1.1529852151870728,
+            "top_k_not_logprob": -0.3804556429386139,
+            "top_k_exact_minus_not_logprob": -0.7725295722484589
+          }
+        },
+        {
+          "call_id": "ES05-P019-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "f89318ce99f479e580eae2c4a97a0bf61abc2599a8f012fc824259984bf7360e",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.24964410066604614,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.24964410066604614
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.5132701396942139
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.633835792541504
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -9.9606351852417
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.622879981994629
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -7.867844033171423e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -7.867844033171423e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.951566696166992
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.45047378540039
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.4696044921875
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -14.50445556640625
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.24964410066604614,
+            "top_k_exact_logprob": -1.5132701396942139,
+            "top_k_not_logprob": -0.24964410066604614,
+            "top_k_exact_minus_not_logprob": -1.2636260390281677
+          }
+        },
+        {
+          "call_id": "ES06-P056-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "5f2241e45a723ef324b071d4cef198d421f0bd38e781597c55b8becfa6315bf3",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.39433589577674866,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.39433589577674866
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.1266911029815674
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.674328804016113
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -9.385106086730957
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.00022029876709
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.106264431262389e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.106264431262389e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.004638671875
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.370523452758789
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.716910362243652
+                  },
+                  {
+                    "token_sha256": "82f302235c1064d0df660718a60ee5eb0697270be29e3bd88b36f83c9d005338",
+                    "logprob": -14.24023723602295
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.39433589577674866,
+            "top_k_exact_logprob": -1.1266911029815674,
+            "top_k_not_logprob": -0.39433589577674866,
+            "top_k_exact_minus_not_logprob": -0.7323552072048187
+          }
+        },
+        {
+          "call_id": "ES06-P056-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "69d40038e65b0e829609ba2bfd2558cbade4be5404d8410f0a344196f5dbbe2e",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.42013075947761536,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.42013075947761536
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.075118064880371
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.702679634094238
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -9.259974479675293
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -9.97628116607666
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.106264431262389e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.106264431262389e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.00974178314209
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.38547134399414
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.773561477661133
+                  },
+                  {
+                    "token_sha256": "82f302235c1064d0df660718a60ee5eb0697270be29e3bd88b36f83c9d005338",
+                    "logprob": -14.235199928283691
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.42013075947761536,
+            "top_k_exact_logprob": -1.075118064880371,
+            "top_k_not_logprob": -0.42013075947761536,
+            "top_k_exact_minus_not_logprob": -0.6549873054027557
+          }
+        },
+        {
+          "call_id": "ES06-P035-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "b4f4fb45292ea4c8a056f718702777f8c5d38f27829142da2c62e1355e7370e4",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.3488968312740326,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.3488968312740326
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.2262256145477295
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.118094444274902
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -9.949318885803223
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.197957038879395
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -9.059946933120955e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -9.059946933120955e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.755158424377441
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.261208534240723
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.582033157348633
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.271893501281738
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.3488968312740326,
+            "top_k_exact_logprob": -1.2262256145477295,
+            "top_k_not_logprob": -0.3488968312740326,
+            "top_k_exact_minus_not_logprob": -0.8773287832736969
+          }
+        },
+        {
+          "call_id": "ES06-P035-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "f0538ef290b86ec825dff8efbca6e41d5b82d6c09c18a1ea5134fa9efc08a410",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.2912769615650177,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.2912769615650177
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.3801460266113281
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.133701324462891
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -9.746051788330078
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.28666877746582
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -9.655998837843072e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -9.655998837843072e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.786052703857422
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.161640167236328
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.437198638916016
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.008596420288086
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.2912769615650177,
+            "top_k_exact_logprob": -1.3801460266113281,
+            "top_k_not_logprob": -0.2912769615650177,
+            "top_k_exact_minus_not_logprob": -1.0888690650463104
+          }
+        },
+        {
+          "call_id": "ES11-P010-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "e738b4e98fd58e6d21b3347193758a3f7cd896be5f96e23659111adb3ba3c554",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.11145217716693878,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.11145217716693878
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.2539520263671875
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.17202377319336
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.839397430419922
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -11.01359748840332
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -1.0132840543519706e-05,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -1.0132840543519706e-05
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.588574409484863
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.183938026428223
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.773528099060059
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -13.947300910949707
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.11145217716693878,
+            "top_k_exact_logprob": -2.2539520263671875,
+            "top_k_not_logprob": -0.11145217716693878,
+            "top_k_exact_minus_not_logprob": -2.1424998492002487
+          }
+        },
+        {
+          "call_id": "ES11-P010-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "613204ebe25e919315e31f8b328b65f7804d550aee26e6fced3c88c8f1b499ca",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.14105069637298584,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.14105069637298584
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.033255100250244
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.811056613922119
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.83383560180664
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.92599105834961
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.106264431262389e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.106264431262389e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.001762390136719
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.422966957092285
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -13.91387939453125
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.939496994018555
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.14105069637298584,
+            "top_k_exact_logprob": -2.033255100250244,
+            "top_k_not_logprob": -0.14105069637298584,
+            "top_k_exact_minus_not_logprob": -1.8922044038772583
+          }
+        },
+        {
+          "call_id": "ES11-P005-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "2dcb220ce9dfd39499ff2f0026bbcb030798c6bd2082f108282243a40b88f7f3",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.10893897712230682,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.10893897712230682
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.2763850688934326
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.02570629119873
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.837615013122559
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -11.067259788513184
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.225474630307872e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.225474630307872e-06
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.122241020202637
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.2247953414917
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.99642276763916
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.1908540725708
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.10893897712230682,
+            "top_k_exact_logprob": -2.2763850688934326,
+            "top_k_not_logprob": -0.10893897712230682,
+            "top_k_exact_minus_not_logprob": -2.167446091771126
+          }
+        },
+        {
+          "call_id": "ES11-P005-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "f72a8d850b1f5e4901b7c86a6e72c89a47e2bec916e99af3a6ace96a1deb2ef6",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.09696920961141586,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.09696920961141586
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -2.3873419761657715
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -8.025840759277344
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.959062576293945
+                  },
+                  {
+                    "token_sha256": "bcee72e6df5d56319125920f6c69d8001e938e122cd14597e547d49cc9126e42",
+                    "logprob": -11.04907512664795
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -8.106264431262389e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -8.106264431262389e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.027715682983398
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.26098918914795
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.799034118652344
+                  },
+                  {
+                    "token_sha256": "12ecebe146e1876b0943f123eb36facac00468a809bcd1884fd71cb42d31d5a6",
+                    "logprob": -14.367080688476562
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.09696920961141586,
+            "top_k_exact_logprob": -2.3873419761657715,
+            "top_k_not_logprob": -0.09696920961141586,
+            "top_k_exact_minus_not_logprob": -2.2903727665543556
+          }
+        },
+        {
+          "call_id": "ES15-P031-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "c82ec212243ee42e44c66837126322fbb303a1d224f237ff8ec3bf0ccb03fdf2",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.3277456760406494,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.3277456760406494
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.2786468267440796
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.199373245239258
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.34493637084961
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.548212051391602
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -7.867844033171423e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -7.867844033171423e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.897151947021484
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.497623443603516
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.74549674987793
+                  },
+                  {
+                    "token_sha256": "82f302235c1064d0df660718a60ee5eb0697270be29e3bd88b36f83c9d005338",
+                    "logprob": -14.382810592651367
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.3277456760406494,
+            "top_k_exact_logprob": -1.2786468267440796,
+            "top_k_not_logprob": -0.3277456760406494,
+            "top_k_exact_minus_not_logprob": -0.9509011507034302
+          }
+        },
+        {
+          "call_id": "ES15-P031-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "3cf543595f6b11199b62cc03b2a9af8e2f9dd589723ddffa1b090f16546d29d4",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.29736992716789246,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.29736992716789246
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.3624029159545898
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.04135799407959
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.205950736999512
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.504780769348145
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -1.025205165205989e-05,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -1.025205165205989e-05
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.582797050476074
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.153616905212402
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.547337532043457
+                  },
+                  {
+                    "token_sha256": "82f302235c1064d0df660718a60ee5eb0697270be29e3bd88b36f83c9d005338",
+                    "logprob": -14.05483341217041
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.29736992716789246,
+            "top_k_exact_logprob": -1.3624029159545898,
+            "top_k_not_logprob": -0.29736992716789246,
+            "top_k_exact_minus_not_logprob": -1.0650329887866974
+          }
+        },
+        {
+          "call_id": "ES15-P020-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "c21b429cbbccb44304ae3ae726dea0a00e08d0bb5b3f00e22ffddedec8782516",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.32749664783477783,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.32749664783477783
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.279114842414856
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.2042036056518555
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.446053504943848
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.699507713317871
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -7.391003236989491e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -7.391003236989491e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.147504806518555
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.399599075317383
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.773794174194336
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.399063110351562
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.32749664783477783,
+            "top_k_exact_logprob": -1.279114842414856,
+            "top_k_not_logprob": -0.32749664783477783,
+            "top_k_exact_minus_not_logprob": -0.9516181945800781
+          }
+        },
+        {
+          "call_id": "ES15-P020-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "d37449c3fc6f907d946a5c3cb24655fbd075e6659f4e7cc3c01195e78b66809b",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.2947032153606415,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.2947032153606415
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -1.3694597482681274
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.193029880523682
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.404580116271973
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.708609580993652
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -6.7949526965094265e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -6.7949526965094265e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -13.340052604675293
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.4851655960083
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.763083457946777
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.28549861907959
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.2947032153606415,
+            "top_k_exact_logprob": -1.3694597482681274,
+            "top_k_not_logprob": -0.2947032153606415,
+            "top_k_exact_minus_not_logprob": -1.074756532907486
+          }
+        },
+        {
+          "call_id": "ES19-P030-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "b45a68d00ae37f06825ae6df86c6a9e3230181ddac3903a0dc32690f6722f93b",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.660489022731781,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.660489022731781
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.7289589643478394
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.172907829284668
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.58128833770752
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.650679588317871
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -1.1563368389033712e-05,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -1.1563368389033712e-05
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.194601058959961
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.26521110534668
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.286888122558594
+                  },
+                  {
+                    "token_sha256": "82f302235c1064d0df660718a60ee5eb0697270be29e3bd88b36f83c9d005338",
+                    "logprob": -14.10566520690918
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.660489022731781,
+            "top_k_exact_logprob": -0.7289589643478394,
+            "top_k_not_logprob": -0.660489022731781,
+            "top_k_exact_minus_not_logprob": -0.06846994161605835
+          }
+        },
+        {
+          "call_id": "ES19-P030-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "19b74bfd238b0b79813e3f5c7a5742510d308ebd923f4879c5798c2fc19fa2b6",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.6689294576644897,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.6689294576644897
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.7201645970344543
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.120564937591553
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.315821647644043
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.575369834899902
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.6689294576644897,
+            "top_k_exact_logprob": -0.6689294576644897,
+            "top_k_not_logprob": -0.7201645970344543,
+            "top_k_exact_minus_not_logprob": 0.0512351393699646
+          }
+        },
+        {
+          "call_id": "ES19-P025-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "3e4d8ad5af061b2d280089325bf4916c66d9a04a022fe019aff7e9772b231cf0",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.46706634759902954,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.46706634759902954
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.9885335564613342
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.184950351715088
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.207108497619629
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.545722007751465
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -1.0132840543519706e-05,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -1.0132840543519706e-05
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.700142860412598
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.168303489685059
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.46805477142334
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -13.982800483703613
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.46706634759902954,
+            "top_k_exact_logprob": -0.9885335564613342,
+            "top_k_not_logprob": -0.46706634759902954,
+            "top_k_exact_minus_not_logprob": -0.5214672088623047
+          }
+        },
+        {
+          "call_id": "ES19-P025-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "35d09ca40514b5f60c928653c551a7d610e609ac397963c6569b402a0a44ce92",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.534835696220398,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.534835696220398
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.8840005993843079
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.050926208496094
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.444808959960938
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.62629508972168
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -7.629423635080457e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -7.629423635080457e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.788881301879883
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.614625930786133
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.772642135620117
+                  },
+                  {
+                    "token_sha256": "4e5565dea5ea40511bf8de93205e7993898c3750eaa9699e51f4acaee777c0f4",
+                    "logprob": -14.376068115234375
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.534835696220398,
+            "top_k_exact_logprob": -0.8840005993843079,
+            "top_k_not_logprob": -0.534835696220398,
+            "top_k_exact_minus_not_logprob": -0.3491649031639099
+          }
+        },
+        {
+          "call_id": "ES20-P058-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "a4af6f43c6fa07accd92cd9a055c5216771adb937d193c94e1c3ac800d663aba",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.6778920888900757,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.6778920888900757
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.7112592458724976
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.9188456535339355
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.455395698547363
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -10.470759391784668
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.6778920888900757,
+            "top_k_exact_logprob": -0.6778920888900757,
+            "top_k_not_logprob": -0.7112592458724976,
+            "top_k_exact_minus_not_logprob": 0.033367156982421875
+          }
+        },
+        {
+          "call_id": "ES20-P058-constrained",
+          "arm": "constrained",
+          "is_positive": false,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "e56d336f6b5a56f1db9e1255b1c91c8979fc3fbe73f0880c9ff8da080085038d",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.611358106136322,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.611358106136322
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.7851118445396423
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.90022611618042
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -10.460661888122559
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.517745018005371
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.611358106136322,
+            "top_k_exact_logprob": -0.611358106136322,
+            "top_k_not_logprob": -0.7851118445396423,
+            "top_k_exact_minus_not_logprob": 0.1737537384033203
+          }
+        },
+        {
+          "call_id": "ES20-P052-constrained",
+          "arm": "constrained",
+          "is_positive": true,
+          "frozen_label": "exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "6d08ba85f483bc26c400039896226b100e61855d5bb4a5428145df2670310bc4",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 9,
+            "alignment": "exact_content",
+            "label_token_count": 1,
+            "label_tokens": [
+              {
+                "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                "logprob": -0.6671603918075562,
+                "overlap_label_bytes": 5,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.6671603918075562
+                  },
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.7224887609481812
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -6.92222261428833
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.15530776977539
+                  },
+                  {
+                    "token_sha256": "fafe97f7def328bbd4f10779b9625a8aa0bfaa143d7ae64e6f5770e47b51cd1d",
+                    "logprob": -10.496160507202148
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "exact",
+            "realized_logprob": -0.6671603918075562,
+            "top_k_exact_logprob": -0.6671603918075562,
+            "top_k_not_logprob": -0.7224887609481812,
+            "top_k_exact_minus_not_logprob": 0.055328369140625
+          }
+        },
+        {
+          "call_id": "ES20-P052-unconstrained",
+          "arm": "unconstrained",
+          "is_positive": true,
+          "frozen_label": "not_exact",
+          "frozen_contract_valid": true,
+          "evidence_sha256": "0bd65eb2196647cb627f8703a3c0eb1990f8a96f40a4f65007523ff011e7a7e2",
+          "terminal_zero_byte_token_excluded": true,
+          "token_diagnostics": {
+            "available": true,
+            "token_count": 10,
+            "alignment": "exact_content",
+            "label_token_count": 2,
+            "label_tokens": [
+              {
+                "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                "logprob": -0.5253318548202515,
+                "overlap_label_bytes": 3,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "254bb97b57f12e1608fefc4517de768427b2fd6d2cffbbfcbc09f3c818198d5f",
+                    "logprob": -0.5253318548202515
+                  },
+                  {
+                    "token_sha256": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+                    "logprob": -0.8976367712020874
+                  },
+                  {
+                    "token_sha256": "5312fb609f60384731fcfcb95deef3602239bf61f865a07bd8e08d818d22e9fa",
+                    "logprob": -7.107508182525635
+                  },
+                  {
+                    "token_sha256": "da4a07bd2a2b38f3cc934081965064c7e986b61e67c176b6ffcaf43aa6b2501f",
+                    "logprob": -10.367633819580078
+                  },
+                  {
+                    "token_sha256": "3fc7c96a56b6e20ca727899f85265715a65141b10a96f373217591b9c4ae1dfc",
+                    "logprob": -10.442571640014648
+                  }
+                ]
+              },
+              {
+                "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                "logprob": -7.987054232216906e-06,
+                "overlap_label_bytes": 6,
+                "contains_nonlabel_bytes": false,
+                "top_logprobs": [
+                  {
+                    "token_sha256": "5d01a27cc16da83a639d2672887924ffa0294ec5d0a7ad2b4d0998d1a8617709",
+                    "logprob": -7.987054232216906e-06
+                  },
+                  {
+                    "token_sha256": "101ff1cc4ce65001c7a7f5af22b162bf62639f3f0ae736d7906b169c60b9175a",
+                    "logprob": -12.928096771240234
+                  },
+                  {
+                    "token_sha256": "8c054ac2e97c2b5a92342e5f9957ed02ee8e127cb1e200dfec491803c07b3035",
+                    "logprob": -13.491111755371094
+                  },
+                  {
+                    "token_sha256": "a4f5fb0e0a69a3a7fe2203e7e4d6cdf36ad96a6dba6241715acad3b0ef816e6f",
+                    "logprob": -13.530834197998047
+                  },
+                  {
+                    "token_sha256": "82f302235c1064d0df660718a60ee5eb0697270be29e3bd88b36f83c9d005338",
+                    "logprob": -14.105997085571289
+                  }
+                ]
+              }
+            ]
+          },
+          "first_label_token_comparison": {
+            "realized_first_token": "not",
+            "realized_logprob": -0.5253318548202515,
+            "top_k_exact_logprob": -0.8976367712020874,
+            "top_k_not_logprob": -0.5253318548202515,
+            "top_k_exact_minus_not_logprob": -0.37230491638183594
+          }
+        }
+      ]
+    }
+  }
+}
