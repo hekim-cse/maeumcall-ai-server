@@ -41,6 +41,7 @@ Top3 포함 5/18은 진단 지표이며 발생 상태·서비스 정확도는 �
 [추론 환경 및 교차 모델 비교](../../docs/portfolio/nlu_safety_inference_runtime_development_result.md)는 같은 16개 후보·64 생성 요청에서 Kanana 50%/0%, Qwen 56.25%/43.75%를 측정했다. 형식 오류 13건, 템플릿 32/32 반영, 토큰 API 64/64 및 별도 분석 51/51 유효 라벨 정렬을 확인했다. 서비스 미적용.
 [한국어 Cross-Encoder 비교](../../docs/portfolio/nlu_safety_cross_encoder_development_result.md)는 KURE에서 독립 16/16 출력 유효, 정확도 50%, 정밀도 50%, 재현율 100%, 음성 배제 0%, 순위 2/8을 확인했다. CPU 로컬 지연과 #167 HTTP 지연 분리, 서비스 미적용.
 [전용 구간 학습 준비도](../../docs/portfolio/nlu_safety_span_training_readiness.md)는 ES 원시 후보 689개/정답 22개/동일 끝 대조 기회 173개 및 고정 범위 242/16/136을 재산출하고, 추가 재검수 원문 244개를 학습 라벨과 분리했다. 학습·새 테스트 호출 없음.
+[구간 학습 검수 채택 및 개발 분할](../../docs/portfolio/nlu_safety_span_training_adoption_split.md): 기존 초안 244개, 250 exact·474 not_exact·1 보류로 채택 원장 고정, 정규화 중복 0·유사 링크 116·할당 블록 9, 그룹 비교차 195/49 분할. 신규 모델 호출·학습·독립 test 없음.
 
 ## 평가 범위
 
