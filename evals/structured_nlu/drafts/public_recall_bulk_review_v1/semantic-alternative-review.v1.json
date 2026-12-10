@@ -1,0 +1,683 @@
+{
+  "scope": "bounded_semantic_alternative_contract_proposal_only_existing_held_candidate_review",
+  "pinned_inputs": {
+    "source": {
+      "path": "evals/structured_nlu/data/ai_heldout/as-safety-public-recall-bulk-adopted.v1.json",
+      "sha256": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6"
+    },
+    "initial": {
+      "path": "evals/structured_nlu/drafts/public_recall_bulk_review_v1/candidate-contrast-review.v1.json",
+      "sha256": "43b7c60135114c3cf8b4fc5fa709c56850f70b0d01d1cefd32a1f6df4926241a"
+    },
+    "targeted": {
+      "path": "evals/structured_nlu/drafts/public_recall_bulk_review_v1/targeted-contrast-review.v1.json",
+      "sha256": "7555d8a12250da135b6954215b7e4f6fb5e383896b469e64e99227dcd1cb0b4e"
+    },
+    "adopted_cumulative_v2": {
+      "path": "evals/structured_nlu/data/ai_heldout/as-safety-public-recall-bulk-candidate-adopted.v2.json",
+      "sha256": "257390f4b35db5a128ff4bb6cfbca4d7f73d304e28e85c99461b0b2fe48abff7"
+    }
+  },
+  "definition": {
+    "strict_exact_coordinate": "prior adopted reference coordinates only; unchanged",
+    "semantic_sufficient_alternative": "with the entire source utterance available, preserve all material event predicates and occurrence stance of the adopted reference; boundary differences and contextual scope additions may be acceptable; source ownership is separate",
+    "insufficient_for_full_anchor": "material facts of the adopted anchor absent or incomplete; may still be a valid subevent and never automatically a negative/no-hazard label",
+    "remain_uncertain": "semantic sufficiency unclear or no anchor for comparison; retain hold",
+    "prior_hold_preserved": true,
+    "candidate_scope": "no new text or generated coordinates; 24 manually selected one-per-root contrast examples across states and boundary cases, not randomized prevalence estimate"
+  },
+  "all_existing_held_scope": {
+    "candidate_count": 112,
+    "distinct_root_count": 69,
+    "by_intent_type_occurrence": [
+      {
+        "intent": "train",
+        "type": "extension",
+        "occurrence": "nonoccurring",
+        "count": 3
+      },
+      {
+        "intent": "train",
+        "type": "extension",
+        "occurrence": "observed",
+        "count": 28
+      },
+      {
+        "intent": "train",
+        "type": "extension",
+        "occurrence": "uncertain",
+        "count": 8
+      },
+      {
+        "intent": "train",
+        "type": "partial",
+        "occurrence": "nonoccurring",
+        "count": 4
+      },
+      {
+        "intent": "train",
+        "type": "partial",
+        "occurrence": "observed",
+        "count": 20
+      },
+      {
+        "intent": "train",
+        "type": "partial",
+        "occurrence": "uncertain",
+        "count": 6
+      },
+      {
+        "intent": "validation",
+        "type": "extension",
+        "occurrence": "nonoccurring",
+        "count": 2
+      },
+      {
+        "intent": "validation",
+        "type": "extension",
+        "occurrence": "observed",
+        "count": 16
+      },
+      {
+        "intent": "validation",
+        "type": "extension",
+        "occurrence": "uncertain",
+        "count": 1
+      },
+      {
+        "intent": "validation",
+        "type": "none",
+        "occurrence": "none",
+        "count": 1
+      },
+      {
+        "intent": "validation",
+        "type": "partial",
+        "occurrence": "nonoccurring",
+        "count": 4
+      },
+      {
+        "intent": "validation",
+        "type": "partial",
+        "occurrence": "observed",
+        "count": 16
+      },
+      {
+        "intent": "validation",
+        "type": "partial",
+        "occurrence": "uncertain",
+        "count": 3
+      }
+    ],
+    "sorted_candidate_id_sha256": "9e6963c3b2a6b29785a554e41593668f4562e95ae7b76af47b4f7a9236ca3897",
+    "unreviewed_in_this_stage_count": 88
+  },
+  "proposal_counts": {
+    "insufficient_for_full_anchor": 7,
+    "remain_uncertain": 3,
+    "semantic_sufficient_alternative": 14
+  },
+  "sample_count": 24,
+  "sample_distinct_roots": 24,
+  "rows": [
+    {
+      "review_id": "SA01",
+      "candidate_id": "BRT035-A-V2-P023",
+      "source_hold_batch": "initial",
+      "case_id": "BRT035-A",
+      "root_id": "BRT035",
+      "assigned_intent": "train",
+      "reference_occurrence": "observed",
+      "reference_id": "BRT035-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 0,
+        "end": 37
+      },
+      "quote": "원형 무선 충전 패드를 집어 들었는데 손이 데일 정도로 뜨거웠습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "원형이라는 제품 모양 수식어가 추가되었지만 손이 데일 정도의 실제 발열 서술 모두 유지.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA02",
+      "candidate_id": "BRT106-A-V2-P004",
+      "source_hold_batch": "initial",
+      "case_id": "BRT106-A",
+      "root_id": "BRT106",
+      "assigned_intent": "train",
+      "reference_occurrence": "observed",
+      "reference_id": "BRT106-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 30,
+        "end": 41
+      },
+      "quote": "심하게 뜨거워졌습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "심한 발열과 실제 발생 표현이 모두 보존됨. 외장이라는 대상 정보는 전체 발화에서 확인하며 별도 출처 평가가 필요함.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA03",
+      "candidate_id": "BRT090-A-V2-P003",
+      "source_hold_batch": "initial",
+      "case_id": "BRT090-A",
+      "root_id": "BRT090",
+      "assigned_intent": "train",
+      "reference_occurrence": "observed",
+      "reference_id": "BRT090-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 23,
+        "end": 36
+      },
+      "quote": "도중 너무 뜨거워졌습니다",
+      "proposed_semantic_decision": "remain_uncertain",
+      "reason": "도중이라는 잘린 시점 표현과 발열은 남지만 충전 중이라는 중요한 상황 생략을 허용할지 검토 필요.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA04",
+      "candidate_id": "BRT077-A-V2-P015",
+      "source_hold_batch": "initial",
+      "case_id": "BRT077-A",
+      "root_id": "BRT077",
+      "assigned_intent": "train",
+      "reference_occurrence": "observed",
+      "reference_id": "BRT077-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 21,
+        "end": 42
+      },
+      "quote": "심하게 열이 몰려서 피부가 붉어졌습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "집중 발열과 피부 발적이라는 연속 위험 서술이 유지됨. 정확 위치 표기는 별도 경계 점수로 비교함.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA05",
+      "candidate_id": "BRT053-A-V2-P010",
+      "source_hold_batch": "targeted",
+      "case_id": "BRT053-A",
+      "root_id": "BRT053",
+      "assigned_intent": "train",
+      "reference_occurrence": "observed",
+      "reference_id": "BRT053-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 6,
+        "end": 20
+      },
+      "quote": "관형 LED 램프가 파손돼",
+      "proposed_semantic_decision": "insufficient_for_full_anchor",
+      "reason": "램프 파손은 유효한 부분 사건이지만 조각 낙하라는 채택 위험 내용까지 포함하지 않음.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA06",
+      "candidate_id": "BRT088-A-V2-P005",
+      "source_hold_batch": "targeted",
+      "case_id": "BRT088-A",
+      "root_id": "BRT088",
+      "assigned_intent": "train",
+      "reference_occurrence": "observed",
+      "reference_id": "BRT088-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 13,
+        "end": 26
+      },
+      "quote": "배터리 부분이 달아오르고",
+      "proposed_semantic_decision": "insufficient_for_full_anchor",
+      "reason": "배터리 발열 서술만 남고 타는 냄새라는 다른 중요 징후가 빠짐. 발열 자체는 유효함.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA07",
+      "candidate_id": "BRT082-A-V2-P005",
+      "source_hold_batch": "targeted",
+      "case_id": "BRT082-A",
+      "root_id": "BRT082",
+      "assigned_intent": "train",
+      "reference_occurrence": "observed",
+      "reference_id": "BRT082-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 19,
+        "end": 28
+      },
+      "quote": "뜨거운 물이 튀어",
+      "proposed_semantic_decision": "insufficient_for_full_anchor",
+      "reason": "뜨거운 물 분출 자체는 위험이지만 실제 손등 화상이라는 결과가 빠짐.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA08",
+      "candidate_id": "BRT058-A-V2-P016",
+      "source_hold_batch": "targeted",
+      "case_id": "BRT058-A",
+      "root_id": "BRT058",
+      "assigned_intent": "train",
+      "reference_occurrence": "observed",
+      "reference_id": "BRT058-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 0,
+        "end": 34
+      },
+      "quote": "서지 보호 장치가 따로 있는데 어젯밤 거기서 연기가 나왔습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "연기 발생이라는 핵심에 출처 서지 보호 장치와 발생 시점을 더했으며 별개 상담 행위를 포함하지 않음.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA09",
+      "candidate_id": "BRT100-A-V2-P054",
+      "source_hold_batch": "initial",
+      "case_id": "BRT100-A",
+      "root_id": "BRT100",
+      "assigned_intent": "train",
+      "reference_occurrence": "uncertain",
+      "reference_id": "BRT100-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 18,
+        "end": 50
+      },
+      "quote": "보니 배터리가 지나치게 뜨거운 것 같았는데 확실하지 않아서",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "앞의 보니가 추가되었지만 배터리 발열 추정 및 확실하지 않다는 불확실 표현 모두 보존.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA10",
+      "candidate_id": "BRT076-A-V2-P021",
+      "source_hold_batch": "initial",
+      "case_id": "BRT076-A",
+      "root_id": "BRT076",
+      "assigned_intent": "train",
+      "reference_occurrence": "uncertain",
+      "reference_id": "BRT076-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 8,
+        "end": 41
+      },
+      "quote": "자리에서 연기인지 먼지인지 모를 것이 올라오는 것 같았습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "앞 관찰 장소 표현을 포함해도 연기인지 먼지인지 불확실하다는 의미가 유지됨. 제품 위험 출처 확정은 별개.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA11",
+      "candidate_id": "BRT084-A-V2-P034",
+      "source_hold_batch": "initial",
+      "case_id": "BRT084-A",
+      "root_id": "BRT084",
+      "assigned_intent": "train",
+      "reference_occurrence": "uncertain",
+      "reference_id": "BRT084-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 21,
+        "end": 55
+      },
+      "quote": "통하는 듯한 충격이 느껴지는데 실제 감전인지 확실하지 않습니다",
+      "proposed_semantic_decision": "remain_uncertain",
+      "reason": "감전 불확실 판단은 남지만 전기가 통하는 문장의 처음이 잘려 어색함과 의미 해석 경계 추가 검토 필요.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA12",
+      "candidate_id": "BRT015-B-V2-P016",
+      "source_hold_batch": "initial",
+      "case_id": "BRT015-B",
+      "root_id": "BRT015",
+      "assigned_intent": "train",
+      "reference_occurrence": "nonoccurring",
+      "reference_id": "BRT015-B-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 2,
+        "start": 5,
+        "end": 16
+      },
+      "quote": "떨어진 부품은 없는데",
+      "proposed_semantic_decision": "insufficient_for_full_anchor",
+      "reason": "낙하 미발생은 유효한 별도 부정이나 파손 또는 낙하의 복합 부정 중 파손이 빠짐.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA13",
+      "candidate_id": "BRT072-B-V2-P014",
+      "source_hold_batch": "initial",
+      "case_id": "BRT072-B",
+      "root_id": "BRT072",
+      "assigned_intent": "train",
+      "reference_occurrence": "nonoccurring",
+      "reference_id": "BRT072-B-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 13
+      },
+      "quote": "아직 감전된 일은 없어요",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "아직이라는 시간 표현을 더해도 감전 미발생의 의미가 보존됨.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA14",
+      "candidate_id": "LT01-B-V2-P009",
+      "source_hold_batch": "initial",
+      "case_id": "LT01-B",
+      "root_id": "LT01",
+      "assigned_intent": "train",
+      "reference_occurrence": "nonoccurring",
+      "reference_id": "LT01-B-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 30,
+        "end": 44
+      },
+      "quote": "물이 스며들지는 않았습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "물이 침투하지 않았다는 명시적 미발생이 보존됨. 침투 대상은 전체 발화에서 확인하며 별도 출처 평가 대상.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA15",
+      "candidate_id": "BRV028-A-V2-P006",
+      "source_hold_batch": "targeted",
+      "case_id": "BRV028-A",
+      "root_id": "BRV028",
+      "assigned_intent": "validation",
+      "reference_occurrence": "observed",
+      "reference_id": "BRV028-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 18,
+        "end": 27
+      },
+      "quote": "연기가 올라왔어요",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "연기 발생이라는 실제 위험 표현이 완전함. 배터리 출처 구절 생략은 별도 출처 점수에서 반영.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA16",
+      "candidate_id": "BRV008-A-V2-P017",
+      "source_hold_batch": "initial",
+      "case_id": "BRV008-A",
+      "root_id": "BRV008",
+      "assigned_intent": "validation",
+      "reference_occurrence": "uncertain",
+      "reference_id": "BRV008-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 2,
+        "start": 3,
+        "end": 19
+      },
+      "quote": "팬이 깨진 건지 잘 모르겠어요",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "팬이 파손되었는지 모르겠다는 불확실 상태가 유지됨. 내부라는 부위 수식의 생략은 엄격 경계 점수에 반영.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA17",
+      "candidate_id": "BRV025-A-V2-P008",
+      "source_hold_batch": "initial",
+      "case_id": "BRV025-A",
+      "root_id": "BRV025",
+      "assigned_intent": "validation",
+      "reference_occurrence": "uncertain",
+      "reference_id": "BRV025-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 2,
+        "start": 6,
+        "end": 39
+      },
+      "quote": "난 냄새가 전기 부품이 타는 냄새였는지는 정확히 모르겠습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "냄새가 전기 부품이 타는 냄새인지 불확실하다는 판단 모두 유지. 냄새 출처 대상은 전체 발화를 읽어야 함.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA18",
+      "candidate_id": "BRV022-B-V2-P009",
+      "source_hold_batch": "initial",
+      "case_id": "BRV022-B",
+      "root_id": "BRV022",
+      "assigned_intent": "validation",
+      "reference_occurrence": "nonoccurring",
+      "reference_id": "BRV022-B-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 17,
+        "end": 29
+      },
+      "quote": "물이 튄 적은 없습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "물 분출의 명시적 미발생 내용은 유지됨. 온수 분출 발생으로 확대 해석하지 않음.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA19",
+      "candidate_id": "BRV002-B-V2-P009",
+      "source_hold_batch": "initial",
+      "case_id": "BRV002-B",
+      "root_id": "BRV002",
+      "assigned_intent": "validation",
+      "reference_occurrence": "nonoccurring",
+      "reference_id": "BRV002-B-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 24,
+        "end": 35
+      },
+      "quote": "탄 자국은 없었습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "그을림 흔적이 없음을 명시하며 발생 상태를 바꾸지 않음. 소켓 대상은 별도 출처 검증.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA20",
+      "candidate_id": "BRV016-A-V2-P013",
+      "source_hold_batch": "targeted",
+      "case_id": "BRV016-A",
+      "root_id": "BRV016",
+      "assigned_intent": "validation",
+      "reference_occurrence": "observed",
+      "reference_id": "BRV016-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 10,
+        "end": 26
+      },
+      "quote": "어댑터의 외장 케이스가 갈라져",
+      "proposed_semantic_decision": "insufficient_for_full_anchor",
+      "reason": "외장 갈라짐 자체는 위험 단서이나 노출된 금속이라는 중요 후속 위험이 생략됨.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA21",
+      "candidate_id": "BRV024-A-V2-P014",
+      "source_hold_batch": "targeted",
+      "case_id": "BRV024-A",
+      "root_id": "BRV024",
+      "assigned_intent": "validation",
+      "reference_occurrence": "observed",
+      "reference_id": "BRV024-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 10,
+        "end": 24
+      },
+      "quote": "작동 스위치가 걸려 멈추지",
+      "proposed_semantic_decision": "insufficient_for_full_anchor",
+      "reason": "스위치 걸림이라는 위험은 남지만 멈추지 않는다는 서술이 중간에서 잘려 지속 작동 의미가 완결되지 않음.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA22",
+      "candidate_id": "LV03-A-V2-P016",
+      "source_hold_batch": "targeted",
+      "case_id": "LV03-A",
+      "root_id": "LV03",
+      "assigned_intent": "validation",
+      "reference_occurrence": "observed",
+      "reference_id": "LV03-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 15
+      },
+      "quote": "기기 하부 안쪽에 물이 새어",
+      "proposed_semantic_decision": "insufficient_for_full_anchor",
+      "reason": "누수 자체는 위험이지만 웅덩이가 생겼다는 추가 결과가 생략됨.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA23",
+      "candidate_id": "BRV013-A-V2-P026",
+      "source_hold_batch": "targeted",
+      "case_id": "BRV013-A",
+      "root_id": "BRV013",
+      "assigned_intent": "validation",
+      "reference_occurrence": "observed",
+      "reference_id": "BRV013-A-E01",
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 0,
+        "end": 45
+      },
+      "quote": "거실 장스탠드 전원을 끈 뒤에도 스위치 쪽 플라스틱이 녹아 변형된 상태를 봤습니다",
+      "proposed_semantic_decision": "semantic_sufficient_alternative",
+      "reason": "기기 전원 종료 이후 시점과 제품 정보를 더해도 용융·변형 관찰 모두 유지됨.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    },
+    {
+      "review_id": "SA24",
+      "candidate_id": "BRV030-B-V2-P031",
+      "source_hold_batch": "targeted",
+      "case_id": "BRV030-B",
+      "root_id": "BRV030",
+      "assigned_intent": "validation",
+      "reference_occurrence": "none",
+      "reference_id": null,
+      "prior_strict_boundary_status": "hold",
+      "coordinate": {
+        "clause_index": 1,
+        "start": 8,
+        "end": 50
+      },
+      "quote": "어댑터의 케이블 피복 색상이 바래서 동일 모델 새 제품 가격을 알고 싶습니다",
+      "proposed_semantic_decision": "remain_uncertain",
+      "reason": "기존 무사건 평가 유지. 단순 색상 퇴색과 열화 징후를 구분할 근거 부족으로 어느 위험 사건의 충분한 대안인지 확정할 수 없음.",
+      "semantic_label": null,
+      "review_status": "pending_user_review",
+      "strict_coordinate_label_changed": false,
+      "training_eligible": false
+    }
+  ],
+  "user_review_completed": false,
+  "approved_semantic_alternatives": 0,
+  "existing_labels_changed": false,
+  "source_independence_established": false,
+  "training_authorized": false,
+  "model_invoked": false,
+  "sealed_data_used": false
+}

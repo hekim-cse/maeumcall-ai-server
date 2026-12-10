@@ -356,6 +356,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 [공개 리콜 원천 수집 및 계보 후보 배정](docs/portfolio/nlu_safety_public_recall_source_intake.md): 공식 CSV 10,157행, 범위 후보 622공고, 잠정 적격 350그룹 중 학습 의도 140·검증 의도 45(187공고). 출처/의미 검수 전 후보이며 독립 학습 관문 미충족.
 [공개 리콜 대규모 발화 채택 및 계보 검증](docs/portfolio/nlu_safety_public_recall_bulk_adoption.md): 153개 원천 가상 발화 306개 사용자 채택, 추가 8개 원천 분할 보류. 잠정 111/34개 원천 및 222/68개 발화, 스트레스 계열 102/32개. 공통 AI 작성 계보 및 미검수 음성 후보로 학습/운영 적용 미승인.
 [공개 리콜 대조 구간 채택 및 학습 준비도](docs/portfolio/nlu_safety_public_recall_bulk_negative_adoption.md): 신규 정확 경계 음성 21개와 보류 55개 사용자 채택; 잠정 학습/검증 음성 15/6개, 가시 정확 참조 158/48개. 독립성 및 유형별 균형 관문 미충족, 학습/운영 미승인.
+[유형별 대조 구간 추가 채택 및 의미 계약 검토](docs/portfolio/nlu_safety_public_recall_bulk_targeted_adoption.md): 추가 음성 32개·보류 57개 채택, 누적 53/112개. 무사건 음성 수량 목표만 충족, 의미 대체/정확 경계 분리 검토 및 독립성 관문 미충족. 학습/운영 미승인.
 
 ---
 
