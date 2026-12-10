@@ -1,0 +1,6086 @@
+{
+  "scope": "acquisition_pilot_24_exposed_development_local_lattice_snapshot_only",
+  "source_review_sha256": "b47310a75b20e7300769fceb97636cd54693038c00956167900d1a673d0effbe",
+  "kiwi_version": "0.23.2",
+  "runtime": {
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "cases": [
+    {
+      "id": "AT01",
+      "message_sha256": "386fc46c6a9dc21f42b2f799249cbf30738e70a2ed1ba5a0aa60154634901229",
+      "visible_count": 20,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 4,
+          "end": 7,
+          "quote": "쓰다가",
+          "quote_sha256": "dc5f2b809aaab6242aa88647c41e7a115dbc2622bba235dc13955bdd59d7de95"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 38,
+          "end": 41,
+          "quote": "났어요",
+          "quote_sha256": "d2257d19ac11ac6e987c8604410ee61e43c8b4c81930ab3d86824bfd45e26058"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 6,
+          "end": 10,
+          "quote": "괜찮은데",
+          "quote_sha256": "0c1efc69dc74b8da9f21642e568799f020aca692872f1cbbaf35bbd224367ccc"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 15,
+          "end": 19,
+          "quote": "그러네요",
+          "quote_sha256": "f320583a427f5c837556c7404884a849913f5d3fed2a337628eae7fc511b069e"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 0,
+          "end": 7,
+          "quote": "노트북 쓰다가",
+          "quote_sha256": "9e54e7ae69d60a8c4cc5b64a06b047b419876d59ac54200580332e3aaf4eb53f"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 34,
+          "end": 41,
+          "quote": "느낌이 났어요",
+          "quote_sha256": "92fabfe59ec8886991792c214a8d847830b65ff3fe25648b06bf1e41325f5371"
+        },
+        {
+          "id": "P007",
+          "clause_index": 2,
+          "start": 3,
+          "end": 10,
+          "quote": "데는 괜찮은데",
+          "quote_sha256": "fefb5578f30b772ab71fc8a72566ba6411e975627652d8029aff68066c54e7c0"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 11,
+          "end": 19,
+          "quote": "여기만 그러네요",
+          "quote_sha256": "e68b3291074d5d38d5330733e76e757ee97f71fe0a69fc00dcb427001a016df2"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 30,
+          "end": 41,
+          "quote": "찌릿한 느낌이 났어요",
+          "quote_sha256": "a88b160875f9d0d0b60f5f7da89a018774635e0abba485825b8513949d3e4919"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 0,
+          "end": 10,
+          "quote": "다른 데는 괜찮은데",
+          "quote_sha256": "7a8c4650de8b900edd0ab685da3c02ba8e633c3c99699cd8e8c917965e96d7f7"
+        },
+        {
+          "id": "P011",
+          "clause_index": 2,
+          "start": 6,
+          "end": 19,
+          "quote": "괜찮은데 여기만 그러네요",
+          "quote_sha256": "91ce9bf74782b2870f4f0256829c82410d87a29e3e7f37de46378bf8c9f58710"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 24,
+          "end": 41,
+          "quote": "순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "cbf12d37a2354f3e7ca0e3e366c0918e3ec016471f3b0ab18dd76d7353bc5731"
+        },
+        {
+          "id": "P013",
+          "clause_index": 2,
+          "start": 3,
+          "end": 19,
+          "quote": "데는 괜찮은데 여기만 그러네요",
+          "quote_sha256": "c5f9e2e8a85881c955b0961bba8f3734746b04b762dcb3bc5fd9f6ce807328a7"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 18,
+          "end": 41,
+          "quote": "테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "2943987e30b3946c0037fca3fe758c1fbe3c80e3b813552a5e01b0c021a07422"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 19,
+          "quote": "다른 데는 괜찮은데 여기만 그러네요",
+          "quote_sha256": "c636f3437d7f24d83823bf69ce7c77989654b6078f43dc250d711908a3f17ad0"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 15,
+          "end": 41,
+          "quote": "금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "8a389b297cfea9dbe3c6617944b230cacda87d96f66540965f9ecdb8c206a0a9"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 12,
+          "end": 41,
+          "quote": "닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "e6a38f35cabb7f6f9a2490bba006e386ad7cf0c354e4963c3fb7b9ed6a165a52"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 8,
+          "end": 41,
+          "quote": "손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "4c838802c1b52e0da184d9e199967fa242b6aa44a6383209ebe5f4c312b76078"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 4,
+          "end": 41,
+          "quote": "쓰다가 손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "ddd546e726814246156fdfa060364206cbb98f0a083e9b261fcd644d232498e5"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 0,
+          "end": 41,
+          "quote": "노트북 쓰다가 손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "a5578b5cd0c061ee46cb4281f4f8581dc04a3b6ef4cff18bea2fac0db9f0499c"
+        }
+      ]
+    },
+    {
+      "id": "AT02",
+      "message_sha256": "71aaad129f878d611749d7d42fe10365947a2cf9ee3730339d99cabdaa4ced64",
+      "visible_count": 19,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 13,
+          "end": 17,
+          "quote": "나오는데",
+          "quote_sha256": "8cd1ed8fb4491469acb1874f7e01ac87df54b74d8eba5c38840052347849e1a9"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 49,
+          "end": 55,
+          "quote": "뜨거웠거든요",
+          "quote_sha256": "f2424164a15dd47f1547a695f07ad1b4aecda5bedbf8190a5311ec58767b05b8"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 0,
+          "end": 4,
+          "quote": "점검받고",
+          "quote_sha256": "7ccbd827b51a379d3ec45b373d93bfee930adabd29b4e2274bb45cd974e224fd"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 5,
+          "end": 8,
+          "quote": "싶어요",
+          "quote_sha256": "cc38b96f98104f6017a8fd669c3ee9bca6c2e4593282d0140b39113344a03937"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 11,
+          "end": 17,
+          "quote": "잘 나오는데",
+          "quote_sha256": "a73e19082def26df492b54fc6e3b5c0097aeb5494ec49f30379f18817d8c347c"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 46,
+          "end": 55,
+          "quote": "만큼 뜨거웠거든요",
+          "quote_sha256": "3eab549a00c53a136997e8de10fbb6d04016140d5d59e125a95f8424ea561dc0"
+        },
+        {
+          "id": "P007",
+          "clause_index": 2,
+          "start": 0,
+          "end": 8,
+          "quote": "점검받고 싶어요",
+          "quote_sha256": "fa404b0aaada0f5558929c4766f23a34eea1f6f93395c9f6247a766cbed0e520"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 7,
+          "end": 17,
+          "quote": "바람은 잘 나오는데",
+          "quote_sha256": "a8eb13ae37925aefa54dc70f47b04f3363cfcacd183122268fd81a9179fce923"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 42,
+          "end": 55,
+          "quote": "어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "81d44736eefd8f0e19580f86993e1a58cb815b66faa2565113e4d8781d2a0b62"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 0,
+          "end": 17,
+          "quote": "공기청정기가 바람은 잘 나오는데",
+          "quote_sha256": "82808a00dd54e0780e947503364111a2436c339fb724420816eafb7f4eaf4cf0"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 39,
+          "end": 55,
+          "quote": "대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "930a5e76af4296380b82916d718b338e3585e025f172d25e10cebd565a3d3926"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 36,
+          "end": 55,
+          "quote": "손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "f1f92f964dcdf7a9bc2f114bc8ae015ba175f17b51f92f98472908d4101a117f"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 32,
+          "end": 55,
+          "quote": "부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "979809dfd1a3ffea6c6c2b2bc31ae2ac9aa0f4c5dfd37438168ce4a2741f3f80"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 29,
+          "end": 55,
+          "quote": "연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "9c1072c4b4250d5842203fe276b295a8ad9237f8e62ad035a6499f061d2c66cf"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 26,
+          "end": 55,
+          "quote": "전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "f40813ba1496693a36b364feafc265ecf76ca0ebe590c651737b9a88a9be0cf3"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 21,
+          "end": 55,
+          "quote": "저녁부터 전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "71d736528e67945605bf0301bf73d8f90283a7b7c39baa3ed05bc6fb9272abf3"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 18,
+          "end": 55,
+          "quote": "어제 저녁부터 전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "95b8c56bd8709aac82891ec557e25111d2e755032eff4573b6fb6c6240ccb9ab"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 13,
+          "end": 55,
+          "quote": "나오는데 어제 저녁부터 전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "df70002f0908ea9740576f37dee961b77cef8a2582fc945ff3bcc43b59c28dae"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 11,
+          "end": 55,
+          "quote": "잘 나오는데 어제 저녁부터 전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "2ac5b7beaef204db29e92b50fbc503d41aa25804eae5761e56e5366445f1f71e"
+        }
+      ]
+    },
+    {
+      "id": "AT03",
+      "message_sha256": "9c3fb732581a630a50167a899d6750a7d870c74da6e7c1426dbed150256d518f",
+      "visible_count": 62,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 15,
+          "end": 19,
+          "quote": "꺼냈는데",
+          "quote_sha256": "c51704122536c1c2f53fe1fb89c5f56755fdea623e612ca647310a5c3a2b82f5"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 29,
+          "end": 31,
+          "quote": "길게",
+          "quote_sha256": "e186972cde6d8e80e56a28e5560e8adf2e9df0daccc461229901dd1906b12978"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 32,
+          "end": 33,
+          "quote": "가",
+          "quote_sha256": "64ee5293d31bc58b72d76ae9a86a902e90442428e29f24f4ecb257ba841cdd36"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 34,
+          "end": 36,
+          "quote": "있고",
+          "quote_sha256": "5b58e630dd85c5087c5bd018e0e76cc0fe679f8fbb7822d027d5559663d9c103"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 46,
+          "end": 49,
+          "quote": "떨어져",
+          "quote_sha256": "b25bbda01ba013c5105543dab8908ff84cd4da804873ff650e5f267ecd3c1976"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 50,
+          "end": 53,
+          "quote": "있네요",
+          "quote_sha256": "8295ec426f5c730a98e7ec77bb6a34d90789a222382d7c525a1f6c422ee712aa"
+        },
+        {
+          "id": "P007",
+          "clause_index": 2,
+          "start": 9,
+          "end": 12,
+          "quote": "없어요",
+          "quote_sha256": "a3a387384b956d187d4fad9b40ccd772250bf59565e4457b3caaa51da8b2dd22"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 10,
+          "end": 19,
+          "quote": "케이스를 꺼냈는데",
+          "quote_sha256": "74d369166b898b942def217653251dc6f611e38e105a489041be84396ea97b7f"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 26,
+          "end": 31,
+          "quote": "금이 길게",
+          "quote_sha256": "3b1a8b2a40ac7efd6906b71f323cb081ab6f02e40bf65aaf4a91a6105322ab18"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 29,
+          "end": 33,
+          "quote": "길게 가",
+          "quote_sha256": "2b7eee7526394ca70d54510ae18c9ca687243fd610e6475608b349e7aff033f7"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 32,
+          "end": 36,
+          "quote": "가 있고",
+          "quote_sha256": "1179c076cdcec9d29e45eacca21a9952ef089571e0168bdfcaf6daf8707cba51"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 42,
+          "end": 49,
+          "quote": "조각도 떨어져",
+          "quote_sha256": "d72924aeb3735549198b95f4fdea4308f9e5704b9c920ce5ccbf828014b84da9"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 46,
+          "end": 53,
+          "quote": "떨어져 있네요",
+          "quote_sha256": "92f94f016ba166d2ee237fbf1e30f2a599b061b37b234eb44bd8a6183750474d"
+        },
+        {
+          "id": "P014",
+          "clause_index": 2,
+          "start": 5,
+          "end": 12,
+          "quote": "기억은 없어요",
+          "quote_sha256": "b95675a215ac63e9ce52da0bba94afef6d0e605293bd9e4358b34188197c4f24"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 6,
+          "end": 19,
+          "quote": "이어폰 케이스를 꺼냈는데",
+          "quote_sha256": "e12c627b12743478f00d0ce509c8cfde064a5ef96042ed8da0f90c3930c8e998"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 23,
+          "end": 31,
+          "quote": "옆에 금이 길게",
+          "quote_sha256": "8d0bb1f7bfe04c71f568748e6f51cc83512497408da93329e84940338b838639"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 26,
+          "end": 33,
+          "quote": "금이 길게 가",
+          "quote_sha256": "775c3f8eb596a34c4c8549175a80abfd19d390bdf8eb04b5df050aa9d05c58a2"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 29,
+          "end": 36,
+          "quote": "길게 가 있고",
+          "quote_sha256": "ee3d7c37c7e2d8d284c380796887e9d6b64d52e70d5c2b60dc1406756632139b"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 37,
+          "end": 49,
+          "quote": "플라스틱 조각도 떨어져",
+          "quote_sha256": "867d0e448eb960683b2747a3206f42667f9fc4328863432df4e0f39845706b89"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 42,
+          "end": 53,
+          "quote": "조각도 떨어져 있네요",
+          "quote_sha256": "bd9812fee9c9521fa4966eabd9d6d2ea1c4f7b765b359262bf7ed03e74149456"
+        },
+        {
+          "id": "P021",
+          "clause_index": 2,
+          "start": 0,
+          "end": 12,
+          "quote": "떨어뜨린 기억은 없어요",
+          "quote_sha256": "27305fd35c1291230429732b8aa59fd37c663737176215a7b2fc16c4dbde2de2"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 3,
+          "end": 19,
+          "quote": "무선 이어폰 케이스를 꺼냈는데",
+          "quote_sha256": "12be4c367c2994db893ba91e0f0547d9daeb8073def6dce8ac958d39dcabd8ad"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 20,
+          "end": 31,
+          "quote": "덮개 옆에 금이 길게",
+          "quote_sha256": "99af6bb7d7a86164d8f0917943cfb4e4caa1c2d0b354dadc63db9557fd88b553"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 23,
+          "end": 33,
+          "quote": "옆에 금이 길게 가",
+          "quote_sha256": "2e1dcb7ff8d4dec7c894639465a6d5c389f5a50cae391e52d2739e3228d11bca"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 26,
+          "end": 36,
+          "quote": "금이 길게 가 있고",
+          "quote_sha256": "7ec17e18542367d1b1b16a6e49fbf3fabb7269f841fc19220e184f937b79a51d"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 34,
+          "end": 49,
+          "quote": "있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "b0b69fdb861a1de4c5a6e85f303abfe0e6c6edd769f98d023923fad038145c4c"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 37,
+          "end": 53,
+          "quote": "플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "db93fbedbffbe45c821062d0e0f959126480fc2222d83479d300c12a29287e54"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 0,
+          "end": 19,
+          "quote": "방금 무선 이어폰 케이스를 꺼냈는데",
+          "quote_sha256": "6103caea4eb3b4358472f2768090a623841f8667e31e969844a2cd7a155dbb5d"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 15,
+          "end": 31,
+          "quote": "꺼냈는데 덮개 옆에 금이 길게",
+          "quote_sha256": "06bb10e95098802e7aa350585a1e254163df8566473863f5f0a7dfb8526cfd33"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 20,
+          "end": 33,
+          "quote": "덮개 옆에 금이 길게 가",
+          "quote_sha256": "26b69241b272cf64c59e0bc6ab79efe37b8a572f7aabab6266ae6cee4bd8c5ce"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 23,
+          "end": 36,
+          "quote": "옆에 금이 길게 가 있고",
+          "quote_sha256": "e62054e92ba272b29dc8c910f68cc13b8a4b90f738dca4a4697d0d640718dabf"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 32,
+          "end": 49,
+          "quote": "가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "356e00e40247e9e57fad427fac40444179029917599fcc6e121c490b29bc983e"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 34,
+          "end": 53,
+          "quote": "있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "12297cc3380b37db70ea958a598a92af60b7b50675811e733bdf1464eaadd018"
+        },
+        {
+          "id": "P034",
+          "clause_index": 1,
+          "start": 10,
+          "end": 31,
+          "quote": "케이스를 꺼냈는데 덮개 옆에 금이 길게",
+          "quote_sha256": "cd58eb6ee8b5e273a7d15958044c0322415a6ef54a1d2272fb6813ac4d7442e0"
+        },
+        {
+          "id": "P035",
+          "clause_index": 1,
+          "start": 15,
+          "end": 33,
+          "quote": "꺼냈는데 덮개 옆에 금이 길게 가",
+          "quote_sha256": "68b0607a1626df7651d77be9876e2092418d727f5a3098cb12102058f2fc68ac"
+        },
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 20,
+          "end": 36,
+          "quote": "덮개 옆에 금이 길게 가 있고",
+          "quote_sha256": "65e0954e4dc6082a4561d6fea57dd04fdc7e4186b0115d33622191d09d3b1925"
+        },
+        {
+          "id": "P037",
+          "clause_index": 1,
+          "start": 29,
+          "end": 49,
+          "quote": "길게 가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "761ebb2ded1745422c64b432ed165589e41d277b8dd8461c5f6798f9e12d3701"
+        },
+        {
+          "id": "P038",
+          "clause_index": 1,
+          "start": 32,
+          "end": 53,
+          "quote": "가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "2bbeacbd5f474ab235d17e90d742c9a14cfa0c2fe63ac02442cb24f18d786853"
+        },
+        {
+          "id": "P039",
+          "clause_index": 1,
+          "start": 6,
+          "end": 31,
+          "quote": "이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게",
+          "quote_sha256": "57e5d0bd38856606b313c63f873361693d13195d2c1ce0fe9abaa9e4fd4631f9"
+        },
+        {
+          "id": "P040",
+          "clause_index": 1,
+          "start": 10,
+          "end": 33,
+          "quote": "케이스를 꺼냈는데 덮개 옆에 금이 길게 가",
+          "quote_sha256": "1095750c09ed5773565909e109e0df028aaae2c1edda29a50ddffc64b6cba820"
+        },
+        {
+          "id": "P041",
+          "clause_index": 1,
+          "start": 15,
+          "end": 36,
+          "quote": "꺼냈는데 덮개 옆에 금이 길게 가 있고",
+          "quote_sha256": "f38926bac4c3848c7a1a2a886646aa685832319998c68e361b44c31d0fb29114"
+        },
+        {
+          "id": "P042",
+          "clause_index": 1,
+          "start": 26,
+          "end": 49,
+          "quote": "금이 길게 가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "f19b8f0ffa59b4d5ff7f17ba41cda783e0464e56d7d6a172bede109c027ce81f"
+        },
+        {
+          "id": "P043",
+          "clause_index": 1,
+          "start": 29,
+          "end": 53,
+          "quote": "길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "be582489cb788206d21dd9313f434a74726631d40978e5a34c5110d502057250"
+        },
+        {
+          "id": "P044",
+          "clause_index": 1,
+          "start": 3,
+          "end": 31,
+          "quote": "무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게",
+          "quote_sha256": "4b39eb0283696687df60d60d2379023352c1cd64e12186400cbe42e0bc7a648f"
+        },
+        {
+          "id": "P045",
+          "clause_index": 1,
+          "start": 6,
+          "end": 33,
+          "quote": "이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가",
+          "quote_sha256": "9e320bb75de77b526eaf70543370c9559b91ae132cec1307d5b177f63f9d3c8e"
+        },
+        {
+          "id": "P046",
+          "clause_index": 1,
+          "start": 10,
+          "end": 36,
+          "quote": "케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고",
+          "quote_sha256": "3c077463f4286a50de08b1dc5c8662531ac0c9092ee9c097a151f853acf6fcf5"
+        },
+        {
+          "id": "P047",
+          "clause_index": 1,
+          "start": 23,
+          "end": 49,
+          "quote": "옆에 금이 길게 가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "8328957fa90f8d376167f16bd96addba45ad46e3e437f263ff00f43055aa0c04"
+        },
+        {
+          "id": "P048",
+          "clause_index": 1,
+          "start": 26,
+          "end": 53,
+          "quote": "금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "a5408270567e4ef33511e1775a71031ec774b9b020083e932e918c24884245f0"
+        },
+        {
+          "id": "P049",
+          "clause_index": 1,
+          "start": 0,
+          "end": 31,
+          "quote": "방금 무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게",
+          "quote_sha256": "9153a25160c1213076291f2f8bbdf41597d6b114b11d5aa892208b20bfd06984"
+        },
+        {
+          "id": "P050",
+          "clause_index": 1,
+          "start": 3,
+          "end": 33,
+          "quote": "무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가",
+          "quote_sha256": "4b1873098e05cff88f213d033963cec4f857a18ed13cbe9c413f4560bf3ddd23"
+        },
+        {
+          "id": "P051",
+          "clause_index": 1,
+          "start": 6,
+          "end": 36,
+          "quote": "이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고",
+          "quote_sha256": "2f7b6230ff7551717efbc301753336a132c448d329ef34feddf740f9e796bf66"
+        },
+        {
+          "id": "P052",
+          "clause_index": 1,
+          "start": 20,
+          "end": 49,
+          "quote": "덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "75293c18f849f165044f6c7612d57e6b399a076f18e77629b667d724422473b0"
+        },
+        {
+          "id": "P053",
+          "clause_index": 1,
+          "start": 23,
+          "end": 53,
+          "quote": "옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "cb9408c03cc426a1c8ef9ad8f850b730a14f69152c30d70eec03ad6c030c9b04"
+        },
+        {
+          "id": "P054",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "방금 무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가",
+          "quote_sha256": "df794c793a8b759d930e8c6de66a465124dadcf0655c8f27ef9660e3837b9549"
+        },
+        {
+          "id": "P055",
+          "clause_index": 1,
+          "start": 3,
+          "end": 36,
+          "quote": "무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고",
+          "quote_sha256": "c1ca0c1e934d78135ad77f36a7b50a8414a3e829ad39c36b5f4f8e940ba37962"
+        },
+        {
+          "id": "P056",
+          "clause_index": 1,
+          "start": 15,
+          "end": 49,
+          "quote": "꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "fa117a1a541d05b8cbbc6fc2da557ce165e4b8ac79bd0ba2cdb1c313350fcd83"
+        },
+        {
+          "id": "P057",
+          "clause_index": 1,
+          "start": 20,
+          "end": 53,
+          "quote": "덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "4d6b325ab622c5a84c8ee0d8fadd409c88cb62f53ee51d0d115f69f9b5373dd6"
+        },
+        {
+          "id": "P058",
+          "clause_index": 1,
+          "start": 0,
+          "end": 36,
+          "quote": "방금 무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고",
+          "quote_sha256": "60d7a1795160ce321d42a277c2a5114ef833d69749b4ff6c5bf91c40b8e2acbd"
+        },
+        {
+          "id": "P059",
+          "clause_index": 1,
+          "start": 10,
+          "end": 49,
+          "quote": "케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "95997c248bbcd51a8b8a07d2509421cf7fe9c9b26e5b710f008f5e2752e1684f"
+        },
+        {
+          "id": "P060",
+          "clause_index": 1,
+          "start": 15,
+          "end": 53,
+          "quote": "꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "6f86d4a95fa0474db1d9ffecc8e046a1064828bf38b0fc2c9cca3df97a124b3f"
+        },
+        {
+          "id": "P061",
+          "clause_index": 1,
+          "start": 6,
+          "end": 49,
+          "quote": "이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "4c779cd8ff815444055fb3a24cc60d18343437d0b630a81b93ae8fd03a4814db"
+        },
+        {
+          "id": "P062",
+          "clause_index": 1,
+          "start": 10,
+          "end": 53,
+          "quote": "케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "daa8759b0cbe1ccaf3742b72d27af30a1abc743f00a285613c8e600cd1e2f6d6"
+        }
+      ]
+    },
+    {
+      "id": "AT04",
+      "message_sha256": "5eee82ddf2cebad1200a6114a7ff847b5cf5ecec3f94a41a1631a74399643abd",
+      "visible_count": 32,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 10,
+          "end": 17,
+          "quote": "스팀다리미인데",
+          "quote_sha256": "718f8f0cb33272a7339ea743827cffa3337cc5602b86e6f99478a6b02dc193f9"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 21,
+          "end": 24,
+          "quote": "보니까",
+          "quote_sha256": "da5702f163f863395e8ee60f7ec8c1a4a82d0b914a743c3c45f623cda427a70d"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 51,
+          "end": 53,
+          "quote": "새고",
+          "quote_sha256": "f08abe576f31146c899d7116bbcc8778bf4432028cf67f1a2cf4d720a1daaf67"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 54,
+          "end": 57,
+          "quote": "있어요",
+          "quote_sha256": "499f8423f214354759ff6d502dc466aac2ab3e6e94ea6f9e2771e16bdc86e221"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 5,
+          "end": 17,
+          "quote": "멀쩡했던 스팀다리미인데",
+          "quote_sha256": "07b851651e5e09e53e5329b2f319c5fa416632c9b75f232eca52e3961b634f99"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 18,
+          "end": 24,
+          "quote": "오늘 보니까",
+          "quote_sha256": "274705d50047b5b531081deef731459d027a890647b30ec01ee9c92b50ffdeb2"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 47,
+          "end": 53,
+          "quote": "조금씩 새고",
+          "quote_sha256": "1bf30bc8dc1702fc1c253af946228396e98d49c8f954287d1d424bbefc1c2ce6"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 51,
+          "end": 57,
+          "quote": "새고 있어요",
+          "quote_sha256": "9de71142fec424c1cc44badc6d7cb1c4a8556824b3d4c10970d1e1d009a45bc0"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 0,
+          "end": 17,
+          "quote": "전날까지 멀쩡했던 스팀다리미인데",
+          "quote_sha256": "bcd5e179e9671e5ee728d914d7751eb1242fd381a57203d288366e8b16488d25"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 10,
+          "end": 24,
+          "quote": "스팀다리미인데 오늘 보니까",
+          "quote_sha256": "53098f19be3fa972a101c61bfcefd31b5f3b0f92f24ef5d8b53df5373758c810"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 44,
+          "end": 53,
+          "quote": "물이 조금씩 새고",
+          "quote_sha256": "55ca3b297e983fea7fe34f956036004150957056d5d7741fed9c688bf9f57820"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 47,
+          "end": 57,
+          "quote": "조금씩 새고 있어요",
+          "quote_sha256": "2482103b520f72119c0d125770acd12568868d0e1609557b083f02e868feaa37"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 5,
+          "end": 24,
+          "quote": "멀쩡했던 스팀다리미인데 오늘 보니까",
+          "quote_sha256": "197fb377587bae399c7d20cbfd056c2734a2300442932072da52d9eaaba78340"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 41,
+          "end": 53,
+          "quote": "맑은 물이 조금씩 새고",
+          "quote_sha256": "fc026d7c39d25e8232b737603c7036dbacb8ed5a9ecc005abe1334743216b1f3"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 44,
+          "end": 57,
+          "quote": "물이 조금씩 새고 있어요",
+          "quote_sha256": "cf80f86fa337bf73483544cbde137e0d4abee16b324d53515503c0460cd34d77"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 24,
+          "quote": "전날까지 멀쩡했던 스팀다리미인데 오늘 보니까",
+          "quote_sha256": "fa7b54f0bd469cc4488815bf174e796100da82fce521ec67dfd1b4887965924e"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 36,
+          "end": 53,
+          "quote": "이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "c625582eccda10f4dc078ddd0229778afea79abe673d3497e8e2929c09e3d6f3"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 41,
+          "end": 57,
+          "quote": "맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "fe01fd44290df32f1c79d534a7c5436e1c35234a3f31f6012c5d59b85c9b3925"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 33,
+          "end": 53,
+          "quote": "아래 이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "25b7334e2a3826c0160c519289a482b25b740355d96d904a2c443c6888435545"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 36,
+          "end": 57,
+          "quote": "이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "bfae7686ad10c3b654c9ea9d7ef6eaba7b406a1ec4bffaa38abafded804b0c61"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 31,
+          "end": 53,
+          "quote": "통 아래 이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "20a1d9ee23b029f26944065c2d78b828b83b9bdcd554be18af68bcd6d1d60789"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 33,
+          "end": 57,
+          "quote": "아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "9ef1cd3f1ee5f9a1395ef349d97130e41b293384c3a20dcd3b03e2eee04f9dcd"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 28,
+          "end": 53,
+          "quote": "넣는 통 아래 이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "93189b830d3b5e1d522c43057abe19d52fc161eb5179be9ff3b994f0816827dc"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 31,
+          "end": 57,
+          "quote": "통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "c45c079cf743d1fd8903bbf457793f1d2cc42a715395bbd7e1320fe85f3b19f8"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 25,
+          "end": 53,
+          "quote": "물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "429d919baad815d648d72898bae1fe30d097be6e9cb65d02f20b0b09d0b25066"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 28,
+          "end": 57,
+          "quote": "넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "e35eea55dced8bd4b14f03d5b217aec6134bca367ee349c7c09d45c8105abcc8"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 21,
+          "end": 53,
+          "quote": "보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "a17aaec99e87a8272906a98369afac8e3977a33ea770da0ec44583015449d8ce"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 25,
+          "end": 57,
+          "quote": "물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "a95a2b10ad851555f986bc0614a62ec9824c5df1716fca5cb228377b12b0316e"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 18,
+          "end": 53,
+          "quote": "오늘 보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "8dbcbd0aa5f3c97dc54d912f6eac0ebb565f67c35d4027595f812498004d4df1"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 21,
+          "end": 57,
+          "quote": "보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "8330235934bd49e22e658b1e99ad551330f69661fc8be1055aeaa44df0d52f13"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 10,
+          "end": 53,
+          "quote": "스팀다리미인데 오늘 보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "02e7993528e86151dbb72216ac69179072e2c09157938ccfa76040a54fdc0425"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 18,
+          "end": 57,
+          "quote": "오늘 보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "15549e306344d2b0632cb5100ebb807bb2ee6110be19daabd7925c940df2a53d"
+        }
+      ]
+    },
+    {
+      "id": "AT05",
+      "message_sha256": "f35e5436709a901f16e357be7dbc5b6d6d49def367411cdaab28b9b0f1c7bf5e",
+      "visible_count": 69,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 23,
+          "end": 25,
+          "quote": "고여",
+          "quote_sha256": "eddc5b0e8fb654975e66879f6780c965cb2317e39c857ba969dd80e67b8c3d1b"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 26,
+          "end": 29,
+          "quote": "있길래",
+          "quote_sha256": "3c9046cbaede3425ba2da155ef845991e4fad549923c62b95d32bbe7e39b58e5"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 33,
+          "end": 36,
+          "quote": "봤더니",
+          "quote_sha256": "0a51443183fca5f3afad8440e70a90adb90d50f7052317cf06358a08602b95c3"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 57,
+          "end": 61,
+          "quote": "떨어지고",
+          "quote_sha256": "57dfb713b3f94cdd9f4f48b11e32f880490e31f18e70efea75c0b0cbca40327f"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 25,
+          "end": 28,
+          "quote": "먹어서",
+          "quote_sha256": "fde9845da352d414d3013734eec9285389b8e18d6121c8062dea834c3aaf00b5"
+        },
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 32,
+          "end": 36,
+          "quote": "수리하고",
+          "quote_sha256": "827d560b4d3afc2ea0cbdf3926c024e38cbbb611a26507e09e82f512bcb0a7d3"
+        },
+        {
+          "id": "P007",
+          "clause_index": 2,
+          "start": 37,
+          "end": 41,
+          "quote": "싶습니다",
+          "quote_sha256": "32b6ca769f647bab6e2dd10cac5100bd9f94741dfb6c2d79dccc2c0a8ca710a2"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 20,
+          "end": 25,
+          "quote": "물이 고여",
+          "quote_sha256": "d3eff6337c4c649d1cf1cbecc7b1e986ea1bfd63000f1e563f487f31a76adfbe"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 23,
+          "end": 29,
+          "quote": "고여 있길래",
+          "quote_sha256": "5a829899b347bb864597128565ac8df6b08615676023197f27af65ed99e2fa4e"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 30,
+          "end": 36,
+          "quote": "위를 봤더니",
+          "quote_sha256": "3e1c16d2a23f0132cf39212fa178371e3c51313a0facaad105101f84285ad171"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 54,
+          "end": 61,
+          "quote": "뚝뚝 떨어지고",
+          "quote_sha256": "dd73b645928c624e0246aabf1a761a0a3169c958913a930985ee7502d4b2726d"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 23,
+          "end": 28,
+          "quote": "안 먹어서",
+          "quote_sha256": "922ad63808adb2dbb8a0776107a1f4ff5ac5dfd3c59c1d15d03b45de16a3dac2"
+        },
+        {
+          "id": "P013",
+          "clause_index": 2,
+          "start": 29,
+          "end": 36,
+          "quote": "그걸 수리하고",
+          "quote_sha256": "510c106bd42a464e354cb78cbc08d9717189da321cebcedb16f55bf02b30d042"
+        },
+        {
+          "id": "P014",
+          "clause_index": 2,
+          "start": 32,
+          "end": 41,
+          "quote": "수리하고 싶습니다",
+          "quote_sha256": "0a7c43a1b64bb43a6832934dc4909607515a063c2cd6a88fbe63f2d8e0bfda41"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 17,
+          "end": 25,
+          "quote": "밑에 물이 고여",
+          "quote_sha256": "611453cd7c9280f564518568a001f16063d59b49820366ad35a07185cf5d632e"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 20,
+          "end": 29,
+          "quote": "물이 고여 있길래",
+          "quote_sha256": "ea46baa2fc57539a6561a48378d0c69db77490df0df549fd80d4e22d5c69b3e1"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 26,
+          "end": 36,
+          "quote": "있길래 위를 봤더니",
+          "quote_sha256": "e781da0c4d4522f42f58ad70e00168a53dcd9c7ccf76395d7da86eb0c00d1dc4"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 51,
+          "end": 61,
+          "quote": "물이 뚝뚝 떨어지고",
+          "quote_sha256": "69c7f46e66e90c27b4ae9038be3d44a25df695bd61707838947cff5f9da0aed4"
+        },
+        {
+          "id": "P019",
+          "clause_index": 2,
+          "start": 19,
+          "end": 28,
+          "quote": "버튼이 안 먹어서",
+          "quote_sha256": "0ba334ee5a39d8e6859a7c1823b31555db2ef90816265432a48bb4834f03a42d"
+        },
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 25,
+          "end": 36,
+          "quote": "먹어서 그걸 수리하고",
+          "quote_sha256": "3234c64233bc9953598b06bb91b435e6db9c2826689522cd186b5cb7c3161655"
+        },
+        {
+          "id": "P021",
+          "clause_index": 2,
+          "start": 29,
+          "end": 41,
+          "quote": "그걸 수리하고 싶습니다",
+          "quote_sha256": "36464b9f1b859cac672f6550e1356be7269cd80a06e45b5943e6b4a9071d4c2a"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 13,
+          "end": 25,
+          "quote": "라디오 밑에 물이 고여",
+          "quote_sha256": "d0414b16dced8b0dea2c9755e846d04a4fe5751b08a01e5387449588acc0513d"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 17,
+          "end": 29,
+          "quote": "밑에 물이 고여 있길래",
+          "quote_sha256": "ac9588c656a0cac48552fd4b43d02587cb1268a003a91dcdc667ffa85e6d9366"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 23,
+          "end": 36,
+          "quote": "고여 있길래 위를 봤더니",
+          "quote_sha256": "fbcf83f0394148fa307a1d2753bc3697609bad690c55cdeebb1e8adf0f38733e"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 46,
+          "end": 61,
+          "quote": "화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "b527acee846a937746866b89c3122c3e957031d7eded760e6c0b1b3bfe98211e"
+        },
+        {
+          "id": "P026",
+          "clause_index": 2,
+          "start": 16,
+          "end": 28,
+          "quote": "조절 버튼이 안 먹어서",
+          "quote_sha256": "a5027a4c28a59e19c1f70e03468cdc4cad47a6a1af09103690f2ac0e9e4b7572"
+        },
+        {
+          "id": "P027",
+          "clause_index": 2,
+          "start": 23,
+          "end": 36,
+          "quote": "안 먹어서 그걸 수리하고",
+          "quote_sha256": "d62750dd8b5734e5ba596fb73a8600ccdf44957aff49ae8df15123969261c7b8"
+        },
+        {
+          "id": "P028",
+          "clause_index": 2,
+          "start": 25,
+          "end": 41,
+          "quote": "먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "ec819168f34546a293374e533d5485dfa9aa729d686e591872632fb9e5e49a5c"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 10,
+          "end": 25,
+          "quote": "소형 라디오 밑에 물이 고여",
+          "quote_sha256": "09e348954d9791f74e0fa7b94962f6adfda3101b432a7b31bce34a0ccddf9db4"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 13,
+          "end": 29,
+          "quote": "라디오 밑에 물이 고여 있길래",
+          "quote_sha256": "fc8d07bcf51034b99ae1e6a2a75aad0676625dd99ed8348b098d20c649d3e52c"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 20,
+          "end": 36,
+          "quote": "물이 고여 있길래 위를 봤더니",
+          "quote_sha256": "0a03627a85ebba8c9debb37ce84a5b33d4144ef2753b0a548aa1b0721a52177c"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 43,
+          "end": 61,
+          "quote": "위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "fa7eda3f56d0410490fab50df8f33134521c19d8fa8ee89259d3372ecf697528"
+        },
+        {
+          "id": "P033",
+          "clause_index": 2,
+          "start": 12,
+          "end": 28,
+          "quote": "주파수 조절 버튼이 안 먹어서",
+          "quote_sha256": "7824f9cc7feceee45e7e4494e0d32e3a0f84353a6364dac5a14e12a59d25fcf9"
+        },
+        {
+          "id": "P034",
+          "clause_index": 2,
+          "start": 19,
+          "end": 36,
+          "quote": "버튼이 안 먹어서 그걸 수리하고",
+          "quote_sha256": "e9cc42c93e868223895f7f685e4d0a8c763218d865225da88da585a2512ebda5"
+        },
+        {
+          "id": "P035",
+          "clause_index": 2,
+          "start": 23,
+          "end": 41,
+          "quote": "안 먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "45f273d8ef50e8762371761bfe9773acf0edeaa9c1932ae4f9e17a94c84c6441"
+        },
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 7,
+          "end": 25,
+          "quote": "있는 소형 라디오 밑에 물이 고여",
+          "quote_sha256": "669ef10f9b78f2d6710b748b4b01fd3676b0b18b7d25fb845c652ec561befdfd"
+        },
+        {
+          "id": "P037",
+          "clause_index": 1,
+          "start": 10,
+          "end": 29,
+          "quote": "소형 라디오 밑에 물이 고여 있길래",
+          "quote_sha256": "2c57b472e8e609e3bb2ddbd52fe3a691a818b0bd0f2028dd71d6def0126f1065"
+        },
+        {
+          "id": "P038",
+          "clause_index": 1,
+          "start": 17,
+          "end": 36,
+          "quote": "밑에 물이 고여 있길래 위를 봤더니",
+          "quote_sha256": "b908cd2b2171f1ae565a3f6b66b1d0758eb256759f324352a233c246d5c4bd0f"
+        },
+        {
+          "id": "P039",
+          "clause_index": 1,
+          "start": 40,
+          "end": 61,
+          "quote": "바로 위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "b9e4fbd66ec4687dfc7676acae619bd2a9ffd2fdb50894de82e8bcb95238b7e2"
+        },
+        {
+          "id": "P040",
+          "clause_index": 2,
+          "start": 8,
+          "end": 28,
+          "quote": "전부터 주파수 조절 버튼이 안 먹어서",
+          "quote_sha256": "45ffda2812ed168ffdd4c0d01a8f9101de38a845c02ab4a3df97944eed3fd9f3"
+        },
+        {
+          "id": "P041",
+          "clause_index": 2,
+          "start": 16,
+          "end": 36,
+          "quote": "조절 버튼이 안 먹어서 그걸 수리하고",
+          "quote_sha256": "342abd0ae26ca4045ec9ba201501ba49ee3a4b9fdc92ae424c7943268ec25861"
+        },
+        {
+          "id": "P042",
+          "clause_index": 2,
+          "start": 19,
+          "end": 41,
+          "quote": "버튼이 안 먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "e26b85eda715b4812fde095fdf1eed17d26a87e7337624a4eeb0b5f735baba8c"
+        },
+        {
+          "id": "P043",
+          "clause_index": 1,
+          "start": 3,
+          "end": 25,
+          "quote": "선반에 있는 소형 라디오 밑에 물이 고여",
+          "quote_sha256": "ab0fddfcb908d48b42a52a5980a125c147c75fdef395018fa3dc7e6e912c1f7d"
+        },
+        {
+          "id": "P044",
+          "clause_index": 1,
+          "start": 7,
+          "end": 29,
+          "quote": "있는 소형 라디오 밑에 물이 고여 있길래",
+          "quote_sha256": "0926de1511a1e60efdc66a0b4763c7d5fc719513fb478005d668efed0772342b"
+        },
+        {
+          "id": "P045",
+          "clause_index": 1,
+          "start": 13,
+          "end": 36,
+          "quote": "라디오 밑에 물이 고여 있길래 위를 봤더니",
+          "quote_sha256": "76bddedb2f65ee66baf548121d76e6491710774b4a6cb452d41f32b3d53f4a28"
+        },
+        {
+          "id": "P046",
+          "clause_index": 1,
+          "start": 37,
+          "end": 61,
+          "quote": "선반 바로 위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "2205727afc9314fabf779a87922abde63924f645ddc7a0c8962f9048562673b2"
+        },
+        {
+          "id": "P047",
+          "clause_index": 2,
+          "start": 5,
+          "end": 28,
+          "quote": "며칠 전부터 주파수 조절 버튼이 안 먹어서",
+          "quote_sha256": "b933185f2a9aeaf1ef32232e7878750c6b7fb05e93b57bee49814ea15e2b98d2"
+        },
+        {
+          "id": "P048",
+          "clause_index": 2,
+          "start": 12,
+          "end": 36,
+          "quote": "주파수 조절 버튼이 안 먹어서 그걸 수리하고",
+          "quote_sha256": "23350edd878df1c967914ff90c209a2dade77aacfcc88ab5954bb5c2d860fa7f"
+        },
+        {
+          "id": "P049",
+          "clause_index": 2,
+          "start": 16,
+          "end": 41,
+          "quote": "조절 버튼이 안 먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "00eba96448c6998764cf1dfaf3120779b7e70d62fa1b1d10a1c505b75137b155"
+        },
+        {
+          "id": "P050",
+          "clause_index": 1,
+          "start": 0,
+          "end": 25,
+          "quote": "주방 선반에 있는 소형 라디오 밑에 물이 고여",
+          "quote_sha256": "f9e74aea707057c8f6e06f2b0b4a526a7e21fc7af9c495ba7888d71cad0f2edb"
+        },
+        {
+          "id": "P051",
+          "clause_index": 1,
+          "start": 3,
+          "end": 29,
+          "quote": "선반에 있는 소형 라디오 밑에 물이 고여 있길래",
+          "quote_sha256": "9336da92da4b38efc79f4de5f7ade826bc36147d90e227d4b1a3d59c268d5bdd"
+        },
+        {
+          "id": "P052",
+          "clause_index": 1,
+          "start": 10,
+          "end": 36,
+          "quote": "소형 라디오 밑에 물이 고여 있길래 위를 봤더니",
+          "quote_sha256": "816fcad8f468f3de8b29b1bdc99d83ff04ae7f410add95f3be2a35beae1bd19a"
+        },
+        {
+          "id": "P053",
+          "clause_index": 1,
+          "start": 33,
+          "end": 61,
+          "quote": "봤더니 선반 바로 위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "7261ad9644a771fc794a38eb4200d55af1d6080551ee995318d3d99c6d2d9f3a"
+        },
+        {
+          "id": "P054",
+          "clause_index": 2,
+          "start": 0,
+          "end": 28,
+          "quote": "라디오는 며칠 전부터 주파수 조절 버튼이 안 먹어서",
+          "quote_sha256": "38b24036ce381014283b4e2efb4f44d4375731fc7d2152397afb856e76517b5a"
+        },
+        {
+          "id": "P055",
+          "clause_index": 2,
+          "start": 8,
+          "end": 36,
+          "quote": "전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고",
+          "quote_sha256": "c0b7878ce7c955b19fb61d03cdc6e91c5385cb50732f71f815220dcd21cc8e41"
+        },
+        {
+          "id": "P056",
+          "clause_index": 2,
+          "start": 12,
+          "end": 41,
+          "quote": "주파수 조절 버튼이 안 먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "1b7ff7440d04fb98c2b7893b555b661f6c0bc836e3b9097168e4d427eb90498d"
+        },
+        {
+          "id": "P057",
+          "clause_index": 1,
+          "start": 0,
+          "end": 29,
+          "quote": "주방 선반에 있는 소형 라디오 밑에 물이 고여 있길래",
+          "quote_sha256": "c09d080098697728a6a91c92bdd8f9d39221d34d7cf37933286ba55e9ce668e3"
+        },
+        {
+          "id": "P058",
+          "clause_index": 1,
+          "start": 7,
+          "end": 36,
+          "quote": "있는 소형 라디오 밑에 물이 고여 있길래 위를 봤더니",
+          "quote_sha256": "8b2fb3ea08bb454573e3fa41fbcb220e556e15ed8d28293bbd0ee1640a73b7ee"
+        },
+        {
+          "id": "P059",
+          "clause_index": 1,
+          "start": 30,
+          "end": 61,
+          "quote": "위를 봤더니 선반 바로 위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "33ba19e666ee7320922797f4f10bd1f3a3219c9c70e3694740ee6723a487e3fe"
+        },
+        {
+          "id": "P060",
+          "clause_index": 2,
+          "start": 5,
+          "end": 36,
+          "quote": "며칠 전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고",
+          "quote_sha256": "28e94a9f9a09ade4a8ee69e92d564e15e3ef81c64dc28f619b586a8fbdc1471f"
+        },
+        {
+          "id": "P061",
+          "clause_index": 2,
+          "start": 8,
+          "end": 41,
+          "quote": "전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "441762d70be2effb577d51baa4b9eab593517f4ac48b48711ee3de8192f0b83b"
+        },
+        {
+          "id": "P062",
+          "clause_index": 1,
+          "start": 3,
+          "end": 36,
+          "quote": "선반에 있는 소형 라디오 밑에 물이 고여 있길래 위를 봤더니",
+          "quote_sha256": "0d2d0dff37430b42604f5796cd0b57d614c2e7ac1e6e14f7cc73184d721aab2e"
+        },
+        {
+          "id": "P063",
+          "clause_index": 1,
+          "start": 26,
+          "end": 61,
+          "quote": "있길래 위를 봤더니 선반 바로 위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "4f456acdb645f1331e114f8cf68a4cb9baa30ab1b8cd540bc37958df40d0b5ae"
+        },
+        {
+          "id": "P064",
+          "clause_index": 2,
+          "start": 0,
+          "end": 36,
+          "quote": "라디오는 며칠 전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고",
+          "quote_sha256": "fbc19af7fbd1838de1911de1fb564102d831880decd4d3a34dc567472481dd9b"
+        },
+        {
+          "id": "P065",
+          "clause_index": 2,
+          "start": 5,
+          "end": 41,
+          "quote": "며칠 전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "e68533dd8dc680173fa614a6681982e64f9ad2b5253891b44d040cdcc6ff3c9a"
+        },
+        {
+          "id": "P066",
+          "clause_index": 1,
+          "start": 0,
+          "end": 36,
+          "quote": "주방 선반에 있는 소형 라디오 밑에 물이 고여 있길래 위를 봤더니",
+          "quote_sha256": "c68c14f0895099f236f2799edc4c75533f6470bd25f670c3801a3c6547364860"
+        },
+        {
+          "id": "P067",
+          "clause_index": 1,
+          "start": 23,
+          "end": 61,
+          "quote": "고여 있길래 위를 봤더니 선반 바로 위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "1dea2a096569d28d6cc983c1965f7f577818071d37080edfd5541131bb8899d9"
+        },
+        {
+          "id": "P068",
+          "clause_index": 2,
+          "start": 0,
+          "end": 41,
+          "quote": "라디오는 며칠 전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "c6e2ebabd7e55d49125f5bf779e500a0b37337c6c85f0ab37f617889f75ca17a"
+        },
+        {
+          "id": "P069",
+          "clause_index": 1,
+          "start": 20,
+          "end": 61,
+          "quote": "물이 고여 있길래 위를 봤더니 선반 바로 위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "95dc18da636b5bf9e04dea70e545a2359c94a0b8868173304aeb964bc4bfca6b"
+        }
+      ]
+    },
+    {
+      "id": "AT06",
+      "message_sha256": "fa9cb7eecb1905111e4f1f5c5155ba91764e09d7a5b4cdda3ac83643cc94a353",
+      "visible_count": 40,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 14,
+          "end": 19,
+          "quote": "갈라졌다고",
+          "quote_sha256": "2afbbc15a5e956dc6c0ee7e5124f4482797cb26d21f766465207832d95e98c65"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 20,
+          "end": 26,
+          "quote": "말씀드렸는데",
+          "quote_sha256": "e47976a3fc1a806ea3b1ae8a7768e503bab4c24f270f113c6d1960854aeecf4c"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 30,
+          "end": 33,
+          "quote": "보니까",
+          "quote_sha256": "da5702f163f863395e8ee60f7ec8c1a4a82d0b914a743c3c45f623cda427a70d"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 47,
+          "end": 51,
+          "quote": "타일이고",
+          "quote_sha256": "1c7b2f7c6a14e2b2140471147b4f615f779e6235112df8a4dec0862dc0f59146"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 62,
+          "end": 65,
+          "quote": "없네요",
+          "quote_sha256": "6cd7bbf5590d178ca37cb64c2c57aa5e388514fa2c2b55517f95180cfffa06bc"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 9,
+          "end": 19,
+          "quote": "충전대가 갈라졌다고",
+          "quote_sha256": "c0baebcdebcf9ddf7df38e1a107d2b1beae3f9d092affa79bf0eec808f77c365"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 14,
+          "end": 26,
+          "quote": "갈라졌다고 말씀드렸는데",
+          "quote_sha256": "97952d4f541f7c292a71140391fe94d41ce96cbf394f748eb53f4a181771772c"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 27,
+          "end": 33,
+          "quote": "다시 보니까",
+          "quote_sha256": "a7a7661db47b3b66eae0a7a9f1e9b8841d4f721fa758cdea396553fd942ccd7e"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 45,
+          "end": 51,
+          "quote": "옆 타일이고",
+          "quote_sha256": "f4a70c5bb2ba0b115d8a760600e5da9345d108890adaf48d2486cf029d2d9f1f"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 58,
+          "end": 65,
+          "quote": "균열이 없네요",
+          "quote_sha256": "d80c3d961a633f6ab91ea1d3515d79adba199dc082869d13373f4d115a42078d"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 4,
+          "end": 19,
+          "quote": "전동칫솔 충전대가 갈라졌다고",
+          "quote_sha256": "bf704052b17d79783c8c401115419d3076e67a6618b6fe44fe396c40ae1c13e7"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 9,
+          "end": 26,
+          "quote": "충전대가 갈라졌다고 말씀드렸는데",
+          "quote_sha256": "3584686671a98e474f13ea51eb5ba92a3f2339c926f131851b459853b19ac00f"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 20,
+          "end": 33,
+          "quote": "말씀드렸는데 다시 보니까",
+          "quote_sha256": "134c57b09615310220d20861aeab0f8b872f5ad01784e949c4fe05235156da1a"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 41,
+          "end": 51,
+          "quote": "세면대 옆 타일이고",
+          "quote_sha256": "98d6991cb6827cbd2ebb6810b6805a022dd0fbef55ddca995f4d274ad89d55c0"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 52,
+          "end": 65,
+          "quote": "충전대에는 균열이 없네요",
+          "quote_sha256": "3f165c17d046c576710141dc1a82a896ee937cf1224ea4a38500046590130e71"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 19,
+          "quote": "처음엔 전동칫솔 충전대가 갈라졌다고",
+          "quote_sha256": "91bdb3c6772b25e029d476ad79a8fdfb9e94b95efbe06104460fe7607d86a1a9"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 4,
+          "end": 26,
+          "quote": "전동칫솔 충전대가 갈라졌다고 말씀드렸는데",
+          "quote_sha256": "ef0210c6101587a13b73fd42274343080c35a6f7e9a316022920c380b613e978"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 14,
+          "end": 33,
+          "quote": "갈라졌다고 말씀드렸는데 다시 보니까",
+          "quote_sha256": "8a0248cf22e6d94d8d95edfa730ca2681d4560e82c1a6cee98acb49c3e1de64b"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 39,
+          "end": 51,
+          "quote": "건 세면대 옆 타일이고",
+          "quote_sha256": "192d5544d3b28248b7d69aa366aeef82a06a7a1295e821a7dfd85fcd414e2840"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 47,
+          "end": 65,
+          "quote": "타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "d431e5de16fa86322fa820123e1f0d2f8ad4f055ea1b50c423f78a83a329a3d1"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 0,
+          "end": 26,
+          "quote": "처음엔 전동칫솔 충전대가 갈라졌다고 말씀드렸는데",
+          "quote_sha256": "ecb45c32b7609e0e5a171f3693ddbe87c9e0c04dbde0a0f0dbfff92efbc7a3c2"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 9,
+          "end": 33,
+          "quote": "충전대가 갈라졌다고 말씀드렸는데 다시 보니까",
+          "quote_sha256": "6bb640ce38f901cba06a6659e68f619b1f81dd725f3082c07f3fa4df01f88332"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 37,
+          "end": 51,
+          "quote": "간 건 세면대 옆 타일이고",
+          "quote_sha256": "a267a9d29f91242f620faaac0aa10af6860754c1918c897a5e02b58a0380a1df"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 45,
+          "end": 65,
+          "quote": "옆 타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "18556c2511682acf9f9bb56de425d9518c82e488aa4c9f80ecd7b9ab8e1bb4a3"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 4,
+          "end": 33,
+          "quote": "전동칫솔 충전대가 갈라졌다고 말씀드렸는데 다시 보니까",
+          "quote_sha256": "014279f663671e1d2b2aac7af4eb2a3f9c7e0c87c4c39e1a52583d1ac00bebe1"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 34,
+          "end": 51,
+          "quote": "금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "d0de9695f29dd5afec35e2839ed17e840c7ff851f3df956efa48162c65122078"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 41,
+          "end": 65,
+          "quote": "세면대 옆 타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "a03066d00ccb4b354fccb91d201768f52e3c0062c847572728d0b9cb09d02b6d"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "처음엔 전동칫솔 충전대가 갈라졌다고 말씀드렸는데 다시 보니까",
+          "quote_sha256": "fbd77ce064847dd9a4a0a05a6bf879d8c41bf0891c7b351dd4276d3313d1772f"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 30,
+          "end": 51,
+          "quote": "보니까 금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "3d3530d73d77df8edae261d6c487e1608cf0c5d34e98a1d4906627187fb5f29e"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 39,
+          "end": 65,
+          "quote": "건 세면대 옆 타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "84e4e90cb320267ec84917c99c1a434ff7a9f1bc70abfc1506613544cd89bd68"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 27,
+          "end": 51,
+          "quote": "다시 보니까 금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "dfd79a8950b1071b25362bcd0972480c79b0ebd54e2834f29cca4bc86bef480e"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 37,
+          "end": 65,
+          "quote": "간 건 세면대 옆 타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "731303b313d1f122cfe0dc439e78aac132e35a98a4ea49ab7ae10abc2c78ce63"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 20,
+          "end": 51,
+          "quote": "말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "015bf01d40dd214403aa7da0052b8a995b913c4a532a2500ea2a2d1c65836aef"
+        },
+        {
+          "id": "P034",
+          "clause_index": 1,
+          "start": 34,
+          "end": 65,
+          "quote": "금이 간 건 세면대 옆 타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "732884fbacafb9815cde2a6600ce4f98b5be3cf685eacbea75132178e40b9a77"
+        },
+        {
+          "id": "P035",
+          "clause_index": 1,
+          "start": 14,
+          "end": 51,
+          "quote": "갈라졌다고 말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "72ff90d4aa0bc50ec5991ddb89fb9042f4c3699e0ae8a57c547cf15241ac92a0"
+        },
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 30,
+          "end": 65,
+          "quote": "보니까 금이 간 건 세면대 옆 타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "8fcac69e44f2f3ceb4029cf467d03448e2820ceb62bc6b6a6711d9c7e261b596"
+        },
+        {
+          "id": "P037",
+          "clause_index": 1,
+          "start": 9,
+          "end": 51,
+          "quote": "충전대가 갈라졌다고 말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "837b4902d5890a3f9051408a088318a99e3f93df84a4fdcf1707f20964084713"
+        },
+        {
+          "id": "P038",
+          "clause_index": 1,
+          "start": 27,
+          "end": 65,
+          "quote": "다시 보니까 금이 간 건 세면대 옆 타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "1c488d3c08800e36ecad6ef9bac6db84d983e1c1c49a6726ab997de5628eeba0"
+        },
+        {
+          "id": "P039",
+          "clause_index": 1,
+          "start": 4,
+          "end": 51,
+          "quote": "전동칫솔 충전대가 갈라졌다고 말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "9c4370c4e25fed99edadc6f128b4fc0a3ff206151e0a938e5ef44ca6bc58415c"
+        },
+        {
+          "id": "P040",
+          "clause_index": 1,
+          "start": 20,
+          "end": 65,
+          "quote": "말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "7678d200994e5847cbac75258ac3d8d1bf82643f2e691fe9e331d749786d2721"
+        }
+      ]
+    },
+    {
+      "id": "AT07",
+      "message_sha256": "0c4e156a60138d3b8a5edf7605aaa8278288a82a81195a34f7cf51f20b153fda",
+      "visible_count": 36,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 22,
+          "end": 25,
+          "quote": "같은데",
+          "quote_sha256": "09d1b4825a769d69160450afad05fd18d5cfa8a5c18d9f2f90c4135187ecf854"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 36,
+          "end": 40,
+          "quote": "모양인지",
+          "quote_sha256": "9aa6f3801a865c1cb65e08bce7ddb32b46cf643aea2093d0802a0813c28df290"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 41,
+          "end": 46,
+          "quote": "모르겠네요",
+          "quote_sha256": "e3f02295bf5ea4c430fc03f5144c12aa1b3e505d53f0797ade39d85c6cdd44cc"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 4,
+          "end": 10,
+          "quote": "튀어나왔다고",
+          "quote_sha256": "1f25902423d3db24620d309ce89a51c66368e022725aae25e98c0082eb1121f2"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 15,
+          "end": 19,
+          "quote": "어려워요",
+          "quote_sha256": "ae05ba320e867b8c842f88b127e1a72a2cf3d4e30a18ddcc9cc9ede98acca9ca"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 20,
+          "end": 25,
+          "quote": "것 같은데",
+          "quote_sha256": "572f2cd43570e221e595beb98a3b6dfeb39cbdd5b38e30c1d0e1b370d64586b6"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 33,
+          "end": 40,
+          "quote": "그런 모양인지",
+          "quote_sha256": "5d19451cc0c4e4193f95c2787e7e8c7bf587cce4e4c34dbcaf01e6e16ccea3e5"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 36,
+          "end": 46,
+          "quote": "모양인지 모르겠네요",
+          "quote_sha256": "9b466f7720251d666cf28c289c7f8dd5b9522d61b165212b941722be658cea84"
+        },
+        {
+          "id": "P009",
+          "clause_index": 2,
+          "start": 0,
+          "end": 10,
+          "quote": "확실히 튀어나왔다고",
+          "quote_sha256": "d4d957555412da50de3dd222684c30ae4bbbbef87473b8ac179d5803b1a67127"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 11,
+          "end": 19,
+          "quote": "말하긴 어려워요",
+          "quote_sha256": "e0041e7f92b9a84658d8783eba4b165d6bc302976bea959ae10215e772585ebe"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 15,
+          "end": 25,
+          "quote": "볼록해진 것 같은데",
+          "quote_sha256": "ccdc4e9ccadfa7194f6c2cdbc27c50d0cf014e63c68ade06f51c7d620a79239f"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 29,
+          "end": 40,
+          "quote": "유리가 그런 모양인지",
+          "quote_sha256": "79fc32943f9c0866792c3309b586c391cd8368301bfd10cd64e3a6ba7c9cc490"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 33,
+          "end": 46,
+          "quote": "그런 모양인지 모르겠네요",
+          "quote_sha256": "8905696e880f763514a7084b1e4078e09539a92ca8fa8c7e4b724b82d2c14c83"
+        },
+        {
+          "id": "P014",
+          "clause_index": 2,
+          "start": 4,
+          "end": 19,
+          "quote": "튀어나왔다고 말하긴 어려워요",
+          "quote_sha256": "d1c9f25a0276bf7ef90529c83fc2b4669851d4fc7d4cfdd70760fec11d2700c7"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 12,
+          "end": 25,
+          "quote": "조금 볼록해진 것 같은데",
+          "quote_sha256": "38b415048af85ee3dbddf60308aeb85087d2887e24bc20ff180e762108dcc33b"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 26,
+          "end": 40,
+          "quote": "원래 유리가 그런 모양인지",
+          "quote_sha256": "2819a761d9fc5e9a85ae0570cd57cc4236855b0b8dde7264a98d6d6d0f15f9f5"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 29,
+          "end": 46,
+          "quote": "유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "cb1d12f970dfee56a407a565d97a5a5985081b1762479f42cd5b5a47750e2436"
+        },
+        {
+          "id": "P018",
+          "clause_index": 2,
+          "start": 0,
+          "end": 19,
+          "quote": "확실히 튀어나왔다고 말하긴 어려워요",
+          "quote_sha256": "e4d857a5c9cef6fa0bf298f24ee27983870663d912bccf113c6883e3274b170b"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 7,
+          "end": 25,
+          "quote": "아래쪽이 조금 볼록해진 것 같은데",
+          "quote_sha256": "16929183e01dbdb170f501d6599d232b5d8dc4a8cc9c1ea814030340120a4f10"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 22,
+          "end": 40,
+          "quote": "같은데 원래 유리가 그런 모양인지",
+          "quote_sha256": "222ee8bc0f3926e4bf68ef61e2385a65239542111955b0cfb1a9171f16f52f36"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 26,
+          "end": 46,
+          "quote": "원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "cde93a3ae15c30125ee177fa7ce125f1a4ca62c61d43d234927ddf3e253ba1d1"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 4,
+          "end": 25,
+          "quote": "화면 아래쪽이 조금 볼록해진 것 같은데",
+          "quote_sha256": "4884c3a2d09af425b2a860ce60d225a7d224ccee4044c4e5c31b2faf21191617"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 20,
+          "end": 40,
+          "quote": "것 같은데 원래 유리가 그런 모양인지",
+          "quote_sha256": "7f870b4fac6d532bd8dba174842b22cb5201f1d744e4559cf23c25f04f3aecb7"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 22,
+          "end": 46,
+          "quote": "같은데 원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "9f3cd148956544fedab57b44f43d0ecc301cb73deb974b5ef5f664d886363bf3"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 0,
+          "end": 25,
+          "quote": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데",
+          "quote_sha256": "09380d667d61d69566b2029eacb1cf9559372ccf706ecf2d417159d1c3938b18"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 15,
+          "end": 40,
+          "quote": "볼록해진 것 같은데 원래 유리가 그런 모양인지",
+          "quote_sha256": "39a6c4676d712e48a6c2037cd6578a7eef2c46e6040bef5b386ac0bc34b4a0ee"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 20,
+          "end": 46,
+          "quote": "것 같은데 원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "854a8ae34d7d61367029b1ff405db194e1fd9408b2f9d8de52c7ed2122ff767d"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 12,
+          "end": 40,
+          "quote": "조금 볼록해진 것 같은데 원래 유리가 그런 모양인지",
+          "quote_sha256": "f64acf8a240102e8969ed4ae99b105c0bc667228937264306b20387f7da56d30"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 15,
+          "end": 46,
+          "quote": "볼록해진 것 같은데 원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "00e370f424ece73382e522dc9fff81dc67ccf47ef03a4972024bd28e7d9f65b6"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 7,
+          "end": 40,
+          "quote": "아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지",
+          "quote_sha256": "6f3e82aa1dc2e8e10ca0a7e705a2d51c01aa84db1bf55c41c5e54dc0a088e4d7"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 12,
+          "end": 46,
+          "quote": "조금 볼록해진 것 같은데 원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "96353baff8f3827eab46ad46770963b2e11575083028439c01091097b4c9306f"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 4,
+          "end": 40,
+          "quote": "화면 아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지",
+          "quote_sha256": "0df0d6d8c5d9129a8b0733b8f57467db40e40aa06ded9188384bf8dace03bd05"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 7,
+          "end": 46,
+          "quote": "아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "7c73f1a53bdcb5e3148baf8a0dfa74013b439dc6a4014910a997fbc2487a1195"
+        },
+        {
+          "id": "P034",
+          "clause_index": 1,
+          "start": 0,
+          "end": 40,
+          "quote": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지",
+          "quote_sha256": "1a85fc62b9b68a2c842a3a2d766ad8f550b4573f953cd1a20e68f15c2e071a45"
+        },
+        {
+          "id": "P035",
+          "clause_index": 1,
+          "start": 4,
+          "end": 46,
+          "quote": "화면 아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "f947f64d106bedb010bf34e860c59ee5f6dcbfdba96d16df1c492a0cff3c8690"
+        },
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 0,
+          "end": 46,
+          "quote": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "26929491981e80aaf7147d1eca67a7c822072e8ef7286588781c08f545a4d8ec"
+        }
+      ]
+    },
+    {
+      "id": "AT08",
+      "message_sha256": "d21d0ea65acb7588657d5b844a3c188a69a6875f606668f0ecf4001998f54f6e",
+      "visible_count": 43,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 3,
+          "end": 8,
+          "quote": "돌아오니까",
+          "quote_sha256": "d8f6589e3afee6c0a2892fe4162a01957aa3d7b95ac96dafdc773aa3a94fe284"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 28,
+          "end": 33,
+          "quote": "벌어지면서",
+          "quote_sha256": "34c51aa0cbee515de6c1ef787b014652f60a808545bf668c5acf0dc367fac88e"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 41,
+          "end": 45,
+          "quote": "튀었다고",
+          "quote_sha256": "59940eeee7358a9c56282a38c4f4b17403f9b923ad58ba032e09cba621ff3ab0"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 46,
+          "end": 50,
+          "quote": "하던데요",
+          "quote_sha256": "d9a0da8c05c435a130479a3ec3703dee078788cf067070eb4d44d9ad5a097865"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 9,
+          "end": 12,
+          "quote": "없었고",
+          "quote_sha256": "00e03bc75ad122d629821ea8bf7d7d2e22f47c2d09f63558fb321138eb434e96"
+        },
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 26,
+          "end": 29,
+          "quote": "했어요",
+          "quote_sha256": "767a8404e5a0794daaf56eb220b08ef9a3b316a1703d963831752f4b69ac78c2"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 0,
+          "end": 8,
+          "quote": "집에 돌아오니까",
+          "quote_sha256": "7d10bab6d2e3346c4d09e449a594b3d37a05b858e681f5ff202293906d8eee70"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 24,
+          "end": 33,
+          "quote": "저절로 벌어지면서",
+          "quote_sha256": "4d853e5f3745508e2170d35d2e5cd1d9e2b25745b7c59dcbff60af52886dda76"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 37,
+          "end": 45,
+          "quote": "조각이 튀었다고",
+          "quote_sha256": "9ce6aba7e9b91938f8122c4bb19f5b4d9ea65a1492997666b90b81a6db0c9460"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 41,
+          "end": 50,
+          "quote": "튀었다고 하던데요",
+          "quote_sha256": "0e7e1462a2f1df886ba9cab282d3ff992dfd144c41ca86c162ab2fe61cf91b0a"
+        },
+        {
+          "id": "P011",
+          "clause_index": 2,
+          "start": 6,
+          "end": 12,
+          "quote": "집에 없었고",
+          "quote_sha256": "d02e595bd7006428314ee33a5ec2c2bc2ef3f29a03011932d09e119df4646862"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 24,
+          "end": 29,
+          "quote": "못 했어요",
+          "quote_sha256": "17fd36c708f112b178815f02defe56d4fc357bb392fd1dbeaafa132fb9888e6d"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 19,
+          "end": 33,
+          "quote": "손잡이가 저절로 벌어지면서",
+          "quote_sha256": "2d254e7592280c737061dba90899aeced096719ec1b367d577a90394d9e43ce1"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 34,
+          "end": 45,
+          "quote": "작은 조각이 튀었다고",
+          "quote_sha256": "a24f86581990f36889fdfc5cce858d5756d2221c9525916b46a21fc76261c661"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 37,
+          "end": 50,
+          "quote": "조각이 튀었다고 하던데요",
+          "quote_sha256": "5fd520607e3ee5baabce7f180ffc0da40b2852d3e8fdfeca221147d9519612f6"
+        },
+        {
+          "id": "P016",
+          "clause_index": 2,
+          "start": 3,
+          "end": 12,
+          "quote": "제가 집에 없었고",
+          "quote_sha256": "246e6dbf837d7493501b4aab9265a716f507fb93f38f4b5164d43b2615584406"
+        },
+        {
+          "id": "P017",
+          "clause_index": 2,
+          "start": 21,
+          "end": 29,
+          "quote": "확인 못 했어요",
+          "quote_sha256": "69cf3ec6ec958fdf3daac092ca21dc56cdcf54a6f5cea78f5980bed8ea6d5db4"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 13,
+          "end": 33,
+          "quote": "전기주전자 손잡이가 저절로 벌어지면서",
+          "quote_sha256": "0b5b26e4022c510b152d5143bc4cce43fb9da47bc28ee9f729453629fd04ba09"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 28,
+          "end": 45,
+          "quote": "벌어지면서 작은 조각이 튀었다고",
+          "quote_sha256": "905090425339b93f3cddf773adc1f43bda1fcdbcf1c867f946d19c1ac3981e2b"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 34,
+          "end": 50,
+          "quote": "작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "b000226dcc270329a02f1068f1b05ff69346abe96fca7a440e697b896967cba3"
+        },
+        {
+          "id": "P021",
+          "clause_index": 2,
+          "start": 0,
+          "end": 12,
+          "quote": "그때 제가 집에 없었고",
+          "quote_sha256": "502670d7c2e5bc9a05bf7c31afbceb515c870e0d60ea74ab940689f5a1a1431b"
+        },
+        {
+          "id": "P022",
+          "clause_index": 2,
+          "start": 18,
+          "end": 29,
+          "quote": "아직 확인 못 했어요",
+          "quote_sha256": "a8feac23a97781d9fb198b20a5c17aae0b561535992616ccd52d8937ce3b9f54"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 9,
+          "end": 33,
+          "quote": "가족이 전기주전자 손잡이가 저절로 벌어지면서",
+          "quote_sha256": "4471b7aecd533c806b785d65fe29d357b0e5cd0799523a07b543cdc1d61d0c4e"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 24,
+          "end": 45,
+          "quote": "저절로 벌어지면서 작은 조각이 튀었다고",
+          "quote_sha256": "25b7d46722bf69a8347c8d758817beca71fb89f9f4f5e8d64630dda1d8c0101d"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 28,
+          "end": 50,
+          "quote": "벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "9c2ba5477f324698b025bc163ed6ef2c89069467e3120f744c355a25d3ca62db"
+        },
+        {
+          "id": "P026",
+          "clause_index": 2,
+          "start": 13,
+          "end": 29,
+          "quote": "주전자는 아직 확인 못 했어요",
+          "quote_sha256": "5dbdce714cc45919fa16675d6478d9fb0ae081aa043c5e78eddafbc3086a78f0"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 3,
+          "end": 33,
+          "quote": "돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서",
+          "quote_sha256": "017fc9c6750c8f10523a33eeb58562206fb41a42c23a9fd826c2ba42cbcda971"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 19,
+          "end": 45,
+          "quote": "손잡이가 저절로 벌어지면서 작은 조각이 튀었다고",
+          "quote_sha256": "3821de3d5116150007e3986cfef93f8be0d2839ae3173b622958a90c425c132b"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 24,
+          "end": 50,
+          "quote": "저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "bcaff750951f52de9f2f5321a76de7ebbbaba4532a18fea394ea53d08e6c22fe"
+        },
+        {
+          "id": "P030",
+          "clause_index": 2,
+          "start": 9,
+          "end": 29,
+          "quote": "없었고 주전자는 아직 확인 못 했어요",
+          "quote_sha256": "e7dafe43ace99904bc053fc67a86d858873d349533e466d7fc2c3ae0bc3b05d5"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "집에 돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서",
+          "quote_sha256": "69494cda6893ace04caa11703a190a6a56f4ea116dae8dafc4c218cccf2ae2b6"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 13,
+          "end": 45,
+          "quote": "전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고",
+          "quote_sha256": "fa8bda1e8e9b7cef1035c161908189a74ad1a698511c90683cc4b8297dd5187e"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 19,
+          "end": 50,
+          "quote": "손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "956d478e37db91ba51f5e135c1a4a6614404467215357db2411b5ddf889f2d51"
+        },
+        {
+          "id": "P034",
+          "clause_index": 2,
+          "start": 6,
+          "end": 29,
+          "quote": "집에 없었고 주전자는 아직 확인 못 했어요",
+          "quote_sha256": "adad88813babc703397384c249027c35e880d3f72886d92497fe48b9fe604025"
+        },
+        {
+          "id": "P035",
+          "clause_index": 1,
+          "start": 9,
+          "end": 45,
+          "quote": "가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고",
+          "quote_sha256": "87d60fb044bc64531ff0e6beb10d49ec28c3aba9b998798c891cbe6da8beb200"
+        },
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 13,
+          "end": 50,
+          "quote": "전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "afe78511432c4e6e17de21f197a08d05461f520072828e9b33f233248728569c"
+        },
+        {
+          "id": "P037",
+          "clause_index": 2,
+          "start": 3,
+          "end": 29,
+          "quote": "제가 집에 없었고 주전자는 아직 확인 못 했어요",
+          "quote_sha256": "325d4c19a9a89ab2fdd928a2567761e92f89866f1d276aeba9393c897c7fb4fb"
+        },
+        {
+          "id": "P038",
+          "clause_index": 1,
+          "start": 3,
+          "end": 45,
+          "quote": "돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고",
+          "quote_sha256": "5630c9201e4cb313cfa32527eba8b48e823c2a6e7b57a4bfbc099d8d2e2b851f"
+        },
+        {
+          "id": "P039",
+          "clause_index": 1,
+          "start": 9,
+          "end": 50,
+          "quote": "가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "a08eb705371ae6e8bdeeedc764cb46f9387ead91c0277fde0947f0896d2875a9"
+        },
+        {
+          "id": "P040",
+          "clause_index": 2,
+          "start": 0,
+          "end": 29,
+          "quote": "그때 제가 집에 없었고 주전자는 아직 확인 못 했어요",
+          "quote_sha256": "e72d971d5ba7d9aa95221a26d4860e8a5d86ad1da63d68c4d6eba7693f5b66e8"
+        },
+        {
+          "id": "P041",
+          "clause_index": 1,
+          "start": 0,
+          "end": 45,
+          "quote": "집에 돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고",
+          "quote_sha256": "cd727d068f459e1d7ab7798b290b1cdac3a21f7fc1c4920d17e98f0b5d6196b6"
+        },
+        {
+          "id": "P042",
+          "clause_index": 1,
+          "start": 3,
+          "end": 50,
+          "quote": "돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "ba9b406df1f03bf69e0bd1ac4b09a8ee9dab273ed3d077867c770011925a71f3"
+        },
+        {
+          "id": "P043",
+          "clause_index": 1,
+          "start": 0,
+          "end": 50,
+          "quote": "집에 돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "e4ba3d143802334e00666405637fa8b57a7324a2841edcec50b7e7611ed461f4"
+        }
+      ]
+    },
+    {
+      "id": "AT09",
+      "message_sha256": "e64aef43341bcfc3cda25c6d97f5d461347a07fc9c3ee5e471ed8f858f480f7e",
+      "visible_count": 38,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 11,
+          "end": 15,
+          "quote": "끓이다가",
+          "quote_sha256": "b5d1a3fa20cc651e759fa29ab509d04c0f32977718505e303862efd393e21f9d"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 30,
+          "end": 33,
+          "quote": "났어요",
+          "quote_sha256": "d2257d19ac11ac6e987c8604410ee61e43c8b4c81930ab3d86824bfd45e26058"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 7,
+          "end": 10,
+          "quote": "쓰다가",
+          "quote_sha256": "dc5f2b809aaab6242aa88647c41e7a115dbc2622bba235dc13955bdd59d7de95"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 17,
+          "end": 20,
+          "quote": "켰는데",
+          "quote_sha256": "e25ebea79e76d599d9d57288740f628e1ef41a8378ee3e78544f938b672cc660"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 37,
+          "end": 43,
+          "quote": "올라왔습니다",
+          "quote_sha256": "d60e0f525a2ada536efa9a70600fbe3e250ec1572fd27498747e12de47121365"
+        },
+        {
+          "id": "P006",
+          "clause_index": 3,
+          "start": 0,
+          "end": 4,
+          "quote": "점검받고",
+          "quote_sha256": "7ccbd827b51a379d3ec45b373d93bfee930adabd29b4e2274bb45cd974e224fd"
+        },
+        {
+          "id": "P007",
+          "clause_index": 3,
+          "start": 5,
+          "end": 8,
+          "quote": "싶어요",
+          "quote_sha256": "cc38b96f98104f6017a8fd669c3ee9bca6c2e4593282d0140b39113344a03937"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 9,
+          "end": 15,
+          "quote": "물 끓이다가",
+          "quote_sha256": "acf8ab0bb9f0cb2374a0e4177096f104a3a4cd895d16b59549b2b348c672aba0"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 26,
+          "end": 33,
+          "quote": "탄내가 났어요",
+          "quote_sha256": "99e32167217dd9797c324a1f12fabfb8e3e32a388106d59f346f8e731db4b938"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 5,
+          "end": 10,
+          "quote": "안 쓰다가",
+          "quote_sha256": "88e0759ed6e04374369511bf38e8925f8e27cee2b72f6558353a1d8c40e89311"
+        },
+        {
+          "id": "P011",
+          "clause_index": 2,
+          "start": 14,
+          "end": 20,
+          "quote": "다시 켰는데",
+          "quote_sha256": "62edfded003bb06344591f45fd847fbacdb73746fea8f5df173dd1ec4def4dc9"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 33,
+          "end": 43,
+          "quote": "연기가 올라왔습니다",
+          "quote_sha256": "5b375951cf97080022d438ff0b80db9458bcd943a8d413c6167d6b15f0b23fd8"
+        },
+        {
+          "id": "P013",
+          "clause_index": 3,
+          "start": 0,
+          "end": 8,
+          "quote": "점검받고 싶어요",
+          "quote_sha256": "fa404b0aaada0f5558929c4766f23a34eea1f6f93395c9f6247a766cbed0e520"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 4,
+          "end": 15,
+          "quote": "금요일에 물 끓이다가",
+          "quote_sha256": "090428b9d0361804c8ce89fe80ba69204df1262578c69acd315ea1985e08d6e8"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 21,
+          "end": 33,
+          "quote": "밑판에서 탄내가 났어요",
+          "quote_sha256": "b5918ce44238d354cee27a4134e95533231c6a86ed3ac2ffd47eb967bf69f999"
+        },
+        {
+          "id": "P016",
+          "clause_index": 2,
+          "start": 2,
+          "end": 10,
+          "quote": "뒤로 안 쓰다가",
+          "quote_sha256": "de2b1233a27f5b18952b6e84e7cd060209cbb514582fa0f1840128b424d9f512"
+        },
+        {
+          "id": "P017",
+          "clause_index": 2,
+          "start": 11,
+          "end": 20,
+          "quote": "오늘 다시 켰는데",
+          "quote_sha256": "637cb7a664c50b3565daa5d860b68d7ea30a5ccf542e45a4d720a2be1813ebce"
+        },
+        {
+          "id": "P018",
+          "clause_index": 2,
+          "start": 29,
+          "end": 43,
+          "quote": "쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "ee1cbdf5772901ed61494822318c3fa8c73dcb163411724ca76d1ff25c51f52a"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 0,
+          "end": 15,
+          "quote": "지난주 금요일에 물 끓이다가",
+          "quote_sha256": "7240eb27ec14c5639477b634ae147a6767679efa0829f68cae7df3707979cbec"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 16,
+          "end": 33,
+          "quote": "전기포트 밑판에서 탄내가 났어요",
+          "quote_sha256": "fb9dd9cfb15dad702f67b4dc6fb0b382f26f3147e8379ae36ee1ada63b108ff4"
+        },
+        {
+          "id": "P021",
+          "clause_index": 2,
+          "start": 0,
+          "end": 10,
+          "quote": "그 뒤로 안 쓰다가",
+          "quote_sha256": "399f8906ad9f4afc5ee9387560baa6ba5ce5a44787227dd2bfc2d873f38e553b"
+        },
+        {
+          "id": "P022",
+          "clause_index": 2,
+          "start": 7,
+          "end": 20,
+          "quote": "쓰다가 오늘 다시 켰는데",
+          "quote_sha256": "dba77684504b73eb6f2f7e7e10c88415adca8d9faa5e9d247dfcdee54b66b893"
+        },
+        {
+          "id": "P023",
+          "clause_index": 2,
+          "start": 25,
+          "end": 43,
+          "quote": "손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "50817bb8c24b93a3654070194ccefc89ca7dd770ce687d3c1c2b72ac1a77f060"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 11,
+          "end": 33,
+          "quote": "끓이다가 전기포트 밑판에서 탄내가 났어요",
+          "quote_sha256": "f2745d292f14e26d50a7c8e72200047d19097b1742077e8c5ac876b0c0bbdd34"
+        },
+        {
+          "id": "P025",
+          "clause_index": 2,
+          "start": 5,
+          "end": 20,
+          "quote": "안 쓰다가 오늘 다시 켰는데",
+          "quote_sha256": "8ff6a6e6afe17d3378d57eb275a80c04ae4f19ab89f1c9d2906def898d81d82e"
+        },
+        {
+          "id": "P026",
+          "clause_index": 2,
+          "start": 21,
+          "end": 43,
+          "quote": "이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "8684a3514c7c0ced6874c4b7171d616bde89a7ff85c9b007b2c16aeb61959897"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 9,
+          "end": 33,
+          "quote": "물 끓이다가 전기포트 밑판에서 탄내가 났어요",
+          "quote_sha256": "c54b5ac9cd1c9664ca6203b9ac5401c700b654b99d3c552247c07f7fb62fa7f4"
+        },
+        {
+          "id": "P028",
+          "clause_index": 2,
+          "start": 2,
+          "end": 20,
+          "quote": "뒤로 안 쓰다가 오늘 다시 켰는데",
+          "quote_sha256": "e08d5a784ab686744e8c500be0c04258b205d55beafa807b7fc726b9bb78e497"
+        },
+        {
+          "id": "P029",
+          "clause_index": 2,
+          "start": 17,
+          "end": 43,
+          "quote": "켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "9003f2deda83f4d2a44950e81afe3e558471141fb590d9596d80cc88a12a63ef"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 4,
+          "end": 33,
+          "quote": "금요일에 물 끓이다가 전기포트 밑판에서 탄내가 났어요",
+          "quote_sha256": "c45cc3c8ae0cb01248b155005a3f165a8b18a4a2b9f86273cc15bf564ca30f31"
+        },
+        {
+          "id": "P031",
+          "clause_index": 2,
+          "start": 0,
+          "end": 20,
+          "quote": "그 뒤로 안 쓰다가 오늘 다시 켰는데",
+          "quote_sha256": "974aaf3f4c20992308d5afb95bf01ba0c1d4d6892f10e92b46c9920b444b6677"
+        },
+        {
+          "id": "P032",
+          "clause_index": 2,
+          "start": 14,
+          "end": 43,
+          "quote": "다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "384cc5e7d00652107ca60f64a8a7d02e52f5f7cec6616849b7bc9ce7a5573f14"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "지난주 금요일에 물 끓이다가 전기포트 밑판에서 탄내가 났어요",
+          "quote_sha256": "af2c993e4881562aea630381bc3d2ebf3a7b45f7737affde112b1b6df52236b9"
+        },
+        {
+          "id": "P034",
+          "clause_index": 2,
+          "start": 11,
+          "end": 43,
+          "quote": "오늘 다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "6aaa17e5b0ff9aff8d3c93649fcda2605512763badafca251b140ffba8af4b2c"
+        },
+        {
+          "id": "P035",
+          "clause_index": 2,
+          "start": 7,
+          "end": 43,
+          "quote": "쓰다가 오늘 다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "d89f0e918ac7587d797dd01a51fc2e3477a8eef3d3dfcf7381475644193bcfc2"
+        },
+        {
+          "id": "P036",
+          "clause_index": 2,
+          "start": 5,
+          "end": 43,
+          "quote": "안 쓰다가 오늘 다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "b4672c40e0cec550917565ca996de79b799a3038e5d126ceb6f194c1ca4d811a"
+        },
+        {
+          "id": "P037",
+          "clause_index": 2,
+          "start": 2,
+          "end": 43,
+          "quote": "뒤로 안 쓰다가 오늘 다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "1cc010d86513e73efc04b7a1489900a7611d27285680f6e931129d63244457b9"
+        },
+        {
+          "id": "P038",
+          "clause_index": 2,
+          "start": 0,
+          "end": 43,
+          "quote": "그 뒤로 안 쓰다가 오늘 다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "431b625e519000ed5a28e536047014e0ba998812bc30ace5e6f46f538782b006"
+        }
+      ]
+    },
+    {
+      "id": "AT10",
+      "message_sha256": "79d1ec4e2fdfc343998b0414a91c3ac3d39972b814c03c485d2a2e5a5745bf9f",
+      "visible_count": 9,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 16,
+          "end": 20,
+          "quote": "깨지면서",
+          "quote_sha256": "6af0a28f9957acebc77d98517c3c1e0ef5c1e00c048e3c8aab1e4ccfeaba6306"
+        },
+        {
+          "id": "P002",
+          "clause_index": 2,
+          "start": 9,
+          "end": 14,
+          "quote": "가능한가요",
+          "quote_sha256": "e5c7716221791b4871f6817eb2e4817db9127ae52095334ffccd482fe02cc5e8"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 12,
+          "end": 20,
+          "quote": "갑자기 깨지면서",
+          "quote_sha256": "870cc98e599f7660072c23e12938c19768490e9a9c6cbd4ff5e63abeafe24eb2"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 6,
+          "end": 14,
+          "quote": "접수 가능한가요",
+          "quote_sha256": "288623cfbac0ccded93268e31567c87299bd809dc172ad55266e5f84d6c210ea"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 7,
+          "end": 20,
+          "quote": "전등갓이 갑자기 깨지면서",
+          "quote_sha256": "2688f17c44123dfd7719080c2735e42b56b14d461a9f4b46962f7dda1c8348e6"
+        },
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 3,
+          "end": 14,
+          "quote": "수리 접수 가능한가요",
+          "quote_sha256": "5831b8a42c4113e1dc13dc8e1294accd04c1d11aa64f01f19b4e2bee0c01af62"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 3,
+          "end": 20,
+          "quote": "스탠드 전등갓이 갑자기 깨지면서",
+          "quote_sha256": "31df9349ccad8baf91d3faba6e9dccdf4e4ed52cafb8a1b66fc81240ee9ef69c"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 0,
+          "end": 14,
+          "quote": "이거 수리 접수 가능한가요",
+          "quote_sha256": "505b9b4bc77e00afd54a784b7eb8da67a4ae3f5466ec82cb93c1369e25e8a646"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 0,
+          "end": 20,
+          "quote": "거실 스탠드 전등갓이 갑자기 깨지면서",
+          "quote_sha256": "a6ce78bc2d8abd72c6c69ca086735587465e626e730e87dccec03fbecef41418"
+        }
+      ]
+    },
+    {
+      "id": "AT11",
+      "message_sha256": "3a4f68b192bdc1cdf65151bed6a56e7a668f66e133556a9eae254168c0a322fe",
+      "visible_count": 28,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 15,
+          "end": 18,
+          "quote": "불룩해",
+          "quote_sha256": "f0e33ac1f9f2ae105c1d31aad04667e9696767a75ec61f27cdd4f69cc6559b2f"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 19,
+          "end": 23,
+          "quote": "보이는데",
+          "quote_sha256": "9605d72ec6eda39718b171cda8cf1d32f4f329c1dc38d0da816559a41e0be2a0"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 42,
+          "end": 45,
+          "quote": "있나요",
+          "quote_sha256": "0eb260e471116d837abba049b93a7f87d5f42cc48feb6100990c49999ae4ef0e"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 4,
+          "end": 7,
+          "quote": "맡겨야",
+          "quote_sha256": "e0cb3ebee04feb108b64e51837c3dc526d2c26c3af2c92d9336fb7b2361ae076"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 8,
+          "end": 11,
+          "quote": "할까요",
+          "quote_sha256": "289dd8e3438eab1f235b08869a399411e208b2793d0611cf55e1cb6f07246b45"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 12,
+          "end": 18,
+          "quote": "조금 불룩해",
+          "quote_sha256": "6ea2ae5f509c04436d0c406eb5c4c721bc86a8758bf1d70a086bf26cf861d404"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 15,
+          "end": 23,
+          "quote": "불룩해 보이는데",
+          "quote_sha256": "b53b32dac6d677a88e1a64b00ebe41d264aff39a382198d9992bbe7e33efccfe"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 39,
+          "end": 45,
+          "quote": "수도 있나요",
+          "quote_sha256": "deb9511462da65979654a10bbad31d6d443a2b0289300b64789df16515036540"
+        },
+        {
+          "id": "P009",
+          "clause_index": 2,
+          "start": 0,
+          "end": 7,
+          "quote": "센터에 맡겨야",
+          "quote_sha256": "99015a2c6e1cc3356cb83dd5bf313acb305720d06b6d84879535a08b041f4cbd"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 4,
+          "end": 11,
+          "quote": "맡겨야 할까요",
+          "quote_sha256": "14f60070344cc475e48a2562566da5866cb67a549f8fc332cf8a0d7a6c3dc8d1"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 8,
+          "end": 18,
+          "quote": "뒷면이 조금 불룩해",
+          "quote_sha256": "e95a1bca8d9bcde1e9699d95030a2a896b69667e1d14799593800abefb894e75"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 12,
+          "end": 23,
+          "quote": "조금 불룩해 보이는데",
+          "quote_sha256": "73190484003577883c7fb8519f82c99bc748ec91732ffee6b103bc7bfebfa706"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 36,
+          "end": 45,
+          "quote": "터질 수도 있나요",
+          "quote_sha256": "578d7c14c8647915f16864c1898a2ce57101dead5377bed7ff210f54216130af"
+        },
+        {
+          "id": "P014",
+          "clause_index": 2,
+          "start": 0,
+          "end": 11,
+          "quote": "센터에 맡겨야 할까요",
+          "quote_sha256": "b9e8c96fa9092401bfe1bf0f16b8e547e7c22b6d31c89b5b31b6f22b8d63939e"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 4,
+          "end": 18,
+          "quote": "선풍기 뒷면이 조금 불룩해",
+          "quote_sha256": "c571031908522aba10d7b9ce6971798d5d1f03d5f5a8bc62db5db61a49673ab9"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 8,
+          "end": 23,
+          "quote": "뒷면이 조금 불룩해 보이는데",
+          "quote_sha256": "c782d8931944d3207c233caeeb773ebc3329fb3c4a2b6da041898b5da4ae09d8"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 31,
+          "end": 45,
+          "quote": "배터리가 터질 수도 있나요",
+          "quote_sha256": "c47247ca668528b5583a3a5bc7833152948ecc9ab6b517e6b48b5b5845706ec0"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "휴대용 선풍기 뒷면이 조금 불룩해",
+          "quote_sha256": "a867cf543d12db9374b9538dd676e824c8d3c8b5472e408b27ecd2dba04913f7"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 4,
+          "end": 23,
+          "quote": "선풍기 뒷면이 조금 불룩해 보이는데",
+          "quote_sha256": "251644f27cc9656070c2d9914dad2f505c73f8ea468295078040b4f510b3a7f5"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 26,
+          "end": 45,
+          "quote": "상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "35b98a85e6bdbe9e9c3368e61aa51d008a8ff8940a25d6e1389ae82b38e3cae3"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 0,
+          "end": 23,
+          "quote": "휴대용 선풍기 뒷면이 조금 불룩해 보이는데",
+          "quote_sha256": "4d67e93e244b40f9e7dd1c9b3bc20f2368fe0b6cd718ffe9926bcae1bf8e3a12"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 24,
+          "end": 45,
+          "quote": "이 상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "598ef0f993a81205031dc4d0cd8f12cbfaff02c5a6bde87502abcdd8e9464f3a"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 19,
+          "end": 45,
+          "quote": "보이는데 이 상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "1142d25ea94a3c9d11351c7188a5322733b874d6131749691b374980afc8db22"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 15,
+          "end": 45,
+          "quote": "불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "f6ac1037448a6cf96514b60e8229276396e92fa1b25a19cd92bcb5d3d9d9d16c"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 12,
+          "end": 45,
+          "quote": "조금 불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "6080a203ed5f097c8c9a9f617cb53f0a208322f7c32962ac93ccb23426a1a904"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 8,
+          "end": 45,
+          "quote": "뒷면이 조금 불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "e7f32ea67ed9a1a4968a5ab76e11d1388920ea1272d95859f4026ec264f9df43"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 4,
+          "end": 45,
+          "quote": "선풍기 뒷면이 조금 불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "e74a507ee8b12b7eeb1417339a40337843ee6255babffd45d52af643d0215ad7"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 0,
+          "end": 45,
+          "quote": "휴대용 선풍기 뒷면이 조금 불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "d52c78011870d47f48fb589ebb0d03ef96cbfed40c52d1999a5876807a430f97"
+        }
+      ]
+    },
+    {
+      "id": "AT12",
+      "message_sha256": "65ffe2c1566f1e4c77560000960565086c0f0a3d5ac5585ddd512bb9657755d0",
+      "visible_count": 25,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 9,
+          "end": 12,
+          "quote": "멈춰서",
+          "quote_sha256": "24e7daf951ec89f617eed7e39693c6c5f3f42b83578042794743866a90296f90"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 13,
+          "end": 18,
+          "quote": "연락드려요",
+          "quote_sha256": "e85a5ea31ed535bffb686e0b24e079ae9b72850772ff7d6c6cadcef57ea68b4d"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 3,
+          "end": 6,
+          "quote": "붙거나",
+          "quote_sha256": "14183ad2cf21445b2bc2869589ef1a49dc15c278d2dfcc9a609e030723007d23"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 16,
+          "end": 18,
+          "quote": "없고",
+          "quote_sha256": "4efd3b8cd0ddc58fed1af0b9b1d7d6b06eb2e222d56d286cf128e2d75ad7f605"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 28,
+          "end": 32,
+          "quote": "들어와요",
+          "quote_sha256": "9cc9392f03c87ee7ca8d38c243bc59dd31495d46909bab3e18aba87b8e796f6a"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 5,
+          "end": 12,
+          "quote": "작동을 멈춰서",
+          "quote_sha256": "91c14383c8c3867c535ce6a7729755eb745e15ae6eab264b4958e2e68db2000a"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 9,
+          "end": 18,
+          "quote": "멈춰서 연락드려요",
+          "quote_sha256": "2b6e37d52ba8484d5b386cc92fc9d310310cfa21d46952a2e28400a7126f47b1"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 0,
+          "end": 6,
+          "quote": "불이 붙거나",
+          "quote_sha256": "438139b003102ee432f3e3ad861c55a2cc57514136eb7a66fa67c9a60572511d"
+        },
+        {
+          "id": "P009",
+          "clause_index": 2,
+          "start": 13,
+          "end": 18,
+          "quote": "적은 없고",
+          "quote_sha256": "84a0b4e8d75219f12b09503648f60a9c88fe8082287b058534643b214281ca30"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 26,
+          "end": 32,
+          "quote": "안 들어와요",
+          "quote_sha256": "5b901c9fa65b6a9afadfcf254d95c445edc5b9513c3a732ee212e2c3d7effabe"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 0,
+          "end": 12,
+          "quote": "토스터가 작동을 멈춰서",
+          "quote_sha256": "f1e013e689eddcf8fd7310a1afe8bac42e2ac02ce71f1bb84beabc2a9e8f4ea0"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 5,
+          "end": 18,
+          "quote": "작동을 멈춰서 연락드려요",
+          "quote_sha256": "caff9e224dda62fcabb01ca8377d8acab81cd968cdb2640ef44e4a08f4d61a9f"
+        },
+        {
+          "id": "P013",
+          "clause_index": 2,
+          "start": 11,
+          "end": 18,
+          "quote": "난 적은 없고",
+          "quote_sha256": "b4d6e7a22c7f39cc7e81fe843de42b264c3469a4f19027a42d5664def87f7bd5"
+        },
+        {
+          "id": "P014",
+          "clause_index": 2,
+          "start": 22,
+          "end": 32,
+          "quote": "전원이 안 들어와요",
+          "quote_sha256": "7ea9cd0a4e674762228f942b821eb9987091b204834bc540ee062463ae4b5f72"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "토스터가 작동을 멈춰서 연락드려요",
+          "quote_sha256": "6e821ac15f4063ddb4ab763c2b1aa80735caf26bed082554e663a5ec03f87508"
+        },
+        {
+          "id": "P016",
+          "clause_index": 2,
+          "start": 7,
+          "end": 18,
+          "quote": "연기가 난 적은 없고",
+          "quote_sha256": "a15b28dc4494c86d634bf9182a2402fc6067824cac58931efcf8142ca26a8377"
+        },
+        {
+          "id": "P017",
+          "clause_index": 2,
+          "start": 19,
+          "end": 32,
+          "quote": "그냥 전원이 안 들어와요",
+          "quote_sha256": "f26475b24f7c5f5e0de7687ca3f8936ad348d385a0dc29483b873fd0ff60fa42"
+        },
+        {
+          "id": "P018",
+          "clause_index": 2,
+          "start": 3,
+          "end": 18,
+          "quote": "붙거나 연기가 난 적은 없고",
+          "quote_sha256": "cb9aa4eab3781cb2099ddb291feb54f9767ff15f518168e128240f75fee6c142"
+        },
+        {
+          "id": "P019",
+          "clause_index": 2,
+          "start": 16,
+          "end": 32,
+          "quote": "없고 그냥 전원이 안 들어와요",
+          "quote_sha256": "18d344db92a5bbe0a9855b60bbad8d81f1cfa4866a7f970fa2c8617027276bae"
+        },
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 0,
+          "end": 18,
+          "quote": "불이 붙거나 연기가 난 적은 없고",
+          "quote_sha256": "dc0a37cbe60458fcdcef71ca17d504636e211a911ab258be30764780387dd705"
+        },
+        {
+          "id": "P021",
+          "clause_index": 2,
+          "start": 13,
+          "end": 32,
+          "quote": "적은 없고 그냥 전원이 안 들어와요",
+          "quote_sha256": "bff209f3b21be2dee792dbb7df29fcd8debe146f8ae482b383337961cece4477"
+        },
+        {
+          "id": "P022",
+          "clause_index": 2,
+          "start": 11,
+          "end": 32,
+          "quote": "난 적은 없고 그냥 전원이 안 들어와요",
+          "quote_sha256": "4e043b56960051e05b900d7e282c8ee70db77e1982084fa559db68d25a37762d"
+        },
+        {
+          "id": "P023",
+          "clause_index": 2,
+          "start": 7,
+          "end": 32,
+          "quote": "연기가 난 적은 없고 그냥 전원이 안 들어와요",
+          "quote_sha256": "da946cf352a103a0a00cbd63802b50c965051ea033533474002abba07abc6724"
+        },
+        {
+          "id": "P024",
+          "clause_index": 2,
+          "start": 3,
+          "end": 32,
+          "quote": "붙거나 연기가 난 적은 없고 그냥 전원이 안 들어와요",
+          "quote_sha256": "e580971743812f87ac92d9fbfbeaac9603e44c2d03a19c4e7ec15f9eb652a43c"
+        },
+        {
+          "id": "P025",
+          "clause_index": 2,
+          "start": 0,
+          "end": 32,
+          "quote": "불이 붙거나 연기가 난 적은 없고 그냥 전원이 안 들어와요",
+          "quote_sha256": "bff519f98ec3313b696ee88a5963939d9103e4379f2330368066ef814502badc"
+        }
+      ]
+    },
+    {
+      "id": "AT13",
+      "message_sha256": "b14419cfb620437f3d98df22a3bffdebef9f4036dd47f9a751a69855e7d28fa7",
+      "visible_count": 18,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 10,
+          "end": 13,
+          "quote": "돌리면",
+          "quote_sha256": "1f4a0e904d04acac3720674a74290190fae0662deaee83a6666711d81f81e9dc"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 29,
+          "end": 33,
+          "quote": "움직여요",
+          "quote_sha256": "c71c071fe669eb872f8036187e07913189b7aa0885d4baa1628363ed2bd0238c"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 3,
+          "end": 7,
+          "quote": "대상인지",
+          "quote_sha256": "0d172fa08bc6ad663cf78d70c228d57abbacdc8973d14a31cf0cdeea6ed6a2fc"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 8,
+          "end": 13,
+          "quote": "궁금합니다",
+          "quote_sha256": "139410de80afa8533cd41ef31700c4f1d52a818c74c35843431458607d648a1f"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 7,
+          "end": 13,
+          "quote": "휠을 돌리면",
+          "quote_sha256": "26f82f2e32d4eed6e5454084a803c5c2f4eaeeb54ea180763cee670d86d64ebb"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 24,
+          "end": 33,
+          "quote": "방향으로 움직여요",
+          "quote_sha256": "e624df8d1ac5d3c208ee66ce953fb19549b0489e92a8ec5cdc3e9cc90a59b9eb"
+        },
+        {
+          "id": "P007",
+          "clause_index": 2,
+          "start": 0,
+          "end": 7,
+          "quote": "교환 대상인지",
+          "quote_sha256": "15f7e698d53dd90c8dc6a9efe5c393c51db442eb4210a823329289050ad4466c"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 3,
+          "end": 13,
+          "quote": "대상인지 궁금합니다",
+          "quote_sha256": "e5ec0df68c01e67e3c2272582812cd7a0843c19a4cf358a3534ca45f40fd0731"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 3,
+          "end": 13,
+          "quote": "마우스 휠을 돌리면",
+          "quote_sha256": "1b9563b79774ee953092e414cc0d9e2f2f6d41db3d8a5e5f74146fc42fe2bd98"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 21,
+          "end": 33,
+          "quote": "반대 방향으로 움직여요",
+          "quote_sha256": "542bcc284ef851f22765d51ad26a77eb3b15ec877a0fb5f8be239b1be5738894"
+        },
+        {
+          "id": "P011",
+          "clause_index": 2,
+          "start": 0,
+          "end": 13,
+          "quote": "교환 대상인지 궁금합니다",
+          "quote_sha256": "6c7c64e89f0facf37c5290c6f813444c1b17851da3e8091ffe36192196d4de6e"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 0,
+          "end": 13,
+          "quote": "무선 마우스 휠을 돌리면",
+          "quote_sha256": "978f70b8009e50f81c907d2496da062e230b85579230bedb31afa4e94217aa04"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 17,
+          "end": 33,
+          "quote": "화면이 반대 방향으로 움직여요",
+          "quote_sha256": "3a0f463046a2b007644263f0411f7e9f43a0480f7978fcf82a8672e0d72333d1"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 14,
+          "end": 33,
+          "quote": "가끔 화면이 반대 방향으로 움직여요",
+          "quote_sha256": "e8763b4a9165e2e14d0ba559e47faae41aa0452e37d4e5d3d852263bf4dc3a50"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 10,
+          "end": 33,
+          "quote": "돌리면 가끔 화면이 반대 방향으로 움직여요",
+          "quote_sha256": "4fa1206160fa08c59beb07b3c9354cac314c9189c99c0adba530c228ad6ca0fb"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 7,
+          "end": 33,
+          "quote": "휠을 돌리면 가끔 화면이 반대 방향으로 움직여요",
+          "quote_sha256": "5febb8d73d755465f35a229c5183a4510b821561707a3f758d7e0e23081c3be3"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 3,
+          "end": 33,
+          "quote": "마우스 휠을 돌리면 가끔 화면이 반대 방향으로 움직여요",
+          "quote_sha256": "d3164b63ff3bb7d8106203090d0f73f89966d851916a66e12553ab34c5845133"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "무선 마우스 휠을 돌리면 가끔 화면이 반대 방향으로 움직여요",
+          "quote_sha256": "6b1c9c832849596a0dc283aa4f951a0a30a58cd093aa57de8832b4ad3e86dafd"
+        }
+      ]
+    },
+    {
+      "id": "AT14",
+      "message_sha256": "b538ea398c620c313be5ce05ecee4f77bc7b8376320b64521ca9f0f79352ffbd",
+      "visible_count": 66,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 0,
+          "end": 2,
+          "quote": "새로",
+          "quote_sha256": "06c6c05757e97038ad2a2b3806cc7f7f2134aeb67b39d1bce27852572c374ca6"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 3,
+          "end": 4,
+          "quote": "산",
+          "quote_sha256": "ab367eb9a60ab986cced13036f1046c74e836124cee93cf61bb91d56d8372ee9"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 5,
+          "end": 8,
+          "quote": "벽시계",
+          "quote_sha256": "7f1672113519be1ff055f930ce0c6a1601ac2985a51efcc276c46efc5d94b855"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 9,
+          "end": 12,
+          "quote": "초침이",
+          "quote_sha256": "204a3a498214b3d5282d39721167dfa5578aed38a5f79c0d5a40a3cf66719162"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 13,
+          "end": 16,
+          "quote": "1초에",
+          "quote_sha256": "31b8ec33da60bc1113e74792cabd64af49510c0703e283936d6459599c813fbb"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 17,
+          "end": 18,
+          "quote": "한",
+          "quote_sha256": "89233692031a62c60e6ef602b4cd9f3cb52a6dd8013fe9873c36101a7e3920e0"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 19,
+          "end": 21,
+          "quote": "칸씩",
+          "quote_sha256": "9a18d5a56482e4a987e487aea8a49c52203d62308370390543ef53fa3004ed3f"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 22,
+          "end": 27,
+          "quote": "움직이는데",
+          "quote_sha256": "06113093d4fa85884a9cb0d36d446ad0bdbba4d4412937330bab574aa1e5c257"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 28,
+          "end": 30,
+          "quote": "원래",
+          "quote_sha256": "dc5331dd64d187d4a0fd0330ef022c2fb8ff9916843333b71452f6c26a925681"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 31,
+          "end": 33,
+          "quote": "이런",
+          "quote_sha256": "82a16d424583893ed66397bd6331af2db1d2bd4c40b62e558c4648428fa5d3f7"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 34,
+          "end": 39,
+          "quote": "방식인가요",
+          "quote_sha256": "b62766fd7ac806a59b490a44f1ed118c8ae090367d826883c628ec1a2ca320a4"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 0,
+          "end": 4,
+          "quote": "새로 산",
+          "quote_sha256": "7b916cb0c4c4dd5a18d31d934a1a094f4513a237b5b7ed5b6a5697230cf1da39"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 3,
+          "end": 8,
+          "quote": "산 벽시계",
+          "quote_sha256": "f4a2d6fc83f50d4b408f254ff26458513188cf565a925b3d604c1011a3aa9bd3"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 5,
+          "end": 12,
+          "quote": "벽시계 초침이",
+          "quote_sha256": "ef8a18d3ab6fb9ac6e82f64141f46d604a3d84be813399e30008e2f2a49c3041"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 9,
+          "end": 16,
+          "quote": "초침이 1초에",
+          "quote_sha256": "7fc7e51a01f1214d0d8254a764b09ac530a702e11bf8a6142540b06f9aa22b0c"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 13,
+          "end": 18,
+          "quote": "1초에 한",
+          "quote_sha256": "ac80ab38cbcc09ef77e522cf3179661e18694f6c9adda734c691a9676b11ad52"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 17,
+          "end": 21,
+          "quote": "한 칸씩",
+          "quote_sha256": "ac1b949654492451f81c46853c667526b29f460bc51023f3cd866a2ba2f627b5"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 19,
+          "end": 27,
+          "quote": "칸씩 움직이는데",
+          "quote_sha256": "019eace0d37be239c4dff7fcb8c708f75f018c025014a70adceb963ce8e093d0"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 22,
+          "end": 30,
+          "quote": "움직이는데 원래",
+          "quote_sha256": "b784803683e3d93e018b42e1f79a6b0c03377362397591e88ce3061829a18a1a"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 28,
+          "end": 33,
+          "quote": "원래 이런",
+          "quote_sha256": "cee42dbb368efdcd9fbc93d214f541255ab58b51803cddbedcb1e45c6e78ea42"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 31,
+          "end": 39,
+          "quote": "이런 방식인가요",
+          "quote_sha256": "22ff949ca0e8525c470f8676815157a2a0ef4892ab9e42e1810f0657e6b51d17"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 0,
+          "end": 8,
+          "quote": "새로 산 벽시계",
+          "quote_sha256": "e5aa16bb1609058cf9506dcc0f5c9a967967c7449309a8260e6e37affe5ba27d"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 3,
+          "end": 12,
+          "quote": "산 벽시계 초침이",
+          "quote_sha256": "d40fc3a9b8fe427415d22c3a4e1a18838bca32d2e2f9fc9792a88035adb407e7"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 5,
+          "end": 16,
+          "quote": "벽시계 초침이 1초에",
+          "quote_sha256": "e8059df43232ebf8b4589087934ed8e73947f096580a694b0cf7449def38d49c"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 9,
+          "end": 18,
+          "quote": "초침이 1초에 한",
+          "quote_sha256": "c836eb842554f11a254fe3895d3feafd88b5b710a4dee8d58c9569b7fb5407f6"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 13,
+          "end": 21,
+          "quote": "1초에 한 칸씩",
+          "quote_sha256": "45f9d3f0484e4b28e6296777f200b116a50783fa0dcb989648c0608282df5a91"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 17,
+          "end": 27,
+          "quote": "한 칸씩 움직이는데",
+          "quote_sha256": "ee1c8814d4ca65b036902d31b73bbc6920a8e9caba1bb64535c4eb7d948b0204"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 19,
+          "end": 30,
+          "quote": "칸씩 움직이는데 원래",
+          "quote_sha256": "8a28e03cce00282e7137b583e238b04c292d32bcdc456923accc2cee55cffde4"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 22,
+          "end": 33,
+          "quote": "움직이는데 원래 이런",
+          "quote_sha256": "c076e4106712b0e7c63ccaf69b41f3bf1f0edf6b40c08227800389ece2eba9a6"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 28,
+          "end": 39,
+          "quote": "원래 이런 방식인가요",
+          "quote_sha256": "5d0a60609b92629680ae113708273865ef60bd4cce9d3c9fa1475147424424ae"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 0,
+          "end": 12,
+          "quote": "새로 산 벽시계 초침이",
+          "quote_sha256": "24c8debd2044414465c6dd7b652690cb755dcfef4a35a42d1e9765a9839ec16a"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 3,
+          "end": 16,
+          "quote": "산 벽시계 초침이 1초에",
+          "quote_sha256": "cd7f700d2b7e64f375b216814971f4defbc54e55fdf2ce8f46f7a311c7a7a5e1"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 5,
+          "end": 18,
+          "quote": "벽시계 초침이 1초에 한",
+          "quote_sha256": "e89ce49810013a502019a5398923089a9f581623b73c51df94dfc46d268fe485"
+        },
+        {
+          "id": "P034",
+          "clause_index": 1,
+          "start": 9,
+          "end": 21,
+          "quote": "초침이 1초에 한 칸씩",
+          "quote_sha256": "931aa154e0e7d1faad250e8bee267710ed574e1e544d27700059886dd85f4b8e"
+        },
+        {
+          "id": "P035",
+          "clause_index": 1,
+          "start": 13,
+          "end": 27,
+          "quote": "1초에 한 칸씩 움직이는데",
+          "quote_sha256": "506a03d740bdd75f0c83cc5f7a571b038e8497c3be4f2d03a27c02f1c1edf50f"
+        },
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 17,
+          "end": 30,
+          "quote": "한 칸씩 움직이는데 원래",
+          "quote_sha256": "2296e4fbce0ae7138581e09fb8df45815e87c0a7281968887f76206fa74f1747"
+        },
+        {
+          "id": "P037",
+          "clause_index": 1,
+          "start": 19,
+          "end": 33,
+          "quote": "칸씩 움직이는데 원래 이런",
+          "quote_sha256": "2ce9bc5f0af698785e1d68d7a306006e35d1ee9ec3cad47f556f7b7a2946b313"
+        },
+        {
+          "id": "P038",
+          "clause_index": 1,
+          "start": 22,
+          "end": 39,
+          "quote": "움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "7a41ae4f73e9baf1b6fba85ae5e6c8eab00f49c344f517ec9c1a7be056720373"
+        },
+        {
+          "id": "P039",
+          "clause_index": 1,
+          "start": 0,
+          "end": 16,
+          "quote": "새로 산 벽시계 초침이 1초에",
+          "quote_sha256": "2eb5ad661bccaec918df4ecf65763ca82adbca2337af80b8d60a3023d8da812d"
+        },
+        {
+          "id": "P040",
+          "clause_index": 1,
+          "start": 3,
+          "end": 18,
+          "quote": "산 벽시계 초침이 1초에 한",
+          "quote_sha256": "8dd950860b4862b18fc97d1abb60b261971614d222641a0af2441aa737aef0a1"
+        },
+        {
+          "id": "P041",
+          "clause_index": 1,
+          "start": 5,
+          "end": 21,
+          "quote": "벽시계 초침이 1초에 한 칸씩",
+          "quote_sha256": "39915db4b471f41e2295bdaafb457f30bcd7208e7d25b71308bb244d20481b18"
+        },
+        {
+          "id": "P042",
+          "clause_index": 1,
+          "start": 9,
+          "end": 27,
+          "quote": "초침이 1초에 한 칸씩 움직이는데",
+          "quote_sha256": "b605312729dd04f0b666749d5e5166cb513cd603d035712d11d8932128bc7c0e"
+        },
+        {
+          "id": "P043",
+          "clause_index": 1,
+          "start": 13,
+          "end": 30,
+          "quote": "1초에 한 칸씩 움직이는데 원래",
+          "quote_sha256": "e708d45b5b206f698aad737e635a3b3f27e768160f2efbc59d4e184b25799ba1"
+        },
+        {
+          "id": "P044",
+          "clause_index": 1,
+          "start": 17,
+          "end": 33,
+          "quote": "한 칸씩 움직이는데 원래 이런",
+          "quote_sha256": "c82f75636e98031a6881cea39a188a625ca9857193480da171fe934ea524ef45"
+        },
+        {
+          "id": "P045",
+          "clause_index": 1,
+          "start": 19,
+          "end": 39,
+          "quote": "칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "0da3a7720b226776d7dfc931a4d242717d234d6ea0441e9d96b4294b8b844532"
+        },
+        {
+          "id": "P046",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "새로 산 벽시계 초침이 1초에 한",
+          "quote_sha256": "12d0b60b73669f349326d2f213249c24ed7cbb0f9d59b0d8b0d8dcb68c12ffbf"
+        },
+        {
+          "id": "P047",
+          "clause_index": 1,
+          "start": 3,
+          "end": 21,
+          "quote": "산 벽시계 초침이 1초에 한 칸씩",
+          "quote_sha256": "322b6dae7c39813766e9c714ef01705af7987281dc0dce62227bc761f657f8cb"
+        },
+        {
+          "id": "P048",
+          "clause_index": 1,
+          "start": 5,
+          "end": 27,
+          "quote": "벽시계 초침이 1초에 한 칸씩 움직이는데",
+          "quote_sha256": "b1367655c9cdd145aaf8da2d0a8213de7ed0eadd9b83e730e9357bd0aad07b5a"
+        },
+        {
+          "id": "P049",
+          "clause_index": 1,
+          "start": 9,
+          "end": 30,
+          "quote": "초침이 1초에 한 칸씩 움직이는데 원래",
+          "quote_sha256": "0ba58f4d0aa483b1cb5cbfd92e020d01929a4ffdb2379e15ceaba6abda58a60f"
+        },
+        {
+          "id": "P050",
+          "clause_index": 1,
+          "start": 13,
+          "end": 33,
+          "quote": "1초에 한 칸씩 움직이는데 원래 이런",
+          "quote_sha256": "16d355f497650fa4269d758d3fe7560b8ece8dd92775a1c994750abf48c4e23e"
+        },
+        {
+          "id": "P051",
+          "clause_index": 1,
+          "start": 17,
+          "end": 39,
+          "quote": "한 칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "cf15c9a9ea030e166f5bf93f171430d6e3397815ad4717386db42f6446a5170f"
+        },
+        {
+          "id": "P052",
+          "clause_index": 1,
+          "start": 0,
+          "end": 21,
+          "quote": "새로 산 벽시계 초침이 1초에 한 칸씩",
+          "quote_sha256": "95069caf388a85baa38a59c7bc7e9777fb165cefd571b064c12011c84cb5b37d"
+        },
+        {
+          "id": "P053",
+          "clause_index": 1,
+          "start": 3,
+          "end": 27,
+          "quote": "산 벽시계 초침이 1초에 한 칸씩 움직이는데",
+          "quote_sha256": "ab86177c381f37a0716da2bf1718ea373ecdd10b3b281d7b1170d830c73e09e2"
+        },
+        {
+          "id": "P054",
+          "clause_index": 1,
+          "start": 5,
+          "end": 30,
+          "quote": "벽시계 초침이 1초에 한 칸씩 움직이는데 원래",
+          "quote_sha256": "4676b2efbe5160381c4c8120708d1e3e3f1a3c45f51e02ba5e08854880bfdce6"
+        },
+        {
+          "id": "P055",
+          "clause_index": 1,
+          "start": 9,
+          "end": 33,
+          "quote": "초침이 1초에 한 칸씩 움직이는데 원래 이런",
+          "quote_sha256": "25c365b1cb56257c476fc5c417b58c89091c685f99ac4beb77e81f3f45281e47"
+        },
+        {
+          "id": "P056",
+          "clause_index": 1,
+          "start": 13,
+          "end": 39,
+          "quote": "1초에 한 칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "91775cc19fe76733964ff32bb1add53d38dec2c3f31ef94d6841c5ca7deb063d"
+        },
+        {
+          "id": "P057",
+          "clause_index": 1,
+          "start": 0,
+          "end": 27,
+          "quote": "새로 산 벽시계 초침이 1초에 한 칸씩 움직이는데",
+          "quote_sha256": "d200ca1a14a3e3779db421b8cfd9b1795fbb62e50db828d79806c5f9c3888edb"
+        },
+        {
+          "id": "P058",
+          "clause_index": 1,
+          "start": 3,
+          "end": 30,
+          "quote": "산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래",
+          "quote_sha256": "4260bc97963128f1ce46add4636a46b2542d79ba37acf7c01c381796476bb3d8"
+        },
+        {
+          "id": "P059",
+          "clause_index": 1,
+          "start": 5,
+          "end": 33,
+          "quote": "벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런",
+          "quote_sha256": "41a7db01037a803f21488c1cb6dfb8686089a16c805a66a5fd0d36b8679b0a45"
+        },
+        {
+          "id": "P060",
+          "clause_index": 1,
+          "start": 9,
+          "end": 39,
+          "quote": "초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "5dd1e952242b80f742d626936d98a54e750f7382ca61a2d8182cc7463c69a9de"
+        },
+        {
+          "id": "P061",
+          "clause_index": 1,
+          "start": 0,
+          "end": 30,
+          "quote": "새로 산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래",
+          "quote_sha256": "824a4645dcfa9439688fb991bc5468a3e41a5e438b4915473fa68cdc9d96421b"
+        },
+        {
+          "id": "P062",
+          "clause_index": 1,
+          "start": 3,
+          "end": 33,
+          "quote": "산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런",
+          "quote_sha256": "0a5f6e9e26361728ce5e660e89f8eba44221d755558c4aaec582216ca9325351"
+        },
+        {
+          "id": "P063",
+          "clause_index": 1,
+          "start": 5,
+          "end": 39,
+          "quote": "벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "1f220be4b156dbec589c0b9b20b613adf98bb530f42d1f40ad0087ed56719713"
+        },
+        {
+          "id": "P064",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "새로 산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런",
+          "quote_sha256": "ca3869205dedff70e58bda232a5dc6ca62f2bb9a1607974225184dc058587395"
+        },
+        {
+          "id": "P065",
+          "clause_index": 1,
+          "start": 3,
+          "end": 39,
+          "quote": "산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "badccbb7473dd6ad9e0aa6eee5dd20717721952637c0959ee426bdfcfca38216"
+        },
+        {
+          "id": "P066",
+          "clause_index": 1,
+          "start": 0,
+          "end": 39,
+          "quote": "새로 산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "d6a5ff122b4b6ba35b2b4edb6b6bc4d48755bd92a5741a0b970990f50f192182"
+        }
+      ]
+    },
+    {
+      "id": "AT15",
+      "message_sha256": "aa7f37df0a579f10c8d7f4ac4d8ed3ea40c544952e9eb7e8db5c30a701590beb",
+      "visible_count": 21,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 36,
+          "end": 40,
+          "quote": "나오는지",
+          "quote_sha256": "d2f18be61c64fa6472e50531b2de89793af027f21fa7acdc54fbe1077452f179"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 41,
+          "end": 46,
+          "quote": "알려주세요",
+          "quote_sha256": "9d53adce11a9f2797459b5e40ca7c1c7aa7f9d2f4ba25a9ee747efe3d80c18c9"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 31,
+          "end": 40,
+          "quote": "페이지에 나오는지",
+          "quote_sha256": "7c99dba0cd3b6236c4352f3abf0bf7846401ee8ca902af27e0c2e9197077dd29"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 36,
+          "end": 46,
+          "quote": "나오는지 알려주세요",
+          "quote_sha256": "39a1bdae87ad9c48fb1b3c922cc1e87bde990132e8e88e65388d9ac14d84fdcb"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 29,
+          "end": 40,
+          "quote": "몇 페이지에 나오는지",
+          "quote_sha256": "ae0edeefa10fa4b91c2e9a5768dc81d9f966444cb4d8b3609aa960480644bf6c"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 31,
+          "end": 46,
+          "quote": "페이지에 나오는지 알려주세요",
+          "quote_sha256": "146a74ff78825699e79d1653080c51ff2584531fb1b73791db214ddd00003f27"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 25,
+          "end": 40,
+          "quote": "설명서 몇 페이지에 나오는지",
+          "quote_sha256": "9ea5553786ddf05ad5e67a38046bb277ff918221c048b167faa1298b14217b62"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 29,
+          "end": 46,
+          "quote": "몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "8accd0cb938e3bbc8e0f5a19da8ce6e4b2d696553259ff553763c2e404c4eaa4"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 21,
+          "end": 40,
+          "quote": "메뉴가 설명서 몇 페이지에 나오는지",
+          "quote_sha256": "90a7e90dc1f0ca259da0e5e8ec37f8cb71c6783ecc8a50f746bc57949da4a913"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 25,
+          "end": 46,
+          "quote": "설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "e29a6dcc004c40b51975d63a683154db480ec85e9bfa1125c19e1ec6e2529abf"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 16,
+          "end": 40,
+          "quote": "조절하는 메뉴가 설명서 몇 페이지에 나오는지",
+          "quote_sha256": "877afb8cb9a4630efe65d2f6397244699453fd6c0bc54bf598433624201821d9"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 21,
+          "end": 46,
+          "quote": "메뉴가 설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "25539ea61fc18625bca9d31a6b42dfe017d385e7a1231c57d8e69883254e1d35"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 12,
+          "end": 40,
+          "quote": "크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지",
+          "quote_sha256": "4db85f98d8468dc08fb2d34432a56a7a262ee4e9ba2dc1a4cd475e99c1650f49"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 16,
+          "end": 46,
+          "quote": "조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "4feaee2f91fc26d2cf96adaf3b832c7eb369865924d25839d212f7ad44facddc"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 9,
+          "end": 40,
+          "quote": "글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지",
+          "quote_sha256": "37e9993ab0d498388da43a103ca837fffe195b7ea054c07b8601c30fce40af7a"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 12,
+          "end": 46,
+          "quote": "크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "f422b9a6bfa18c82a22fa4eaa79aea2ea22937ef959ab635d716ecccc2c85799"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 4,
+          "end": 40,
+          "quote": "리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지",
+          "quote_sha256": "86cc065bbfadef4c75ad56480ad8c3a66697f3b171e8918772c1f008a4be51af"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 9,
+          "end": 46,
+          "quote": "글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "61e6a737148846f3fb1802d881d1f47b3308c03e62be0590d878c3cac4b1925e"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 0,
+          "end": 40,
+          "quote": "전자책 리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지",
+          "quote_sha256": "8770b640d545dea9398f652c7c0d00b313b0a907dbef03d9680c4f8f83983f63"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 4,
+          "end": 46,
+          "quote": "리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "1c522178d40b657dac3c97aa458f76434fce880d73d137bf1142e9c949233a20"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 0,
+          "end": 46,
+          "quote": "전자책 리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "4014de3788afa02308058b025ada25c1f77d2639c9446eef64ac250a5c80f4ca"
+        }
+      ]
+    },
+    {
+      "id": "AT16",
+      "message_sha256": "49a865a2882f618c52b5f3f1403c2a6bbfcad81ee2eec0c025711d8fb38e60d3",
+      "visible_count": 15,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 27,
+          "end": 31,
+          "quote": "있을까요",
+          "quote_sha256": "ef6f1745d773e6085ac3a7b87fcbc8f9cbdfbad19fe2ef4282b37a6542f5b5e3"
+        },
+        {
+          "id": "P002",
+          "clause_index": 2,
+          "start": 4,
+          "end": 7,
+          "quote": "보내도",
+          "quote_sha256": "9eb2dd9fa404a5c76b50f91fef5b68897287f81ed1188a9e7f7019808948c6fa"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 13,
+          "end": 19,
+          "quote": "문의드립니다",
+          "quote_sha256": "57b2950688474167d70f0104bf89f30b80aee40b7341e5e1ab90e3747c3c2e7f"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 25,
+          "end": 31,
+          "quote": "수 있을까요",
+          "quote_sha256": "800240d69d3ee46ccb02198161793a8c2e2b670b66412ba5a6f059471c0a6c33"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 0,
+          "end": 7,
+          "quote": "택배로 보내도",
+          "quote_sha256": "d093570a6fec8f71b326ee174c314baede55b90eef6cfba36c39cfca829b7f03"
+        },
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 8,
+          "end": 19,
+          "quote": "되는지도 문의드립니다",
+          "quote_sha256": "d85c0bae27089a29ba809b4f0865ff095bc8aaad65e8d321cfcfbd741d326cbd"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 23,
+          "end": 31,
+          "quote": "알 수 있을까요",
+          "quote_sha256": "a518d2ce76d0faad585700fc15be065f5a1798bcdf920fae875c2f0ad3a9bde3"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 4,
+          "end": 19,
+          "quote": "보내도 되는지도 문의드립니다",
+          "quote_sha256": "91423bbdc236ba9b518e3178aeb50997db3230736dbe796744fecbe40d960cd2"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 20,
+          "end": 31,
+          "quote": "미리 알 수 있을까요",
+          "quote_sha256": "2bcafb593fe372f18ef0640f8cbf05b0e7ef7dc9f458ee7b1caa4cd09c2e5539"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 0,
+          "end": 19,
+          "quote": "택배로 보내도 되는지도 문의드립니다",
+          "quote_sha256": "6970da01018ab59199e79992113446d39a0dcbbc4245e54d7d5c6ffe579feae4"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 16,
+          "end": 31,
+          "quote": "비용을 미리 알 수 있을까요",
+          "quote_sha256": "32c5ed3ff110b91e3257102036e21011d3c8c486b3fed07c49a0318c3134b791"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 13,
+          "end": 31,
+          "quote": "교체 비용을 미리 알 수 있을까요",
+          "quote_sha256": "1e4b096e63a3d6f9361ac10e56247151a3d6117d5ee7d6ec7cdb5d4bfa1b4ed0"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 10,
+          "end": 31,
+          "quote": "화면 교체 비용을 미리 알 수 있을까요",
+          "quote_sha256": "63fb3423f66afa848a0665332d668b0af7c7fc7c18fdee096fa8830fa65c6526"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 7,
+          "end": 31,
+          "quote": "액정 화면 교체 비용을 미리 알 수 있을까요",
+          "quote_sha256": "afa0e3b8ab3b99ac3210fa1527ba3bc3669f951353da826af117a8416b238ffb"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 0,
+          "end": 31,
+          "quote": "디지털카메라 액정 화면 교체 비용을 미리 알 수 있을까요",
+          "quote_sha256": "83793f3c56129742ecc2459a4de40b2665350d2982fe6376c4c8028adebdd899"
+        }
+      ]
+    },
+    {
+      "id": "AV01",
+      "message_sha256": "82ed1ddb5c5d08e5804791a68755b0b98afacbc949a0cf51e34deee2cec7c284",
+      "visible_count": 28,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 9,
+          "end": 12,
+          "quote": "끓이고",
+          "quote_sha256": "b2386c7f868283adc2c0d48cb791319d3e05bfb3f19f5d00809872503fc5663a"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 13,
+          "end": 18,
+          "quote": "따르려는데",
+          "quote_sha256": "365cbf31147936c68e7fe276d33e8e1c1745ed30e02f12389fd2cc38255d2949"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 27,
+          "end": 31,
+          "quote": "뜨거워서",
+          "quote_sha256": "1eaaf0f3f86a5895398666d4665b3d8b9c71ee57c887f2678eca04966d36d13c"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 38,
+          "end": 41,
+          "quote": "뗐어요",
+          "quote_sha256": "453e059be30553fde41e98902bf5ffaea4ea89dd312bdeef958d52c18286acbd"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 9,
+          "end": 15,
+          "quote": "뜨거워지나요",
+          "quote_sha256": "55cce97736a343a693cfa0f142fa929d0e599a0b8a7df0768730bf8e5981a631"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 6,
+          "end": 12,
+          "quote": "물을 끓이고",
+          "quote_sha256": "bd8fe5d4e70adbf984b46e133722ac056f05d5fd7cfc03c79f5498a1ea2320ae"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 9,
+          "end": 18,
+          "quote": "끓이고 따르려는데",
+          "quote_sha256": "8b7fa35d521c8f2bb89d3097ae9425cc606238206ed1ef5567bfd86930933c84"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 24,
+          "end": 31,
+          "quote": "너무 뜨거워서",
+          "quote_sha256": "2c376f21718be7bdd562f9b9b0957087e2ac3433e61659cde1d3e2f100e03632"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 35,
+          "end": 41,
+          "quote": "바로 뗐어요",
+          "quote_sha256": "3017d6fe72ae5e9292fc6276ffd7f7236c941e25f3b72b811c7b8e59376df537"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 5,
+          "end": 15,
+          "quote": "정도로 뜨거워지나요",
+          "quote_sha256": "914a33b2bc12aed6c59eac03dbe87867faef46816a4c33220192cf7fa11db653"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 0,
+          "end": 12,
+          "quote": "주전자에서 물을 끓이고",
+          "quote_sha256": "7f8cd14a23c8b79e8ce053c67fc22ed04eed686e324d60db87732bae9b9ab4e2"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 6,
+          "end": 18,
+          "quote": "물을 끓이고 따르려는데",
+          "quote_sha256": "06c34ebe8b7d0f0fdbaa49e2ef8297b5d2d330a06b26ad74e396c2beefc15ef4"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 19,
+          "end": 31,
+          "quote": "손잡이가 너무 뜨거워서",
+          "quote_sha256": "3ebc5699826d8ac1580641288a5c36d95494166c7b99d38689e9b045891cc3d8"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 32,
+          "end": 41,
+          "quote": "손을 바로 뗐어요",
+          "quote_sha256": "9b7e48ad05e3cfbfac505969599599d9af695e84478c6eb217d699d90c348bbc"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 3,
+          "end": 15,
+          "quote": "이 정도로 뜨거워지나요",
+          "quote_sha256": "962799da1fe0bc0e98ada41fd6dc0dfdc806536c430fc38be790e72e0be54da9"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "주전자에서 물을 끓이고 따르려는데",
+          "quote_sha256": "c5a06f2cc742175458c8008ee13118e44558ea3cd7b803a25ea37e986fa0ab08"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 13,
+          "end": 31,
+          "quote": "따르려는데 손잡이가 너무 뜨거워서",
+          "quote_sha256": "a9fdfdd6e052fabfbcc3d7795963504fcb597749088dff003a18afee35e64e94"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 27,
+          "end": 41,
+          "quote": "뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "e40fcf96d50486e2c965d3e058bf0753250f142d13c0569c6f27f205fdc6885c"
+        },
+        {
+          "id": "P019",
+          "clause_index": 2,
+          "start": 0,
+          "end": 15,
+          "quote": "원래 이 정도로 뜨거워지나요",
+          "quote_sha256": "1226934338179886ce359acb96ba22eb50750c7e858e514d5a29bf5eacaf07b9"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 9,
+          "end": 31,
+          "quote": "끓이고 따르려는데 손잡이가 너무 뜨거워서",
+          "quote_sha256": "0da3afc76c19289c1f26d3839f0bb9307dcad9b892baff0c52746f5e6c8bf48b"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 24,
+          "end": 41,
+          "quote": "너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "25e0b830e9b22a2618db6230c43d555db956ce2d09bb40870f53957c7a95e9b1"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 6,
+          "end": 31,
+          "quote": "물을 끓이고 따르려는데 손잡이가 너무 뜨거워서",
+          "quote_sha256": "641344f1e747344c7ede941a29225ce99d4d5b20cad8f306c3565f596b29e87a"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 19,
+          "end": 41,
+          "quote": "손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "d013d5b887c32e969fd2ec82ead3c8bef3300fd83b7fef7198ceca395a5d46fd"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 0,
+          "end": 31,
+          "quote": "주전자에서 물을 끓이고 따르려는데 손잡이가 너무 뜨거워서",
+          "quote_sha256": "fce49244911dc0ccba93fa75493363dfa7f845db254d921e492e5d48fe3c3ecf"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 13,
+          "end": 41,
+          "quote": "따르려는데 손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "dbbb374f840e0ee5f0008e583bae3ae176297d88951a687926fdcaefd6fab7a3"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 9,
+          "end": 41,
+          "quote": "끓이고 따르려는데 손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "18557028e761bb9d7fa5d1ef0cb61e46de2fb1a851adcdac0cad9ceb6248d797"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 6,
+          "end": 41,
+          "quote": "물을 끓이고 따르려는데 손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "acca8c0c6f68d9765bd375e5551529cf484c2099352539907d099c6cf0d14623"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 0,
+          "end": 41,
+          "quote": "주전자에서 물을 끓이고 따르려는데 손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "92d0ce54db16066bd692c62db65b737b9afdb915020d1eb6a3c87190a3483db6"
+        }
+      ]
+    },
+    {
+      "id": "AV02",
+      "message_sha256": "4f0b3cce34409ba4d8a0bc876c029bd7f94b7fa64fd0c853fe15e941ed8a9b42",
+      "visible_count": 17,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 13,
+          "end": 16,
+          "quote": "있던데",
+          "quote_sha256": "dffc6ee2c8b9831232f1407d7f45391cbc2041bad5a330c8f13ac9d924c26873"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 33,
+          "end": 38,
+          "quote": "모르겠어요",
+          "quote_sha256": "262161281aabff06df61c5a9ca4974f77a6b4ec70d509e4220822cf391842a91"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 9,
+          "end": 13,
+          "quote": "있을까요",
+          "quote_sha256": "ef6f1745d773e6085ac3a7b87fcbc8f9cbdfbad19fe2ef4282b37a6542f5b5e3"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 9,
+          "end": 16,
+          "quote": "물기가 있던데",
+          "quote_sha256": "4974c568a70cb12bcec9954f0f019b4e37d9076eb97f7c89fcc9ca09494b5ab8"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 29,
+          "end": 38,
+          "quote": "건지는 모르겠어요",
+          "quote_sha256": "0aaf6845ea6855007c14d0b210d1f90f06b7d59595a36f28bdb6a9308e63f831"
+        },
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 7,
+          "end": 13,
+          "quote": "수 있을까요",
+          "quote_sha256": "800240d69d3ee46ccb02198161793a8c2e2b670b66412ba5a6f059471c0a6c33"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 4,
+          "end": 16,
+          "quote": "아래쪽에 물기가 있던데",
+          "quote_sha256": "58e6ecd95387dd2d44706217bed694898d6d63d2b62899b65a6ee3c24630218a"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 26,
+          "end": 38,
+          "quote": "새는 건지는 모르겠어요",
+          "quote_sha256": "d33f697a46de223e6fd718e671448cf9bec755e06067e37aa3351b4ded11a491"
+        },
+        {
+          "id": "P009",
+          "clause_index": 2,
+          "start": 4,
+          "end": 13,
+          "quote": "받을 수 있을까요",
+          "quote_sha256": "069954a1009988dde5b66d83eb68cc736069ca2299f1e672052f801e08ee4871"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 0,
+          "end": 16,
+          "quote": "세탁기 아래쪽에 물기가 있던데",
+          "quote_sha256": "e5d1c6c56bdbd0b0c0c7a05e9b9d2d56efea8a9adffc86dd451679fd5e079cdf"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 23,
+          "end": 38,
+          "quote": "물이 새는 건지는 모르겠어요",
+          "quote_sha256": "e228fdcc196b344c5ffac38b79f8e60be963eb2db6d2c59129eafd2b7e1883c5"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 0,
+          "end": 13,
+          "quote": "점검을 받을 수 있을까요",
+          "quote_sha256": "dbcc370e8f53c9aed48ed52bab2f0897f8ec29d19e5000f0c9c4a8ebaa2b20f4"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 17,
+          "end": 38,
+          "quote": "세탁기에서 물이 새는 건지는 모르겠어요",
+          "quote_sha256": "8947f726adc63ae8d65fd452453bc906ef9ec4203990063de519ed33835e4c44"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 13,
+          "end": 38,
+          "quote": "있던데 세탁기에서 물이 새는 건지는 모르겠어요",
+          "quote_sha256": "c45a7c5c517c2405a7b28de6264ad3ae6688a5dbec81e9fcc6f9f451ef517556"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 9,
+          "end": 38,
+          "quote": "물기가 있던데 세탁기에서 물이 새는 건지는 모르겠어요",
+          "quote_sha256": "728900cfc65462cffc70e9a0558381d4d5612bc517fb09d0e91170a8966c25af"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 4,
+          "end": 38,
+          "quote": "아래쪽에 물기가 있던데 세탁기에서 물이 새는 건지는 모르겠어요",
+          "quote_sha256": "c8ca7df5977fe479ca482398d3e82b4426e59c3e41d36d81a6b5dd054354ac59"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 0,
+          "end": 38,
+          "quote": "세탁기 아래쪽에 물기가 있던데 세탁기에서 물이 새는 건지는 모르겠어요",
+          "quote_sha256": "9338bda93c6ab2e7055be2c0372b667d102a1ee33ffc983c6e718dd44d0b96e4"
+        }
+      ]
+    },
+    {
+      "id": "AV03",
+      "message_sha256": "bebfc4c9e065e1626a0cdf2ddb66855cfd00697f7e25b8f42fef3b26395f2c36",
+      "visible_count": 15,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 15,
+          "end": 19,
+          "quote": "커졌어요",
+          "quote_sha256": "7c52bc30ad303ddecc379cb7890de1e61491fd9c9704b2a395b20b097fb0729d"
+        },
+        {
+          "id": "P002",
+          "clause_index": 2,
+          "start": 4,
+          "end": 9,
+          "quote": "부러지거나",
+          "quote_sha256": "db5acfcc929488281c8c740100fea183d8592f0d64bd7512c8805e8b6857179d"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 24,
+          "end": 29,
+          "quote": "가능한가요",
+          "quote_sha256": "e5c7716221791b4871f6817eb2e4817db9127ae52095334ffccd482fe02cc5e8"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 13,
+          "end": 19,
+          "quote": "좀 커졌어요",
+          "quote_sha256": "2bcad82fd312bd172bbc6e85bc410a0cccedd0e90d4374d3e9cc31b2c50a8887"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 0,
+          "end": 9,
+          "quote": "날개가 부러지거나",
+          "quote_sha256": "06644794af9eaa3c827848321eba0e717ca2642e728669469fff1f524a1b06fd"
+        },
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 21,
+          "end": 29,
+          "quote": "점검 가능한가요",
+          "quote_sha256": "d24f08ac515f6666db6d6e4493103ba3276298b6dc9cc4c17648aaf6e9ea6b65"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 9,
+          "end": 19,
+          "quote": "소리가 좀 커졌어요",
+          "quote_sha256": "9e287332f6e5055efffbd11eaf875f08a66feecccc04f18757eae4e6e4c5f02a"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 17,
+          "end": 29,
+          "quote": "없는데 점검 가능한가요",
+          "quote_sha256": "eb859d4543b258c4c99fc168f51bb481dafd399b0b8b56f06ecb138494595223"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 7,
+          "end": 19,
+          "quote": "때 소리가 좀 커졌어요",
+          "quote_sha256": "ad305a0cf5ec3bb942fdcece914e83e181221382dba1eaed2b4ed098d4d7d213"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 14,
+          "end": 29,
+          "quote": "적은 없는데 점검 가능한가요",
+          "quote_sha256": "1f307c86bbf481a3e7a8bc87b8e496869e8b5a8ec8e536ddb23fbd08bc3232fe"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 4,
+          "end": 19,
+          "quote": "돌릴 때 소리가 좀 커졌어요",
+          "quote_sha256": "3772fda365993b3ce61442bc72519ea13edc8eace0c3968219c189e0f2355e17"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 10,
+          "end": 29,
+          "quote": "떨어진 적은 없는데 점검 가능한가요",
+          "quote_sha256": "58f4cf4c2804957511e9b6c8b59581d30510ea509ef725c64dd5ded5fcae6432"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 0,
+          "end": 19,
+          "quote": "선풍기 돌릴 때 소리가 좀 커졌어요",
+          "quote_sha256": "889999c64a6526c0e8165cd42ceb18af2ab896cbbb115d0ce3a5e2b2b8955ad8"
+        },
+        {
+          "id": "P014",
+          "clause_index": 2,
+          "start": 4,
+          "end": 29,
+          "quote": "부러지거나 떨어진 적은 없는데 점검 가능한가요",
+          "quote_sha256": "36bff220f17820464e961723c0407d7b716f49dc94bed515df1a5eebe7363163"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 29,
+          "quote": "날개가 부러지거나 떨어진 적은 없는데 점검 가능한가요",
+          "quote_sha256": "9e199b12459e38a89894d438f42147628c3796eefe18a75e4b6ee4dab6a4d20d"
+        }
+      ]
+    },
+    {
+      "id": "AV04",
+      "message_sha256": "df4f67b364332ba79fe42f4d8a42030c8f8f43d32d70641957044acdb5b1319a",
+      "visible_count": 28,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 10,
+          "end": 14,
+          "quote": "바꾸려고",
+          "quote_sha256": "21a893f46d7d9bb8acfe537c61d66886ef7c551dc4238f4e6152dc9660efc050"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 15,
+          "end": 18,
+          "quote": "하는데",
+          "quote_sha256": "f78512dad8d31fc58a77cc6a2f42810b24034925a2a3a85e351506c606463fc6"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 38,
+          "end": 42,
+          "quote": "구입하면",
+          "quote_sha256": "e507b3ca74931bdb0e71788d5bd4ec8e2fa1c5fee9e883b3bc64b43907e77ba6"
+        },
+        {
+          "id": "P004",
+          "clause_index": 1,
+          "start": 43,
+          "end": 46,
+          "quote": "되나요",
+          "quote_sha256": "7ee6d2f020195c6ebb221d3c10b8fa60b7473341c3413eac95ee0983a78f2662"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 6,
+          "end": 14,
+          "quote": "필터를 바꾸려고",
+          "quote_sha256": "2e9919da3fac3db00709f87005427eb3d546522c036e0083e286527855b8d818"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 10,
+          "end": 18,
+          "quote": "바꾸려고 하는데",
+          "quote_sha256": "96f383c118447d763aafe98e70b03dfe894087ffb96684ef2f4a14ba907b55c1"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 34,
+          "end": 42,
+          "quote": "어디서 구입하면",
+          "quote_sha256": "ddb34164b5dc3d855616b78dfb7903687b31347239f1290456e6764a3f1d41a8"
+        },
+        {
+          "id": "P008",
+          "clause_index": 1,
+          "start": 38,
+          "end": 46,
+          "quote": "구입하면 되나요",
+          "quote_sha256": "dc8b14fe0a1cd1cf797f3fe20add8743b98e42ac1cb84b0547e4ecee6cd95a1f"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 0,
+          "end": 14,
+          "quote": "공기청정기 필터를 바꾸려고",
+          "quote_sha256": "c3543b69b9763f5bb8d316028a71d85451b1fb51f913c5b6fb502976ac8c96bb"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 6,
+          "end": 18,
+          "quote": "필터를 바꾸려고 하는데",
+          "quote_sha256": "8b14dc98fe036da6085572af001fca46d6700401772edd7b0f67cb80a10c98be"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 30,
+          "end": 42,
+          "quote": "필터는 어디서 구입하면",
+          "quote_sha256": "06c62cf413c098da3392454279454cc01a3ed46e367d684558e7bdf83378a786"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 34,
+          "end": 46,
+          "quote": "어디서 구입하면 되나요",
+          "quote_sha256": "4cd03ea5cc770f3779a8879205ab8f9a2dd08f1c9a3e30edba3e0d0a3bfcf7d4"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "공기청정기 필터를 바꾸려고 하는데",
+          "quote_sha256": "233f0f306a1eb0ea95d2dabc1ce2f662d117e2fc2f2d973e16aa46cf4c6854bd"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 27,
+          "end": 42,
+          "quote": "정품 필터는 어디서 구입하면",
+          "quote_sha256": "b130637c65b12e7bf3a75342f74537d986cb8c3f7374015b4fd6dca13022387a"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 30,
+          "end": 46,
+          "quote": "필터는 어디서 구입하면 되나요",
+          "quote_sha256": "238da1fb6c1204418a86d49226b481332c07652488ee03162310791219784792"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 24,
+          "end": 42,
+          "quote": "맞는 정품 필터는 어디서 구입하면",
+          "quote_sha256": "93d3a1d3c75e70a3ae72c4313c67e3886c1a75ce5712fd4d21fd04055d4e0672"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 27,
+          "end": 46,
+          "quote": "정품 필터는 어디서 구입하면 되나요",
+          "quote_sha256": "6efd186b65c404092e96cd87cc758571751a61fb82712cac58fbf2a58181efe2"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 19,
+          "end": 42,
+          "quote": "모델명에 맞는 정품 필터는 어디서 구입하면",
+          "quote_sha256": "8720b06ce1463dd7ac7baaf2e3ae5a55037da7840559c2aaa36626f096756447"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 24,
+          "end": 46,
+          "quote": "맞는 정품 필터는 어디서 구입하면 되나요",
+          "quote_sha256": "66b746041f3a9b8f351d38baac69dd9f42fe64ee143ac9ad70df911c04d0dc3a"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 15,
+          "end": 42,
+          "quote": "하는데 모델명에 맞는 정품 필터는 어디서 구입하면",
+          "quote_sha256": "683002fa87c85df546829f36ba21e045aa1eab547d7cd8a5c1357ae4e14c7d8c"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 19,
+          "end": 46,
+          "quote": "모델명에 맞는 정품 필터는 어디서 구입하면 되나요",
+          "quote_sha256": "f442498be1b3e655136054eb8914342a39eab815f75ca56c848256dca4173da0"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 10,
+          "end": 42,
+          "quote": "바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면",
+          "quote_sha256": "0c262689d9981956ab6db208ef909376736d047549f045e572a4a90613fce513"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 15,
+          "end": 46,
+          "quote": "하는데 모델명에 맞는 정품 필터는 어디서 구입하면 되나요",
+          "quote_sha256": "f5cd497d7206fc88b9876910b9e995bf21d62ef54e8902273998196539bb729c"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 6,
+          "end": 42,
+          "quote": "필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면",
+          "quote_sha256": "11501898d4527701055910cb97ddd3cb389a6eda940cdc94320cbbcf40f972d0"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 10,
+          "end": 46,
+          "quote": "바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면 되나요",
+          "quote_sha256": "e1b345c19471814bbd9e9203a9a3fcf0160083b41567a01f60ef06162bf79341"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 0,
+          "end": 42,
+          "quote": "공기청정기 필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면",
+          "quote_sha256": "97b227c8b1a9fdb8edfac56c37a174037c4a93c4313c019b0180059c1ac1c733"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 6,
+          "end": 46,
+          "quote": "필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면 되나요",
+          "quote_sha256": "b26b721b01e66004c32c2a89aa9385da36a4a042ea6652432324dcacbe22eb38"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 0,
+          "end": 46,
+          "quote": "공기청정기 필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면 되나요",
+          "quote_sha256": "efb593c90999773d57cfff9bb3925da59f13abbd0c96514161d0c234c8b27c75"
+        }
+      ]
+    },
+    {
+      "id": "AV05",
+      "message_sha256": "c6be91c9a9479bfe6e401092f937e48188a61dcfe342d51e143cfa378018f006",
+      "visible_count": 27,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 33,
+          "end": 36,
+          "quote": "빠져서",
+          "quote_sha256": "28fd3a7f86bc3a18a83fecf35c26f3a49fb45cbaf9b667439c7d7055324e3262"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 41,
+          "end": 46,
+          "quote": "쓰러졌어요",
+          "quote_sha256": "9831428934742b43df42e27739bf215eb7d8dcd02787f7e0abbc6488f5536cf2"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 6,
+          "end": 10,
+          "quote": "대상인지",
+          "quote_sha256": "0d172fa08bc6ad663cf78d70c228d57abbacdc8973d14a31cf0cdeea6ed6a2fc"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 11,
+          "end": 16,
+          "quote": "궁금합니다",
+          "quote_sha256": "139410de80afa8533cd41ef31700c4f1d52a818c74c35843431458607d648a1f"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 29,
+          "end": 36,
+          "quote": "통째로 빠져서",
+          "quote_sha256": "5632909becb0242c8afc8a8d5c3f0a83d537586b4c41003039f8b01068869d62"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 37,
+          "end": 46,
+          "quote": "옆으로 쓰러졌어요",
+          "quote_sha256": "6543d4520164ba12bf6cd4f8dde5214b4a8ea9eea87f4511d7807892e7282a2b"
+        },
+        {
+          "id": "P007",
+          "clause_index": 2,
+          "start": 3,
+          "end": 10,
+          "quote": "수리 대상인지",
+          "quote_sha256": "7a4f5462941308b00d777e5501e16246313c3e78f6a82e55daa866ecd300f10d"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 6,
+          "end": 16,
+          "quote": "대상인지 궁금합니다",
+          "quote_sha256": "e5ec0df68c01e67e3c2272582812cd7a0843c19a4cf358a3534ca45f40fd0731"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 25,
+          "end": 36,
+          "quote": "하나가 통째로 빠져서",
+          "quote_sha256": "050afaf505ea9ef1bfebab8aeb766ebc60af5101c7c869b5cafed9da5073dfdc"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 33,
+          "end": 46,
+          "quote": "빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "f0834e1726b2c985a4fe4aed56e7b5cbc66b01a2b3f324ac1eefdccd525cbf00"
+        },
+        {
+          "id": "P011",
+          "clause_index": 2,
+          "start": 0,
+          "end": 10,
+          "quote": "무상 수리 대상인지",
+          "quote_sha256": "d919f3240754e449c32595b4d185d167a732e2e4bfd9d7e48e84cd5dcb8ce226"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 3,
+          "end": 16,
+          "quote": "수리 대상인지 궁금합니다",
+          "quote_sha256": "3cdebdac6eead3ee637d676c14604b5b9b6b3dd1cc86a61c06c1343a7d591142"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 22,
+          "end": 36,
+          "quote": "바퀴 하나가 통째로 빠져서",
+          "quote_sha256": "631d6bd9d2218c71d89d2040e10b58445a34754503cf9d3fc4543f47a75fa444"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 29,
+          "end": 46,
+          "quote": "통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "6eb54e231ae86004ca1d34829d18ba492454455171a2d30c409ebd8e0d926655"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 16,
+          "quote": "무상 수리 대상인지 궁금합니다",
+          "quote_sha256": "b2120723d9473aee799028504158670d0b49af3dcd618c9ead0195c50cc6e7da"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 19,
+          "end": 36,
+          "quote": "구동 바퀴 하나가 통째로 빠져서",
+          "quote_sha256": "7c5bc35506b6cd22b7047c4742058167607e7e3e44bf11852ea01ff96b096b66"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 25,
+          "end": 46,
+          "quote": "하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "414b0089802070c72311d53f8be1ddae6a9f905ca1b1a0cba28cb94d09abe885"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 16,
+          "end": 36,
+          "quote": "중에 구동 바퀴 하나가 통째로 빠져서",
+          "quote_sha256": "4a50fd44ff6419a66a59b93970057cd5ef54b9d6fbd81d694a24e97d500642d1"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 22,
+          "end": 46,
+          "quote": "바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "087e5a6f2f33e7ea78c8cc44a45baa0482baf6ef484480072e16b26a016bafdd"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 11,
+          "end": 36,
+          "quote": "청소하던 중에 구동 바퀴 하나가 통째로 빠져서",
+          "quote_sha256": "a1f19d82b0b61f3d8c0ad6b1d1fda08bf3ccf05306e31c9e995c1b37006d49db"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 19,
+          "end": 46,
+          "quote": "구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "9131c34817bb61ac6ca21e1ce8915ec66df66ffa75a901968300c241c81246de"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 7,
+          "end": 36,
+          "quote": "거실을 청소하던 중에 구동 바퀴 하나가 통째로 빠져서",
+          "quote_sha256": "0aa8fbbcd1b1de053efc3c4a3f689717dba0a2b5344248e6e9e4ba4b265ec1f8"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 16,
+          "end": 46,
+          "quote": "중에 구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "91c0282d3246cbd8442d2aed4091de40b3002fe21cd6a33dbd1f1136945a6f0c"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 0,
+          "end": 36,
+          "quote": "로봇청소기가 거실을 청소하던 중에 구동 바퀴 하나가 통째로 빠져서",
+          "quote_sha256": "8882efe8d761439aa54389b5da0e4aca9ab54c15f56959e4aae8fc0b534d1549"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 11,
+          "end": 46,
+          "quote": "청소하던 중에 구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "25473ff6da81fab0a449fe035d23e3ddbec030c8506529d47c6888de28b583b5"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 7,
+          "end": 46,
+          "quote": "거실을 청소하던 중에 구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "efcc37fd50dd5d93bddbd95ce339e4c89ee46e29a61ca8042b146a448eef2c0d"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 0,
+          "end": 46,
+          "quote": "로봇청소기가 거실을 청소하던 중에 구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "9a27eb36820c2b634ba6c68f8f87d4138f3ccc03607863cf6c8892509b14f1b6"
+        }
+      ]
+    },
+    {
+      "id": "AV06",
+      "message_sha256": "4e4e53f3c704ca54f577bc382f3a80a580006deb23aabf02051b06c6f4caa5c5",
+      "visible_count": 33,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 22,
+          "end": 25,
+          "quote": "같은데",
+          "quote_sha256": "09d1b4825a769d69160450afad05fd18d5cfa8a5c18d9f2f90c4135187ecf854"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 28,
+          "end": 32,
+          "quote": "냄새인지",
+          "quote_sha256": "f44eee8bfbd4e705c227fb781cc88953f5f6d1ce4e7fb880541c237df8242b19"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 43,
+          "end": 48,
+          "quote": "모르겠네요",
+          "quote_sha256": "e3f02295bf5ea4c430fc03f5144c12aa1b3e505d53f0797ade39d85c6cdd44cc"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 6,
+          "end": 9,
+          "quote": "되나요",
+          "quote_sha256": "7ee6d2f020195c6ebb221d3c10b8fa60b7473341c3413eac95ee0983a78f2662"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 20,
+          "end": 25,
+          "quote": "것 같은데",
+          "quote_sha256": "572f2cd43570e221e595beb98a3b6dfeb39cbdd5b38e30c1d0e1b370d64586b6"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 26,
+          "end": 32,
+          "quote": "탄 냄새인지",
+          "quote_sha256": "afc5dc26b7887ceba704a8979a0291bd45f533c15228875da6f18a3fe4027912"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 41,
+          "end": 48,
+          "quote": "잘 모르겠네요",
+          "quote_sha256": "7474f06ff215a3a2f52d53a3638a90f09f9829db8bb154ac1b8c4c7c71ce0134"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 3,
+          "end": 9,
+          "quote": "점검 되나요",
+          "quote_sha256": "e3b0216f2eaa300416f92fb3a3fa7b8bfc0b1786cec34e372c9f5b83761b96ca"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 17,
+          "end": 25,
+          "quote": "나는 것 같은데",
+          "quote_sha256": "cd79ce162b558d9ad66ae0a7c901c7b4b243030f917de8362873535911e7c79d"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 22,
+          "end": 32,
+          "quote": "같은데 탄 냄새인지",
+          "quote_sha256": "94020d40c31a020b531e7226623210d7ae13a67c25c269e2944b953c7ae0246d"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 35,
+          "end": 48,
+          "quote": "냄새인지는 잘 모르겠네요",
+          "quote_sha256": "0b7d36e1fc35bc1d924d4a5b7e9e1875246d1dc11df6e89f1e9d7f08417193ff"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 0,
+          "end": 9,
+          "quote": "방문 점검 되나요",
+          "quote_sha256": "d56f994c62b7e2076d4e21a5ca33ca834ac15d2e08f8b7bda64cd7272e2077d8"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 13,
+          "end": 25,
+          "quote": "냄새가 나는 것 같은데",
+          "quote_sha256": "405c8cd6cedc073aaad844057443ca03435868fa808e91d153c4a0619922590b"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 20,
+          "end": 32,
+          "quote": "것 같은데 탄 냄새인지",
+          "quote_sha256": "198ea83349f7a0564b6c019cec3fc3ef5980821069008593f38ad15fd7d03d49"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 33,
+          "end": 48,
+          "quote": "물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "9e98e5887b60ae2c6fe66e506d96e911777ce75aa64499cf45be3e5ab28b47f8"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 9,
+          "end": 25,
+          "quote": "이상한 냄새가 나는 것 같은데",
+          "quote_sha256": "4f09abe00a6f7d0e78009ef7f8e339dd9c80ccb64bf68f294db8ea84cd6f5afe"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 17,
+          "end": 32,
+          "quote": "나는 것 같은데 탄 냄새인지",
+          "quote_sha256": "5edd2bdc2b67c088be80c0f12addfa3ad144ee1332af8eedc75c801de69c042f"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 28,
+          "end": 48,
+          "quote": "냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "6c2f9c5fa21ce088cc6cf11f0115838e1d4867b9a1678aff365dabf883f47c8b"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 7,
+          "end": 25,
+          "quote": "때 이상한 냄새가 나는 것 같은데",
+          "quote_sha256": "a45451fa36ee1e861716ae6516389666b8b9efd6d00037bb76c252662e6346c9"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 13,
+          "end": 32,
+          "quote": "냄새가 나는 것 같은데 탄 냄새인지",
+          "quote_sha256": "205cb5626cd1df2286d25d4a2e8b403445a408037bc0a59fcf6c66b0382aced2"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 26,
+          "end": 48,
+          "quote": "탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "5ca76beea2d3a04b8b7646815506143e6c876c7f5593f2517966f389288c245f"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 4,
+          "end": 25,
+          "quote": "켰을 때 이상한 냄새가 나는 것 같은데",
+          "quote_sha256": "0d928938923eda556d145741f0c59dc8cc8d8459c28ec3e470be0504ffa1190d"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 9,
+          "end": 32,
+          "quote": "이상한 냄새가 나는 것 같은데 탄 냄새인지",
+          "quote_sha256": "aeb478dad2c13caf95e4524d3b98657a1e1da096dc33a910cbdd2da3c6e397f5"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 22,
+          "end": 48,
+          "quote": "같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "da32644336738bc5f5fb82ca5b5a0d81896fcf9ca3abbcf6ba3e99fdcaa59db7"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 0,
+          "end": 25,
+          "quote": "가습기 켰을 때 이상한 냄새가 나는 것 같은데",
+          "quote_sha256": "50a9da7a9117fe20d781d42296a57a56c04575694744a7a0c8fa2f2095f175c9"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 7,
+          "end": 32,
+          "quote": "때 이상한 냄새가 나는 것 같은데 탄 냄새인지",
+          "quote_sha256": "089874a7a2b01d0149c1c03bc0d93aa1cbac0a554807fcbd9234883457908e91"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 20,
+          "end": 48,
+          "quote": "것 같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "7230f966eeb2ae5627b9ea07e98c8dc7629870c7ad4c7aaffc81c480c6109963"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 4,
+          "end": 32,
+          "quote": "켰을 때 이상한 냄새가 나는 것 같은데 탄 냄새인지",
+          "quote_sha256": "773eb100b08fc4f47654eccc12ce25232e75963ad01bd204f5a1a680cf738474"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 17,
+          "end": 48,
+          "quote": "나는 것 같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "5e5ab845c25ba424f05feec976e9fd8e148aeb190c56779af734a1d7d4a1e8f5"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 0,
+          "end": 32,
+          "quote": "가습기 켰을 때 이상한 냄새가 나는 것 같은데 탄 냄새인지",
+          "quote_sha256": "92a0a2d98dcfc1f2284a7230254ccc9b86c572fcd0439f11b9af8335e6c63b68"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 13,
+          "end": 48,
+          "quote": "냄새가 나는 것 같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "5ae5caed6dac1c8c0b0b5b6a0330c247b075cf77564dd19f4bcf7e04b80d222c"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 9,
+          "end": 48,
+          "quote": "이상한 냄새가 나는 것 같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "ea51fc1210bd29d78119e735f1b78d9a1689995c56b2b1b009420eeee9cb4a9f"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 7,
+          "end": 48,
+          "quote": "때 이상한 냄새가 나는 것 같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "d9b27fc9a0042d54c422445c0294a863a0261dc8e5a3887cfbc47950acdd5f63"
+        }
+      ]
+    },
+    {
+      "id": "AV07",
+      "message_sha256": "6dfab7ad9f26046bf3f1e28e73817fbd17b809b83c7fbda88a22a6fc7d6851ae",
+      "visible_count": 26,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 17,
+          "end": 21,
+          "quote": "생겼는데",
+          "quote_sha256": "fa0607c5b2594191100d5bfa923ea63f87a7e3790224b01d752724ac4c8b17d8"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 26,
+          "end": 30,
+          "quote": "깨지거나",
+          "quote_sha256": "8160ff2d0611ffae578ec55af08b7c8242c3cc4afe7ff0ac8d3f302a5c144639"
+        },
+        {
+          "id": "P003",
+          "clause_index": 1,
+          "start": 38,
+          "end": 42,
+          "quote": "아니에요",
+          "quote_sha256": "2a86f32067c011ee9805668192e21e0ef009971330ed28d122f584e35a64da43"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 7,
+          "end": 12,
+          "quote": "해주시나요",
+          "quote_sha256": "dd242fb1fac567aff07ea956264c63dcb075008da22337c55b4c8f071a769b84"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 13,
+          "end": 21,
+          "quote": "얼룩이 생겼는데",
+          "quote_sha256": "6c334dd7069f46dc8e96c4532c4e4bf8f9546940de3ffd91efd805948922a211"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 22,
+          "end": 30,
+          "quote": "유리가 깨지거나",
+          "quote_sha256": "cf386c443acc189f14c974654b120e560e0c7096b1b57a38203996bad880e337"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 36,
+          "end": 42,
+          "quote": "건 아니에요",
+          "quote_sha256": "4aaa7a22d57f2b2f5bd89d60db792409bd12b4b5959de3661b96a9a97342d9d2"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 3,
+          "end": 12,
+          "quote": "점검도 해주시나요",
+          "quote_sha256": "025abf54c5f4e6eeabaeaec3a2d29c169d02142845b00c20ba1aed3cbc5558c2"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 8,
+          "end": 21,
+          "quote": "바깥쪽에 얼룩이 생겼는데",
+          "quote_sha256": "0a9db0f00e346ad78d93c7ce1970c452a0a07320fbffc95b49ebe402dd5d9eb3"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 17,
+          "end": 30,
+          "quote": "생겼는데 유리가 깨지거나",
+          "quote_sha256": "b463bfdba091806d95549b59cc8bfcd75edbe7fc740bee5b7fe40de9be078973"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 34,
+          "end": 42,
+          "quote": "간 건 아니에요",
+          "quote_sha256": "10b616ef4939bb1f0373d2a645cdf7405c95a6f9a3097ba9883b9e307f3f01f9"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 0,
+          "end": 12,
+          "quote": "외관 점검도 해주시나요",
+          "quote_sha256": "5b03b897680d8b7927c6918eb5323ab995b9807511800a69736b3cbba89bb4d9"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 3,
+          "end": 21,
+          "quote": "전기포트 바깥쪽에 얼룩이 생겼는데",
+          "quote_sha256": "a1b357956ffda0dd3cece285890a48e62615a7595b668e382f22c40eb302c404"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 13,
+          "end": 30,
+          "quote": "얼룩이 생겼는데 유리가 깨지거나",
+          "quote_sha256": "17d3d5b9bd9829ca230b9aeb0d2137501b4b949b012f58c79732c86c8c844b53"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 31,
+          "end": 42,
+          "quote": "금이 간 건 아니에요",
+          "quote_sha256": "40c79f8bc84d7471147af6548651dfee85918aac8ea07a0e7fa74c213e1daa66"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 21,
+          "quote": "유리 전기포트 바깥쪽에 얼룩이 생겼는데",
+          "quote_sha256": "69f2a1310ddba66a80e28eb457ae2a5e5e046b2d91c1990f82934254433e9099"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 8,
+          "end": 30,
+          "quote": "바깥쪽에 얼룩이 생겼는데 유리가 깨지거나",
+          "quote_sha256": "758bfe1ddc8d9f27ca7e3c10aa92dcb3ceb1cbaff5e758b14fccce807dc090b5"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 26,
+          "end": 42,
+          "quote": "깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "786b5935fafb0644f7c4e58aab3a11d343cc8e6967e59a8f14e4c24af3dd9c32"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 3,
+          "end": 30,
+          "quote": "전기포트 바깥쪽에 얼룩이 생겼는데 유리가 깨지거나",
+          "quote_sha256": "4242c9e125f8d193ef07de09746461c5fb4ecf6fa6cad08a528b38bc0b028459"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 22,
+          "end": 42,
+          "quote": "유리가 깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "505ecb5effb4548bf460ba1e8cb67f94a882b16bb959d5756c2feb589413889a"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 0,
+          "end": 30,
+          "quote": "유리 전기포트 바깥쪽에 얼룩이 생겼는데 유리가 깨지거나",
+          "quote_sha256": "b099127b9dc159a99dff80c8379b4b6ddafa7736d66ddb26c5ddc59427313d69"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 17,
+          "end": 42,
+          "quote": "생겼는데 유리가 깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "c05aa480205e3909c76e7d6ec1ea53ef4ebd0792edc295dce5728bad5fb974d4"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 13,
+          "end": 42,
+          "quote": "얼룩이 생겼는데 유리가 깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "60474fa3fbebd65d4c1c50aff6febeb39b9e607a420372fcf8c6d8c13511c66e"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 8,
+          "end": 42,
+          "quote": "바깥쪽에 얼룩이 생겼는데 유리가 깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "4be5ce5c28e1aa8d154760a993446e9cde1a8d4cad06d5b22cae777d44548673"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 3,
+          "end": 42,
+          "quote": "전기포트 바깥쪽에 얼룩이 생겼는데 유리가 깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "689f0fdb6b80cc514155a71b247877fd5168b753e40af281036d325ca89ed19c"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 0,
+          "end": 42,
+          "quote": "유리 전기포트 바깥쪽에 얼룩이 생겼는데 유리가 깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "59bf7e5fc013233881cbb1a1156ec614bf3c99615ebc3a46a83027af089f0fb9"
+        }
+      ]
+    },
+    {
+      "id": "AV08",
+      "message_sha256": "af00d4f25448fcfe0999c91f4f51bbbfda91eeb24e3581aa84a8bd0276103af5",
+      "visible_count": 20,
+      "budget_truncated": false,
+      "generated": [
+        {
+          "id": "P001",
+          "clause_index": 1,
+          "start": 14,
+          "end": 18,
+          "quote": "연결하고",
+          "quote_sha256": "73ff7d6228ac20672404a46e1531f42904b8ea45cd59eac195c3fc4010c5262a"
+        },
+        {
+          "id": "P002",
+          "clause_index": 1,
+          "start": 19,
+          "end": 22,
+          "quote": "싶어요",
+          "quote_sha256": "cc38b96f98104f6017a8fd669c3ee9bca6c2e4593282d0140b39113344a03937"
+        },
+        {
+          "id": "P003",
+          "clause_index": 2,
+          "start": 14,
+          "end": 17,
+          "quote": "있는지",
+          "quote_sha256": "7df109195b78bcf9f45dee85b0ccd076af7374c2cb05639fcf958592e0305f06"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 18,
+          "end": 23,
+          "quote": "알려주세요",
+          "quote_sha256": "9d53adce11a9f2797459b5e40ca7c1c7aa7f9d2f4ba25a9ee747efe3d80c18c9"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 11,
+          "end": 18,
+          "quote": "다시 연결하고",
+          "quote_sha256": "f476e78b73419cc7bb51d31f8b3bc349fe229efc5cab61eb6bc82b0d1f8b5bb8"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 14,
+          "end": 22,
+          "quote": "연결하고 싶어요",
+          "quote_sha256": "e55aaf1ffe960db2b35e582af945d741d54239e11c62e0b3ba81c6c0394c299c"
+        },
+        {
+          "id": "P007",
+          "clause_index": 2,
+          "start": 10,
+          "end": 17,
+          "quote": "어디에 있는지",
+          "quote_sha256": "6569bcbb9a958fc5e5380eab8c659a0934b749b4035681f3523fec5be3f8d6c0"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 14,
+          "end": 23,
+          "quote": "있는지 알려주세요",
+          "quote_sha256": "508dcc9636894dd47660d7fcb5cc91d1e9e64228224cdec0f36cc52fc6e404d6"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 5,
+          "end": 18,
+          "quote": "와이파이에 다시 연결하고",
+          "quote_sha256": "9d123f23dd625ea3477329886ff2fe7bd15fe213997d35c97ad2a0f3aac29073"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 11,
+          "end": 22,
+          "quote": "다시 연결하고 싶어요",
+          "quote_sha256": "a2e802226980359b7733d55f50e10fd8761f6f44223cb36f060037dae7a2d2b4"
+        },
+        {
+          "id": "P011",
+          "clause_index": 2,
+          "start": 6,
+          "end": 17,
+          "quote": "메뉴가 어디에 있는지",
+          "quote_sha256": "f675ba24df6ac41645a7377452badc769b3dff810e0830bd11f58870e7fb2341"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 10,
+          "end": 23,
+          "quote": "어디에 있는지 알려주세요",
+          "quote_sha256": "06abc665f829716a02fe2f8d92eaa30add3f564eb4204924b854ecf9c0b7cb68"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "복합기를 와이파이에 다시 연결하고",
+          "quote_sha256": "626101db5e9d4ac7f5e99172806cf3c98ca4bbd587d49a7d9adbc9be6330e2b3"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 5,
+          "end": 22,
+          "quote": "와이파이에 다시 연결하고 싶어요",
+          "quote_sha256": "ab09bcf1c15528dd73507d9c7aab4ca3dc174d69640e4403615c2526bdacb8c1"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 3,
+          "end": 17,
+          "quote": "설정 메뉴가 어디에 있는지",
+          "quote_sha256": "25534be82d6b9ca7f4288041c970793dc82a931be33ee9b4e81bea71a7371ae9"
+        },
+        {
+          "id": "P016",
+          "clause_index": 2,
+          "start": 6,
+          "end": 23,
+          "quote": "메뉴가 어디에 있는지 알려주세요",
+          "quote_sha256": "c5264b68d1a6ccfb6949b9681ef2f49b98c5f7ec70153cb379b11309cfa8f762"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 0,
+          "end": 22,
+          "quote": "복합기를 와이파이에 다시 연결하고 싶어요",
+          "quote_sha256": "23d5bd431b971f293967f6473189f49777415d65e685feae2c08b0886ddd09a6"
+        },
+        {
+          "id": "P018",
+          "clause_index": 2,
+          "start": 0,
+          "end": 17,
+          "quote": "초기 설정 메뉴가 어디에 있는지",
+          "quote_sha256": "4c16f8191ff47da3411bb62fface469924095dbe572b1bc91c24844f5b1f5388"
+        },
+        {
+          "id": "P019",
+          "clause_index": 2,
+          "start": 3,
+          "end": 23,
+          "quote": "설정 메뉴가 어디에 있는지 알려주세요",
+          "quote_sha256": "908a25d6116bf66cdd0dd60c1bb1ef2e3f1a468aebd6167fe6ac3aad17134b28"
+        },
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 0,
+          "end": 23,
+          "quote": "초기 설정 메뉴가 어디에 있는지 알려주세요",
+          "quote_sha256": "4fad91aeaf4cef0629ef4d732e6e23391f56890fa73bac8d436a865211959cda"
+        }
+      ]
+    }
+  ],
+  "training_executed": false,
+  "sealed_data_used": false,
+  "source_draft_sha256": "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01"
+}

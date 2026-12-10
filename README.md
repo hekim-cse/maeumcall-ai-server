@@ -348,6 +348,8 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 [사건 목록 추가 검수와 의미 계열 감사 v2](docs/portfolio/nlu_safety_span_inventory_adoption_v2.md): 사용자 채택 54개, 양성 279·음성 473·보류 1·격리 1, 새 양성 가시 후보 29/29. 의미 대비 계열 추가 그룹화로 182/62 발화, 3/1 할당 블록의 개발 분할을 기록했다. 학습 준비도·독립성 미입증, 실제 모델 학습·서비스 변경 없음.
 [ND32 채택과 후보 검수·의미 계열 분할 v3](docs/portfolio/nlu_safety_span_nd_training_provisional_v3.md): 27개 채택 경계 중 가시 후보 26/27, 신규 미검수 후보 127개(승인 음성 0), 보수적 계열 6개와 잠정 261/15 분할. 독립 학습·검증 부적합, 모델 학습·서비스 적용 없음.
 [ND 음성 채택 및 개발 분할 v4](docs/portfolio/nlu_safety_span_nd_negative_adoption_v4.md): 98 not_exact·29 보류 승인, 총 가시 양성 305·음성 571, 잠정 261/15 발화와 1/5 그룹 유지. ND17-E01 미생성 및 대체 후보 보류 보존. 학습·독립 검증 부적합.
+[계보 분리 파일럿 채택·후보 검수](docs/portfolio/nlu_safety_span_acq_adoption_split.md): 24개 가상 원본 16/8, 실제 AI 작성 맥락 2/1, 채택 정답 가시 포함 16/20, 신규 95개 미검수(59 not_exact·36 보류 제안). 계보 교차 0, 공통 AI 민감도에서 그룹 1개, 독립성·학습 준비도 미충족.
+[ACQ24 음성 채택과 계보 분할 v2](docs/portfolio/nlu_safety_span_acq_negative_adoption.md): 신규 59 not_exact 승인, 36 보류, 전체 양성 20 중 가시 16, 후보 선택 승인 75개. 실제 작성 계보 2/1, 잠정 16/8 발화 분할 유지. 독립 학습·검증 관문 미충족.
 
 ---
 

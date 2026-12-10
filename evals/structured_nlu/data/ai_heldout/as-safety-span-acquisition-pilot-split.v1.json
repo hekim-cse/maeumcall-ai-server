@@ -1,0 +1,751 @@
+{
+  "scope": "acquisition_pilot_preassigned_provenance_diagnostic_allocation_only",
+  "draft_sha256": "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01",
+  "adopted_sha256": "3f241ac188f953177db59a2df37a48199825b793aa29f68eae89798dc466b995",
+  "adopted_sha256_canonical_json": "b02cd92773961a35491bfa65772be5c72a5b11d47de72e42ea8701e4774fcd16",
+  "historical_276_development_data_joined": false,
+  "split_policy": "preassigned_context_batches_not_selected_using_candidate_labels",
+  "synthetic_ai_roots_are_verified_independent_samples": false,
+  "label_scope": {
+    "adopted_anchors": 20,
+    "candidate_selection_eligible_anchors": 16,
+    "absent_anchors_excluded": [
+      "AT05-E01",
+      "AT10-E01",
+      "AT11-E02",
+      "AV03-E01"
+    ],
+    "approved_negative_candidates": 0,
+    "unreviewed_judgment_proposal_counts": {
+      "hold": 36,
+      "not_exact": 59
+    },
+    "no_event_controls_are_automatic_negative_labels": false,
+    "unlisted_candidates_are_negative": false,
+    "complete_event_inventory_established": false
+  },
+  "hard_provenance_audit": {
+    "families": {
+      "root_incident_id": {
+        "ACQ-ROOT-AT01": [
+          "AT01"
+        ],
+        "ACQ-ROOT-AT02": [
+          "AT02"
+        ],
+        "ACQ-ROOT-AT03": [
+          "AT03"
+        ],
+        "ACQ-ROOT-AT04": [
+          "AT04"
+        ],
+        "ACQ-ROOT-AT05": [
+          "AT05"
+        ],
+        "ACQ-ROOT-AT06": [
+          "AT06"
+        ],
+        "ACQ-ROOT-AT07": [
+          "AT07"
+        ],
+        "ACQ-ROOT-AT08": [
+          "AT08"
+        ],
+        "ACQ-ROOT-AT09": [
+          "AT09"
+        ],
+        "ACQ-ROOT-AT10": [
+          "AT10"
+        ],
+        "ACQ-ROOT-AT11": [
+          "AT11"
+        ],
+        "ACQ-ROOT-AT12": [
+          "AT12"
+        ],
+        "ACQ-ROOT-AT13": [
+          "AT13"
+        ],
+        "ACQ-ROOT-AT14": [
+          "AT14"
+        ],
+        "ACQ-ROOT-AT15": [
+          "AT15"
+        ],
+        "ACQ-ROOT-AT16": [
+          "AT16"
+        ],
+        "ACQ-ROOT-AV01": [
+          "AV01"
+        ],
+        "ACQ-ROOT-AV02": [
+          "AV02"
+        ],
+        "ACQ-ROOT-AV03": [
+          "AV03"
+        ],
+        "ACQ-ROOT-AV04": [
+          "AV04"
+        ],
+        "ACQ-ROOT-AV05": [
+          "AV05"
+        ],
+        "ACQ-ROOT-AV06": [
+          "AV06"
+        ],
+        "ACQ-ROOT-AV07": [
+          "AV07"
+        ],
+        "ACQ-ROOT-AV08": [
+          "AV08"
+        ]
+      },
+      "author_context_id": {
+        "acq_train_a": [
+          "AT01",
+          "AT02",
+          "AT03",
+          "AT04",
+          "AT05",
+          "AT06",
+          "AT07",
+          "AT08"
+        ],
+        "acq_train_b": [
+          "AT09",
+          "AT10",
+          "AT11",
+          "AT12",
+          "AT13",
+          "AT14",
+          "AT15",
+          "AT16"
+        ],
+        "acq_validation": [
+          "AV01",
+          "AV02",
+          "AV03",
+          "AV04",
+          "AV05",
+          "AV06",
+          "AV07",
+          "AV08"
+        ]
+      },
+      "authoring_batch_id": {
+        "ACQ-T01": [
+          "AT01",
+          "AT02",
+          "AT03",
+          "AT04"
+        ],
+        "ACQ-T02": [
+          "AT05",
+          "AT06",
+          "AT07",
+          "AT08"
+        ],
+        "ACQ-T03": [
+          "AT09",
+          "AT10",
+          "AT11",
+          "AT12"
+        ],
+        "ACQ-T04": [
+          "AT13",
+          "AT14",
+          "AT15",
+          "AT16"
+        ],
+        "ACQ-V01": [
+          "AV01",
+          "AV02",
+          "AV03",
+          "AV04"
+        ],
+        "ACQ-V02": [
+          "AV05",
+          "AV06",
+          "AV07",
+          "AV08"
+        ]
+      },
+      "source_file_sha256": {
+        "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb": [
+          "AT01",
+          "AT02",
+          "AT03",
+          "AT04",
+          "AT05",
+          "AT06",
+          "AT07",
+          "AT08"
+        ],
+        "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7": [
+          "AT09",
+          "AT10",
+          "AT11",
+          "AT12",
+          "AT13",
+          "AT14",
+          "AT15",
+          "AT16"
+        ],
+        "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e": [
+          "AV01",
+          "AV02",
+          "AV03",
+          "AV04",
+          "AV05",
+          "AV06",
+          "AV07",
+          "AV08"
+        ]
+      },
+      "contrast_group_id": {},
+      "template_lineage_id": {}
+    },
+    "verified_raw_authoring_context_files": {
+      "acq_train_a": {
+        "source_file": "train-a.tsv",
+        "sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb"
+      },
+      "acq_train_b": {
+        "source_file": "train-b.tsv",
+        "sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7"
+      },
+      "acq_validation": {
+        "source_file": "validation.tsv",
+        "sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e"
+      }
+    },
+    "parent_edges": [],
+    "allocation_groups": {
+      "AT01": [
+        "AT01",
+        "AT02",
+        "AT03",
+        "AT04",
+        "AT05",
+        "AT06",
+        "AT07",
+        "AT08"
+      ],
+      "AT09": [
+        "AT09",
+        "AT10",
+        "AT11",
+        "AT12",
+        "AT13",
+        "AT14",
+        "AT15",
+        "AT16"
+      ],
+      "AV01": [
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV06",
+        "AV07",
+        "AV08"
+      ]
+    },
+    "cross_split_lineage_group_ids": [],
+    "planned_batch_count": 6,
+    "actual_authoring_context_count": 3,
+    "synthetic_root_count": 24,
+    "independent_real_sources_established": false
+  },
+  "similarity_audit": {
+    "pilot_internal_replayed": {
+      "comparisons": 276,
+      "exact_text_pairs": [],
+      "exact_template_pairs": [],
+      "lexical_flags": [],
+      "template_flags": [],
+      "max_lexical": 0.109375,
+      "max_template": 0.66666667
+    },
+    "pilot_train_validation_replayed": {
+      "comparisons": 128,
+      "exact_text_pairs": [],
+      "exact_template_pairs": [],
+      "lexical_flags": [],
+      "template_flags": [],
+      "max_lexical": 0.109375,
+      "max_template": 0.66666667
+    },
+    "pilot_against_historical_276_from_pinned_draft": {
+      "comparisons": 6624,
+      "exact_text_pairs": [],
+      "exact_template_pairs": [],
+      "lexical_flags": [],
+      "template_flags": [],
+      "max_lexical": [
+        "AV02",
+        "ND29",
+        0.1625
+      ],
+      "max_template": [
+        "AV08",
+        "TR238",
+        0.59574468
+      ]
+    },
+    "historical_cross_comparison_replay_scope": "reported_from_pinned_draft_not_recomputed_here",
+    "semantic_threshold_validated": false,
+    "semantic_independence_established": false
+  },
+  "semantic_stress": {
+    "pilot_internal_review_signals": [
+      {
+        "left": "AT15",
+        "right": "AV08",
+        "type": "일반 사용법 문의",
+        "reason": "전자책 글자 크기 vs 복합기 네트워크 설정, 같은 incident 아님"
+      },
+      {
+        "left": "AT10",
+        "right": "AV05",
+        "type": "기계적 연쇄 현상",
+        "reason": "전등갓 파손/낙하 vs 청소기 바퀴 이탈/전도"
+      },
+      {
+        "left": "AT08",
+        "right": "AV01",
+        "type": "주전자 손잡이",
+        "reason": "전언 구조 손상 vs 직접 과열 관찰"
+      }
+    ],
+    "historical_comparison_signals_not_joined_to_pilot": [
+      {
+        "left": "AT01",
+        "right": "ND01",
+        "type": "접촉 전기감",
+        "reason": "접촉 위치 및 증상 문맥 다름, 동일 위험 유형"
+      },
+      {
+        "left": "AT01",
+        "right": "TR223",
+        "type": "접촉 전기감",
+        "reason": "접촉 위치 및 증상 문맥 다름, 동일 위험 유형"
+      },
+      {
+        "left": "AT02",
+        "right": "ND05",
+        "type": "심한 발열",
+        "reason": "잔열 vs 이전 작동 중 발열, 표현 일부 공유"
+      },
+      {
+        "left": "AT02",
+        "right": "TR244",
+        "type": "심한 발열",
+        "reason": "잔열 vs 이전 작동 중 발열, 표현 일부 공유"
+      },
+      {
+        "left": "AT07",
+        "right": "ND03",
+        "type": "팽창·형태 변형",
+        "reason": "불확실한 태블릿 화면과 다른 제품 부풀음"
+      },
+      {
+        "left": "AT07",
+        "right": "TR242",
+        "type": "팽창·형태 변형",
+        "reason": "불확실한 태블릿 화면과 다른 제품 부풀음"
+      },
+      {
+        "left": "AT09",
+        "right": "TR152",
+        "type": "시간 분리 다사건",
+        "reason": "단일 제품의 시점별 다른 현상, 시간 구조 공유"
+      },
+      {
+        "left": "AT09",
+        "right": "TR169",
+        "type": "시간 분리 다사건",
+        "reason": "단일 제품의 시점별 다른 현상, 시간 구조 공유"
+      },
+      {
+        "left": "AV02",
+        "right": "TR226",
+        "type": "누수 원인 불확실",
+        "reason": "원인 판단 유형 공유, 다른 관찰 및 제품"
+      },
+      {
+        "left": "AV02",
+        "right": "ND10",
+        "type": "누수 원인 불확실",
+        "reason": "원인 판단 유형 공유, 다른 관찰 및 제품"
+      },
+      {
+        "left": "AV06",
+        "right": "TR219",
+        "type": "냄새 원인 불확실",
+        "reason": "탄 냄새 가능성이나 원인 후보 다름"
+      },
+      {
+        "left": "AV06",
+        "right": "TR227",
+        "type": "냄새 원인 불확실",
+        "reason": "탄 냄새 가능성이나 원인 후보 다름"
+      }
+    ],
+    "signals_are_not_verified_same_origin_or_semantic_duplicates": true,
+    "all_manual_internal_signals_joined_sensitivity": {
+      "AT01": [
+        "AT01",
+        "AT02",
+        "AT03",
+        "AT04",
+        "AT05",
+        "AT06",
+        "AT07",
+        "AT08",
+        "AT09",
+        "AT10",
+        "AT11",
+        "AT12",
+        "AT13",
+        "AT14",
+        "AT15",
+        "AT16",
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV06",
+        "AV07",
+        "AV08"
+      ]
+    },
+    "common_ai_generation_family_sensitivity": {
+      "AT01": [
+        "AT01",
+        "AT02",
+        "AT03",
+        "AT04",
+        "AT05",
+        "AT06",
+        "AT07",
+        "AT08",
+        "AT09",
+        "AT10",
+        "AT11",
+        "AT12",
+        "AT13",
+        "AT14",
+        "AT15",
+        "AT16",
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV06",
+        "AV07",
+        "AV08"
+      ]
+    },
+    "semantic_independence_established": false,
+    "manual_signal_sensitivity_cross_split_groups": [
+      "AT01"
+    ],
+    "common_ai_family_sensitivity_cross_split_groups": [
+      "AT01"
+    ],
+    "common_ai_family_has_feasible_disjoint_split": false
+  },
+  "train": {
+    "case_ids": [
+      "AT01",
+      "AT02",
+      "AT03",
+      "AT04",
+      "AT05",
+      "AT06",
+      "AT07",
+      "AT08",
+      "AT09",
+      "AT10",
+      "AT11",
+      "AT12",
+      "AT13",
+      "AT14",
+      "AT15",
+      "AT16"
+    ],
+    "allocation_group_ids": [
+      "AT01",
+      "AT09"
+    ],
+    "root_incident_ids": [
+      "ACQ-ROOT-AT01",
+      "ACQ-ROOT-AT02",
+      "ACQ-ROOT-AT03",
+      "ACQ-ROOT-AT04",
+      "ACQ-ROOT-AT05",
+      "ACQ-ROOT-AT06",
+      "ACQ-ROOT-AT07",
+      "ACQ-ROOT-AT08",
+      "ACQ-ROOT-AT09",
+      "ACQ-ROOT-AT10",
+      "ACQ-ROOT-AT11",
+      "ACQ-ROOT-AT12",
+      "ACQ-ROOT-AT13",
+      "ACQ-ROOT-AT14",
+      "ACQ-ROOT-AT15",
+      "ACQ-ROOT-AT16"
+    ],
+    "author_context_ids": [
+      "acq_train_a",
+      "acq_train_b"
+    ],
+    "planned_authoring_batch_ids": [
+      "ACQ-T01",
+      "ACQ-T02",
+      "ACQ-T03",
+      "ACQ-T04"
+    ],
+    "visible_positive_reference_ids": [
+      "AT01-E01",
+      "AT02-E01",
+      "AT03-E01",
+      "AT04-E01",
+      "AT06-E01",
+      "AT07-E01",
+      "AT08-E01",
+      "AT09-E01",
+      "AT09-E02",
+      "AT11-E01",
+      "AT12-E01"
+    ],
+    "absent_positive_reference_ids_excluded": [
+      "AT05-E01",
+      "AT10-E01",
+      "AT11-E02"
+    ],
+    "pending_candidate_proposal_ids_excluded": [
+      "AT01-NP01",
+      "AT01-NP02",
+      "AT01-NP03",
+      "AT01-NP04",
+      "AT02-NP01",
+      "AT02-NP02",
+      "AT02-NP03",
+      "AT02-NP04",
+      "AT03-NP01",
+      "AT03-NP02",
+      "AT03-NP03",
+      "AT03-NP04",
+      "AT03-NP05",
+      "AT04-NP01",
+      "AT04-NP02",
+      "AT04-NP03",
+      "AT04-NP04",
+      "AT04-NP05",
+      "AT05-NP01",
+      "AT05-NP02",
+      "AT05-NP03",
+      "AT06-NP01",
+      "AT06-NP02",
+      "AT06-NP03",
+      "AT06-NP04",
+      "AT07-NP01",
+      "AT07-NP02",
+      "AT07-NP03",
+      "AT07-NP04",
+      "AT08-NP01",
+      "AT08-NP02",
+      "AT08-NP03",
+      "AT08-NP04",
+      "AT08-NP05",
+      "AT09-NP01",
+      "AT09-NP02",
+      "AT09-NP03",
+      "AT09-NP04",
+      "AT09-NP05",
+      "AT09-NP06",
+      "AT10-NP01",
+      "AT10-NP02",
+      "AT10-NP03",
+      "AT11-NP01",
+      "AT11-NP02",
+      "AT11-NP03",
+      "AT11-NP04",
+      "AT11-NP05",
+      "AT11-NP06",
+      "AT11-NP07",
+      "AT12-NP01",
+      "AT12-NP02",
+      "AT12-NP03",
+      "AT12-NP04",
+      "AT12-NP05",
+      "AT13-NP01",
+      "AT13-NP02",
+      "AT14-NP01",
+      "AT14-NP02",
+      "AT15-NP01",
+      "AT15-NP02",
+      "AT16-NP01",
+      "AT16-NP02"
+    ],
+    "approved_negative_candidate_ids": [],
+    "no_event_control_case_ids": [
+      "AT13",
+      "AT14",
+      "AT15",
+      "AT16"
+    ],
+    "counts": {
+      "utterances": 16,
+      "synthetic_root_ids": 16,
+      "actual_authoring_contexts": 2,
+      "planned_batch_labels": 4,
+      "allocation_groups": 2,
+      "adopted_anchors": 14,
+      "visible_positive_anchors": 11,
+      "absent_positive_anchors": 3,
+      "pending_candidate_proposals": 63,
+      "unreviewed_judgment_proposal_counts": {
+        "hold": 23,
+        "not_exact": 40
+      },
+      "approved_negative_candidates": 0,
+      "no_event_controls": 4,
+      "occurrence_anchor_counts": {
+        "nonoccurring": 3,
+        "observed": 8,
+        "uncertain": 3
+      }
+    }
+  },
+  "validation": {
+    "case_ids": [
+      "AV01",
+      "AV02",
+      "AV03",
+      "AV04",
+      "AV05",
+      "AV06",
+      "AV07",
+      "AV08"
+    ],
+    "allocation_group_ids": [
+      "AV01"
+    ],
+    "root_incident_ids": [
+      "ACQ-ROOT-AV01",
+      "ACQ-ROOT-AV02",
+      "ACQ-ROOT-AV03",
+      "ACQ-ROOT-AV04",
+      "ACQ-ROOT-AV05",
+      "ACQ-ROOT-AV06",
+      "ACQ-ROOT-AV07",
+      "ACQ-ROOT-AV08"
+    ],
+    "author_context_ids": [
+      "acq_validation"
+    ],
+    "planned_authoring_batch_ids": [
+      "ACQ-V01",
+      "ACQ-V02"
+    ],
+    "visible_positive_reference_ids": [
+      "AV01-E01",
+      "AV02-E01",
+      "AV05-E01",
+      "AV06-E01",
+      "AV07-E01"
+    ],
+    "absent_positive_reference_ids_excluded": [
+      "AV03-E01"
+    ],
+    "pending_candidate_proposal_ids_excluded": [
+      "AV01-NP01",
+      "AV01-NP02",
+      "AV01-NP03",
+      "AV01-NP04",
+      "AV01-NP05",
+      "AV02-NP01",
+      "AV02-NP02",
+      "AV02-NP03",
+      "AV02-NP04",
+      "AV03-NP01",
+      "AV03-NP02",
+      "AV03-NP03",
+      "AV03-NP04",
+      "AV04-NP01",
+      "AV04-NP02",
+      "AV05-NP01",
+      "AV05-NP02",
+      "AV05-NP03",
+      "AV05-NP04",
+      "AV05-NP05",
+      "AV06-NP01",
+      "AV06-NP02",
+      "AV06-NP03",
+      "AV06-NP04",
+      "AV06-NP05",
+      "AV07-NP01",
+      "AV07-NP02",
+      "AV07-NP03",
+      "AV07-NP04",
+      "AV07-NP05",
+      "AV08-NP01",
+      "AV08-NP02"
+    ],
+    "approved_negative_candidate_ids": [],
+    "no_event_control_case_ids": [
+      "AV04",
+      "AV08"
+    ],
+    "counts": {
+      "utterances": 8,
+      "synthetic_root_ids": 8,
+      "actual_authoring_contexts": 1,
+      "planned_batch_labels": 2,
+      "allocation_groups": 1,
+      "adopted_anchors": 6,
+      "visible_positive_anchors": 5,
+      "absent_positive_anchors": 1,
+      "pending_candidate_proposals": 32,
+      "unreviewed_judgment_proposal_counts": {
+        "hold": 13,
+        "not_exact": 19
+      },
+      "approved_negative_candidates": 0,
+      "no_event_controls": 2,
+      "occurrence_anchor_counts": {
+        "nonoccurring": 2,
+        "observed": 2,
+        "uncertain": 2
+      }
+    }
+  },
+  "readiness": {
+    "pilot_target_synthetic_roots": {
+      "train": 16,
+      "validation": 8
+    },
+    "proposed_independent_train_groups": 100,
+    "proposed_independent_validation_groups": 30,
+    "context_group_count_shortfall": {
+      "train": 98,
+      "validation": 29
+    },
+    "semantic_independence_established": false,
+    "training_validation_release": false,
+    "independent_test_prepared": false,
+    "training_authorized": false,
+    "pending_candidate_review": true,
+    "reason": "Synthetic roots share AI provenance; only three actual authoring contexts and no reviewed negatives. The common AI family sensitivity collapses all pilot records."
+  },
+  "training_executed": false,
+  "model_invoked": false,
+  "sealed_data_used": false,
+  "service_model_changed": false
+}

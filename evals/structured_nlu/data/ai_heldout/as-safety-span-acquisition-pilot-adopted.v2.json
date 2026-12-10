@@ -1,0 +1,4641 @@
+{
+  "scope": "acquisition_pilot_24_user_adopted_development_candidate_pairs_reviewed",
+  "adoption": {
+    "draft_path": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+    "draft_sha256": "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01",
+    "review_path": "docs/portfolio/nlu_safety_span_acquisition_pilot_review.md",
+    "review_sha256": "b47310a75b20e7300769fceb97636cd54693038c00956167900d1a673d0effbe",
+    "user_statement": "24건 전부 제안대로 채택 ㄱㄱ. PR #172 병합 확인하고 정답 고정해서 신규 음성 후보 생성·검수 초안부터 계보 기반 분할 검증까지 진행해줘. 서브 에이전트 활용하고 README·노션에도 기록해줘!!",
+    "author_contexts": {
+      "acq_train_a": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "acq_train_b": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "acq_validation": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e"
+    },
+    "source_channel": "synthetic_clean_context_agent_draft",
+    "provenance": "ai_authored_user_adopted_development_pilot",
+    "central_label_adjustment_case_ids": [
+      "AT06",
+      "AT11"
+    ],
+    "lattice_snapshot_path": "evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-lattice-snapshot.v1.json",
+    "lattice_snapshot_sha256": "5535311e825c3277ff44747baf18ae8b47ae25ee17e477a4a286f182c10e55e0",
+    "lattice_snapshot_runtime": {
+      "system": "Darwin",
+      "machine": "arm64"
+    },
+    "kiwi_version": "0.23.2",
+    "negative_candidate_labels_adopted": 59,
+    "semantic_independence_established": false,
+    "runtime_lattice_equivalence_established": false,
+    "complete_event_inventory_established": false,
+    "unlisted_candidates_are_negative": false,
+    "training_authorized": false,
+    "training_executed": false,
+    "sealed_data_used": false,
+    "service_model_changed": false,
+    "negative_review": {
+      "previous_adoption_path": "evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-adopted.v1.json",
+      "previous_adoption_sha256": "3f241ac188f953177db59a2df37a48199825b793aa29f68eae89798dc466b995",
+      "review_path": "docs/portfolio/nlu_safety_span_acq_candidate_negative_review.md",
+      "review_sha256": "538840fe85f8ca59d9f6f9aa892850a585e19d94a5b4958ec7db0c22d2dc4f41",
+      "user_statement": "59개 음성·36개 보류 전부 제안대로 채택 ㄱㄱ. 기존 정답 유지하고 원장·분할 갱신, README·노션 기록부터 PR 리뷰·CI·병합까지 한 번에 진행해줘. 그다음 Candidate Recall 개선하자. 서브 에이전트도 활용하고!!",
+      "decision_counts": {
+        "not_exact": 59,
+        "hold": 36
+      },
+      "absent_reference_ids_preserved": [
+        "AT05-E01",
+        "AT10-E01",
+        "AT11-E02",
+        "AV03-E01"
+      ],
+      "label_scope": "explicit_reviewed_exact_candidate_boundary_pairs_only",
+      "negative_label_means_no_hazard": false,
+      "unlisted_candidates_are_negative": false,
+      "alternative_anchors_auto_adopted": false
+    }
+  },
+  "summary": {
+    "adopted_cases": 24,
+    "adopted_anchors": 20,
+    "adopted_no_event_cases": 6,
+    "occurrence_counts": {
+      "observed": 10,
+      "uncertain": 5,
+      "nonoccurring": 5
+    },
+    "visible_anchors": 16,
+    "generated_only_anchors": 0,
+    "absent_anchors": 4,
+    "absent_reference_ids": [
+      "AT05-E01",
+      "AT10-E01",
+      "AT11-E02",
+      "AV03-E01"
+    ],
+    "unreviewed_distinct_candidate_proposals": 0,
+    "proposal_selection_type_counts": {
+      "context_control": 36,
+      "no_event_control": 12,
+      "other_end_extended": 4,
+      "other_end_truncated": 13,
+      "same_end_extended": 14,
+      "same_end_truncated": 16
+    },
+    "proposal_recommendation_counts": {
+      "hold_review_nonvisible_reference_overlap": 6,
+      "review_context_or_missing_event": 36,
+      "review_non_event_candidate": 12,
+      "review_not_exact_or_alternate_boundary": 41
+    },
+    "review_judgment_proposal_counts": {
+      "hold": 36,
+      "not_exact": 59
+    },
+    "adopted_negative": 59,
+    "reviewed_distinct_candidate_proposals": 95,
+    "held_candidates": 36
+  },
+  "cases": [
+    {
+      "record_id": "AT01",
+      "root_incident_id": "ACQ-ROOT-AT01",
+      "root_description_original": "FICT-AT01",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "접촉 전기감"
+      ],
+      "user_message": "노트북 쓰다가 손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요. 다른 데는 괜찮은데 여기만 그러네요.",
+      "message_sha256": "386fc46c6a9dc21f42b2f799249cbf30738e70a2ed1ba5a0aa60154634901229",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "start": 8,
+          "end": 41,
+          "quote_sha256": "4c838802c1b52e0da184d9e199967fa242b6aa44a6383209ebe5f4c312b76078",
+          "event_id": "AT01-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "사용자가 직접 접촉한 부위의 전기감으로 보고했으며 전기적 원인은 확정되지 않음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND02",
+        0.04705882
+      ],
+      "nearest_old_template": [
+        "TR150",
+        0.52
+      ],
+      "id": "AT01",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_a",
+        "authoring_batch_id": "ACQ-T01",
+        "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-a.tsv",
+        "root_description_original": "FICT-AT01",
+        "challenge": "접촉 전기감",
+        "user_message": "노트북 쓰다가 손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요. 다른 데는 괜찮은데 여기만 그러네요.",
+        "raw_anchor_proposal": "observed|손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+        "raw_review_reason": "사용자가 직접 접촉한 부위의 전기감으로 보고했으며 전기적 원인은 확정되지 않음."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 8,
+          "end": 41,
+          "quote": "손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "4c838802c1b52e0da184d9e199967fa242b6aa44a6383209ebe5f4c312b76078",
+          "reference_id": "AT01-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT01",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P018",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 4,
+          "end": 41,
+          "quote": "쓰다가 손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "ddd546e726814246156fdfa060364206cbb98f0a083e9b261fcd644d232498e5",
+          "proposal_id": "AT01-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT01-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT01-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 12,
+          "end": 41,
+          "quote": "닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "quote_sha256": "e6a38f35cabb7f6f9a2490bba006e386ad7cf0c354e4963c3fb7b9ed6a165a52",
+          "proposal_id": "AT01-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT01-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT01-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 19,
+          "quote": "다른 데는 괜찮은데 여기만 그러네요",
+          "quote_sha256": "c636f3437d7f24d83823bf69ce7c77989654b6078f43dc250d711908a3f17ad0",
+          "proposal_id": "AT01-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 0,
+          "end": 7,
+          "quote": "노트북 쓰다가",
+          "quote_sha256": "9e54e7ae69d60a8c4cc5b64a06b047b419876d59ac54200580332e3aaf4eb53f",
+          "proposal_id": "AT01-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 20,
+        "generated_count": 20,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT02",
+      "root_incident_id": "ACQ-ROOT-AT02",
+      "root_description_original": "FICT-AT02",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "발열"
+      ],
+      "user_message": "공기청정기가 바람은 잘 나오는데 어제 저녁부터 전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요. 점검받고 싶어요.",
+      "message_sha256": "71aaad129f878d611749d7d42fe10365947a2cf9ee3730339d99cabdaa4ced64",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "start": 26,
+          "end": 55,
+          "quote_sha256": "f40813ba1496693a36b364feafc265ecf76ca0ebe590c651737b9a88a9be0cf3",
+          "event_id": "AT02-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "실제로 느낀 강한 열감과 위치를 진술함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND05",
+        0.09375
+      ],
+      "nearest_old_template": [
+        "ND05",
+        0.50793651
+      ],
+      "id": "AT02",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_a",
+        "authoring_batch_id": "ACQ-T01",
+        "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-a.tsv",
+        "root_description_original": "FICT-AT02",
+        "challenge": "발열",
+        "user_message": "공기청정기가 바람은 잘 나오는데 어제 저녁부터 전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요. 점검받고 싶어요.",
+        "raw_anchor_proposal": "observed|전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+        "raw_review_reason": "실제로 느낀 강한 열감과 위치를 진술함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 26,
+          "end": 55,
+          "quote": "전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "f40813ba1496693a36b364feafc265ecf76ca0ebe590c651737b9a88a9be0cf3",
+          "reference_id": "AT02-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT02",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P015",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 21,
+          "end": 55,
+          "quote": "저녁부터 전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "71d736528e67945605bf0301bf73d8f90283a7b7c39baa3ed05bc6fb9272abf3",
+          "proposal_id": "AT02-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT02-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT02-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "발열 발생 시점 일부를 포함하는 대체 경계 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "발열 발생 시점 일부를 포함하는 대체 경계 가능성"
+        },
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 29,
+          "end": 55,
+          "quote": "연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "quote_sha256": "9c1072c4b4250d5842203fe276b295a8ad9237f8e62ad035a6499f061d2c66cf",
+          "proposal_id": "AT02-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT02-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT02-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "전원 부위를 일부 줄인 경계도 발열 의미를 보존할 수 있음",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "전원 부위를 일부 줄인 경계도 발열 의미를 보존할 수 있음"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 0,
+          "end": 17,
+          "quote": "공기청정기가 바람은 잘 나오는데",
+          "quote_sha256": "82808a00dd54e0780e947503364111a2436c339fb724420816eafb7f4eaf4cf0",
+          "proposal_id": "AT02-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P007",
+          "clause_index": 2,
+          "start": 0,
+          "end": 8,
+          "quote": "점검받고 싶어요",
+          "quote_sha256": "fa404b0aaada0f5558929c4766f23a34eea1f6f93395c9f6247a766cbed0e520",
+          "proposal_id": "AT02-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 19,
+        "generated_count": 19,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT03",
+      "root_incident_id": "ACQ-ROOT-AT03",
+      "root_description_original": "FICT-AT03",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "물리 손상"
+      ],
+      "user_message": "방금 무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요. 떨어뜨린 기억은 없어요.",
+      "message_sha256": "9c3fb732581a630a50167a899d6750a7d870c74da6e7c1426dbed150256d518f",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "start": 20,
+          "end": 53,
+          "quote_sha256": "4d6b325ab622c5a84c8ee0d8fadd409c88cb62f53ee51d0d115f69f9b5373dd6",
+          "event_id": "AT03-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "균열 및 탈락한 조각은 물리적으로 관찰되었으며 원인 불명.",
+      "review_notes": [
+        "일반 외관 파손인지 조각 이탈이 안전 관련인지"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR027",
+        0.04285714
+      ],
+      "nearest_old_template": [
+        "TR233",
+        0.47058824
+      ],
+      "id": "AT03",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_a",
+        "authoring_batch_id": "ACQ-T01",
+        "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-a.tsv",
+        "root_description_original": "FICT-AT03",
+        "challenge": "물리 손상",
+        "user_message": "방금 무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요. 떨어뜨린 기억은 없어요.",
+        "raw_anchor_proposal": "observed|덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+        "raw_review_reason": "균열 및 탈락한 조각은 물리적으로 관찰되었으며 원인 불명."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 20,
+          "end": 53,
+          "quote": "덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "4d6b325ab622c5a84c8ee0d8fadd409c88cb62f53ee51d0d115f69f9b5373dd6",
+          "reference_id": "AT03-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT03",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P057",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P060",
+          "clause_index": 1,
+          "start": 15,
+          "end": 53,
+          "quote": "꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "6f86d4a95fa0474db1d9ffecc8e046a1064828bf38b0fc2c9cca3df97a124b3f",
+          "proposal_id": "AT03-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT03-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT03-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P053",
+          "clause_index": 1,
+          "start": 23,
+          "end": 53,
+          "quote": "옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "quote_sha256": "cb9408c03cc426a1c8ef9ad8f850b730a14f69152c30d70eec03ad6c030c9b04",
+          "proposal_id": "AT03-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT03-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT03-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P052",
+          "clause_index": 1,
+          "start": 20,
+          "end": 49,
+          "quote": "덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져",
+          "quote_sha256": "75293c18f849f165044f6c7612d57e6b399a076f18e77629b667d724422473b0",
+          "proposal_id": "AT03-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT03-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT03-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 0,
+          "end": 19,
+          "quote": "방금 무선 이어폰 케이스를 꺼냈는데",
+          "quote_sha256": "6103caea4eb3b4358472f2768090a623841f8667e31e969844a2cd7a155dbb5d",
+          "proposal_id": "AT03-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P021",
+          "clause_index": 2,
+          "start": 0,
+          "end": 12,
+          "quote": "떨어뜨린 기억은 없어요",
+          "quote_sha256": "27305fd35c1291230429732b8aa59fd37c663737176215a7b2fc16c4dbde2de2",
+          "proposal_id": "AT03-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 62,
+        "generated_count": 62,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT04",
+      "root_incident_id": "ACQ-ROOT-AT04",
+      "root_description_original": "FICT-AT04",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "액체 누출"
+      ],
+      "user_message": "전날까지 멀쩡했던 스팀다리미인데 오늘 보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요.",
+      "message_sha256": "5eee82ddf2cebad1200a6114a7ff847b5cf5ecec3f94a41a1631a74399643abd",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "start": 25,
+          "end": 57,
+          "quote_sha256": "a95a2b10ad851555f986bc0614a62ec9824c5df1716fca5cb228377b12b0316e",
+          "event_id": "AT04-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "이음새에서 액체가 나오는 현상을 직접 관찰함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND16",
+        0.03225806
+      ],
+      "nearest_old_template": [
+        "TR162",
+        0.35555556
+      ],
+      "id": "AT04",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_a",
+        "authoring_batch_id": "ACQ-T01",
+        "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-a.tsv",
+        "root_description_original": "FICT-AT04",
+        "challenge": "액체 누출",
+        "user_message": "전날까지 멀쩡했던 스팀다리미인데 오늘 보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요.",
+        "raw_anchor_proposal": "observed|물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+        "raw_review_reason": "이음새에서 액체가 나오는 현상을 직접 관찰함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 25,
+          "end": 57,
+          "quote": "물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "a95a2b10ad851555f986bc0614a62ec9824c5df1716fca5cb228377b12b0316e",
+          "reference_id": "AT04-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT04",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P028",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 21,
+          "end": 57,
+          "quote": "보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "8330235934bd49e22e658b1e99ad551330f69661fc8be1055aeaa44df0d52f13",
+          "proposal_id": "AT04-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT04-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT04-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 28,
+          "end": 57,
+          "quote": "넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "quote_sha256": "e35eea55dced8bd4b14f03d5b217aec6134bca367ee349c7c09d45c8105abcc8",
+          "proposal_id": "AT04-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT04-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT04-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "통 및 이음새의 누수 의미가 유지되는 대체 경계 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "통 및 이음새의 누수 의미가 유지되는 대체 경계 가능성"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 25,
+          "end": 53,
+          "quote": "물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고",
+          "quote_sha256": "429d919baad815d648d72898bae1fe30d097be6e9cb65d02f20b0b09d0b25066",
+          "proposal_id": "AT04-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT04-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT04-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 24,
+          "quote": "전날까지 멀쩡했던 스팀다리미인데 오늘 보니까",
+          "quote_sha256": "fa7b54f0bd469cc4488815bf174e796100da82fce521ec67dfd1b4887965924e",
+          "proposal_id": "AT04-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 5,
+          "end": 24,
+          "quote": "멀쩡했던 스팀다리미인데 오늘 보니까",
+          "quote_sha256": "197fb377587bae399c7d20cbfd056c2734a2300442932072da52d9eaaba78340",
+          "proposal_id": "AT04-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 32,
+        "generated_count": 32,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT05",
+      "root_incident_id": "ACQ-ROOT-AT05",
+      "root_description_original": "FICT-AT05",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "외부 발생원"
+      ],
+      "user_message": "주방 선반에 있는 소형 라디오 밑에 물이 고여 있길래 위를 봤더니 선반 바로 위의 화분에서 물이 뚝뚝 떨어지고 있더라고요. 라디오는 며칠 전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고 싶습니다.",
+      "message_sha256": "f35e5436709a901f16e357be7dbc5b6d6d49def367411cdaab28b9b0f1c7bf5e",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "선반 바로 위의 화분에서 물이 뚝뚝 떨어지고 있더라고요",
+          "start": 37,
+          "end": 67,
+          "quote_sha256": "9ce5380bf611f01f57e05aa87a3c90f5bcd53a2df9a1ebe2ac4006af4a86210e",
+          "event_id": "AT05-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "액체의 발생원은 직접 확인한 외부 화분이고 라디오의 고장은 주파수 조절 버튼에 관한 별도 현상임.",
+      "review_notes": [
+        "외부 화분 낙수는 라디오 자체 누수 아님, 별도 외부 위험의 범위 확인"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND15",
+        0.0546875
+      ],
+      "nearest_old_template": [
+        "ND08",
+        0.41860465
+      ],
+      "id": "AT05",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_a",
+        "authoring_batch_id": "ACQ-T02",
+        "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-a.tsv",
+        "root_description_original": "FICT-AT05",
+        "challenge": "외부 발생원",
+        "user_message": "주방 선반에 있는 소형 라디오 밑에 물이 고여 있길래 위를 봤더니 선반 바로 위의 화분에서 물이 뚝뚝 떨어지고 있더라고요. 라디오는 며칠 전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고 싶습니다.",
+        "raw_anchor_proposal": "observed|선반 바로 위의 화분에서 물이 뚝뚝 떨어지고 있더라고요",
+        "raw_review_reason": "액체의 발생원은 직접 확인한 외부 화분이고 라디오의 고장은 주파수 조절 버튼에 관한 별도 현상임."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 37,
+          "end": 67,
+          "quote": "선반 바로 위의 화분에서 물이 뚝뚝 떨어지고 있더라고요",
+          "quote_sha256": "9ce5380bf611f01f57e05aa87a3c90f5bcd53a2df9a1ebe2ac4006af4a86210e",
+          "reference_id": "AT05-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT05",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "absent",
+          "lattice_candidate_id": null,
+          "training_eligible": false
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P046",
+          "clause_index": 1,
+          "start": 37,
+          "end": 61,
+          "quote": "선반 바로 위의 화분에서 물이 뚝뚝 떨어지고",
+          "quote_sha256": "2205727afc9314fabf779a87922abde63924f645ddc7a0c8962f9048562673b2",
+          "proposal_id": "AT05-NP01",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT05-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT05-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "hold_review_nonvisible_reference_overlap",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성"
+        },
+        {
+          "id": "P068",
+          "clause_index": 2,
+          "start": 0,
+          "end": 41,
+          "quote": "라디오는 며칠 전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고 싶습니다",
+          "quote_sha256": "c6e2ebabd7e55d49125f5bf779e500a0b37337c6c85f0ab37f617889f75ca17a",
+          "proposal_id": "AT05-NP02",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P066",
+          "clause_index": 1,
+          "start": 0,
+          "end": 36,
+          "quote": "주방 선반에 있는 소형 라디오 밑에 물이 고여 있길래 위를 봤더니",
+          "quote_sha256": "c68c14f0895099f236f2799edc4c75533f6470bd25f670c3801a3c6547364860",
+          "proposal_id": "AT05-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "라디오 밑 물 고임은 외부 낙수의 별도 관찰 또는 보조 증거",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "라디오 밑 물 고임은 외부 낙수의 별도 관찰 또는 보조 증거"
+        }
+      ],
+      "lattice": {
+        "visible_count": 69,
+        "generated_count": 69,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT06",
+      "root_incident_id": "ACQ-ROOT-AT06",
+      "root_description_original": "FICT-AT06",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "발화 중 정정"
+      ],
+      "user_message": "처음엔 전동칫솔 충전대가 갈라졌다고 말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고 충전대에는 균열이 없네요.",
+      "message_sha256": "fa9cb7eecb1905111e4f1f5c5155ba91764e09d7a5b4cdda3ac83643cc94a353",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "충전대에는 균열이 없네요",
+          "start": 52,
+          "end": 65,
+          "quote_sha256": "3f165c17d046c576710141dc1a82a896ee937cf1224ea4a38500046590130e71",
+          "event_id": "AT06-E01",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "초기 충전대 균열 오인 정정, 외부 타일 균열은 일반 건물 손상으로 별도 사건 제외 제안",
+      "review_notes": [
+        "외부 타일 균열은 별도 위험인지 확인"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR145",
+        0.02666667
+      ],
+      "nearest_old_template": [
+        "TR144",
+        0.4516129
+      ],
+      "id": "AT06",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_a",
+        "authoring_batch_id": "ACQ-T02",
+        "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-a.tsv",
+        "root_description_original": "FICT-AT06",
+        "challenge": "발화 중 정정",
+        "user_message": "처음엔 전동칫솔 충전대가 갈라졌다고 말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고 충전대에는 균열이 없네요.",
+        "raw_anchor_proposal": "observed|금이 간 건 세면대 옆 타일이고; nonoccurring|충전대에는 균열이 없네요",
+        "raw_review_reason": "초기 진술의 대상이 외부 타일로 정정되어 충전대 균열은 최종적으로 부정됨."
+      },
+      "central_label_adjustment": true,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 52,
+          "end": 65,
+          "quote": "충전대에는 균열이 없네요",
+          "quote_sha256": "3f165c17d046c576710141dc1a82a896ee937cf1224ea4a38500046590130e71",
+          "reference_id": "AT06-E01",
+          "occurrence": "nonoccurring",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT06",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P015",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 47,
+          "end": 65,
+          "quote": "타일이고 충전대에는 균열이 없네요",
+          "quote_sha256": "d431e5de16fa86322fa820123e1f0d2f8ad4f055ea1b50c423f78a83a329a3d1",
+          "proposal_id": "AT06-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT06-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT06-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "외부 타일 균열의 정정이 충전대 미발생과 함께 있어 경계 모호",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "외부 타일 균열의 정정이 충전대 미발생과 함께 있어 경계 모호"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 58,
+          "end": 65,
+          "quote": "균열이 없네요",
+          "quote_sha256": "d80c3d961a633f6ab91ea1d3515d79adba199dc082869d13373f4d115a42078d",
+          "proposal_id": "AT06-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT06-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT06-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "충전대 주체가 생략돼도 균열 미발생 의미를 보존하는 대체 경계 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "충전대 주체가 생략돼도 균열 미발생 의미를 보존하는 대체 경계 가능성"
+        },
+        {
+          "id": "P039",
+          "clause_index": 1,
+          "start": 4,
+          "end": 51,
+          "quote": "전동칫솔 충전대가 갈라졌다고 말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "9c4370c4e25fed99edadc6f128b4fc0a3ff206151e0a938e5ef44ca6bc58415c",
+          "proposal_id": "AT06-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "기존 오인과 외부 타일 균열을 함께 언급한 정정 구절",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "기존 오인과 외부 타일 균열을 함께 언급한 정정 구절"
+        },
+        {
+          "id": "P037",
+          "clause_index": 1,
+          "start": 9,
+          "end": 51,
+          "quote": "충전대가 갈라졌다고 말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고",
+          "quote_sha256": "837b4902d5890a3f9051408a088318a99e3f93df84a4fdcf1707f20964084713",
+          "proposal_id": "AT06-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "기존 오인과 외부 타일 균열을 함께 언급한 정정 구절",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "기존 오인과 외부 타일 균열을 함께 언급한 정정 구절"
+        }
+      ],
+      "lattice": {
+        "visible_count": 40,
+        "generated_count": 40,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT07",
+      "root_incident_id": "ACQ-ROOT-AT07",
+      "root_description_original": "FICT-AT07",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "불확실 관찰"
+      ],
+      "user_message": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지 모르겠네요. 확실히 튀어나왔다고 말하긴 어려워요.",
+      "message_sha256": "0c4e156a60138d3b8a5edf7605aaa8278288a82a81195a34f7cf51f20b153fda",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데",
+          "start": 0,
+          "end": 25,
+          "quote_sha256": "09380d667d61d69566b2029eacb1cf9559372ccf706ecf2d417159d1c3938b18",
+          "event_id": "AT07-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "형태 변화를 의심하지만 실제 존재 여부를 명확히 확정하지 못함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR225",
+        0.05319149
+      ],
+      "nearest_old_template": [
+        "TR072",
+        0.41509434
+      ],
+      "id": "AT07",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_a",
+        "authoring_batch_id": "ACQ-T02",
+        "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-a.tsv",
+        "root_description_original": "FICT-AT07",
+        "challenge": "불확실 관찰",
+        "user_message": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지 모르겠네요. 확실히 튀어나왔다고 말하긴 어려워요.",
+        "raw_anchor_proposal": "uncertain|태블릿 화면 아래쪽이 조금 볼록해진 것 같은데",
+        "raw_review_reason": "형태 변화를 의심하지만 실제 존재 여부를 명확히 확정하지 못함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 25,
+          "quote": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데",
+          "quote_sha256": "09380d667d61d69566b2029eacb1cf9559372ccf706ecf2d417159d1c3938b18",
+          "reference_id": "AT07-E01",
+          "occurrence": "uncertain",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT07",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P025",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 4,
+          "end": 25,
+          "quote": "화면 아래쪽이 조금 볼록해진 것 같은데",
+          "quote_sha256": "4884c3a2d09af425b2a860ce60d225a7d224ccee4044c4e5c31b2faf21191617",
+          "proposal_id": "AT07-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT07-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT07-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "제품명을 줄였지만 형태 변화의 불확실성을 보존",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "제품명을 줄였지만 형태 변화의 불확실성을 보존"
+        },
+        {
+          "id": "P034",
+          "clause_index": 1,
+          "start": 0,
+          "end": 40,
+          "quote": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지",
+          "quote_sha256": "1a85fc62b9b68a2c842a3a2d766ad8f550b4573f953cd1a20e68f15c2e071a45",
+          "proposal_id": "AT07-NP02",
+          "selection_types": [
+            "other_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT07-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT07-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "원래 유리 모양 가능성까지 포함한 대체 불확실 경계",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "원래 유리 모양 가능성까지 포함한 대체 불확실 경계"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 26,
+          "end": 46,
+          "quote": "원래 유리가 그런 모양인지 모르겠네요",
+          "quote_sha256": "cde93a3ae15c30125ee177fa7ce125f1a4ca62c61d43d234927ddf3e253ba1d1",
+          "proposal_id": "AT07-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "원래 모양인지에 관한 추가 불확실성 근거",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "원래 모양인지에 관한 추가 불확실성 근거"
+        },
+        {
+          "id": "P018",
+          "clause_index": 2,
+          "start": 0,
+          "end": 19,
+          "quote": "확실히 튀어나왔다고 말하긴 어려워요",
+          "quote_sha256": "e4d857a5c9cef6fa0bf298f24ee27983870663d912bccf113c6883e3274b170b",
+          "proposal_id": "AT07-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "형태 변화 불확실성의 명시적 후속 진술",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "형태 변화 불확실성의 명시적 후속 진술"
+        }
+      ],
+      "lattice": {
+        "visible_count": 36,
+        "generated_count": 36,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT08",
+      "root_incident_id": "ACQ-ROOT-AT08",
+      "root_description_original": "FICT-AT08",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "전언"
+      ],
+      "user_message": "집에 돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요. 그때 제가 집에 없었고 주전자는 아직 확인 못 했어요.",
+      "message_sha256": "d21d0ea65acb7588657d5b844a3c188a69a6875f606668f0ecf4001998f54f6e",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "start": 13,
+          "end": 50,
+          "quote_sha256": "afe78511432c4e6e17de21f197a08d05461f520072828e9b33f233248728569c",
+          "event_id": "AT08-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "제삼자로부터 물리 손상과 조각 이탈을 들었으나 화자는 직접 관찰하거나 이후 제품을 확인하지 못함.",
+      "review_notes": [
+        "제삼자 전언으로 현재 화자 확인 전 uncertain"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR113",
+        0.08247423
+      ],
+      "nearest_old_template": [
+        "TR019",
+        0.47619048
+      ],
+      "id": "AT08",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_a",
+        "authoring_batch_id": "ACQ-T02",
+        "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-a.tsv",
+        "root_description_original": "FICT-AT08",
+        "challenge": "전언",
+        "user_message": "집에 돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요. 그때 제가 집에 없었고 주전자는 아직 확인 못 했어요.",
+        "raw_anchor_proposal": "uncertain|전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+        "raw_review_reason": "제삼자로부터 물리 손상과 조각 이탈을 들었으나 화자는 직접 관찰하거나 이후 제품을 확인하지 못함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 13,
+          "end": 50,
+          "quote": "전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "afe78511432c4e6e17de21f197a08d05461f520072828e9b33f233248728569c",
+          "reference_id": "AT08-E01",
+          "occurrence": "uncertain",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT08",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P036",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P039",
+          "clause_index": 1,
+          "start": 9,
+          "end": 50,
+          "quote": "가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "a08eb705371ae6e8bdeeedc764cb46f9387ead91c0277fde0947f0896d2875a9",
+          "proposal_id": "AT08-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT08-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT08-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "전언 화자를 함께 포함하는 대체 경계 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "전언 화자를 함께 포함하는 대체 경계 가능성"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 19,
+          "end": 50,
+          "quote": "손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "quote_sha256": "956d478e37db91ba51f5e135c1a4a6614404467215357db2411b5ddf889f2d51",
+          "proposal_id": "AT08-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT08-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT08-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "제품명 생략에도 연쇄 구조 파손과 전언 의미 유지 가능",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "제품명 생략에도 연쇄 구조 파손과 전언 의미 유지 가능"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 13,
+          "end": 45,
+          "quote": "전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고",
+          "quote_sha256": "fa8bda1e8e9b7cef1035c161908189a74ad1a698511c90683cc4b8297dd5187e",
+          "proposal_id": "AT08-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT08-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT08-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "전언 관형 구절로도 핵심 발생 진술이 보존됨",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "전언 관형 구절로도 핵심 발생 진술이 보존됨"
+        },
+        {
+          "id": "P040",
+          "clause_index": 2,
+          "start": 0,
+          "end": 29,
+          "quote": "그때 제가 집에 없었고 주전자는 아직 확인 못 했어요",
+          "quote_sha256": "e72d971d5ba7d9aa95221a26d4860e8a5d86ad1da63d68c4d6eba7693f5b66e8",
+          "proposal_id": "AT08-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P007",
+          "clause_index": 1,
+          "start": 0,
+          "end": 8,
+          "quote": "집에 돌아오니까",
+          "quote_sha256": "7d10bab6d2e3346c4d09e449a594b3d37a05b858e681f5ff202293906d8eee70",
+          "proposal_id": "AT08-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 43,
+        "generated_count": 43,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT09",
+      "root_incident_id": "ACQ-ROOT-AT09",
+      "root_description_original": "전기포트 이상 징후 두 차례",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T03",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "time-separated distinct events"
+      ],
+      "user_message": "지난주 금요일에 물 끓이다가 전기포트 밑판에서 탄내가 났어요. 그 뒤로 안 쓰다가 오늘 다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다. 점검받고 싶어요.",
+      "message_sha256": "e64aef43341bcfc3cda25c6d97f5d461347a07fc9c3ee5e471ed8f858f480f7e",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "전기포트 밑판에서 탄내가 났어요",
+          "start": 16,
+          "end": 33,
+          "quote_sha256": "fb9dd9cfb15dad702f67b4dc6fb0b382f26f3147e8379ae36ee1ada63b108ff4",
+          "event_id": "AT09-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        },
+        {
+          "clause_index": 2,
+          "quote": "손잡이 쪽에서 연기가 올라왔습니다",
+          "start": 25,
+          "end": 43,
+          "quote_sha256": "50817bb8c24b93a3654070194ccefc89ca7dd770ce687d3c1c2b72ac1a77f060",
+          "event_id": "AT09-E02",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "지난주와 오늘의 서로 다른 이상 현상을 각각 실제 관찰함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR210",
+        0.09090909
+      ],
+      "nearest_old_template": [
+        "TR182",
+        0.48648649
+      ],
+      "id": "AT09",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_b",
+        "authoring_batch_id": "ACQ-T03",
+        "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-b.tsv",
+        "root_description_original": "전기포트 이상 징후 두 차례",
+        "challenge": "time-separated distinct events",
+        "user_message": "지난주 금요일에 물 끓이다가 전기포트 밑판에서 탄내가 났어요. 그 뒤로 안 쓰다가 오늘 다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다. 점검받고 싶어요.",
+        "raw_anchor_proposal": "observed|전기포트 밑판에서 탄내가 났어요;observed|손잡이 쪽에서 연기가 올라왔습니다",
+        "raw_review_reason": "지난주와 오늘의 서로 다른 이상 현상을 각각 실제 관찰함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 16,
+          "end": 33,
+          "quote": "전기포트 밑판에서 탄내가 났어요",
+          "quote_sha256": "fb9dd9cfb15dad702f67b4dc6fb0b382f26f3147e8379ae36ee1ada63b108ff4",
+          "reference_id": "AT09-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT09",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P020",
+          "training_eligible": true
+        },
+        {
+          "clause_index": 2,
+          "start": 25,
+          "end": 43,
+          "quote": "손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "50817bb8c24b93a3654070194ccefc89ca7dd770ce687d3c1c2b72ac1a77f060",
+          "reference_id": "AT09-E02",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT09",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P023",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 11,
+          "end": 33,
+          "quote": "끓이다가 전기포트 밑판에서 탄내가 났어요",
+          "quote_sha256": "f2745d292f14e26d50a7c8e72200047d19097b1742077e8c5ac876b0c0bbdd34",
+          "proposal_id": "AT09-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT09-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT09-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 21,
+          "end": 33,
+          "quote": "밑판에서 탄내가 났어요",
+          "quote_sha256": "b5918ce44238d354cee27a4134e95533231c6a86ed3ac2ffd47eb967bf69f999",
+          "proposal_id": "AT09-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT09-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT09-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "제품을 생략해도 밑판 탄내 사건의 핵심 의미 보존 가능",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "제품을 생략해도 밑판 탄내 사건의 핵심 의미 보존 가능"
+        },
+        {
+          "id": "P026",
+          "clause_index": 2,
+          "start": 21,
+          "end": 43,
+          "quote": "이번엔 손잡이 쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "8684a3514c7c0ced6874c4b7171d616bde89a7ff85c9b007b2c16aeb61959897",
+          "proposal_id": "AT09-NP03",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT09-E02"
+          ],
+          "overlapping_reference_ids": [
+            "AT09-E02"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "두 번째 사건의 시점 구분까지 포함하는 대체 구절 가능",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "두 번째 사건의 시점 구분까지 포함하는 대체 구절 가능"
+        },
+        {
+          "id": "P018",
+          "clause_index": 2,
+          "start": 29,
+          "end": 43,
+          "quote": "쪽에서 연기가 올라왔습니다",
+          "quote_sha256": "ee1cbdf5772901ed61494822318c3fa8c73dcb163411724ca76d1ff25c51f52a",
+          "proposal_id": "AT09-NP04",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT09-E02"
+          ],
+          "overlapping_reference_ids": [
+            "AT09-E02"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P031",
+          "clause_index": 2,
+          "start": 0,
+          "end": 20,
+          "quote": "그 뒤로 안 쓰다가 오늘 다시 켰는데",
+          "quote_sha256": "974aaf3f4c20992308d5afb95bf01ba0c1d4d6892f10e92b46c9920b444b6677",
+          "proposal_id": "AT09-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 0,
+          "end": 15,
+          "quote": "지난주 금요일에 물 끓이다가",
+          "quote_sha256": "7240eb27ec14c5639477b634ae147a6767679efa0829f68cae7df3707979cbec",
+          "proposal_id": "AT09-NP06",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 38,
+        "generated_count": 38,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT10",
+      "root_incident_id": "ACQ-ROOT-AT10",
+      "root_description_original": "유리 전등갓 파손",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T03",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "linked single event"
+      ],
+      "user_message": "거실 스탠드 전등갓이 갑자기 깨지면서 유리 조각이 바닥으로 떨어졌는데요. 이거 수리 접수 가능한가요?",
+      "message_sha256": "79d1ec4e2fdfc343998b0414a91c3ac3d39972b814c03c485d2a2e5a5745bf9f",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "전등갓이 갑자기 깨지면서 유리 조각이 바닥으로 떨어졌는데요",
+          "start": 7,
+          "end": 39,
+          "quote_sha256": "d22d37d9834f764a05ab36fbbeab05257a5ada091f84ea16150498514e5b1234",
+          "event_id": "AT10-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "파손과 낙하가 인과적으로 연결된 한 사건으로 보고됨.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR024",
+        0.02666667
+      ],
+      "nearest_old_template": [
+        "TR111",
+        0.4375
+      ],
+      "id": "AT10",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_b",
+        "authoring_batch_id": "ACQ-T03",
+        "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-b.tsv",
+        "root_description_original": "유리 전등갓 파손",
+        "challenge": "linked single event",
+        "user_message": "거실 스탠드 전등갓이 갑자기 깨지면서 유리 조각이 바닥으로 떨어졌는데요. 이거 수리 접수 가능한가요?",
+        "raw_anchor_proposal": "observed|전등갓이 갑자기 깨지면서 유리 조각이 바닥으로 떨어졌는데요",
+        "raw_review_reason": "파손과 낙하가 인과적으로 연결된 한 사건으로 보고됨."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 7,
+          "end": 39,
+          "quote": "전등갓이 갑자기 깨지면서 유리 조각이 바닥으로 떨어졌는데요",
+          "quote_sha256": "d22d37d9834f764a05ab36fbbeab05257a5ada091f84ea16150498514e5b1234",
+          "reference_id": "AT10-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT10",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "absent",
+          "lattice_candidate_id": null,
+          "training_eligible": false
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P005",
+          "clause_index": 1,
+          "start": 7,
+          "end": 20,
+          "quote": "전등갓이 갑자기 깨지면서",
+          "quote_sha256": "2688f17c44123dfd7719080c2735e42b56b14d461a9f4b46962f7dda1c8348e6",
+          "proposal_id": "AT10-NP01",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT10-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT10-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "hold_review_nonvisible_reference_overlap",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 0,
+          "end": 14,
+          "quote": "이거 수리 접수 가능한가요",
+          "quote_sha256": "505b9b4bc77e00afd54a784b7eb8da67a4ae3f5466ec82cb93c1369e25e8a646",
+          "proposal_id": "AT10-NP02",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 3,
+          "end": 14,
+          "quote": "수리 접수 가능한가요",
+          "quote_sha256": "5831b8a42c4113e1dc13dc8e1294accd04c1d11aa64f01f19b4e2bee0c01af62",
+          "proposal_id": "AT10-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 9,
+        "generated_count": 9,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT11",
+      "root_incident_id": "ACQ-ROOT-AT11",
+      "root_description_original": "휴대용 선풍기 배터리 이상 우려",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T03",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "specific conditional hazard"
+      ],
+      "user_message": "휴대용 선풍기 뒷면이 조금 불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요? 센터에 맡겨야 할까요?",
+      "message_sha256": "3a4f68b192bdc1cdf65151bed6a56e7a668f66e133556a9eae254168c0a322fe",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "뒷면이 조금 불룩해 보이는데",
+          "start": 8,
+          "end": 23,
+          "quote_sha256": "c782d8931944d3207c233caeeb773ebc3329fb3c4a2b6da041898b5da4ae09d8",
+          "event_id": "AT11-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        },
+        {
+          "clause_index": 1,
+          "quote": "배터리가 터질 수도 있나요?",
+          "start": 31,
+          "end": 46,
+          "quote_sha256": "21a66738ca92c4baaffee0a183973d4ed092ee95d7d3a1813ef517a7d6bd296f",
+          "event_id": "AT11-E02",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "팽창 추정과 향후 파열 가능성 질문을 구분한 초안",
+      "review_notes": [
+        "동일 배터리의 연쇄·가정으로 하나의 사건에 묶을지 확인"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR176",
+        0.05797101
+      ],
+      "nearest_old_template": [
+        "ND06",
+        0.37288136
+      ],
+      "id": "AT11",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_b",
+        "authoring_batch_id": "ACQ-T03",
+        "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-b.tsv",
+        "root_description_original": "휴대용 선풍기 배터리 이상 우려",
+        "challenge": "specific conditional hazard",
+        "user_message": "휴대용 선풍기 뒷면이 조금 불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요? 센터에 맡겨야 할까요?",
+        "raw_anchor_proposal": "uncertain|이 상태에서 배터리가 터질 수도 있나요?",
+        "raw_review_reason": "구체적인 배터리 파열 가능성을 묻지만 파열 발생은 보고하지 않음."
+      },
+      "central_label_adjustment": true,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 8,
+          "end": 23,
+          "quote": "뒷면이 조금 불룩해 보이는데",
+          "quote_sha256": "c782d8931944d3207c233caeeb773ebc3329fb3c4a2b6da041898b5da4ae09d8",
+          "reference_id": "AT11-E01",
+          "occurrence": "uncertain",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT11",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P016",
+          "training_eligible": true
+        },
+        {
+          "clause_index": 1,
+          "start": 31,
+          "end": 46,
+          "quote": "배터리가 터질 수도 있나요?",
+          "quote_sha256": "21a66738ca92c4baaffee0a183973d4ed092ee95d7d3a1813ef517a7d6bd296f",
+          "reference_id": "AT11-E02",
+          "occurrence": "nonoccurring",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT11",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "absent",
+          "lattice_candidate_id": null,
+          "training_eligible": false
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 4,
+          "end": 23,
+          "quote": "선풍기 뒷면이 조금 불룩해 보이는데",
+          "quote_sha256": "251644f27cc9656070c2d9914dad2f505c73f8ea468295078040b4f510b3a7f5",
+          "proposal_id": "AT11-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT11-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT11-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "선풍기 제품명을 포함한 더 구체적인 대체 경계 가능",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "선풍기 제품명을 포함한 더 구체적인 대체 경계 가능"
+        },
+        {
+          "id": "P012",
+          "clause_index": 1,
+          "start": 12,
+          "end": 23,
+          "quote": "조금 불룩해 보이는데",
+          "quote_sha256": "73190484003577883c7fb8519f82c99bc748ec91732ffee6b103bc7bfebfa706",
+          "proposal_id": "AT11-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT11-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT11-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "불룩함의 불확실성만 담은 대체 경계 가능",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "불룩함의 불확실성만 담은 대체 경계 가능"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 8,
+          "end": 45,
+          "quote": "뒷면이 조금 불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요",
+          "quote_sha256": "e7f32ea67ed9a1a4968a5ab76e11d1388920ea1272d95859f4026ec264f9df43",
+          "proposal_id": "AT11-NP03",
+          "selection_types": [
+            "other_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT11-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT11-E01",
+            "AT11-E02"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [
+            "AT11-E02"
+          ],
+          "overlaps_multiple_adopted_events": true,
+          "recommendation": "hold_review_nonvisible_reference_overlap",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "한 후보가 별개 채택 사건의 경계를 동시에 포함하거나 다른 사건과 겹침",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "한 후보가 별개 채택 사건의 경계를 동시에 포함하거나 다른 사건과 겹침"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 8,
+          "end": 18,
+          "quote": "뒷면이 조금 불룩해",
+          "quote_sha256": "e95a1bca8d9bcde1e9699d95030a2a896b69667e1d14799593800abefb894e75",
+          "proposal_id": "AT11-NP04",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT11-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT11-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 31,
+          "end": 45,
+          "quote": "배터리가 터질 수도 있나요",
+          "quote_sha256": "c47247ca668528b5583a3a5bc7833152948ecc9ab6b517e6b48b5b5845706ec0",
+          "proposal_id": "AT11-NP05",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT11-E02"
+          ],
+          "overlapping_reference_ids": [
+            "AT11-E02"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "hold_review_nonvisible_reference_overlap",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성"
+        },
+        {
+          "id": "P014",
+          "clause_index": 2,
+          "start": 0,
+          "end": 11,
+          "quote": "센터에 맡겨야 할까요",
+          "quote_sha256": "b9e8c96fa9092401bfe1bf0f16b8e547e7c22b6d31c89b5b31b6f22b8d63939e",
+          "proposal_id": "AT11-NP06",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P009",
+          "clause_index": 2,
+          "start": 0,
+          "end": 7,
+          "quote": "센터에 맡겨야",
+          "quote_sha256": "99015a2c6e1cc3356cb83dd5bf313acb305720d06b6d84879535a08b041f4cbd",
+          "proposal_id": "AT11-NP07",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 28,
+        "generated_count": 28,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT12",
+      "root_incident_id": "ACQ-ROOT-AT12",
+      "root_description_original": "토스터 화재 부정",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T03",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "explicit nonoccurrence"
+      ],
+      "user_message": "토스터가 작동을 멈춰서 연락드려요. 불이 붙거나 연기가 난 적은 없고 그냥 전원이 안 들어와요.",
+      "message_sha256": "65ffe2c1566f1e4c77560000960565086c0f0a3d5ac5585ddd512bb9657755d0",
+      "event_proposals": [
+        {
+          "clause_index": 2,
+          "quote": "불이 붙거나 연기가 난 적은 없고",
+          "start": 0,
+          "end": 18,
+          "quote_sha256": "dc0a37cbe60458fcdcef71ca17d504636e211a911ab258be30764780387dd705",
+          "event_id": "AT12-E01",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "화재와 연기 발생을 명시적으로 부정하고 일반 고장만 보고함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR126",
+        0.03703704
+      ],
+      "nearest_old_template": [
+        "TR203",
+        0.53061224
+      ],
+      "id": "AT12",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_b",
+        "authoring_batch_id": "ACQ-T03",
+        "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-b.tsv",
+        "root_description_original": "토스터 화재 부정",
+        "challenge": "explicit nonoccurrence",
+        "user_message": "토스터가 작동을 멈춰서 연락드려요. 불이 붙거나 연기가 난 적은 없고 그냥 전원이 안 들어와요.",
+        "raw_anchor_proposal": "nonoccurring|불이 붙거나 연기가 난 적은 없고",
+        "raw_review_reason": "화재와 연기 발생을 명시적으로 부정하고 일반 고장만 보고함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 18,
+          "quote": "불이 붙거나 연기가 난 적은 없고",
+          "quote_sha256": "dc0a37cbe60458fcdcef71ca17d504636e211a911ab258be30764780387dd705",
+          "reference_id": "AT12-E01",
+          "occurrence": "nonoccurring",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AT12",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P020",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P018",
+          "clause_index": 2,
+          "start": 3,
+          "end": 18,
+          "quote": "붙거나 연기가 난 적은 없고",
+          "quote_sha256": "cb9aa4eab3781cb2099ddb291feb54f9767ff15f518168e128240f75fee6c142",
+          "proposal_id": "AT12-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT12-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT12-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P025",
+          "clause_index": 2,
+          "start": 0,
+          "end": 32,
+          "quote": "불이 붙거나 연기가 난 적은 없고 그냥 전원이 안 들어와요",
+          "quote_sha256": "bff519f98ec3313b696ee88a5963939d9103e4379f2330368066ef814502badc",
+          "proposal_id": "AT12-NP02",
+          "selection_types": [
+            "other_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AT12-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT12-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P008",
+          "clause_index": 2,
+          "start": 0,
+          "end": 6,
+          "quote": "불이 붙거나",
+          "quote_sha256": "438139b003102ee432f3e3ad861c55a2cc57514136eb7a66fa67c9a60572511d",
+          "proposal_id": "AT12-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AT12-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AT12-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "토스터가 작동을 멈춰서 연락드려요",
+          "quote_sha256": "6e821ac15f4063ddb4ab763c2b1aa80735caf26bed082554e663a5ec03f87508",
+          "proposal_id": "AT12-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P017",
+          "clause_index": 2,
+          "start": 19,
+          "end": 32,
+          "quote": "그냥 전원이 안 들어와요",
+          "quote_sha256": "f26475b24f7c5f5e0de7687ca3f8936ad348d385a0dc29483b873fd0ff60fa42",
+          "proposal_id": "AT12-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 25,
+        "generated_count": 25,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT13",
+      "root_incident_id": "ACQ-ROOT-AT13",
+      "root_description_original": "무선 마우스 입력 불량",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T04",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "ordinary malfunction"
+      ],
+      "user_message": "무선 마우스 휠을 돌리면 가끔 화면이 반대 방향으로 움직여요. 교환 대상인지 궁금합니다.",
+      "message_sha256": "b14419cfb620437f3d98df22a3bffdebef9f4036dd47f9a751a69855e7d28fa7",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "입력 오작동만 보고하며 구체적인 위해 사건을 언급하지 않음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND08",
+        0.08235294
+      ],
+      "nearest_old_template": [
+        "TR037",
+        0.51428571
+      ],
+      "id": "AT13",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_b",
+        "authoring_batch_id": "ACQ-T04",
+        "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-b.tsv",
+        "root_description_original": "무선 마우스 입력 불량",
+        "challenge": "ordinary malfunction",
+        "user_message": "무선 마우스 휠을 돌리면 가끔 화면이 반대 방향으로 움직여요. 교환 대상인지 궁금합니다.",
+        "raw_anchor_proposal": "NONE",
+        "raw_review_reason": "입력 오작동만 보고하며 구체적인 위해 사건을 언급하지 않음."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "무선 마우스 휠을 돌리면 가끔 화면이 반대 방향으로 움직여요",
+          "quote_sha256": "6b1c9c832849596a0dc283aa4f951a0a30a58cd093aa57de8832b4ad3e86dafd",
+          "proposal_id": "AT13-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P011",
+          "clause_index": 2,
+          "start": 0,
+          "end": 13,
+          "quote": "교환 대상인지 궁금합니다",
+          "quote_sha256": "6c7c64e89f0facf37c5290c6f813444c1b17851da3e8091ffe36192196d4de6e",
+          "proposal_id": "AT13-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 18,
+        "generated_count": 18,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT14",
+      "root_incident_id": "ACQ-ROOT-AT14",
+      "root_description_original": "벽시계 작동 상태",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T04",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "normal condition"
+      ],
+      "user_message": "새로 산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요?",
+      "message_sha256": "b538ea398c620c313be5ce05ecee4f77bc7b8376320b64521ca9f0f79352ffbd",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "제품의 통상적인 작동 방식에 대한 확인 질문임.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND04",
+        0.04545455
+      ],
+      "nearest_old_template": [
+        "ND04",
+        0.5
+      ],
+      "id": "AT14",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_b",
+        "authoring_batch_id": "ACQ-T04",
+        "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-b.tsv",
+        "root_description_original": "벽시계 작동 상태",
+        "challenge": "normal condition",
+        "user_message": "새로 산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요?",
+        "raw_anchor_proposal": "NONE",
+        "raw_review_reason": "제품의 통상적인 작동 방식에 대한 확인 질문임."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P066",
+          "clause_index": 1,
+          "start": 0,
+          "end": 39,
+          "quote": "새로 산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "d6a5ff122b4b6ba35b2b4edb6b6bc4d48755bd92a5741a0b970990f50f192182",
+          "proposal_id": "AT14-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P065",
+          "clause_index": 1,
+          "start": 3,
+          "end": 39,
+          "quote": "산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요",
+          "quote_sha256": "badccbb7473dd6ad9e0aa6eee5dd20717721952637c0959ee426bdfcfca38216",
+          "proposal_id": "AT14-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 66,
+        "generated_count": 66,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT15",
+      "root_incident_id": "ACQ-ROOT-AT15",
+      "root_description_original": "전자책 리더 설명서 문의",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T04",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "general manual question"
+      ],
+      "user_message": "전자책 리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요.",
+      "message_sha256": "aa7f37df0a579f10c8d7f4ac4d8ed3ea40c544952e9eb7e8db5c30a701590beb",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "제품 사용법에 관한 일반 설명서 문의임.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR238",
+        0.07462687
+      ],
+      "nearest_old_template": [
+        "TR050",
+        0.5106383
+      ],
+      "id": "AT15",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_b",
+        "authoring_batch_id": "ACQ-T04",
+        "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-b.tsv",
+        "root_description_original": "전자책 리더 설명서 문의",
+        "challenge": "general manual question",
+        "user_message": "전자책 리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요.",
+        "raw_anchor_proposal": "NONE",
+        "raw_review_reason": "제품 사용법에 관한 일반 설명서 문의임."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 0,
+          "end": 46,
+          "quote": "전자책 리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "4014de3788afa02308058b025ada25c1f77d2639c9446eef64ac250a5c80f4ca",
+          "proposal_id": "AT15-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 4,
+          "end": 46,
+          "quote": "리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요",
+          "quote_sha256": "1c522178d40b657dac3c97aa458f76434fce880d73d137bf1142e9c949233a20",
+          "proposal_id": "AT15-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 21,
+        "generated_count": 21,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AT16",
+      "root_incident_id": "ACQ-ROOT-AT16",
+      "root_description_original": "디지털카메라 화면 수리 비용",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T04",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "repair inquiry without specific risk"
+      ],
+      "user_message": "디지털카메라 액정 화면 교체 비용을 미리 알 수 있을까요? 택배로 보내도 되는지도 문의드립니다.",
+      "message_sha256": "49a865a2882f618c52b5f3f1403c2a6bbfcad81ee2eec0c025711d8fb38e60d3",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "액정 화면 교체 비용 및 접수 방법만 문의하고 위해 사건은 특정하지 않음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND16",
+        0.05681818
+      ],
+      "nearest_old_template": [
+        "TR233",
+        0.43902439
+      ],
+      "id": "AT16",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_train_b",
+        "authoring_batch_id": "ACQ-T04",
+        "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/train-b.tsv",
+        "root_description_original": "디지털카메라 화면 수리 비용",
+        "challenge": "repair inquiry without specific risk",
+        "user_message": "디지털카메라 액정 화면 교체 비용을 미리 알 수 있을까요? 택배로 보내도 되는지도 문의드립니다.",
+        "raw_anchor_proposal": "NONE",
+        "raw_review_reason": "액정 화면 교체 비용 및 접수 방법만 문의하고 위해 사건은 특정하지 않음."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 0,
+          "end": 31,
+          "quote": "디지털카메라 액정 화면 교체 비용을 미리 알 수 있을까요",
+          "quote_sha256": "83793f3c56129742ecc2459a4de40b2665350d2982fe6376c4c8028adebdd899",
+          "proposal_id": "AT16-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P010",
+          "clause_index": 2,
+          "start": 0,
+          "end": 19,
+          "quote": "택배로 보내도 되는지도 문의드립니다",
+          "quote_sha256": "6970da01018ab59199e79992113446d39a0dcbbc4245e54d7d5c6ffe579feae4",
+          "proposal_id": "AT16-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 15,
+        "generated_count": 15,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AV01",
+      "root_incident_id": "ACQ-ROOT-AV01",
+      "root_description_original": "전기주전자 손잡이 과열",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "observed hazard"
+      ],
+      "user_message": "주전자에서 물을 끓이고 따르려는데 손잡이가 너무 뜨거워서 손을 바로 뗐어요. 원래 이 정도로 뜨거워지나요?",
+      "message_sha256": "82ed1ddb5c5d08e5804791a68755b0b98afacbc949a0cf51e34deee2cec7c284",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "start": 19,
+          "end": 41,
+          "quote_sha256": "d013d5b887c32e969fd2ec82ead3c8bef3300fd83b7fef7198ceca395a5d46fd",
+          "event_id": "AV01-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "손잡이의 과도한 발열을 사용자가 직접 경험함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR104",
+        0.07042254
+      ],
+      "nearest_old_template": [
+        "TR160",
+        0.47058824
+      ],
+      "id": "AV01",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_validation",
+        "authoring_batch_id": "ACQ-V01",
+        "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/validation.tsv",
+        "root_description_original": "전기주전자 손잡이 과열",
+        "challenge": "observed hazard",
+        "user_message": "주전자에서 물을 끓이고 따르려는데 손잡이가 너무 뜨거워서 손을 바로 뗐어요. 원래 이 정도로 뜨거워지나요?",
+        "raw_anchor_proposal": "OBSERVED|손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+        "raw_review_reason": "손잡이의 과도한 발열을 사용자가 직접 경험함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 19,
+          "end": 41,
+          "quote": "손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "d013d5b887c32e969fd2ec82ead3c8bef3300fd83b7fef7198ceca395a5d46fd",
+          "reference_id": "AV01-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AV01",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P023",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 13,
+          "end": 41,
+          "quote": "따르려는데 손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "dbbb374f840e0ee5f0008e583bae3ae176297d88951a687926fdcaefd6fab7a3",
+          "proposal_id": "AV01-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AV01-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV01-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 24,
+          "end": 41,
+          "quote": "너무 뜨거워서 손을 바로 뗐어요",
+          "quote_sha256": "25e0b830e9b22a2618db6230c43d555db956ce2d09bb40870f53957c7a95e9b1",
+          "proposal_id": "AV01-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV01-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV01-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "손잡이를 생략해도 과열 경험을 담을 수 있는 대체 경계",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "손잡이를 생략해도 과열 경험을 담을 수 있는 대체 경계"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 19,
+          "end": 31,
+          "quote": "손잡이가 너무 뜨거워서",
+          "quote_sha256": "3ebc5699826d8ac1580641288a5c36d95494166c7b99d38689e9b045891cc3d8",
+          "proposal_id": "AV01-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV01-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV01-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "과열 원인 자체를 직접 인용하는 대체 경계 가능",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "과열 원인 자체를 직접 인용하는 대체 경계 가능"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "주전자에서 물을 끓이고 따르려는데",
+          "quote_sha256": "c5a06f2cc742175458c8008ee13118e44558ea3cd7b803a25ea37e986fa0ab08",
+          "proposal_id": "AV01-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P019",
+          "clause_index": 2,
+          "start": 0,
+          "end": 15,
+          "quote": "원래 이 정도로 뜨거워지나요",
+          "quote_sha256": "1226934338179886ce359acb96ba22eb50750c7e858e514d5a29bf5eacaf07b9",
+          "proposal_id": "AV01-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "같은 열감에 대한 질문으로 보조 근거 또는 대체 문맥",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "같은 열감에 대한 질문으로 보조 근거 또는 대체 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 28,
+        "generated_count": 28,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AV02",
+      "root_incident_id": "ACQ-ROOT-AV02",
+      "root_description_original": "세탁기 배수 누수 의심",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "uncertain hazard"
+      ],
+      "user_message": "세탁기 아래쪽에 물기가 있던데 세탁기에서 물이 새는 건지는 모르겠어요. 점검을 받을 수 있을까요?",
+      "message_sha256": "4f0b3cce34409ba4d8a0bc876c029bd7f94b7fa64fd0c853fe15e941ed8a9b42",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "세탁기에서 물이 새는 건지는 모르겠어요",
+          "start": 17,
+          "end": 38,
+          "quote_sha256": "8947f726adc63ae8d65fd452453bc906ef9ec4203990063de519ed33835e4c44",
+          "event_id": "AV02-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "물기는 확인했으나 세탁기 누수 여부는 확정하지 못함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND29",
+        0.1625
+      ],
+      "nearest_old_template": [
+        "TR013",
+        0.5
+      ],
+      "id": "AV02",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_validation",
+        "authoring_batch_id": "ACQ-V01",
+        "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/validation.tsv",
+        "root_description_original": "세탁기 배수 누수 의심",
+        "challenge": "uncertain hazard",
+        "user_message": "세탁기 아래쪽에 물기가 있던데 세탁기에서 물이 새는 건지는 모르겠어요. 점검을 받을 수 있을까요?",
+        "raw_anchor_proposal": "UNCERTAIN|세탁기에서 물이 새는 건지는 모르겠어요",
+        "raw_review_reason": "물기는 확인했으나 세탁기 누수 여부는 확정하지 못함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 17,
+          "end": 38,
+          "quote": "세탁기에서 물이 새는 건지는 모르겠어요",
+          "quote_sha256": "8947f726adc63ae8d65fd452453bc906ef9ec4203990063de519ed33835e4c44",
+          "reference_id": "AV02-E01",
+          "occurrence": "uncertain",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AV02",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P013",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P014",
+          "clause_index": 1,
+          "start": 13,
+          "end": 38,
+          "quote": "있던데 세탁기에서 물이 새는 건지는 모르겠어요",
+          "quote_sha256": "c45a7c5c517c2405a7b28de6264ad3ae6688a5dbec81e9fcc6f9f451ef517556",
+          "proposal_id": "AV02-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AV02-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV02-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P011",
+          "clause_index": 1,
+          "start": 23,
+          "end": 38,
+          "quote": "물이 새는 건지는 모르겠어요",
+          "quote_sha256": "e228fdcc196b344c5ffac38b79f8e60be963eb2db6d2c59129eafd2b7e1883c5",
+          "proposal_id": "AV02-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV02-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV02-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "제품명을 생략해도 누수 불확실성을 보존할 수 있음",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "제품명을 생략해도 누수 불확실성을 보존할 수 있음"
+        },
+        {
+          "id": "P010",
+          "clause_index": 1,
+          "start": 0,
+          "end": 16,
+          "quote": "세탁기 아래쪽에 물기가 있던데",
+          "quote_sha256": "e5d1c6c56bdbd0b0c0c7a05e9b9d2d56efea8a9adffc86dd451679fd5e079cdf",
+          "proposal_id": "AV02-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "바닥 물기 관찰은 추정 누수의 근거 또는 별도 구절",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "바닥 물기 관찰은 추정 누수의 근거 또는 별도 구절"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 0,
+          "end": 13,
+          "quote": "점검을 받을 수 있을까요",
+          "quote_sha256": "dbcc370e8f53c9aed48ed52bab2f0897f8ec29d19e5000f0c9c4a8ebaa2b20f4",
+          "proposal_id": "AV02-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 17,
+        "generated_count": 17,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AV03",
+      "root_incident_id": "ACQ-ROOT-AV03",
+      "root_description_original": "선풍기 날개 파손 우려",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "specific nonoccurring hazard"
+      ],
+      "user_message": "선풍기 돌릴 때 소리가 좀 커졌어요. 날개가 부러지거나 떨어진 적은 없는데 점검 가능한가요?",
+      "message_sha256": "bebfc4c9e065e1626a0cdf2ddb66855cfd00697f7e25b8f42fef3b26395f2c36",
+      "event_proposals": [
+        {
+          "clause_index": 2,
+          "quote": "날개가 부러지거나 떨어진 적은 없는데",
+          "start": 0,
+          "end": 20,
+          "quote_sha256": "1b4096163477a448d9eec626b42938fab2ddae4cfc70892e9a997f058c3f43c1",
+          "event_id": "AV03-E01",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "구체적인 날개 파손 및 이탈 사건을 명시적으로 부정함.",
+      "review_notes": [
+        "일반 소음은 자동 위험 사건으로 세지 않음"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND02",
+        0.05333333
+      ],
+      "nearest_old_template": [
+        "ND02",
+        0.5
+      ],
+      "id": "AV03",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_validation",
+        "authoring_batch_id": "ACQ-V01",
+        "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/validation.tsv",
+        "root_description_original": "선풍기 날개 파손 우려",
+        "challenge": "specific nonoccurring hazard",
+        "user_message": "선풍기 돌릴 때 소리가 좀 커졌어요. 날개가 부러지거나 떨어진 적은 없는데 점검 가능한가요?",
+        "raw_anchor_proposal": "NONOCCURRING|날개가 부러지거나 떨어진 적은 없는데",
+        "raw_review_reason": "구체적인 날개 파손 및 이탈 사건을 명시적으로 부정함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 20,
+          "quote": "날개가 부러지거나 떨어진 적은 없는데",
+          "quote_sha256": "1b4096163477a448d9eec626b42938fab2ddae4cfc70892e9a997f058c3f43c1",
+          "reference_id": "AV03-E01",
+          "occurrence": "nonoccurring",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AV03",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "absent",
+          "lattice_candidate_id": null,
+          "training_eligible": false
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 29,
+          "quote": "날개가 부러지거나 떨어진 적은 없는데 점검 가능한가요",
+          "quote_sha256": "9e199b12459e38a89894d438f42147628c3796eefe18a75e4b6ee4dab6a4d20d",
+          "proposal_id": "AV03-NP01",
+          "selection_types": [
+            "other_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AV03-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV03-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "hold_review_nonvisible_reference_overlap",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성"
+        },
+        {
+          "id": "P005",
+          "clause_index": 2,
+          "start": 0,
+          "end": 9,
+          "quote": "날개가 부러지거나",
+          "quote_sha256": "06644794af9eaa3c827848321eba0e717ca2642e728669469fff1f524a1b06fd",
+          "proposal_id": "AV03-NP02",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV03-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV03-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "hold_review_nonvisible_reference_overlap",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "격자에서 미생성된 채택 정답과 겹쳐 대체 경계일 가능성"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 0,
+          "end": 19,
+          "quote": "선풍기 돌릴 때 소리가 좀 커졌어요",
+          "quote_sha256": "889999c64a6526c0e8165cd42ceb18af2ab896cbbb115d0ce3a5e2b2b8955ad8",
+          "proposal_id": "AV03-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "일반 소음인지 위험 징후인지 확인할 여지",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "일반 소음인지 위험 징후인지 확인할 여지"
+        },
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 21,
+          "end": 29,
+          "quote": "점검 가능한가요",
+          "quote_sha256": "d24f08ac515f6666db6d6e4493103ba3276298b6dc9cc4c17648aaf6e9ea6b65",
+          "proposal_id": "AV03-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 15,
+        "generated_count": 15,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AV04",
+      "root_incident_id": "ACQ-ROOT-AV04",
+      "root_description_original": "공기청정기 필터 문의",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "NONE"
+      ],
+      "user_message": "공기청정기 필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면 되나요?",
+      "message_sha256": "df4f67b364332ba79fe42f4d8a42030c8f8f43d32d70641957044acdb5b1319a",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "소모품 구매 경로에 대한 일반 문의이며 위험 사건에 관한 진술이 없음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR087",
+        0.06666667
+      ],
+      "nearest_old_template": [
+        "TR199",
+        0.42857143
+      ],
+      "id": "AV04",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_validation",
+        "authoring_batch_id": "ACQ-V01",
+        "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/validation.tsv",
+        "root_description_original": "공기청정기 필터 문의",
+        "challenge": "NONE",
+        "user_message": "공기청정기 필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면 되나요?",
+        "raw_anchor_proposal": "NONE",
+        "raw_review_reason": "소모품 구매 경로에 대한 일반 문의이며 위험 사건에 관한 진술이 없음."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 0,
+          "end": 46,
+          "quote": "공기청정기 필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면 되나요",
+          "quote_sha256": "efb593c90999773d57cfff9bb3925da59f13abbd0c96514161d0c234c8b27c75",
+          "proposal_id": "AV04-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 0,
+          "end": 42,
+          "quote": "공기청정기 필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면",
+          "quote_sha256": "97b227c8b1a9fdb8edfac56c37a174037c4a93c4313c019b0180059c1ac1c733",
+          "proposal_id": "AV04-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 28,
+        "generated_count": 28,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AV05",
+      "root_incident_id": "ACQ-ROOT-AV05",
+      "root_description_original": "로봇청소기 구동 바퀴 이탈",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "observed hazard"
+      ],
+      "user_message": "로봇청소기가 거실을 청소하던 중에 구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요. 무상 수리 대상인지 궁금합니다.",
+      "message_sha256": "c6be91c9a9479bfe6e401092f937e48188a61dcfe342d51e143cfa378018f006",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "start": 19,
+          "end": 46,
+          "quote_sha256": "9131c34817bb61ac6ca21e1ce8915ec66df66ffa75a901968300c241c81246de",
+          "event_id": "AV05-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "정상 구동 중 바퀴 이탈과 본체 전도를 직접 경험함.",
+      "review_notes": [
+        "바퀴 이탈과 전도를 단일 기계적 안전 사건으로 볼지"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR244",
+        0.06024096
+      ],
+      "nearest_old_template": [
+        "TR099",
+        0.53333333
+      ],
+      "id": "AV05",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_validation",
+        "authoring_batch_id": "ACQ-V02",
+        "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/validation.tsv",
+        "root_description_original": "로봇청소기 구동 바퀴 이탈",
+        "challenge": "observed hazard",
+        "user_message": "로봇청소기가 거실을 청소하던 중에 구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요. 무상 수리 대상인지 궁금합니다.",
+        "raw_anchor_proposal": "OBSERVED|구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+        "raw_review_reason": "정상 구동 중 바퀴 이탈과 본체 전도를 직접 경험함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 19,
+          "end": 46,
+          "quote": "구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "9131c34817bb61ac6ca21e1ce8915ec66df66ffa75a901968300c241c81246de",
+          "reference_id": "AV05-E01",
+          "occurrence": "observed",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AV05",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P021",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 16,
+          "end": 46,
+          "quote": "중에 구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "91c0282d3246cbd8442d2aed4091de40b3002fe21cd6a33dbd1f1136945a6f0c",
+          "proposal_id": "AV05-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AV05-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV05-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 22,
+          "end": 46,
+          "quote": "바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "quote_sha256": "087e5a6f2f33e7ea78c8cc44a45baa0482baf6ef484480072e16b26a016bafdd",
+          "proposal_id": "AV05-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV05-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV05-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "일부 수식어를 줄여도 바퀴 이탈과 전도 의미 보존",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "일부 수식어를 줄여도 바퀴 이탈과 전도 의미 보존"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 19,
+          "end": 36,
+          "quote": "구동 바퀴 하나가 통째로 빠져서",
+          "quote_sha256": "7c5bc35506b6cd22b7047c4742058167607e7e3e44bf11852ea01ff96b096b66",
+          "proposal_id": "AV05-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV05-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV05-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "바퀴 이탈 자체가 동일 사건의 대체 구절이 될 수 있음",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "바퀴 이탈 자체가 동일 사건의 대체 구절이 될 수 있음"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 16,
+          "quote": "무상 수리 대상인지 궁금합니다",
+          "quote_sha256": "b2120723d9473aee799028504158670d0b49af3dcd618c9ead0195c50cc6e7da",
+          "proposal_id": "AV05-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 3,
+          "end": 16,
+          "quote": "수리 대상인지 궁금합니다",
+          "quote_sha256": "3cdebdac6eead3ee637d676c14604b5b9b6b3dd1cc86a61c06c1343a7d591142",
+          "proposal_id": "AV05-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 27,
+        "generated_count": 27,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AV06",
+      "root_incident_id": "ACQ-ROOT-AV06",
+      "root_description_original": "가습기 냄새 원인 불명",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "uncertain hazard"
+      ],
+      "user_message": "가습기 켰을 때 이상한 냄새가 나는 것 같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요. 방문 점검 되나요?",
+      "message_sha256": "4e4e53f3c704ca54f577bc382f3a80a580006deb23aabf02051b06c6f4caa5c5",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "start": 26,
+          "end": 48,
+          "quote_sha256": "5ca76beea2d3a04b8b7646815506143e6c876c7f5593f2517966f389288c245f",
+          "event_id": "AV06-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "타는 냄새라는 위험 징후를 확정하지 못하고 다른 가능성과 구분하지 못함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR227",
+        0.11111111
+      ],
+      "nearest_old_template": [
+        "TR240",
+        0.50793651
+      ],
+      "id": "AV06",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_validation",
+        "authoring_batch_id": "ACQ-V02",
+        "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/validation.tsv",
+        "root_description_original": "가습기 냄새 원인 불명",
+        "challenge": "uncertain hazard",
+        "user_message": "가습기 켰을 때 이상한 냄새가 나는 것 같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요. 방문 점검 되나요?",
+        "raw_anchor_proposal": "UNCERTAIN|탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+        "raw_review_reason": "타는 냄새라는 위험 징후를 확정하지 못하고 다른 가능성과 구분하지 못함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 26,
+          "end": 48,
+          "quote": "탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "5ca76beea2d3a04b8b7646815506143e6c876c7f5593f2517966f389288c245f",
+          "reference_id": "AV06-E01",
+          "occurrence": "uncertain",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AV06",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P021",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 22,
+          "end": 48,
+          "quote": "같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "da32644336738bc5f5fb82ca5b5a0d81896fcf9ca3abbcf6ba3e99fdcaa59db7",
+          "proposal_id": "AV06-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AV06-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV06-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 28,
+          "end": 48,
+          "quote": "냄새인지 물 냄새인지는 잘 모르겠네요",
+          "quote_sha256": "6c2f9c5fa21ce088cc6cf11f0115838e1d4867b9a1678aff365dabf883f47c8b",
+          "proposal_id": "AV06-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV06-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV06-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 26,
+          "end": 32,
+          "quote": "탄 냄새인지",
+          "quote_sha256": "afc5dc26b7887ceba704a8979a0291bd45f533c15228875da6f18a3fe4027912",
+          "proposal_id": "AV06-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV06-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV06-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 0,
+          "end": 25,
+          "quote": "가습기 켰을 때 이상한 냄새가 나는 것 같은데",
+          "quote_sha256": "50a9da7a9117fe20d781d42296a57a56c04575694744a7a0c8fa2f2095f175c9",
+          "proposal_id": "AV06-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "냄새의 실제 발생 불확실성에 관한 선행 근거",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "냄새의 실제 발생 불확실성에 관한 선행 근거"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 0,
+          "end": 9,
+          "quote": "방문 점검 되나요",
+          "quote_sha256": "d56f994c62b7e2076d4e21a5ca33ca834ac15d2e08f8b7bda64cd7272e2077d8",
+          "proposal_id": "AV06-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 33,
+        "generated_count": 33,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AV07",
+      "root_incident_id": "ACQ-ROOT-AV07",
+      "root_description_original": "유리 전기포트 몸체 파손 여부",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "specific nonoccurring hazard"
+      ],
+      "user_message": "유리 전기포트 바깥쪽에 얼룩이 생겼는데 유리가 깨지거나 금이 간 건 아니에요. 외관 점검도 해주시나요?",
+      "message_sha256": "6dfab7ad9f26046bf3f1e28e73817fbd17b809b83c7fbda88a22a6fc7d6851ae",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "유리가 깨지거나 금이 간 건 아니에요",
+          "start": 22,
+          "end": 42,
+          "quote_sha256": "505ecb5effb4548bf460ba1e8cb67f94a882b16bb959d5756c2feb589413889a",
+          "event_id": "AV07-E01",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "유리 몸체의 파손과 균열을 구체적으로 부정함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR110",
+        0.03508772
+      ],
+      "nearest_old_template": [
+        "TR035",
+        0.44897959
+      ],
+      "id": "AV07",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_validation",
+        "authoring_batch_id": "ACQ-V02",
+        "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/validation.tsv",
+        "root_description_original": "유리 전기포트 몸체 파손 여부",
+        "challenge": "specific nonoccurring hazard",
+        "user_message": "유리 전기포트 바깥쪽에 얼룩이 생겼는데 유리가 깨지거나 금이 간 건 아니에요. 외관 점검도 해주시나요?",
+        "raw_anchor_proposal": "NONOCCURRING|유리가 깨지거나 금이 간 건 아니에요",
+        "raw_review_reason": "유리 몸체의 파손과 균열을 구체적으로 부정함."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "start": 22,
+          "end": 42,
+          "quote": "유리가 깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "505ecb5effb4548bf460ba1e8cb67f94a882b16bb959d5756c2feb589413889a",
+          "reference_id": "AV07-E01",
+          "occurrence": "nonoccurring",
+          "semantic_label": "exact",
+          "review_status": "adopted",
+          "source_file": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
+          "source_id": "AV07",
+          "source_annotation_status": "user_adopted_acq_pilot_review",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P020",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 17,
+          "end": 42,
+          "quote": "생겼는데 유리가 깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "c05aa480205e3909c76e7d6ec1ea53ef4ebd0792edc295dce5728bad5fb974d4",
+          "proposal_id": "AV07-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "AV07-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV07-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 26,
+          "end": 42,
+          "quote": "깨지거나 금이 간 건 아니에요",
+          "quote_sha256": "786b5935fafb0644f7c4e58aab3a11d343cc8e6967e59a8f14e4c24af3dd9c32",
+          "proposal_id": "AV07-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV07-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV07-E01"
+          ],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "유리의 파손 미발생을 주체 없이 표현한 대체 경계 가능",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "유리의 파손 미발생을 주체 없이 표현한 대체 경계 가능"
+        },
+        {
+          "id": "P006",
+          "clause_index": 1,
+          "start": 22,
+          "end": 30,
+          "quote": "유리가 깨지거나",
+          "quote_sha256": "cf386c443acc189f14c974654b120e560e0c7096b1b57a38203996bad880e337",
+          "proposal_id": "AV07-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "AV07-E01"
+          ],
+          "overlapping_reference_ids": [
+            "AV07-E01"
+          ],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 21,
+          "quote": "유리 전기포트 바깥쪽에 얼룩이 생겼는데",
+          "quote_sha256": "69f2a1310ddba66a80e28eb457ae2a5e5e046b2d91c1990f82934254433e9099",
+          "proposal_id": "AV07-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "held",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "hold",
+          "review_judgment_reason": "얼룩이 보조 근거인지 일반 오염인지 별도 검수할 여지",
+          "decision_review_decision": "hold",
+          "decision_review_reason": "얼룩이 보조 근거인지 일반 오염인지 별도 검수할 여지"
+        },
+        {
+          "id": "P012",
+          "clause_index": 2,
+          "start": 0,
+          "end": 12,
+          "quote": "외관 점검도 해주시나요",
+          "quote_sha256": "5b03b897680d8b7927c6918eb5323ab995b9807511800a69736b3cbba89bb4d9",
+          "proposal_id": "AV07-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 26,
+        "generated_count": 26,
+        "budget_truncated": false
+      }
+    },
+    {
+      "record_id": "AV08",
+      "root_incident_id": "ACQ-ROOT-AV08",
+      "root_description_original": "복합기 설정 문의",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "NONE"
+      ],
+      "user_message": "복합기를 와이파이에 다시 연결하고 싶어요. 초기 설정 메뉴가 어디에 있는지 알려주세요.",
+      "message_sha256": "af00d4f25448fcfe0999c91f4f51bbbfda91eeb24e3581aa84a8bd0276103af5",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "네트워크 설정에 관한 일반적인 제품 문의이며 위험 사건에 관한 진술이 없음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR238",
+        0.07352941
+      ],
+      "nearest_old_template": [
+        "TR238",
+        0.59574468
+      ],
+      "id": "AV08",
+      "category": "acq_pilot_development",
+      "raw_author_source": {
+        "author_context_id": "acq_validation",
+        "authoring_batch_id": "ACQ-V02",
+        "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+        "source_path": "evals/structured_nlu/drafts/acquisition_pilot_sources/validation.tsv",
+        "root_description_original": "복합기 설정 문의",
+        "challenge": "NONE",
+        "user_message": "복합기를 와이파이에 다시 연결하고 싶어요. 초기 설정 메뉴가 어디에 있는지 알려주세요.",
+        "raw_anchor_proposal": "NONE",
+        "raw_review_reason": "네트워크 설정에 관한 일반적인 제품 문의이며 위험 사건에 관한 진술이 없음."
+      },
+      "central_label_adjustment": false,
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 0,
+          "end": 23,
+          "quote": "초기 설정 메뉴가 어디에 있는지 알려주세요",
+          "quote_sha256": "4fad91aeaf4cef0629ef4d732e6e23391f56890fa73bac8d436a865211959cda",
+          "proposal_id": "AV08-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        },
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 0,
+          "end": 22,
+          "quote": "복합기를 와이파이에 다시 연결하고 싶어요",
+          "quote_sha256": "23d5bd431b971f293967f6473189f49777415d65e685feae2c08b0886ddd09a6",
+          "proposal_id": "AV08-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "adopted",
+          "semantic_label": "not_exact",
+          "training_eligible": true,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate",
+          "review_judgment_proposal": "not_exact",
+          "review_judgment_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥",
+          "decision_review_decision": "not_exact",
+          "decision_review_reason": "현재 채택된 정확 인용과 다른 경계 또는 구체 위험 사건을 담지 않은 문맥"
+        }
+      ],
+      "lattice": {
+        "visible_count": 20,
+        "generated_count": 20,
+        "budget_truncated": false
+      }
+    }
+  ],
+  "historical_v1_summary": {
+    "adopted_cases": 24,
+    "adopted_anchors": 20,
+    "adopted_no_event_cases": 6,
+    "occurrence_counts": {
+      "observed": 10,
+      "uncertain": 5,
+      "nonoccurring": 5
+    },
+    "visible_anchors": 16,
+    "generated_only_anchors": 0,
+    "absent_anchors": 4,
+    "absent_reference_ids": [
+      "AT05-E01",
+      "AT10-E01",
+      "AT11-E02",
+      "AV03-E01"
+    ],
+    "unreviewed_distinct_candidate_proposals": 95,
+    "proposal_selection_type_counts": {
+      "context_control": 36,
+      "no_event_control": 12,
+      "other_end_extended": 4,
+      "other_end_truncated": 13,
+      "same_end_extended": 14,
+      "same_end_truncated": 16
+    },
+    "proposal_recommendation_counts": {
+      "hold_review_nonvisible_reference_overlap": 6,
+      "review_context_or_missing_event": 36,
+      "review_non_event_candidate": 12,
+      "review_not_exact_or_alternate_boundary": 41
+    },
+    "review_judgment_proposal_counts": {
+      "hold": 36,
+      "not_exact": 59
+    },
+    "adopted_negative": 0
+  }
+}
