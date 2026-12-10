@@ -57,6 +57,7 @@ def test_result_mutation_does_not_change_input_or_generator_metadata():
     source, snapshot = _inputs()
     previous = deepcopy(snapshot)
     result = mod.build(source, snapshot["rows"], snapshot["runtime"])
+    result["rows"][0]["baseline_generated"][0][0] = -99
     result["rows"].clear()
     result["runtime"].clear()
     result["generator_source_sha256"].clear()
@@ -98,7 +99,7 @@ def test_contrasts_are_visible_distinct_unheld_and_unapproved():
     assert len(roots) == result["sampled_distinct_roots"]
     assert len(roots) == 48
     assert len(result["proposals"]) == 76
-    assert result["review_recommendation_counts"] == {"hold": 54, "not_exact": 22}
+    assert result["review_recommendation_counts"] == {"hold": 55, "not_exact": 21}
     assert not any(cell["shortfall"] for cell in result["sampling_cells"].values())
     assert result["approved_new_negative_candidates"] == 0
     assert result["model_score_based_hard_negative_mining"] is False
@@ -109,3 +110,47 @@ def test_review_rejects_falsified_summary():
     snapshot["metrics"]["overall"]["reference_count"] = 1
     with pytest.raises(ValueError, match="metadata differs"):
         mod.build_review(source, snapshot)
+
+
+def test_capture_pair_retry_accepts_identical_first_artifact(tmp_path, monkeypatch):
+    first, second = tmp_path / "audit.json", tmp_path / "review.json"
+    monkeypatch.setattr(mod, "OUTPUT", first)
+    monkeypatch.setattr(mod, "REVIEW", second)
+    publish = mod.publish_bytes
+
+    def fail_second(path, data):
+        if path == second:
+            raise PermissionError("temporary failure")
+        publish(path, data)
+
+    monkeypatch.setattr(mod, "publish_bytes", fail_second)
+    with pytest.raises(PermissionError):
+        mod._publish_pair(b"audit", b"review")
+    assert first.read_bytes() == b"audit" and not second.exists()
+    monkeypatch.setattr(mod, "publish_bytes", publish)
+    mod._publish_pair(b"audit", b"review")
+    assert first.read_bytes() == b"audit" and second.read_bytes() == b"review"
+    mod._publish_pair(b"audit", b"review")
+    with pytest.raises(ValueError, match="capture target differs"):
+        mod._publish_pair(b"modified", b"review")
+
+
+def test_capture_existing_symlink_rejected(tmp_path):
+    target = tmp_path / "real.json"
+    target.write_bytes(b"audit")
+    linked = tmp_path / "link.json"
+    linked.symlink_to(target)
+    with pytest.raises(ValueError, match="capture target differs"):
+        mod._publish_identical_or_missing(linked, b"audit")
+    assert target.read_bytes() == b"audit"
+
+
+def test_runtime_generator_integrity_guard(tmp_path, monkeypatch):
+    generator = tmp_path / "generator.py"
+    generator.write_bytes(b"old")
+    monkeypatch.setattr(mod, "ROOT", tmp_path)
+    monkeypatch.setattr(mod, "GENERATOR_SHA256", {"generator.py": mod.sha(b"old")})
+    mod._validate_generator_sources()
+    generator.write_bytes(b"new")
+    with pytest.raises(ValueError, match="generator differs"):
+        mod._validate_generator_sources()

@@ -1,4 +1,5 @@
 import json
+import sys
 from copy import deepcopy
 
 import pytest
@@ -29,6 +30,12 @@ def test_historical_adoption_bytes_and_no_training_release():
     assert len(ledger["supplement_pre_authoring_holds"]) == 7
     assert set(ledger["adopted_root_hold_ids"]) == bulk.HELD_ROOT_IDS
     assert len([c for c in ledger["cases"] if c["independent_split_status"] == "held"]) == 16
+    for root in ledger["roots"]:
+        assert root["authoring_status"] == "two_fictional_utterances_adopted"
+        assert root["historical_authoring_status"] in {
+            "pending",
+            "pending_user_source_review_no_utterance",
+        }
     for c in ledger["cases"]:
         assert c["training_eligible"] is False
         assert c["training_authorized"] is False
@@ -104,3 +111,52 @@ def test_build_does_not_alias_inputs():
     result["stress_group_members"][0].append("bad")
     assert drafts == before
     assert bulk.artifact_bytes(bulk._build(drafts, reviews)) == bulk.OUTPUT.read_bytes()
+
+
+def test_invalid_review_enum_rejected():
+    drafts, reviews = _inputs()
+    name = "nlu_safety_public_recall_bulk_train_a_review.md"
+    reviews[name] = reviews[name].replace(" | observed | ", " | invalid_state | ", 1)
+    with pytest.raises(ValueError, match="duplicate or invalid review label"):
+        bulk._build(drafts, reviews)
+
+
+def test_unknown_event_key_rejected():
+    drafts, reviews = _inputs()
+    drafts["train-a-utterances.v1.json"]["cases"][0]["proposed_events"][0]["unknown"] = True
+    with pytest.raises(ValueError, match="case differs from reviewed"):
+        bulk._build(drafts, reviews)
+
+
+def test_matching_blank_quote_in_review_and_draft_is_rejected():
+    drafts, reviews = _inputs()
+    entry = drafts["train-a-utterances.v1.json"]["cases"][0]["proposed_events"][0]
+    original = entry["quote"]
+    entry["quote"] = " "
+    name = "nlu_safety_public_recall_bulk_train_a_review.md"
+    reviews[name] = reviews[name].replace(f"`{original}`", "` `", 1)
+    with pytest.raises(ValueError, match="must not be blank or padded"):
+        bulk._build(drafts, reviews)
+
+
+def test_cli_publish_failure_propagates_then_retry(tmp_path, monkeypatch):
+    from scripts import as_safety_training_artifact_io as io
+
+    output = tmp_path / "adoption.json"
+    monkeypatch.setattr(sys, "argv", ["bulk-adoption", "--output", str(output)])
+    real_link = io.os.link
+
+    def fail_link(*args, **kwargs):
+        raise OSError("injected publication failure")
+
+    monkeypatch.setattr(io.os, "link", fail_link)
+    with pytest.raises(OSError, match="injected publication failure"):
+        bulk.main()
+    assert not output.exists()
+    assert not list(tmp_path.iterdir())
+    monkeypatch.setattr(io.os, "link", real_link)
+    bulk.main()
+    assert output.read_bytes() == bulk.OUTPUT.read_bytes()
+    with pytest.raises(FileExistsError):
+        bulk.main()
+    assert output.read_bytes() == bulk.OUTPUT.read_bytes()

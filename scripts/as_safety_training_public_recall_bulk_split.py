@@ -54,8 +54,8 @@ PINS = {
     ),
     "adopted": (
         DATA / "as-safety-public-recall-bulk-adopted.v1.json",
-        "b2da00d7bb97ecfbe75e2af160f94b9efe250394740f57ab435791abf0eb7d39",
-        "52d218d85a6465fa71a4f73de1b5842752f8148c7e8a71ca1754791d8f083c91",
+        "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+        "ca5f661940229196c184e3cca5ef98da8c7a9cdac72e10a22a6997888bf6d71f",
     ),
 }
 STATES = ("observed", "uncertain", "nonoccurring", "none")
@@ -159,7 +159,11 @@ def _build(inputs):
     source_groups, notices = set(), set()
     for rid, root in roots.items():
         orig = originals[rid]
-        if any(root[k] != v for k, v in orig.items()):
+        if (
+            any(root[k] != v for k, v in orig.items() if k != "authoring_status")
+            or root["historical_authoring_status"] != orig["authoring_status"]
+            or root["authoring_status"] != "two_fictional_utterances_adopted"
+        ):
             raise ValueError("bulk source identity changed")
         group = root.get("source_campaign_group_id") or root.get("source_family_id")
         ids = set(root.get("source_notice_numbers") or [root.get("notice_number")])

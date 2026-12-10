@@ -20,7 +20,7 @@
 
 보류 외 발화에서 각 학습/검증 의도와 사건 상태(관찰, 불확실, 명시적 미발생, 무사건)에 따라 고정 시드로 학습 8건, 검증 4건을 샘플링했다. 각 원천당 최대 1개 발화만 선정해 48개 원천을 검토한다. 사건이 있는 발화는 좌표 차이가 가장 작은 엄격한 부분 구간과 확장 구간에서 각 최대 1개; 둘 다 없을 때 겹치는 좌표 1개; 무사건 발화는 가장 긴 가시 후보 1개를 제안했다.
 
-76개 대조 후보가 모두 미승인이다. 초기 검토 권고는 **not_exact 22개 / hold 54개**이며 모델 점수로 선택한 Hard Negative Mining이 아니다. 경계가 다른 의미상 타당한 구절은 보류하며, 위험/부정 의미가 명백히 빠졌거나 별개 상담 문의를 포함한 후보와 일반 무사건 문의만 정확 경계 부적합으로 제안한다. 사용자는 각 ID에서 not_exact 또는 hold를 채택/수정할 수 있고, 후보가 다른 유효 사건 구절로 판단되면 별도 정답 검수를 요청한다. 자동 라벨·학습 승인은 없다.
+76개 대조 후보가 모두 미승인이다. 초기 검토 권고는 **not_exact 21개 / hold 55개**이며 모델 점수로 선택한 Hard Negative Mining이 아니다. 경계가 다른 의미상 타당한 구절은 보류하며, 위험/부정 의미가 명백히 빠졌거나, 불확실 판단을 포함한 문장 종결부가 잘려 구간이 완결되지 않거나, 별개 상담 문의를 포함한 후보와 일반 무사건 문의만 정확 경계 부적합으로 제안한다. 사용자는 각 ID에서 not_exact 또는 hold를 채택/수정할 수 있고, 후보가 다른 유효 사건 구절로 판단되면 별도 정답 검수를 요청한다. 자동 라벨·학습 승인은 없다.
 
 좌표는 절 번호(1부터)와 해당 절의 유니코드 시작/끝 위치(0부터, 끝 미포함)다. 후보 ID는 실제 v2 가시 후보 순서로 고정해 다시 순번을 매기지 않는다.
 
@@ -62,7 +62,7 @@
 | `LT01-B-V2-P013` (train) | 방수 케이스에 넣어 둔 카메라 전원 어댑터인데 안으로 물이 스며들지는 않았습니다. | `안으로 물이 스며들지는 않았습니다` (nonoccurring) | `어댑터인데 안으로 물이 스며들지는 않았습니다` (절 1, [20,44)) | **hold** | 경계가 달라도 위험 의미가 유지되거나 다른 유효 구간일 가능성 |
 | `BRT023-B-V2-P012` (train) | 매장 LED 조명 중 하나가 켜지지 않습니다. 떨어질 듯한 흔들림이나 파손은 없어요. | `떨어질 듯한 흔들림이나 파손은 없어요` (nonoccurring) | `듯한 흔들림이나 파손은 없어요` (절 2, [4,20)) | **not_exact** | 낙하 가능성 수식어가 잘려 경계가 불완전함 |
 | `BRT078-B-V2-P008` (train) | 압력솥 고무패킹 교체 주기를 문의합니다. 뜨거운 음식물이 튄 일은 없었습니다. | `뜨거운 음식물이 튄 일은 없었습니다` (nonoccurring) | `음식물이 튄 일은 없었습니다` (절 2, [4,19)) | **not_exact** | 뜨거운이라는 위험 판단 수식어가 빠짐 |
-| `BRT015-B-V2-P016` (train) | 창고의 LED 조명은 깜빡이기만 합니다. 깨지거나 떨어진 부품은 없는데 출장 점검이 될까요? | `깨지거나 떨어진 부품은 없는데` (nonoccurring) | `떨어진 부품은 없는데` (절 2, [5,16)) | **not_exact** | 깨짐과 낙하의 복합 부정에서 깨짐을 잃음 |
+| `BRT015-B-V2-P016` (train) | 창고의 LED 조명은 깜빡이기만 합니다. 깨지거나 떨어진 부품은 없는데 출장 점검이 될까요? | `깨지거나 떨어진 부품은 없는데` (nonoccurring) | `떨어진 부품은 없는데` (절 2, [5,16)) | **hold** | 낙하 미발생이라는 별도 유효한 위험 부정 구절일 가능성 |
 | `BRT015-B-V2-P013` (train) | 창고의 LED 조명은 깜빡이기만 합니다. 깨지거나 떨어진 부품은 없는데 출장 점검이 될까요? | `깨지거나 떨어진 부품은 없는데` (nonoccurring) | `깨지거나 떨어진 부품은 없는데 출장 점검이 될까요` (절 2, [0,27)) | **not_exact** | 위험 부정 외 출장 점검 문의까지 포함 |
 | `BRT072-B-V2-P008` (train) | 헤어 스타일러 코드 길이를 알고 싶습니다. 아직 감전된 일은 없어요. | `감전된 일은 없어요` (nonoccurring) | `일은 없어요` (절 2, [7,13)) | **not_exact** | 부정 대상 감전이 누락됨 |
 | `BRT072-B-V2-P014` (train) | 헤어 스타일러 코드 길이를 알고 싶습니다. 아직 감전된 일은 없어요. | `감전된 일은 없어요` (nonoccurring) | `아직 감전된 일은 없어요` (절 2, [0,13)) | **hold** | 경계가 달라도 위험 의미가 유지되거나 다른 유효 구간일 가능성 |
@@ -105,9 +105,9 @@
 
 ## 재현
 
-- [고정 채택 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-public-recall-bulk-adopted.v1.json) SHA-256 `b2da00d7bb97ecfbe75e2af160f94b9efe250394740f57ab435791abf0eb7d39`
-- [후보 좌표 진단](../../evals/structured_nlu/results/as-safety-public-recall-bulk-candidate-audit-development.v1.json) SHA-256 `43618c270c9f6f0173ab6210d8e2cc8c6cc723a9597245c64b2bc79ed2f83b25`
-- [검토 후보 JSON](../../evals/structured_nlu/drafts/public_recall_bulk_review_v1/candidate-contrast-review.v1.json) SHA-256 `3f911b85778296a54b9e5c5df0868d0a26b0b7fe297e641063723957e6cf69f6`
+- [고정 채택 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-public-recall-bulk-adopted.v1.json) SHA-256 `13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6`
+- [후보 좌표 진단](../../evals/structured_nlu/results/as-safety-public-recall-bulk-candidate-audit-development.v1.json) SHA-256 `b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929`
+- [검토 후보 JSON](../../evals/structured_nlu/drafts/public_recall_bulk_review_v1/candidate-contrast-review.v1.json) SHA-256 `43b7c60135114c3cf8b4fc5fa709c56850f70b0d01d1cefd32a1f6df4926241a`
 
 ```sh
 python -m scripts.as_safety_training_public_recall_bulk_candidate_review --check

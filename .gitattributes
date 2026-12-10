@@ -42,3 +42,8 @@ evals/structured_nlu/results/as-safety-public-recall-allocation.v1.json text eol
 # Byte-pinned bulk public recall review and adopted source data.
 evals/structured_nlu/drafts/public_recall_bulk_review_v1/*.json text eol=lf
 docs/portfolio/nlu_safety_public_recall_bulk_*review*.md text eol=lf
+# Byte-pinned candidate generator source for runtime reproduction.
+experiments/as_safety_inventory_selection.py text eol=lf
+experiments/as_safety_inventory_selection_v2.py text eol=lf
+experiments/as_safety_v2/source_lattice.py text eol=lf
+experiments/as_safety_v2/quotes.py text eol=lf

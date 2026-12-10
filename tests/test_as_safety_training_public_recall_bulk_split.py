@@ -106,8 +106,11 @@ def test_replay_and_no_overwrite(result, tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["split"])
     split.main()
     assert output.read_bytes() == expected
+    output.write_bytes(b"preserve-existing-data")
     with pytest.raises(FileExistsError):
         split.main()
+    assert output.read_bytes() == b"preserve-existing-data"
+    output.write_bytes(expected)
     monkeypatch.setattr(sys, "argv", ["split", "--check"])
     split.main()
     link = tmp_path / "link.json"
@@ -115,3 +118,24 @@ def test_replay_and_no_overwrite(result, tmp_path, monkeypatch):
     monkeypatch.setattr(split, "OUTPUT", link)
     with pytest.raises(ValueError, match="artifact differs"):
         split.main()
+
+
+def test_failed_publication_can_retry(result, tmp_path, monkeypatch):
+    output = tmp_path / "artifact.json"
+    monkeypatch.setattr(split, "OUTPUT", output)
+    monkeypatch.setattr(sys, "argv", ["split"])
+    expected = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode()
+    from scripts import as_safety_training_artifact_io as io
+
+    with monkeypatch.context() as patch:
+
+        def fail_link(*args, **kwargs):
+            raise OSError("injected link failure")
+
+        patch.setattr(io.os, "link", fail_link)
+        with pytest.raises(OSError, match="injected link failure"):
+            split.main()
+    assert not output.exists()
+    assert list(tmp_path.iterdir()) == []
+    split.main()
+    assert output.read_bytes() == expected

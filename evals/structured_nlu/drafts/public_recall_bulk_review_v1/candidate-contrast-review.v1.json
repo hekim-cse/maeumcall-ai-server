@@ -1,7 +1,7 @@
 {
   "scope": "bulk_structural_contrast_proposals_pending_user_review",
-  "source_sha256": "b2da00d7bb97ecfbe75e2af160f94b9efe250394740f57ab435791abf0eb7d39",
-  "audit_sha256": "43618c270c9f6f0173ab6210d8e2cc8c6cc723a9597245c64b2bc79ed2f83b25",
+  "source_sha256": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+  "audit_sha256": "b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929",
   "selection_seed": "public-recall-bulk-candidate-contrast-review-v1",
   "sampled_distinct_roots": 48,
   "sampling_cells": {
@@ -808,8 +808,8 @@
       "structural_relation": "strict_partial_or_alternate_boundary",
       "adopted_reference_id": "BRT015-B-E01",
       "semantic_label": null,
-      "suggested_review_decision": "not_exact",
-      "suggested_review_reason": "깨짐과 낙하의 복합 부정에서 깨짐을 잃음",
+      "suggested_review_decision": "hold",
+      "suggested_review_reason": "낙하 미발생이라는 별도 유효한 위험 부정 구절일 가능성",
       "review_status": "pending_user_review",
       "candidate_selection_eligible": false,
       "training_eligible": false
@@ -1557,8 +1557,8 @@
     }
   ],
   "review_recommendation_counts": {
-    "hold": 54,
-    "not_exact": 22
+    "hold": 55,
+    "not_exact": 21
   },
   "approved_new_negative_candidates": 0,
   "model_score_based_hard_negative_mining": false,

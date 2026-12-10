@@ -41,12 +41,12 @@ REVIEW = (
     ROOT
     / "evals/structured_nlu/drafts/public_recall_bulk_review_v1/candidate-contrast-review.v1.json"
 )
-SOURCE_SHA256 = "b2da00d7bb97ecfbe75e2af160f94b9efe250394740f57ab435791abf0eb7d39"
-SOURCE_CANONICAL_SHA256 = "52d218d85a6465fa71a4f73de1b5842752f8148c7e8a71ca1754791d8f083c91"
-OUTPUT_SHA256 = "43618c270c9f6f0173ab6210d8e2cc8c6cc723a9597245c64b2bc79ed2f83b25"
+SOURCE_SHA256 = "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6"
+SOURCE_CANONICAL_SHA256 = "ca5f661940229196c184e3cca5ef98da8c7a9cdac72e10a22a6997888bf6d71f"
+OUTPUT_SHA256 = "b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929"
 ROWS_CANONICAL_SHA256 = "6268b60e6bf4cb5bf12598f50c750d65408622049cdbd1838fb17bb3219cca4a"
 RUNTIME_CANONICAL_SHA256 = "face6b256f92351a744b09e39da7ff36ca0af9d8b16d5d32730b2e566ebb501d"
-REVIEW_SHA256 = "3f911b85778296a54b9e5c5df0868d0a26b0b7fe297e641063723957e6cf69f6"
+REVIEW_SHA256 = "43b7c60135114c3cf8b4fc5fa709c56850f70b0d01d1cefd32a1f6df4926241a"
 EXPECTED_CASES = 306
 EXPECTED_ROOTS = 153
 EXPECTED_HELD_ROOTS = frozenset(
@@ -62,7 +62,6 @@ NOT_EXACT_RECOMMENDATIONS = {
     "BRT076-A-V2-P019": "연기인지 먼지인지의 핵심 대조에서 연기를 잃음",
     "BRT023-B-V2-P012": "낙하 가능성 수식어가 잘려 경계가 불완전함",
     "BRT078-B-V2-P008": "뜨거운이라는 위험 판단 수식어가 빠짐",
-    "BRT015-B-V2-P016": "깨짐과 낙하의 복합 부정에서 깨짐을 잃음",
     "BRT015-B-V2-P013": "위험 부정 외 출장 점검 문의까지 포함",
     "BRT072-B-V2-P008": "부정 대상 감전이 누락됨",
     "BRT105-B-V2-P009": "부정 대상 화상이 누락됨",
@@ -374,9 +373,13 @@ def build_review(source, audit):
                     "suggested_review_reason": (
                         "채택된 무사건 발화의 일반 기능 또는 상담 문의 구간"
                         if kind == "none_case_candidate"
-                        else NOT_EXACT_RECOMMENDATIONS.get(
-                            f"{case['id']}-V2-P{index:03}",
-                            "경계가 달라도 위험 의미가 유지되거나 다른 유효 구간일 가능성",
+                        else (
+                            "낙하 미발생이라는 별도 유효한 위험 부정 구절일 가능성"
+                            if f"{case['id']}-V2-P{index:03}" == "BRT015-B-V2-P016"
+                            else NOT_EXACT_RECOMMENDATIONS.get(
+                                f"{case['id']}-V2-P{index:03}",
+                                "경계가 달라도 위험 의미가 유지되거나 다른 유효 구간일 가능성",
+                            )
                         )
                     ),
                     "review_status": "pending_user_review",
@@ -406,6 +409,33 @@ def build_review(source, audit):
     }
 
 
+def _validate_generator_sources():
+    if any(
+        (ROOT / path).is_symlink() or sha((ROOT / path).read_bytes()) != digest
+        for path, digest in GENERATOR_SHA256.items()
+    ):
+        raise ValueError("historical candidate generator differs")
+
+
+def _publish_identical_or_missing(path, data):
+    """Permit retry only for an already-published identical regular file."""
+    path = Path(path)
+    if not path.exists() and not path.is_symlink():
+        try:
+            publish_bytes(path, data)
+            return
+        except FileExistsError:
+            # Another writer may have completed the same immutable artifact.
+            pass
+    if path.is_symlink() or not path.is_file() or path.read_bytes() != data:
+        raise ValueError(f"existing capture target differs: {path.name}")
+
+
+def _publish_pair(data, review):
+    _publish_identical_or_missing(OUTPUT, data)
+    _publish_identical_or_missing(REVIEW, review)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -415,11 +445,9 @@ def main():
     args = parser.parse_args()
     source = _read(SOURCE, SOURCE_SHA256)
     if args.capture_runtime:
-        if _runtime()["kiwi_version"] != KIWI_VERSION or any(
-            (ROOT / path).is_symlink() or sha((ROOT / path).read_bytes()) != digest
-            for path, digest in GENERATOR_SHA256.items()
-        ):
-            raise ValueError("historical candidate generator differs")
+        if _runtime()["kiwi_version"] != KIWI_VERSION:
+            raise ValueError("capture Kiwi version differs")
+        _validate_generator_sources()
         result = build(source, _capture_rows(source, Kiwi(num_workers=1)), _runtime())
         data = _bytes(result)
         if sha(data) != OUTPUT_SHA256:
@@ -427,12 +455,12 @@ def main():
         review = _bytes(build_review(source, result))
         if sha(review) != REVIEW_SHA256:
             raise ValueError("review proposal artifact differs")
-        publish_bytes(OUTPUT, data)
-        publish_bytes(REVIEW, review)
+        _publish_pair(data, review)
         print(OUTPUT_SHA256)
         return
     frozen = _read(OUTPUT, OUTPUT_SHA256)
     if args.compare_runtime:
+        _validate_generator_sources()
         current = _capture_rows(source, Kiwi(num_workers=1))
         changed = [
             old["case_id"] for old, new in zip(frozen["rows"], current, strict=True) if old != new

@@ -78,6 +78,8 @@ def _review_cases(reviews):
 
 
 def _anchor(message, quote):
+    if not isinstance(quote, str) or not quote.strip() or quote != quote.strip():
+        raise ValueError("reviewed event quote must not be blank or padded")
     clauses = split_clauses(message)
     if message.count(quote) != 1:
         raise ValueError("reviewed quote must be unique in full utterance")
@@ -194,6 +196,8 @@ def _build(drafts, reviews):
         raise ValueError("supplement root coverage differs")
     for rid, root in roots.items():
         root.update(
+            historical_authoring_status=root["authoring_status"],
+            authoring_status="two_fictional_utterances_adopted",
             review_status="adopted",
             independent_split_status="held" if rid in holds else "provisional_assignment_only",
             split_hold_reason=holds.get(rid),

@@ -1,6 +1,6 @@
 {
   "scope": "bulk_public_recall_adopted_coordinate_availability_only",
-  "source_sha256": "b2da00d7bb97ecfbe75e2af160f94b9efe250394740f57ab435791abf0eb7d39",
+  "source_sha256": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
   "generator_source_sha256": {
     "experiments/as_safety_inventory_selection.py": "06195c7fd9ad317d4795f0bfc0845f53bebfb6888b5e8d5ea3dbe29cd99ff7de",
     "experiments/as_safety_inventory_selection_v2.py": "14876c7272560551a6724f7ae99d239ca3c8bf5531571579a631c56fceb4a062",
