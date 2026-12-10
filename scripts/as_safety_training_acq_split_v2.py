@@ -17,8 +17,8 @@ from scripts.as_safety_training_artifact_io import publish_bytes
 PREVIOUS_SHA256 = "f4f4a69a2b2e5ea822126fc3258621ba6227193bbd1b0c61de9c59b96301368a"
 PREVIOUS_CANONICAL_SHA256 = "49c27d0bb78997611009bed85f40932ff3516fea8ecce8566b2478374d4081d1"
 ADOPTED_V2 = v1.ADOPTED.with_name("as-safety-span-acquisition-pilot-adopted.v2.json")
-ADOPTED_V2_SHA256 = "af85dfface26988327990d43137006b7bf1053b52d52e59c00f25a10231b5df0"
-ADOPTED_V2_CANONICAL_SHA256 = "b86097e5ed1889a2ec0141589972d1f4480d3def5d89942de437da13d75290b5"
+ADOPTED_V2_SHA256 = "f988375a7b9ade84f697af828771be2c1e5fd238f2e0624f3a0321a1a1cd319e"
+ADOPTED_V2_CANONICAL_SHA256 = "0855f410a1b2477364535624f2e66e1048b4c04bab1334620ddd90e005bed33f"
 OUTPUT = v1.OUTPUT.with_name("as-safety-span-acquisition-pilot-split.v2.json")
 DECISION_FIELDS = {"review_status", "semantic_label", "training_eligible"}
 REVIEW_FIELDS = {"decision_review_decision", "decision_review_reason"}

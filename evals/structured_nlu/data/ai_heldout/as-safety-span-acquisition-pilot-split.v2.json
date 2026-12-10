@@ -1,8 +1,8 @@
 {
   "scope": "acquisition_pilot_preassigned_reviewed_candidate_diagnostic_allocation_only",
   "draft_sha256": "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01",
-  "adopted_sha256": "af85dfface26988327990d43137006b7bf1053b52d52e59c00f25a10231b5df0",
-  "adopted_sha256_canonical_json": "b86097e5ed1889a2ec0141589972d1f4480d3def5d89942de437da13d75290b5",
+  "adopted_sha256": "f988375a7b9ade84f697af828771be2c1e5fd238f2e0624f3a0321a1a1cd319e",
+  "adopted_sha256_canonical_json": "0855f410a1b2477364535624f2e66e1048b4c04bab1334620ddd90e005bed33f",
   "historical_276_development_data_joined": false,
   "split_policy": "preassigned_context_batches_not_selected_using_candidate_labels",
   "synthetic_ai_roots_are_verified_independent_samples": false,

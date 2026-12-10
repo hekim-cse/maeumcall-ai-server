@@ -23,7 +23,7 @@ from scripts.as_safety_training_artifact_io import publish_bytes
 V1 = acq.OUTPUT
 V1_SHA256 = "b29a2c04580313a389e1152e32fac7f1994cc6239ddeba512c9effdc93f7a562"
 DECISION_REVIEW = acq.PROPOSAL_REVIEW
-DECISION_SHA256 = "3ee033681b3e44646b3a2a5d1bb8aad99af1317994e65da874f5370b9afcb30f"
+DECISION_SHA256 = "1474f0abf57a17bb2b4ef72d5b4f4b005486a2eb01530bed0cf91fc7bdaec006"
 OUTPUT = DATA / "as-safety-span-acquisition-pilot-adopted.v2.json"
 USER_STATEMENT = (
     "59개 음성·36개 보류 전부 제안대로 채택 ㄱㄱ. 기존 정답 유지하고 원장·분할 갱신, "
@@ -236,7 +236,7 @@ def main():
     result = load_acq_adopted_v2()
     data = adoption_bytes(result)
     if args.check:
-        if OUTPUT.read_bytes() != data:
+        if OUTPUT.is_symlink() or OUTPUT.read_bytes() != data:
             raise ValueError("pilot successor ledger differs")
     else:
         publish_bytes(OUTPUT, data)

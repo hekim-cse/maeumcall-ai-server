@@ -37,7 +37,7 @@
       "previous_adoption_path": "evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-adopted.v1.json",
       "previous_adoption_sha256": "b29a2c04580313a389e1152e32fac7f1994cc6239ddeba512c9effdc93f7a562",
       "review_path": "docs/portfolio/nlu_safety_span_acq_candidate_negative_review.md",
-      "review_sha256": "3ee033681b3e44646b3a2a5d1bb8aad99af1317994e65da874f5370b9afcb30f",
+      "review_sha256": "1474f0abf57a17bb2b4ef72d5b4f4b005486a2eb01530bed0cf91fc7bdaec006",
       "user_statement": "59개 음성·36개 보류 전부 제안대로 채택 ㄱㄱ. 기존 정답 유지하고 원장·분할 갱신, README·노션 기록부터 PR 리뷰·CI·병합까지 한 번에 진행해줘. 그다음 Candidate Recall 개선하자. 서브 에이전트도 활용하고!!",
       "decision_counts": {
         "not_exact": 59,

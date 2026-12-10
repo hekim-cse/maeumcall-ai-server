@@ -1,5 +1,6 @@
 import hashlib
 import json
+import sys
 from collections import Counter
 from copy import deepcopy
 
@@ -174,3 +175,17 @@ def test_geometry_hold_cannot_be_promoted_even_if_review_mirrors_tampered_verdic
     changed["AT11-NP03"]["decision"] = "not_exact"
     with pytest.raises(ValueError, match="must remain held"):
         acq._build(old, changed)
+
+
+def test_successor_check_rejects_symlink(tmp_path, monkeypatch):
+    raw = acq.OUTPUT.read_bytes()
+    target = tmp_path / "copy.json"
+    target.write_bytes(raw)
+    monkeypatch.setattr(sys, "argv", ["acq-adoption", "--check"])
+    monkeypatch.setattr(acq, "OUTPUT", target)
+    acq.main()
+    link = tmp_path / "linked.json"
+    link.symlink_to(target)
+    monkeypatch.setattr(acq, "OUTPUT", link)
+    with pytest.raises(ValueError, match="pilot successor ledger differs"):
+        acq.main()
