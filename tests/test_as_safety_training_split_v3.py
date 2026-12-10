@@ -120,3 +120,10 @@ def test_artifact_and_readiness(result):
     assert not result["readiness"]["semantic_independence_proven"]
     assert not result["training_executed"]
     assert not result["sealed_data_used"]
+
+
+def test_structurally_valid_direct_input_substitution_rejected(inputs):
+    tr, nd, previous, semantic = deepcopy(inputs)
+    nd["cases"][0]["message_sha256"] = "invalid"
+    with pytest.raises(ValueError, match="canonical pinned input differs: ND ledger"):
+        split.build_split(tr, nd, previous, semantic)

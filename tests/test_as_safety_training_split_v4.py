@@ -117,3 +117,35 @@ def test_artifact_reproducible(result):
         split.OUTPUT.read_bytes()
         == (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode()
     )
+
+
+def test_equal_count_decision_swap_cannot_promote_a_held_candidate(inputs):
+    previous, old, new = deepcopy(inputs)
+    proposals = {
+        p["proposal_id"]: p for case in new["cases"] for p in case["candidate_review_proposals"]
+    }
+    fields = (
+        "review_status",
+        "semantic_label",
+        "training_eligible",
+        "decision_review_decision",
+        "decision_review_reason",
+    )
+    approved = proposals["ND01-NP01"]
+    held = proposals["ND01-NP02"]
+    assert approved["semantic_label"] == "not_exact"
+    assert held["review_status"] == "held"
+    approved_values = {field: approved[field] for field in fields}
+    approved.update({field: held[field] for field in fields})
+    held.update(approved_values)
+    with pytest.raises(ValueError, match="canonical pinned input differs: ND v2 ledger"):
+        split.build_split(previous, old, new)
+
+
+def test_forged_predecessor_readiness_rejected(inputs):
+    previous, old, new = deepcopy(inputs)
+    previous["readiness"]["training_ready"] = True
+    previous["readiness"]["training_authorized"] = True
+    previous["training_executed"] = True
+    with pytest.raises(ValueError, match="canonical pinned input differs: v3 split"):
+        split.build_split(previous, old, new)

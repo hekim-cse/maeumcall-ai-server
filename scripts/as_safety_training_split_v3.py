@@ -23,6 +23,12 @@ TR_SHA256 = "8a48c4fe59d4af5e91a32287bd458fc476069f1c32048c1f4e2f9b91ee4bb842"
 V2_SHA256 = "f0f9d285d47a397abbcd4e90ec336eee9cd682180d6cc3b50b10d83d09548b0d"
 SEMANTIC_SHA256 = "8e72dc49cd0db874b93dcab85c757033a19836eadac0db5bec4164a437fc14f0"
 ND_SHA256 = "02148e2397802f6577d0945a479c88958021b850054d40e27bcace9ca325a960"
+# File SHA-256 protects CLI inputs. Canonical JSON pins protect direct callers
+# that supply already-parsed records or mutate a loaded object before use.
+TR_CANONICAL_SHA256 = "29c0a156efd2d982bf868901aaa6ee7a3c141974ab3ff65ccbe3111c05763d4c"
+ND_CANONICAL_SHA256 = "b0ab84af72ee540607c0c2edc788f63efe2d74814afd345af5b94e91216fb3e3"
+V2_CANONICAL_SHA256 = "7c75868b9b37320adb15ad9a4e3745c1f43a74c563652337674926d54d5e2ddf"
+SEMANTIC_CANONICAL_SHA256 = "2a01ec4271f81c6e801f1cb3576451191f8400aa74a48e9b926ebab960ac74fb"
 OUTPUT = v2.OUTPUT.with_name("as-safety-span-training-split.v3.json")
 TR_IDS = {f"TR{i:03}" for i in range(1, 245)}
 ND_IDS = {f"ND{i:02}" for i in range(1, 33)}
@@ -36,6 +42,11 @@ def _sha(data):
 
 def _canonical(data):
     return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+def _require_canonical(value, name, expected):
+    if _sha(_canonical(value)) != expected:
+        raise ValueError(f"canonical pinned input differs: {name}")
 
 
 def _pinned(path, digest):
@@ -347,6 +358,15 @@ def build_split(tr_adopted, nd_adopted, previous, semantic):
     pending_count = sum(len(row["pending"]) for row in labels.values())
     if pending_count != nd_adopted["summary"]["unreviewed_distinct_candidate_proposals"]:
         raise ValueError("pending ND proposal count differs")
+    # Explicit field checks above provide useful errors. The canonical pins
+    # also reject structurally valid substitutions that alter frozen lineage.
+    for value, name, expected in (
+        (tr_adopted, "TR ledger", TR_CANONICAL_SHA256),
+        (nd_adopted, "ND ledger", ND_CANONICAL_SHA256),
+        (previous, "v2 split", V2_CANONICAL_SHA256),
+        (semantic, "ND semantic audit", SEMANTIC_CANONICAL_SHA256),
+    ):
+        _require_canonical(value, name, expected)
     diagnostic = _allocate(groups, labels, categories)
     batch = _allocate(batch_groups, labels, categories)
     return {
