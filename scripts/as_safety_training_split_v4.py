@@ -15,9 +15,9 @@ from scripts.as_safety_training_artifact_io import publish_bytes
 from scripts.as_safety_training_nd_adoption import OUTPUT as ND_V2_PATH
 
 V3_SHA256 = "8e8c35cb74439e5f357f61f3e4dc7ad654093fa6eaaca304ea779de84abb4637"
-ND_V2_SHA256 = "bf4deffdbb8d12918005c376faf01d086f40c8e767f5509f18d7e863da521fa7"
+ND_V2_SHA256 = "e699341b7141aeeefe733bf6a44172d877e15bf1e053814c584f03ceb16f276d"
 V3_CANONICAL_SHA256 = "99859b21d32aeeb9ab636cdd85cf3d82f0d2f94fa46b059202c0e89c15cb4b4c"
-ND_V2_CANONICAL_SHA256 = "ecdd46d36a6ed737ee62594229a77474bf7064e95c032638342ea88f87adad4d"
+ND_V2_CANONICAL_SHA256 = "061207bdf5a086367b788a010c90f1e6ddced0bd724544c5254074eaf9a7b0a4"
 OUTPUT = v3.OUTPUT.with_name("as-safety-span-training-split.v4.json")
 ND_HELD_ALTERNATE = "ND17-NP01"
 DECISION_FIELDS = {
@@ -208,7 +208,7 @@ def main():
     args = parser.parse_args()
     data = (json.dumps(build_split(*load_inputs()), ensure_ascii=False, indent=2) + "\n").encode()
     if args.check:
-        if OUTPUT.read_bytes() != data:
+        if OUTPUT.is_symlink() or OUTPUT.read_bytes() != data:
             raise ValueError("v4 provisional split differs")
     else:
         publish_bytes(OUTPUT, data)

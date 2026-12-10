@@ -24,7 +24,7 @@
       "previous_adoption_path": "evals/structured_nlu/data/ai_heldout/as-safety-span-training-nd-adopted.v1.json",
       "previous_adoption_sha256": "02148e2397802f6577d0945a479c88958021b850054d40e27bcace9ca325a960",
       "review_path": "docs/portfolio/nlu_safety_span_nd_negative_decision_review.md",
-      "review_sha256": "c5fc83bd26e91ca16b354859f2e85fcd9f807799f5d9e8fdc6dc7f4f02d3b6ad",
+      "review_sha256": "7d917e01c15150489b9da8db5a32dded6f29e5a552f2ea03299225b75a3d9d0d",
       "original_user_approval": "전부 채택 ㄱㄱ.",
       "user_statement": "ㄱㄱ. 실제 셸 접근 다시 확인해서 음성 98개·보류 29개를 원장에 반영해줘. ND17 기존 정답 유지하고 서브 에이전트 활용해서 분할 갱신, 테스트, README·노션 기록, PR 리뷰·CI·병합까지 한 번에 실제로 진행해줘.",
       "decision_counts": {

@@ -1,6 +1,7 @@
 """Fail closed around unapproved ND pairs and preserve diagnostic-only scope."""
 
 import json
+import sys
 from copy import deepcopy
 
 import pytest
@@ -122,8 +123,62 @@ def test_artifact_and_readiness(result):
     assert not result["sealed_data_used"]
 
 
-def test_structurally_valid_direct_input_substitution_rejected(inputs):
+@pytest.mark.parametrize(
+    "failure, error",
+    [
+        ("message_hash", "canonical pinned input differs: ND ledger"),
+        ("unknown_status", "ND candidate is not yet reviewed"),
+        ("unknown_field", "canonical pinned input differs: ND ledger"),
+        ("blank_message", "empty normalized utterance"),
+    ],
+)
+def test_structurally_valid_direct_input_substitution_rejected(inputs, failure, error):
     tr, nd, previous, semantic = deepcopy(inputs)
-    nd["cases"][0]["message_sha256"] = "invalid"
-    with pytest.raises(ValueError, match="canonical pinned input differs: ND ledger"):
+    case = nd["cases"][0]
+    if failure == "message_hash":
+        case["message_sha256"] = "invalid"
+    elif failure == "unknown_status":
+        case["candidate_review_proposals"][0]["review_status"] = "unknown"
+    elif failure == "unknown_field":
+        case["unexpected_field"] = "invalid"
+    else:
+        case["user_message"] = "   "
+    with pytest.raises(ValueError, match=error):
         split.build_split(tr, nd, previous, semantic)
+
+
+def test_accepts_actual_python_audit_result(inputs, result):
+    tr, nd, previous, _ = inputs
+    audit = split.nd_semantic.audit()
+    assert isinstance(audit["allocation_groups"]["ND07"], tuple)
+    direct = split.build_split(tr, nd, previous, audit)
+    assert json.dumps(direct, ensure_ascii=False, indent=2) == json.dumps(
+        result, ensure_ascii=False, indent=2
+    )
+
+
+@pytest.mark.parametrize("existing_target", [True, False])
+def test_pinned_input_rejects_link_before_opening(tmp_path, existing_target):
+    target = tmp_path / "target"
+    raw = b"{}"
+    if existing_target:
+        target.write_bytes(raw)
+        assert split._pinned(target, split._sha(raw)) == {}
+    link = tmp_path / "linked"
+    link.symlink_to(target)
+    with pytest.raises(ValueError, match="symlink"):
+        split._pinned(link, split._sha(raw))
+
+
+def test_check_output_rejects_symlink(tmp_path, monkeypatch):
+    # Identical ordinary files are still accepted; links are not.
+    target = tmp_path / "target.json"
+    target.write_bytes(split.OUTPUT.read_bytes())
+    monkeypatch.setattr(sys, "argv", ["split-v3", "--check"])
+    monkeypatch.setattr(split, "OUTPUT", target)
+    split.main()
+    link = tmp_path / "linked.json"
+    link.symlink_to(target)
+    monkeypatch.setattr(split, "OUTPUT", link)
+    with pytest.raises(ValueError, match="provisional split differs"):
+        split.main()

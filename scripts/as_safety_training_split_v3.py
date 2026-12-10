@@ -50,8 +50,10 @@ def _require_canonical(value, name, expected):
 
 
 def _pinned(path, digest):
+    if path.is_symlink():
+        raise ValueError("pinned input differs: symlink")
     data = path.read_bytes()
-    if path.is_symlink() or _sha(data) != digest:
+    if _sha(data) != digest:
         raise ValueError("pinned input differs")
     return json.loads(data)
 
@@ -351,7 +353,10 @@ def build_split(tr_adopted, nd_adopted, previous, semantic):
             raise ValueError("invalid reviewed family")
         links.extend(zip(members, members[1:], strict=False))
     groups = {k: list(v) for k, v in prior.groups_for(ids, links).items()}
-    if groups != semantic["allocation_groups"]:
+    # The Python audit function returns tuple members; JSON replay returns
+    # lists with identical IDs and order. Normalize container representation.
+    semantic_groups = {key: list(members) for key, members in semantic["allocation_groups"].items()}
+    if groups != semantic_groups:
         raise ValueError("semantic allocation groups differ")
     batch_links = [*links, *zip(sorted(ND_IDS), sorted(ND_IDS)[1:], strict=False)]
     batch_groups = {k: list(v) for k, v in prior.groups_for(ids, batch_links).items()}
@@ -434,7 +439,7 @@ def main():
     args = parser.parse_args()
     data = (json.dumps(build_split(*load_inputs()), ensure_ascii=False, indent=2) + "\n").encode()
     if args.check:
-        if OUTPUT.read_bytes() != data:
+        if OUTPUT.is_symlink() or OUTPUT.read_bytes() != data:
             raise ValueError("provisional split differs")
     else:
         publish_bytes(OUTPUT, data)

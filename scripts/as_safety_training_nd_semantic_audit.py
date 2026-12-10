@@ -58,8 +58,10 @@ def sha(raw):
 
 
 def pinned(path):
+    if path.is_symlink():
+        raise ValueError(f"pinned input must not be a symlink: {path.name}")
     raw = path.read_bytes()
-    if path.is_symlink() or sha(raw) != HASHES[path]:
+    if sha(raw) != HASHES[path]:
         raise ValueError(f"pinned input differs: {path.name}")
     return raw
 
@@ -203,6 +205,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    if args.check and OUTPUT.is_symlink():
+        raise ValueError("ND semantic audit output must not be a symlink")
     data = (json.dumps(audit(), ensure_ascii=False, indent=2) + "\n").encode()
     if args.check:
         if OUTPUT.read_bytes() != data:

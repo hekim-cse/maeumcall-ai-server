@@ -15,7 +15,7 @@ def previous():
 
 @pytest.fixture(scope="module")
 def decisions():
-    return nd._decision_rows(nd.DECISION_REVIEW.read_text())
+    return nd._decision_rows(nd.DECISION_REVIEW.read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
@@ -135,7 +135,7 @@ def test_pinned_source_rejects_any_change_or_symlink(tmp_path, source_arg):
     ],
 )
 def test_parser_rejects_invalid_rows(old, new, error):
-    text = nd.DECISION_REVIEW.read_text()
+    text = nd.DECISION_REVIEW.read_text(encoding="utf-8")
     assert old in text
     with pytest.raises(ValueError, match=error):
         nd._decision_rows(text.replace(old, new, 1))

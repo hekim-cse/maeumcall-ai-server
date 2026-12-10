@@ -44,11 +44,11 @@
 
 ## 재현 및 근거
 
-- [검수 결정표](nlu_safety_span_nd_negative_decision_review.md) SHA-256: `c5fc83bd26e91ca16b354859f2e85fcd9f807799f5d9e8fdc6dc7f4f02d3b6ad`
+- [검수 결정표](nlu_safety_span_nd_negative_decision_review.md) SHA-256: `7d917e01c15150489b9da8db5a32dded6f29e5a552f2ea03299225b75a3d9d0d`
 - [ND v1 초안 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-nd-adopted.v1.json) SHA-256: `02148e2397802f6577d0945a479c88958021b850054d40e27bcace9ca325a960`
-- [ND v2 채택 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-nd-adopted.v2.json) SHA-256: `bf4deffdbb8d12918005c376faf01d086f40c8e767f5509f18d7e863da521fa7`
+- [ND v2 채택 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-nd-adopted.v2.json) SHA-256: `e699341b7141aeeefe733bf6a44172d877e15bf1e053814c584f03ceb16f276d`
 - [v3 잠정 분할](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v3.json) SHA-256: `8e8c35cb74439e5f357f61f3e4dc7ad654093fa6eaaca304ea779de84abb4637`
-- [v4 분할](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v4.json) SHA-256: `8e62b5e9b1490609eb3104796778cee8b29edd83c86e82ccfbe1320f29582df4`
+- [v4 분할](../../evals/structured_nlu/data/ai_heldout/as-safety-span-training-split.v4.json) SHA-256: `6c5d481072defdae35e700d6acaaa19cb624582131b387fa77278f5e710ebd89`
 
 ```sh
 python -m scripts.as_safety_training_nd_review --check

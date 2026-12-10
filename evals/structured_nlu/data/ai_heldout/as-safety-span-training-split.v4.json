@@ -2,8 +2,8 @@
   "scope": "exposed_TR244_and_ND32_reviewed_candidate_provisional_development_allocation_only",
   "historical_v2_sha256": "f0f9d285d47a397abbcd4e90ec336eee9cd682180d6cc3b50b10d83d09548b0d",
   "historical_tr_adopted_sha256": "8a48c4fe59d4af5e91a32287bd458fc476069f1c32048c1f4e2f9b91ee4bb842",
-  "nd_adopted_sha256": "bf4deffdbb8d12918005c376faf01d086f40c8e767f5509f18d7e863da521fa7",
-  "nd_adopted_sha256_canonical_json": "ecdd46d36a6ed737ee62594229a77474bf7064e95c032638342ea88f87adad4d",
+  "nd_adopted_sha256": "e699341b7141aeeefe733bf6a44172d877e15bf1e053814c584f03ceb16f276d",
+  "nd_adopted_sha256_canonical_json": "061207bdf5a086367b788a010c90f1e6ddced0bd724544c5254074eaf9a7b0a4",
   "semantic_audit_sha256": "8e72dc49cd0db874b93dcab85c757033a19836eadac0db5bec4164a437fc14f0",
   "semantic_audit_sha256_canonical_json": "2a01ec4271f81c6e801f1cb3576451191f8400aa74a48e9b926ebab960ac74fb",
   "label_scope": {

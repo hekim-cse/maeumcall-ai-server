@@ -22,7 +22,7 @@ from scripts.as_safety_training_nd_review import OUTPUT as V1
 
 V1_SHA256 = "02148e2397802f6577d0945a479c88958021b850054d40e27bcace9ca325a960"
 DECISION_REVIEW = ROOT / "docs/portfolio/nlu_safety_span_nd_negative_decision_review.md"
-DECISION_SHA256 = "c5fc83bd26e91ca16b354859f2e85fcd9f807799f5d9e8fdc6dc7f4f02d3b6ad"
+DECISION_SHA256 = "7d917e01c15150489b9da8db5a32dded6f29e5a552f2ea03299225b75a3d9d0d"
 OUTPUT = DATA / "as-safety-span-training-nd-adopted.v2.json"
 ORIGINAL_APPROVAL = "전부 채택 ㄱㄱ."
 USER_STATEMENT = (

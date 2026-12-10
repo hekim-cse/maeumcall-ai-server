@@ -28,3 +28,19 @@ def test_nd_snapshot_changed_source_rejected():
     messages["ND03"] += "!"
     with pytest.raises(ValueError, match="snapshot row"):
         nd.nd_templates(messages, nd.pinned(nd.SNAPSHOT))
+
+
+def test_pinned_symlink_rejected_before_read(tmp_path):
+    link = tmp_path / "input.json"
+    link.symlink_to(tmp_path / "nonexistent.json")
+    with pytest.raises(ValueError, match="symlink"):
+        nd.pinned(link)
+
+
+def test_check_output_symlink_rejected_before_read(tmp_path, monkeypatch):
+    link = tmp_path / "result.json"
+    link.symlink_to(tmp_path / "nonexistent.json")
+    monkeypatch.setattr(nd, "OUTPUT", link)
+    monkeypatch.setattr("sys.argv", ["semantic_audit", "--check"])
+    with pytest.raises(ValueError, match="symlink"):
+        nd.main()

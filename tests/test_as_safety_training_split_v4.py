@@ -1,6 +1,7 @@
 """Review successor must retain grouping and exclude unresolved ND spans."""
 
 import json
+import sys
 from copy import deepcopy
 
 import pytest
@@ -61,6 +62,30 @@ def test_only_approved_proposals_eligible(inputs, result):
     assert "ND17-NP01" in held
     for name in ("diagnostic_allocation", "shared_nd_batch_sensitivity"):
         train, val = result[name]["train"], result[name]["validation"]
+        previous = inputs[0][name]
+        for partition_name, partition in (("train", train), ("validation", val)):
+            old = previous[partition_name]
+            expected_approved = {
+                p["proposal_id"]
+                for case in nd["cases"]
+                if case["id"] in old["case_ids"]
+                for p in case["candidate_review_proposals"]
+                if p["review_status"] == "adopted"
+            }
+            expected_held = {
+                p["proposal_id"]
+                for case in nd["cases"]
+                if case["id"] in old["case_ids"]
+                for p in case["candidate_review_proposals"]
+                if p["review_status"] == "held"
+            }
+            assert set(partition["nd_approved_negative_proposal_ids"]) == expected_approved
+            assert set(partition["held_nd_proposal_ids_excluded"]) == expected_held
+            assert (
+                set(partition["negative_suggestion_ids"])
+                == set(old["negative_suggestion_ids"]) | expected_approved
+            )
+            assert expected_approved | expected_held == set(old["pending_nd_proposal_ids_excluded"])
         negatives = set(train["negative_suggestion_ids"] + val["negative_suggestion_ids"])
         assert len(negatives) == 571
         assert approved == {pid for pid in negatives if pid.startswith("ND")}
@@ -83,7 +108,18 @@ def test_only_approved_proposals_eligible(inputs, result):
         assert {"ND17-E01", "TR170-E02-HN01", "TR179-E01-HN01"}.isdisjoint(positives | negatives)
 
 
-@pytest.mark.parametrize("failure", ["held_reenabled", "anchor_promoted", "geometry", "count"])
+@pytest.mark.parametrize(
+    "failure",
+    [
+        "held_reenabled",
+        "anchor_promoted",
+        "geometry",
+        "count",
+        "unknown_status",
+        "unknown_field",
+        "blank_reason",
+    ],
+)
 def test_invalid_successor_rejected(inputs, failure):
     previous, old, new = deepcopy(inputs)
     case = next(c for c in new["cases"] if c["id"] == "ND17")
@@ -99,6 +135,15 @@ def test_invalid_successor_rejected(inputs, failure):
     elif failure == "geometry":
         proposal["start"] += 1
         error = "ND proposal geometry or provenance changed"
+    elif failure == "unknown_status":
+        proposal["review_status"] = "unknown"
+        error = "invalid reviewed ND candidate"
+    elif failure == "unknown_field":
+        proposal["unregistered_field"] = None
+        error = "ND proposal geometry or provenance changed"
+    elif failure == "blank_reason":
+        proposal["decision_review_reason"] = "   "
+        error = "invalid reviewed ND candidate"
     else:
         proposal.update(
             review_status="adopted",
@@ -149,3 +194,16 @@ def test_forged_predecessor_readiness_rejected(inputs):
     previous["training_executed"] = True
     with pytest.raises(ValueError, match="canonical pinned input differs: v3 split"):
         split.build_split(previous, old, new)
+
+
+def test_check_output_rejects_symlink(tmp_path, monkeypatch):
+    target = tmp_path / "target.json"
+    target.write_bytes(split.OUTPUT.read_bytes())
+    monkeypatch.setattr(sys, "argv", ["split-v4", "--check"])
+    monkeypatch.setattr(split, "OUTPUT", target)
+    split.main()
+    link = tmp_path / "linked.json"
+    link.symlink_to(target)
+    monkeypatch.setattr(split, "OUTPUT", link)
+    with pytest.raises(ValueError, match="v4 provisional split differs"):
+        split.main()
