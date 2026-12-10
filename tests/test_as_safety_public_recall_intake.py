@@ -1,0 +1,208 @@
+import csv
+import hashlib
+import io
+import json
+from datetime import date
+
+import pytest
+
+from scripts import as_safety_public_recall_intake as intake
+
+
+def row(**values):
+    base = dict.fromkeys(intake.CSV_FIELDS, "")
+    base.update(
+        {
+            "Recall Number": "25-001",
+            "Date": "March 1, 2025",
+            "Recall Heading": "Example Recalls Electric Coffee Makers Due to Fire Hazard",
+            "Name of product": "Electric Coffee Makers",
+            "Hazard Description": "Risk of overheating.",
+            "Description": "These models A12 and B23 were also listed in recall number 24-007.",
+        }
+    )
+    base.update(values)
+    return base
+
+
+def write_csv(path, rows):
+    text = io.StringIO(newline="")
+    writer = csv.DictWriter(text, fieldnames=intake.CSV_FIELDS)
+    writer.writeheader()
+    writer.writerows(rows)
+    path.write_text(text.getvalue(), encoding="utf-8", newline="")
+    return path
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("25-001", "25-001"),
+        ("00-016", "00-016"),
+        ("01027a", "01-027A"),
+        ("16- 255", "16-255"),
+        (" 12003 ", "12-003"),
+        ("99-119b", "99-119B"),
+    ],
+)
+def test_notice_normalization_preserves_zeros_and_legacy_suffixes(raw, expected):
+    assert intake.normalize_notice_id(raw) == expected
+
+
+@pytest.mark.parametrize("raw", ["14--181", "9-123", "2025-001", "25-01", "25 001", "", None])
+def test_invalid_notice_id_rejected(raw):
+    with pytest.raises(ValueError, match="notice ID"):
+        intake.normalize_notice_id(raw)
+
+
+def test_strict_locale_independent_dates():
+    assert intake.parse_notice_date("February 29, 2024") == date(2024, 2, 29)
+    for raw in (
+        "February 29, 2025",
+        "February 30, 2024",
+        "2025-03-01",
+        "März 1, 2025",
+        "May 1, 25",
+    ):
+        with pytest.raises(ValueError):
+            intake.parse_notice_date(raw)
+
+
+def test_metadata_only_record_and_source_hashes(tmp_path):
+    source = row(
+        **{
+            "Recall Heading": "Example Extends Recall: Electric Coffee Makers Due to Fire Hazard",
+            "Description": "Previously recalled. Models A12 and B23. Recall number 24-007.",
+            "Incidents": "PRIVATE narrative test marker",
+            "Consumer Action": "PRIVATE consumer action marker",
+            "Remedy": "PRIVATE instructions test marker",
+            "Manufacturers": "PRIVATE contact marker",
+            "Product Safety Warning Number": "24-005",
+        }
+    )
+    path = write_csv(tmp_path / "source.csv", [source])
+    report = intake.parse_csv(path)
+    assert report["source_csv_row_count"] == 1
+    assert report["scope_candidate_record_count"] == 1
+    assert report["source_csv_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    record = report["records"][0]
+    assert record["notice_number"] == "25-001"
+    assert record["source_family_id"] == "CPSC-25-001"
+    assert record["related_warning_number"] == "24-005"
+    assert record["model_identifiers"] == ["A12", "B23"]
+    assert record["previous_recall_numbers"] == ["24-007"]
+    assert record["revision_hint"] is True
+    assert "household_appliance" in record["scope_hints"]
+    assert "thermal_fire" in record["hazard_hints"]
+    assert record["source_record_sha256"] == intake._sha(
+        intake._canonical({field: source[field] for field in intake.SELECTED_RAW_FIELDS})
+    )
+    assert record["source_parsed_row_sha256"] == intake._sha(intake._canonical(source))
+    result = json.dumps(report, ensure_ascii=False)
+    assert "PRIVATE" not in result
+    assert "Previously recalled." not in result
+    assert not report["scope_hints_are_labels"]
+    assert not report["hazard_hints_are_labels"]
+    assert not report["training_authorized"]
+
+
+def test_duplicate_conflict_date_scope_and_warning_disposition(tmp_path):
+    exact = row()
+    same_selected_other_omitted = {**exact, "Incidents": "different omitted text"}
+    a = row(**{"Recall Number": "25-002"})
+    b = {**a, "Recall Heading": "Another Recalls Electric Coffee Makers Due to Fire Hazard"}
+    invalid_peer = row(**{"Recall Number": "25-003", "Date": "bad date"})
+    valid_peer = row(**{"Recall Number": "25003"})
+    outside_scope = row(
+        **{
+            "Recall Number": "25-004",
+            "Recall Heading": "Example Recalls Wooden Chairs Due to Electrical Shock Hazard",
+            "Name of product": "Wooden Chairs",
+        }
+    )
+    excluded_date = row(**{"Recall Number": "14-002", "Date": "March 1, 2014"})
+    warning_only = row(**{"Recall Number": "", "Product Safety Warning Number": "25-011"})
+    no_id = row(**{"Recall Number": ""})
+    rows = [
+        exact,
+        same_selected_other_omitted,
+        a,
+        b,
+        invalid_peer,
+        valid_peer,
+        outside_scope,
+        excluded_date,
+        warning_only,
+        no_id,
+    ]
+    report = intake.parse_csv(write_csv(tmp_path / "source.csv", rows), min_date="2015-01-01")
+    assert report["source_csv_row_count"] == len(rows)
+    assert report["dispositions"] == {
+        "conflicting_notice_group": 3,
+        "duplicate_selected_raw_record": 1,
+        "invalid_recall_metadata": 1,
+        "missing_recall_notice_id": 1,
+        "outside_product_scope": 1,
+        "outside_requested_date_range": 1,
+        "scope_candidate_records": 1,
+        "warning_only": 1,
+    }
+    assert len(report["records"]) == 1
+    assert report["normalized_recall_records_in_date_range"] == 2
+    assert report["records"][0]["source_row_ordinal"] == 1
+    assert {
+        v["notice_number"]
+        for v in report["excluded_rows"]
+        if v["reason"] == "conflicting_notice_group"
+    } == {"25-002", "25-003"}
+
+
+def test_missing_metadata_and_safe_bounded_title(tmp_path):
+    source = row(
+        **{
+            "Recall Heading": "Example Recalls Electric Coffee Makers Due to Fire Hazard "
+            + "x" * 500
+            + " https://example.com",
+            "Name of product": "",
+            "Hazard Description": "",
+        }
+    )
+    record = intake.parse_csv(write_csv(tmp_path / "source.csv", [source]))["records"][0]
+    assert record["missing_metadata_fields"] == ["product_name", "hazard_description"]
+    assert record["title_truncated"] is True
+    assert len(record["title"]) == intake.TITLE_MAX_CHARS
+    assert "https://" not in record["title"]
+
+
+def test_invalid_header_empty_utf8_size_and_links(tmp_path, monkeypatch):
+    fixture = tmp_path / "fixture.csv"
+    fixture.write_bytes(b"wrong,fields\n")
+    with pytest.raises(ValueError, match="header differs"):
+        intake.parse_csv(fixture)
+    fixture.write_bytes(b'"unterminated')
+    with pytest.raises(ValueError, match="header is malformed"):
+        intake.parse_csv(fixture)
+    fixture.write_bytes(b"\xff")
+    with pytest.raises(ValueError, match="UTF-8"):
+        intake.parse_csv(fixture)
+    write_csv(fixture, [])
+    with pytest.raises(ValueError, match="no data"):
+        intake.parse_csv(fixture)
+    link = tmp_path / "link.csv"
+    link.symlink_to(fixture)
+    with pytest.raises(ValueError, match="symlink"):
+        intake.parse_csv(link)
+    monkeypatch.setattr(intake, "MAX_SOURCE_BYTES", 1)
+    with pytest.raises(ValueError, match="size limit"):
+        intake.parse_csv(fixture)
+
+
+def test_bad_bounds_and_malformed_csv_row(tmp_path):
+    path = write_csv(tmp_path / "fixture.csv", [row()])
+    with pytest.raises(ValueError, match="minimum date"):
+        intake.parse_csv(path, min_date="2026-01-01", max_date="2025-01-01")
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write("25-002,too,few,columns\n")
+    report = intake.parse_csv(path)
+    assert report["dispositions"]["malformed_csv_row"] == 1
+    assert report["source_csv_row_count"] == 2
