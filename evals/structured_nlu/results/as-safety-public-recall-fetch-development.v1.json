@@ -1,0 +1,31 @@
+{
+  "scope": "public_recall_metadata_acquisition_live_transport_diagnostic",
+  "retrieved_date_kst": "2026-12-11",
+  "official_docs": "https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information",
+  "rest_probe": {
+    "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-01-31",
+    "first_curl_attempt": "timeout_zero_bytes",
+    "python_probe_status": "success",
+    "record_count": 25,
+    "response_bytes": 78153,
+    "response_sha256": "509e2eeff515e09d77c7176fcd0a0db8c0a4c453cbfd547249842da2c57fa556",
+    "bulk_intake_source": false,
+    "raw_body_retained": false
+  },
+  "official_csv": {
+    "url": "https://www.cpsc.gov/s3fs-public/recall-data/recalls_recall_listing.csv",
+    "response_bytes": 18552057,
+    "response_sha256": "38670dcd5bebc6f18836a2b09bb803316c91622715e4ad3060f265bc1e91a618",
+    "data_rows": 10157,
+    "actual_notice_date_min": "1973-06-07",
+    "actual_notice_date_max": "2026-11-25",
+    "raw_body_retained_outside_repository": true,
+    "identical_bytes_across_curl_and_python_fetch": true,
+    "bulk_intake_source": true
+  },
+  "raw_source_not_committed": true,
+  "source_freshness_guaranteed": false,
+  "model_invoked": false,
+  "training_authorized": false,
+  "sealed_data_used": false
+}
