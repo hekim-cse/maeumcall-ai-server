@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from scripts.as_safety_public_recall_intake import CSV_FIELDS
 from scripts.as_safety_training_artifact_io import publish_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +49,17 @@ def _download(url: str, *, limit: int, timeout: float, opener=None) -> bytes:
             raise ValueError("unexpected final recall endpoint")
         if response.status != 200:
             raise ValueError("official recall endpoint did not return HTTP 200")
+        length = response.headers.get("Content-Length")
+        expected = None
+        if length is not None:
+            if not length.strip().isascii() or not length.strip().isdecimal():
+                raise ValueError("invalid official recall Content-Length")
+            expected = int(length)
+            if expected > limit:
+                raise ValueError("official recall response exceeds byte limit")
         raw = response.read(limit + 1)
+        if expected is not None and len(raw) != expected:
+            raise ValueError("official recall response length differs from Content-Length")
     if not raw or len(raw) > limit:
         raise ValueError("official recall response is empty or exceeds byte limit")
     return raw
@@ -64,15 +75,7 @@ def fetch_csv(output: Path, *, opener=None) -> dict:
     raw = _download(CSV_URL, limit=CSV_LIMIT, timeout=60, opener=opener)
     text = io.StringIO(raw.decode("utf-8-sig"), newline="")
     header = next(csv.reader(text), [])
-    required = {
-        "Recall Number",
-        "Product Safety Warning Number",
-        "Date",
-        "Recall Heading",
-        "Name of product",
-        "Hazard Description",
-    }
-    if len(header) != len(set(header)) or not required <= set(header):
+    if tuple(header) != CSV_FIELDS:
         raise ValueError("official recall CSV header differs")
     publish_bytes(output, raw)
     return {"source_url": CSV_URL, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}

@@ -88,9 +88,14 @@ _SCOPE = {
 }
 _HAZARD = {
     "thermal_fire": r"\b(?:fires?|overheat(?:s|ed|ing)?|smoke|melt(?:s|ed|ing)?|scorch(?:ed|ing)?|excessive heat)\b",
-    "electric_shock": r"\b(?:electric(?:al)? shocks?|electrocution|electrocut(?:e|ed|ion)|shock hazards?)\b",
+    "electric_shock": r"\b(?:electric(?:al)? shocks?|electrocution|electrocut(?:e|ed|ion)|shock hazards?|shock\s+(?:and|or)\s+(?:fire|burn)\s+hazards?)\b",
     "mechanical_injury": r"\b(?:lacerations?|cuts?|impact(?: hazards?)?|break(?:s|ing|age)?|broken|crush(?:ing)?|pinch(?:ing)?|fall(?:ing|s)?|entrapment|amputation)\b",
-    "liquid_leak": r"\b(?:leaks?|leakage|leaking|spill(?:s|ed|ing)?|fluid leakage|liquid leakage)\b",
+    "liquid_leak": (
+        r"\b(?:(?:water|coolant|liquid|fluid|oil|electrolyte)\s+"
+        r"(?:(?:can|may|could|might|is|was)\s+)?(?:leaks?|leakage|leaking|spill(?:s|ed|ing)?)"
+        r"|(?:leaks?|leakage|leaking|spill(?:s|ed|ing)?)\s+"
+        r"(?:(?:of|the)\s+)?(?:water|coolant|liquid|fluid|oil|electrolyte))\b"
+    ),
     "burn": r"\b(?:burns?|scald(?:s|ed|ing)?|burn hazards?)\b",
 }
 _OUT_OF_SCOPE = re.compile(
@@ -99,13 +104,13 @@ _OUT_OF_SCOPE = re.compile(
 )
 _MODEL = re.compile(
     r"\bmodels?(?:\s+(?:numbers?|nos?\.?))?\s*[:#]?\s+"
-    r"(?P<codes>[A-Za-z0-9][A-Za-z0-9._/-]{1,31}"
+    r"(?P<codes>[A-Za-z0-9][A-Za-z0-9._/-]{1,31}(?![A-Za-z0-9._/-])"
     r"(?:\s*(?:,\s*(?:and\s+)?|\band\b\s+|\bor\b\s+|&\s*)"
-    r"[A-Za-z0-9][A-Za-z0-9._/-]{1,31}){0,7})",
+    r"[A-Za-z0-9][A-Za-z0-9._/-]{1,31}(?![A-Za-z0-9._/-])){0,7})",
     re.IGNORECASE,
 )
 _REVISION = re.compile(
-    r"\b(?:expand(?:s|ed|ing)?(?:\s+(?:the\s+)?)?recall|reannounc(?:e|es|ed|ement)|reissu(?:e|es|ed)|previously recalled|prior recall|earlier recall|recall expansion)\b",
+    r"\b(?:expand(?:s|ed|ing)?\s+(?:[\w-]+\s+){0,4}recall|reannounc(?:e|es|ed|ement)|reissu(?:e|es|ed)|previously recalled|previous recall|prior recall|earlier recall|recall expansion)\b",
     re.IGNORECASE,
 )
 _PREVIOUS = re.compile(
@@ -181,6 +186,9 @@ def _model_identifiers(text):
             code = raw.rstrip(".").upper()
             if (
                 re.fullmatch(r"[A-Z0-9][A-Z0-9._/-]{1,31}", code)
+                # Flattened HTML tables may concatenate header and cells.
+                # Do not guess a model boundary from such an ambiguous token.
+                and not code.startswith(("NUMBER", "MODEL", "SERIAL"))
                 and re.search(r"[A-Z]", code)
                 and re.search(r"[0-9]", code)
             ):
@@ -220,8 +228,13 @@ def _normalize(row, ordinal):
         if not excluded_scope and re.search(pattern, product_text, re.IGNORECASE)
     ]
     hazard_text = f"{title} {row['Hazard Description']}"
+    shock_text = re.sub(r"\bmechanical shock\b", "", hazard_text, flags=re.IGNORECASE)
     hazards = [
-        name for name, pattern in _HAZARD.items() if re.search(pattern, hazard_text, re.IGNORECASE)
+        name
+        for name, pattern in _HAZARD.items()
+        if re.search(
+            pattern, shock_text if name == "electric_shock" else hazard_text, re.IGNORECASE
+        )
     ]
     evidence = f"{title} {product} {row['Description']}"
     missing = [
@@ -295,7 +308,15 @@ def parse_csv(path, *, min_date=None, max_date=None):
         for ordinal, row in enumerate(reader, 1):
             row_count += 1
             if None in row or any(type(v) is not str for v in row.values()):
-                exclusions.append({"source_row_ordinal": ordinal, "reason": "malformed_csv_row"})
+                malformed = {"source_row_ordinal": ordinal, "reason": "malformed_csv_row"}
+                try:
+                    identified = normalize_notice_id(row.get("Recall Number"))
+                except ValueError:
+                    pass
+                else:
+                    invalid_notice_ids.add(identified)
+                    malformed["notice_number"] = identified
+                exclusions.append(malformed)
                 dispositions["malformed_csv_row"] += 1
                 continue
             if not row["Recall Number"].strip():

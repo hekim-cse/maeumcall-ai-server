@@ -1,6 +1,6 @@
 {
   "scope": "public_recall_source_metadata_provisional_intake_allocation_only",
-  "input_normalized_sha256": "c128bb688642eb36c3834e21a0fffd6705e652b376b406c1527ba3c0fa986e51",
+  "input_normalized_sha256": "74b6e9916125aa3ee68a445bfca6272aeb3ecd1d4041a054595f8743d50bf72c",
   "policy": {
     "date_min": "2015-01-01",
     "date_max": "2026-12-10",
@@ -45,12 +45,12 @@
     "27-113"
   ],
   "source_record_disposition_counts": {
-    "eligible_source_group_candidate": 357,
+    "eligible_source_group_candidate": 352,
     "excluded_combustion_product_scope": 12,
-    "excluded_non_target_product_domain": 105,
-    "excluded_passive_product_accessory": 8,
+    "excluded_non_target_product_domain": 107,
+    "excluded_passive_product_accessory": 9,
     "excluded_prior_pilot_notice": 10,
-    "held_provenance_or_scope_review": 130
+    "held_provenance_or_scope_review": 132
   },
   "record_dispositions_by_notice": {
     "15-064": "eligible_source_group_candidate",
@@ -69,7 +69,7 @@
     "15-153": "eligible_source_group_candidate",
     "15-156": "eligible_source_group_candidate",
     "15-159": "eligible_source_group_candidate",
-    "15-162": "held_provenance_or_scope_review",
+    "15-162": "excluded_non_target_product_domain",
     "15-170": "eligible_source_group_candidate",
     "15-174": "excluded_non_target_product_domain",
     "15-177": "excluded_passive_product_accessory",
@@ -78,7 +78,7 @@
     "15-188": "eligible_source_group_candidate",
     "15-200": "eligible_source_group_candidate",
     "15-204": "eligible_source_group_candidate",
-    "15-210": "eligible_source_group_candidate",
+    "15-210": "held_provenance_or_scope_review",
     "15-217": "eligible_source_group_candidate",
     "15-223": "eligible_source_group_candidate",
     "15-228": "eligible_source_group_candidate",
@@ -311,7 +311,7 @@
     "20-702": "excluded_non_target_product_domain",
     "20-707": "eligible_source_group_candidate",
     "20-720": "eligible_source_group_candidate",
-    "20-732": "eligible_source_group_candidate",
+    "20-732": "excluded_non_target_product_domain",
     "20-738": "eligible_source_group_candidate",
     "20-761": "eligible_source_group_candidate",
     "20-763": "eligible_source_group_candidate",
@@ -355,7 +355,7 @@
     "22-009": "eligible_source_group_candidate",
     "22-023": "eligible_source_group_candidate",
     "22-024": "eligible_source_group_candidate",
-    "22-028": "eligible_source_group_candidate",
+    "22-028": "held_provenance_or_scope_review",
     "22-030": "excluded_non_target_product_domain",
     "22-033": "held_provenance_or_scope_review",
     "22-037": "eligible_source_group_candidate",
@@ -363,7 +363,7 @@
     "22-077": "eligible_source_group_candidate",
     "22-078": "eligible_source_group_candidate",
     "22-089": "eligible_source_group_candidate",
-    "22-093": "eligible_source_group_candidate",
+    "22-093": "held_provenance_or_scope_review",
     "22-094": "eligible_source_group_candidate",
     "22-106": "excluded_non_target_product_domain",
     "22-117": "eligible_source_group_candidate",
@@ -429,7 +429,7 @@
     "23-709": "excluded_non_target_product_domain",
     "23-721": "eligible_source_group_candidate",
     "23-727": "excluded_non_target_product_domain",
-    "23-729": "eligible_source_group_candidate",
+    "23-729": "excluded_passive_product_accessory",
     "23-735": "eligible_source_group_candidate",
     "23-741": "excluded_non_target_product_domain",
     "23-761": "excluded_non_target_product_domain",
@@ -744,10 +744,8 @@
       "15-156"
     ],
     "15-159": [
-      "15-159"
-    ],
-    "15-162": [
-      "15-162"
+      "15-159",
+      "16-252"
     ],
     "15-170": [
       "15-170"
@@ -917,9 +915,6 @@
     "16-241": [
       "16-241",
       "18-050"
-    ],
-    "16-252": [
-      "16-252"
     ],
     "16-253": [
       "16-253"
@@ -1350,9 +1345,6 @@
     "20-720": [
       "20-720"
     ],
-    "20-732": [
-      "20-732"
-    ],
     "20-738": [
       "20-738"
     ],
@@ -1610,9 +1602,6 @@
     ],
     "23-721": [
       "23-721"
-    ],
-    "23-729": [
-      "23-729"
     ],
     "23-735": [
       "23-735"
@@ -2210,18 +2199,14 @@
         }
       ]
     },
-    "15-162": {
+    "15-210": {
       "notice_numbers": [
-        "15-162"
+        "15-210"
       ],
       "reasons": [
         {
-          "notice_number": "15-162",
-          "reason": "missing_issuer_hint_for_lineage_review"
-        },
-        {
-          "notice_number": "15-162",
-          "reason": "no_clear_public_hazard_hint_for_stratification_review"
+          "notice_number": "15-210",
+          "reason": "revision_hint_without_explicit_link"
         }
       ]
     },
@@ -2752,6 +2737,17 @@
         }
       ]
     },
+    "22-028": {
+      "notice_numbers": [
+        "22-028"
+      ],
+      "reasons": [
+        {
+          "notice_number": "22-028",
+          "reason": "dual_combustion_electric_scope_requires_review"
+        }
+      ]
+    },
     "22-033": {
       "notice_numbers": [
         "22-033"
@@ -2763,6 +2759,17 @@
           "matches": [
             "harbor breeze"
           ]
+        }
+      ]
+    },
+    "22-093": {
+      "notice_numbers": [
+        "22-093"
+      ],
+      "reasons": [
+        {
+          "notice_number": "22-093",
+          "reason": "dual_combustion_electric_scope_requires_review"
         }
       ]
     },
@@ -3817,6 +3824,23 @@
       "evidence": "same_issuer_hint_and_normalized_product_name_conservative_group",
       "left": "16-241",
       "right": "18-050"
+    },
+    {
+      "evidence": "verified_official_notice_lineage",
+      "evidence_summary": "The later official notice includes lamps supplied as replacements under the linked earlier notice.",
+      "left": "15-159",
+      "prior_source_url": "https://www.cpsc.gov/Recalls/2015/Cree-Recalls-LED-Lamps",
+      "right": "16-252",
+      "source_url": "https://www.cpsc.gov/Recalls/2016/cree-recalls-led-t8-lamps"
+    }
+  ],
+  "verified_official_notice_lineage_records": [
+    {
+      "new_notice_number": "16-252",
+      "prior_notice_number": "15-159",
+      "source_url": "https://www.cpsc.gov/Recalls/2016/cree-recalls-led-t8-lamps",
+      "prior_source_url": "https://www.cpsc.gov/Recalls/2015/Cree-Recalls-LED-Lamps",
+      "evidence_summary": "The later official notice includes lamps supplied as replacements under the linked earlier notice."
     }
   ],
   "ambiguous_family_review_edges": [
@@ -3909,31 +3933,31 @@
       "right": "24-159"
     }
   ],
-  "eligible_source_group_count": 356,
+  "eligible_source_group_count": 350,
   "actual_intake_notice_date_range": [
     "2015-01-27",
     "2026-11-25"
   ],
-  "selected_source_notice_count": 186,
-  "selected_notice_records_missing_model_hint": 131,
+  "selected_source_notice_count": 187,
+  "selected_notice_records_missing_model_hint": 130,
   "selected_notice_records_missing_issuer_hint": 0,
   "selected_product_scope_group_counts_by_intent_multilabel": {
     "train": {
-      "battery_charger": 25,
-      "climate_heating": 22,
+      "battery_charger": 28,
+      "climate_heating": 23,
       "household_appliance": 21,
-      "lighting": 26,
-      "other_electrical": 44,
-      "personal_electronics": 23,
+      "lighting": 27,
+      "other_electrical": 41,
+      "personal_electronics": 21,
       "powered_tool": 3
     },
     "validation": {
-      "battery_charger": 11,
+      "battery_charger": 9,
       "climate_heating": 1,
       "household_appliance": 10,
-      "lighting": 13,
+      "lighting": 12,
       "other_electrical": 11,
-      "personal_electronics": 6,
+      "personal_electronics": 8,
       "powered_tool": 1
     }
   },
@@ -3941,45 +3965,38 @@
     "train": {
       "electrical_shock": 11,
       "mechanical_injury": 20,
-      "multiple_hazard_families": 20,
+      "multiple_hazard_families": 18,
       "other_or_unspecified": 5,
-      "thermal_burn_fire": 84
+      "thermal_burn_fire": 86
     },
     "validation": {
-      "electrical_shock": 3,
+      "electrical_shock": 4,
       "mechanical_injury": 7,
-      "multiple_hazard_families": 7,
+      "multiple_hazard_families": 6,
       "other_or_unspecified": 1,
       "thermal_burn_fire": 27
     }
   },
-  "eligible_hazard_strata_without_training_selection": [
-    "liquid_leak"
-  ],
-  "eligible_hazard_strata_without_validation_selection": [
-    "liquid_leak"
-  ],
+  "eligible_hazard_strata_without_training_selection": [],
+  "eligible_hazard_strata_without_validation_selection": [],
   "eligible_strata_counts": {
-    "electrical_shock": 27,
-    "liquid_leak": 1,
-    "mechanical_injury": 52,
-    "multiple_hazard_families": 52,
+    "electrical_shock": 29,
+    "mechanical_injury": 51,
+    "multiple_hazard_families": 46,
     "other_or_unspecified": 11,
     "thermal_burn_fire": 213
   },
   "selected_strata_quotas": {
-    "electrical_shock": 14,
-    "liquid_leak": 0,
+    "electrical_shock": 15,
     "mechanical_injury": 27,
-    "multiple_hazard_families": 27,
+    "multiple_hazard_families": 24,
     "other_or_unspecified": 6,
-    "thermal_burn_fire": 111
+    "thermal_burn_fire": 113
   },
   "validation_strata_quotas": {
-    "electrical_shock": 3,
-    "liquid_leak": 0,
+    "electrical_shock": 4,
     "mechanical_injury": 7,
-    "multiple_hazard_families": 7,
+    "multiple_hazard_families": 6,
     "other_or_unspecified": 1,
     "thermal_burn_fire": 27
   },
@@ -4160,7 +4177,8 @@
       "assigned_intent": "validation",
       "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
-        "15-159"
+        "15-159",
+        "16-252"
       ],
       "source_notice_records": [
         {
@@ -4177,6 +4195,23 @@
           ],
           "source_record_sha256": "8b0422caf4476313877c9f33a326a6120a97d8cde036893bdc063e0b6a149a72",
           "source_family_id": "CPSC-15-159",
+          "brand_prefix": "Cree",
+          "model_identifiers": []
+        },
+        {
+          "notice_number": "16-252",
+          "notice_date": "2016-08-25",
+          "title": "Cree Recalls LED T8 Lamps Due to Burn Hazard; Includes T8 Lamps Provided as Replacements in Previous Recall",
+          "product_name": "LED lamps",
+          "scope_hints": [
+            "lighting"
+          ],
+          "hazard_hints": [
+            "thermal_fire",
+            "burn"
+          ],
+          "source_record_sha256": "5d3b060c33cb068cda5a3777f68c0cbd84c1b90c2ac03eea0e198b628513579f",
+          "source_family_id": "CPSC-16-252",
           "brand_prefix": "Cree",
           "model_identifiers": []
         }
@@ -4238,34 +4273,6 @@
         }
       ],
       "representative_notice_number": "15-204",
-      "source_group_review_status": "provisional_metadata_candidate_not_independent"
-    },
-    {
-      "source_campaign_group_id": "CPSC-GROUP-15-210",
-      "assigned_intent": "train",
-      "hazard_hint_stratum": "thermal_burn_fire",
-      "source_notice_numbers": [
-        "15-210"
-      ],
-      "source_notice_records": [
-        {
-          "notice_number": "15-210",
-          "notice_date": "2015-08-06",
-          "title": "Viking Range Expands Dishwasher Recall Due to Fire Hazard",
-          "product_name": "Dishwashers",
-          "scope_hints": [
-            "household_appliance"
-          ],
-          "hazard_hints": [
-            "thermal_fire"
-          ],
-          "source_record_sha256": "30b31b40ae372978b0ea16de64a8765a2ab575c6e91c656484ae0a2cb142289d",
-          "source_family_id": "CPSC-15-210",
-          "brand_prefix": "Viking Range Expands Dishwasher",
-          "model_identifiers": []
-        }
-      ],
-      "representative_notice_number": "15-210",
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
@@ -4552,6 +4559,35 @@
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
+      "source_campaign_group_id": "CPSC-GROUP-16-106",
+      "assigned_intent": "train",
+      "hazard_hint_stratum": "multiple_hazard_families",
+      "source_notice_numbers": [
+        "16-106"
+      ],
+      "source_notice_records": [
+        {
+          "notice_number": "16-106",
+          "notice_date": "2016-02-18",
+          "title": "Apple Recalls Travel Adapter Kits and Plugs Due to Risk of Electric Shock",
+          "product_name": "AC adapter kits and plug adapters",
+          "scope_hints": [
+            "battery_charger"
+          ],
+          "hazard_hints": [
+            "electric_shock",
+            "mechanical_injury"
+          ],
+          "source_record_sha256": "4c75b92694cae26b836c01a50e51df5b843505446d47ad1b58b6ba43a243eed8",
+          "source_family_id": "CPSC-16-106",
+          "brand_prefix": "Apple",
+          "model_identifiers": []
+        }
+      ],
+      "representative_notice_number": "16-106",
+      "source_group_review_status": "provisional_metadata_candidate_not_independent"
+    },
+    {
       "source_campaign_group_id": "CPSC-GROUP-16-113",
       "assigned_intent": "train",
       "hazard_hint_stratum": "thermal_burn_fire",
@@ -4722,8 +4758,8 @@
     },
     {
       "source_campaign_group_id": "CPSC-GROUP-16-193",
-      "assigned_intent": "train",
-      "hazard_hint_stratum": "thermal_burn_fire",
+      "assigned_intent": "validation",
+      "hazard_hint_stratum": "multiple_hazard_families",
       "source_notice_numbers": [
         "16-193"
       ],
@@ -4737,7 +4773,8 @@
             "other_electrical"
           ],
           "hazard_hints": [
-            "thermal_fire"
+            "thermal_fire",
+            "electric_shock"
           ],
           "source_record_sha256": "fda58ec0c5d349eeeef90750363652001fb04d6e4e507497a7a18b9004560520",
           "source_family_id": "CPSC-16-193",
@@ -4879,35 +4916,6 @@
         }
       ],
       "representative_notice_number": "16-241",
-      "source_group_review_status": "provisional_metadata_candidate_not_independent"
-    },
-    {
-      "source_campaign_group_id": "CPSC-GROUP-16-252",
-      "assigned_intent": "train",
-      "hazard_hint_stratum": "thermal_burn_fire",
-      "source_notice_numbers": [
-        "16-252"
-      ],
-      "source_notice_records": [
-        {
-          "notice_number": "16-252",
-          "notice_date": "2016-08-25",
-          "title": "Cree Recalls LED T8 Lamps Due to Burn Hazard; Includes T8 Lamps Provided as Replacements in Previous Recall",
-          "product_name": "LED lamps",
-          "scope_hints": [
-            "lighting"
-          ],
-          "hazard_hints": [
-            "thermal_fire",
-            "burn"
-          ],
-          "source_record_sha256": "5d3b060c33cb068cda5a3777f68c0cbd84c1b90c2ac03eea0e198b628513579f",
-          "source_family_id": "CPSC-16-252",
-          "brand_prefix": "Cree",
-          "model_identifiers": []
-        }
-      ],
-      "representative_notice_number": "16-252",
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
@@ -5063,6 +5071,34 @@
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
+      "source_campaign_group_id": "CPSC-GROUP-16-715",
+      "assigned_intent": "train",
+      "hazard_hint_stratum": "mechanical_injury",
+      "source_notice_numbers": [
+        "16-715"
+      ],
+      "source_notice_records": [
+        {
+          "notice_number": "16-715",
+          "notice_date": "2015-12-15",
+          "title": "Lithonia Lighting Recalls Light Fixtures Due to Risk of Injury (Recall Alert)",
+          "product_name": "JHBL LED Fixtures",
+          "scope_hints": [
+            "lighting"
+          ],
+          "hazard_hints": [
+            "mechanical_injury"
+          ],
+          "source_record_sha256": "34dc22c623741aa21a29b5a97e6991b57c6a14d9185f2eb789da1f640512ca45",
+          "source_family_id": "CPSC-16-715",
+          "brand_prefix": "Lithonia Lighting",
+          "model_identifiers": []
+        }
+      ],
+      "representative_notice_number": "16-715",
+      "source_group_review_status": "provisional_metadata_candidate_not_independent"
+    },
+    {
       "source_campaign_group_id": "CPSC-GROUP-16-724",
       "assigned_intent": "train",
       "hazard_hint_stratum": "multiple_hazard_families",
@@ -5128,7 +5164,7 @@
     {
       "source_campaign_group_id": "CPSC-GROUP-17-081",
       "assigned_intent": "train",
-      "hazard_hint_stratum": "multiple_hazard_families",
+      "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
         "17-081"
       ],
@@ -5142,8 +5178,7 @@
             "lighting"
           ],
           "hazard_hints": [
-            "thermal_fire",
-            "liquid_leak"
+            "thermal_fire"
           ],
           "source_record_sha256": "d1de3014bf0d094e1b9599cb70a881845f9bdeea4e5ec1bf5b751d02bec75ac6",
           "source_family_id": "CPSC-17-081",
@@ -5187,7 +5222,7 @@
     {
       "source_campaign_group_id": "CPSC-GROUP-17-163",
       "assigned_intent": "train",
-      "hazard_hint_stratum": "thermal_burn_fire",
+      "hazard_hint_stratum": "multiple_hazard_families",
       "source_notice_numbers": [
         "17-163"
       ],
@@ -5201,7 +5236,8 @@
             "lighting"
           ],
           "hazard_hints": [
-            "thermal_fire"
+            "thermal_fire",
+            "electric_shock"
           ],
           "source_record_sha256": "18d453d3a3aa658007c57caf9fb244c24af524824a4527ff12163bfdd636c090",
           "source_family_id": "CPSC-17-163",
@@ -5421,6 +5457,38 @@
         }
       ],
       "representative_notice_number": "18-079",
+      "source_group_review_status": "provisional_metadata_candidate_not_independent"
+    },
+    {
+      "source_campaign_group_id": "CPSC-GROUP-18-088",
+      "assigned_intent": "train",
+      "hazard_hint_stratum": "multiple_hazard_families",
+      "source_notice_numbers": [
+        "18-088"
+      ],
+      "source_notice_records": [
+        {
+          "notice_number": "18-088",
+          "notice_date": "2018-01-31",
+          "title": "Vornado Air Recalls Cribside Space Heaters Due to Fire and Burn Hazards",
+          "product_name": "Sunny CS (cribside) nursery space heaters",
+          "scope_hints": [
+            "climate_heating"
+          ],
+          "hazard_hints": [
+            "thermal_fire",
+            "mechanical_injury",
+            "burn"
+          ],
+          "source_record_sha256": "36e9dd205127b4e4ebe8afd6cc1d9a7a03c49a42d511ed9f13a860c4101f1f7b",
+          "source_family_id": "CPSC-18-088",
+          "brand_prefix": "Vornado Air",
+          "model_identifiers": [
+            "EH1-0090"
+          ]
+        }
+      ],
+      "representative_notice_number": "18-088",
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
@@ -5802,7 +5870,7 @@
     },
     {
       "source_campaign_group_id": "CPSC-GROUP-18-728",
-      "assigned_intent": "validation",
+      "assigned_intent": "train",
       "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
         "18-728"
@@ -6014,7 +6082,7 @@
     },
     {
       "source_campaign_group_id": "CPSC-GROUP-19-060",
-      "assigned_intent": "train",
+      "assigned_intent": "validation",
       "hazard_hint_stratum": "multiple_hazard_families",
       "source_notice_numbers": [
         "19-060"
@@ -6039,6 +6107,32 @@
         }
       ],
       "representative_notice_number": "19-060",
+      "source_group_review_status": "provisional_metadata_candidate_not_independent"
+    },
+    {
+      "source_campaign_group_id": "CPSC-GROUP-19-124",
+      "assigned_intent": "validation",
+      "hazard_hint_stratum": "other_or_unspecified",
+      "source_notice_numbers": [
+        "19-124"
+      ],
+      "source_notice_records": [
+        {
+          "notice_number": "19-124",
+          "notice_date": "2019-05-21",
+          "title": "ION Audio Recalls Portable Speakers Due to Explosion Hazard",
+          "product_name": "Portable speakers",
+          "scope_hints": [
+            "personal_electronics"
+          ],
+          "hazard_hints": [],
+          "source_record_sha256": "479b03d6f628f5f23aed1a1c9b6dbfba70fd5404172659b71239b564aca8f14e",
+          "source_family_id": "CPSC-19-124",
+          "brand_prefix": "ION Audio",
+          "model_identifiers": []
+        }
+      ],
+      "representative_notice_number": "19-124",
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
@@ -6189,7 +6283,7 @@
     {
       "source_campaign_group_id": "CPSC-GROUP-19-169",
       "assigned_intent": "train",
-      "hazard_hint_stratum": "multiple_hazard_families",
+      "hazard_hint_stratum": "electrical_shock",
       "source_notice_numbers": [
         "19-169"
       ],
@@ -6203,8 +6297,7 @@
             "household_appliance"
           ],
           "hazard_hints": [
-            "electric_shock",
-            "liquid_leak"
+            "electric_shock"
           ],
           "source_record_sha256": "62e601a97ad6ec3ce9834440470f21a34a4b0d6cb8849371e0fe8fc7c370aaea",
           "source_family_id": "CPSC-19-169",
@@ -6652,32 +6745,6 @@
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
-      "source_campaign_group_id": "CPSC-GROUP-20-732",
-      "assigned_intent": "train",
-      "hazard_hint_stratum": "other_or_unspecified",
-      "source_notice_numbers": [
-        "20-732"
-      ],
-      "source_notice_records": [
-        {
-          "notice_number": "20-732",
-          "notice_date": "2020-04-16",
-          "title": "The Vitamin Shoppe Recalls Energy Formula Multivitamins Due to Failure to Meet Child Resistant Packaging Requirement; Risk of Poisoning (Recall Alert)",
-          "product_name": "Vitamin Shoppe Energy Formula Multivitamins (90 Tablets)",
-          "scope_hints": [
-            "personal_electronics"
-          ],
-          "hazard_hints": [],
-          "source_record_sha256": "a4af3c67d129640f1c0de275e9202449256bced53b7ac2b8fcbe4ae1e8298232",
-          "source_family_id": "CPSC-20-732",
-          "brand_prefix": "The Vitamin Shoppe",
-          "model_identifiers": []
-        }
-      ],
-      "representative_notice_number": "20-732",
-      "source_group_review_status": "provisional_metadata_candidate_not_independent"
-    },
-    {
       "source_campaign_group_id": "CPSC-GROUP-20-761",
       "assigned_intent": "train",
       "hazard_hint_stratum": "thermal_burn_fire",
@@ -6908,9 +6975,39 @@
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
+      "source_campaign_group_id": "CPSC-GROUP-21-110",
+      "assigned_intent": "validation",
+      "hazard_hint_stratum": "thermal_burn_fire",
+      "source_notice_numbers": [
+        "21-110"
+      ],
+      "source_notice_records": [
+        {
+          "notice_number": "21-110",
+          "notice_date": "2021-04-14",
+          "title": "Audio-Technica Recalls Charging Cases Sold with Wireless Headphones Due to Fire Hazard",
+          "product_name": "Charging Cases Sold with Audio-Technica Wireless Headphones, Model ATH-CK3TW",
+          "scope_hints": [
+            "personal_electronics"
+          ],
+          "hazard_hints": [
+            "thermal_fire"
+          ],
+          "source_record_sha256": "b7fc2393faafeacaea81bd338e0f6f2f89ce2b888fc5400222728d1025fab091",
+          "source_family_id": "CPSC-21-110",
+          "brand_prefix": "Audio-Technica",
+          "model_identifiers": [
+            "ATH-CK3TW"
+          ]
+        }
+      ],
+      "representative_notice_number": "21-110",
+      "source_group_review_status": "provisional_metadata_candidate_not_independent"
+    },
+    {
       "source_campaign_group_id": "CPSC-GROUP-21-138",
       "assigned_intent": "validation",
-      "hazard_hint_stratum": "multiple_hazard_families",
+      "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
         "21-138"
       ],
@@ -6924,7 +7021,6 @@
             "household_appliance"
           ],
           "hazard_hints": [
-            "liquid_leak",
             "burn"
           ],
           "source_record_sha256": "e844b1f745f6157e26fbefb61430b7b6299db557d101edb55e5a22f1aff99743",
@@ -7092,7 +7188,7 @@
     },
     {
       "source_campaign_group_id": "CPSC-GROUP-22-024",
-      "assigned_intent": "validation",
+      "assigned_intent": "train",
       "hazard_hint_stratum": "other_or_unspecified",
       "source_notice_numbers": [
         "22-024"
@@ -7174,34 +7270,6 @@
         }
       ],
       "representative_notice_number": "22-078",
-      "source_group_review_status": "provisional_metadata_candidate_not_independent"
-    },
-    {
-      "source_campaign_group_id": "CPSC-GROUP-22-093",
-      "assigned_intent": "train",
-      "hazard_hint_stratum": "thermal_burn_fire",
-      "source_notice_numbers": [
-        "22-093"
-      ],
-      "source_notice_records": [
-        {
-          "notice_number": "22-093",
-          "notice_date": "2022-03-09",
-          "title": "Danby Products Recalls Free-Standing and Slide-in Electric and Gas Ranges Due to Tip-Over Hazard and Risk of Burn Injuries",
-          "product_name": "Danby brand free-standing and slide-in electric and gas ranges",
-          "scope_hints": [
-            "other_electrical"
-          ],
-          "hazard_hints": [
-            "burn"
-          ],
-          "source_record_sha256": "e8ecb2fb7fe2e10c50b89e7701371c49e4713cce430f00c5f00b80a82ceff4b3",
-          "source_family_id": "CPSC-22-093",
-          "brand_prefix": "Danby Products",
-          "model_identifiers": []
-        }
-      ],
-      "representative_notice_number": "22-093",
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
@@ -7651,34 +7719,6 @@
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
-      "source_campaign_group_id": "CPSC-GROUP-23-729",
-      "assigned_intent": "train",
-      "hazard_hint_stratum": "mechanical_injury",
-      "source_notice_numbers": [
-        "23-729"
-      ],
-      "source_notice_records": [
-        {
-          "notice_number": "23-729",
-          "notice_date": "2023-02-23",
-          "title": "Harbor Freight Tools USA Recalls Replacement Lower Blade Guards for 12-Inch Chicago Electric Miter Saw Due to Injury Hazard; Sold Exclusively at Harbor Freight Tools (Recall Alert)",
-          "product_name": "Replacement lower blade guards for 12-inch Chicago Electric Miter Saws",
-          "scope_hints": [
-            "other_electrical"
-          ],
-          "hazard_hints": [
-            "mechanical_injury"
-          ],
-          "source_record_sha256": "7948fbb4c59e44684b29ba5c3e834075a64f11a8840522cfc6cb465df9636771",
-          "source_family_id": "CPSC-23-729",
-          "brand_prefix": "Harbor Freight Tools USA",
-          "model_identifiers": []
-        }
-      ],
-      "representative_notice_number": "23-729",
-      "source_group_review_status": "provisional_metadata_candidate_not_independent"
-    },
-    {
       "source_campaign_group_id": "CPSC-GROUP-23-735",
       "assigned_intent": "train",
       "hazard_hint_stratum": "thermal_burn_fire",
@@ -8056,7 +8096,7 @@
     {
       "source_campaign_group_id": "CPSC-GROUP-24-116",
       "assigned_intent": "validation",
-      "hazard_hint_stratum": "multiple_hazard_families",
+      "hazard_hint_stratum": "electrical_shock",
       "source_notice_numbers": [
         "24-116"
       ],
@@ -8070,8 +8110,7 @@
             "other_electrical"
           ],
           "hazard_hints": [
-            "electric_shock",
-            "liquid_leak"
+            "electric_shock"
           ],
           "source_record_sha256": "b663a6cdcc4769d965f8a9e1a4bd3ac7de010dd2f55087f894f4652a36bbd689",
           "source_family_id": "CPSC-24-116",
@@ -8110,6 +8149,40 @@
         }
       ],
       "representative_notice_number": "24-122",
+      "source_group_review_status": "provisional_metadata_candidate_not_independent"
+    },
+    {
+      "source_campaign_group_id": "CPSC-GROUP-24-137",
+      "assigned_intent": "validation",
+      "hazard_hint_stratum": "thermal_burn_fire",
+      "source_notice_numbers": [
+        "24-137"
+      ],
+      "source_notice_records": [
+        {
+          "notice_number": "24-137",
+          "notice_date": "2024-02-29",
+          "title": "The Home Appliances Recalls Camplux Brand Portable Tankless Water Heaters Due to Fire Hazard",
+          "product_name": "Camplux portable tankless water heaters",
+          "scope_hints": [
+            "household_appliance"
+          ],
+          "hazard_hints": [
+            "thermal_fire"
+          ],
+          "source_record_sha256": "eca708e76db5248e2fdaa4791962c0bf77c75523723bd84cf48a1d76fd0528de",
+          "source_family_id": "CPSC-24-137",
+          "brand_prefix": "The Home Appliances",
+          "model_identifiers": [
+            "AY132",
+            "BD158",
+            "BW211",
+            "BW264",
+            "BW422"
+          ]
+        }
+      ],
+      "representative_notice_number": "24-137",
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
@@ -8388,7 +8461,7 @@
     {
       "source_campaign_group_id": "CPSC-GROUP-25-027",
       "assigned_intent": "train",
-      "hazard_hint_stratum": "multiple_hazard_families",
+      "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
         "25-027"
       ],
@@ -8402,8 +8475,7 @@
             "other_electrical"
           ],
           "hazard_hints": [
-            "thermal_fire",
-            "liquid_leak"
+            "thermal_fire"
           ],
           "source_record_sha256": "22d60e954854feda3e20fecb421c2d5427c513679d6602166c00d12e918da093",
           "source_family_id": "CPSC-25-027",
@@ -8473,7 +8545,7 @@
     },
     {
       "source_campaign_group_id": "CPSC-GROUP-25-061",
-      "assigned_intent": "validation",
+      "assigned_intent": "train",
       "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
         "25-061"
@@ -8600,7 +8672,7 @@
     },
     {
       "source_campaign_group_id": "CPSC-GROUP-25-190",
-      "assigned_intent": "validation",
+      "assigned_intent": "train",
       "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
         "25-190"
@@ -8678,15 +8750,7 @@
           "source_record_sha256": "cc61e127299eff35fddf4b1d9e69e3e13bfaffacbf25b1211c09003bae00e110",
           "source_family_id": "CPSC-25-320",
           "brand_prefix": "Midea",
-          "model_identifiers": [
-            "NUMBERMAW12AV1QWT-CQB-8K",
-            "NUMBERS1PACU10000RXTS-101A1PACU1",
-            "NUMBERSMAW08AV1QWTGHWQ085WD1MAW0",
-            "NUMBERSMAW08V1QWT-SNS-AC8WU3MAW0",
-            "NUMBERSMAW10U1QWTKSTAW08UAMAW10V",
-            "NUMBERSMAW12V1QWTMWUC08T115MAW12",
-            "NUMBERSMWAUQB-12CRFN8-BCN10DAC08"
-          ]
+          "model_identifiers": []
         }
       ],
       "representative_notice_number": "25-320",
@@ -8998,7 +9062,7 @@
     {
       "source_campaign_group_id": "CPSC-GROUP-26-142",
       "assigned_intent": "train",
-      "hazard_hint_stratum": "multiple_hazard_families",
+      "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
         "26-142"
       ],
@@ -9012,7 +9076,6 @@
             "household_appliance"
           ],
           "hazard_hints": [
-            "liquid_leak",
             "burn"
           ],
           "source_record_sha256": "9282516c45f9e0d0ac4f0b2217b16ae4140977d80dd6662836354099aab414ac",
@@ -9171,35 +9234,6 @@
       "source_group_review_status": "provisional_metadata_candidate_not_independent"
     },
     {
-      "source_campaign_group_id": "CPSC-GROUP-26-426",
-      "assigned_intent": "train",
-      "hazard_hint_stratum": "electrical_shock",
-      "source_notice_numbers": [
-        "26-426"
-      ],
-      "source_notice_records": [
-        {
-          "notice_number": "26-426",
-          "notice_date": "2026-04-16",
-          "title": "Apex Gaming PCs Recalls Manik and Apex-branded ATX Computer Power Supplies Due to Risk of Serious Injury or Death from Electrical Shock and Electrocution Hazards",
-          "product_name": "Manik and Apex-branded ATX Computer Power Supplies (PSU)",
-          "scope_hints": [
-            "personal_electronics",
-            "other_electrical"
-          ],
-          "hazard_hints": [
-            "electric_shock"
-          ],
-          "source_record_sha256": "1bc3888be2ea136db42fbe070ff3c9d647e9eb4551eef3265996ca4246b450c7",
-          "source_family_id": "CPSC-26-426",
-          "brand_prefix": "Apex Gaming PCs",
-          "model_identifiers": []
-        }
-      ],
-      "representative_notice_number": "26-426",
-      "source_group_review_status": "provisional_metadata_candidate_not_independent"
-    },
-    {
       "source_campaign_group_id": "CPSC-GROUP-26-465",
       "assigned_intent": "train",
       "hazard_hint_stratum": "thermal_burn_fire",
@@ -9262,8 +9296,8 @@
     },
     {
       "source_campaign_group_id": "CPSC-GROUP-26-489",
-      "assigned_intent": "validation",
-      "hazard_hint_stratum": "multiple_hazard_families",
+      "assigned_intent": "train",
+      "hazard_hint_stratum": "thermal_burn_fire",
       "source_notice_numbers": [
         "26-489"
       ],
@@ -9278,7 +9312,6 @@
             "other_electrical"
           ],
           "hazard_hints": [
-            "liquid_leak",
             "burn"
           ],
           "source_record_sha256": "e1a7598d193208d9d424c3d8b64c10f42f151cafedaf1f41d1696dadd3d45e90",
@@ -9475,7 +9508,6 @@
     "CPSC-GROUP-15-153",
     "CPSC-GROUP-15-156",
     "CPSC-GROUP-15-204",
-    "CPSC-GROUP-15-210",
     "CPSC-GROUP-15-217",
     "CPSC-GROUP-15-228",
     "CPSC-GROUP-15-751",
@@ -9484,19 +9516,19 @@
     "CPSC-GROUP-16-030",
     "CPSC-GROUP-16-054",
     "CPSC-GROUP-16-064",
+    "CPSC-GROUP-16-106",
     "CPSC-GROUP-16-113",
     "CPSC-GROUP-16-120",
     "CPSC-GROUP-16-123",
     "CPSC-GROUP-16-140",
     "CPSC-GROUP-16-182",
-    "CPSC-GROUP-16-193",
     "CPSC-GROUP-16-197",
     "CPSC-GROUP-16-231",
-    "CPSC-GROUP-16-252",
     "CPSC-GROUP-16-254",
     "CPSC-GROUP-16-265",
     "CPSC-GROUP-16-267",
     "CPSC-GROUP-16-711",
+    "CPSC-GROUP-16-715",
     "CPSC-GROUP-16-724",
     "CPSC-GROUP-17-080",
     "CPSC-GROUP-17-081",
@@ -9505,6 +9537,7 @@
     "CPSC-GROUP-18-064",
     "CPSC-GROUP-18-077",
     "CPSC-GROUP-18-079",
+    "CPSC-GROUP-18-088",
     "CPSC-GROUP-18-094",
     "CPSC-GROUP-18-096",
     "CPSC-GROUP-18-113",
@@ -9516,10 +9549,10 @@
     "CPSC-GROUP-18-212",
     "CPSC-GROUP-18-240",
     "CPSC-GROUP-18-703",
+    "CPSC-GROUP-18-728",
     "CPSC-GROUP-18-730",
     "CPSC-GROUP-18-732",
     "CPSC-GROUP-18-739",
-    "CPSC-GROUP-19-060",
     "CPSC-GROUP-19-139",
     "CPSC-GROUP-19-140",
     "CPSC-GROUP-19-162",
@@ -9537,7 +9570,6 @@
     "CPSC-GROUP-20-175",
     "CPSC-GROUP-20-707",
     "CPSC-GROUP-20-720",
-    "CPSC-GROUP-20-732",
     "CPSC-GROUP-20-761",
     "CPSC-GROUP-21-003",
     "CPSC-GROUP-21-013",
@@ -9547,8 +9579,8 @@
     "CPSC-GROUP-21-098",
     "CPSC-GROUP-21-701",
     "CPSC-GROUP-21-708",
+    "CPSC-GROUP-22-024",
     "CPSC-GROUP-22-078",
-    "CPSC-GROUP-22-093",
     "CPSC-GROUP-22-123",
     "CPSC-GROUP-22-143",
     "CPSC-GROUP-22-723",
@@ -9562,7 +9594,6 @@
     "CPSC-GROUP-23-231",
     "CPSC-GROUP-23-262",
     "CPSC-GROUP-23-721",
-    "CPSC-GROUP-23-729",
     "CPSC-GROUP-23-735",
     "CPSC-GROUP-23-770",
     "CPSC-GROUP-23-791",
@@ -9580,8 +9611,10 @@
     "CPSC-GROUP-25-027",
     "CPSC-GROUP-25-038",
     "CPSC-GROUP-25-058",
+    "CPSC-GROUP-25-061",
     "CPSC-GROUP-25-106",
     "CPSC-GROUP-25-127",
+    "CPSC-GROUP-25-190",
     "CPSC-GROUP-25-320",
     "CPSC-GROUP-25-323",
     "CPSC-GROUP-25-355",
@@ -9599,9 +9632,9 @@
     "CPSC-GROUP-26-420",
     "CPSC-GROUP-26-421",
     "CPSC-GROUP-26-422",
-    "CPSC-GROUP-26-426",
     "CPSC-GROUP-26-465",
     "CPSC-GROUP-26-479",
+    "CPSC-GROUP-26-489",
     "CPSC-GROUP-26-611",
     "CPSC-GROUP-26-711",
     "CPSC-GROUP-26-798",
@@ -9615,6 +9648,7 @@
     "CPSC-GROUP-15-249",
     "CPSC-GROUP-16-088",
     "CPSC-GROUP-16-148",
+    "CPSC-GROUP-16-193",
     "CPSC-GROUP-16-202",
     "CPSC-GROUP-16-241",
     "CPSC-GROUP-16-261",
@@ -9624,20 +9658,21 @@
     "CPSC-GROUP-17-716",
     "CPSC-GROUP-18-100",
     "CPSC-GROUP-18-217",
-    "CPSC-GROUP-18-728",
     "CPSC-GROUP-18-747",
     "CPSC-GROUP-18-748",
     "CPSC-GROUP-19-036",
+    "CPSC-GROUP-19-060",
+    "CPSC-GROUP-19-124",
     "CPSC-GROUP-19-131",
     "CPSC-GROUP-19-152",
     "CPSC-GROUP-20-109",
     "CPSC-GROUP-20-123",
     "CPSC-GROUP-21-043",
+    "CPSC-GROUP-21-110",
     "CPSC-GROUP-21-138",
     "CPSC-GROUP-21-167",
     "CPSC-GROUP-21-703",
     "CPSC-GROUP-22-009",
-    "CPSC-GROUP-22-024",
     "CPSC-GROUP-22-042",
     "CPSC-GROUP-23-158",
     "CPSC-GROUP-23-249",
@@ -9646,15 +9681,13 @@
     "CPSC-GROUP-24-107",
     "CPSC-GROUP-24-116",
     "CPSC-GROUP-24-122",
+    "CPSC-GROUP-24-137",
     "CPSC-GROUP-24-226",
     "CPSC-GROUP-24-271",
     "CPSC-GROUP-24-285",
     "CPSC-GROUP-25-016",
-    "CPSC-GROUP-25-061",
     "CPSC-GROUP-25-112",
-    "CPSC-GROUP-25-190",
-    "CPSC-GROUP-25-257",
-    "CPSC-GROUP-26-489"
+    "CPSC-GROUP-25-257"
   ],
   "selected_representative_notice_policy": "lexicographically_smallest_notice_number_for_index_only_entire_group_kept_together",
   "source_candidate_metadata_requires_human_scope_and_lineage_review": true,

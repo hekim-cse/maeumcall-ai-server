@@ -180,6 +180,18 @@ def test_actual_selected_metadata_safe_and_source_groups_no_cross(result, intake
         cid for group in result["held_source_groups"].values() for cid in group["notice_numbers"]
     }
     assert not seen & held
+    assert set(result["record_dispositions_by_notice"]) == set(source)
+    assert held == {
+        cid
+        for cid, disposition in result["record_dispositions_by_notice"].items()
+        if disposition == "held_provenance_or_scope_review"
+    }
+    assert {
+        g["source_campaign_group_id"] for g in selected if g["assigned_intent"] == "train"
+    } == set(result["selected_train_source_group_ids"])
+    assert {
+        g["source_campaign_group_id"] for g in selected if g["assigned_intent"] == "validation"
+    } == set(result["selected_validation_source_group_ids"])
     assert (
         len(selected)
         == result["train_source_group_count"] + result["validation_source_group_count"]
@@ -196,6 +208,10 @@ def test_actual_selected_metadata_safe_and_source_groups_no_cross(result, intake
 def test_intake_canonical_mutation_rejected(intake):
     altered = deepcopy(intake)
     altered["records"][0]["product_name"] = "different"
+    with pytest.raises(ValueError, match="canonical public recall intake differs"):
+        alloc.build_allocation(altered)
+    altered = deepcopy(intake)
+    altered["records"][0]["unexpected_field"] = None
     with pytest.raises(ValueError, match="canonical public recall intake differs"):
         alloc.build_allocation(altered)
 
@@ -234,7 +250,75 @@ def test_reproducibility_and_no_overwrite(result, tmp_path, monkeypatch):
         ("French press coffee maker", "excluded_passive_product_accessory"),
         ("electric kettle", None),
         ("rechargeable smart phone battery case", None),
+        (
+            "replacement lower blade guards for electric miter saws",
+            "excluded_passive_product_accessory",
+        ),
+        ("multivitamins tablets", "excluded_non_target_product_domain"),
+        ("tablet computers", None),
+        ("electric miter saws with blade guards", None),
     ],
 )
 def test_product_name_scope_guards_despite_upstream_hints(product, expected):
     assert alloc._scope_reason(_row("23-001", product=product)) == expected
+
+
+@pytest.mark.parametrize(
+    "product,scope,expected",
+    [
+        (" ", ("household_appliance",), "held_provenance_or_scope_review"),
+        ("gas and electric ranges", ("household_appliance",), "held_provenance_or_scope_review"),
+        ("electric and gas ranges", ("household_appliance",), "held_provenance_or_scope_review"),
+        ("gas/electric ranges", ("household_appliance",), "held_provenance_or_scope_review"),
+        ("electric/gas ranges", ("household_appliance",), "held_provenance_or_scope_review"),
+        ("electric ranges", ("household_appliance",), "eligible_source_group_candidate"),
+        (
+            "replacement lower blade guards for electric saws",
+            ("powered_tool",),
+            "excluded_passive_product_accessory",
+        ),
+        ("vitamins (90 tablets)", ("personal_electronics",), "excluded_non_target_product_domain"),
+        ("tablet computers", ("personal_electronics",), "eligible_source_group_candidate"),
+        ("electric kettle", ("unknown_scope_enum",), "no_electric_device_scope_hint"),
+    ],
+)
+def test_final_scope_dispositions(product, scope, expected):
+    cid = "23-001"
+    eligible, _, held, _, _, dispositions = alloc._group_records(
+        [_row(cid, product=product, scope=scope)]
+    )
+    assert dispositions[cid] == expected
+    assert (cid in eligible) == (expected == "eligible_source_group_candidate")
+    assert (cid in held) == (expected == "held_provenance_or_scope_review")
+
+
+def test_reviewed_official_notice_lineage_resolves_revision_and_holds_missing_link():
+    old = _row("15-159", brand="Cree", product="LED T8 replacement lamps")
+    new = _row("16-252", brand="Cree", product="LED lamps", revision=True)
+    eligible, groups, held, edges, _, _ = alloc._group_records([old, new])
+    assert groups["15-159"] == ["15-159", "16-252"]
+    assert set(eligible) == {"15-159"} and not held
+    reviewed = next(e for e in edges if e["evidence"] == "verified_official_notice_lineage")
+    assert reviewed["left"] == "15-159" and reviewed["right"] == "16-252"
+    assert reviewed["source_url"].startswith("https://www.cpsc.gov/Recalls/2016/")
+    assert reviewed["prior_source_url"].startswith("https://www.cpsc.gov/Recalls/2015/")
+    for only in ([old], [new]):
+        eligible, _, held, _, _, _ = alloc._group_records(only)
+        assert not eligible
+        reason = next(iter(held.values()))["reasons"][0]
+        assert reason["reason"] == "verified_related_notice_unavailable_or_excluded"
+
+
+def test_actual_confirmed_cree_notices_cannot_cross_partitions(result):
+    group = next(
+        (members for members in result["hard_source_groups"].values() if "15-159" in members), []
+    )
+    assert {"15-159", "16-252"} <= set(group)
+    selected = [
+        g
+        for g in result["selected_source_groups"]
+        if set(g["source_notice_numbers"]) & {"15-159", "16-252"}
+    ]
+    assert len(selected) <= 1
+    if selected:
+        assert {"15-159", "16-252"} <= set(selected[0]["source_notice_numbers"])

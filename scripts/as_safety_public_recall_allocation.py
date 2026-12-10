@@ -24,13 +24,25 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "evals/structured_nlu/results"
 INPUT = RESULTS / "as-safety-public-recall-intake-development.v1.json"
 OUTPUT = RESULTS / "as-safety-public-recall-allocation.v1.json"
-INPUT_SHA256 = "c128bb688642eb36c3834e21a0fffd6705e652b376b406c1527ba3c0fa986e51"
-INPUT_CANONICAL_SHA256 = "3b7ff9cfd15491c0b3e0df2cd3bd85d5b0e247687408c70bb68baefdfa1ba8c4"
+INPUT_SHA256 = "74b6e9916125aa3ee68a445bfca6272aeb3ecd1d4041a054595f8743d50bf72c"
+INPUT_CANONICAL_SHA256 = "ebeb7216f6dfac2aabfc88a660b7c9b5d55ea37230da01c2687749e4835f5c32"
 DATE_MIN = "2015-01-01"
 DATE_MAX = "2026-12-10"
 SEED = "cpsc-notice-family-allocation-v1-2026-12-11"
 TRAIN_TARGET = 140
 VALIDATION_TARGET = 45
+# Human-checked official relationship missed by the flattened CSV text: the
+# 2016 notice explicitly includes replacement units provided under the earlier
+# recall. This is source lineage, not an inferred product similarity.
+VERIFIED_NOTICE_LINKS = (
+    {
+        "new_notice_number": "16-252",
+        "prior_notice_number": "15-159",
+        "source_url": "https://www.cpsc.gov/Recalls/2016/cree-recalls-led-t8-lamps",
+        "prior_source_url": "https://www.cpsc.gov/Recalls/2015/Cree-Recalls-LED-Lamps",
+        "evidence_summary": "The later official notice includes lamps supplied as replacements under the linked earlier notice.",
+    },
+)
 # Existing pilot campaigns and known brand/product aliases. Brand-level
 # matches are conservatively held, not asserted to be identical notices.
 PRIOR_NOTICE_NUMBERS = frozenset(
@@ -89,7 +101,7 @@ OUT_OF_SCOPE = re.compile(
     r"apparel|clothing|pajamas?|jackets?|footwear|carpets?|rugs?|playsets?|toys?|"
     r"magnetic beads?|magnetic balls?|magnet balls?|magnetic stones?|refrigerator magnets?|"
     r"vaporizers?|roller shades?|roman shades?|sodium hydroxide|potassium hydroxide|chemical solvents?|"
-    r"orally disintegrating|blister packs?|medications?|medicinal|supplements?|"
+    r"orally disintegrating|blister packs?|medications?|medicinal|supplements?|vitamins?|multivitamins?|"
     r"popcorn|oven gloves?|oven liners?|lamp oil|liquid paraffin|wall mounts?|"
     r"christmas trees?|accent tables?|dumbbells?|laser pointers?)\b"
 )
@@ -200,6 +212,8 @@ def _scope_reason(row):
     if re.search(r"\b(?:iphone|phone|smartphone) cases?\b", name) and not re.search(
         r"\b(?:battery|charging|electric|electronic)\b", name
     ):
+        return "excluded_passive_product_accessory"
+    if re.search(r"^(?:replacement )?(?:lower |upper )?blade guards?\b", name):
         return "excluded_passive_product_accessory"
     if "french press" in name or (
         re.search(r"\bkettles?\b", name)
@@ -342,7 +356,9 @@ def _group_records(records):
             reasons[cid].append({"reason": "missing_product_name_for_scope_review"})
         if row.get("title_truncated") or row.get("product_name_truncated"):
             reasons[cid].append({"reason": "truncated_metadata_for_lineage_review"})
-        if re.search(r"\bgas electric\b", _norm(row["product_name"])):
+        if re.search(
+            r"\b(?:gas(?: and)? electric|electric(?: and)? gas)\b", _norm(row["product_name"])
+        ):
             reasons[cid].append({"reason": "dual_combustion_electric_scope_requires_review"})
         if not _brand(row):
             reasons[cid].append({"reason": "missing_issuer_hint_for_lineage_review"})
@@ -388,6 +404,30 @@ def _group_records(records):
                 )
     hard_edges = []
     ambiguous = []
+    verified_previous = defaultdict(set)
+    for link in VERIFIED_NOTICE_LINKS:
+        newer, earlier = link["new_notice_number"], link["prior_notice_number"]
+        verified_previous[newer].add(earlier)
+        present = {newer, earlier} & scoped.keys()
+        if len(present) == 2:
+            hard_edges.append(
+                {
+                    "left": min(newer, earlier),
+                    "right": max(newer, earlier),
+                    "evidence": "verified_official_notice_lineage",
+                    "source_url": link["source_url"],
+                    "prior_source_url": link["prior_source_url"],
+                    "evidence_summary": link["evidence_summary"],
+                }
+            )
+        elif present:
+            cid = next(iter(present))
+            reasons[cid].append(
+                {
+                    "reason": "verified_related_notice_unavailable_or_excluded",
+                    "linked_notice_number": earlier if cid == newer else newer,
+                }
+            )
     # Explicit linked recall number is an actual record-level relationship.
     for cid, row in scoped.items():
         refs = sorted(set(row.get("previous_recall_numbers", [])) - {cid})
@@ -407,7 +447,7 @@ def _group_records(records):
                         "linked_notice_number": previous,
                     }
                 )
-        if row.get("revision_hint") and not refs:
+        if row.get("revision_hint") and not refs and not verified_previous[cid]:
             reasons[cid].append({"reason": "revision_hint_without_explicit_link"})
     # Same explicit warning linkage is supporting campaign family evidence.
     by_warning = defaultdict(list)
@@ -613,6 +653,7 @@ def build_allocation(intake):
         "hard_source_groups": hard_groups,
         "held_source_groups": held_groups,
         "hard_lineage_edges": hard_edges,
+        "verified_official_notice_lineage_records": deepcopy(list(VERIFIED_NOTICE_LINKS)),
         "ambiguous_family_review_edges": ambiguous_edges,
         "eligible_source_group_count": len(group_rows),
         "actual_intake_notice_date_range": [

@@ -94,10 +94,14 @@ def test_metadata_only_record_and_source_hashes(tmp_path):
     assert record["revision_hint"] is True
     assert "household_appliance" in record["scope_hints"]
     assert "thermal_fire" in record["hazard_hints"]
-    assert record["source_record_sha256"] == intake._sha(
-        intake._canonical({field: source[field] for field in intake.SELECTED_RAW_FIELDS})
+    assert (
+        record["source_record_sha256"]
+        == "33c7753e095a10f832a3b4def3f912f0971611c4b7f5520ce792e97e42569b10"
     )
-    assert record["source_parsed_row_sha256"] == intake._sha(intake._canonical(source))
+    assert (
+        record["source_parsed_row_sha256"]
+        == "cf0e3f866c3aabffa0d9b26edbdb53519cf3d2e78ec01bc79396580d174578a9"
+    )
     result = json.dumps(report, ensure_ascii=False)
     assert "PRIVATE" not in result
     assert "Previously recalled." not in result
@@ -161,8 +165,7 @@ def test_missing_metadata_and_safe_bounded_title(tmp_path):
     source = row(
         **{
             "Recall Heading": "Example Recalls Electric Coffee Makers Due to Fire Hazard "
-            + "x" * 500
-            + " https://example.com",
+            + "x" * 500,
             "Name of product": "",
             "Hazard Description": "",
         }
@@ -171,7 +174,20 @@ def test_missing_metadata_and_safe_bounded_title(tmp_path):
     assert record["missing_metadata_fields"] == ["product_name", "hazard_description"]
     assert record["title_truncated"] is True
     assert len(record["title"]) == intake.TITLE_MAX_CHARS
-    assert "https://" not in record["title"]
+
+
+def test_short_metadata_contact_markers_removed_before_truncation(tmp_path):
+    source = row(
+        **{
+            "Recall Heading": "Example Recalls Electric Coffee Makers https://example.invalid contact@example.invalid 555-123-4567",
+            "Name of product": "Coffee Maker www.example.invalid",
+        }
+    )
+    record = intake.parse_csv(write_csv(tmp_path / "short.csv", [source]))["records"][0]
+    assert not record["title_truncated"]
+    assert not record["product_name_truncated"]
+    assert record["title"] == "Example Recalls Electric Coffee Makers"
+    assert record["product_name"] == "Coffee Maker"
 
 
 def test_invalid_header_empty_utf8_size_and_links(tmp_path, monkeypatch):
@@ -206,3 +222,102 @@ def test_bad_bounds_and_malformed_csv_row(tmp_path):
     report = intake.parse_csv(path)
     assert report["dispositions"]["malformed_csv_row"] == 1
     assert report["source_csv_row_count"] == 2
+
+
+def test_description_only_and_incidents_only_have_distinct_hash_contract(tmp_path):
+    baseline = row()
+    first = intake.parse_csv(write_csv(tmp_path / "first.csv", [baseline]))["records"][0]
+    description_change = {**baseline, "Description": "Other model metadata"}
+    second = intake.parse_csv(write_csv(tmp_path / "second.csv", [description_change]))["records"][
+        0
+    ]
+    incident_change = {**baseline, "Incidents": "Unretained incident marker"}
+    third = intake.parse_csv(write_csv(tmp_path / "third.csv", [incident_change]))["records"][0]
+    assert second["source_record_sha256"] != first["source_record_sha256"]
+    assert second["source_parsed_row_sha256"] != first["source_parsed_row_sha256"]
+    assert third["source_record_sha256"] == first["source_record_sha256"]
+    assert third["source_parsed_row_sha256"] != first["source_parsed_row_sha256"]
+    conflicting = intake.parse_csv(
+        write_csv(tmp_path / "conflicted.csv", [baseline, description_change])
+    )
+    assert conflicting["dispositions"]["conflicting_notice_group"] == 2
+
+
+@pytest.mark.parametrize(
+    "heading",
+    [
+        "Example Expands Dishwasher Recall Due to Fire Hazard",
+        "Example Recalls LED Lamps; Includes Replacements in Previous Recall",
+    ],
+)
+def test_revision_hint_covers_intervening_product_or_prior_replacement(tmp_path, heading):
+    record = intake.parse_csv(
+        write_csv(
+            tmp_path / "revision.csv",
+            [
+                row(
+                    **{
+                        "Recall Heading": heading,
+                        "Description": "No explicit recall notice number listed",
+                    }
+                )
+            ],
+        )
+    )["records"][0]
+    assert record["revision_hint"] is True
+    assert record["previous_recall_numbers"] == []
+
+
+@pytest.mark.parametrize(
+    "hazard,expected,unexpected",
+    [
+        ("Natural gas can leak, posing a fire hazard.", {"thermal_fire"}, {"liquid_leak"}),
+        ("Water can leak from the appliance.", {"liquid_leak"}, set()),
+        ("The unit may leak coolant.", {"liquid_leak"}, set()),
+        ("Shock and Fire Hazards", {"electric_shock", "thermal_fire"}, set()),
+        ("Mechanical shock and fire hazards", {"thermal_fire"}, {"electric_shock"}),
+    ],
+)
+def test_coarse_hazard_hints_material_and_shock_context(tmp_path, hazard, expected, unexpected):
+    rec = intake.parse_csv(
+        write_csv(
+            tmp_path / "hazard.csv",
+            [
+                row(
+                    **{
+                        "Recall Heading": "Example Recalls Electric Coffee Makers",
+                        "Hazard Description": hazard,
+                    }
+                )
+            ],
+        )
+    )["records"][0]
+    assert expected <= set(rec["hazard_hints"])
+    assert not unexpected.intersection(rec["hazard_hints"])
+
+
+def test_flattened_table_header_and_oversized_model_token_not_exported(tmp_path):
+    record = intake.parse_csv(
+        write_csv(
+            tmp_path / "model.csv",
+            [
+                row(
+                    **{
+                        "Description": "Models A12 and B23. Product Model NumberMAW12AV1QWT-CQB-8K; models ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789XYZ."
+                    }
+                )
+            ],
+        )
+    )["records"][0]
+    assert record["model_identifiers"] == ["A12", "B23"]
+
+
+def test_malformed_peer_with_parseable_notice_holds_entire_group(tmp_path):
+    p = write_csv(tmp_path / "source.csv", [row()])
+    with p.open("a", encoding="utf-8") as stream:
+        stream.write("25-001,too,few,columns\n")
+    result = intake.parse_csv(p)
+    assert not result["records"]
+    assert result["dispositions"]["malformed_csv_row"] == 1
+    assert result["dispositions"]["conflicting_notice_group"] == 1
+    assert all(r["notice_number"] == "25-001" for r in result["excluded_rows"])

@@ -511,8 +511,7 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire",
-        "liquid_leak"
+        "thermal_fire"
       ],
       "source_row_ordinal": 3648,
       "source_record_sha256": "284f172af826de0e2e35671c0aa9e2613fb8da3397341c54de01e9dcc45ab789",
@@ -537,7 +536,6 @@
       ],
       "hazard_hints": [
         "mechanical_injury",
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 3645,
@@ -703,7 +701,7 @@
       "brand_prefix": "Viking Range Expands Dishwasher",
       "model_identifiers": [],
       "previous_recall_numbers": [],
-      "revision_hint": false,
+      "revision_hint": true,
       "scope_hints": [
         "household_appliance"
       ],
@@ -1024,8 +1022,7 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire",
-        "liquid_leak"
+        "thermal_fire"
       ],
       "source_row_ordinal": 3515,
       "source_record_sha256": "bd3695bd24b5f61be93949f6ee3cb11ac9f1c3734b702499104f1b23a7a84df0",
@@ -1881,7 +1878,8 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire"
+        "thermal_fire",
+        "electric_shock"
       ],
       "source_row_ordinal": 3317,
       "source_record_sha256": "fda58ec0c5d349eeeef90750363652001fb04d6e4e507497a7a18b9004560520",
@@ -2218,7 +2216,7 @@
       "brand_prefix": "Cree",
       "model_identifiers": [],
       "previous_recall_numbers": [],
-      "revision_hint": false,
+      "revision_hint": true,
       "scope_hints": [
         "lighting"
       ],
@@ -2600,7 +2598,8 @@
         "lighting"
       ],
       "hazard_hints": [
-        "thermal_fire"
+        "thermal_fire",
+        "electric_shock"
       ],
       "source_row_ordinal": 3177,
       "source_record_sha256": "4797e2bdaa3ca63bc51681822ba2df8697090008ef9882f68cf1e492ba046d62",
@@ -2799,7 +2798,8 @@
         "lighting"
       ],
       "hazard_hints": [
-        "thermal_fire"
+        "thermal_fire",
+        "electric_shock"
       ],
       "source_row_ordinal": 3136,
       "source_record_sha256": "bdf3e345dfcb73282420d096ee8bc63160791490ca5f17b261f34753681c8a1f",
@@ -2928,8 +2928,7 @@
         "lighting"
       ],
       "hazard_hints": [
-        "thermal_fire",
-        "liquid_leak"
+        "thermal_fire"
       ],
       "source_row_ordinal": 3112,
       "source_record_sha256": "d1de3014bf0d094e1b9599cb70a881845f9bdeea4e5ec1bf5b751d02bec75ac6",
@@ -3051,7 +3050,6 @@
       ],
       "hazard_hints": [
         "thermal_fire",
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 3100,
@@ -3351,7 +3349,8 @@
         "lighting"
       ],
       "hazard_hints": [
-        "thermal_fire"
+        "thermal_fire",
+        "electric_shock"
       ],
       "source_row_ordinal": 3022,
       "source_record_sha256": "18d453d3a3aa658007c57caf9fb244c24af524824a4527ff12163bfdd636c090",
@@ -3525,7 +3524,6 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 2977,
@@ -3577,7 +3575,8 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire"
+        "thermal_fire",
+        "electric_shock"
       ],
       "source_row_ordinal": 2931,
       "source_record_sha256": "bb681c2b5feccf9bd86ed3616d9d13b64fed7d4a045155cfaa2876bc4f3d001f",
@@ -4011,7 +4010,6 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 2823,
@@ -5287,9 +5285,7 @@
       "scope_hints": [
         "personal_electronics"
       ],
-      "hazard_hints": [
-        "liquid_leak"
-      ],
+      "hazard_hints": [],
       "source_row_ordinal": 2522,
       "source_record_sha256": "479b03d6f628f5f23aed1a1c9b6dbfba70fd5404172659b71239b564aca8f14e",
       "source_parsed_row_sha256": "0588665ad3a68c5ab94f3c7c7a13127d2eaea9102a24d183293748a51dd46766"
@@ -5534,8 +5530,7 @@
         "household_appliance"
       ],
       "hazard_hints": [
-        "electric_shock",
-        "liquid_leak"
+        "electric_shock"
       ],
       "source_row_ordinal": 2466,
       "source_record_sha256": "62e601a97ad6ec3ce9834440470f21a34a4b0d6cb8849371e0fe8fc7c370aaea",
@@ -7269,7 +7264,6 @@
         "household_appliance"
       ],
       "hazard_hints": [
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 2011,
@@ -7620,9 +7614,7 @@
       "product_name_truncated": false,
       "missing_metadata_fields": [],
       "brand_prefix": "Hong Kong China Electric Appliance Manufacture Company",
-      "model_identifiers": [
-        "NUMBERDESCRIPTION40651HARBOR"
-      ],
+      "model_identifiers": [],
       "previous_recall_numbers": [],
       "revision_hint": false,
       "scope_hints": [
@@ -7648,9 +7640,7 @@
       "product_name_truncated": false,
       "missing_metadata_fields": [],
       "brand_prefix": "Royal Sovereign",
-      "model_identifiers": [
-        "NUMBERSPAC-3012PAC-3012"
-      ],
+      "model_identifiers": [],
       "previous_recall_numbers": [],
       "revision_hint": false,
       "scope_hints": [
@@ -8389,7 +8379,6 @@
       "hazard_hints": [
         "thermal_fire",
         "mechanical_injury",
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 1669,
@@ -8543,7 +8532,6 @@
         "household_appliance"
       ],
       "hazard_hints": [
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 1636,
@@ -8642,7 +8630,8 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire"
+        "thermal_fire",
+        "electric_shock"
       ],
       "source_row_ordinal": 1622,
       "source_record_sha256": "fe269170b0af620c054e8bbc801526b7fc34edb81ff277a553146c5db1c374b5",
@@ -10281,8 +10270,7 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "electric_shock",
-        "liquid_leak"
+        "electric_shock"
       ],
       "source_row_ordinal": 1230,
       "source_record_sha256": "b663a6cdcc4769d965f8a9e1a4bd3ac7de010dd2f55087f894f4652a36bbd689",
@@ -10392,8 +10380,7 @@
         "household_appliance"
       ],
       "hazard_hints": [
-        "thermal_fire",
-        "liquid_leak"
+        "thermal_fire"
       ],
       "source_row_ordinal": 1205,
       "source_record_sha256": "eca708e76db5248e2fdaa4791962c0bf77c75523723bd84cf48a1d76fd0528de",
@@ -10592,7 +10579,6 @@
         "household_appliance"
       ],
       "hazard_hints": [
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 1171,
@@ -11059,8 +11045,7 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire",
-        "liquid_leak"
+        "thermal_fire"
       ],
       "source_row_ordinal": 1059,
       "source_record_sha256": "e9604c7c3344975e52804529ec82a73eba9942cb1c7c9f41bb38aa4fa314fe1e",
@@ -11317,8 +11302,7 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire",
-        "liquid_leak"
+        "thermal_fire"
       ],
       "source_row_ordinal": 1006,
       "source_record_sha256": "22d60e954854feda3e20fecb421c2d5427c513679d6602166c00d12e918da093",
@@ -11343,7 +11327,6 @@
       ],
       "hazard_hints": [
         "thermal_fire",
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 999,
@@ -12299,15 +12282,7 @@
       "product_name_truncated": false,
       "missing_metadata_fields": [],
       "brand_prefix": "Midea",
-      "model_identifiers": [
-        "NUMBERMAW12AV1QWT-CQB-8K",
-        "NUMBERS1PACU10000RXTS-101A1PACU1",
-        "NUMBERSMAW08AV1QWTGHWQ085WD1MAW0",
-        "NUMBERSMAW08V1QWT-SNS-AC8WU3MAW0",
-        "NUMBERSMAW10U1QWTKSTAW08UAMAW10V",
-        "NUMBERSMAW12V1QWTMWUC08T115MAW12",
-        "NUMBERSMWAUQB-12CRFN8-BCN10DAC08"
-      ],
+      "model_identifiers": [],
       "previous_recall_numbers": [],
       "revision_hint": false,
       "scope_hints": [
@@ -12509,8 +12484,7 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire",
-        "liquid_leak"
+        "thermal_fire"
       ],
       "source_row_ordinal": 747,
       "source_record_sha256": "aff5c14510be4b897e1c85f76225008666d8edf3450b635243cb0b5ae0994265",
@@ -12560,7 +12534,6 @@
         "household_appliance"
       ],
       "hazard_hints": [
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 736,
@@ -13312,7 +13285,6 @@
         "household_appliance"
       ],
       "hazard_hints": [
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 560,
@@ -14321,7 +14293,6 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "liquid_leak",
         "burn"
       ],
       "source_row_ordinal": 302,
@@ -14681,7 +14652,8 @@
         "other_electrical"
       ],
       "hazard_hints": [
-        "thermal_fire"
+        "thermal_fire",
+        "electric_shock"
       ],
       "source_row_ordinal": 217,
       "source_record_sha256": "15ebd6b198724812053f37fefad5d2944b9388a5d57cf6525d1f93616163935d",

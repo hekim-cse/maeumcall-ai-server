@@ -6,29 +6,35 @@ import pytest
 
 from scripts import fetch_as_safety_public_recall_source as fetch
 
+HEADER = (
+    b"Recall Number,Product Safety Warning Number,Date,Product Safety Warning Date,"
+    b"Recall Heading,Name of product,Description,Hazard Description,Consumer Action,"
+    b"Original Product Safety Warning Announcement,Remedy Type,Units,Incidents,Remedy,"
+    b"Sold At Label,Sold At,Importers,Manufacturers,Distributors,Manufactured In,Custom Label,Custom Field\n"
+)
+RAW_CSV = HEADER + b'25-001,,"January 1, 2025",,test,device,,heat,,,,,,,,,,,,,,\n'
+
 
 class Response(BytesIO):
     status = 200
 
-    def __init__(self, raw, url):
+    def __init__(self, raw, url, length=None):
         super().__init__(raw)
         self.url = url
+        self.headers = {} if length is None else {"Content-Length": length}
 
     def geturl(self):
         return self.url
 
 
-def client(raw, url):
+def client(raw, url, length=None):
     opener = Mock()
-    opener.open.return_value = Response(raw, url)
+    opener.open.return_value = Response(raw, url, length)
     return opener
 
 
 def test_csv_fetch_is_unaltered_immutable_and_bounded(tmp_path):
-    raw = (
-        b"Recall Number,Product Safety Warning Number,Date,Recall Heading,Name of product,Hazard Description\n"
-        b'25-001,,"January 1, 2025",test,device,heat\n'
-    )
+    raw = RAW_CSV
     output = tmp_path / "raw.csv"
     opener = client(raw, fetch.CSV_URL)
     actual = fetch.fetch_csv(output, opener=opener)
@@ -91,4 +97,33 @@ def test_redirect_with_changed_query_fails_before_following():
     with pytest.raises(ValueError, match="redirect"):
         fetch.OfficialRedirectOnly().redirect_request(
             original, None, 302, "", {}, fetch.API_URL + "?format=xml"
+        )
+
+
+def test_short_http_body_never_published_and_retry_same_target(tmp_path):
+    output = tmp_path / "retry.csv"
+    with pytest.raises(ValueError, match="Content-Length"):
+        fetch.fetch_csv(output, opener=client(RAW_CSV, fetch.CSV_URL, str(len(RAW_CSV) + 10)))
+    assert not output.exists()
+    fetched = fetch.fetch_csv(output, opener=client(RAW_CSV, fetch.CSV_URL, str(len(RAW_CSV))))
+    assert fetched["bytes"] == len(RAW_CSV) and output.read_bytes() == RAW_CSV
+
+
+def test_download_timeout_can_retry_same_path(tmp_path):
+    target = tmp_path / "retry.csv"
+    failed = Mock()
+    failed.open.side_effect = TimeoutError("timed out")
+    with pytest.raises(TimeoutError):
+        fetch.fetch_csv(target, opener=failed)
+    assert not target.exists()
+    fetch.fetch_csv(target, opener=client(RAW_CSV, fetch.CSV_URL))
+    assert target.read_bytes() == RAW_CSV
+
+
+def test_header_order_change_is_rejected(tmp_path):
+    parts = HEADER.strip().split(b",")
+    parts[:2] = parts[:2][::-1]
+    with pytest.raises(ValueError, match="header"):
+        fetch.fetch_csv(
+            tmp_path / "wrong.csv", opener=client(b",".join(parts) + b"\n", fetch.CSV_URL)
         )
