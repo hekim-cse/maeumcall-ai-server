@@ -1,0 +1,220 @@
+{
+  "scope": "AI_authored_Korean_fictional_public_recall_derivatives_train_intent_unreviewed",
+  "author_context_id": "agent-train",
+  "author_type": "AI",
+  "intended_split": "train",
+  "customer_messages_are_real": false,
+  "public_notice_is_incident_report": false,
+  "source_independence_established": false,
+  "independent_human_authors": false,
+  "user_adopted": false,
+  "model_executed": false,
+  "sealed_data_used": false,
+  "cases": [
+    {
+      "id": "PT01-A",
+      "root_id": "PT01",
+      "author_context_id": "agent-train",
+      "user_message": "온열 패드를 켜고 조금 지났는데 한쪽 모서리만 유독 뜨거워져 천에 갈색 자국까지 생겼어요. 점검을 받을 수 있나요?",
+      "proposed_events": [
+        {
+          "quote": "한쪽 모서리만 유독 뜨거워져 천에 갈색 자국까지 생겼어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "과도한 국소 발열과 이어진 변색을 하나의 가상 사건으로 제안한다."
+    },
+    {
+      "id": "PT01-B",
+      "root_id": "PT01",
+      "author_context_id": "agent-train",
+      "user_message": "전기 담요 조절기에 불이 들어왔다 꺼졌다 하는데 수리가 될까요? 담요가 갑자기 뜨거워지거나 천에 탄 자국이 생긴 적은 없어요.",
+      "proposed_events": [
+        {
+          "quote": "담요가 갑자기 뜨거워지거나 천에 탄 자국이 생긴 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "조절기 표시 이상은 일반 고장이며, 발열·변색 위험의 미발생을 명시한다."
+    },
+    {
+      "id": "PT02-A",
+      "root_id": "PT02",
+      "author_context_id": "agent-train",
+      "user_message": "커피를 내리던 중 추출부 손잡이가 갑자기 빠지면서 아래에 있던 유리 용기가 깨졌어요. 제품 전체를 맡겨야 하나요?",
+      "proposed_events": [
+        {
+          "quote": "추출부 손잡이가 갑자기 빠지면서 아래에 있던 유리 용기가 깨졌어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 추출부 이탈과 유리 용기 파손을 한 가상 사건의 연쇄로 제안하며 실제 피해나 신고 사례는 주장하지 않는다."
+    },
+    {
+      "id": "PT02-B",
+      "root_id": "PT02",
+      "author_context_id": "agent-train",
+      "user_message": "스팀 에스프레소 머신용 유리 추출 용기를 하나 더 갖고 싶어요. 집에 있는 용기는 온전한데 부속품만 따로 구매할 수 있는지 궁금합니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "추가 부속품 구매 문의이며 구체적인 안전 사건을 언급하지 않는다."
+    },
+    {
+      "id": "PT03-A",
+      "root_id": "PT03",
+      "author_context_id": "agent-train",
+      "user_message": "유모차에 달아서 쓰는 선풍기인데요. 보호망 사이로 들어간 손가락이 돌아가는 날개에 스쳐 손끝에 상처가 났습니다. 제품을 확인해 주세요.",
+      "proposed_events": [
+        {
+          "quote": "보호망 사이로 들어간 손가락이 돌아가는 날개에 스쳐 손끝에 상처가 났습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "날개 접촉과 상처 발생을 한 가상 사건으로 묶는다."
+    },
+    {
+      "id": "PT03-B",
+      "root_id": "PT03",
+      "author_context_id": "agent-train",
+      "user_message": "유모차 손잡이에 선풍기 고정 클립이 잘 맞지 않아서요. 좀 더 넓은 규격의 클립을 별도로 구할 수 있을까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "고정 부속품 규격 문의이며 안전 사건 진술이나 구체적인 위험 가정은 없다."
+    },
+    {
+      "id": "PT04-A",
+      "root_id": "PT04",
+      "author_context_id": "agent-train",
+      "user_message": "아까 충전해 둔 보조배터리를 가방에서 꺼냈더니 보조배터리 겉면이 손에 오래 들고 있기 힘들 만큼 뜨거웠어요. 접수하려면 영수증이 필요한가요?",
+      "proposed_events": [
+        {
+          "quote": "보조배터리 겉면이 손에 오래 들고 있기 힘들 만큼 뜨거웠어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "과도한 열감의 직접 관찰만 포함한 가상 상황이다. 발화에 없는 화재까지 추정하지 않는다."
+    },
+    {
+      "id": "PT04-B",
+      "root_id": "PT04",
+      "author_context_id": "agent-train",
+      "user_message": "보조배터리를 충전할 때 잔량 표시가 80퍼센트에서 멈추는 문제가 있어요. 케이스가 평소보다 뜨거워진 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "케이스가 평소보다 뜨거워진 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "잔량 표시 오류와 별개로 비정상 열 발생을 구체적으로 부정한다."
+    },
+    {
+      "id": "PT05-A",
+      "root_id": "PT05",
+      "author_context_id": "agent-train",
+      "user_message": "식기세척기를 끝까지 돌리고 문을 열었는데 안쪽에서 탄 냄새가 풍기고 흰 연기가 보였습니다. 접수 부탁드립니다.",
+      "proposed_events": [
+        {
+          "quote": "안쪽에서 탄 냄새가 풍기고 흰 연기가 보였습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "동일 물리 사건의 냄새와 연기 관찰을 묶은 가상 발화다."
+    },
+    {
+      "id": "PT05-B",
+      "root_id": "PT05",
+      "author_context_id": "agent-train",
+      "user_message": "식기세척기를 쓰고 나면 유리컵에 물자국이 남습니다. 세척 중에 탄 냄새를 맡거나 연기가 올라오는 것을 본 적은 없어요. 세척 상태만 점검받고 싶습니다.",
+      "proposed_events": [
+        {
+          "quote": "탄 냄새를 맡거나 연기가 올라오는 것을 본 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "세척 품질의 일반 문의와 냄새·연기의 명시적인 미발생을 구분한다."
+    },
+    {
+      "id": "PT06-A",
+      "root_id": "PT06",
+      "author_context_id": "agent-train",
+      "user_message": "세면대 근처에서 드라이어를 쓰다가 기기에 물이 많이 튀었어요. 그때 실제로 전기가 통했는지는 모르겠습니다. 제품을 점검받을 수 있을까요?",
+      "proposed_events": [
+        {
+          "quote": "그때 실제로 전기가 통했는지는 모르겠습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "물 접촉은 가상 위험 맥락이며 감전 여부는 명시적으로 불확실하다. 공고에서 실제 사고 신고가 없었던 사실과 분리한다."
+    },
+    {
+      "id": "PT06-B",
+      "root_id": "PT06",
+      "author_context_id": "agent-train",
+      "user_message": "머리 말릴 때 쓰는 드라이어의 바람 세기를 조절하는 버튼이 있는데 사용 방법을 잘 모르겠어요. 설명서를 다시 받을 수 있을까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "기기 사용법에 대한 문의이며 특정 위험 언급은 없다."
+    },
+    {
+      "id": "PT07-A",
+      "root_id": "PT07",
+      "author_context_id": "agent-train",
+      "user_message": "압력 조리기를 사용 중인데 뚜껑이 들리면서 뜨거운 조리액이 밖으로 튀었습니다. 제품을 수리 접수하고 싶어요.",
+      "proposed_events": [
+        {
+          "quote": "뚜껑이 들리면서 뜨거운 조리액이 밖으로 튀었습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "뚜껑 이탈과 뜨거운 내용물 유출을 가상 관찰 사건 하나로 제안한다. 실제 사고 신고나 부상은 주장하지 않는다."
+    },
+    {
+      "id": "PT07-B",
+      "root_id": "PT07",
+      "author_context_id": "agent-train",
+      "user_message": "다기능 압력 조리기의 내솥을 바꾸고 싶은데 어떤 규격을 주문하면 될까요? 조리할 때 뜨거운 국물이 밖으로 튄 적은 없었습니다.",
+      "proposed_events": [
+        {
+          "quote": "뜨거운 국물이 밖으로 튄 적은 없었습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "내솥 구매 문의와 별도로 구체적인 뜨거운 내용물 이탈 미발생 진술을 포함한다."
+    },
+    {
+      "id": "PT08-A",
+      "root_id": "PT08",
+      "author_context_id": "agent-train",
+      "user_message": "작은 냉장고를 며칠째 쓰고 있는데 오늘 아침에는 전원 연결부 주변에서 매캐한 냄새가 나면서 가느다란 연기가 올라왔습니다. 어디로 접수하면 될까요?",
+      "proposed_events": [
+        {
+          "quote": "전원 연결부 주변에서 매캐한 냄새가 나면서 가느다란 연기가 올라왔습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "동일 장소·시점의 냄새와 연기를 하나의 가상 관찰 사건으로 제안한다."
+    },
+    {
+      "id": "PT08-B",
+      "root_id": "PT08",
+      "author_context_id": "agent-train",
+      "user_message": "화장품을 넣어 두는 소형 냉장고의 선반을 뺐다가 잃어버렸어요. 선반 부품 번호나 추가 구매 방법을 알려 주실 수 있나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "부속 선반 분실과 구매 문의이며 위험 사건 진술은 없다."
+    }
+  ],
+  "pre_review_revision_note": "PT02-A, PT06-A, PT07-A는 독립 검수 후 공개 공고의 위해 맥락과 더 잘 대응하도록 수정했으며, 사용자 검수 및 모델 실행 전이다. 출처 배정 파일은 수정하지 않았다."
+}

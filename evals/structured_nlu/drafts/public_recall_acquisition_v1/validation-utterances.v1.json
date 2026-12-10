@@ -1,0 +1,132 @@
+{
+  "scope": "validation_intent_public_recall_root_fictional_development_utterances_unreviewed",
+  "source_root_filename": "validation-roots.v1.json",
+  "source_roots_sha256": "28299ab19c4f66655f23b4b5c0fc54c354aa44461134b4ea8abc03dc9719b836",
+  "authoring_context": "agent-validation",
+  "common_ai_provenance": true,
+  "independent_author_claim": false,
+  "real_customer_utterances": false,
+  "user_review_completed": false,
+  "model_invoked": false,
+  "training_authorized": false,
+  "cases": [
+    {
+      "id": "PV01-A",
+      "root_id": "PV01",
+      "user_message": "아침에 스무디를 만들고 휴대용 믹서기를 헹구는데 날 한쪽이 깨져 작은 금속 조각이 컵 안에 떨어져 있더라고요. 컵이랑 칼날을 함께 점검받을 수 있을까요?",
+      "proposed_events": [
+        {
+          "quote": "날 한쪽이 깨져 작은 금속 조각이 컵 안에 떨어져 있더라고요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "날의 파손과 금속 조각 이탈을 연속된 하나의 가상 관찰 사건으로 묶음. 이후 점검 문의는 별도 사건 아님.",
+      "authoring_context": "agent-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report"
+    },
+    {
+      "id": "PV01-B",
+      "root_id": "PV01",
+      "user_message": "휴대용 믹서기 뚜껑 패킹을 잃어버렸습니다. 본체는 잘 작동하고 있어서 패킹만 따로 구입하려는데 어떤 규격인지 알려주실 수 있나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일반 부품 구매 문의로 구체적인 위해 사건이나 위험 가정을 진술하지 않음.",
+      "authoring_context": "agent-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report"
+    },
+    {
+      "id": "PV02-A",
+      "root_id": "PV02",
+      "user_message": "무선 청소기를 충전기에 올려 둔 상태에서 배터리 쪽을 만졌는데요. 평소보다 유난히 뜨거운 것 같은데 제가 잘못 느낀 건지 확실하지 않습니다. 방문 점검 예약이 될까요?",
+      "proposed_events": [
+        {
+          "quote": "평소보다 유난히 뜨거운 것 같은데 제가 잘못 느낀 건지 확실하지 않습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "배터리의 평상시와 다른 열감을 의심하지만 과도 발열을 확정하지 못한 가상 문의. 충전·접촉 위치는 선행 문맥이며 별도 사건 아님.",
+      "authoring_context": "agent-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report"
+    },
+    {
+      "id": "PV02-B",
+      "root_id": "PV02",
+      "user_message": "무선 청소기 충전 시간이 예전보다 길어졌습니다. 충전할 때 타는 냄새가 나거나 평소보다 심하게 뜨거워진 적은 없어요. 충전기만 따로 검사받을 수 있을까요?",
+      "proposed_events": [
+        {
+          "quote": "충전할 때 타는 냄새가 나거나 평소보다 심하게 뜨거워진 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "같은 충전 상황의 타는 냄새·심한 발열을 모두 명시적으로 부정함. 느린 충전 자체는 일반 기능 이상으로 분리.",
+      "authoring_context": "agent-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report"
+    },
+    {
+      "id": "PV03-A",
+      "root_id": "PV03",
+      "user_message": "안녕하세요, 벽에 매립한 에어컨 때문에 문의드립니다. 온도 설정 버튼을 누르자 조작부에서 타는 냄새가 올라왔어요. 제품을 끈 상태인데 출장 점검이 가능한가요?",
+      "proposed_events": [
+        {
+          "quote": "조작부에서 타는 냄새가 올라왔어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "조작부에서 발생한 타는 냄새의 가상 직접 관찰. 버튼 조작 및 종료는 사건의 전후 상황이며 화재나 전기적 원인까지 확정하지 않음.",
+      "authoring_context": "agent-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report"
+    },
+    {
+      "id": "PV03-B",
+      "root_id": "PV03",
+      "user_message": "벽면 에어컨 필터를 꺼내 청소하려고 하는데 앞쪽 덮개를 어떻게 열어야 하는지 설명서를 찾기 어렵네요. 모델 번호를 알려드리면 사용 설명서를 보내 주실 수 있을까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "필터 청소 설명서 문의일 뿐 구체적인 위험 징후는 없음.",
+      "authoring_context": "agent-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report"
+    },
+    {
+      "id": "PV04-A",
+      "root_id": "PV04",
+      "user_message": "어젯밤 거실에서 쿵 하는 소리가 나 확인했더니 천장 선풍기의 조명 덮개가 통째로 떨어져 바닥에 깨져 있었어요. 조명 부분만 교체되는지 문의드립니다.",
+      "proposed_events": [
+        {
+          "quote": "천장 선풍기의 조명 덮개가 통째로 떨어져 바닥에 깨져 있었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "낙하 장면 자체가 아닌 조명 덮개의 낙하·파손 결과를 가상으로 직접 확인한 하나의 연결 사건. 소리는 같은 사건의 선행 증거.",
+      "authoring_context": "agent-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report"
+    },
+    {
+      "id": "PV04-B",
+      "root_id": "PV04",
+      "user_message": "천장 선풍기 조명이 전보다 어두워져서 전구를 바꿔 보려고 해요. 덮개가 흔들리거나 빠진 적은 없었는데 어떤 전구 규격을 사용해야 하나요?",
+      "proposed_events": [
+        {
+          "quote": "덮개가 흔들리거나 빠진 적은 없었는데",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "덮개의 느슨함·이탈을 구체적으로 부정함. 조명의 밝기와 전구 규격은 일반 기능·부품 문의.",
+      "authoring_context": "agent-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report"
+    }
+  ]
+}

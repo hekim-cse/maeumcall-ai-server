@@ -29,3 +29,8 @@ evals/structured_nlu/results/as-safety-event-lattice-v2-development-*.v1.json te
 # Byte-pinned v2 supplemental candidate review and label audit.
 docs/portfolio/nlu_safety_span_lattice_v2_candidate_review.md text eol=lf
 evals/structured_nlu/results/as-safety-event-lattice-v2-label-audit-development.v1.json text eol=lf
+
+# Byte-pinned external public recall pilot source facts and user review.
+evals/structured_nlu/drafts/public_recall_acquisition_v1/*.json text eol=lf
+docs/portfolio/nlu_safety_span_public_recall_pilot_review.md text eol=lf
+evals/structured_nlu/results/as-safety-public-recall-pilot-candidate-audit-development.v1.json text eol=lf
