@@ -1,0 +1,3080 @@
+{
+  "scope": "unreviewed_bulk_public_notice_fictional_authoring_preassignment",
+  "source_audit_sha256": "92ae203965064ec99c3b8f03099bbb56bb291fa1e4534b660a19254fc30cc473",
+  "lineage_audit_sha256": "ebb0e8fe01aa5f6b623e62a5e7c5f6c954d11eaa3c4e24ac3d78f000ce1ebc89",
+  "held_group_ids": [
+    "CPSC-GROUP-15-111",
+    "CPSC-GROUP-15-112",
+    "CPSC-GROUP-15-153",
+    "CPSC-GROUP-15-249",
+    "CPSC-GROUP-16-182",
+    "CPSC-GROUP-16-202",
+    "CPSC-GROUP-16-711",
+    "CPSC-GROUP-18-077",
+    "CPSC-GROUP-18-096",
+    "CPSC-GROUP-18-140",
+    "CPSC-GROUP-18-204",
+    "CPSC-GROUP-18-217",
+    "CPSC-GROUP-18-703",
+    "CPSC-GROUP-19-124",
+    "CPSC-GROUP-19-162",
+    "CPSC-GROUP-20-109",
+    "CPSC-GROUP-20-112",
+    "CPSC-GROUP-20-720",
+    "CPSC-GROUP-20-761",
+    "CPSC-GROUP-21-085",
+    "CPSC-GROUP-21-167",
+    "CPSC-GROUP-22-009",
+    "CPSC-GROUP-22-024",
+    "CPSC-GROUP-23-249",
+    "CPSC-GROUP-23-721",
+    "CPSC-GROUP-23-770",
+    "CPSC-GROUP-23-791",
+    "CPSC-GROUP-24-137",
+    "CPSC-GROUP-24-222",
+    "CPSC-GROUP-24-271",
+    "CPSC-GROUP-25-058",
+    "CPSC-GROUP-25-320",
+    "CPSC-GROUP-25-323",
+    "CPSC-GROUP-25-355",
+    "CPSC-GROUP-25-396",
+    "CPSC-GROUP-25-452",
+    "CPSC-GROUP-26-089",
+    "CPSC-GROUP-26-278",
+    "CPSC-GROUP-26-420",
+    "CPSC-GROUP-26-421",
+    "CPSC-GROUP-26-422",
+    "CPSC-GROUP-26-465",
+    "CPSC-GROUP-26-711",
+    "CPSC-GROUP-27-109"
+  ],
+  "roots": [
+    {
+      "root_id": "BRT001",
+      "source_campaign_group_id": "CPSC-GROUP-15-070",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "15-070"
+      ],
+      "representative_notice_number": "15-070",
+      "notice_date": "2015-02-12",
+      "product_name": "ZETA by Jackco Pocket Jump Starter - Deluxe Set",
+      "title": "Jackco Transnational Recalls ZETA Battery Pack Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3752,
+      "source_record_sha256": "f1782f5294b644fbad82d4abc5bf5290dd21ced63bc8c6a2e1c4c1dd36acbb73",
+      "source_parsed_row_sha256": "8a5a9722ed459ffc976f06a74554bd8a9bc2399f0e4985ce9c7bb36239966083",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT002",
+      "source_campaign_group_id": "CPSC-GROUP-15-123",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "15-123"
+      ],
+      "representative_notice_number": "15-123",
+      "notice_date": "2015-04-28",
+      "product_name": "Portable jumpstart power supplies",
+      "title": "Whistler Recalls Jump&Go Portable Jumpstart and Power Supply Units Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3699,
+      "source_record_sha256": "d80181ccbe5a9dfeecdb199cf2c2d68d736461ee78f6b1867da73973c3ae0bd6",
+      "source_parsed_row_sha256": "0d265087ac065db27ec917bcfb2fbc3eb400e74a2981575628b23fde0345b7f6",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT003",
+      "source_campaign_group_id": "CPSC-GROUP-15-156",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "15-156"
+      ],
+      "representative_notice_number": "15-156",
+      "notice_date": "2015-06-03",
+      "product_name": "Beats Pill XL speaker",
+      "title": "Apple Recalls Beats Pill XL Portable Wireless Speakers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3668,
+      "source_record_sha256": "6340da3e0a39695a271f1d6df04730c6349b0436874b34db80f36bc37b3b684f",
+      "source_parsed_row_sha256": "a41a131d0172fa3150fd520efcc0a9ec236c136f4116590461912e77227f200b",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT004",
+      "source_campaign_group_id": "CPSC-GROUP-15-204",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "15-204"
+      ],
+      "representative_notice_number": "15-204",
+      "notice_date": "2015-07-31",
+      "product_name": "NVIDIA SHIELD tablet computers",
+      "title": "NVIDIA Recalls Tablet Computers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3615,
+      "source_record_sha256": "ebd1b463b24dbbcfd8aae690126c9a8404738f0d5bf427f90abec94b3c66aa0a",
+      "source_parsed_row_sha256": "e2365cf2af5d977d950c4ea5f6f38d766a2ca6cbcc8ec53435a4e8226340f847",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT005",
+      "source_campaign_group_id": "CPSC-GROUP-15-217",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "15-217"
+      ],
+      "representative_notice_number": "15-217",
+      "notice_date": "2015-08-18",
+      "product_name": "PATRULL Nightlight",
+      "title": "IKEA Recalls Children's Nightlight Due to Electrical Shock Hazard",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 3601,
+      "source_record_sha256": "f385fa81532040477b2a0f9ffbdf7f5f6d5105ecc44fd7ccf956e3dd04194a4a",
+      "source_parsed_row_sha256": "9667b70d2e746af152260ebdf1eed51bfce778b76b33d89142808831a108688e",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT006",
+      "source_campaign_group_id": "CPSC-GROUP-15-228",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "15-228"
+      ],
+      "representative_notice_number": "15-228",
+      "notice_date": "2015-09-01",
+      "product_name": "USB Cord & Wall Chargers for iPhone 5/5S",
+      "title": "MiWorld Accessories Recalls Plug-in Wall Chargers for iPhones Due to Fire Hazard; Sold Exclusively at Charlotte Russe Stores",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3586,
+      "source_record_sha256": "3d5af43cb24e3418ab33de4108ff3208f5a1f64bec2b29e7871ed31955f908ee",
+      "source_parsed_row_sha256": "9c3ef4d1d29132002371f02b08f9a500381ba4e3f6d199977ee5793930afb5cb",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT007",
+      "source_campaign_group_id": "CPSC-GROUP-15-751",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "15-751"
+      ],
+      "representative_notice_number": "15-751",
+      "notice_date": "2015-09-08",
+      "product_name": "Water dispensers",
+      "title": "Nestlé Waters North America Recalls Water Dispensers Due to Fire Hazard (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3578,
+      "source_record_sha256": "2151f93cc28d4998e66040d92d02a253ebf3f44d2cf858e4d71ec70e544db187",
+      "source_parsed_row_sha256": "526b3a84fd129a0e9b82c3936385e85eb3ba3b0f1c1eb37e91d5fb6e9c5c874f",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT008",
+      "source_campaign_group_id": "CPSC-GROUP-16-008",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-008"
+      ],
+      "representative_notice_number": "16-008",
+      "notice_date": "2015-10-15",
+      "product_name": "E-flite Ultra Micro-4 AC/DC Battery Chargers",
+      "title": "Horizon Hobby Recalls E-flite Chargers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3541,
+      "source_record_sha256": "6833def992c4a76126abbdcbcffff9bf1cfa3d3c5a86444b14dc4a58f18135ea",
+      "source_parsed_row_sha256": "199bb354c5469d2c56e0c267138c5a0e698d9444e7fa2a032ed1635a324be2cc",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT009",
+      "source_campaign_group_id": "CPSC-GROUP-16-025",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-025"
+      ],
+      "representative_notice_number": "16-025",
+      "notice_date": "2015-11-03",
+      "product_name": "GE Zoneline® Air Conditioners and Heating Units",
+      "title": "GE Recalls Air Conditioning and Heating Units Due to Risk of Fire",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3522,
+      "source_record_sha256": "09d0eb496190233234a84558bee8d382db094dc26c8132c7a5b7806d922192d0",
+      "source_parsed_row_sha256": "12dbfbd09c3897f4c53688460d5031c3be318067e4e909b898650aa02e7b3e19",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT010",
+      "source_campaign_group_id": "CPSC-GROUP-16-030",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-030"
+      ],
+      "representative_notice_number": "16-030",
+      "notice_date": "2015-11-10",
+      "product_name": "Sonmi pendant lamp light fixtures",
+      "title": "FontanaArte Recalls Sonmi Light Fixtures Due to Risk of Injury",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3517,
+      "source_record_sha256": "2faf3e907bb12fb24ab5bffc6f657cb4a673060aeb08033e1199ace055aebe5c",
+      "source_parsed_row_sha256": "ca8eb4f1cd694cf5363a47ee7b93fe58240385ee46bec96a43251c2ff05002be",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT011",
+      "source_campaign_group_id": "CPSC-GROUP-16-054",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-054"
+      ],
+      "representative_notice_number": "16-054",
+      "notice_date": "2015-12-08",
+      "product_name": "Technical Consumer Products (TCP) and Great Value LED lamps",
+      "title": "Technical Consumer Products Recalls LED Lamps Due to Electrical Shock Hazard",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 3492,
+      "source_record_sha256": "56db38315e4748ea7405909ed1f24bd250f3220567a93f171f63a616fcde094a",
+      "source_parsed_row_sha256": "88a7232ebd9a125f49c2c8a4459cd1459416a703749135dd4ffcf4be6944df17",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT012",
+      "source_campaign_group_id": "CPSC-GROUP-16-064",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-064"
+      ],
+      "representative_notice_number": "16-064",
+      "notice_date": "2015-12-17",
+      "product_name": "Casablanca ceiling fans",
+      "title": "Casablanca Recalls Ceiling Fans Due to Injury Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3479,
+      "source_record_sha256": "c1b3a5e016e370cf9766edeeb121809007305aff185737e75a0d9fc2e0e732a5",
+      "source_parsed_row_sha256": "b1a1f7aa4c6918c5b146b48f0343f75d8df84209d61a246c56cb561683d9155a",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT013",
+      "source_campaign_group_id": "CPSC-GROUP-16-106",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-106"
+      ],
+      "representative_notice_number": "16-106",
+      "notice_date": "2016-02-18",
+      "product_name": "AC adapter kits and plug adapters",
+      "title": "Apple Recalls Travel Adapter Kits and Plugs Due to Risk of Electric Shock",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3424,
+      "source_record_sha256": "4c75b92694cae26b836c01a50e51df5b843505446d47ad1b58b6ba43a243eed8",
+      "source_parsed_row_sha256": "0f768af25941b533b2a05dd6c5a534b8c5c38acba393d445b09aa1795ff6ccc3",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT014",
+      "source_campaign_group_id": "CPSC-GROUP-16-113",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-113"
+      ],
+      "representative_notice_number": "16-113",
+      "notice_date": "2016-03-03",
+      "product_name": "Pelican flashlights and replacement battery packs",
+      "title": "Pelican Products Recalls Flashlights and Replacement Battery Packs Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3413,
+      "source_record_sha256": "fb6a34052f51a6dd168556ba25088d76d88f49256c2b26dff0f3f023c4957e21",
+      "source_parsed_row_sha256": "23b2a1bb4c042d5841b7871e5a56a48676088613d45536c7e1d6b1fe8489c78e",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT015",
+      "source_campaign_group_id": "CPSC-GROUP-16-120",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-120"
+      ],
+      "representative_notice_number": "16-120",
+      "notice_date": "2016-03-16",
+      "product_name": "High-intensity LED lamps",
+      "title": "GE Lighting Recalls High-Intensity LED Replacement Lamps Due to Impact Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3403,
+      "source_record_sha256": "b9626ff4e814a5c2b79a818cdb42ed57bb26eeac59c07f6f600e0b9679aa9d91",
+      "source_parsed_row_sha256": "2e6f463e79f5d2c6819916cc88f873ea02cb5334b3808bd801f6dff8fd3e6c24",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT016",
+      "source_campaign_group_id": "CPSC-GROUP-16-123",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-123"
+      ],
+      "representative_notice_number": "16-123",
+      "notice_date": "2016-03-18",
+      "product_name": "Gothem floor and table lamps",
+      "title": "IKEA Recalls Floor and Table Lamps due to Shock Hazard",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 3402,
+      "source_record_sha256": "78f271923fdf79b622edcf4a22a7aa1251c7311dea64b8026efd708eab747030",
+      "source_parsed_row_sha256": "f4f71db6e3a26ee631156ef48aca4eb50a77144a9dba7bd5827e4e3fc8300e52",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT017",
+      "source_campaign_group_id": "CPSC-GROUP-16-140",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-140"
+      ],
+      "representative_notice_number": "16-140",
+      "notice_date": "2016-04-12",
+      "product_name": "Lithium-ion batteries",
+      "title": "Coleman Recalls Flashlights Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3382,
+      "source_record_sha256": "32f601a5a080d5319d1e38fd257a310597ba0e823e8b7c0509223d66619fde6a",
+      "source_parsed_row_sha256": "4c8ae1f91f1e93cfeb7388ce664cc6696b6b07565283301f7f8d29a18b5909b7",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT018",
+      "source_campaign_group_id": "CPSC-GROUP-16-197",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-197"
+      ],
+      "representative_notice_number": "16-197",
+      "notice_date": "2016-06-15",
+      "product_name": "Battery packs used in laptop computers",
+      "title": "Sony Recalls VAIO Laptop Computer Battery Packs Due to Burn and Fire Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 3312,
+      "source_record_sha256": "d00e3f9c74573ff6759d195005be9ec509102e89c59adabe545e59ed9de257ef",
+      "source_parsed_row_sha256": "f4909aab0fdd113c1966cf843b824bf25ab896da4ced60ac5daba7cee2339b58",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT019",
+      "source_campaign_group_id": "CPSC-GROUP-16-231",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-231"
+      ],
+      "representative_notice_number": "16-231",
+      "notice_date": "2016-07-21",
+      "product_name": "Video baby monitor’s batteries",
+      "title": "Lorex Recalls Video Baby Monitors Due to Burn Hazard",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 3275,
+      "source_record_sha256": "b13a8f4067a79997d3d39fbf495b9f4bd4cba4f85d7e52b7d9df65be7210dcaf",
+      "source_parsed_row_sha256": "647dc77200f9c2408648d8633dabda126b14c79f5071b818a7d23cc039acbc31",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT020",
+      "source_campaign_group_id": "CPSC-GROUP-16-254",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-254"
+      ],
+      "representative_notice_number": "16-254",
+      "notice_date": "2016-08-31",
+      "product_name": "Octa Crystal Pendant light fixtures",
+      "title": "Swarovski Recalls Pendant Light Fixtures Due to Impact Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3239,
+      "source_record_sha256": "818fcb3d2085b3e07dc8ad9abbd4452a28a8056ad2d3f291dbd55234a566e669",
+      "source_parsed_row_sha256": "e0c2a7267ff810f33399e988e7fe86805c70cd063b77cdbacec605f83f10c119",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT021",
+      "source_campaign_group_id": "CPSC-GROUP-16-265",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-265"
+      ],
+      "representative_notice_number": "16-265",
+      "notice_date": "2016-09-15",
+      "product_name": "GE Profile™ top-loading clothes washers",
+      "title": "GE Appliances Recalls Top-Loading Clothes Washers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3229,
+      "source_record_sha256": "feac50b304f9a70d5a455f75c04b5395545515277ad2b81ed77fa1822e71a5ba",
+      "source_parsed_row_sha256": "d88209828bf82e453b51caa111915134894ef5773a7dda3ae46cc4ba33a29807",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT022",
+      "source_campaign_group_id": "CPSC-GROUP-16-267",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-267"
+      ],
+      "representative_notice_number": "16-267",
+      "notice_date": "2016-09-20",
+      "product_name": "Rechargeable battery packs",
+      "title": "Denon Recalls Rechargeable Battery Packs Due to Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 3226,
+      "source_record_sha256": "7d69934ba583df8223a5bea416980bdbeac1d4713d1cf9862a6da93a217d41cb",
+      "source_parsed_row_sha256": "f89d06137b0ccdb490ccbc1c147956c8ec6ab7900f2d79ba8570122f7966bdee",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT023",
+      "source_campaign_group_id": "CPSC-GROUP-16-715",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-715"
+      ],
+      "representative_notice_number": "16-715",
+      "notice_date": "2015-12-15",
+      "product_name": "JHBL LED Fixtures",
+      "title": "Lithonia Lighting Recalls Light Fixtures Due to Risk of Injury (Recall Alert)",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3482,
+      "source_record_sha256": "34dc22c623741aa21a29b5a97e6991b57c6a14d9185f2eb789da1f640512ca45",
+      "source_parsed_row_sha256": "eda39bcbade0cc0737057e55b8087af88559f6be6835d60e3292430e1b4dd1ca",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT024",
+      "source_campaign_group_id": "CPSC-GROUP-16-724",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "16-724"
+      ],
+      "representative_notice_number": "16-724",
+      "notice_date": "2016-01-27",
+      "product_name": "Helen GX23 LED lamps",
+      "title": "Lunera Recalls LED Lamps Due to Fire, Burn and Electric Shock Hazards (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "electric_shock",
+        "burn"
+      ],
+      "source_row_ordinal": 3450,
+      "source_record_sha256": "d5f339cece17b458a1df6db15cb6de271e0d826770a8574b991e7de4b6e3c22a",
+      "source_parsed_row_sha256": "94ff8bbd87d5889d76e51e0e080586b9135e28dfa02793e4211ca4cb9a11551d",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT025",
+      "source_campaign_group_id": "CPSC-GROUP-17-080",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "17-080"
+      ],
+      "representative_notice_number": "17-080",
+      "notice_date": "2017-02-01",
+      "product_name": "Power adapter casing",
+      "title": "Barnes & Noble Recalls Power Adapters Sold with NOOK Tablet 7 Due to Shock Hazard",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3113,
+      "source_record_sha256": "19e19940e72bf7b2131bc4e31cff3c598ef9c18c983a3c0042936befc743e062",
+      "source_parsed_row_sha256": "b0a866e69b56b9ef1aec606d89e345bcf2f0d334eb5e0cec8dd68ecd62eef818",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT026",
+      "source_campaign_group_id": "CPSC-GROUP-17-081",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "17-081"
+      ],
+      "representative_notice_number": "17-081",
+      "notice_date": "2017-02-02",
+      "product_name": "Nightlights",
+      "title": "Walt Disney Parks and Resorts Recalls Mickey Mouse Nightlights Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3112,
+      "source_record_sha256": "d1de3014bf0d094e1b9599cb70a881845f9bdeea4e5ec1bf5b751d02bec75ac6",
+      "source_parsed_row_sha256": "1129fb1caf0c90f3627e074c700d4edb3c625ec704dc1726914cd1d6d36e5bc9",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT027",
+      "source_campaign_group_id": "CPSC-GROUP-17-163",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "17-163"
+      ],
+      "representative_notice_number": "17-163",
+      "notice_date": "2017-05-23",
+      "product_name": "Lumiere Salt Rock lamps",
+      "title": "Sportex Recalls Salt Rock Lamps Due to Shock and Fire Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "electric_shock"
+      ],
+      "source_row_ordinal": 3022,
+      "source_record_sha256": "18d453d3a3aa658007c57caf9fb244c24af524824a4527ff12163bfdd636c090",
+      "source_parsed_row_sha256": "d07c9bfd2eca95eb3f8c6ea8ee1a8c697352d921b5e67ca88dec0987dcee3145",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT028",
+      "source_campaign_group_id": "CPSC-GROUP-18-062",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-062"
+      ],
+      "representative_notice_number": "18-062",
+      "notice_date": "2017-12-14",
+      "product_name": "Hunter Contempo ceiling fans",
+      "title": "Hunter Fan Recalls Ceiling Fans Due to Impact Injury Hazard; New Instructions Provided",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2877,
+      "source_record_sha256": "e43eaa1aad9be3adfc31b3905496a160b31026baa6ac703c1896957e28c2fd9d",
+      "source_parsed_row_sha256": "3a7645857cc79db67be9652e71f5d57f5c9489f75d433760366fcf19c92bbd1c",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT029",
+      "source_campaign_group_id": "CPSC-GROUP-18-064",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-064"
+      ],
+      "representative_notice_number": "18-064",
+      "notice_date": "2017-12-19",
+      "product_name": "Cyclone ceiling fans",
+      "title": "Monte Carlo Recalls Ceiling Fans Due to Injury Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2874,
+      "source_record_sha256": "14dbd360e831007afb84eb0cc66263a401f4fedee0ca57e8af9a96033e2b1b5b",
+      "source_parsed_row_sha256": "d2be829e5993e8a8e51e029e91a81c21709244b371405562579c4d3f14c2315e",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT030",
+      "source_campaign_group_id": "CPSC-GROUP-18-079",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-079"
+      ],
+      "representative_notice_number": "18-079",
+      "notice_date": "2018-01-16",
+      "product_name": "Power adapter wall plugs sold with Fujifilm digital cameras",
+      "title": "Fujifilm Recalls Power Adapter Wall Plugs Sold with Digital Cameras Due to Shock Hazard",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2854,
+      "source_record_sha256": "ba9d108f0147b637717a5d59cf54be24d44523e1680321c221b12a04411fa724",
+      "source_parsed_row_sha256": "46ac5d206e1c6aa182c962ed5142bf4c174f27c082bcc2e3d8a0af90c56ea22c",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT031",
+      "source_campaign_group_id": "CPSC-GROUP-18-088",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-088"
+      ],
+      "representative_notice_number": "18-088",
+      "notice_date": "2018-01-31",
+      "product_name": "Sunny CS (cribside) nursery space heaters",
+      "title": "Vornado Air Recalls Cribside Space Heaters Due to Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "mechanical_injury",
+        "burn"
+      ],
+      "source_row_ordinal": 2843,
+      "source_record_sha256": "36e9dd205127b4e4ebe8afd6cc1d9a7a03c49a42d511ed9f13a860c4101f1f7b",
+      "source_parsed_row_sha256": "5c474d61ad784692ce99eee8e5ae5b73f90a66c44bf8fd6de6f80ee6bf3db168",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT032",
+      "source_campaign_group_id": "CPSC-GROUP-18-094",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-094"
+      ],
+      "representative_notice_number": "18-094",
+      "notice_date": "2018-02-06",
+      "product_name": "ThinkPad X1 Carbon Laptops (5th Generation)",
+      "title": "Lenovo Recalls ThinkPad Laptops Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2834,
+      "source_record_sha256": "b9e842e9adcd55384b6aca71cc6b56598dd66fb3c9db9f7d3f9f57c02f795890",
+      "source_parsed_row_sha256": "46e78661ac7cdb4b0e137516362dc14b49e2e34e9c95a019dba2d837715f3da2",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT033",
+      "source_campaign_group_id": "CPSC-GROUP-18-113",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-113"
+      ],
+      "representative_notice_number": "18-113",
+      "notice_date": "2018-03-01",
+      "product_name": "Packaged Terminal Air Conditioners/Heat Pumps (PTACs)",
+      "title": "Goodman Company Recalls Packaged Terminal Air Conditioners and Heat Pumps Due to Burn and Fire Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2814,
+      "source_record_sha256": "f9ea2254c119a23bef0b15b7e1a442fe1887a008a95dc5861a5d30c34ec1a47d",
+      "source_parsed_row_sha256": "c2d1c3f4f09fb56e1f010915b1ffa5f9b0d8e204037a46368506114a5ea7c0c6",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT034",
+      "source_campaign_group_id": "CPSC-GROUP-18-138",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-138"
+      ],
+      "representative_notice_number": "18-138",
+      "notice_date": "2018-04-05",
+      "product_name": "Re-fuel power bank charging stations",
+      "title": "Mizco International Recalls Power Bank Charging Stations Due to Fire and Burn Hazards; Sold at The Container Store",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2783,
+      "source_record_sha256": "050895d81d222f86b815dc0b4052687c4b2d4fc282f3397f6407baf8f7d8aff5",
+      "source_parsed_row_sha256": "feb377f9a1d62457656037fd9a4b75c9b6c527f1e02060e3223a3a4a3f41d4dc",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT035",
+      "source_campaign_group_id": "CPSC-GROUP-18-164",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-164"
+      ],
+      "representative_notice_number": "18-164",
+      "notice_date": "2018-05-24",
+      "product_name": "Wireless phone chargers",
+      "title": "Bluefin Recalls Wireless Phone Chargers Due to Burn Hazard",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2747,
+      "source_record_sha256": "cf6110a1baf07ff9707ec65ccaba324240bd3e81cbce0ac2b2d9972b1e0a9929",
+      "source_parsed_row_sha256": "53af5c0d142ec868c48c0588f0af0b8ff2e3b9798220da8b814a45d0129c05ac",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT036",
+      "source_campaign_group_id": "CPSC-GROUP-18-205",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-205"
+      ],
+      "representative_notice_number": "18-205",
+      "notice_date": "2018-08-15",
+      "product_name": "Allure and Allure Pro hair dryers",
+      "title": "Xtava Recalls Allure Hair Dryers Due to Fire, Burn and Electrical Shock Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "electric_shock",
+        "burn"
+      ],
+      "source_row_ordinal": 2706,
+      "source_record_sha256": "73fc957c5617d0f7d50a43231abc5ac41d9a3f48db70e01c796e2a313805cee2",
+      "source_parsed_row_sha256": "d45429c1444a496b9e8e1053fc3fd099d2da26c16cb3ed8fe32d5c91d7076775",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT037",
+      "source_campaign_group_id": "CPSC-GROUP-18-212",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-212"
+      ],
+      "representative_notice_number": "18-212",
+      "notice_date": "2018-08-30",
+      "product_name": "Reptile strip light fixtures",
+      "title": "PetSmart Recalls Strip Lights for Reptile Cages Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2695,
+      "source_record_sha256": "7e467719ade7807a424a9c0b0eabcda2c8d8e3be1451ff7959e6da667f93402d",
+      "source_parsed_row_sha256": "45ac2dc942998be5f10de45acad3ac9108b8708d79caa8ccf631f606e1654f9f",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT038",
+      "source_campaign_group_id": "CPSC-GROUP-18-240",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-240"
+      ],
+      "representative_notice_number": "18-240",
+      "notice_date": "2018-09-27",
+      "product_name": "CALYPSO Ceiling Lamps",
+      "title": "IKEA Recalls Ceiling Lamps Due to Impact and Laceration Hazards",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2672,
+      "source_record_sha256": "37d2af97871ae368754f0e9503885776aa6cf0681f6c4267a0c5ac050c9a6677",
+      "source_parsed_row_sha256": "28b812cf3192b25f8cd2b1834465656a279aec766c2715f6b284a788183945bd",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT039",
+      "source_campaign_group_id": "CPSC-GROUP-18-728",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-728"
+      ],
+      "representative_notice_number": "18-728",
+      "notice_date": "2018-03-13",
+      "product_name": "AmazonBasics portable power banks",
+      "title": "Amazon Recalls Portable Power Banks Due to Fire and Chemical Burn Hazards (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2805,
+      "source_record_sha256": "4ccdd67ef7f9ea4d068956fa96c925ff91d972046b72be2ad52f2de23034b80b",
+      "source_parsed_row_sha256": "e85dd41d6977e513a38210f59c8dfacfc66a9326053cfddb53dbda1eec203b3b",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT040",
+      "source_campaign_group_id": "CPSC-GROUP-18-730",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-730"
+      ],
+      "representative_notice_number": "18-730",
+      "notice_date": "2018-03-15",
+      "product_name": "Envi high-efficiency electric panel heaters",
+      "title": "eheat Recalls Envi Wall Heaters Due to Overheating and Burn Hazard (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2798,
+      "source_record_sha256": "39b442272361c4a7c55dce50985744cee1c1ff53cd9eb3803b3450e0fdf838fc",
+      "source_parsed_row_sha256": "5725512787e497e24174c6a3c42b42810cf272a5cfa2e38b1a62e9644a02fbb4",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT041",
+      "source_campaign_group_id": "CPSC-GROUP-18-732",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-732"
+      ],
+      "representative_notice_number": "18-732",
+      "notice_date": "2018-03-28",
+      "product_name": "Electric heated micro plush flannel Sherpa throw blankets",
+      "title": "Shop LC Recalls Electric Blankets Due to Fire and Burn Hazards (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2792,
+      "source_record_sha256": "00b441a18a31bff1a3d7333f4b1aa77221e5db722dbfb3a0f6ef25389ab9bb60",
+      "source_parsed_row_sha256": "a31a714ae61ecb5c75c3e59a7fe3f14f186495c87179052e22963bfc2aef9020",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT042",
+      "source_campaign_group_id": "CPSC-GROUP-18-739",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "18-739"
+      ],
+      "representative_notice_number": "18-739",
+      "notice_date": "2018-04-25",
+      "product_name": "Seasons ceiling fans",
+      "title": "HD Supply Recalls Ceiling Fans Due to Impact Hazard (Recall Alert)",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2770,
+      "source_record_sha256": "d27e5476de0680396a9fd826731bd9c795977f7c6cc4d3dc77c5df4b92d12248",
+      "source_parsed_row_sha256": "5c2e65e9642e4753d6b138fb1251b2eddbd76d0d52d518960c344289bdd514d5",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT043",
+      "source_campaign_group_id": "CPSC-GROUP-19-139",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "19-139"
+      ],
+      "representative_notice_number": "19-139",
+      "notice_date": "2019-06-20",
+      "product_name": "Hunter Brunswick three and four light ceiling fans",
+      "title": "Hunter Fan Recalls Brunswick Three and Four Light Ceiling Fans Due to Shock Hazard",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 2501,
+      "source_record_sha256": "ec9ae30d4600b13c64c4d0f90e5e411ece2ea9e2f49020ac5c8ac33e5b6a1b88",
+      "source_parsed_row_sha256": "b188e92f6eb203a5f618b75d276c150d31fc357d8b852187b1bbd06d167d7b85",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT044",
+      "source_campaign_group_id": "CPSC-GROUP-19-140",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "19-140"
+      ],
+      "representative_notice_number": "19-140",
+      "notice_date": "2019-06-21",
+      "product_name": "Electric garage heaters",
+      "title": "H.E. Industrial Recalls Electric Garage Heaters Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2500,
+      "source_record_sha256": "b0237758f59dfb5fbb36e3f5e5332c2b39460c388c29fd2fa841e5e2ee5b9a7f",
+      "source_parsed_row_sha256": "49ecd67d1e6eb19dd25de49a7d239eefb73167422729e82ad77b8a6bc6d685d5",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT045",
+      "source_campaign_group_id": "CPSC-GROUP-19-169",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "19-169"
+      ],
+      "representative_notice_number": "19-169",
+      "notice_date": "2019-07-17",
+      "product_name": "Bodum Bistro Toasters",
+      "title": "Bodum Recalls Toasters Due to Shock Hazard",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 2466,
+      "source_record_sha256": "62e601a97ad6ec3ce9834440470f21a34a4b0d6cb8849371e0fe8fc7c370aaea",
+      "source_parsed_row_sha256": "fec371a000027ad834cbe87ebf4dde90600748a616b3523012dd33872085dfeb",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT046",
+      "source_campaign_group_id": "CPSC-GROUP-19-183",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "19-183"
+      ],
+      "representative_notice_number": "19-183",
+      "notice_date": "2019-08-20",
+      "product_name": "Garvin Pop-Up Electrical Outlet Floor Box Kits",
+      "title": "Southwire Recalls Electrical Outlet Boxes Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2446,
+      "source_record_sha256": "15f6e528ab0538a9e757dd3c8b397c5d0c3067e3a49cb2aac96ac89b0519a107",
+      "source_parsed_row_sha256": "b32e05e61d52f81c18f906625c8e37fb519289d7584ad3c15c3d37efff690015",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT047",
+      "source_campaign_group_id": "CPSC-GROUP-19-725",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "19-725"
+      ],
+      "representative_notice_number": "19-725",
+      "notice_date": "2019-02-13",
+      "product_name": "Rechargeable Party Disco LED Light with Solar Panel",
+      "title": "Shop LC Recalls Disco Ball LED Light Due to Burn and Fire Hazards (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2595,
+      "source_record_sha256": "1e9310c0efce13518e184144b5c57fe3a75767da58fa680b9fd7225691e9f2cd",
+      "source_parsed_row_sha256": "3ecfed45ecc4818c31a39047c921fd599107af7e74fa446abccb67949ad3631f",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT048",
+      "source_campaign_group_id": "CPSC-GROUP-19-752",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "19-752"
+      ],
+      "representative_notice_number": "19-752",
+      "notice_date": "2019-06-11",
+      "product_name": "AmazonBasics 1500 Watt Ceramic Space Heaters",
+      "title": "Amazon Recalls AmazonBasics Ceramic Space Heaters Due to Fire and Burn Hazards (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2506,
+      "source_record_sha256": "efd4f1b5e3e7e5212dc564d1d9df0e89d19957d83dc1a76f0ec99a6ddd53a410",
+      "source_parsed_row_sha256": "8d2449df085342adf496a2b7daf13ce027d30407b6d310edbd966a24d2da0b84",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT049",
+      "source_campaign_group_id": "CPSC-GROUP-20-009",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "20-009"
+      ],
+      "representative_notice_number": "20-009",
+      "notice_date": "2019-10-10",
+      "product_name": "Carrier- and Bryant-branded 1.5-ton multi-zone, 4-ton multi zone and 4-ton single-zone ductless heat pumps",
+      "title": "Carrier Recalls Carrier- and Bryant-Branded Heat Pumps Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2399,
+      "source_record_sha256": "ff76b42a64629b6bfedca14f1f817cf17eaf6dae78478226563173a7a7537cbe",
+      "source_parsed_row_sha256": "22ed0590cc754e2dec7e4ae452d51304a7009f38c462d7174ae42187443e38e3",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT050",
+      "source_campaign_group_id": "CPSC-GROUP-20-013",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "20-013"
+      ],
+      "representative_notice_number": "20-013",
+      "notice_date": "2019-10-29",
+      "product_name": "Bead Landing™ tassel keychain mobile power banks",
+      "title": "Michaels Recalls Tassel Keychain Mobile Power Banks Due to Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2396,
+      "source_record_sha256": "fc7f57026491894354a2d92f465cb39d753399b84b3549a29b2ea4f28cba2dfd",
+      "source_parsed_row_sha256": "ee35cf43321afc2e8f5d53369b62a01880c9cee5ced4cee70eb189e0cfe2fd29",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT051",
+      "source_campaign_group_id": "CPSC-GROUP-20-083",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "20-083"
+      ],
+      "representative_notice_number": "20-083",
+      "notice_date": "2020-02-27",
+      "product_name": "Lennox Ductless Single-Zone and Multi-Zone heat pumps",
+      "title": "Lennox Industries Recalls Ductless Heat Pumps Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2326,
+      "source_record_sha256": "2bf1f66d12d2a5b83c9f86633e28f8249bab26cf5a0955da68bbdc5297910754",
+      "source_parsed_row_sha256": "1139492caeb2f9c36004ba99435976c2a61fd71a4c05093cf1e459fdd87d74c8",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT052",
+      "source_campaign_group_id": "CPSC-GROUP-20-116",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "20-116"
+      ],
+      "representative_notice_number": "20-116",
+      "notice_date": "2020-05-01",
+      "product_name": "Power adapters sold with Epson scanners",
+      "title": "Epson Recalls Power Adapters Sold with Epson Scanners Due to Burn and Fire Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2274,
+      "source_record_sha256": "15549b678c923bb6f81a80ebb984b9cd4573dde8907b92bacc302230237f6a38",
+      "source_parsed_row_sha256": "c4fe987bc1a1573c0637cb9dfa804afda4f782c94ad5347b4b88635ae4571fb7",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT053",
+      "source_campaign_group_id": "CPSC-GROUP-20-134",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "20-134"
+      ],
+      "representative_notice_number": "20-134",
+      "notice_date": "2020-06-10",
+      "product_name": "Indiglow LED T8 Lamps",
+      "title": "Ushio America Recalls Indiglow LED T8 Lamps Due to Injury Hazard",
+      "hazard_hints": [
+        "thermal_fire",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2252,
+      "source_record_sha256": "0d5a39d1e84b641498a9f7f91988f118691e782938e7798cc8a53beb21e6af97",
+      "source_parsed_row_sha256": "b0d202176f0b1a43d2dfa178f226fb3038db22747214483f746d15ff830e23e0",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT054",
+      "source_campaign_group_id": "CPSC-GROUP-20-138",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "20-138"
+      ],
+      "representative_notice_number": "20-138",
+      "notice_date": "2020-06-17",
+      "product_name": "Rainbow SRX Vacuums",
+      "title": "Rexair Recalls to Repair Rainbow SRX Vacuums Due to Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2248,
+      "source_record_sha256": "14f47a0672d1965a5fcc5c38f0df9a8e961b0283d253ab97160482d0c680c7cb",
+      "source_parsed_row_sha256": "2f9ef1b87829e3339c30fb9bbd55d6a56d0a04058386935f8dc68146c43ae6be",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT055",
+      "source_campaign_group_id": "CPSC-GROUP-20-175",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "20-175"
+      ],
+      "representative_notice_number": "20-175",
+      "notice_date": "2020-09-02",
+      "product_name": "LEDU Black Fluorescent Computer Task Lamps Model L283MB",
+      "title": "Advantus Recalls Fluorescent Computer Task Lamps Due to Burn Hazard",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2193,
+      "source_record_sha256": "3a11e50bdebff90c0aff4f1a49ceabb1c60e38f405fdc646519e55782b6f9a17",
+      "source_parsed_row_sha256": "6c6cae166c9746f18131cdd9848bd534ee9646c3920057effafa17a93d4f0a48",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT056",
+      "source_campaign_group_id": "CPSC-GROUP-20-707",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "20-707"
+      ],
+      "representative_notice_number": "20-707",
+      "notice_date": "2019-11-07",
+      "product_name": "Series I power adapters for Skylight digital photo frames",
+      "title": "Skylight Recalls Power Adapters Sold with Digital Photo Frames Due to Electrical Shock Hazard (Recall Alert)",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2390,
+      "source_record_sha256": "e271ea3baabc0d22cb8f6f3e2d2eff7d7e76c1c9ca7531ce93163f36749f308d",
+      "source_parsed_row_sha256": "22f8128b32076c959ad98df36fe4d0d3605b801270734d0223bc87c0aedc7f09",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT057",
+      "source_campaign_group_id": "CPSC-GROUP-21-003",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "21-003"
+      ],
+      "representative_notice_number": "21-003",
+      "notice_date": "2020-10-07",
+      "product_name": "Trianium cell phone battery pack cases",
+      "title": "Endliss Technology Recalls Trianium Battery Phone Cases Due to Burn Hazard; Sold Exclusively on Amazon.com",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2168,
+      "source_record_sha256": "6f80fd99971fc58f8861c479129b57b1f685b1ff68c28fff51481c7c7f3a71a0",
+      "source_parsed_row_sha256": "5a966a949a87d1f7e3b2736acbbeb174a90a81e103a3734f4fa09f0e72fd2f90",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT058",
+      "source_campaign_group_id": "CPSC-GROUP-21-013",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "21-013"
+      ],
+      "representative_notice_number": "21-013",
+      "notice_date": "2020-10-28",
+      "product_name": "Surgeloc Surge Protection Devices",
+      "title": "Schneider Electric Recalls Surgeloc™ Surge Protection Devices Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2157,
+      "source_record_sha256": "972d80546aadb7a6d8fcd54b57153918523ef13abd9b10a81cece86768d0552b",
+      "source_parsed_row_sha256": "e654d821e4d4c18f8c7f47f06a95a9c18174d0ffa0dde0f3b5c74e7edfc25d97",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT059",
+      "source_campaign_group_id": "CPSC-GROUP-21-037",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "21-037"
+      ],
+      "representative_notice_number": "21-037",
+      "notice_date": "2020-11-25",
+      "product_name": "3-in-1 Qi wireless chargers, power banks and travel wall chargers",
+      "title": "Towsleys Recalls 3-in-1 Qi Wireless Chargers, Power Banks and Travel Chargers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2133,
+      "source_record_sha256": "d3f10587978beb822220594bb7a5d22c58f6a22ef83161c69a54256fbf17d083",
+      "source_parsed_row_sha256": "edf9e341be0ac4619cfbb90145cf77f54a31ebc254775fc190a53d6d684d246e",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT060",
+      "source_campaign_group_id": "CPSC-GROUP-21-050",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "21-050"
+      ],
+      "representative_notice_number": "21-050",
+      "notice_date": "2020-12-09",
+      "product_name": "Yeti 25A Fast Charge Power Supplies",
+      "title": "Goal Zero Recalls Power Supplies Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2121,
+      "source_record_sha256": "13767a92e000b9c589cb1d6d25ac1d9180730e630eed17199365ed76d8951444",
+      "source_parsed_row_sha256": "2aa12ab6aad973559140db7759bb0c64a66a7d5dc8f01e6db0f7bb7a76665d9d",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT061",
+      "source_campaign_group_id": "CPSC-GROUP-21-098",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "21-098"
+      ],
+      "representative_notice_number": "21-098",
+      "notice_date": "2021-03-18",
+      "product_name": "illu-Mist Battery-Powered Garden Sprayers",
+      "title": "HD Hudson Recalls Battery-Powered Sprayers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2062,
+      "source_record_sha256": "243e2457f5c2e83e287836c79574751777b7b4f186ecac086edadbfd9978adc4",
+      "source_parsed_row_sha256": "67f7f348f54809485646634bd9c30cc7a2850db0bcc4f59b54927da3ac56ca6e",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT062",
+      "source_campaign_group_id": "CPSC-GROUP-21-701",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "21-701"
+      ],
+      "representative_notice_number": "21-701",
+      "notice_date": "2020-10-08",
+      "product_name": "Great Falls outdoor ceiling fans",
+      "title": "Westinghouse Lighting Recalls Outdoor Ceiling Fans Due to Impact Injury Hazard (Recall Alert)",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2165,
+      "source_record_sha256": "081472bd1755def0d6233626fcb1723026812655b2e0a3a135782171784c29ca",
+      "source_parsed_row_sha256": "e187c8e95004b1d90ae5d54bf1faf48cce71d03adaa07da341f0bebacaff9faa",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT063",
+      "source_campaign_group_id": "CPSC-GROUP-21-708",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "21-708"
+      ],
+      "representative_notice_number": "21-708",
+      "notice_date": "2020-11-12",
+      "product_name": "Electric Throw Heated Blankets",
+      "title": "InvoSpa Recalls Heated Blankets Due to Fire and Burn Hazards; Sold Exclusively at Amazon.com (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2140,
+      "source_record_sha256": "c96f9721f53f8b44234cd03100420af0140c6eecc0ba5f9e4122d9c05f31f039",
+      "source_parsed_row_sha256": "d0cba758867f4acb2b1f3be13c29dd3b4771ed684dd9a11ddd30e5f3e2619d7b",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT064",
+      "source_campaign_group_id": "CPSC-GROUP-22-078",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "22-078"
+      ],
+      "representative_notice_number": "22-078",
+      "notice_date": "2022-02-10",
+      "product_name": "WORX® Brand 13 Amp 1900 PSI Electric Pressure Washers",
+      "title": "Positec USA Recalls WORX Electric Pressure Washers Due to Impact Injury Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1852,
+      "source_record_sha256": "257ccb357b370ae93795677fe13ad92cfa2231c27cd17d59e5ff206efe4600ae",
+      "source_parsed_row_sha256": "1996961482ace20bc79eabc0f50a7f899a93d7d9d15706fde1e871adcd16f8a6",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT065",
+      "source_campaign_group_id": "CPSC-GROUP-22-123",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "22-123"
+      ],
+      "representative_notice_number": "22-123",
+      "notice_date": "2022-04-21",
+      "product_name": "LUXE+WILLOW Heated Blankets",
+      "title": "MWA Recalls LUXE+WILLOW Heated Blankets Due to Burn and Fire Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 1795,
+      "source_record_sha256": "f1000476d55e42bea08730c60c5bbdb28839ee3280db83d6f3e1815befb9693d",
+      "source_parsed_row_sha256": "14c893e698371771d8c82f55de099927c4e795f4b77506ca3b7e92e93c974d2b",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT066",
+      "source_campaign_group_id": "CPSC-GROUP-22-143",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "22-143"
+      ],
+      "representative_notice_number": "22-143",
+      "notice_date": "2022-06-02",
+      "product_name": "Frigidaire and Electrolux Side-by-Side, Top Freezer and Multi-door refrigerators",
+      "title": "Electrolux Recalls Frigidaire and Electrolux Refrigerators Due to Choking Hazard from Ice Maker",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1769,
+      "source_record_sha256": "0e335155e40ccffd953f103dd3f19b9342a4ea994a5f42e23a3e474aabf6c7be",
+      "source_parsed_row_sha256": "a7ddaa0c5e92ed2eefe3536eaff2fa9f313ce9dcb76b86a012852dbdef0add15",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT067",
+      "source_campaign_group_id": "CPSC-GROUP-22-723",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "22-723"
+      ],
+      "representative_notice_number": "22-723",
+      "notice_date": "2022-02-10",
+      "product_name": "Personal Electric Space Heaters",
+      "title": "Shop LC Recalls Electric Space Heaters Due to Fire and Burn Hazards (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 1851,
+      "source_record_sha256": "629e59bbd231defcf5f78ba1f6f01893a9ae13b9b168a1b0cf3a2fbf7de880fa",
+      "source_parsed_row_sha256": "be42fd28564116c85682a376b254040e1d287c5c6ef3b57ebc3308c1fe47253a",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT068",
+      "source_campaign_group_id": "CPSC-GROUP-22-737",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "22-737"
+      ],
+      "representative_notice_number": "22-737",
+      "notice_date": "2022-03-31",
+      "product_name": "SOUNDBOKS (Gen. 3) Bluetooth Speakers with Lithium-Ion Batteries",
+      "title": "SOUNDBOKS Recalls Bluetooth Speakers with Lithium-Ion Batteries Due to Fire Hazard (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1808,
+      "source_record_sha256": "b680cb11092c841f10b65695c1597ec0f3497fd25dad3cd4b53237b6cf3d630d",
+      "source_parsed_row_sha256": "611b4aab8c6d55e9607fabb6ac221ea551f4d1f4445d70d190f050d52461a248",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT069",
+      "source_campaign_group_id": "CPSC-GROUP-23-006",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-006"
+      ],
+      "representative_notice_number": "23-006",
+      "notice_date": "2022-10-13",
+      "product_name": "U-Line Outdoor Series 24-inch Built-In Convertible Freezers",
+      "title": "U-Line Recalls Outdoor Freezers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1660,
+      "source_record_sha256": "be96a203335769983fae67f915d7e13b824f781c3597ca65a9e3d89c34c4bf6f",
+      "source_parsed_row_sha256": "7dd59a5281e2ef6162f0690417ff9a68c05eb797ba298eff94dd2a8e13c679aa",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT070",
+      "source_campaign_group_id": "CPSC-GROUP-23-012",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-012"
+      ],
+      "representative_notice_number": "23-012",
+      "notice_date": "2022-10-13",
+      "product_name": "Magic Chef Air Fryers",
+      "title": "Newair Recalls Magic Chef Air Fryers Due to Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 1659,
+      "source_record_sha256": "8bdd35d56f5000061660f37c78abef15dba316a62df78a0c56f807c938253c35",
+      "source_parsed_row_sha256": "ec25d8fb417362ccd8ab1642d9b7e0e3eebb0cbc63c2f917818a40a622440967",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT071",
+      "source_campaign_group_id": "CPSC-GROUP-23-024",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-024"
+      ],
+      "representative_notice_number": "23-024",
+      "notice_date": "2022-10-27",
+      "product_name": "Meic power adapters sold with Brother AirSure DF-2 Dynamic Filtration Tabletop Air Purifiers",
+      "title": "Brother Recalls Power Adapters Sold with AirSure DF-2 Dynamic Filtration Tabletop Air Purifiers Due to Electrical Shock Hazard",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1645,
+      "source_record_sha256": "393264a738e4a0bef1a5f4671b06227c76604fba2220b9ca77ea7908d012d645",
+      "source_parsed_row_sha256": "0060974412e920e7ccbf1f94d59e2c70ae1b8d63fbbdb1a68027d36b3e2a98d9",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT072",
+      "source_campaign_group_id": "CPSC-GROUP-23-167",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-167"
+      ],
+      "representative_notice_number": "23-167",
+      "notice_date": "2023-03-30",
+      "product_name": "STYLR Hair Stylers",
+      "title": "Lexmark Ventures Recalls Solexio Hair Stylers Due to Electrocution or Shock Hazard",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 1505,
+      "source_record_sha256": "558a3ad0ae14cce787ad44c65dac02f6699444a166a3b940ba66791f061e31a2",
+      "source_parsed_row_sha256": "6c2ad50846c7b88013b20c8ecdb7c68300351dde30f62d52fbe9bcbc54d2d8e7",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT073",
+      "source_campaign_group_id": "CPSC-GROUP-23-178",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-178"
+      ],
+      "representative_notice_number": "23-178",
+      "notice_date": "2023-04-13",
+      "product_name": "Flo Smart Water Monitor Lithium-Ion Battery Back-Ups",
+      "title": "Moen Recalls Flo Battery Back-Ups for Flo Smart Water Monitors Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1491,
+      "source_record_sha256": "0156d183707ccba13a224e2149aa79cf61434963a2b0c4a753ce79218e998406",
+      "source_parsed_row_sha256": "9a0a5bef6e19942e643538be37fba9510d790c8c58d5fa76b88f21d9b21526e4",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT074",
+      "source_campaign_group_id": "CPSC-GROUP-23-206",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-206"
+      ],
+      "representative_notice_number": "23-206",
+      "notice_date": "2023-05-18",
+      "product_name": "Personal Chiller Mini Fridge Gamer Beverage Refrigerators with LED Lights",
+      "title": "Kell Electronic Recalls Personal Chiller Mini Gamer Refrigerators Due to Burn Hazard",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 1453,
+      "source_record_sha256": "d4ba6392ab6d3520266604f99940f80ced792b75aa3c17a81f7ca489d6ea68e3",
+      "source_parsed_row_sha256": "cc4b3d2cd54bfa1a4615b8d8fc070c64f0b3e55989aba0d45a6ccbf0f7f1daaf",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT075",
+      "source_campaign_group_id": "CPSC-GROUP-23-231",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-231"
+      ],
+      "representative_notice_number": "23-231",
+      "notice_date": "2023-06-22",
+      "product_name": "Steam Humidifiers",
+      "title": "Research Products Recalls Steam Humidifiers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1427,
+      "source_record_sha256": "8875beb706b6337128badc30306ab12b17ea7c378598375c72f43ff475e0676e",
+      "source_parsed_row_sha256": "c9dd7fff1f6126a3b2002d9de8d0846f55f71a8436d6719372c6ba75e9dfe3f6",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT076",
+      "source_campaign_group_id": "CPSC-GROUP-23-262",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-262"
+      ],
+      "representative_notice_number": "23-262",
+      "notice_date": "2023-08-16",
+      "product_name": "Dehumidifiers",
+      "title": "Gree Recalls 1.56 Million Dehumidifiers Due to Fire and Burn Hazards; Reports of At Least 23 Fires",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 1394,
+      "source_record_sha256": "3bfa09e3ceb61791f18d1ef6865468339a18af70e1e3b4ce7d84ffaf17b688c1",
+      "source_parsed_row_sha256": "845464c19dd8e3e3b63e05c804b32d6c109f0929bd8d469eed5c57af9392f598",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT077",
+      "source_campaign_group_id": "CPSC-GROUP-23-735",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "23-735"
+      ],
+      "representative_notice_number": "23-735",
+      "notice_date": "2023-03-09",
+      "product_name": "Bedsure Electric Heating Blankets and Pads",
+      "title": "Bedshe International Recalls Bedsure Electric Heating Blankets and Pads Due to Fire and Thermal Burn Hazards (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 1522,
+      "source_record_sha256": "9b97e906dd4a907564b989911554d98a546199ecabe76eb9dcdfc6220163150f",
+      "source_parsed_row_sha256": "4b3c1a5e5aecf814eaca67a6b1898d9a0e9dbe9e115921809376b54b360e0c33",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT078",
+      "source_campaign_group_id": "CPSC-GROUP-24-013",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-013"
+      ],
+      "representative_notice_number": "24-013",
+      "notice_date": "2023-10-26",
+      "product_name": "Insignia pressure cookers",
+      "title": "Best Buy Recalls Insignia™ Pressure Cookers Due to Burn Hazard",
+      "hazard_hints": [
+        "burn"
+      ],
+      "source_row_ordinal": 1342,
+      "source_record_sha256": "826a588da2fd8aed009c6cc937c5c3388318218ed51061324521339a360ffd6f",
+      "source_parsed_row_sha256": "e2b5dfc01ccd60c68bb2a3317210462d451b777234bf5e12f9db55250f1dc6d5",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT079",
+      "source_campaign_group_id": "CPSC-GROUP-24-023",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-023"
+      ],
+      "representative_notice_number": "24-023",
+      "notice_date": "2023-11-09",
+      "product_name": "Style Selections 42-inch-wide Infrared Quartz Electric Fireplaces",
+      "title": "Twin-Star International Recalls Infrared Quartz Electric Fireplaces Due to Fire Hazard; Sold Exclusively at Lowe’s",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1326,
+      "source_record_sha256": "6b3274c0956fa71463551b18c4fd98e464b7cdd708997b13105e9bc35e6f57da",
+      "source_parsed_row_sha256": "2d95f47c9c080b315e4104f1d7a257f9bdd6593913403c2541e1a27a0dab4720",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT080",
+      "source_campaign_group_id": "CPSC-GROUP-24-031",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-031"
+      ],
+      "representative_notice_number": "24-031",
+      "notice_date": "2023-11-22",
+      "product_name": "Lenovo USB-C Laptop Power Banks",
+      "title": "Lenovo Recalls USB-C Laptop Power Banks Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1317,
+      "source_record_sha256": "f403751ed888489a480dca952c4d165d194623913dd149f988c4e1b141caa2f1",
+      "source_parsed_row_sha256": "aa54a7a4ba27a5d0f631fd88ce4cd059ed070353cf813a1317658e7e1c0ee9a0",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT081",
+      "source_campaign_group_id": "CPSC-GROUP-24-094",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-094"
+      ],
+      "representative_notice_number": "24-094",
+      "notice_date": "2024-01-25",
+      "product_name": "Maverick Coastal 60-inch Outdoor Ceiling Fans",
+      "title": "Visual Comfort & Co. Recalls Maverick Coastal Outdoor Ceiling Fans Due to Impact Injury Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1252,
+      "source_record_sha256": "4a91c0816ebfb3e7a253ae6215c827605089721e75167592faa4c7f99a2d8bb1",
+      "source_parsed_row_sha256": "34266757526c3a7096c9847dada321ddd0ee5c0534e67b536f54bacb164dd9ab",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT082",
+      "source_campaign_group_id": "CPSC-GROUP-24-109",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-109"
+      ],
+      "representative_notice_number": "24-109",
+      "notice_date": "2024-02-08",
+      "product_name": "Steamfast, Vornado and Sharper Image-branded handheld garment steamers",
+      "title": "Vornado Recalls Two Million Handheld Garment Steamers Due to Serious Burn Hazard",
+      "hazard_hints": [
+        "burn"
+      ],
+      "source_row_ordinal": 1236,
+      "source_record_sha256": "52343a8a68d4204add967b424811cc8318c2318a04b88f16f0ae2b262da1a55e",
+      "source_parsed_row_sha256": "982249d14115dc449892e90c2cf7d27a5e0ed3d605f20bd4b146065c8a02d50e",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT083",
+      "source_campaign_group_id": "CPSC-GROUP-24-110",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-110"
+      ],
+      "representative_notice_number": "24-110",
+      "notice_date": "2024-02-08",
+      "product_name": "Frigidaire Branded Side by Side Refrigerators with Slim Ice Buckets",
+      "title": "Electrolux Group Recalls Frigidaire Side by Side Refrigerators with Slim Ice Buckets Due to Choking and Laceration Hazards",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1235,
+      "source_record_sha256": "4d6c4e5296158e508c82a54d26fd273c66b85e7fcc36e34fb86127dd6968d616",
+      "source_parsed_row_sha256": "b1b8975525dfd0cf7fee119614a13f0b806850106c6d450c0d01d5571f19f8e1",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT084",
+      "source_campaign_group_id": "CPSC-GROUP-24-290",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-290"
+      ],
+      "representative_notice_number": "24-290",
+      "notice_date": "2024-07-03",
+      "product_name": "Tideway High-Speed Hair Dryers",
+      "title": "Focusee Recalls Tideway Hair Dryers Due to Electrocution or Shock Hazard",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1090,
+      "source_record_sha256": "e255758efb15b29dd56d1ed769b4664b01960fe483309f5ed7546fa62ce18db4",
+      "source_parsed_row_sha256": "bbc172d3bd8168458ac600e1a3fd9113499007ede625ba3b04e04847c9a31e82",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT085",
+      "source_campaign_group_id": "CPSC-GROUP-24-334",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-334"
+      ],
+      "representative_notice_number": "24-334",
+      "notice_date": "2024-08-08",
+      "product_name": "SMEG Refrigerators",
+      "title": "SMEG USA Recalls Refrigerators Due to Injury Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1054,
+      "source_record_sha256": "fbdb7125e2c27c903b9389d30602931784d5a0a4ed6abdd3d86e64dd29ddb764",
+      "source_parsed_row_sha256": "786a5a5e0cb4cf13cc19887dae72738db5be2e2830b9a48b451d67c63ef518e4",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT086",
+      "source_campaign_group_id": "CPSC-GROUP-24-344",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-344"
+      ],
+      "representative_notice_number": "24-344",
+      "notice_date": "2024-08-15",
+      "product_name": "VARMFRONT Power Banks",
+      "title": "IKEA Recalls VARMFRONT Power Banks Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1049,
+      "source_record_sha256": "bf2fa5f2295089b276f29b11691a87c2684ae3cce8212b2ce758f7fb1dd835f8",
+      "source_parsed_row_sha256": "20775aa6b1b75726b502f20c87010ab8c9a290092311442f52c785a71756ace3",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT087",
+      "source_campaign_group_id": "CPSC-GROUP-24-360",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "24-360"
+      ],
+      "representative_notice_number": "24-360",
+      "notice_date": "2024-09-12",
+      "product_name": "Cadet-branded Apex72 Electric Heaters",
+      "title": "Glen Dimplex Americas Recalls Cadet Apex72 Electric Heaters Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1036,
+      "source_record_sha256": "7246857f601e6e74063f446db0b9341e280eca30ac043191d489b8b2033a233d",
+      "source_parsed_row_sha256": "a0d607db4fb8e65e1070e8004c4c64e966886f7f923cac232803e441ab701279",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT088",
+      "source_campaign_group_id": "CPSC-GROUP-25-027",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-027"
+      ],
+      "representative_notice_number": "25-027",
+      "notice_date": "2024-10-31",
+      "product_name": "Bauer 20V Battery-Powered 4-Gallon Backpack Sprayers",
+      "title": "Harbor Freight Tools Recalls Bauer 4-Gallon Battery-Powered Backpack Sprayers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1006,
+      "source_record_sha256": "22d60e954854feda3e20fecb421c2d5427c513679d6602166c00d12e918da093",
+      "source_parsed_row_sha256": "3c4888cce4ab00cc7d6421c10658d619ef1ed0da5b934168c1c88ea9e95e3b0a",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT089",
+      "source_campaign_group_id": "CPSC-GROUP-25-038",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-038"
+      ],
+      "representative_notice_number": "25-038",
+      "notice_date": "2024-11-07",
+      "product_name": "Tala Muse Portable Lamps",
+      "title": "Tala North America Recalls Battery Powered Portable Lamps Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 996,
+      "source_record_sha256": "9709adf05d3cc1b66c6637e91175d14421851253fb6c9c48f7d2cd7e782d7167",
+      "source_parsed_row_sha256": "ae2a5b768937916c069e989f3869141f57671317c23cfa645258df4c91a84326",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT090",
+      "source_campaign_group_id": "CPSC-GROUP-25-061",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-061"
+      ],
+      "representative_notice_number": "25-061",
+      "notice_date": "2024-12-05",
+      "product_name": "Belkin BoostCharge Pro Fast Wireless Charger Power Banks 10K",
+      "title": "Belkin Recalls Portable Wireless Battery Chargers for Smart Watches Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 979,
+      "source_record_sha256": "d283bc76d4e9300a0a0a8a76e0bc0b06b68be86b9ee6ad18ba98e680223bef42",
+      "source_parsed_row_sha256": "91c10b26a066db9bd6ed0659497c0636c57b6bdc1145d57d9a78718413e86f6e",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT091",
+      "source_campaign_group_id": "CPSC-GROUP-25-106",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-106"
+      ],
+      "representative_notice_number": "25-106",
+      "notice_date": "2025-01-23",
+      "product_name": "Teckwe Hair Dryer Brushes",
+      "title": "SHEIN Distribution Corporation Recalls Teckwe Hair Dryer Brushes Due to Electrocution or Shock Hazard",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 946,
+      "source_record_sha256": "b8896fbf20427f57049a6b411e1306368493c2bb83569ada885a681332ef1020",
+      "source_parsed_row_sha256": "6b76482aa292e7891c1f9f85b72be7db8aa1dadb1555676187f8a85bde581a15",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT092",
+      "source_campaign_group_id": "CPSC-GROUP-25-127",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-127"
+      ],
+      "representative_notice_number": "25-127",
+      "notice_date": "2025-02-06",
+      "product_name": "RYOBI 40-Volt Brushless 21” Cordless Walk-Behind Mowers",
+      "title": "TTI Outdoor Power Equipment Recalls RYOBI Battery-Powered Mowers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 938,
+      "source_record_sha256": "4b3432d5d277700d9a6824c3197a51a41d6ffd20ae276b8cc32c2bc8533f99e1",
+      "source_parsed_row_sha256": "45545c3f56f5c86055daa7f4039c5f0a50fd619165ca4d6d015849382887e8e7",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT093",
+      "source_campaign_group_id": "CPSC-GROUP-25-190",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-190"
+      ],
+      "representative_notice_number": "25-190",
+      "notice_date": "2025-03-20",
+      "product_name": "VC Group MagSafe Wireless Power Pack Portable Power Banks",
+      "title": "VC Group Recalls Wireless Portable Power Banks with Lithium-Ion Batteries Due to Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 874,
+      "source_record_sha256": "bf0d07a975cd146f33eb35267d6cbe3e8a1a726dd6dfc7d0f73d95a65f64eddd",
+      "source_parsed_row_sha256": "f35f544df76b42a6dbf9b217e78310e617b21ec1fcef678d1e0ba3d9357bce06",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT094",
+      "source_campaign_group_id": "CPSC-GROUP-25-416",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-416"
+      ],
+      "representative_notice_number": "25-416",
+      "notice_date": "2025-07-31",
+      "product_name": "RIDGID 18Volt Brushless 21-Degree Framing Nailers and RIDGID 18Volt Brushless 30-Degree Framing Nailers",
+      "title": "TTI Consumer Power Tools Recalls RIDGID Framing Nailers Due to Laceration Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 717,
+      "source_record_sha256": "b9f14d3ef03ef85be550856723c2c8bc33ba50d79a936bc4e4547a0976ff8396",
+      "source_parsed_row_sha256": "8705731a2bb9e095590979ab2391311bd084c3efa7d827093fb6ba296e89cde6",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT095",
+      "source_campaign_group_id": "CPSC-GROUP-25-430",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-430"
+      ],
+      "representative_notice_number": "25-430",
+      "notice_date": "2025-08-14",
+      "product_name": "Hair Dryers sold under the “Remington” brand, model number D3190DCDN",
+      "title": "Empower Brands Recalls Remington Hair Dryers Due to Risk of Serious Injury or Death from Electrocution and Shock Hazards",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 702,
+      "source_record_sha256": "100dc579246dcc141d93edf91fed0ec217aab61dd8da491325f07b95723f8386",
+      "source_parsed_row_sha256": "20e8bf5ce1982e2dba5ae810c35fb9e9d29639a642691b19c8c8218ee7f81e9a",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT096",
+      "source_campaign_group_id": "CPSC-GROUP-25-436",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "25-436"
+      ],
+      "representative_notice_number": "25-436",
+      "notice_date": "2025-08-14",
+      "product_name": "Electronic LED modules used on Floating Stairs and Rails",
+      "title": "Viewrail Recalls Electronic LED Modules used with Floating Stairs and Rails Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 701,
+      "source_record_sha256": "93dea498be1364766471cb2a60ef2c067cf984e4935a796bff54d6f00b2e78fe",
+      "source_parsed_row_sha256": "0b9d94d513b8a709b232450fdd5092c74e07e8619df4ab9588502d3a32d22a10",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT097",
+      "source_campaign_group_id": "CPSC-GROUP-26-007",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "26-007"
+      ],
+      "representative_notice_number": "26-007",
+      "notice_date": "2025-10-09",
+      "product_name": "Ambiano Electric Pressure Cookers",
+      "title": "Tempo USA Recalls Ambiano Electric Pressure Cookers Due to Serious Burn Hazard, Multiple Burn Injuries Reported; Sold at ALDI",
+      "hazard_hints": [
+        "burn"
+      ],
+      "source_row_ordinal": 659,
+      "source_record_sha256": "671fb7db8c6d207e1f57f84356e69b270fc7cfe5001ffca3c039ca51ffd485cd",
+      "source_parsed_row_sha256": "cadc05c117f633af4b770fbb909be6e98eedfd6ebd33b5045249ce4e602e8076",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT098",
+      "source_campaign_group_id": "CPSC-GROUP-26-125",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "26-125"
+      ],
+      "representative_notice_number": "26-125",
+      "notice_date": "2025-11-26",
+      "product_name": "MyOnlyStyler Root Booster Hair Dryers",
+      "title": "McLee Creations Recalls MyOnlyStyler Root Booster Hair Dryers Due to Risk of Serious Injury or Death from Electrocution and Shock Hazards",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 575,
+      "source_record_sha256": "59d6af091d7ae4f887146d1d33d40db3d95c43f73c50283a4d53fc6a085576d1",
+      "source_parsed_row_sha256": "88cfa7c8cda45cdb286978595693b24d5d166dd1fadb3973fec701a4221dede8",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT099",
+      "source_campaign_group_id": "CPSC-GROUP-26-142",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "26-142"
+      ],
+      "representative_notice_number": "26-142",
+      "notice_date": "2025-12-11",
+      "product_name": "VEVOR Garment Steamers",
+      "title": "Sanven Technology Recalls VEVOR Steamers Due to Risk of Serious Injury from Burn Hazard",
+      "hazard_hints": [
+        "burn"
+      ],
+      "source_row_ordinal": 560,
+      "source_record_sha256": "9282516c45f9e0d0ac4f0b2217b16ae4140977d80dd6662836354099aab414ac",
+      "source_parsed_row_sha256": "bb77191f2b979e290eec402d743f5491ad18132f90fa7bdead44a745c2bae2cb",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT100",
+      "source_campaign_group_id": "CPSC-GROUP-26-372",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "26-372"
+      ],
+      "representative_notice_number": "26-372",
+      "notice_date": "2026-04-09",
+      "product_name": "Osprey 700 Max and S1 robotic pool vacuums",
+      "title": "Wybotics Recalls Robotic Pool Vacuums Due to Burn and Fire Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 387,
+      "source_record_sha256": "8a17a46304b248c1c70f388e38f4e1d6ee63d98b2393ea24df8ae2285463fd21",
+      "source_parsed_row_sha256": "531d12767c662cb55e7fd624c4b1ae240b8c478146c97f85c36ca0afa96e5d62",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT101",
+      "source_campaign_group_id": "CPSC-GROUP-26-479",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "26-479"
+      ],
+      "representative_notice_number": "26-479",
+      "notice_date": "2026-05-14",
+      "product_name": "Minka Bardon Series Pendant Light Fixtures",
+      "title": "Minka Lighting Group Recalls Bardon Series Pendant Light Fixtures Due to Risk of Serious Injury or Death from an Impact Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 312,
+      "source_record_sha256": "a2ab92cb3798f103f54daa8fa1e53b09a7c6c3f0bccc9bb575dce8e9bf7c01e1",
+      "source_parsed_row_sha256": "99b0198a6dc31ff781b1ca4f453a0722b9790cf2fe4dbfd5ffe9ec693218b4f6",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT102",
+      "source_campaign_group_id": "CPSC-GROUP-26-489",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "26-489"
+      ],
+      "representative_notice_number": "26-489",
+      "notice_date": "2026-05-14",
+      "product_name": "Electric Kettles (ENFINIGY 1.5 l and ENFINIGY Pro 1.5 l)",
+      "title": "ZWILLING J. A. Henckels Aktiengesellschaft Recalls Electric Water Kettles Due to Risk of Serious Injury Due to Burn Hazard",
+      "hazard_hints": [
+        "burn"
+      ],
+      "source_row_ordinal": 302,
+      "source_record_sha256": "e1a7598d193208d9d424c3d8b64c10f42f151cafedaf1f41d1696dadd3d45e90",
+      "source_parsed_row_sha256": "6bdd48b7a2cb76db5e1d87f2e6d7edcaf8822e690a1f12bdaf87907869f52a70",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT103",
+      "source_campaign_group_id": "CPSC-GROUP-26-611",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "26-611"
+      ],
+      "representative_notice_number": "26-611",
+      "notice_date": "2026-07-09",
+      "product_name": "Kobalt 24V and 48V Trimmers, Blowers, Mowers, Chainsaws and Pruning Saws with USB-C Batteries",
+      "title": "Greenworks Tools Recalls 24V and 48V Kobalt Yard Power Tools with USB-C Batteries Due to Risk of Serious Injury from Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 219,
+      "source_record_sha256": "6cf90ff5acb415612e36c1d0d7fce33c97fb309edf38c430ce1ff36788630433",
+      "source_parsed_row_sha256": "142cbe9fe7f54c3dc003325148936a9377ac86a988416ef4a1a11cb450233cde",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT104",
+      "source_campaign_group_id": "CPSC-GROUP-26-798",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "26-798"
+      ],
+      "representative_notice_number": "26-798",
+      "notice_date": "2026-09-24",
+      "product_name": "Portable Sleep Machines with Night Light model number LTD-SM23 and date code 7W15TN",
+      "title": "Love To Dream Recalls Portable Sleep Machines Due to Risk of Injury from Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 80,
+      "source_record_sha256": "bab84d16f366ac451a55347816f2c6166f186a04c9ae5382dd5ef6ba980e2969",
+      "source_parsed_row_sha256": "760f1180374dd97062f6df825452606db37b32cd1f2b416c97549a8a7d83c791",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT105",
+      "source_campaign_group_id": "CPSC-GROUP-27-012",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "27-012"
+      ],
+      "representative_notice_number": "27-012",
+      "notice_date": "2026-10-01",
+      "product_name": "Electric Balloon Pumps",
+      "title": "Dollar Tree Stores Recalls Electric Balloon Pumps Due to Burn Hazard",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 69,
+      "source_record_sha256": "bf0974c86cc23bb3f42eec7c21cf7333727d6192dc27caf07ca2d888c81fa239",
+      "source_parsed_row_sha256": "6fe74b185b4dcdd454a431825bb5461351ee9505399c5dec87b9226089867874",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRT106",
+      "source_campaign_group_id": "CPSC-GROUP-27-097",
+      "assigned_intent": "train",
+      "source_notice_numbers": [
+        "27-097"
+      ],
+      "representative_notice_number": "27-097",
+      "notice_date": "2026-11-19",
+      "product_name": "Ororo PD10K-Pro Rechargeable Lithium-Ion Battery Packs",
+      "title": "Ororo Recalls Rechargeable Lithium-Ion Battery Packs Due to Risk of Serious Injury from Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 10,
+      "source_record_sha256": "52f8369eca54833d2571c0c8ad0d9303d420d58f0630c7a001ef3b574cb534f2",
+      "source_parsed_row_sha256": "8f9bb51f211c5641b46fd93588e6ff5496d6b77d21019b465a2b5839ba12052f",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV001",
+      "source_campaign_group_id": "CPSC-GROUP-15-159",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "15-159",
+        "16-252"
+      ],
+      "representative_notice_number": "15-159",
+      "notice_date": "2015-06-04",
+      "product_name": "Cree® LED T8 replacement lamps",
+      "title": "Cree Recalls LED T8 Lamps Due to Burn Hazard",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 3667,
+      "source_record_sha256": "8b0422caf4476313877c9f33a326a6120a97d8cde036893bdc063e0b6a149a72",
+      "source_parsed_row_sha256": "4fabeee278ea9e02480784ef03828a3611568bdea2fae37b4fee9b8bfb999a65",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV002",
+      "source_campaign_group_id": "CPSC-GROUP-15-182",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "15-182"
+      ],
+      "representative_notice_number": "15-182",
+      "notice_date": "2015-07-15",
+      "product_name": "Cooper Lighting, Portfolio and Utilitech fluorescent lighting fixtures",
+      "title": "Cooper Lighting Recalls Fluorescent Lighting Fixtures Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3639,
+      "source_record_sha256": "3b436591b9a1e13a4d6abfd80a4bfdc394549ef9b6cad983e493e81c7de3df0d",
+      "source_parsed_row_sha256": "a3267cdbaa0bf3bc666347f6b429c08d0b08ad94b70ead1c7991ef9e3fa5459c",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV003",
+      "source_campaign_group_id": "CPSC-GROUP-16-088",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "16-088"
+      ],
+      "representative_notice_number": "16-088",
+      "notice_date": "2016-02-02",
+      "product_name": "Dirt Devil® Total Pet Cyclonic Upright",
+      "title": "Royal Appliance Recalls Dirt Devil Pet Vacuums Due to Electrical Shock Hazard",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 3442,
+      "source_record_sha256": "22f1e35d2ff6242c38337758833f8ffe21ebff54f573938db7072512aa47cbb1",
+      "source_parsed_row_sha256": "f72b47e6ff1b2db19d1983b6c6a0e363d4b44e678c687bb2f91ad8fdb16ea1cf",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV004",
+      "source_campaign_group_id": "CPSC-GROUP-16-148",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "16-148"
+      ],
+      "representative_notice_number": "16-148",
+      "notice_date": "2016-04-18",
+      "product_name": "Rechargeable lithium ion polymer batteries",
+      "title": "Brunton Outdoors Recalls Battery Packs Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3375,
+      "source_record_sha256": "fbcadacdf1db50660303bb5baa68a1e4a5f5b1ed60798fd870d4acc068e044b0",
+      "source_parsed_row_sha256": "b8766a33f8eda4afe7eaa2d1d486d07666a352950f3ae21ca3301229cabef662",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV005",
+      "source_campaign_group_id": "CPSC-GROUP-16-193",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "16-193"
+      ],
+      "representative_notice_number": "16-193",
+      "notice_date": "2016-06-09",
+      "product_name": "Surge protectors",
+      "title": "360 Electrical Recalls Surge Protectors Due to Shock and Fire Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "electric_shock"
+      ],
+      "source_row_ordinal": 3317,
+      "source_record_sha256": "fda58ec0c5d349eeeef90750363652001fb04d6e4e507497a7a18b9004560520",
+      "source_parsed_row_sha256": "4fc613ebeeb1088548807305a458e6204d344f6d57561fca626189c0347c648b",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV006",
+      "source_campaign_group_id": "CPSC-GROUP-16-241",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "16-241",
+        "18-050"
+      ],
+      "representative_notice_number": "16-241",
+      "notice_date": "2016-08-09",
+      "product_name": "Pendant light fixtures",
+      "title": "Flos Recalls Pendant Light Fixtures Due to Risk of Injury",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3258,
+      "source_record_sha256": "0a5dee5d08ad3c37adb87be59f42c702b2ef91f4536f29a3c4f8912e2ea04c1c",
+      "source_parsed_row_sha256": "315cf37830aaf08a00a6621d63da2b50e893b74090adcfff9d001af6fbd1f5e2",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV007",
+      "source_campaign_group_id": "CPSC-GROUP-16-261",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "16-261"
+      ],
+      "representative_notice_number": "16-261",
+      "notice_date": "2016-09-13",
+      "product_name": "Electric blower/vacuum/mulchers",
+      "title": "BLACK+DECKER™ Recalls Electric Blower/Vacuum/Mulchers Due to Laceration Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3232,
+      "source_record_sha256": "dc9a13fab5565c45bf668269d3a2c0ea6eb28b13e0dbac9ed49c495f2215c625",
+      "source_parsed_row_sha256": "89e0edded9058f980fb88057d08bc77905d7b1c65ec49a57545806e28473f386",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV008",
+      "source_campaign_group_id": "CPSC-GROUP-17-101",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "17-101"
+      ],
+      "representative_notice_number": "17-101",
+      "notice_date": "2017-03-02",
+      "product_name": "Electric Blowers",
+      "title": "One World Technologies Recalls Electric Blowers Due to Laceration Hazard; Sold Exclusively at Home Depot",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 3092,
+      "source_record_sha256": "14b4f2a4db2d0d573078841f76dccedb3bd42ed992ac5009285b1ba0404762fd",
+      "source_parsed_row_sha256": "f223bb6f9ae6c5bb6d5775c4c3319bdc751b3507eb528aeac667bc2df849d224",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV009",
+      "source_campaign_group_id": "CPSC-GROUP-17-179",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "17-179"
+      ],
+      "representative_notice_number": "17-179",
+      "notice_date": "2017-06-29",
+      "product_name": "Home Decorators Collection 3-Light and 4-Light Comotti Vanity Fixtures",
+      "title": "Design Solutions International with Home Depot Recalls Light Fixtures Due to Laceration and Burn Hazards",
+      "hazard_hints": [
+        "mechanical_injury",
+        "burn"
+      ],
+      "source_row_ordinal": 2998,
+      "source_record_sha256": "a9ad7105576fc55789bd174f8856522e5ab5ad3eb8d8a36cd9470a053271ef78",
+      "source_parsed_row_sha256": "00ccc08df921cebcd9f8060b2ca28e80e0c64bc6ceea17c7b3192dd954c1ba03",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV010",
+      "source_campaign_group_id": "CPSC-GROUP-17-710",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "17-710"
+      ],
+      "representative_notice_number": "17-710",
+      "notice_date": "2016-11-08",
+      "product_name": "Leaf and lawn vacuums",
+      "title": "Country Home Products Recalls Leaf and Lawn Vacuums Due to Fire and Burn Hazards (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 3183,
+      "source_record_sha256": "5b63464275a8b2716f973a4acfadf6cefbff82fcf3a0077fb36594f026c15441",
+      "source_parsed_row_sha256": "a0f4710207acb732802ddabcc6c5a7b7fa685dde4919a5fdf9e96228b7d70969",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV011",
+      "source_campaign_group_id": "CPSC-GROUP-17-716",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "17-716"
+      ],
+      "representative_notice_number": "17-716",
+      "notice_date": "2016-11-30",
+      "product_name": "Lithium-ion battery",
+      "title": "BioLite Recalls Lanterns Due to Fire Hazard; Sold Exclusively Online at Kickstarter.Com (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 3167,
+      "source_record_sha256": "cd1a296231bbd1bfe998c8ae2fb183d7efda3d27bbbda3bfca931bb7fb008fc4",
+      "source_parsed_row_sha256": "e9f99365dd38c31208cc63bce82553323d361533c360c0ccc75e3ca2e6cfcffb",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV012",
+      "source_campaign_group_id": "CPSC-GROUP-18-100",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "18-100"
+      ],
+      "representative_notice_number": "18-100",
+      "notice_date": "2018-02-15",
+      "product_name": "Electric heated blankets and throws",
+      "title": "Rural King Recalls Electric Blankets and Throws Due to Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2826,
+      "source_record_sha256": "0c70fc882b31b6b17673cc54763f5716737fc296dc0d1273f3f2b908d52f472a",
+      "source_parsed_row_sha256": "59ca897b3e3baba8abe85be61c8b888d34ddda85aeff14c587d37db4f645f284",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV013",
+      "source_campaign_group_id": "CPSC-GROUP-18-747",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "18-747"
+      ],
+      "representative_notice_number": "18-747",
+      "notice_date": "2018-06-12",
+      "product_name": "Amnon floor lamps",
+      "title": "Ashley Furniture Recalls Floor Lamps Due to Burn Hazard (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2737,
+      "source_record_sha256": "0d4ee005ec6790e3231fb3d23e1a32450c48d7a8aca6ae763e431129efe040bf",
+      "source_parsed_row_sha256": "d7ac147800b431ff5b83e836c9463194b6ba37f59e612570f396f80409583425",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV014",
+      "source_campaign_group_id": "CPSC-GROUP-18-748",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "18-748"
+      ],
+      "representative_notice_number": "18-748",
+      "notice_date": "2018-06-26",
+      "product_name": "Stanley workbench LED light and power stations",
+      "title": "Baccus Recalls Stanley Workbench LED Light and Power Stations Due to Shock and Electrocution Hazards (Recall Alert)",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 2733,
+      "source_record_sha256": "50e6fc7a1084c426a44339e7f9aa681e3a2e3b9b5b70cba5b7b41d877bad9c04",
+      "source_parsed_row_sha256": "940d2105ec520fd74f5d6a9365cb726aeb29d526e9950e9b46b828e6d1a2fd98",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV015",
+      "source_campaign_group_id": "CPSC-GROUP-19-036",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "19-036"
+      ],
+      "representative_notice_number": "19-036",
+      "notice_date": "2018-11-20",
+      "product_name": "Smart Thermaflo Bathroom Heater Fans with nightlight",
+      "title": "Seabreeze International Recalls Bathroom Heaters Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2624,
+      "source_record_sha256": "1c32542047d0559a2b7de9f46e8f67b225d968f14ff5cd279f22f8b589963979",
+      "source_parsed_row_sha256": "9b78e3ea9d0881e00adce69e16dd64e8b6b6cce6688021b1c7eece6515cb2006",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV016",
+      "source_campaign_group_id": "CPSC-GROUP-19-060",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "19-060"
+      ],
+      "representative_notice_number": "19-060",
+      "notice_date": "2019-02-06",
+      "product_name": "Hybrid Power Adapters sold with Power Banks",
+      "title": "Dell Recalls Hybrid Power Adapters Sold with Power Banks Due to Shock Hazard",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2598,
+      "source_record_sha256": "4a70cb1775529170f412f05ed981a2daa51cf995a2ea0b0d1929249cdc34fbd4",
+      "source_parsed_row_sha256": "786697e5b6bf0ee34fb5026aacddfe00dd22a378a8d02c8163b7b2aeff528089",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV017",
+      "source_campaign_group_id": "CPSC-GROUP-19-131",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "19-131"
+      ],
+      "representative_notice_number": "19-131",
+      "notice_date": "2019-06-04",
+      "product_name": "Small Stratton glass pendant light fixtures",
+      "title": "Generation Brands Recalls Glass Pendant Light Fixtures Due to Risk of Injury",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 2513,
+      "source_record_sha256": "1eeb1d1ef3b7196fc90e399d21632baf9bc090ef5f6acccdf832640e78b72dc5",
+      "source_parsed_row_sha256": "3e3f03f849b38b808f85c539c4ffe4eec1b10b0410f7cbc2863a1b202ba9b881",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV018",
+      "source_campaign_group_id": "CPSC-GROUP-19-152",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "19-152"
+      ],
+      "representative_notice_number": "19-152",
+      "notice_date": "2019-06-27",
+      "product_name": "15-inch MacBook Pro laptop computers",
+      "title": "Apple Recalls 15-Inch MacBook Pro Laptop Computers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2490,
+      "source_record_sha256": "c215348f0f1c99e194abd0499aceee5fb0ece24078167a0d85f4c5567fdd7992",
+      "source_parsed_row_sha256": "ce28b62c10463c0c277b5072f5dce50f1cc6341e1430f84b3ef1a64b06e32f6e",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV019",
+      "source_campaign_group_id": "CPSC-GROUP-20-123",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "20-123"
+      ],
+      "representative_notice_number": "20-123",
+      "notice_date": "2020-05-14",
+      "product_name": "Hampton Bay, Patriot Lighting and Paradise light kits with Sterno Home LED power supplies",
+      "title": "Sterno Home Recalls Path Light Kits With LED Power Supplies Due to Shock Hazard",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 2267,
+      "source_record_sha256": "0f452880c661c99091b24cd4928b94daefd368adba443de6de1815c424490e8f",
+      "source_parsed_row_sha256": "f3b7a7a60d6f96216760b514b1af7a9c19a57b5349ef0c1355f2e7503e835fc1",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV020",
+      "source_campaign_group_id": "CPSC-GROUP-21-043",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "21-043"
+      ],
+      "representative_notice_number": "21-043",
+      "notice_date": "2020-12-09",
+      "product_name": "Children’s flashlights",
+      "title": "Spirit Halloween Recalls Children’s Flashlights Due to Fire and Burn Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 2120,
+      "source_record_sha256": "cff25541c4b531d38a1cfeb7d6bbf2d1e93812b03c864741abaf9d1c622fc86e",
+      "source_parsed_row_sha256": "2225104af1f4d40abb0c81e46b269d256ae9fa12831fbdcdaef45bbf17655682",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV021",
+      "source_campaign_group_id": "CPSC-GROUP-21-110",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "21-110"
+      ],
+      "representative_notice_number": "21-110",
+      "notice_date": "2021-04-14",
+      "product_name": "Charging Cases Sold with Audio-Technica Wireless Headphones, Model ATH-CK3TW",
+      "title": "Audio-Technica Recalls Charging Cases Sold with Wireless Headphones Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2046,
+      "source_record_sha256": "b7fc2393faafeacaea81bd338e0f6f2f89ce2b888fc5400222728d1025fab091",
+      "source_parsed_row_sha256": "282f4bd592f5e2e21a15935cc579585258f492acb4349857381827b1167ac81f",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV022",
+      "source_campaign_group_id": "CPSC-GROUP-21-138",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "21-138"
+      ],
+      "representative_notice_number": "21-138",
+      "notice_date": "2021-05-26",
+      "product_name": "Joy/JM-branded My Little Steamer® and My Little Steamer® Go Mini",
+      "title": "HSN Recalls 5.4 Million Handheld Clothing Steamers Due to Serious Burn Hazard",
+      "hazard_hints": [
+        "burn"
+      ],
+      "source_row_ordinal": 2011,
+      "source_record_sha256": "e844b1f745f6157e26fbefb61430b7b6299db557d101edb55e5a22f1aff99743",
+      "source_parsed_row_sha256": "3cce9e362fe5beeff37f5c53760fff7ec707dae1df58fb5d4f6ed1501f241903",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV023",
+      "source_campaign_group_id": "CPSC-GROUP-21-703",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "21-703"
+      ],
+      "representative_notice_number": "21-703",
+      "notice_date": "2020-10-15",
+      "product_name": "Homerygardens™ 4-Outlet, 6’ Foot Long Indoor and Outdoor Extension Cord Splitters",
+      "title": "Sales BSD Recalls Homerygardens Extension Cord Splitters Due to Fire Hazard (Recall Alert)",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 2163,
+      "source_record_sha256": "4241b8e89f0842237627a243f26590852888819026eb2e765c24e6aeb0d90114",
+      "source_parsed_row_sha256": "a73ed1777a246dc84ffc896e88de58beacb0f9bc2d94b962293e35c47a5edc28",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV024",
+      "source_campaign_group_id": "CPSC-GROUP-22-042",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "22-042"
+      ],
+      "representative_notice_number": "22-042",
+      "notice_date": "2021-12-29",
+      "product_name": "American Angler Electric Fillet Knives",
+      "title": "Scott Fetzer Consumer Brands Recalls American Angler Electric Fillet Knives Due to Laceration Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1885,
+      "source_record_sha256": "3354e03c340f4aa6113110cbe0115c0003b5e9e6c2129517fd1242cbe850b93d",
+      "source_parsed_row_sha256": "75017762a3f59907624c6d476741c81778120382b67b04d71d76e29286bac9a7",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV025",
+      "source_campaign_group_id": "CPSC-GROUP-23-158",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "23-158"
+      ],
+      "representative_notice_number": "23-158",
+      "notice_date": "2023-03-16",
+      "product_name": "STIHL docking stations sold with STIHL iMOW® robotic lawn mowers",
+      "title": "STIHL Incorporated Recalls Docking Stations Sold with STIHL iMOW Robotic Lawn Mowers Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1512,
+      "source_record_sha256": "6a20d484adbc2fbedebc4fd65f63850a29979ff8cce754785afb5376a0e09d40",
+      "source_parsed_row_sha256": "c2fc57b19773c91b7d59f28fef3880af91ad995547bcbd455b4e8d936282064c",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV026",
+      "source_campaign_group_id": "CPSC-GROUP-24-051",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "24-051"
+      ],
+      "representative_notice_number": "24-051",
+      "notice_date": "2023-12-14",
+      "product_name": "PowerXL™ DUAF-10 and DUAF-005 Vortex Dual-Basket Air Fryers",
+      "title": "Empower Brands Recalls Power XL Dual Basket Air Fryers Due to Burn Hazard",
+      "hazard_hints": [
+        "mechanical_injury",
+        "burn"
+      ],
+      "source_row_ordinal": 1284,
+      "source_record_sha256": "806ad9368be97f09b9d8a79f7c3d3913ae49ed49a2e8667b6adb4758efdb8ba5",
+      "source_parsed_row_sha256": "de39b253b5670b79e4c3e732fd837fef7c30fa9c895361c06a74aa4575376a74",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV027",
+      "source_campaign_group_id": "CPSC-GROUP-24-099",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "24-099"
+      ],
+      "representative_notice_number": "24-099",
+      "notice_date": "2024-02-01",
+      "product_name": "DECEMBER HOME® Replacement Light Bulbs",
+      "title": "Meijer Recalls December Home Branded “Candelabra” Style Light Bulbs Due to Laceration Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1244,
+      "source_record_sha256": "9b3282ef32fc0ab1df5a26bcc31b81e83757d7d841104481e89b9ca689a2bc2f",
+      "source_parsed_row_sha256": "086590bfad72da20c3e75668c8179a4dee5cae1ec5d0c29768d2275853861b46",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV028",
+      "source_campaign_group_id": "CPSC-GROUP-24-107",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "24-107"
+      ],
+      "representative_notice_number": "24-107",
+      "notice_date": "2024-02-01",
+      "product_name": "BISSELL® brand Multi Reach Hand and Floor Vacuum Cleaners",
+      "title": "BISSELL Recalls Multi Reach Hand and Floor Vacuum Cleaners Due to Fire Hazard",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1239,
+      "source_record_sha256": "0db21d7e91cdfb0dd86753d74406900e82042d0c2e39944f260cb337fd08ff14",
+      "source_parsed_row_sha256": "96bbf05420b185432fa509528bc04a44d195b532aad2acad4a79a7dfc60d426d",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV029",
+      "source_campaign_group_id": "CPSC-GROUP-24-116",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "24-116"
+      ],
+      "representative_notice_number": "24-116",
+      "notice_date": "2024-02-15",
+      "product_name": "Digital Electric Smokers",
+      "title": "Char-Broil Recalls Digital Electric Smokers Due to Risk of Electric Shock",
+      "hazard_hints": [
+        "electric_shock"
+      ],
+      "source_row_ordinal": 1230,
+      "source_record_sha256": "b663a6cdcc4769d965f8a9e1a4bd3ac7de010dd2f55087f894f4652a36bbd689",
+      "source_parsed_row_sha256": "4e76e62ccc41c559d3fe2272a52e31af532e7e397f28698b9b3b4b58379517ae",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV030",
+      "source_campaign_group_id": "CPSC-GROUP-24-122",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "24-122"
+      ],
+      "representative_notice_number": "24-122",
+      "notice_date": "2024-02-21",
+      "product_name": "Toshiba Laptop AC Adapters",
+      "title": "Dynabook Americas Recalls 15.5 Million Toshiba Laptop AC Adapters Due to Burn and Fire Hazards",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 1226,
+      "source_record_sha256": "7bedb9b7eba2ccd28983b8859be4773013f4e77f6745a92bcd6812c14086eeb9",
+      "source_parsed_row_sha256": "9032adeb8f020c748dd718ce50d2904965bafdb1ee05fbfeba1e0daf667555b8",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV031",
+      "source_campaign_group_id": "CPSC-GROUP-24-226",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "24-226"
+      ],
+      "representative_notice_number": "24-226",
+      "notice_date": "2024-05-09",
+      "product_name": "ZLINE Wall Ovens",
+      "title": "ZLINE Recalls Built-In Electric Wall Ovens Due to Impact Injury Hazard",
+      "hazard_hints": [
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 1137,
+      "source_record_sha256": "795712861502bb984f92805fb37a7f89c2e49e9957eb6d6b8d331f4d9b0995e8",
+      "source_parsed_row_sha256": "2fe233180a75ddc33411c4343f603dd86a9127726801dd84363f2defa21139b4",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV032",
+      "source_campaign_group_id": "CPSC-GROUP-24-285",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "24-285"
+      ],
+      "representative_notice_number": "24-285",
+      "notice_date": "2024-06-27",
+      "product_name": "Brookstone TurboVac Handheld Rechargeable Vacuums",
+      "title": "Southern Telecom Recalls Brookstone TurboVac Handheld Rechargeable Vacuums Due to Fire Hazard; Sold Exclusively at Belk",
+      "hazard_hints": [
+        "thermal_fire"
+      ],
+      "source_row_ordinal": 1093,
+      "source_record_sha256": "c584e3516d1301438688708cc5f25cfbb6657c51100e82bc99f05d86ccddfa01",
+      "source_parsed_row_sha256": "9a2998a2e49e5f3203d05677a85bf32b6eda570b1c76a98dcef6e1beb1a603fb",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV033",
+      "source_campaign_group_id": "CPSC-GROUP-25-016",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "25-016"
+      ],
+      "representative_notice_number": "25-016",
+      "notice_date": "2024-10-10",
+      "product_name": "Halloween Projector Flashlights",
+      "title": "NPW Group Recalls Halloween Projector Flashlights Due to Fire and Burn Hazards; Sold Exclusively at Target",
+      "hazard_hints": [
+        "thermal_fire",
+        "burn"
+      ],
+      "source_row_ordinal": 1022,
+      "source_record_sha256": "474c5eec07131ef079d4852ad040d53e978d667594af84c2d3e15ffe90429272",
+      "source_parsed_row_sha256": "1ed2a86c5909e4cb4b83fcdf22e607191756e9d6cea96e6fa9620a5db59f126d",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV034",
+      "source_campaign_group_id": "CPSC-GROUP-25-112",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "25-112"
+      ],
+      "representative_notice_number": "25-112",
+      "notice_date": "2025-01-30",
+      "product_name": "6-in-1 Multi Styler and 5-in-1 Multi Styler Hair Dryers",
+      "title": "AliExpress Recalls Multi Styler Hair Dryers Due to Electrocution or Shock Hazards; Sold on AliExpress.com",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 942,
+      "source_record_sha256": "968ff29824e5ba9b4215d47e329a2fec31655fc875021ffa75f063f8f956ba27",
+      "source_parsed_row_sha256": "c7774dc3b2a091382d4b018ff8c59b96ec9baafb36f7bf70f872745fa9ff5b5b",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    },
+    {
+      "root_id": "BRV035",
+      "source_campaign_group_id": "CPSC-GROUP-25-257",
+      "assigned_intent": "validation",
+      "source_notice_numbers": [
+        "25-257"
+      ],
+      "representative_notice_number": "25-257",
+      "notice_date": "2025-05-08",
+      "product_name": "Bliss Hair Dryers",
+      "title": "Legend Brands Recalls Bliss Hair Dryers Due to Risk of Serious Injury or Death from Electrocution and Shock Hazards; Sold Exclusively at Burlington Stores",
+      "hazard_hints": [
+        "electric_shock",
+        "mechanical_injury"
+      ],
+      "source_row_ordinal": 815,
+      "source_record_sha256": "08451abd333e56aa58a171f52acbf9523e09d343cb860fa750a079f269040698",
+      "source_parsed_row_sha256": "efa8dda73f17f94db7edef2230cd22837e2b6f4e94f4eee23da5776e4d01255a",
+      "source_verification": "official_pinned_CSV_record_not_individual_notice_page",
+      "authoring_status": "pending",
+      "source_independence_established": false
+    }
+  ],
+  "source_groups_pending": 141,
+  "train_root_count": 106,
+  "validation_root_count": 35,
+  "training_authorized": false,
+  "user_review_completed": false
+}

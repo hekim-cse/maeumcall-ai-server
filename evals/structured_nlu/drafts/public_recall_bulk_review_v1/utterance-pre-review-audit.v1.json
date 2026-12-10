@@ -1,0 +1,499 @@
+{
+  "scope": "unreviewed_public_recall_fictional_utterance_geometry_and_similarity_audit",
+  "checked_input_sha256": {
+    "train-a-utterances.v1.json": "795baa02edbb3d771141860e76d09c7b287a9dc1d1be73f96542618e2acbbf19",
+    "train-b-utterances.v1.json": "b457eb23b41459a5a272b7dd1eb794afcd6f2952a99ef74cebb131ff96b60ee2",
+    "validation-utterances.v1.json": "77af0492eee7a7e67ede9b5797124d3632680f919fd648542d179a4995ec6c0e",
+    "bulk-authoring-roots.v1.json": "9f6dfa4c473f87098fe1dd556f24953bbef7bf510b48c12bea75dec494ecc4ba",
+    "liquid-supplement-roots.v1.json": "393c55f5e2e73caff7ae3af9a6e2fa4a6173efb82ed0ba38a9fafbb62ef0bd31"
+  },
+  "prior_development_source_hashes": {
+    "TR": "8a48c4fe59d4af5e91a32287bd458fc476069f1c32048c1f4e2f9b91ee4bb842",
+    "ND": "e699341b7141aeeefe733bf6a44172d877e15bf1e053814c584f03ceb16f276d",
+    "ACQ": "3b8727b33c05cbbfcd1c49cfa34ea31360d55864c702ad9c73bdddf8fe1b163b"
+  },
+  "prior_public_pilot_sha256": "443c1c812035a9607d618a5392c1e4a8c0bd6d51bda44c5eeb92246b75ac8a03",
+  "roots": 153,
+  "utterances": 306,
+  "counts_by_intent": {
+    "train": 228,
+    "validation": 78
+  },
+  "occurrence_by_intent": {
+    "train": {
+      "observed": 91,
+      "uncertain": 26,
+      "nonoccurring": 48,
+      "none": 63
+    },
+    "validation": {
+      "observed": 22,
+      "uncertain": 16,
+      "nonoccurring": 19,
+      "none": 21
+    }
+  },
+  "similarity": {
+    "new_vs_prior_exposed": {
+      "pair_count": 99144,
+      "exact_normalized_pairs": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [
+        [
+          "BRT024-B",
+          "AV08",
+          0.71428571
+        ],
+        [
+          "BRT059-B",
+          "TR069",
+          0.7
+        ],
+        [
+          "BRT068-A",
+          "TR164",
+          0.7
+        ],
+        [
+          "BRT068-A",
+          "TR176",
+          0.78571429
+        ],
+        [
+          "BRT073-A",
+          "TR117",
+          0.70588235
+        ],
+        [
+          "BRT079-A",
+          "TR164",
+          0.77777778
+        ],
+        [
+          "BRT089-A",
+          "TR164",
+          0.77777778
+        ],
+        [
+          "BRT103-A",
+          "TR164",
+          0.7
+        ],
+        [
+          "BRV010-A",
+          "TR206",
+          0.72222222
+        ]
+      ],
+      "max_lexical": [
+        0.22,
+        "BRT033-A",
+        "TR037"
+      ],
+      "max_template": [
+        0.7857142857142857,
+        "BRT068-A",
+        "TR176"
+      ]
+    },
+    "new_internal": {
+      "pair_count": 46665,
+      "exact_normalized_pairs": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [
+        [
+          "BRT002-A",
+          "BRV027-B",
+          0.74418605
+        ],
+        [
+          "BRT004-A",
+          "BRT055-A",
+          0.7
+        ],
+        [
+          "BRT005-B",
+          "BRV014-B",
+          0.73684211
+        ],
+        [
+          "BRT005-B",
+          "BRV029-B",
+          0.71428571
+        ],
+        [
+          "BRT010-A",
+          "BRT012-A",
+          0.75675676
+        ],
+        [
+          "BRT010-A",
+          "BRT038-A",
+          0.7
+        ],
+        [
+          "BRT012-B",
+          "BRT022-A",
+          0.7
+        ],
+        [
+          "BRT012-B",
+          "BRV016-A",
+          0.71428571
+        ],
+        [
+          "BRT015-A",
+          "BRT022-A",
+          0.72727273
+        ],
+        [
+          "BRT021-A",
+          "BRV027-B",
+          0.76923077
+        ],
+        [
+          "BRT022-A",
+          "BRT091-B",
+          0.7027027
+        ],
+        [
+          "BRT023-A",
+          "BRT053-A",
+          0.72727273
+        ],
+        [
+          "BRT023-B",
+          "BRT042-B",
+          0.71428571
+        ],
+        [
+          "BRT023-B",
+          "BRV014-B",
+          0.7804878
+        ],
+        [
+          "BRT026-B",
+          "BRT085-B",
+          0.71794872
+        ],
+        [
+          "BRT028-B",
+          "BRT051-B",
+          0.84848485
+        ],
+        [
+          "BRT031-B",
+          "BRT051-B",
+          0.70588235
+        ],
+        [
+          "BRT039-B",
+          "BRT056-B",
+          0.71428571
+        ],
+        [
+          "BRT040-B",
+          "BRV014-B",
+          0.73684211
+        ],
+        [
+          "BRT040-B",
+          "BRV029-B",
+          0.71428571
+        ],
+        [
+          "BRT042-B",
+          "BRV011-B",
+          0.72727273
+        ],
+        [
+          "BRT042-B",
+          "BRV014-B",
+          0.76923077
+        ],
+        [
+          "BRT057-A",
+          "BRT105-A",
+          0.70967742
+        ],
+        [
+          "BRT060-A",
+          "BRT104-A",
+          0.70588235
+        ],
+        [
+          "BRT060-B",
+          "BRT072-B",
+          0.70588235
+        ],
+        [
+          "BRT061-A",
+          "BRT096-A",
+          0.8
+        ],
+        [
+          "BRT064-B",
+          "BRT101-B",
+          0.73333333
+        ],
+        [
+          "BRT068-A",
+          "BRT079-A",
+          0.72727273
+        ],
+        [
+          "BRT068-A",
+          "BRT103-A",
+          0.75
+        ],
+        [
+          "BRT075-A",
+          "BRT089-A",
+          0.75
+        ],
+        [
+          "BRT078-A",
+          "BRT097-A",
+          0.82352941
+        ],
+        [
+          "BRT078-B",
+          "BRT101-B",
+          0.70588235
+        ],
+        [
+          "BRT079-A",
+          "BRT089-A",
+          0.8
+        ],
+        [
+          "BRT079-A",
+          "BRT103-A",
+          0.72727273
+        ],
+        [
+          "BRT082-A",
+          "BRT097-A",
+          0.7027027
+        ],
+        [
+          "BRT082-B",
+          "LV04-B",
+          0.70588235
+        ],
+        [
+          "BRT092-B",
+          "BRT104-B",
+          0.81481481
+        ],
+        [
+          "BRT092-B",
+          "BRV025-B",
+          0.71428571
+        ],
+        [
+          "BRT096-B",
+          "BRV030-B",
+          0.70967742
+        ],
+        [
+          "BRT099-B",
+          "BRV023-B",
+          0.81818182
+        ],
+        [
+          "BRT099-B",
+          "BRV032-B",
+          0.75
+        ],
+        [
+          "BRT099-B",
+          "BRV034-B",
+          0.7
+        ],
+        [
+          "BRT101-A",
+          "LT06-A",
+          0.76923077
+        ],
+        [
+          "BRT101-B",
+          "BRV009-B",
+          0.7027027
+        ],
+        [
+          "LT05-B",
+          "LV01-B",
+          0.73684211
+        ],
+        [
+          "LT07-B",
+          "LV03-A",
+          0.71794872
+        ],
+        [
+          "BRV007-B",
+          "BRV035-B",
+          0.82758621
+        ],
+        [
+          "BRV011-B",
+          "BRV014-B",
+          0.79069767
+        ],
+        [
+          "BRV014-B",
+          "BRV029-B",
+          0.76190476
+        ],
+        [
+          "BRV017-B",
+          "BRV019-B",
+          0.8
+        ],
+        [
+          "BRV030-B",
+          "LV04-B",
+          0.70588235
+        ],
+        [
+          "BRV034-B",
+          "BRV035-B",
+          0.81818182
+        ]
+      ],
+      "max_lexical": [
+        0.22727272727272727,
+        "BRT078-A",
+        "BRT097-A"
+      ],
+      "max_template": [
+        0.8484848484848485,
+        "BRT028-B",
+        "BRT051-B"
+      ]
+    },
+    "train_validation_intent": {
+      "pair_count": 17784,
+      "exact_normalized_pairs": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [
+        [
+          "BRT002-A",
+          "BRV027-B",
+          0.74418605
+        ],
+        [
+          "BRT005-B",
+          "BRV014-B",
+          0.73684211
+        ],
+        [
+          "BRT005-B",
+          "BRV029-B",
+          0.71428571
+        ],
+        [
+          "BRT012-B",
+          "BRV016-A",
+          0.71428571
+        ],
+        [
+          "BRT021-A",
+          "BRV027-B",
+          0.76923077
+        ],
+        [
+          "BRT023-B",
+          "BRV014-B",
+          0.7804878
+        ],
+        [
+          "BRT040-B",
+          "BRV014-B",
+          0.73684211
+        ],
+        [
+          "BRT040-B",
+          "BRV029-B",
+          0.71428571
+        ],
+        [
+          "BRT042-B",
+          "BRV011-B",
+          0.72727273
+        ],
+        [
+          "BRT042-B",
+          "BRV014-B",
+          0.76923077
+        ],
+        [
+          "BRT082-B",
+          "LV04-B",
+          0.70588235
+        ],
+        [
+          "BRT092-B",
+          "BRV025-B",
+          0.71428571
+        ],
+        [
+          "BRT096-B",
+          "BRV030-B",
+          0.70967742
+        ],
+        [
+          "BRT099-B",
+          "BRV023-B",
+          0.81818182
+        ],
+        [
+          "BRT099-B",
+          "BRV032-B",
+          0.75
+        ],
+        [
+          "BRT099-B",
+          "BRV034-B",
+          0.7
+        ],
+        [
+          "BRT101-B",
+          "BRV009-B",
+          0.7027027
+        ],
+        [
+          "LT05-B",
+          "LV01-B",
+          0.73684211
+        ],
+        [
+          "LT07-B",
+          "LV03-A",
+          0.71794872
+        ]
+      ],
+      "max_lexical": [
+        0.22727272727272727,
+        "BRT005-B",
+        "BRV014-B"
+      ],
+      "max_template": [
+        0.8181818181818182,
+        "BRT099-B",
+        "BRV023-B"
+      ]
+    }
+  },
+  "runtime": {
+    "kiwi": "0.23.2",
+    "method": "NFC whitespace normalization, trigram set Jaccard threshold .30, existing masked Kiwi template SequenceMatcher .70"
+  },
+  "new_source_group_independence_established": false,
+  "human_authored": false,
+  "user_review_completed": false,
+  "training_authorized": false,
+  "model_invoked": false,
+  "sealed_data_used": false
+}

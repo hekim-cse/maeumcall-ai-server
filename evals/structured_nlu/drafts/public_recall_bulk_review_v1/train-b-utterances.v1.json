@@ -1,0 +1,1904 @@
+{
+  "scope": "unreviewed_fictional_korean_bulk_training_intent_draft_not_actual_incident",
+  "common_ai_provenance": true,
+  "independent_human_authorship": false,
+  "training_authorized": false,
+  "model_invoked": false,
+  "cases": [
+    {
+      "id": "BRT054-A",
+      "root_id": "BRT054",
+      "assigned_intent": "train",
+      "source_notice_number": "20-138",
+      "user_message": "청소할 때마다 흡입력이 약해지더니 오늘은 본체 뒤쪽에서 타는 냄새가 올라왔어요. 수리 접수할게요.",
+      "proposed_events": [
+        {
+          "quote": "본체 뒤쪽에서 타는 냄새가 올라왔어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT054-B",
+      "root_id": "BRT054",
+      "assigned_intent": "train",
+      "source_notice_number": "20-138",
+      "user_message": "무선 청소기가 아니라 유선 모델인데 호스만 따로 구할 수 있을까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT055-A",
+      "root_id": "BRT055",
+      "assigned_intent": "train",
+      "source_notice_number": "20-175",
+      "user_message": "책상 형광등을 쓰다가 스위치를 건드렸는데 손끝이 데었어요. 램프 수리 가능한가요?",
+      "proposed_events": [
+        {
+          "quote": "손끝이 데었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT055-B",
+      "root_id": "BRT055",
+      "assigned_intent": "train",
+      "source_notice_number": "20-175",
+      "user_message": "책상 등 밝기를 조절할 때 손가락에 열이 닿을까 걱정입니다. 아직 화상은 없어요.",
+      "proposed_events": [
+        {
+          "quote": "아직 화상은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT056-A",
+      "root_id": "BRT056",
+      "assigned_intent": "train",
+      "source_notice_number": "20-707",
+      "user_message": "디지털 액자를 옮기던 중 그 액자 전원 어댑터를 만졌더니 손에 전기가 오는 느낌이 들었습니다.",
+      "proposed_events": [
+        {
+          "quote": "손에 전기가 오는 느낌이 들었습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT056-B",
+      "root_id": "BRT056",
+      "assigned_intent": "train",
+      "source_notice_number": "20-707",
+      "user_message": "사진 액자가 자꾸 꺼져요. 전용 전원부를 추가로 주문하고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT057-A",
+      "root_id": "BRT057",
+      "assigned_intent": "train",
+      "source_notice_number": "21-003",
+      "user_message": "충전 겸용 휴대전화 케이스를 썼다가 케이스가 너무 뜨거워서 손을 뗐어요.",
+      "proposed_events": [
+        {
+          "quote": "케이스가 너무 뜨거워서 손을 뗐어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT057-B",
+      "root_id": "BRT057",
+      "assigned_intent": "train",
+      "source_notice_number": "21-003",
+      "user_message": "보조배터리 케이스를 처음 받아서 아직 사용 전입니다. 사용 중에 손을 델 가능성이 있나요?",
+      "proposed_events": [
+        {
+          "quote": "사용 중에 손을 델 가능성이 있나요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT058-A",
+      "root_id": "BRT058",
+      "assigned_intent": "train",
+      "source_notice_number": "21-013",
+      "user_message": "서지 보호 장치가 따로 있는데 어젯밤 거기서 연기가 나왔습니다. 점검 요청합니다.",
+      "proposed_events": [
+        {
+          "quote": "거기서 연기가 나왔습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT058-B",
+      "root_id": "BRT058",
+      "assigned_intent": "train",
+      "source_notice_number": "21-013",
+      "user_message": "전기 서지 보호 장치의 상태 표시등이 계속 꺼져 있습니다. 교체 비용이 궁금해요.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT059-A",
+      "root_id": "BRT059",
+      "assigned_intent": "train",
+      "source_notice_number": "21-037",
+      "user_message": "여행용 복합 충전기를 꽂았을 때 연기가 난 것 같았지만 먼지인지 구별하지 못했습니다.",
+      "proposed_events": [
+        {
+          "quote": "연기가 난 것 같았지만 먼지인지 구별하지 못했습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT059-B",
+      "root_id": "BRT059",
+      "assigned_intent": "train",
+      "source_notice_number": "21-037",
+      "user_message": "무선 충전기와 보조배터리가 한 세트로 들어 있는 상품이에요. 구성품 하나가 빠졌습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT060-A",
+      "root_id": "BRT060",
+      "assigned_intent": "train",
+      "source_notice_number": "21-050",
+      "user_message": "휴대용 전원 장치 전용 급속 충전 전원부가 사용 중 심하게 달아올랐습니다.",
+      "proposed_events": [
+        {
+          "quote": "급속 충전 전원부가 사용 중 심하게 달아올랐습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT060-B",
+      "root_id": "BRT060",
+      "assigned_intent": "train",
+      "source_notice_number": "21-050",
+      "user_message": "파워스테이션용 전원공급기 규격을 알고 싶어요. 발열 같은 이상은 없었습니다.",
+      "proposed_events": [
+        {
+          "quote": "발열 같은 이상은 없었습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT061-A",
+      "root_id": "BRT061",
+      "assigned_intent": "train",
+      "source_notice_number": "21-098",
+      "user_message": "정원용 배터리 분무기 충전 부위에 연기 같은 게 보였는데 확실히 연기인지 모르겠어요.",
+      "proposed_events": [
+        {
+          "quote": "충전 부위에 연기 같은 게 보였는데 확실히 연기인지 모르겠어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT061-B",
+      "root_id": "BRT061",
+      "assigned_intent": "train",
+      "source_notice_number": "21-098",
+      "user_message": "정원에 쓰는 전동 분무기 분사 노즐이 막혀서 새 부품을 문의드립니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT062-A",
+      "root_id": "BRT062",
+      "assigned_intent": "train",
+      "source_notice_number": "21-701",
+      "user_message": "베란다 천장 선풍기 날개가 돌아가던 중 날개 하나가 떨어졌습니다.",
+      "proposed_events": [
+        {
+          "quote": "날개 하나가 떨어졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT062-B",
+      "root_id": "BRT062",
+      "assigned_intent": "train",
+      "source_notice_number": "21-701",
+      "user_message": "야외 천장형 팬을 설치했는데 정말 큰 소리가 납니다. 날개 이탈은 없었어요.",
+      "proposed_events": [
+        {
+          "quote": "날개 이탈은 없었어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT063-A",
+      "root_id": "BRT063",
+      "assigned_intent": "train",
+      "source_notice_number": "21-708",
+      "user_message": "전기 담요로 다리를 덮고 있다가 담요 끝이 검게 그슬린 걸 봤습니다.",
+      "proposed_events": [
+        {
+          "quote": "담요 끝이 검게 그슬린 걸 봤습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT063-B",
+      "root_id": "BRT063",
+      "assigned_intent": "train",
+      "source_notice_number": "21-708",
+      "user_message": "온열 담요가 켜짐 상태인데 리모컨 숫자가 잘 안 보여요. 화면 수리가 되나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT064-A",
+      "root_id": "BRT064",
+      "assigned_intent": "train",
+      "source_notice_number": "22-078",
+      "user_message": "전동 세척기가 작동하는 중 분사기 손잡이에서 호스가 빠져 갑자기 튀었어요. 접수하고 싶습니다.",
+      "proposed_events": [
+        {
+          "quote": "분사기 손잡이에서 호스가 빠져 갑자기 튀었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT064-B",
+      "root_id": "BRT064",
+      "assigned_intent": "train",
+      "source_notice_number": "22-078",
+      "user_message": "고압 세척기 손잡이를 교체하고 싶은데 부품 배송이 별도로 되나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT065-A",
+      "root_id": "BRT065",
+      "assigned_intent": "train",
+      "source_notice_number": "22-123",
+      "user_message": "온열 블랭킷을 켠 뒤 가운데만 비정상적으로 뜨거운 것 같았는데 확실하지 않았어요.",
+      "proposed_events": [
+        {
+          "quote": "가운데만 비정상적으로 뜨거운 것 같았는데 확실하지 않았어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT065-B",
+      "root_id": "BRT065",
+      "assigned_intent": "train",
+      "source_notice_number": "22-123",
+      "user_message": "전기 담요의 자동 종료 시간이 얼마나 되는지 확인하고 싶어요.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT066-A",
+      "root_id": "BRT066",
+      "assigned_intent": "train",
+      "source_notice_number": "22-143",
+      "user_message": "냉장고 얼음 보관통에 깨진 플라스틱 조각이 섞여 나왔습니다. 제빙기 수리 접수할게요.",
+      "proposed_events": [
+        {
+          "quote": "깨진 플라스틱 조각이 섞여 나왔습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT066-B",
+      "root_id": "BRT066",
+      "assigned_intent": "train",
+      "source_notice_number": "22-143",
+      "user_message": "자동 제빙기의 부속이 깨져서 얼음에 떨어질까 염려됩니다. 조각이 나온 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "조각이 나온 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT067-A",
+      "root_id": "BRT067",
+      "assigned_intent": "train",
+      "source_notice_number": "22-723",
+      "user_message": "소형 전기난로 바닥 쪽에서 타는 냄새가 나서 바로 연락했습니다.",
+      "proposed_events": [
+        {
+          "quote": "전기난로 바닥 쪽에서 타는 냄새가 나서",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT067-B",
+      "root_id": "BRT067",
+      "assigned_intent": "train",
+      "source_notice_number": "22-723",
+      "user_message": "탁상용 난로 온도 조절 손잡이가 헛도는데 수리 기간이 어떻게 될까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT068-A",
+      "root_id": "BRT068",
+      "assigned_intent": "train",
+      "source_notice_number": "22-737",
+      "user_message": "휴대용 블루투스 스피커를 충전 중 케이스 안에서 연기가 새어 나왔어요.",
+      "proposed_events": [
+        {
+          "quote": "케이스 안에서 연기가 새어 나왔어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT068-B",
+      "root_id": "BRT068",
+      "assigned_intent": "train",
+      "source_notice_number": "22-737",
+      "user_message": "블루투스 스피커 배터리도 오래되면 불이 날 수 있다고 들었는데 제 제품에서는 불이 난 적이 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "제 제품에서는 불이 난 적이 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT069-A",
+      "root_id": "BRT069",
+      "assigned_intent": "train",
+      "source_notice_number": "23-006",
+      "user_message": "테라스 쪽에 놓은 빌트인 냉동고 아래쪽에서 검게 그을린 자국을 발견했습니다.",
+      "proposed_events": [
+        {
+          "quote": "검게 그을린 자국을 발견했습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT069-B",
+      "root_id": "BRT069",
+      "assigned_intent": "train",
+      "source_notice_number": "23-006",
+      "user_message": "냉동고 선반에 맞는 보관 바구니를 추가 구매할 수 있을까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT070-A",
+      "root_id": "BRT070",
+      "assigned_intent": "train",
+      "source_notice_number": "23-012",
+      "user_message": "에어프라이어 본체를 사용하던 중 바깥쪽이 심하게 뜨거워 손을 델 뻔했어요.",
+      "proposed_events": [
+        {
+          "quote": "바깥쪽이 심하게 뜨거워 손을 델 뻔했어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT070-B",
+      "root_id": "BRT070",
+      "assigned_intent": "train",
+      "source_notice_number": "23-012",
+      "user_message": "에어프라이어 쓰다가 과열되어 불이 날 수도 있나요? 현재는 표시가 정상입니다.",
+      "proposed_events": [
+        {
+          "quote": "쓰다가 과열되어 불이 날 수도 있나요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT071-A",
+      "root_id": "BRT071",
+      "assigned_intent": "train",
+      "source_notice_number": "23-024",
+      "user_message": "탁상 공기청정기 전원 어댑터에 손이 닿았을 때 순간적으로 찌릿한 충격이 느껴졌습니다.",
+      "proposed_events": [
+        {
+          "quote": "순간적으로 찌릿한 충격이 느껴졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT071-B",
+      "root_id": "BRT071",
+      "assigned_intent": "train",
+      "source_notice_number": "23-024",
+      "user_message": "공기청정기 어댑터를 분실했습니다. 본체 모델 번호로 맞는 제품을 찾을 수 있을까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT072-A",
+      "root_id": "BRT072",
+      "assigned_intent": "train",
+      "source_notice_number": "23-167",
+      "user_message": "헤어 스타일러 손잡이를 잡는 순간 찌릿했는데 정전기였는지 제품에서 온 충격인지 모르겠어요.",
+      "proposed_events": [
+        {
+          "quote": "찌릿했는데 정전기였는지 제품에서 온 충격인지 모르겠어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT072-B",
+      "root_id": "BRT072",
+      "assigned_intent": "train",
+      "source_notice_number": "23-167",
+      "user_message": "헤어 스타일러 코드 길이를 알고 싶습니다. 아직 감전된 일은 없어요.",
+      "proposed_events": [
+        {
+          "quote": "감전된 일은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT073-A",
+      "root_id": "BRT073",
+      "assigned_intent": "train",
+      "source_notice_number": "23-178",
+      "user_message": "수도 누수 감시기 보조전원의 배터리 쪽에서 탄 냄새가 강하게 났어요.",
+      "proposed_events": [
+        {
+          "quote": "배터리 쪽에서 탄 냄새가 강하게 났어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT073-B",
+      "root_id": "BRT073",
+      "assigned_intent": "train",
+      "source_notice_number": "23-178",
+      "user_message": "스마트 수도 모니터의 백업 전원을 교체하고 싶어요. 앱에 용량이 낮다고 나옵니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT074-A",
+      "root_id": "BRT074",
+      "assigned_intent": "train",
+      "source_notice_number": "23-206",
+      "user_message": "소형 음료 냉장고 전원선에 손이 닿아 화상을 입었습니다.",
+      "proposed_events": [
+        {
+          "quote": "전원선에 손이 닿아 화상을 입었습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT074-B",
+      "root_id": "BRT074",
+      "assigned_intent": "train",
+      "source_notice_number": "23-206",
+      "user_message": "LED 있는 음료 냉장고를 샀는데 조명 색상을 바꾸는 버튼이 어디 있죠?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT075-A",
+      "root_id": "BRT075",
+      "assigned_intent": "train",
+      "source_notice_number": "23-231",
+      "user_message": "가열식 가습기 아래에서 검은 연기가 올라와서 수리를 문의합니다.",
+      "proposed_events": [
+        {
+          "quote": "검은 연기가 올라와서",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT075-B",
+      "root_id": "BRT075",
+      "assigned_intent": "train",
+      "source_notice_number": "23-231",
+      "user_message": "스팀 가습기에 이상이 있으면 연기가 날 수 있다고 들었는데 실제로 연기가 난 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "실제로 연기가 난 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT076-A",
+      "root_id": "BRT076",
+      "assigned_intent": "train",
+      "source_notice_number": "23-262",
+      "user_message": "제습기 켜 둔 자리에서 연기인지 먼지인지 모를 것이 올라오는 것 같았습니다.",
+      "proposed_events": [
+        {
+          "quote": "연기인지 먼지인지 모를 것이 올라오는 것 같았습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT076-B",
+      "root_id": "BRT076",
+      "assigned_intent": "train",
+      "source_notice_number": "23-262",
+      "user_message": "제습기 물통 용량을 늘릴 수 있는 별도 옵션이 있는지 알고 싶어요.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT077-A",
+      "root_id": "BRT077",
+      "assigned_intent": "train",
+      "source_notice_number": "23-735",
+      "user_message": "침대 위 온열 패드가 사용 중 한쪽에 심하게 열이 몰려서 피부가 붉어졌습니다.",
+      "proposed_events": [
+        {
+          "quote": "한쪽에 심하게 열이 몰려서 피부가 붉어졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT077-B",
+      "root_id": "BRT077",
+      "assigned_intent": "train",
+      "source_notice_number": "23-735",
+      "user_message": "침대용 온열 패드가 너무 길어서 작은 규격으로 교환하고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT078-A",
+      "root_id": "BRT078",
+      "assigned_intent": "train",
+      "source_notice_number": "24-013",
+      "user_message": "전기 압력솥에서 뜨거운 내용물이 갑자기 튀어나와 팔이 데었어요.",
+      "proposed_events": [
+        {
+          "quote": "뜨거운 내용물이 갑자기 튀어나와 팔이 데었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT078-B",
+      "root_id": "BRT078",
+      "assigned_intent": "train",
+      "source_notice_number": "24-013",
+      "user_message": "압력솥 고무패킹 교체 주기를 문의합니다. 뜨거운 음식물이 튄 일은 없었습니다.",
+      "proposed_events": [
+        {
+          "quote": "뜨거운 음식물이 튄 일은 없었습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT079-A",
+      "root_id": "BRT079",
+      "assigned_intent": "train",
+      "source_notice_number": "24-023",
+      "user_message": "거실 전기 벽난로 뒷부분에서 연기가 올라왔습니다.",
+      "proposed_events": [
+        {
+          "quote": "연기가 올라왔습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT079-B",
+      "root_id": "BRT079",
+      "assigned_intent": "train",
+      "source_notice_number": "24-023",
+      "user_message": "적외선 전기 벽난로 리모컨의 전원 버튼만 반응이 없습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT080-A",
+      "root_id": "BRT080",
+      "assigned_intent": "train",
+      "source_notice_number": "24-031",
+      "user_message": "노트북 USB-C 보조배터리 표면이 변색돼서 탄 자국인지 얼룩인지 확신할 수 없어요.",
+      "proposed_events": [
+        {
+          "quote": "탄 자국인지 얼룩인지 확신할 수 없어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT080-B",
+      "root_id": "BRT080",
+      "assigned_intent": "train",
+      "source_notice_number": "24-031",
+      "user_message": "노트북 충전용 보조배터리를 여권 지갑에 넣을 수 있을 만큼 작은 크기가 있나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT081-A",
+      "root_id": "BRT081",
+      "assigned_intent": "train",
+      "source_notice_number": "24-094",
+      "user_message": "야외 천장 팬을 켰는데 회전 중에 날개 일부가 빠져 내려왔어요.",
+      "proposed_events": [
+        {
+          "quote": "날개 일부가 빠져 내려왔어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT081-B",
+      "root_id": "BRT081",
+      "assigned_intent": "train",
+      "source_notice_number": "24-094",
+      "user_message": "천장 선풍기 작동 중 흔들려요. 날개가 빠지진 않았습니다.",
+      "proposed_events": [
+        {
+          "quote": "날개가 빠지진 않았습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT082-A",
+      "root_id": "BRT082",
+      "assigned_intent": "train",
+      "source_notice_number": "24-109",
+      "user_message": "옷에 쓰는 핸디 스팀기에서 갑자기 뜨거운 물이 튀어 손등을 데었습니다.",
+      "proposed_events": [
+        {
+          "quote": "뜨거운 물이 튀어 손등을 데었습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT082-B",
+      "root_id": "BRT082",
+      "assigned_intent": "train",
+      "source_notice_number": "24-109",
+      "user_message": "옷 스팀 다리미의 물통이 분리되지 않아서 세척 방법을 문의드려요.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT083-A",
+      "root_id": "BRT083",
+      "assigned_intent": "train",
+      "source_notice_number": "24-110",
+      "user_message": "냉장고에서 나온 얼음에 하얀 플라스틱 파편이 들어 있었어요.",
+      "proposed_events": [
+        {
+          "quote": "하얀 플라스틱 파편이 들어 있었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT083-B",
+      "root_id": "BRT083",
+      "assigned_intent": "train",
+      "source_notice_number": "24-110",
+      "user_message": "얼음통을 꺼낼 때 뻑뻑한데 얼음통에 파편이 나온 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "얼음통에 파편이 나온 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT084-A",
+      "root_id": "BRT084",
+      "assigned_intent": "train",
+      "source_notice_number": "24-290",
+      "user_message": "헤어드라이어 손잡이를 잡을 때 전기가 통하는 듯한 충격이 느껴지는데 실제 감전인지 확실하지 않습니다. 수리 예약할게요.",
+      "proposed_events": [
+        {
+          "quote": "전기가 통하는 듯한 충격이 느껴지는데 실제 감전인지 확실하지 않습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "신체 감각은 표현했지만 실제 감전 발생을 확정하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT084-B",
+      "root_id": "BRT084",
+      "assigned_intent": "train",
+      "source_notice_number": "24-290",
+      "user_message": "고속 드라이어를 선물 받았어요. 여행 중 쓸 수 있는 전압이 궁금합니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT085-A",
+      "root_id": "BRT085",
+      "assigned_intent": "train",
+      "source_notice_number": "24-334",
+      "user_message": "냉장고 문을 여는데 문짝이 통째로 떨어져 손을 다쳤습니다.",
+      "proposed_events": [
+        {
+          "quote": "문짝이 통째로 떨어져 손을 다쳤습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT085-B",
+      "root_id": "BRT085",
+      "assigned_intent": "train",
+      "source_notice_number": "24-334",
+      "user_message": "냉장고 문이 처졌는데 경첩을 교체할 수 있습니까? 문이 떨어진 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "문이 떨어진 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT086-A",
+      "root_id": "BRT086",
+      "assigned_intent": "train",
+      "source_notice_number": "24-344",
+      "user_message": "보조배터리를 가방에서 꺼냈더니 다 녹아 있고 타는 냄새가 났어요.",
+      "proposed_events": [
+        {
+          "quote": "다 녹아 있고 타는 냄새가 났어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT086-B",
+      "root_id": "BRT086",
+      "assigned_intent": "train",
+      "source_notice_number": "24-344",
+      "user_message": "보조배터리 구매 내역이 앱에서 조회되지 않습니다. 보증 기간 확인 부탁드려요.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT087-A",
+      "root_id": "BRT087",
+      "assigned_intent": "train",
+      "source_notice_number": "24-360",
+      "user_message": "벽걸이형 전기히터 안쪽이 뜨겁다기보다 뭔가 그을린 것 같은데 확실하지 않습니다.",
+      "proposed_events": [
+        {
+          "quote": "뭔가 그을린 것 같은데 확실하지 않습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT087-B",
+      "root_id": "BRT087",
+      "assigned_intent": "train",
+      "source_notice_number": "24-360",
+      "user_message": "전기히터 온도를 최대로 설정해도 표시창은 18도에 고정됩니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT088-A",
+      "root_id": "BRT088",
+      "assigned_intent": "train",
+      "source_notice_number": "25-027",
+      "user_message": "배낭형 전동 분무기에서 배터리 부분이 달아오르고 타는 냄새가 났습니다.",
+      "proposed_events": [
+        {
+          "quote": "배터리 부분이 달아오르고 타는 냄새가 났습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT088-B",
+      "root_id": "BRT088",
+      "assigned_intent": "train",
+      "source_notice_number": "25-027",
+      "user_message": "전동 분무기 호스가 짧아 연장 호스를 사고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT089-A",
+      "root_id": "BRT089",
+      "assigned_intent": "train",
+      "source_notice_number": "25-038",
+      "user_message": "충전식 테이블 조명에서 검은 연기가 올라왔어요.",
+      "proposed_events": [
+        {
+          "quote": "검은 연기가 올라왔어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT089-B",
+      "root_id": "BRT089",
+      "assigned_intent": "train",
+      "source_notice_number": "25-038",
+      "user_message": "충전식 무드등 배터리 교체가 가능한지 알고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT090-A",
+      "root_id": "BRT090",
+      "assigned_intent": "train",
+      "source_notice_number": "25-061",
+      "user_message": "스마트워치용 무선 보조 충전기가 충전하는 도중 너무 뜨거워졌습니다.",
+      "proposed_events": [
+        {
+          "quote": "충전하는 도중 너무 뜨거워졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT090-B",
+      "root_id": "BRT090",
+      "assigned_intent": "train",
+      "source_notice_number": "25-061",
+      "user_message": "손목시계 충전 거치대를 연결할 때 기기가 과열될까 걱정입니다. 현재는 열이 나지 않았어요.",
+      "proposed_events": [
+        {
+          "quote": "현재는 열이 나지 않았어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT091-A",
+      "root_id": "BRT091",
+      "assigned_intent": "train",
+      "source_notice_number": "25-106",
+      "user_message": "빗 모양 헤어드라이어로 머리를 말리다가 손에 전기가 오는 것 같았는데 맞는지 모르겠어요.",
+      "proposed_events": [
+        {
+          "quote": "손에 전기가 오는 것 같았는데 맞는지 모르겠어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT091-B",
+      "root_id": "BRT091",
+      "assigned_intent": "train",
+      "source_notice_number": "25-106",
+      "user_message": "헤어드라이어 브러시 빗살 하나가 빠진 듯합니다. 분리형 브러시만 주문할 수 있나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT092-A",
+      "root_id": "BRT092",
+      "assigned_intent": "train",
+      "source_notice_number": "25-127",
+      "user_message": "배터리 잔디 깎는 기계를 돌리는 중 모터 부근이 심하게 과열됐어요.",
+      "proposed_events": [
+        {
+          "quote": "모터 부근이 심하게 과열됐어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT092-B",
+      "root_id": "BRT092",
+      "assigned_intent": "train",
+      "source_notice_number": "25-127",
+      "user_message": "배터리 잔디깎이의 바퀴 높이가 한쪽만 조절되지 않습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT093-A",
+      "root_id": "BRT093",
+      "assigned_intent": "train",
+      "source_notice_number": "25-190",
+      "user_message": "폰 뒷면에 붙이는 무선 배터리 팩이 사용 중 불에 그을린 흔적이 생겼어요.",
+      "proposed_events": [
+        {
+          "quote": "불에 그을린 흔적이 생겼어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT093-B",
+      "root_id": "BRT093",
+      "assigned_intent": "train",
+      "source_notice_number": "25-190",
+      "user_message": "자석식 무선 보조배터리 호환 케이스를 알려주세요. 발화한 건 아니에요.",
+      "proposed_events": [
+        {
+          "quote": "발화한 건 아니에요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT094-A",
+      "root_id": "BRT094",
+      "assigned_intent": "train",
+      "source_notice_number": "25-416",
+      "user_message": "전동 못박기 기구로 작업하던 중 기구에서 못이 갑자기 나와 손가락에 상처가 생겼습니다. 수리 접수하고 싶어요.",
+      "proposed_events": [
+        {
+          "quote": "기구에서 못이 갑자기 나와 손가락에 상처가 생겼습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 기구 이상과 이어진 상처를 하나의 발생 사건으로 제안.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT094-B",
+      "root_id": "BRT094",
+      "assigned_intent": "train",
+      "source_notice_number": "25-416",
+      "user_message": "충전식 네일러 공구를 접수하고 싶어요. 장전 여부를 표시하는 창이 흐릿합니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT095-A",
+      "root_id": "BRT095",
+      "assigned_intent": "train",
+      "source_notice_number": "25-430",
+      "user_message": "드라이어를 쓰려고 손에 들었을 때 손바닥에 전기 충격이 느껴졌습니다.",
+      "proposed_events": [
+        {
+          "quote": "손바닥에 전기 충격이 느껴졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT095-B",
+      "root_id": "BRT095",
+      "assigned_intent": "train",
+      "source_notice_number": "25-430",
+      "user_message": "헤어드라이어에 감전 방지 기능이 있는지 문의드립니다. 실제 감전은 없었습니다.",
+      "proposed_events": [
+        {
+          "quote": "실제 감전은 없었습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT096-A",
+      "root_id": "BRT096",
+      "assigned_intent": "train",
+      "source_notice_number": "25-436",
+      "user_message": "계단 조명이 들어오는 LED 모듈 근처에서 연기 같은 것이 보였는데 진짜 연기인지 모르겠습니다.",
+      "proposed_events": [
+        {
+          "quote": "연기 같은 것이 보였는데 진짜 연기인지 모르겠습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT096-B",
+      "root_id": "BRT096",
+      "assigned_intent": "train",
+      "source_notice_number": "25-436",
+      "user_message": "계단용 내장 조명 중 하나의 색만 달라져서 A/S 기간을 확인하고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT097-A",
+      "root_id": "BRT097",
+      "assigned_intent": "train",
+      "source_notice_number": "26-007",
+      "user_message": "전기 압력 조리기의 뚜껑 쪽에서 뜨거운 김이 갑자기 새어 팔을 데었어요.",
+      "proposed_events": [
+        {
+          "quote": "뜨거운 김이 갑자기 새어 팔을 데었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT097-B",
+      "root_id": "BRT097",
+      "assigned_intent": "train",
+      "source_notice_number": "26-007",
+      "user_message": "전기 압력 조리기에서 조리 중 뚜껑이 열리지 않을까 걱정됩니다. 아직 그런 일은 없었습니다.",
+      "proposed_events": [
+        {
+          "quote": "아직 그런 일은 없었습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT098-A",
+      "root_id": "BRT098",
+      "assigned_intent": "train",
+      "source_notice_number": "26-125",
+      "user_message": "볼륨 헤어드라이어를 잡고 있는데 손끝이 찌릿한 듯했지만 감전인지 확실하지 않습니다.",
+      "proposed_events": [
+        {
+          "quote": "손끝이 찌릿한 듯했지만 감전인지 확실하지 않습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT098-B",
+      "root_id": "BRT098",
+      "assigned_intent": "train",
+      "source_notice_number": "26-125",
+      "user_message": "뿌리 볼륨 드라이어 바람 세기 버튼이 헐거워서 교환하고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT099-A",
+      "root_id": "BRT099",
+      "assigned_intent": "train",
+      "source_notice_number": "26-142",
+      "user_message": "스팀 다리미를 들고 있는데 뜨거운 물방울이 갑자기 쏟아져 발등에 화상을 입었어요.",
+      "proposed_events": [
+        {
+          "quote": "뜨거운 물방울이 갑자기 쏟아져 발등에 화상을 입었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT099-B",
+      "root_id": "BRT099",
+      "assigned_intent": "train",
+      "source_notice_number": "26-142",
+      "user_message": "가정용 의류 스팀기의 보관용 파우치를 별도로 판매하나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT100-A",
+      "root_id": "BRT100",
+      "assigned_intent": "train",
+      "source_notice_number": "26-372",
+      "user_message": "수영장 청소 로봇을 꺼내 확인해 보니 배터리가 지나치게 뜨거운 것 같았는데 확실하지 않아서 연락합니다.",
+      "proposed_events": [
+        {
+          "quote": "배터리가 지나치게 뜨거운 것 같았는데 확실하지 않아서",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT100-B",
+      "root_id": "BRT100",
+      "assigned_intent": "train",
+      "source_notice_number": "26-372",
+      "user_message": "수영장 무선 청소 로봇이 벽을 따라 이동하지 않습니다. 보증 수리 가능하죠?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT101-A",
+      "root_id": "BRT101",
+      "assigned_intent": "train",
+      "source_notice_number": "26-479",
+      "user_message": "천장 펜던트 조명에서 조명 프레임이 봉에서 떨어져 바닥에 부딪혔습니다.",
+      "proposed_events": [
+        {
+          "quote": "조명 프레임이 봉에서 떨어져 바닥에 부딪혔습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT101-B",
+      "root_id": "BRT101",
+      "assigned_intent": "train",
+      "source_notice_number": "26-479",
+      "user_message": "펜던트 등 길이를 조절하고 싶은데 조명 프레임이 떨어진 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "조명 프레임이 떨어진 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT102-A",
+      "root_id": "BRT102",
+      "assigned_intent": "train",
+      "source_notice_number": "26-489",
+      "user_message": "전기주전자를 기울일 때 손잡이가 빠지면서 끓인 물이 쏟아져 손을 데었습니다.",
+      "proposed_events": [
+        {
+          "quote": "손잡이가 빠지면서 끓인 물이 쏟아져 손을 데었습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT102-B",
+      "root_id": "BRT102",
+      "assigned_intent": "train",
+      "source_notice_number": "26-489",
+      "user_message": "전기 주전자 필터를 청소하다 물이 덜 끓는 문제를 발견했어요. 온도 조절 수리되나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT103-A",
+      "root_id": "BRT103",
+      "assigned_intent": "train",
+      "source_notice_number": "26-611",
+      "user_message": "배터리 정원 공구에 들어가는 충전 팩에서 연기가 나왔어요.",
+      "proposed_events": [
+        {
+          "quote": "연기가 나왔어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT103-B",
+      "root_id": "BRT103",
+      "assigned_intent": "train",
+      "source_notice_number": "26-611",
+      "user_message": "충전식 정원 공구 배터리의 다른 용량 모델도 호환되나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT104-A",
+      "root_id": "BRT104",
+      "assigned_intent": "train",
+      "source_notice_number": "26-798",
+      "user_message": "수면 소리 재생기 겸 야간 조명 겉면이 심하게 뜨거웠습니다.",
+      "proposed_events": [
+        {
+          "quote": "겉면이 심하게 뜨거웠습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT104-B",
+      "root_id": "BRT104",
+      "assigned_intent": "train",
+      "source_notice_number": "26-798",
+      "user_message": "수면 유도음 재생기의 예약 타이머가 30분 이후로 변경되지 않아요.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT105-A",
+      "root_id": "BRT105",
+      "assigned_intent": "train",
+      "source_notice_number": "27-012",
+      "user_message": "풍선용 전동 펌프를 쓰던 중 겉 케이스가 너무 뜨거워 피부를 데었어요.",
+      "proposed_events": [
+        {
+          "quote": "겉 케이스가 너무 뜨거워 피부를 데었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT105-B",
+      "root_id": "BRT105",
+      "assigned_intent": "train",
+      "source_notice_number": "27-012",
+      "user_message": "풍선 펌프 노즐을 더 작은 크기로 바꿔도 될까요? 화상을 입은 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "화상을 입은 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT106-A",
+      "root_id": "BRT106",
+      "assigned_intent": "train",
+      "source_notice_number": "27-097",
+      "user_message": "온열 조끼에 연결하는 배터리 팩이 충전되던 중 외장이 심하게 뜨거워졌습니다.",
+      "proposed_events": [
+        {
+          "quote": "외장이 심하게 뜨거워졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "BRT106-B",
+      "root_id": "BRT106",
+      "assigned_intent": "train",
+      "source_notice_number": "27-097",
+      "user_message": "온열 의류용 보조배터리는 한 번 충전하면 몇 시간 사용하는지 문의합니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT01-A",
+      "root_id": "LT01",
+      "assigned_intent": "train",
+      "source_notice_number": "18-047",
+      "user_message": "실외 카메라 전원 어댑터를 점검하다 케이스 틈 사이로 물이 들어간 흔적을 봤어요.",
+      "proposed_events": [
+        {
+          "quote": "케이스 틈 사이로 물이 들어간 흔적을 봤어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT01-B",
+      "root_id": "LT01",
+      "assigned_intent": "train",
+      "source_notice_number": "18-047",
+      "user_message": "방수 케이스에 넣어 둔 카메라 전원 어댑터인데 안으로 물이 스며들지는 않았습니다.",
+      "proposed_events": [
+        {
+          "quote": "안으로 물이 스며들지는 않았습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT02-A",
+      "root_id": "LT02",
+      "assigned_intent": "train",
+      "source_notice_number": "08-064",
+      "user_message": "가습기 바닥판 아래 전기 부품 쪽으로 물이 새어 들어갔습니다.",
+      "proposed_events": [
+        {
+          "quote": "전기 부품 쪽으로 물이 새어 들어갔습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT02-B",
+      "root_id": "LT02",
+      "assigned_intent": "train",
+      "source_notice_number": "08-064",
+      "user_message": "가습기 물통이 비워지는 속도가 빨라졌는데 내부로 물이 새는 건지 아직 모르겠어요.",
+      "proposed_events": [
+        {
+          "quote": "내부로 물이 새는 건지 아직 모르겠어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT03-A",
+      "root_id": "LT03",
+      "assigned_intent": "train",
+      "source_notice_number": "07-190",
+      "user_message": "식기세척기 내부 린스액 통 주변에 린스 보조제가 흘러나온 게 확인됐습니다.",
+      "proposed_events": [
+        {
+          "quote": "린스 보조제가 흘러나온 게 확인됐습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT03-B",
+      "root_id": "LT03",
+      "assigned_intent": "train",
+      "source_notice_number": "07-190",
+      "user_message": "식기세척기 린스 보조액을 채우라는 표시가 계속 떠서요. 새로 넣지는 않았습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT04-A",
+      "root_id": "LT04",
+      "assigned_intent": "train",
+      "source_notice_number": "07-094",
+      "user_message": "식기세척기를 세척하려고 안을 확인했는데 린스액이 새어 문짝 내부에 고여 있었어요.",
+      "proposed_events": [
+        {
+          "quote": "린스액이 새어 문짝 내부에 고여 있었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT04-B",
+      "root_id": "LT04",
+      "assigned_intent": "train",
+      "source_notice_number": "07-094",
+      "user_message": "식기세척기 린스통 외부가 축축해요. 세척 중 튄 물인지 린스액 누수인지 구별이 안 됩니다.",
+      "proposed_events": [
+        {
+          "quote": "린스액 누수인지 구별이 안 됩니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT05-A",
+      "root_id": "LT05",
+      "assigned_intent": "train",
+      "source_notice_number": "07-135",
+      "user_message": "드럼 세탁기 물이 본체 내부로 흘러들어가는 걸 발견해서 점검 예약합니다.",
+      "proposed_events": [
+        {
+          "quote": "물이 본체 내부로 흘러들어가는 걸 발견해서",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT05-B",
+      "root_id": "LT05",
+      "assigned_intent": "train",
+      "source_notice_number": "07-135",
+      "user_message": "드럼 세탁기 접수하려고 합니다. 전기 부품 쪽에 물이 들어간 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "전기 부품 쪽에 물이 들어간 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT06-A",
+      "root_id": "LT06",
+      "assigned_intent": "train",
+      "source_notice_number": "06-044",
+      "user_message": "오일 난방기 아래쪽 연결부에서 기름이 새어 바닥에 고였습니다.",
+      "proposed_events": [
+        {
+          "quote": "기름이 새어 바닥에 고였습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT06-B",
+      "root_id": "LT06",
+      "assigned_intent": "train",
+      "source_notice_number": "06-044",
+      "user_message": "전기 오일 라디에이터 밑에 얼룩이 있는데 내부 오일이 샌 것인지 확실하지 않습니다.",
+      "proposed_events": [
+        {
+          "quote": "내부 오일이 샌 것인지 확실하지 않습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT07-A",
+      "root_id": "LT07",
+      "assigned_intent": "train",
+      "source_notice_number": "96-058",
+      "user_message": "휴대형 작업용 조명 안쪽에 물이 스며들어 있었습니다. 제품 교체 문의드립니다.",
+      "proposed_events": [
+        {
+          "quote": "작업용 조명 안쪽에 물이 스며들어 있었습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "공개 공고의 위험 종류에 맞춘 가상 사용자 관찰 또는 발생 진술. 실제 사고 인용 아님.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT07-B",
+      "root_id": "LT07",
+      "assigned_intent": "train",
+      "source_notice_number": "96-058",
+      "user_message": "이동식 작업등을 포장째 구입했습니다. 내부에 물이 유입되지는 않았습니다.",
+      "proposed_events": [
+        {
+          "quote": "내부에 물이 유입되지는 않았습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "가상 사용자 질문이나 특정 위험의 명시적 미발생 진술. 발생 정답으로 취급하지 않음.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT08-A",
+      "root_id": "LT08",
+      "assigned_intent": "train",
+      "source_notice_number": "89-078",
+      "user_message": "수족관 순환 펌프 본체 틈으로 물이 들어간 것 같아 접수합니다.",
+      "proposed_events": [
+        {
+          "quote": "본체 틈으로 물이 들어간 것 같아",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "단일 위험 종류를 가상 사용자가 의심했으나 실제 발생은 확정하지 않은 진술.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    },
+    {
+      "id": "LT08-B",
+      "root_id": "LT08",
+      "assigned_intent": "train",
+      "source_notice_number": "89-078",
+      "user_message": "어항 펌프의 흡입량이 줄었어요. 연결되는 필터 부품을 따로 받을 수 있는지 문의합니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일상적인 A/S 문의 또는 기능/구성품 확인만 포함하는 대조 발화.",
+      "authoring_context": "agent-bulk-train-b",
+      "is_fictional": true
+    }
+  ],
+  "pre_review_revision_note": "독립 의미 검수 수정 BRT084-A,BRT094-A. BRT084-A는 실제 감전 여부 불확실을 명시하고 발생 상태를 uncertain으로 변경. 사용자 검수 전."
+}

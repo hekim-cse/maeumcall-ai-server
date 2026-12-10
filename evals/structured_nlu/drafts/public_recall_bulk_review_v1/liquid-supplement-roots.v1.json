@@ -1,0 +1,447 @@
+{
+  "scope": "public_recall_liquid_supplement_provisional_root_review_only",
+  "source_csv_sha256": "38670dcd5bebc6f18836a2b09bb803316c91622715e4ad3060f265bc1e91a618",
+  "bulk_allocation_sha256": "f2172e551fc2e945b7ebe7c0eb0ba9a21369dde085ebc562c393013fac1bf00d",
+  "source_csv_url": "https://www.cpsc.gov/s3fs-public/recall-data/recalls_recall_listing.csv",
+  "policy": {
+    "scope": "named water/rinse aid/oil fluid leak or water ingress; explicit source textual evidence only; exclude gas, current leakage, hot ejection/ordinary spilling, unpowered products",
+    "date_window": "historical supplemental 1989–2022, separate from frozen 2015+ bulk source allocation",
+    "date_discrepancy": "legacy CSV and official page often differ by one day; preserve both, page date is notice date field",
+    "partition": "related campaign same group; close semantic stress families stay same proposed partition; brand overlap with bulk only within its train intent; broader semantic independence not established",
+    "scope_and_fact_review_required": true,
+    "specialized_product_scope_requires_confirmation": [
+      "LV01",
+      "LV02"
+    ],
+    "training_authorized": false,
+    "no_utterances_written": true
+  },
+  "summary": {
+    "proposed_train": 8,
+    "proposed_validation": 4,
+    "proposed_notice_families": 12,
+    "distinct_stress_families": 8,
+    "historical_pre_2015": 10,
+    "oil_train_validation": [
+      1,
+      0
+    ],
+    "coolant_train_validation": [
+      0,
+      0
+    ],
+    "old_selected_notice_id_overlap": 0,
+    "held_source_groups": 7
+  },
+  "roots": [
+    {
+      "root_id": "LT01",
+      "source_family_id": "CPSC-LIQUID-18-047",
+      "assigned_intent": "train",
+      "agency": "CPSC",
+      "notice_number": "18-047",
+      "notice_date": "2017-12-05",
+      "csv_notice_date": "2017-12-05",
+      "date_discrepancy": false,
+      "source_url": "https://www.cpsc.gov/Recalls/2018/Netgear-Recalls-Power-Adapters-for-Outdoor-Cameras-Due-to-Fire-Hazard",
+      "product_context": "Netgear/Arlo 실외 카메라 전원 어댑터",
+      "paraphrased_public_fact": "물의 유입으로 어댑터가 전기적 이상에 이를 수 있다고 공고했다.",
+      "liquid_mechanism": "ingress",
+      "stress_family": "water_ingress_connector",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "일반 소비자 전자 부속품",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "4f97f061d27d1166eee1f377e48bb455c322c52c9dbf7b8dd2f135498c330e4c"
+    },
+    {
+      "root_id": "LT02",
+      "source_family_id": "CPSC-LIQUID-08-064",
+      "assigned_intent": "train",
+      "agency": "CPSC",
+      "notice_number": "08-064",
+      "notice_date": "2007-11-06",
+      "csv_notice_date": "2007-11-05",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/2007/hunter-fan-recalls-humidifiers-for-fire-hazard",
+      "product_context": "Hunter CareFree 가습기",
+      "paraphrased_public_fact": "가습기의 물이 전기 부품 영역으로 누수될 수 있다고 공고했다.",
+      "liquid_mechanism": "internal_or_external_leak",
+      "stress_family": "internal_appliance_water_leak",
+      "related_notices": [
+        {
+          "notice_number": "06-215",
+          "notice_date": "2006-07-18",
+          "source_url": "https://www.cpsc.gov/ko/Recalls/2006/humidifiers-recalled-for-fire-hazard",
+          "relation": "same product and overlapping official model ranges; one family"
+        }
+      ],
+      "prior_selected_brand_only_hints": [
+        "18-062",
+        "19-139"
+      ],
+      "lineage_scope_review_note": "기존 선정 Hunter 천장 팬 공고와 브랜드는 같지만 해당 제품이 다름; 학습 의도에만 배정",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "4ac65497e0b84a907d24202547d7e3ed5634074690f6b458b070242267238309"
+    },
+    {
+      "root_id": "LT03",
+      "source_family_id": "CPSC-LIQUID-07-190",
+      "assigned_intent": "train",
+      "agency": "CPSC",
+      "notice_number": "07-190",
+      "notice_date": "2007-05-16",
+      "csv_notice_date": "2007-05-15",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/2007/general-electric-recalls-dishwashers-due-to-fire-hazard",
+      "product_context": "GE 식기세척기",
+      "paraphrased_public_fact": "린스 보조액이 제품 내부에서 누수될 수 있다고 공고했다.",
+      "liquid_mechanism": "internal_or_external_leak",
+      "stress_family": "dishwasher_rinse_aid_leak",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [
+        "16-025",
+        "16-120",
+        "16-265"
+      ],
+      "lineage_scope_review_note": "기존 GE 표기 공고와 제품은 다름; 학습 의도만 유지",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "c44427dfc8af7f98fb08d715bc1f38db6357876331cddd6a9661c30291ed98e6"
+    },
+    {
+      "root_id": "LT04",
+      "source_family_id": "CPSC-LIQUID-07-094",
+      "assigned_intent": "train",
+      "agency": "CPSC",
+      "notice_number": "07-094",
+      "notice_date": "2007-02-01",
+      "csv_notice_date": "2007-02-01",
+      "date_discrepancy": false,
+      "source_url": "https://www.cpsc.gov/Recalls/2007/maytag-recalls-dishwashers-due-to-fire-hazard",
+      "product_context": "Maytag/Jenn-Air 식기세척기",
+      "paraphrased_public_fact": "린스 보조액이 제품 내부에서 누수될 수 있다고 공고했다.",
+      "liquid_mechanism": "internal_or_external_leak",
+      "stress_family": "dishwasher_rinse_aid_leak",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "LT03과 별개 공고/제조사이나 동일 사건 설계 계열이어서 학습 의도에만 함께 배정",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "a006e1296eb591260413491fbee353edbe8c16217d713f3b3be3c1eed1a0e63e"
+    },
+    {
+      "root_id": "LT05",
+      "source_family_id": "CPSC-LIQUID-07-135",
+      "assigned_intent": "train",
+      "agency": "CPSC",
+      "notice_number": "07-135",
+      "notice_date": "2007-03-21",
+      "csv_notice_date": "2007-03-20",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/2007/maytag-and-samsung-brand-front-loading-washing-machines-recalled-due-to-fire-hazard",
+      "product_context": "Maytag/Samsung 드럼 세탁기",
+      "paraphrased_public_fact": "세탁기 내부의 물 누수로 전기 부품 이상 가능성이 있다고 공고했다.",
+      "liquid_mechanism": "internal_or_external_leak",
+      "stress_family": "internal_appliance_water_leak",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "LT04와 일부 브랜드 표기만 같고 제품이 다름; 보수적으로 학습 의도에만 배정",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "94e7811621113624ba45c50217790682ad9bd318bbdbbea1de3e4951d94d5b5f"
+    },
+    {
+      "root_id": "LT06",
+      "source_family_id": "CPSC-LIQUID-06-044",
+      "assigned_intent": "train",
+      "agency": "CPSC",
+      "notice_number": "06-044",
+      "notice_date": "2005-12-01",
+      "csv_notice_date": "2005-11-30",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/2006/CPSC-King-of-Fans-Inc-Announce-Recall-of-Oil-Filled-Radiator-Heaters",
+      "product_context": "Maxi-Heat 전기 오일 라디에이터",
+      "paraphrased_public_fact": "난방기에서 내부 오일이 새어 화상과 넘어짐 위험을 일으킬 수 있다고 공고했다.",
+      "liquid_mechanism": "internal_or_external_leak",
+      "stress_family": "oil_leak_heater",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "유일한 명시 오일 누출 후보; 검증 의도에는 별도 오일 원천이 없음",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "cff651b178c249a41e22e7c4cfcbc2a34211f91bdf6be47300e178df7ce1eb5b"
+    },
+    {
+      "root_id": "LT07",
+      "source_family_id": "CPSC-LIQUID-96-058",
+      "assigned_intent": "train",
+      "agency": "CPSC",
+      "notice_number": "96-058",
+      "notice_date": "1996-01-02",
+      "csv_notice_date": "1996-01-01",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/1996/cpsc-and-atlas-electric-corporation-announce-portable-halogen-work-light-recall",
+      "product_context": "Atlas Electric 휴대형 작업등",
+      "paraphrased_public_fact": "작업등 내부로 물이 유입되어 감전 위험이 있을 수 있다고 공고했다.",
+      "liquid_mechanism": "ingress",
+      "stress_family": "water_ingress_lighting",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "1996년 96-135와 유사한 제품 및 위험 설계; 별도 원천으로 추가하지 않음",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "2839155c71c32d1250baf3ce094749894bb873ed7643b1981d973422ad0883a8"
+    },
+    {
+      "root_id": "LT08",
+      "source_family_id": "CPSC-LIQUID-89-078",
+      "assigned_intent": "train",
+      "agency": "CPSC",
+      "notice_number": "89-078",
+      "notice_date": "1989-08-17",
+      "csv_notice_date": "1989-08-16",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/1989/aquarium-power-head-recall",
+      "product_context": "Aqua Clear 수족관 순환 펌프",
+      "paraphrased_public_fact": "수족관 펌프 내부로 물이 스며들어 감전 위험이 있을 수 있다고 공고했다.",
+      "liquid_mechanism": "ingress",
+      "stress_family": "water_ingress_pump",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "외부로 흘러나오는 누출이 아닌 물 유입; 오래된 공고로 현대 사례 대표성 제한",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "9844d01cdc703a0a40a3600b5ec74ad8afaa389c59a1382c2589fc31d549f365"
+    },
+    {
+      "root_id": "LV01",
+      "source_family_id": "CPSC-LIQUID-22-191",
+      "assigned_intent": "validation",
+      "agency": "CPSC",
+      "notice_number": "22-191",
+      "notice_date": "2022-07-28",
+      "csv_notice_date": "2022-07-28",
+      "date_discrepancy": false,
+      "source_url": "https://www.cpsc.gov/Recalls/2022/Ocean-Technology-Systems-Recalls-Underwater-Communication-Devices-Due-to-Fire-Hazard",
+      "product_context": "Ocean Technology Systems 수중 통신 기기",
+      "paraphrased_public_fact": "수중 통신 기기에 물이 유입되어 배터리 이상과 화재 위험을 일으킬 수 있다고 공고했다.",
+      "liquid_mechanism": "ingress",
+      "stress_family": "water_ingress_dive_electronics",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "특수 소비자 전자기기; 일반 A/S 시나리오 범위 추가 검수",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "6bb0357d5cedf6a20f865afc4f360d65d3a0309a9517a245bf5c2ec223eeee7e"
+    },
+    {
+      "root_id": "LV02",
+      "source_family_id": "CPSC-LIQUID-98-012",
+      "assigned_intent": "validation",
+      "agency": "CPSC",
+      "notice_number": "98-012",
+      "notice_date": "1997-10-15",
+      "csv_notice_date": "1997-10-14",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/1998/CPSC-Mares-America-Corp-Announce-Recall-of-Guardian-Dive-Computers",
+      "product_context": "Mares Guardian 다이브 컴퓨터",
+      "paraphrased_public_fact": "기기 내부 물 유입으로 기능 이상 가능성이 있다고 공고했다.",
+      "liquid_mechanism": "ingress",
+      "stress_family": "water_ingress_dive_electronics",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "LV01과 별개 출처이지만 동일 수중 기기 유입 설계 계열; 검증 의도에만 함께 배정. 전문 제품 범위 추가 검수",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "accfd26c0cb2d6c4cbd6a7d9cc1cdaafe940c1b290c5a08b37973cfd0c75a12d"
+    },
+    {
+      "root_id": "LV03",
+      "source_family_id": "CPSC-LIQUID-07-522",
+      "assigned_intent": "validation",
+      "agency": "CPSC",
+      "notice_number": "07-522",
+      "notice_date": "2007-01-22",
+      "csv_notice_date": "2007-01-21",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/2007/ds-waters-of-america-inc-recalls-water-coolers-for-fire-hazard",
+      "product_context": "DS Waters Contact 냉온수기",
+      "paraphrased_public_fact": "냉온수기 내부의 물 누수로 전기 부품 이상과 화재 위험이 있다고 공고했다.",
+      "liquid_mechanism": "internal_or_external_leak",
+      "stress_family": "internal_water_dispenser_leak",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "LV04와 별개 원천이나 동일 정수형 가전 누수 설계 계열; 검증 의도에 함께 배정",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "860d4eec451ccd7580a8f0b192cf54382aaeb0de4063e2965b6bfc76753347bc"
+    },
+    {
+      "root_id": "LV04",
+      "source_family_id": "CPSC-LIQUID-02-189",
+      "assigned_intent": "validation",
+      "agency": "CPSC",
+      "notice_number": "02-189",
+      "notice_date": "2002-06-27",
+      "csv_notice_date": "2002-06-26",
+      "date_discrepancy": true,
+      "source_url": "https://www.cpsc.gov/Recalls/2002/CPSC-In-Sink-Erator-Announce-Recall-to-Repair-Instant-Hot-Water-Dispensers-",
+      "product_context": "In-Sink-Erator 온수 디스펜서",
+      "paraphrased_public_fact": "온수 디스펜서 저장 용기에서 물이 샐 수 있다고 공고했다.",
+      "liquid_mechanism": "internal_or_external_leak",
+      "stress_family": "internal_water_dispenser_leak",
+      "related_notices": [],
+      "prior_selected_brand_only_hints": [],
+      "lineage_scope_review_note": "LV03과 별개 원천이지만 같은 설계 계열로만 취급. 오래된 설치형 전기 제품",
+      "source_capture": "same frozen official CSV + official recall page identity and hazard checked",
+      "source_type": "public_recall_notice",
+      "customer_message_is_real": false,
+      "source_reuse": "new_provisional_source_not_duplicate_of_selected_notice_id",
+      "authoring_status": "pending_user_source_review_no_utterance",
+      "independence_established": false,
+      "source_fact_sha256": "cc879283992fbcbebd9b685a96313006edd6bd617512c7d48e438ef43bcaaa0e"
+    }
+  ],
+  "held_source_groups": [
+    {
+      "notice_numbers": [
+        "21-042"
+      ],
+      "source_urls": [
+        "https://www.cpsc.gov/Recalls/2021/Neptune-Benson-Recalls-Delta-Ultra-Violet-Generators-For-Pools-and-Spas-Due-to-Fire-Hazard"
+      ],
+      "reason": "공고상 상업용 풀/스파 업체 판매 설치 장비; 소비자 A/S 범위 확인 전 보류",
+      "csv_notice_dates": {
+        "21-042": "2020-12-09"
+      }
+    },
+    {
+      "notice_numbers": [
+        "19-102"
+      ],
+      "source_urls": [
+        "https://www.cpsc.gov/Recalls/2019/Marpac-Recalls-Sound-Machines-Due-to-Burn-Hazard"
+      ],
+      "reason": "배터리 leak 표기는 있지만 액체 물질을 명시하지 않음; 기존 26-798 휴대형 수면 음향기기와 제품 유형 유사, 같은 실제 원천으로 단정하지 않음",
+      "csv_notice_dates": {
+        "19-102": "2019-04-09"
+      }
+    },
+    {
+      "notice_numbers": [
+        "17-743"
+      ],
+      "source_urls": [
+        "https://www.cpsc.gov/Recalls/2017/Springs-Window-Fashions-Recalls-Lithium-Batteries-Sold-with-Motorized-Window-Coverings-Recall-Alert"
+      ],
+      "reason": "배터리 leak/discharge 표기이며 액체 명시 없음; 모터형 창문 가리개 범위 검수 필요",
+      "csv_notice_dates": {
+        "17-743": "2017-05-05"
+      }
+    },
+    {
+      "notice_numbers": [
+        "04-075"
+      ],
+      "source_urls": [
+        "https://www.cpsc.gov/Recalls/2004/cpsc-dorcy-international-announce-recall-of-fuji-batteries-sold-with-dorcy-xenon"
+      ],
+      "reason": "배터리 leak 표기는 있지만 액체 물질 명시 없음; 물/오일/냉각수 원천 부족을 이 공고로 메우지 않음",
+      "csv_notice_dates": {
+        "04-075": "2004-02-02"
+      }
+    },
+    {
+      "notice_numbers": [
+        "04-544",
+        "05-549",
+        "05-133"
+      ],
+      "source_urls": [
+        "https://www.cpsc.gov/Recalls/2004/cpsc-lithonia-lighting-announce-recall-of-indoor-hid-light-fixtures",
+        "https://www.cpsc.gov/Recalls/2005/cpsc-lithonia-lighting-announce-recall-of-indoor-hid-light-fixtures",
+        "https://www.cpsc.gov/Recalls/2005/cpsc-lithonia-lighting-announce-recall-of-indoor-hid-light-fixture-cords"
+      ],
+      "reason": "Lithonia 사업장 조명 계열, 다른 공고에도 동일 제품 및 매우 가까운 위험; 명확한 모델 구분과 소비자 범위를 확인할 때까지 단일 보류 계열",
+      "csv_notice_dates": {
+        "04-544": "2004-03-28",
+        "05-549": "2005-03-08",
+        "05-133": "2005-03-10"
+      }
+    },
+    {
+      "notice_numbers": [
+        "03-078"
+      ],
+      "source_urls": [
+        "https://www.cpsc.gov/Recalls/2003/cpsc-zenith-announce-recall-to-repair-large-screen-analog-projection-televisions"
+      ],
+      "reason": "공식 페이지가 1998년 리콜 확대라고 명시하나 기존 공고 번호 미확인; 냉각수 유형의 독립 원천으로 계수하지 않음",
+      "csv_notice_dates": {
+        "03-078": "2003-01-29"
+      }
+    },
+    {
+      "notice_numbers": [
+        "96-135"
+      ],
+      "source_urls": [
+        "https://www.cpsc.gov/manufacturer/quality-craft"
+      ],
+      "reason": "LT07과 다른 사업자이나 동일 시기의 유사 작업등 위험으로 내용/공급 관계 미확정; 추가 원천으로 계수하지 않음",
+      "csv_notice_dates": {
+        "96-135": "1996-05-29"
+      }
+    }
+  ],
+  "source_independence_established": false,
+  "model_invoked": false,
+  "sealed_data_used": false
+}
