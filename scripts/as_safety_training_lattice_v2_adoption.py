@@ -13,6 +13,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 
 from experiments.as_safety_v2.quotes import split_clauses
@@ -177,6 +178,8 @@ def _check_overlaps(candidate, reviewed, unresolved):
 
 
 def _build(draft, review_rows, recovered_rows, snapshot, datasets):
+    # Build into a private copy so failed validation can be retried with the same input.
+    draft = deepcopy(draft)
     if (
         draft["scope"]
         != "exposed_development_only_unreviewed_lattice_v2_appended_coordinate_candidates"

@@ -86,3 +86,66 @@ def test_direct_call_cannot_claim_original_ledger_hash_after_label_change():
     sources["TR"][0]["references"][0]["semantic_label"] = "not_exact"
     with pytest.raises(ValueError, match="direct-call pinned input"):
         audit.audit(draft, snapshot, sources)
+
+
+def test_audit_order_is_stable_for_reversed_source_map():
+    draft, snapshot, sources = audit.load_inputs()
+    reversed_sources = dict(reversed(list(sources.items())))
+    normal = audit.audit(draft, snapshot, sources)
+    reordered = audit.audit(draft, snapshot, reversed_sources)
+    assert json.dumps(normal, ensure_ascii=False) == json.dumps(reordered, ensure_ascii=False)
+
+
+def test_rejects_missing_source_dataset():
+    draft, snapshot, sources = audit.load_inputs()
+    del sources["ND"]
+    with pytest.raises(ValueError, match="source datasets differ"):
+        audit.audit(draft, snapshot, sources)
+
+
+def test_rejects_invalid_candidate_decision():
+    draft, snapshot, sources = audit.load_inputs()
+    draft["cases"][0]["candidates"][0]["proposed_decision"] = "exact"
+    with pytest.raises(ValueError, match="unexpected proposal decision"):
+        audit.audit(draft, snapshot, sources)
+
+
+def test_rejects_unrecognized_candidate_field():
+    draft, snapshot, sources = audit.load_inputs()
+    draft["cases"][0]["candidates"][0]["unexpected_field"] = True
+    with pytest.raises(ValueError, match="direct-call pinned input"):
+        audit.audit(draft, snapshot, sources)
+
+
+def test_rejects_whitespace_only_quote():
+    draft, snapshot, sources = audit.load_inputs()
+    row = draft["cases"][0]["candidates"][0]
+    row["quote"] = " " * len(row["quote"])
+    row["quote_sha256"] = audit.sha(row["quote"].encode())
+    with pytest.raises(ValueError, match="source anchor differs"):
+        audit.audit(draft, snapshot, sources)
+
+
+def test_failed_publication_emits_no_success_and_retry_matches(tmp_path, monkeypatch, capsys):
+    expected = audit.OUTPUT.read_bytes()
+    target = tmp_path / "new_audit.json"
+    publish = audit.publish_bytes
+    calls = 0
+
+    def fail_once(path, data):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise OSError("simulated publication failure")
+        return publish(path, data)
+
+    monkeypatch.setattr(audit, "OUTPUT", target)
+    monkeypatch.setattr(audit, "publish_bytes", fail_once)
+    monkeypatch.setattr("sys.argv", ["semantic_audit"])
+    with pytest.raises(OSError, match="simulated publication failure"):
+        audit.main()
+    assert not target.exists()
+    assert capsys.readouterr().out == ""
+    audit.main()
+    assert target.read_bytes() == expected
+    assert capsys.readouterr().out.strip() == audit.sha(expected)

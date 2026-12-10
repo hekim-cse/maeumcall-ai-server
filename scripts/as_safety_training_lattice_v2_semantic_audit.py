@@ -93,6 +93,8 @@ def _anchor(row, clauses):
     if (
         not 1 <= ci <= len(clauses)
         or not 0 <= start < end <= len(clauses[ci - 1])
+        or type(row["quote"]) is not str
+        or not row["quote"].strip()
         or clauses[ci - 1][start:end] != row["quote"]
         or sha(row["quote"].encode()) != row["quote_sha256"]
     ):
@@ -123,7 +125,10 @@ def _prior_proposals(case):
 def lexical_case_audit(sources):
     """Previous deterministic text-normalization and Jaccard review heuristic."""
     texts, dataset, split = {}, {}, {}
-    for name, cases in sources.items():
+    if set(sources) != set(SOURCES):
+        raise ValueError("exposed source datasets differ")
+    for name in SOURCES:
+        cases = sources[name]
         for case in cases:
             cid = case["id"]
             if cid in texts:
@@ -193,6 +198,8 @@ def lexical_case_audit(sources):
 
 
 def audit(draft, snapshot, sources):
+    if set(sources) != set(SOURCES):
+        raise ValueError("exposed source datasets differ")
     source_hashes = {name: digest for name, (_, digest) in SOURCES.items()}
     if (
         draft["input_ledger_sha256"] != source_hashes
@@ -209,7 +216,8 @@ def audit(draft, snapshot, sources):
     recovered = []
     seen_review_ids = set()
     source_counts = {}
-    for dataset, cases in sources.items():
+    for dataset in SOURCES:
+        cases = sources[dataset]
         by_case = _unique_by(cases, "id")
         by_snapshot = _unique_by(snapshot["cases"][dataset], "case_id")
         if by_case.keys() != by_snapshot.keys():

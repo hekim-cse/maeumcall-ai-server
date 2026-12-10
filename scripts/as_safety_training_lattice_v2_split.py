@@ -251,7 +251,7 @@ def _partition(old, ids, reviewed, aliases, kind):
     dedup_sensitivity = sorted(set(negatives) - set(alias_negative))
     return {
         "case_ids": sorted(ids),
-        "allocation_group_ids": old["allocation_group_ids"],
+        "allocation_group_ids": old["allocation_group_ids"].copy(),
         "prior_visible_positive_reference_ids": sorted(original_positive),
         "prior_absent_reference_ids_preserved": sorted(original_absent),
         "recovered_reference_ids_now_v2_visible": recovered_ids,

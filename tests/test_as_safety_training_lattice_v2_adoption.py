@@ -155,6 +155,7 @@ def test_pinned_inputs_reject_edits_and_symlinks(tmp_path, source_argument):
         ("duplicate", "geometry or decision differs"),
         ("unknown_decision", "geometry or decision differs"),
         ("extra_column", "table row differs"),
+        ("blank_required_cell", "table row differs"),
     ],
 )
 def test_review_parser_rejects_malformed_table(mutation, error):
@@ -164,8 +165,11 @@ def test_review_parser_rejects_malformed_table(mutation, error):
         altered = original.replace(row, row + "\n" + row, 1)
     elif mutation == "unknown_decision":
         altered = original.replace(row, row.replace("| not_exact |", "| mystery |"), 1)
-    else:
+    elif mutation == "extra_column":
         altered = original.replace(row, row + " unexpected |", 1)
+    else:
+        reason = row.split("|")[-2].strip()
+        altered = original.replace(row, row.replace(reason, "   ", 1), 1)
     with pytest.raises(ValueError, match=error):
         adoption._review_rows(altered)
 
@@ -201,3 +205,16 @@ def test_contextual_approval_disagreements_fail_closed(inputs, mutation, error):
         draft["existing_positive_reference_coordinates_excluded"][0]["candidate_id"] = "P999"
     with pytest.raises(ValueError, match=error):
         adoption._build(draft, decisions, recovered, snapshot, datasets)
+
+
+def test_failed_adoption_can_retry_same_unmodified_draft(inputs, result):
+    draft, decisions, recovered, snapshot, datasets = deepcopy(inputs)
+    before = deepcopy(draft)
+    reason = decisions["TR025-LV2-P028"]["reason"]
+    decisions["TR025-LV2-P028"]["reason"] = "invalid review reason"
+    with pytest.raises(ValueError, match="review table literal differs"):
+        adoption._build(draft, decisions, recovered, snapshot, datasets)
+    assert draft == before
+    decisions["TR025-LV2-P028"]["reason"] = reason
+    assert adoption._build(draft, decisions, recovered, snapshot, datasets) == result
+    assert draft == before

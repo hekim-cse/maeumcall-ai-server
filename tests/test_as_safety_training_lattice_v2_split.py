@@ -187,6 +187,7 @@ def test_expected_counts_and_separate_scope(result):
     [
         ("label", "invalid reviewed v2 label"),
         ("decision", "adopted v2 decision differs"),
+        ("blank_decisions", "invalid reviewed v2 label"),
         ("coordinate", "invalid reviewed v2 coordinate"),
         ("recovered", "recovered reference label or visibility differs"),
         ("unknown_field", "canonical lattice v2 split input differs: adopted"),
@@ -201,6 +202,8 @@ def test_fails_closed_on_mutations(inputs, mutate, error):
         p["semantic_label"] = "unknown"
     elif mutate == "decision":
         p["adopted_decision"] = "hold"
+    elif mutate == "blank_decisions":
+        p["adopted_decision"] = p["proposed_decision"] = " "
     elif mutate == "coordinate":
         p["start"] = True
     elif mutate == "recovered":
@@ -252,3 +255,17 @@ def test_frozen_reproducibility_and_no_overwrite(result, tmp_path, monkeypatch):
     monkeypatch.setattr(split, "OUTPUT", link)
     with pytest.raises(ValueError, match="lattice v2 split differs"):
         split.main()
+
+
+def test_returned_group_lists_do_not_mutate_historical_inputs(inputs):
+    original = deepcopy(inputs)
+    returned = split.build_split(*inputs)
+    for _, view, _ in _allocations(inputs, returned):
+        for name in ("train", "validation"):
+            assert view[name]["allocation_group_ids"]
+            view[name]["allocation_group_ids"].clear()
+    assert inputs == original
+    assert (
+        split.OUTPUT.read_bytes()
+        == (json.dumps(split.build_split(*inputs), ensure_ascii=False, indent=2) + "\n").encode()
+    )
