@@ -49,6 +49,7 @@ Top3 포함 5/18은 진단 지표이며 발생 상태·서비스 정확도는 �
 [ACQ24 음성 채택과 계보 분할 v2](../../docs/portfolio/nlu_safety_span_acq_negative_adoption.md): 신규 59 not_exact 승인, 36 보류, 전체 양성 20 중 가시 16, 후보 선택 승인 75개. 실제 작성 계보 2/1, 잠정 16/8 발화 분할 유지. 독립 학습·검증 관문 미충족.
 [한국어 종결 경계 확장 후보 생성기 v2](../../docs/portfolio/nlu_safety_span_candidate_recall_extension_development_result.md): 기노출 300발화에서 가시 정답 포함 321/326→326/326, 생성 후보 6,570→6,879(+4.70%), 기존 승인 음성 630·보류 66·격리 1 좌표 보존. 8개 조건의 좌표 감사이며 추가 미검수 좌표 304개, 모델 선택·학습·서비스 적용 없음.
 [v2 신규 후보 채택 및 개발 분할 갱신](../../docs/portfolio/nlu_safety_span_lattice_v2_candidate_adoption.md): 추가 음성 235개·보류 69개 채택, 기존 양성 326개 유지(가시 321→326), 승인 음성 630→865. 후보 좌표 기준 중복·충돌·계보 감사, 독립 학습 관문 미충족(모델 실행 없음).
+[공개 리콜 원천 파일럿 채택](../../docs/portfolio/nlu_safety_span_public_recall_pilot_adoption.md): 서로 다른 공고 12개에서 파생한 가상 발화 24개·사건 18개 사용자 채택, 의미 유사 원천 2개·발화 4개 분할 보류. 잠정 공고 원천 7/3, 실제 고객 및 독립 인간 작성 데이터 아님, 학습 관문 미충족.
 
 ## 평가 범위
 

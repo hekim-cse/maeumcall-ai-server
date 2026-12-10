@@ -1,0 +1,95 @@
+{
+  "scope": "unreviewed_exposed_public_notice_derived_fictional_pilot",
+  "checked_input_hashes": {
+    "train-roots.v1.json": "4120971e497812667fe783334803148c64e85ecb790ae179d19ecf52a0f7dea2",
+    "validation-roots.v1.json": "28299ab19c4f66655f23b4b5c0fc54c354aa44461134b4ea8abc03dc9719b836",
+    "train-utterances.v1.json": "4a5d995b3130ce8b86eaa06cfe775ecbd1fcf7884e55e4c8c5a0db1bca5b4dd4",
+    "validation-utterances.v1.json": "f8a39dd1ef28eab8cf4cbed8fa0f4bd70d8d6758811135240edb9594c73bad5d"
+  },
+  "prior_exposed_ledger_sha256": {
+    "TR": "8a48c4fe59d4af5e91a32287bd458fc476069f1c32048c1f4e2f9b91ee4bb842",
+    "ND": "e699341b7141aeeefe733bf6a44172d877e15bf1e053814c584f03ceb16f276d",
+    "ACQ": "3b8727b33c05cbbfcd1c49cfa34ea31360d55864c702ad9c73bdddf8fe1b163b"
+  },
+  "root_count": 12,
+  "source_family_count": 12,
+  "cases": {
+    "train": 16,
+    "validation": 8
+  },
+  "event_count": 18,
+  "occurrence_states": {
+    "observed": 10,
+    "nonoccurring": 6,
+    "none": 6,
+    "uncertain": 2
+  },
+  "lexical_template_audit": {
+    "old_new": {
+      "pair_count": 7200,
+      "exact": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [],
+      "max_lexical": [
+        0.125,
+        "PT06-B",
+        "AV02"
+      ],
+      "max_template": [
+        0.5625,
+        "PT06-A",
+        "AV02"
+      ]
+    },
+    "new_internal": {
+      "pair_count": 276,
+      "exact": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [],
+      "max_lexical": [
+        0.12,
+        "PT04-B",
+        "PV02-B"
+      ],
+      "max_template": [
+        0.53125,
+        "PT08-B",
+        "PV01-B"
+      ]
+    },
+    "train_validation": {
+      "pair_count": 128,
+      "exact": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [],
+      "max_lexical": [
+        0.12,
+        "PT04-B",
+        "PV02-B"
+      ],
+      "max_template": [
+        0.53125,
+        "PT08-B",
+        "PV01-B"
+      ]
+    }
+  },
+  "semantic_review_flags": [
+    {
+      "left_root": "PT04",
+      "right_root": "PV02",
+      "status": "hold_for_user_semantic_review_before_independent_split",
+      "reason": "battery heat and charging-related functional-problem/explicit-negative pair use close scenario designs despite distinct recall notices"
+    }
+  ],
+  "template_runtime": {
+    "kiwi": "0.23.2",
+    "comparison": "existing masked template SequenceMatcher ratio"
+  },
+  "source_independence_established": false,
+  "human_authored": false,
+  "training_authorized": false,
+  "user_review_completed": false,
+  "model_executed": false,
+  "sealed_data_used": false
+}

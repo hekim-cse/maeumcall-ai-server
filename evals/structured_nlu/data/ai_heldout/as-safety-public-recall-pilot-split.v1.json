@@ -1,0 +1,421 @@
+{
+  "scope": "public_recall_pilot_provisional_source_campaign_allocation_only",
+  "input_sha256": {
+    "train_roots": "4120971e497812667fe783334803148c64e85ecb790ae179d19ecf52a0f7dea2",
+    "validation_roots": "28299ab19c4f66655f23b4b5c0fc54c354aa44461134b4ea8abc03dc9719b836",
+    "train_utterances": "4a5d995b3130ce8b86eaa06cfe775ecbd1fcf7884e55e4c8c5a0db1bca5b4dd4",
+    "validation_utterances": "f8a39dd1ef28eab8cf4cbed8fa0f4bd70d8d6758811135240edb9594c73bad5d",
+    "pre_review_audit": "22fd88d8ef494248fa191de71c50830f267e9b37eff4382bc8d0cc4d282445c3",
+    "adopted": "443c1c812035a9607d618a5392c1e4a8c0bd6d51bda44c5eeb92246b75ac8a03"
+  },
+  "source_records_are_public_campaign_not_individual_customer_incidents": true,
+  "utterances_are_fictional_AI_derived": true,
+  "source_campaign_group_count": 12,
+  "unheld_source_campaign_group_count": 10,
+  "source_campaign_groups": {
+    "PT01": [
+      "PT01-A",
+      "PT01-B"
+    ],
+    "PT02": [
+      "PT02-A",
+      "PT02-B"
+    ],
+    "PT03": [
+      "PT03-A",
+      "PT03-B"
+    ],
+    "PT04": [
+      "PT04-A",
+      "PT04-B"
+    ],
+    "PT05": [
+      "PT05-A",
+      "PT05-B"
+    ],
+    "PT06": [
+      "PT06-A",
+      "PT06-B"
+    ],
+    "PT07": [
+      "PT07-A",
+      "PT07-B"
+    ],
+    "PT08": [
+      "PT08-A",
+      "PT08-B"
+    ],
+    "PV01": [
+      "PV01-A",
+      "PV01-B"
+    ],
+    "PV02": [
+      "PV02-A",
+      "PV02-B"
+    ],
+    "PV03": [
+      "PV03-A",
+      "PV03-B"
+    ],
+    "PV04": [
+      "PV04-A",
+      "PV04-B"
+    ]
+  },
+  "source_family_by_root": {
+    "PT01": "CPSC-26-778",
+    "PT02": "CPSC-25-191",
+    "PT03": "CPSC-25-160",
+    "PT04": "CPSC-25-466",
+    "PT05": "CPSC-21-151",
+    "PT06": "CPSC-27-113",
+    "PT07": "CPSC-25-247",
+    "PT08": "CPSC-26-685",
+    "PV01": "CPSC-24-069",
+    "PV02": "CPSC-26-595",
+    "PV03": "CPSC-26-734",
+    "PV04": "CPSC-21-005"
+  },
+  "held_semantic_relation": {
+    "left_root": "PT04",
+    "right_root": "PV02",
+    "status": "hold_for_user_semantic_review_before_independent_split",
+    "reason": "battery heat and charging-related functional-problem/explicit-negative pair use close scenario designs despite distinct recall notices"
+  },
+  "held_source_roots_and_descendants_remain_unassigned": true,
+  "provisional_preassigned_train": {
+    "root_ids": [
+      "PT01",
+      "PT02",
+      "PT03",
+      "PT05",
+      "PT06",
+      "PT07",
+      "PT08"
+    ],
+    "source_family_ids": [
+      "CPSC-21-151",
+      "CPSC-25-160",
+      "CPSC-25-191",
+      "CPSC-25-247",
+      "CPSC-26-685",
+      "CPSC-26-778",
+      "CPSC-27-113"
+    ],
+    "case_ids": [
+      "PT01-A",
+      "PT01-B",
+      "PT02-A",
+      "PT02-B",
+      "PT03-A",
+      "PT03-B",
+      "PT05-A",
+      "PT05-B",
+      "PT06-A",
+      "PT06-B",
+      "PT07-A",
+      "PT07-B",
+      "PT08-A",
+      "PT08-B"
+    ],
+    "accepted_event_reference_ids_not_candidate_selection_eligible": [
+      "PT01-A-E01",
+      "PT01-B-E01",
+      "PT02-A-E01",
+      "PT03-A-E01",
+      "PT05-A-E01",
+      "PT05-B-E01",
+      "PT06-A-E01",
+      "PT07-A-E01",
+      "PT07-B-E01",
+      "PT08-A-E01"
+    ],
+    "no_event_control_case_ids": [
+      "PT02-B",
+      "PT03-B",
+      "PT06-B",
+      "PT08-B"
+    ],
+    "approved_negative_candidate_ids": [],
+    "candidate_selection_eligible_reference_ids": [],
+    "author_context_ids": [
+      "agent-train"
+    ],
+    "counts": {
+      "source_campaign_groups": 7,
+      "utterances": 14,
+      "accepted_exact_event_anchors": 10,
+      "no_event_controls": 4,
+      "candidate_selection_eligible_references": 0,
+      "approved_negative_candidates": 0,
+      "occurrence_or_none_counts": {
+        "observed": 6,
+        "uncertain": 1,
+        "nonoccurring": 3,
+        "none": 4
+      }
+    }
+  },
+  "provisional_preassigned_validation": {
+    "root_ids": [
+      "PV01",
+      "PV03",
+      "PV04"
+    ],
+    "source_family_ids": [
+      "CPSC-21-005",
+      "CPSC-24-069",
+      "CPSC-26-734"
+    ],
+    "case_ids": [
+      "PV01-A",
+      "PV01-B",
+      "PV03-A",
+      "PV03-B",
+      "PV04-A",
+      "PV04-B"
+    ],
+    "accepted_event_reference_ids_not_candidate_selection_eligible": [
+      "PV01-A-E01",
+      "PV03-A-E01",
+      "PV04-A-E01",
+      "PV04-B-E01"
+    ],
+    "no_event_control_case_ids": [
+      "PV01-B",
+      "PV03-B"
+    ],
+    "approved_negative_candidate_ids": [],
+    "candidate_selection_eligible_reference_ids": [],
+    "author_context_ids": [
+      "agent-validation"
+    ],
+    "counts": {
+      "source_campaign_groups": 3,
+      "utterances": 6,
+      "accepted_exact_event_anchors": 4,
+      "no_event_controls": 2,
+      "candidate_selection_eligible_references": 0,
+      "approved_negative_candidates": 0,
+      "occurrence_or_none_counts": {
+        "observed": 3,
+        "uncertain": 0,
+        "nonoccurring": 1,
+        "none": 2
+      }
+    }
+  },
+  "held_excluded_from_both_provisional_partitions": {
+    "root_ids": [
+      "PT04",
+      "PV02"
+    ],
+    "source_family_ids": [
+      "CPSC-25-466",
+      "CPSC-26-595"
+    ],
+    "case_ids": [
+      "PT04-A",
+      "PT04-B",
+      "PV02-A",
+      "PV02-B"
+    ],
+    "accepted_event_reference_ids_not_candidate_selection_eligible": [
+      "PT04-A-E01",
+      "PT04-B-E01",
+      "PV02-A-E01",
+      "PV02-B-E01"
+    ],
+    "no_event_control_case_ids": [],
+    "approved_negative_candidate_ids": [],
+    "candidate_selection_eligible_reference_ids": [],
+    "author_context_ids": [
+      "agent-train",
+      "agent-validation"
+    ],
+    "counts": {
+      "source_campaign_groups": 2,
+      "utterances": 4,
+      "accepted_exact_event_anchors": 4,
+      "no_event_controls": 0,
+      "candidate_selection_eligible_references": 0,
+      "approved_negative_candidates": 0,
+      "occurrence_or_none_counts": {
+        "observed": 1,
+        "uncertain": 1,
+        "nonoccurring": 2,
+        "none": 0
+      }
+    }
+  },
+  "hard_source_campaign_cross_partition_count": 0,
+  "authoring_context_sensitivity": {
+    "authoring_context_groups": {
+      "agent-train": [
+        "PT01-A",
+        "PT01-B",
+        "PT02-A",
+        "PT02-B",
+        "PT03-A",
+        "PT03-B",
+        "PT04-A",
+        "PT04-B",
+        "PT05-A",
+        "PT05-B",
+        "PT06-A",
+        "PT06-B",
+        "PT07-A",
+        "PT07-B",
+        "PT08-A",
+        "PT08-B"
+      ],
+      "agent-validation": [
+        "PV01-A",
+        "PV01-B",
+        "PV02-A",
+        "PV02-B",
+        "PV03-A",
+        "PV03-B",
+        "PV04-A",
+        "PV04-B"
+      ]
+    },
+    "actual_authoring_task_context_count": 2,
+    "independent_human_author_count_established": false,
+    "common_AI_family_all_cases": {
+      "shared_AI_derivation_family": [
+        "PT01-A",
+        "PT01-B",
+        "PT02-A",
+        "PT02-B",
+        "PT03-A",
+        "PT03-B",
+        "PT04-A",
+        "PT04-B",
+        "PT05-A",
+        "PT05-B",
+        "PT06-A",
+        "PT06-B",
+        "PT07-A",
+        "PT07-B",
+        "PT08-A",
+        "PT08-B",
+        "PV01-A",
+        "PV01-B",
+        "PV02-A",
+        "PV02-B",
+        "PV03-A",
+        "PV03-B",
+        "PV04-A",
+        "PV04-B"
+      ]
+    },
+    "common_AI_family_unheld_cases": {
+      "shared_AI_derivation_family": [
+        "PT01-A",
+        "PT01-B",
+        "PT02-A",
+        "PT02-B",
+        "PT03-A",
+        "PT03-B",
+        "PT05-A",
+        "PT05-B",
+        "PT06-A",
+        "PT06-B",
+        "PT07-A",
+        "PT07-B",
+        "PT08-A",
+        "PT08-B",
+        "PV01-A",
+        "PV01-B",
+        "PV03-A",
+        "PV03-B",
+        "PV04-A",
+        "PV04-B"
+      ]
+    },
+    "common_AI_family_has_feasible_independent_split": false
+  },
+  "similarity_audit": {
+    "source": "pinned_pre_review_runtime_diagnostic_not_recomputed_here",
+    "old_new": {
+      "pair_count": 7200,
+      "exact": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [],
+      "max_lexical": [
+        0.125,
+        "PT06-B",
+        "AV02"
+      ],
+      "max_template": [
+        0.5625,
+        "PT06-A",
+        "AV02"
+      ]
+    },
+    "new_internal": {
+      "pair_count": 276,
+      "exact": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [],
+      "max_lexical": [
+        0.12,
+        "PT04-B",
+        "PV02-B"
+      ],
+      "max_template": [
+        0.53125,
+        "PT08-B",
+        "PV01-B"
+      ]
+    },
+    "train_validation": {
+      "pair_count": 128,
+      "exact": [],
+      "lexical_at_least_0_30": [],
+      "template_at_least_0_70": [],
+      "max_lexical": [
+        0.12,
+        "PT04-B",
+        "PV02-B"
+      ],
+      "max_template": [
+        0.53125,
+        "PT08-B",
+        "PV01-B"
+      ]
+    },
+    "semantic_threshold_validated": false,
+    "semantic_independence_established": false
+  },
+  "readiness": {
+    "proposed_train_independent_groups": 100,
+    "proposed_validation_independent_groups": 30,
+    "provisional_source_campaign_groups": {
+      "train": 7,
+      "validation": 3
+    },
+    "best_case_source_campaign_group_shortfall": {
+      "train": 93,
+      "validation": 27
+    },
+    "validation_missing_occurrence_categories": [
+      "uncertain"
+    ],
+    "independent_group_count_established": false,
+    "candidate_selection_labels_ready": false,
+    "training_validation_release": false,
+    "semantic_independence_established": false,
+    "independent_test_prepared": false,
+    "training_authorized": false,
+    "reason": "Only 10 unheld public campaign families, two AI authoring task contexts, a common AI derivation family, missing validation uncertainty examples and no reviewed candidate negatives or candidate coverage."
+  },
+  "historical_development_sets_changed": false,
+  "new_negative_labels": 0,
+  "candidate_lattice_evaluated": false,
+  "training_executed": false,
+  "model_invoked": false,
+  "sealed_data_used": false,
+  "service_changed": false
+}
