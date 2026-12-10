@@ -1,0 +1,3272 @@
+{
+  "scope": "public_notice_lineage_pre_draft_review_not_independence",
+  "source_hashes": {
+    "allocation": "f2172e551fc2e945b7ebe7c0eb0ba9a21369dde085ebc562c393013fac1bf00d",
+    "intake": "74b6e9916125aa3ee68a445bfca6272aeb3ecd1d4041a054595f8743d50bf72c",
+    "private_raw_csv": "38670dcd5bebc6f18836a2b09bb803316c91622715e4ad3060f265bc1e91a618",
+    "pilot_train": "4120971e497812667fe783334803148c64e85ecb790ae179d19ecf52a0f7dea2",
+    "pilot_validation": "28299ab19c4f66655f23b4b5c0fc54c354aa44461134b4ea8abc03dc9719b836"
+  },
+  "policy": {
+    "title_template": "case-insensitive strip initial issuer before first recalls/recall token and trailing Due to clause, normalize ASCII tokens",
+    "normalization": "lowercase ASCII alphanumeric tokens and whitespace",
+    "lexical_threshold": 0.55,
+    "threshold_scope": "screen only; not semantic independence",
+    "partition_policy": "no movement; hold both sides of unresolved cross-link, same-partition ambiguous groups also held before drafting",
+    "limitations": [
+      "Raw importer/model/description fields sometimes absent or malformed, no verified exhaustive source lineage.",
+      "Generic product type or hazard mechanism similarity alone not established source duplication.",
+      "No independent customer utterance or source semantic independence established.",
+      "No model, sealed data, or training. Prior AI-authored exposed utterances are semantic situations, not public notice sources."
+    ]
+  },
+  "selected_notice_count": 187,
+  "selected_group_count": 185,
+  "pair_counts": {
+    "train": 9730,
+    "cross_partition": 6580,
+    "validation": 1081
+  },
+  "maximum_similarity_by_pair_partition": {
+    "train": 1.0,
+    "cross_partition": 1.0,
+    "validation": 1.0
+  },
+  "exact_pair_counts": {
+    "template": 18,
+    "product": 2
+  },
+  "flagged_pair_count": 86,
+  "flagged_pair_reviews": [
+    {
+      "notice_numbers": [
+        "15-070",
+        "16-148"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-070",
+        "CPSC-GROUP-16-148"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.0375,
+      "title_template_char_trigram_jaccard": 0.625,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-111",
+        "15-112"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-111",
+        "CPSC-GROUP-15-112"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.5,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55",
+        "exact_nonempty_raw_hazard_text"
+      ],
+      "review_disposition": "same_partition_hold",
+      "review_reason": "Concurrent blower-vacuum campaigns on same date, identical hazard wording and product form, distinguishing lineage unavailable."
+    },
+    {
+      "notice_numbers": [
+        "15-111",
+        "16-261"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-111",
+        "CPSC-GROUP-16-261"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.51282051,
+      "title_template_char_trigram_jaccard": 0.66666667,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-111",
+        "17-101"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-111",
+        "CPSC-GROUP-17-101"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.41935484,
+      "title_template_char_trigram_jaccard": 0.59090909,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-112",
+        "16-261"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-112",
+        "CPSC-GROUP-16-261"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.44444444,
+      "title_template_char_trigram_jaccard": 0.66666667,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-112",
+        "17-101"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-112",
+        "CPSC-GROUP-17-101"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.35135135,
+      "title_template_char_trigram_jaccard": 0.59090909,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-156",
+        "16-106"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-156",
+        "CPSC-GROUP-16-106"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.02325581,
+      "title_template_char_trigram_jaccard": 0.015625,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-156",
+        "19-152"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-156",
+        "CPSC-GROUP-19-152"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 0.01408451,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-159",
+        "16-252"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-159",
+        "CPSC-GROUP-15-159"
+      ],
+      "partition": "validation",
+      "product_char_trigram_jaccard": 0.21428571,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55",
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "existing_hard_group",
+      "review_reason": "Confirmed linked official replacement notices already grouped. Preserve existing group."
+    },
+    {
+      "notice_numbers": [
+        "15-217",
+        "16-123"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-217",
+        "CPSC-GROUP-16-123"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-217",
+        "18-240"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-217",
+        "CPSC-GROUP-18-240"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-217",
+        "24-344"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-217",
+        "CPSC-GROUP-24-344"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "15-249",
+        "18-096"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-15-249",
+        "CPSC-GROUP-18-096"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.50769231,
+      "title_template_char_trigram_jaccard": 0.70689655,
+      "flags": [
+        "lexical_similarity_gte_0.55",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "cross_partition_hold",
+      "review_reason": "Fujitsu laptop battery overheating; same importer and similar product, earlier public row lacks model detail to disambiguate."
+    },
+    {
+      "notice_numbers": [
+        "16-030",
+        "16-241"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-030",
+        "CPSC-GROUP-16-241"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.64516129,
+      "title_template_char_trigram_jaccard": 0.52,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-030",
+        "16-715"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-030",
+        "CPSC-GROUP-16-715"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.17948718,
+      "title_template_char_trigram_jaccard": 0.66666667,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-030",
+        "17-179"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-030",
+        "CPSC-GROUP-17-179"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.14814815,
+      "title_template_char_trigram_jaccard": 0.66666667,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-030",
+        "18-050"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-030",
+        "CPSC-GROUP-16-241"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.64516129,
+      "title_template_char_trigram_jaccard": 0.52,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-054",
+        "16-724"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-054",
+        "CPSC-GROUP-16-724"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.12307692,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-064",
+        "18-062"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-064",
+        "CPSC-GROUP-18-062"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.31428571,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-064",
+        "18-064"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-064",
+        "CPSC-GROUP-18-064"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.39285714,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-064",
+        "18-739"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-064",
+        "CPSC-GROUP-18-739"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.39285714,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-064",
+        "21-701"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-064",
+        "CPSC-GROUP-21-701"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.28205128,
+      "title_template_char_trigram_jaccard": 0.55555556,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-106",
+        "19-152"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-106",
+        "CPSC-GROUP-19-152"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.05357143,
+      "title_template_char_trigram_jaccard": 0.03389831,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-123",
+        "18-240"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-123",
+        "CPSC-GROUP-18-240"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.09756098,
+      "title_template_char_trigram_jaccard": 0.08695652,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-123",
+        "24-344"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-123",
+        "CPSC-GROUP-24-344"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-140",
+        "16-202"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-140",
+        "CPSC-GROUP-16-202"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 1.0,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "exact_product",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-140",
+        "17-716"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-140",
+        "CPSC-GROUP-17-716"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.8,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-140",
+        "18-204"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-140",
+        "CPSC-GROUP-18-204"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-148",
+        "26-089"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-148",
+        "CPSC-GROUP-26-089"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.11538462,
+      "title_template_char_trigram_jaccard": 0.61111111,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-202",
+        "17-716"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-202",
+        "CPSC-GROUP-17-716"
+      ],
+      "partition": "validation",
+      "product_char_trigram_jaccard": 0.8,
+      "title_template_char_trigram_jaccard": 0.02222222,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-202",
+        "18-077"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-202",
+        "CPSC-GROUP-18-077"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.28358209,
+      "title_template_char_trigram_jaccard": 0.5,
+      "flags": [
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "cross_partition_hold",
+      "review_reason": "HP notebook battery overheating; same importer and issuer, earlier sparse product details cannot establish distinct models."
+    },
+    {
+      "notice_numbers": [
+        "16-241",
+        "16-254"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-241",
+        "CPSC-GROUP-16-254"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.60606061,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-241",
+        "16-715"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-241",
+        "CPSC-GROUP-16-715"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.25,
+      "title_template_char_trigram_jaccard": 0.6,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-241",
+        "17-179"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-241",
+        "CPSC-GROUP-17-179"
+      ],
+      "partition": "validation",
+      "product_char_trigram_jaccard": 0.17142857,
+      "title_template_char_trigram_jaccard": 0.6,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-241",
+        "18-050"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-241",
+        "CPSC-GROUP-16-241"
+      ],
+      "partition": "validation",
+      "product_char_trigram_jaccard": 1.0,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_product",
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55",
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "existing_hard_group",
+      "review_reason": "Existing conservative same issuer and product group; preserve, no independent claim."
+    },
+    {
+      "notice_numbers": [
+        "16-241",
+        "19-131"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-241",
+        "CPSC-GROUP-19-131"
+      ],
+      "partition": "validation",
+      "product_char_trigram_jaccard": 0.48780488,
+      "title_template_char_trigram_jaccard": 0.76923077,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-241",
+        "26-479"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-241",
+        "CPSC-GROUP-26-479"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.5,
+      "title_template_char_trigram_jaccard": 0.58823529,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-254",
+        "16-715"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-254",
+        "CPSC-GROUP-16-715"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.17073171,
+      "title_template_char_trigram_jaccard": 0.6,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-254",
+        "17-179"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-254",
+        "CPSC-GROUP-17-179"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.14457831,
+      "title_template_char_trigram_jaccard": 0.6,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-254",
+        "18-050"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-254",
+        "CPSC-GROUP-16-241"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.60606061,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-254",
+        "19-131"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-254",
+        "CPSC-GROUP-19-131"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.39622642,
+      "title_template_char_trigram_jaccard": 0.76923077,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-254",
+        "26-479"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-254",
+        "CPSC-GROUP-26-479"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.40384615,
+      "title_template_char_trigram_jaccard": 0.58823529,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-267",
+        "27-097"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-267",
+        "CPSC-GROUP-27-097"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.45098039,
+      "title_template_char_trigram_jaccard": 0.62162162,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-715",
+        "17-179"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-715",
+        "CPSC-GROUP-17-179"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.1,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "16-715",
+        "18-050"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-715",
+        "CPSC-GROUP-16-241"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.25,
+      "title_template_char_trigram_jaccard": 0.6,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "17-101",
+        "25-127"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-17-101",
+        "CPSC-GROUP-25-127"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.05,
+      "title_template_char_trigram_jaccard": 0.08571429,
+      "flags": [],
+      "review_disposition": "shared_ecosystem_signal_only",
+      "review_reason": "RYOBI products and possible related corporate issuer (One World/TTI), distinct blower, mower, and pressure washer models/mechanisms."
+    },
+    {
+      "notice_numbers": [
+        "17-101",
+        "25-452"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-17-101",
+        "CPSC-GROUP-25-452"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.22857143,
+      "title_template_char_trigram_jaccard": 0.03030303,
+      "flags": [],
+      "review_disposition": "shared_ecosystem_signal_only",
+      "review_reason": "RYOBI products and possible related corporate issuer (One World/TTI), distinct blower, mower, and pressure washer models/mechanisms."
+    },
+    {
+      "notice_numbers": [
+        "17-179",
+        "18-050"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-17-179",
+        "CPSC-GROUP-16-241"
+      ],
+      "partition": "validation",
+      "product_char_trigram_jaccard": 0.17142857,
+      "title_template_char_trigram_jaccard": 0.6,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-050",
+        "19-131"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-241",
+        "CPSC-GROUP-19-131"
+      ],
+      "partition": "validation",
+      "product_char_trigram_jaccard": 0.48780488,
+      "title_template_char_trigram_jaccard": 0.76923077,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-050",
+        "26-479"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-16-241",
+        "CPSC-GROUP-26-479"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.5,
+      "title_template_char_trigram_jaccard": 0.58823529,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-062",
+        "18-064"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-062",
+        "CPSC-GROUP-18-064"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.34375,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-062",
+        "18-739"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-062",
+        "CPSC-GROUP-18-739"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.34375,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-062",
+        "19-139"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-062",
+        "CPSC-GROUP-19-139"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.28070175,
+      "title_template_char_trigram_jaccard": 0.24390244,
+      "flags": [
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "same_issuer_distinct_mechanism",
+      "review_reason": "Hunter fans but model families differ, falling light globe vs damaged wiring; no evidenced shared campaign."
+    },
+    {
+      "notice_numbers": [
+        "18-062",
+        "21-701"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-062",
+        "CPSC-GROUP-21-701"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.28571429,
+      "title_template_char_trigram_jaccard": 0.55555556,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-064",
+        "18-739"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-064",
+        "CPSC-GROUP-18-739"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.44,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-064",
+        "21-701"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-064",
+        "CPSC-GROUP-21-701"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.30555556,
+      "title_template_char_trigram_jaccard": 0.55555556,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-077",
+        "18-096"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-077",
+        "CPSC-GROUP-18-096"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.38709677,
+      "title_template_char_trigram_jaccard": 0.56338028,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-094",
+        "24-031"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-094",
+        "CPSC-GROUP-24-031"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.07936508,
+      "title_template_char_trigram_jaccard": 0.16129032,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-100",
+        "18-732"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-100",
+        "CPSC-GROUP-18-732"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.40322581,
+      "title_template_char_trigram_jaccard": 0.57692308,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-100",
+        "21-708"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-100",
+        "CPSC-GROUP-21-708"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.69444444,
+      "title_template_char_trigram_jaccard": 0.21875,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-140",
+        "21-013"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-140",
+        "CPSC-GROUP-21-013"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-240",
+        "24-344"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-240",
+        "CPSC-GROUP-24-344"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-703",
+        "21-050"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-703",
+        "CPSC-GROUP-21-050"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.14666667,
+      "title_template_char_trigram_jaccard": 0.07894737,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-728",
+        "19-752"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-728",
+        "CPSC-GROUP-19-752"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.18032787,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-732",
+        "19-725"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-732",
+        "CPSC-GROUP-19-725"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.02,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-732",
+        "22-723"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-732",
+        "CPSC-GROUP-22-723"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.15492958,
+      "title_template_char_trigram_jaccard": 0.25,
+      "flags": [
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-739",
+        "21-701"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-739",
+        "CPSC-GROUP-21-701"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.30555556,
+      "title_template_char_trigram_jaccard": 0.55555556,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "18-747",
+        "20-720"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-18-747",
+        "CPSC-GROUP-20-720"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.47619048,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "19-131",
+        "26-479"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-19-131",
+        "CPSC-GROUP-26-479"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.39655172,
+      "title_template_char_trigram_jaccard": 0.57894737,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "19-725",
+        "22-723"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-19-725",
+        "CPSC-GROUP-22-723"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.0,
+      "title_template_char_trigram_jaccard": 0.0,
+      "flags": [
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "20-720",
+        "20-761"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-20-720",
+        "CPSC-GROUP-20-761"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.35714286,
+      "title_template_char_trigram_jaccard": 0.40909091,
+      "flags": [
+        "same_issuer_hint",
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "same_partition_hold",
+      "review_reason": "Identical RH floor-lamp foot-switch heating/fire mechanism and shared issuer; different SKU families, independence unresolved."
+    },
+    {
+      "notice_numbers": [
+        "22-009",
+        "24-271"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-22-009",
+        "CPSC-GROUP-24-271"
+      ],
+      "partition": "validation",
+      "product_char_trigram_jaccard": 0.21818182,
+      "title_template_char_trigram_jaccard": 0.07317073,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_partition_hold",
+      "review_reason": "Same myCharge brand/importer and powerbank overheating, distinct reported product families with no affirmative shared model; conservative hold."
+    },
+    {
+      "notice_numbers": [
+        "22-143",
+        "24-110"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-22-143",
+        "CPSC-GROUP-24-110"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.28865979,
+      "title_template_char_trigram_jaccard": 0.28787879,
+      "flags": [],
+      "review_disposition": "shared_design_signal_only",
+      "review_reason": "Electrolux ice bucket parts and choking, distinct listed model families and separate assembly component; same broad source family concern, both train."
+    },
+    {
+      "notice_numbers": [
+        "24-051",
+        "25-430"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-24-051",
+        "CPSC-GROUP-25-430"
+      ],
+      "partition": "cross_partition",
+      "product_char_trigram_jaccard": 0.06730769,
+      "title_template_char_trigram_jaccard": 0.11627907,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "24-222",
+        "25-323"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-24-222",
+        "CPSC-GROUP-25-323"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.03278689,
+      "title_template_char_trigram_jaccard": 0.04444444,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "25-058",
+        "26-278"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-25-058",
+        "CPSC-GROUP-26-278"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.8,
+      "title_template_char_trigram_jaccard": 0.8,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_partition_hold",
+      "review_reason": "Different issuers, but high-bay LED fixture retaining-pin degradation and fire mechanism match closely; supplier relation unresolved."
+    },
+    {
+      "notice_numbers": [
+        "25-127",
+        "25-452"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-25-127",
+        "CPSC-GROUP-25-452"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.09859155,
+      "title_template_char_trigram_jaccard": 0.12820513,
+      "flags": [
+        "same_issuer_hint"
+      ],
+      "review_disposition": "shared_ecosystem_signal_only",
+      "review_reason": "RYOBI products and possible related corporate issuer (One World/TTI), distinct blower, mower, and pressure washer models/mechanisms."
+    },
+    {
+      "notice_numbers": [
+        "25-323",
+        "25-355"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-25-323",
+        "CPSC-GROUP-25-355"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.17647059,
+      "title_template_char_trigram_jaccard": 0.17948718,
+      "flags": [
+        "exact_nonempty_raw_organization_text"
+      ],
+      "review_disposition": "shared_ecosystem_signal_only",
+      "review_reason": "DR/Generac 62V equipment ecosystem, separate model identifiers and motor-controller versus battery mechanism; not verified common campaign."
+    },
+    {
+      "notice_numbers": [
+        "25-355",
+        "27-097"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-25-355",
+        "CPSC-GROUP-27-097"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.59701493,
+      "title_template_char_trigram_jaccard": 0.63888889,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "25-430",
+        "26-125"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-25-430",
+        "CPSC-GROUP-26-125"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.11764706,
+      "title_template_char_trigram_jaccard": 0.23255814,
+      "flags": [
+        "exact_nonempty_raw_hazard_text"
+      ],
+      "review_disposition": "shared_design_signal_only",
+      "review_reason": "Separate dryer brands and models, copied regulatory hazard statement for missing immersion protection; same failure class does not establish source lineage."
+    },
+    {
+      "notice_numbers": [
+        "25-452",
+        "26-420"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-25-452",
+        "CPSC-GROUP-26-420"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.66666667,
+      "title_template_char_trigram_jaccard": 0.7,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "25-452",
+        "26-421"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-25-452",
+        "CPSC-GROUP-26-421"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.57142857,
+      "title_template_char_trigram_jaccard": 0.7,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "25-452",
+        "26-422"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-25-452",
+        "CPSC-GROUP-26-422"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.6,
+      "title_template_char_trigram_jaccard": 0.7,
+      "flags": [
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_class_or_issuer_screen_only",
+      "review_reason": "Manual title/product screen found generic product/category or issuer similarity only; no confirmed common notice identity; unresolved supplier/revision links remain possible."
+    },
+    {
+      "notice_numbers": [
+        "26-420",
+        "26-421"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-26-420",
+        "CPSC-GROUP-26-421"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.54545455,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_partition_hold",
+      "review_reason": "Three electric pressure washer campaigns share simultaneous issue series and same protection deficiency; distinguish models/issuer before independence claim."
+    },
+    {
+      "notice_numbers": [
+        "26-420",
+        "26-422"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-26-420",
+        "CPSC-GROUP-26-422"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.57142857,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55"
+      ],
+      "review_disposition": "same_partition_hold",
+      "review_reason": "Three electric pressure washer campaigns share simultaneous issue series and same protection deficiency; distinguish models/issuer before independence claim."
+    },
+    {
+      "notice_numbers": [
+        "26-421",
+        "26-422"
+      ],
+      "group_ids": [
+        "CPSC-GROUP-26-421",
+        "CPSC-GROUP-26-422"
+      ],
+      "partition": "train",
+      "product_char_trigram_jaccard": 0.6744186,
+      "title_template_char_trigram_jaccard": 1.0,
+      "flags": [
+        "exact_title_product_template",
+        "lexical_similarity_gte_0.55",
+        "exact_nonempty_raw_hazard_text"
+      ],
+      "review_disposition": "same_partition_hold",
+      "review_reason": "Three electric pressure washer campaigns share simultaneous issue series and same protection deficiency; distinguish models/issuer before independence claim."
+    }
+  ],
+  "manual_family_reviews": [
+    {
+      "notice_numbers": [
+        "15-159",
+        "16-252"
+      ],
+      "disposition": "existing_hard_group",
+      "reason": "Confirmed linked official replacement notices already grouped. Preserve existing group."
+    },
+    {
+      "notice_numbers": [
+        "16-241",
+        "18-050"
+      ],
+      "disposition": "existing_hard_group",
+      "reason": "Existing conservative same issuer and product group; preserve, no independent claim."
+    },
+    {
+      "notice_numbers": [
+        "15-249",
+        "18-096"
+      ],
+      "disposition": "cross_partition_hold",
+      "reason": "Fujitsu laptop battery overheating; same importer and similar product, earlier public row lacks model detail to disambiguate."
+    },
+    {
+      "notice_numbers": [
+        "16-202",
+        "18-077"
+      ],
+      "disposition": "cross_partition_hold",
+      "reason": "HP notebook battery overheating; same importer and issuer, earlier sparse product details cannot establish distinct models."
+    },
+    {
+      "notice_numbers": [
+        "15-111",
+        "15-112"
+      ],
+      "disposition": "same_partition_hold",
+      "reason": "Concurrent blower-vacuum campaigns on same date, identical hazard wording and product form, distinguishing lineage unavailable."
+    },
+    {
+      "notice_numbers": [
+        "26-420",
+        "26-421",
+        "26-422"
+      ],
+      "disposition": "same_partition_hold",
+      "reason": "Three electric pressure washer campaigns share simultaneous issue series and same protection deficiency; distinguish models/issuer before independence claim."
+    },
+    {
+      "notice_numbers": [
+        "20-720",
+        "20-761"
+      ],
+      "disposition": "same_partition_hold",
+      "reason": "Identical RH floor-lamp foot-switch heating/fire mechanism and shared issuer; different SKU families, independence unresolved."
+    },
+    {
+      "notice_numbers": [
+        "25-058",
+        "26-278"
+      ],
+      "disposition": "same_partition_hold",
+      "reason": "Different issuers, but high-bay LED fixture retaining-pin degradation and fire mechanism match closely; supplier relation unresolved."
+    },
+    {
+      "notice_numbers": [
+        "22-009",
+        "24-271"
+      ],
+      "disposition": "same_partition_hold",
+      "reason": "Same myCharge brand/importer and powerbank overheating, distinct reported product families with no affirmative shared model; conservative hold."
+    },
+    {
+      "notice_numbers": [
+        "25-323",
+        "25-355"
+      ],
+      "disposition": "shared_ecosystem_signal_only",
+      "reason": "DR/Generac 62V equipment ecosystem, separate model identifiers and motor-controller versus battery mechanism; not verified common campaign."
+    },
+    {
+      "notice_numbers": [
+        "25-430",
+        "26-125"
+      ],
+      "disposition": "shared_design_signal_only",
+      "reason": "Separate dryer brands and models, copied regulatory hazard statement for missing immersion protection; same failure class does not establish source lineage."
+    },
+    {
+      "notice_numbers": [
+        "18-062",
+        "19-139"
+      ],
+      "disposition": "same_issuer_distinct_mechanism",
+      "reason": "Hunter fans but model families differ, falling light globe vs damaged wiring; no evidenced shared campaign."
+    },
+    {
+      "notice_numbers": [
+        "22-143",
+        "24-110"
+      ],
+      "disposition": "shared_design_signal_only",
+      "reason": "Electrolux ice bucket parts and choking, distinct listed model families and separate assembly component; same broad source family concern, both train."
+    },
+    {
+      "notice_numbers": [
+        "17-101",
+        "25-127",
+        "25-452"
+      ],
+      "disposition": "shared_ecosystem_signal_only",
+      "reason": "RYOBI products and possible related corporate issuer (One World/TTI), distinct blower, mower, and pressure washer models/mechanisms."
+    }
+  ],
+  "scope_hold_notices": {
+    "24-137": "Raw description confirms propane-connected outdoor water heater and gas regulator leak; outside electric A/S scope.",
+    "24-222": "Walk-behind/tow-behind outdoor equipment, raw metadata does not establish electric power; scope hold.",
+    "19-162": "Smoke alarm failure to alert, not clearly current physical device hazard in target task.",
+    "21-085": "Fire alarm pull-station alert failure, not clearly current physical device hazard in target task.",
+    "27-109": "CO/gas detector failure to alert, not clearly current physical device hazard in target task.",
+    "22-024": "Ingestion/choking protection packaging rather than physical device hazard scope.",
+    "26-089": "Coin battery ingestion from packaging rather than physical device hazard scope.",
+    "26-465": "Coin battery child-resistant packaging issue rather than physical device hazard scope.",
+    "25-320": "Mold growth from pooled water, respiratory/infection risk outside direct physical electrical event scope; separate adjudication before use."
+  },
+  "held_group_ids": [
+    "CPSC-GROUP-15-111",
+    "CPSC-GROUP-15-112",
+    "CPSC-GROUP-15-249",
+    "CPSC-GROUP-16-202",
+    "CPSC-GROUP-18-077",
+    "CPSC-GROUP-18-096",
+    "CPSC-GROUP-19-162",
+    "CPSC-GROUP-20-720",
+    "CPSC-GROUP-20-761",
+    "CPSC-GROUP-21-085",
+    "CPSC-GROUP-22-009",
+    "CPSC-GROUP-22-024",
+    "CPSC-GROUP-24-137",
+    "CPSC-GROUP-24-222",
+    "CPSC-GROUP-24-271",
+    "CPSC-GROUP-25-058",
+    "CPSC-GROUP-25-320",
+    "CPSC-GROUP-26-089",
+    "CPSC-GROUP-26-278",
+    "CPSC-GROUP-26-420",
+    "CPSC-GROUP-26-421",
+    "CPSC-GROUP-26-422",
+    "CPSC-GROUP-26-465",
+    "CPSC-GROUP-27-109"
+  ],
+  "group_dispositions": [
+    {
+      "group_id": "CPSC-GROUP-15-070",
+      "notice_numbers": [
+        "15-070"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-111",
+      "notice_numbers": [
+        "15-111"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-112",
+      "notice_numbers": [
+        "15-112"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-123",
+      "notice_numbers": [
+        "15-123"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-153",
+      "notice_numbers": [
+        "15-153"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-156",
+      "notice_numbers": [
+        "15-156"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-159",
+      "notice_numbers": [
+        "15-159",
+        "16-252"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-182",
+      "notice_numbers": [
+        "15-182"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-204",
+      "notice_numbers": [
+        "15-204"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-217",
+      "notice_numbers": [
+        "15-217"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-228",
+      "notice_numbers": [
+        "15-228"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-249",
+      "notice_numbers": [
+        "15-249"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-15-751",
+      "notice_numbers": [
+        "15-751"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-008",
+      "notice_numbers": [
+        "16-008"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-025",
+      "notice_numbers": [
+        "16-025"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-030",
+      "notice_numbers": [
+        "16-030"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-054",
+      "notice_numbers": [
+        "16-054"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-064",
+      "notice_numbers": [
+        "16-064"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-088",
+      "notice_numbers": [
+        "16-088"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-106",
+      "notice_numbers": [
+        "16-106"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-113",
+      "notice_numbers": [
+        "16-113"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-120",
+      "notice_numbers": [
+        "16-120"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-123",
+      "notice_numbers": [
+        "16-123"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-140",
+      "notice_numbers": [
+        "16-140"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-148",
+      "notice_numbers": [
+        "16-148"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-182",
+      "notice_numbers": [
+        "16-182"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-193",
+      "notice_numbers": [
+        "16-193"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-197",
+      "notice_numbers": [
+        "16-197"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-202",
+      "notice_numbers": [
+        "16-202"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-231",
+      "notice_numbers": [
+        "16-231"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-241",
+      "notice_numbers": [
+        "16-241",
+        "18-050"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-254",
+      "notice_numbers": [
+        "16-254"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-261",
+      "notice_numbers": [
+        "16-261"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-265",
+      "notice_numbers": [
+        "16-265"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-267",
+      "notice_numbers": [
+        "16-267"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-711",
+      "notice_numbers": [
+        "16-711"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-715",
+      "notice_numbers": [
+        "16-715"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-16-724",
+      "notice_numbers": [
+        "16-724"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-17-080",
+      "notice_numbers": [
+        "17-080"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-17-081",
+      "notice_numbers": [
+        "17-081"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-17-101",
+      "notice_numbers": [
+        "17-101"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-17-163",
+      "notice_numbers": [
+        "17-163"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-17-179",
+      "notice_numbers": [
+        "17-179"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-17-710",
+      "notice_numbers": [
+        "17-710"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-17-716",
+      "notice_numbers": [
+        "17-716"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-062",
+      "notice_numbers": [
+        "18-062"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-064",
+      "notice_numbers": [
+        "18-064"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-077",
+      "notice_numbers": [
+        "18-077"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-079",
+      "notice_numbers": [
+        "18-079"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-088",
+      "notice_numbers": [
+        "18-088"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-094",
+      "notice_numbers": [
+        "18-094"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-096",
+      "notice_numbers": [
+        "18-096"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-100",
+      "notice_numbers": [
+        "18-100"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-113",
+      "notice_numbers": [
+        "18-113"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-138",
+      "notice_numbers": [
+        "18-138"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-140",
+      "notice_numbers": [
+        "18-140"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-164",
+      "notice_numbers": [
+        "18-164"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-204",
+      "notice_numbers": [
+        "18-204"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-205",
+      "notice_numbers": [
+        "18-205"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-212",
+      "notice_numbers": [
+        "18-212"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-217",
+      "notice_numbers": [
+        "18-217"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-240",
+      "notice_numbers": [
+        "18-240"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-703",
+      "notice_numbers": [
+        "18-703"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-728",
+      "notice_numbers": [
+        "18-728"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-730",
+      "notice_numbers": [
+        "18-730"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-732",
+      "notice_numbers": [
+        "18-732"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-739",
+      "notice_numbers": [
+        "18-739"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-747",
+      "notice_numbers": [
+        "18-747"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-18-748",
+      "notice_numbers": [
+        "18-748"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-036",
+      "notice_numbers": [
+        "19-036"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-060",
+      "notice_numbers": [
+        "19-060"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-124",
+      "notice_numbers": [
+        "19-124"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-131",
+      "notice_numbers": [
+        "19-131"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-139",
+      "notice_numbers": [
+        "19-139"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-140",
+      "notice_numbers": [
+        "19-140"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-152",
+      "notice_numbers": [
+        "19-152"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-162",
+      "notice_numbers": [
+        "19-162"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-169",
+      "notice_numbers": [
+        "19-169"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-183",
+      "notice_numbers": [
+        "19-183"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-725",
+      "notice_numbers": [
+        "19-725"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-19-752",
+      "notice_numbers": [
+        "19-752"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-009",
+      "notice_numbers": [
+        "20-009"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-013",
+      "notice_numbers": [
+        "20-013"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-083",
+      "notice_numbers": [
+        "20-083"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-109",
+      "notice_numbers": [
+        "20-109"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-112",
+      "notice_numbers": [
+        "20-112"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-116",
+      "notice_numbers": [
+        "20-116"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-123",
+      "notice_numbers": [
+        "20-123"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-134",
+      "notice_numbers": [
+        "20-134"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-138",
+      "notice_numbers": [
+        "20-138"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-175",
+      "notice_numbers": [
+        "20-175"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-707",
+      "notice_numbers": [
+        "20-707"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-720",
+      "notice_numbers": [
+        "20-720"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-20-761",
+      "notice_numbers": [
+        "20-761"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-003",
+      "notice_numbers": [
+        "21-003"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-013",
+      "notice_numbers": [
+        "21-013"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-037",
+      "notice_numbers": [
+        "21-037"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-043",
+      "notice_numbers": [
+        "21-043"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-050",
+      "notice_numbers": [
+        "21-050"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-085",
+      "notice_numbers": [
+        "21-085"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-098",
+      "notice_numbers": [
+        "21-098"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-110",
+      "notice_numbers": [
+        "21-110"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-138",
+      "notice_numbers": [
+        "21-138"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-167",
+      "notice_numbers": [
+        "21-167"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-701",
+      "notice_numbers": [
+        "21-701"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-703",
+      "notice_numbers": [
+        "21-703"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-21-708",
+      "notice_numbers": [
+        "21-708"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-22-009",
+      "notice_numbers": [
+        "22-009"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-22-024",
+      "notice_numbers": [
+        "22-024"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-22-042",
+      "notice_numbers": [
+        "22-042"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-22-078",
+      "notice_numbers": [
+        "22-078"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-22-123",
+      "notice_numbers": [
+        "22-123"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-22-143",
+      "notice_numbers": [
+        "22-143"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-22-723",
+      "notice_numbers": [
+        "22-723"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-22-737",
+      "notice_numbers": [
+        "22-737"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-006",
+      "notice_numbers": [
+        "23-006"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-012",
+      "notice_numbers": [
+        "23-012"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-024",
+      "notice_numbers": [
+        "23-024"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-158",
+      "notice_numbers": [
+        "23-158"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-167",
+      "notice_numbers": [
+        "23-167"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-178",
+      "notice_numbers": [
+        "23-178"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-206",
+      "notice_numbers": [
+        "23-206"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-231",
+      "notice_numbers": [
+        "23-231"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-249",
+      "notice_numbers": [
+        "23-249"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-262",
+      "notice_numbers": [
+        "23-262"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-721",
+      "notice_numbers": [
+        "23-721"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-735",
+      "notice_numbers": [
+        "23-735"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-770",
+      "notice_numbers": [
+        "23-770"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-23-791",
+      "notice_numbers": [
+        "23-791"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-013",
+      "notice_numbers": [
+        "24-013"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-023",
+      "notice_numbers": [
+        "24-023"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-031",
+      "notice_numbers": [
+        "24-031"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-051",
+      "notice_numbers": [
+        "24-051"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-094",
+      "notice_numbers": [
+        "24-094"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-099",
+      "notice_numbers": [
+        "24-099"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-107",
+      "notice_numbers": [
+        "24-107"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-109",
+      "notice_numbers": [
+        "24-109"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-110",
+      "notice_numbers": [
+        "24-110"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-116",
+      "notice_numbers": [
+        "24-116"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-122",
+      "notice_numbers": [
+        "24-122"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-137",
+      "notice_numbers": [
+        "24-137"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-222",
+      "notice_numbers": [
+        "24-222"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-226",
+      "notice_numbers": [
+        "24-226"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-271",
+      "notice_numbers": [
+        "24-271"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-285",
+      "notice_numbers": [
+        "24-285"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-290",
+      "notice_numbers": [
+        "24-290"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-334",
+      "notice_numbers": [
+        "24-334"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-344",
+      "notice_numbers": [
+        "24-344"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-24-360",
+      "notice_numbers": [
+        "24-360"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-016",
+      "notice_numbers": [
+        "25-016"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-027",
+      "notice_numbers": [
+        "25-027"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-038",
+      "notice_numbers": [
+        "25-038"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-058",
+      "notice_numbers": [
+        "25-058"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-061",
+      "notice_numbers": [
+        "25-061"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-106",
+      "notice_numbers": [
+        "25-106"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-112",
+      "notice_numbers": [
+        "25-112"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-127",
+      "notice_numbers": [
+        "25-127"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-190",
+      "notice_numbers": [
+        "25-190"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-257",
+      "notice_numbers": [
+        "25-257"
+      ],
+      "assigned_intent": "validation",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-320",
+      "notice_numbers": [
+        "25-320"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-323",
+      "notice_numbers": [
+        "25-323"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-355",
+      "notice_numbers": [
+        "25-355"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-396",
+      "notice_numbers": [
+        "25-396"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-416",
+      "notice_numbers": [
+        "25-416"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-430",
+      "notice_numbers": [
+        "25-430"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-436",
+      "notice_numbers": [
+        "25-436"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-25-452",
+      "notice_numbers": [
+        "25-452"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-007",
+      "notice_numbers": [
+        "26-007"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-089",
+      "notice_numbers": [
+        "26-089"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-125",
+      "notice_numbers": [
+        "26-125"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-142",
+      "notice_numbers": [
+        "26-142"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-278",
+      "notice_numbers": [
+        "26-278"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-372",
+      "notice_numbers": [
+        "26-372"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-420",
+      "notice_numbers": [
+        "26-420"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-421",
+      "notice_numbers": [
+        "26-421"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-422",
+      "notice_numbers": [
+        "26-422"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-465",
+      "notice_numbers": [
+        "26-465"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-479",
+      "notice_numbers": [
+        "26-479"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-489",
+      "notice_numbers": [
+        "26-489"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-611",
+      "notice_numbers": [
+        "26-611"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-711",
+      "notice_numbers": [
+        "26-711"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-26-798",
+      "notice_numbers": [
+        "26-798"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-27-012",
+      "notice_numbers": [
+        "27-012"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-27-097",
+      "notice_numbers": [
+        "27-097"
+      ],
+      "assigned_intent": "train",
+      "disposition": "provisional_draft_candidate_only"
+    },
+    {
+      "group_id": "CPSC-GROUP-27-109",
+      "notice_numbers": [
+        "27-109"
+      ],
+      "assigned_intent": "train",
+      "disposition": "hold_before_draft"
+    }
+  ],
+  "disposition_counts_by_intent": {
+    "train": {
+      "provisional_draft_candidate_only": 121,
+      "hold_before_draft": 19
+    },
+    "validation": {
+      "provisional_draft_candidate_only": 40,
+      "hold_before_draft": 5
+    }
+  },
+  "prior_pilot_notice_count": 12,
+  "prior_pilot_exact_notice_overlap": [],
+  "prior_pilot_semantic_cautions": [
+    "Heated blankets, pressure appliances, portable chargers, appliance overheating, fans recur as category/mechanism stress signals; public notice IDs differ.",
+    "The exposed development source messages are not reliably attributed to public campaign records; only later fictional utterance text/template audit can establish particular wording overlap."
+  ]
+}

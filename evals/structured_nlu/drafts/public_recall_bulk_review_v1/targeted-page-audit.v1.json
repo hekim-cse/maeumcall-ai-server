@@ -1,0 +1,38 @@
+{
+  "scope": "targeted_public_notice_page_evidence_for_held_lineage_pairs",
+  "annual_api_probe": {
+    "endpoint": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2015-01-01&RecallDateEnd=2015-12-31",
+    "result": "read_timeout",
+    "complete_page_lookup_established": false
+  },
+  "targeted_pairs": [
+    {
+      "notice_numbers": [
+        "15-249",
+        "18-096"
+      ],
+      "official_pages": [
+        "https://www.cpsc.gov/Recalls/2015/Fujitsu-America-Recalls-Battery-Packs-for-Fujitsu-Notebook-Computers",
+        "https://www.cpsc.gov/Recalls/2018/Fujitsu-Recalls-Battery-Packs-for-Fujitsu-Notebook-Computers-and-Workstations-Due-to-Fire-and-Burn-Hazards"
+      ],
+      "finding": "Both notices include Fujitsu notebook battery overheating and several overlapping compatible notebook model families; battery part variants differ. Same exact campaign not proven. Keep both held for semantic/lineage cross-intent risk."
+    },
+    {
+      "notice_numbers": [
+        "16-202",
+        "18-077"
+      ],
+      "official_pages": [
+        "https://www.cpsc.gov/Recalls/2016/HP-Recalls-Batteries-for-HP-and-Compaq-Notebook-Computers",
+        "https://www.cpsc.gov/Recalls/2018/HP-Recalls-Batteries-for-Notebook-Computers-and-Mobile-Workstations-Due-to-Fire-and-Burn-Hazards"
+      ],
+      "finding": "Same HP battery overheating context; 2016 and 2018 programs have different sale periods and distinct program pages. Not proof of same recall campaign; preserve hold due close scenario/product family and source-link uncertainty."
+    }
+  ],
+  "individual_selected_notice_pages_checked_here": 4,
+  "all_selected_notice_pages_checked": false,
+  "source_independence_established": false,
+  "source_user_review_completed": false,
+  "model_invoked": false,
+  "sealed_data_used": false
+}

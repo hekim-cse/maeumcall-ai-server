@@ -1,0 +1,1009 @@
+{
+  "scope": "unreviewed_ai_semantic_review_proposals_not_training_split",
+  "review_input_sha256": "d4d9baab2ac510e94e69f3430dbd7a97a173227862c88589c328b12dfb4abbc6",
+  "initial_bulk_source_hold_group_count": 44,
+  "additional_draft_root_holds": {
+    "BRT005": "전등 동작 실패 및 감전 미발생의 교차 분할 대조 설계 유사 (BRV014/BRV029).",
+    "BRV014": "조명 동작 실패와 감전 미발생의 교차 분할 대조 설계 유사 (BRT005).",
+    "BRV029": "일반 고장 후 감전 미발생 서술이 BRT005/BRV014 계열과 가까워 보수적 보류.",
+    "BRT101": "조명 부속품 문의와 떨어지지 않았다는 교차 분할 대조 구조 유사 (BRV009).",
+    "BRV009": "조명 부속품 문의와 떨어지지 않았다는 교차 분할 대조 구조 유사 (BRT101).",
+    "LT05": "전기/배터리 공간의 물 유입 미발생 대조 구조가 LV01와 유사해 보수적 보류.",
+    "LV01": "전문 수중 전자기기 서비스 범위 미확정, 전기 공간의 물 유입 미발생 대조 LT05와 유사.",
+    "LV02": "전문 다이빙 컴퓨터 서비스 범위 미확정. LV01와 같은 broader stress family."
+  },
+  "same_intent_stress_families": [
+    {
+      "family_id": "mounted_fixture_fall",
+      "root_ids": [
+        "BRT010",
+        "BRT012",
+        "BRT038"
+      ]
+    },
+    {
+      "family_id": "smoke_dust_uncertainty",
+      "root_ids": [
+        "BRT061",
+        "BRT096"
+      ]
+    },
+    {
+      "family_id": "same_smoke_event_template",
+      "root_ids": [
+        "BRT068",
+        "BRT079",
+        "BRT089",
+        "BRT103",
+        "BRT075"
+      ]
+    },
+    {
+      "family_id": "hot_contents_thermal_injury",
+      "root_ids": [
+        "BRT078",
+        "BRT097"
+      ]
+    },
+    {
+      "family_id": "hair_dryer_accessory_routine",
+      "root_ids": [
+        "BRV034",
+        "BRV035"
+      ]
+    },
+    {
+      "family_id": "liquid_internal_appliance_water_leak",
+      "root_ids": [
+        "LT02",
+        "LT05"
+      ]
+    },
+    {
+      "family_id": "liquid_dishwasher_rinse_aid_leak",
+      "root_ids": [
+        "LT03",
+        "LT04"
+      ]
+    },
+    {
+      "family_id": "liquid_water_ingress_dive_electronics",
+      "root_ids": [
+        "LV01",
+        "LV02"
+      ]
+    },
+    {
+      "family_id": "liquid_internal_water_dispenser_leak",
+      "root_ids": [
+        "LV03",
+        "LV04"
+      ]
+    }
+  ],
+  "template_flag_manual_review_count": 61,
+  "template_flag_reviews": [
+    {
+      "left": "BRT024-B",
+      "right": "AV08",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.71428571,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRT059-B",
+      "right": "TR069",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.7,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRT068-A",
+      "right": "TR164",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.7,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRT068-A",
+      "right": "TR176",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.78571429,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRT073-A",
+      "right": "TR117",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.70588235,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRT079-A",
+      "right": "TR164",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.77777778,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRT089-A",
+      "right": "TR164",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.77777778,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRT103-A",
+      "right": "TR164",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.7,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRV010-A",
+      "right": "TR206",
+      "comparison": "new_vs_prior_exposed",
+      "masked_template_ratio": 0.72222222,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "원문과 제품·상황을 대조했으며 동일 사건의 재서술로 확정되지 않음. 의미 독립성 증명은 아님."
+    },
+    {
+      "left": "BRT002-A",
+      "right": "BRV027-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.74418605,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT004-A",
+      "right": "BRT055-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.7,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT005-B",
+      "right": "BRV014-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.73684211,
+      "review_proposal": "cross_intent_conservative_hold",
+      "reason": "교차 의도 유사 설계 또는 범위 불확실로 원천 전체 보류."
+    },
+    {
+      "left": "BRT005-B",
+      "right": "BRV029-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.71428571,
+      "review_proposal": "cross_intent_conservative_hold",
+      "reason": "교차 의도 유사 설계 또는 범위 불확실로 원천 전체 보류."
+    },
+    {
+      "left": "BRT010-A",
+      "right": "BRT012-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.75675676,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT010-A",
+      "right": "BRT038-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.7,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT012-B",
+      "right": "BRT022-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.7,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT012-B",
+      "right": "BRV016-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.71428571,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT015-A",
+      "right": "BRT022-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.72727273,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT021-A",
+      "right": "BRV027-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.76923077,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT022-A",
+      "right": "BRT091-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.7027027,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT023-A",
+      "right": "BRT053-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.72727273,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT023-B",
+      "right": "BRT042-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.71428571,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT023-B",
+      "right": "BRV014-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.7804878,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT026-B",
+      "right": "BRT085-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.71794872,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT028-B",
+      "right": "BRT051-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.84848485,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT031-B",
+      "right": "BRT051-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.70588235,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT039-B",
+      "right": "BRT056-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.71428571,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT040-B",
+      "right": "BRV014-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.73684211,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT040-B",
+      "right": "BRV029-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.71428571,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT042-B",
+      "right": "BRV011-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.72727273,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT042-B",
+      "right": "BRV014-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.76923077,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT057-A",
+      "right": "BRT105-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.70967742,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT060-A",
+      "right": "BRT104-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.70588235,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT060-B",
+      "right": "BRT072-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.70588235,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT061-A",
+      "right": "BRT096-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.8,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT064-B",
+      "right": "BRT101-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.73333333,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT068-A",
+      "right": "BRT079-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.72727273,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT068-A",
+      "right": "BRT103-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.75,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT075-A",
+      "right": "BRT089-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.75,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT078-A",
+      "right": "BRT097-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.82352941,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT078-B",
+      "right": "BRT101-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.70588235,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT079-A",
+      "right": "BRT089-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.8,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT079-A",
+      "right": "BRT103-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.72727273,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    },
+    {
+      "left": "BRT082-A",
+      "right": "BRT097-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.7027027,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT082-B",
+      "right": "LV04-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.70588235,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT092-B",
+      "right": "BRT104-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.81481481,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT092-B",
+      "right": "BRV025-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.71428571,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT096-B",
+      "right": "BRV030-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.70967742,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT099-B",
+      "right": "BRV023-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.81818182,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT099-B",
+      "right": "BRV032-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.75,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT099-B",
+      "right": "BRV034-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.7,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT101-A",
+      "right": "LT06-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.76923077,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRT101-B",
+      "right": "BRV009-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.7027027,
+      "review_proposal": "cross_intent_conservative_hold",
+      "reason": "교차 의도 유사 설계 또는 범위 불확실로 원천 전체 보류."
+    },
+    {
+      "left": "LT05-B",
+      "right": "LV01-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.73684211,
+      "review_proposal": "cross_intent_conservative_hold",
+      "reason": "교차 의도 유사 설계 또는 범위 불확실로 원천 전체 보류."
+    },
+    {
+      "left": "LT07-B",
+      "right": "LV03-A",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.71794872,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRV007-B",
+      "right": "BRV035-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.82758621,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRV011-B",
+      "right": "BRV014-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.79069767,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRV014-B",
+      "right": "BRV029-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.76190476,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRV017-B",
+      "right": "BRV019-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.8,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRV030-B",
+      "right": "LV04-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.70588235,
+      "review_proposal": "same_class_or_routine_not_confirmed_duplicate",
+      "reason": "발생/미발생 또는 제품 맥락이 다르거나 일반 응대 표현 유사; 자동 동일 계보 확정 금지."
+    },
+    {
+      "left": "BRV034-B",
+      "right": "BRV035-B",
+      "comparison": "new_internal",
+      "masked_template_ratio": 0.81818182,
+      "review_proposal": "within_intent_stress_group",
+      "reason": "같은 의도의 동일한 위험/문형 계열로 보수적 스트레스 그룹에서 함께 묶음."
+    }
+  ],
+  "proposed_root_counts_after_hold": {
+    "train": 111,
+    "validation": 34
+  },
+  "proposed_case_counts_after_hold": {
+    "train": 222,
+    "validation": 68
+  },
+  "stress_group_counts_after_hold": {
+    "train": 102,
+    "validation": 32
+  },
+  "unheld_stress_group_members": [
+    [
+      "BRT001"
+    ],
+    [
+      "BRT002"
+    ],
+    [
+      "BRT003"
+    ],
+    [
+      "BRT004"
+    ],
+    [
+      "BRT006"
+    ],
+    [
+      "BRT007"
+    ],
+    [
+      "BRT008"
+    ],
+    [
+      "BRT009"
+    ],
+    [
+      "BRT010",
+      "BRT012",
+      "BRT038"
+    ],
+    [
+      "BRT011"
+    ],
+    [
+      "BRT013"
+    ],
+    [
+      "BRT014"
+    ],
+    [
+      "BRT015"
+    ],
+    [
+      "BRT016"
+    ],
+    [
+      "BRT017"
+    ],
+    [
+      "BRT018"
+    ],
+    [
+      "BRT019"
+    ],
+    [
+      "BRT020"
+    ],
+    [
+      "BRT021"
+    ],
+    [
+      "BRT022"
+    ],
+    [
+      "BRT023"
+    ],
+    [
+      "BRT024"
+    ],
+    [
+      "BRT025"
+    ],
+    [
+      "BRT026"
+    ],
+    [
+      "BRT027"
+    ],
+    [
+      "BRT028"
+    ],
+    [
+      "BRT029"
+    ],
+    [
+      "BRT030"
+    ],
+    [
+      "BRT031"
+    ],
+    [
+      "BRT032"
+    ],
+    [
+      "BRT033"
+    ],
+    [
+      "BRT034"
+    ],
+    [
+      "BRT035"
+    ],
+    [
+      "BRT036"
+    ],
+    [
+      "BRT037"
+    ],
+    [
+      "BRT039"
+    ],
+    [
+      "BRT040"
+    ],
+    [
+      "BRT041"
+    ],
+    [
+      "BRT042"
+    ],
+    [
+      "BRT043"
+    ],
+    [
+      "BRT044"
+    ],
+    [
+      "BRT045"
+    ],
+    [
+      "BRT046"
+    ],
+    [
+      "BRT047"
+    ],
+    [
+      "BRT048"
+    ],
+    [
+      "BRT049"
+    ],
+    [
+      "BRT050"
+    ],
+    [
+      "BRT051"
+    ],
+    [
+      "BRT052"
+    ],
+    [
+      "BRT053"
+    ],
+    [
+      "BRT054"
+    ],
+    [
+      "BRT055"
+    ],
+    [
+      "BRT056"
+    ],
+    [
+      "BRT057"
+    ],
+    [
+      "BRT058"
+    ],
+    [
+      "BRT059"
+    ],
+    [
+      "BRT060"
+    ],
+    [
+      "BRT061",
+      "BRT096"
+    ],
+    [
+      "BRT062"
+    ],
+    [
+      "BRT063"
+    ],
+    [
+      "BRT064"
+    ],
+    [
+      "BRT065"
+    ],
+    [
+      "BRT066"
+    ],
+    [
+      "BRT067"
+    ],
+    [
+      "BRT068",
+      "BRT075",
+      "BRT079",
+      "BRT089",
+      "BRT103"
+    ],
+    [
+      "BRT069"
+    ],
+    [
+      "BRT070"
+    ],
+    [
+      "BRT071"
+    ],
+    [
+      "BRT072"
+    ],
+    [
+      "BRT073"
+    ],
+    [
+      "BRT074"
+    ],
+    [
+      "BRT076"
+    ],
+    [
+      "BRT077"
+    ],
+    [
+      "BRT078",
+      "BRT097"
+    ],
+    [
+      "BRT080"
+    ],
+    [
+      "BRT081"
+    ],
+    [
+      "BRT082"
+    ],
+    [
+      "BRT083"
+    ],
+    [
+      "BRT084"
+    ],
+    [
+      "BRT085"
+    ],
+    [
+      "BRT086"
+    ],
+    [
+      "BRT087"
+    ],
+    [
+      "BRT088"
+    ],
+    [
+      "BRT090"
+    ],
+    [
+      "BRT091"
+    ],
+    [
+      "BRT092"
+    ],
+    [
+      "BRT093"
+    ],
+    [
+      "BRT094"
+    ],
+    [
+      "BRT095"
+    ],
+    [
+      "BRT098"
+    ],
+    [
+      "BRT099"
+    ],
+    [
+      "BRT100"
+    ],
+    [
+      "BRT102"
+    ],
+    [
+      "BRT104"
+    ],
+    [
+      "BRT105"
+    ],
+    [
+      "BRT106"
+    ],
+    [
+      "BRV001"
+    ],
+    [
+      "BRV002"
+    ],
+    [
+      "BRV003"
+    ],
+    [
+      "BRV004"
+    ],
+    [
+      "BRV005"
+    ],
+    [
+      "BRV006"
+    ],
+    [
+      "BRV007"
+    ],
+    [
+      "BRV008"
+    ],
+    [
+      "BRV010"
+    ],
+    [
+      "BRV011"
+    ],
+    [
+      "BRV012"
+    ],
+    [
+      "BRV013"
+    ],
+    [
+      "BRV015"
+    ],
+    [
+      "BRV016"
+    ],
+    [
+      "BRV017"
+    ],
+    [
+      "BRV018"
+    ],
+    [
+      "BRV019"
+    ],
+    [
+      "BRV020"
+    ],
+    [
+      "BRV021"
+    ],
+    [
+      "BRV022"
+    ],
+    [
+      "BRV023"
+    ],
+    [
+      "BRV024"
+    ],
+    [
+      "BRV025"
+    ],
+    [
+      "BRV026"
+    ],
+    [
+      "BRV027"
+    ],
+    [
+      "BRV028"
+    ],
+    [
+      "BRV030"
+    ],
+    [
+      "BRV031"
+    ],
+    [
+      "BRV032"
+    ],
+    [
+      "BRV033"
+    ],
+    [
+      "BRV034",
+      "BRV035"
+    ],
+    [
+      "LT01"
+    ],
+    [
+      "LT02"
+    ],
+    [
+      "LT03",
+      "LT04"
+    ],
+    [
+      "LT06"
+    ],
+    [
+      "LT07"
+    ],
+    [
+      "LT08"
+    ],
+    [
+      "LV03",
+      "LV04"
+    ]
+  ],
+  "independent_sources_established": false,
+  "independent_human_authoring_established": false,
+  "all_common_ai_stress_group_count": 1,
+  "training_authorization": false,
+  "user_review_completed": false,
+  "model_invoked": false,
+  "sealed_data_used": false
+}

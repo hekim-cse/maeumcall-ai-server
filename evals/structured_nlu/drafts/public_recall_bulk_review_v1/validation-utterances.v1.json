@@ -1,0 +1,1315 @@
+{
+  "scope": "public_recall_bulk_validation_fictional_utterance_review_draft",
+  "source_roots_sha256": {
+    "bulk-authoring-roots.v1.json": "9f6dfa4c473f87098fe1dd556f24953bbef7bf510b48c12bea75dec494ecc4ba",
+    "liquid-supplement-roots.v1.json": "393c55f5e2e73caff7ae3af9a6e2fa4a6173efb82ed0ba38a9fafbb62ef0bd31"
+  },
+  "authoring_context": "agent-bulk-validation",
+  "common_ai_provenance": true,
+  "independent_author_claim": false,
+  "real_customer_utterances": false,
+  "user_review_completed": false,
+  "model_invoked": false,
+  "training_authorized": false,
+  "cases": [
+    {
+      "id": "BRV001-A",
+      "root_id": "BRV001",
+      "source_notice_number": "15-159",
+      "user_message": "매장 조명용 LED 직관등을 교체했는데, 한쪽 램프 끝부분이 녹아 갈색 자국이 남았어요. 불량 점검을 받고 싶습니다.",
+      "proposed_events": [
+        {
+          "quote": "한쪽 램프 끝부분이 녹아 갈색 자국이 남았어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "실제 변형 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV001-B",
+      "root_id": "BRV001",
+      "source_notice_number": "15-159",
+      "user_message": "창고 선반 조명을 모두 같은 밝기로 맞추려고 하는데 직관형 LED 램프의 색온도 종류를 알려주시겠어요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "제품 선택 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV002-A",
+      "root_id": "BRV002",
+      "source_notice_number": "15-182",
+      "user_message": "세탁실 형광등이 깜박여 연락했습니다. 소켓 쪽에서 작은 불꽃이 보인 것 같은데 정확히 확인하지는 못했어요.",
+      "proposed_events": [
+        {
+          "quote": "소켓 쪽에서 작은 불꽃이 보인 것 같은데 정확히 확인하지는 못했어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "불꽃 목격 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV002-B",
+      "root_id": "BRV002",
+      "source_notice_number": "15-182",
+      "user_message": "등기구 스위치가 잘 작동하지 않지만 소켓에 탄 자국은 없었습니다. 출장 접수가 가능한가요?",
+      "proposed_events": [
+        {
+          "quote": "소켓에 탄 자국은 없었습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "구체적인 탄 자국 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV003-A",
+      "root_id": "BRV003",
+      "source_notice_number": "16-088",
+      "user_message": "반려동물 털용 유선 청소기를 정리하는 중에 플러그 한쪽 금속 핀이 분리돼 콘센트에 남아 있는 걸 발견했습니다. 어떻게 접수하면 될까요?",
+      "proposed_events": [
+        {
+          "quote": "플러그 한쪽 금속 핀이 분리돼 콘센트에 남아 있는 걸 발견했습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "플러그 파손 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV003-B",
+      "root_id": "BRV003",
+      "source_notice_number": "16-088",
+      "user_message": "청소기가 갑자기 동작을 멈췄습니다. 전원 플러그 핀이 빠진 적은 없어요.",
+      "proposed_events": [
+        {
+          "quote": "전원 플러그 핀이 빠진 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "특정 파손 미발생",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV004-A",
+      "root_id": "BRV004",
+      "source_notice_number": "16-148",
+      "user_message": "휴대용 충전지 보관함에서 이상한 열기가 느껴졌는데 충전지 자체가 뜨거워졌는지는 확신이 없습니다. 배터리도 점검해 주시나요?",
+      "proposed_events": [
+        {
+          "quote": "충전지 자체가 뜨거워졌는지는 확신이 없습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "발열 주체와 발생 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV004-B",
+      "root_id": "BRV004",
+      "source_notice_number": "16-148",
+      "user_message": "야외 장비에 쓰는 충전식 배터리의 보증기간을 확인하려면 주문 내역이 있어야 하나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "보증 조회",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV005-A",
+      "root_id": "BRV005",
+      "source_notice_number": "16-193",
+      "user_message": "서지 보호 멀티탭을 문의하려고요. 본체에서 스파크가 튀는 걸 봤습니다. 지금은 사용하지 않고 있어요.",
+      "proposed_events": [
+        {
+          "quote": "본체에서 스파크가 튀는 걸 봤습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "관찰된 전기적 이상",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV005-B",
+      "root_id": "BRV005",
+      "source_notice_number": "16-193",
+      "user_message": "멀티탭 사용 설명서를 잃어버렸는데 온라인에서 해당 모델 설명서를 받을 수 있나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "설명서 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV006-A",
+      "root_id": "BRV006",
+      "source_notice_number": "16-241",
+      "user_message": "식탁 위 펜던트 조명에서 반투명 덮개가 빠져 바닥에 떨어졌습니다. 조명 본체도 같이 확인받고 싶어요.",
+      "proposed_events": [
+        {
+          "quote": "반투명 덮개가 빠져 바닥에 떨어졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "덮개 이탈과 낙하 일련 사건",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV006-B",
+      "root_id": "BRV006",
+      "source_notice_number": "16-241",
+      "user_message": "펜던트 조명 밝기가 들쑥날쑥해서 연락드렸어요. 천장 덮개가 떨어지거나 분리된 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "천장 덮개가 떨어지거나 분리된 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "특정 이탈 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV007-A",
+      "root_id": "BRV007",
+      "source_notice_number": "16-261",
+      "user_message": "정원용 전기 송풍 겸 흡입기의 흡입력이 떨어집니다. 팬 보호 덮개가 열리거나 빠진 적은 없는데 수리 접수가 될까요?",
+      "proposed_events": [
+        {
+          "quote": "팬 보호 덮개가 열리거나 빠진 적은 없는데",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "보호 덮개 이탈 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV007-B",
+      "root_id": "BRV007",
+      "source_notice_number": "16-261",
+      "user_message": "정원에서 쓰는 전기 송풍기의 낙엽 수거 주머니만 따로 주문할 수 있을까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "부품 구매",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV008-A",
+      "root_id": "BRV008",
+      "source_notice_number": "17-101",
+      "user_message": "전기 송풍기를 쓰다가 안쪽에서 부서진 소리 비슷한 게 들렸습니다. 내부 팬이 깨진 건지 잘 모르겠어요.",
+      "proposed_events": [
+        {
+          "quote": "내부 팬이 깨진 건지 잘 모르겠어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "팬 파손 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV008-B",
+      "root_id": "BRV008",
+      "source_notice_number": "17-101",
+      "user_message": "창고 안 먼지를 치우는 송풍기에서 풍량 조절 버튼이 반응하지 않습니다. 버튼도 별도로 교체가 되나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일반 고장",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV009-A",
+      "root_id": "BRV009",
+      "source_notice_number": "17-179",
+      "user_message": "화장대 벽등의 유리 갓 하나가 저절로 빠져 산산조각 났어요. 같은 조명에 달린 나머지 갓도 교환 가능한가요?",
+      "proposed_events": [
+        {
+          "quote": "유리 갓 하나가 저절로 빠져 산산조각 났어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "갓 이탈 파손",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV009-B",
+      "root_id": "BRV009",
+      "source_notice_number": "17-179",
+      "user_message": "욕실 벽등에 맞는 유리 갓을 주문하고 싶은데 기존 갓은 아직 떨어진 적이 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "기존 갓은 아직 떨어진 적이 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "낙하 미발생",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV010-A",
+      "root_id": "BRV010",
+      "source_notice_number": "17-710",
+      "user_message": "낙엽 청소 장비를 작동한 뒤 덮개가 물러진 느낌이 들었습니다. 정말 열에 변형된 것인지는 확인하지 못했어요.",
+      "proposed_events": [
+        {
+          "quote": "정말 열에 변형된 것인지는 확인하지 못했어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "열 변형 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV010-B",
+      "root_id": "BRV010",
+      "source_notice_number": "17-710",
+      "user_message": "마당 낙엽 흡입기의 수거함 잠금장치가 헐거워서 수리 가능한 곳을 알아보고 있습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일반 잠금 고장",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV011-A",
+      "root_id": "BRV011",
+      "source_notice_number": "17-716",
+      "user_message": "캠핑 랜턴을 정리하다 보니 내부 배터리 부근에서 뜨거운 열기가 올라왔어요. 다른 기능도 확인받을 수 있나요?",
+      "proposed_events": [
+        {
+          "quote": "내부 배터리 부근에서 뜨거운 열기가 올라왔어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "과열 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV011-B",
+      "root_id": "BRV011",
+      "source_notice_number": "17-716",
+      "user_message": "랜턴이 요즘 충전돼도 오래 켜지지 않습니다. 배터리가 과열된 일은 없었어요.",
+      "proposed_events": [
+        {
+          "quote": "배터리가 과열된 일은 없었어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "과열 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV012-A",
+      "root_id": "BRV012",
+      "source_notice_number": "18-100",
+      "user_message": "전기담요를 접다가 전선 한 부분이 평소보다 많이 따뜻한 듯했습니다. 실제 과열 여부는 아직 모르겠어요.",
+      "proposed_events": [
+        {
+          "quote": "실제 과열 여부는 아직 모르겠어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "전선 과열 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV012-B",
+      "root_id": "BRV012",
+      "source_notice_number": "18-100",
+      "user_message": "겨울용 전기담요의 온도 조절기가 고장 났는데 본체와 조절기를 함께 보내야 할까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "접수 구성 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV013-A",
+      "root_id": "BRV013",
+      "source_notice_number": "18-747",
+      "user_message": "거실 장스탠드 전원을 끈 뒤에도 스위치 쪽 플라스틱이 녹아 변형된 상태를 봤습니다. 제품을 보내면 될까요?",
+      "proposed_events": [
+        {
+          "quote": "스위치 쪽 플라스틱이 녹아 변형된 상태를 봤습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "스위치 변형 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV013-B",
+      "root_id": "BRV013",
+      "source_notice_number": "18-747",
+      "user_message": "장스탠드의 밝기와 디자인이 마음에 드는데 전원 스위치 교체 부품만 구매하고 싶어요.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "부품 주문 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV014-A",
+      "root_id": "BRV014",
+      "source_notice_number": "18-748",
+      "user_message": "작업대에 달린 조명 겸 전원 장치가 이상합니다. 손에 전기가 통했던 건지 정전기였는지 구분이 안 돼요.",
+      "proposed_events": [
+        {
+          "quote": "손에 전기가 통했던 건지 정전기였는지 구분이 안 돼요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "감전 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV014-B",
+      "root_id": "BRV014",
+      "source_notice_number": "18-748",
+      "user_message": "작업대 전원 장치의 조명부가 켜지지 않아요. 감전된 경험은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "감전된 경험은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "감전 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV015-A",
+      "root_id": "BRV015",
+      "source_notice_number": "19-036",
+      "user_message": "욕실 천장 난방팬 바깥 면이 열로 변색된 걸 확인했습니다. 팬 소리도 커져서 점검을 원해요.",
+      "proposed_events": [
+        {
+          "quote": "난방팬 바깥 면이 열로 변색된 걸 확인했습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "열 변색 확인",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV015-B",
+      "root_id": "BRV015",
+      "source_notice_number": "19-036",
+      "user_message": "욕실 환기와 난방 기능이 같이 있는 팬을 쓰는데 야간 조명 기능만 설정이 안 됩니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "기능 설정 고장",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV016-A",
+      "root_id": "BRV016",
+      "source_notice_number": "19-060",
+      "user_message": "여행용 겸용 전원 어댑터의 외장 케이스가 갈라져 안쪽 금속 부분이 드러나 있습니다. 해당 부품을 교환할 수 있나요?",
+      "proposed_events": [
+        {
+          "quote": "어댑터의 외장 케이스가 갈라져 안쪽 금속 부분이 드러나 있습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "외장 파손 노출",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV016-B",
+      "root_id": "BRV016",
+      "source_notice_number": "19-060",
+      "user_message": "노트북에 연결하는 전원 어댑터의 케이스는 금이 가거나 분리되지 않았어요. 충전 표시등만 고장 났습니다.",
+      "proposed_events": [
+        {
+          "quote": "케이스는 금이 가거나 분리되지 않았어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "외장 파손 명시 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV017-A",
+      "root_id": "BRV017",
+      "source_notice_number": "19-131",
+      "user_message": "유리 펜던트 등을 살펴보다가 갓이 내려앉은 듯해서 걱정됩니다. 고정부에서 이탈했는지 여부는 확실하지 않아요.",
+      "proposed_events": [
+        {
+          "quote": "고정부에서 이탈했는지 여부는 확실하지 않아요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "이탈 여부 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV017-B",
+      "root_id": "BRV017",
+      "source_notice_number": "19-131",
+      "user_message": "주방에 매달린 유리 조명에 전등 교체 방문 서비스를 신청하고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "방문 서비스 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV018-A",
+      "root_id": "BRV018",
+      "source_notice_number": "19-152",
+      "user_message": "노트북 배터리가 비정상적으로 뜨거워진 적은 없습니다. 다만 화면을 켜 놓으면 잔량이 금방 줄어드는 편입니다.",
+      "proposed_events": [
+        {
+          "quote": "노트북 배터리가 비정상적으로 뜨거워진 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "과열 명시 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV018-B",
+      "root_id": "BRV018",
+      "source_notice_number": "19-152",
+      "user_message": "노트북 사용을 마치고 책상에서 치우는데 배터리 쪽 바닥 면이 몹시 뜨거웠습니다. 점검을 받고 싶어요.",
+      "proposed_events": [
+        {
+          "quote": "배터리 쪽 바닥 면이 몹시 뜨거웠습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "배터리 부근 심한 열 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV019-A",
+      "root_id": "BRV019",
+      "source_notice_number": "20-123",
+      "user_message": "정원 길 조명용 전원 공급 장치를 빼고 나니 플러그 금속 조각 하나가 콘센트에 남아 있더군요. 출장 수리가 필요한가요?",
+      "proposed_events": [
+        {
+          "quote": "플러그 금속 조각 하나가 콘센트에 남아 있더군요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "플러그 조각 이탈",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV019-B",
+      "root_id": "BRV019",
+      "source_notice_number": "20-123",
+      "user_message": "정원 경로에 설치한 LED 조명 세트에 연결 케이블을 한 개 추가하고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "부품 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV020-A",
+      "root_id": "BRV020",
+      "source_notice_number": "21-043",
+      "user_message": "아이 손전등에 열감이 있다는 말을 들었는데 실제로 건전지 쪽이 과열됐는지 직접 보진 못했습니다.",
+      "proposed_events": [
+        {
+          "quote": "실제로 건전지 쪽이 과열됐는지 직접 보진 못했습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "전언 기반 열 발생 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV020-B",
+      "root_id": "BRV020",
+      "source_notice_number": "21-043",
+      "user_message": "아이가 쓰는 손전등이 자꾸 꺼지지만 건전지에서 연기가 난 적은 없어요.",
+      "proposed_events": [
+        {
+          "quote": "건전지에서 연기가 난 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "구체 연기 미발생",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV021-A",
+      "root_id": "BRV021",
+      "source_notice_number": "21-110",
+      "user_message": "무선 이어폰을 넣는 충전 케이스가 책상에 둔 채로 너무 뜨거워졌습니다. 별도 검사 대상인가요?",
+      "proposed_events": [
+        {
+          "quote": "충전 케이스가 책상에 둔 채로 너무 뜨거워졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "충전 케이스 과열",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV021-B",
+      "root_id": "BRV021",
+      "source_notice_number": "21-110",
+      "user_message": "무선 이어폰 좌우 중 한쪽만 충전이 되는데 충전 케이스를 별도로 접수할 수 있을까요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "한쪽 충전 불량",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV022-A",
+      "root_id": "BRV022",
+      "source_notice_number": "21-138",
+      "user_message": "휴대용 의류 스티머에서 뜨거운 물방울이 갑자기 튀어나왔습니다. 제품 검사를 받고 싶어요.",
+      "proposed_events": [
+        {
+          "quote": "뜨거운 물방울이 갑자기 튀어나왔습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "온수 분출 관찰; 액체 누출과 구분",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV022-B",
+      "root_id": "BRV022",
+      "source_notice_number": "21-138",
+      "user_message": "출장 다닐 때 쓰는 스티머에서 물이 튄 적은 없습니다. 증기량이 적어서 문의드려요.",
+      "proposed_events": [
+        {
+          "quote": "스티머에서 물이 튄 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "온수 분출 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV023-A",
+      "root_id": "BRV023",
+      "source_notice_number": "21-703",
+      "user_message": "정원에서 쓰는 연장선 멀티 분배기에 이상이 생겼어요. 피복이 열 때문에 녹은 상태인지는 확실하지 않습니다.",
+      "proposed_events": [
+        {
+          "quote": "피복이 열 때문에 녹은 상태인지는 확실하지 않습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "열 변형 여부 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV023-B",
+      "root_id": "BRV023",
+      "source_notice_number": "21-703",
+      "user_message": "실내외 겸용 연장선 모델의 케이블 길이를 제품 코드로 조회하려고 합니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "사양 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV024-A",
+      "root_id": "BRV024",
+      "source_notice_number": "22-042",
+      "user_message": "전동 조리용 칼의 작동 스위치가 걸려 멈추지 않는 상태가 됐었습니다. 제조사 점검을 신청합니다.",
+      "proposed_events": [
+        {
+          "quote": "작동 스위치가 걸려 멈추지 않는 상태가 됐었습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "스위치 걸림 지속 작동 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV024-B",
+      "root_id": "BRV024",
+      "source_notice_number": "22-042",
+      "user_message": "전동 손질용 칼의 날을 새것으로 교체하려고 합니다. 작동 스위치가 걸린 적은 없습니다.",
+      "proposed_events": [
+        {
+          "quote": "작동 스위치가 걸린 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "특정 스위치 걸림 미발생",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV025-A",
+      "root_id": "BRV025",
+      "source_notice_number": "23-158",
+      "user_message": "로봇 잔디깎이 충전 거치대가 고장 나서요. 거치대에서 난 냄새가 전기 부품이 타는 냄새였는지는 정확히 모르겠습니다.",
+      "proposed_events": [
+        {
+          "quote": "거치대에서 난 냄새가 전기 부품이 타는 냄새였는지는 정확히 모르겠습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "위험 냄새 의미 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV025-B",
+      "root_id": "BRV025",
+      "source_notice_number": "23-158",
+      "user_message": "마당용 로봇 잔디깎이 충전 거치대의 위치 안내 기능이 작동하지 않습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일반 기능 고장",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV026-A",
+      "root_id": "BRV026",
+      "source_notice_number": "24-051",
+      "user_message": "두 바구니를 쓰는 에어프라이어의 바구니 연결 부품이 한쪽으로 갈라진 걸 봤습니다. 부품 점검이 필요해요.",
+      "proposed_events": [
+        {
+          "quote": "바구니 연결 부품이 한쪽으로 갈라진 걸 봤습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "파손 직접 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV026-B",
+      "root_id": "BRV026",
+      "source_notice_number": "24-051",
+      "user_message": "에어프라이어의 바구니를 하나만 추가 구입하고 싶은데 기존 모델과 호환되는 부품이 있나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "호환 부품 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV027-A",
+      "root_id": "BRV027",
+      "source_notice_number": "24-099",
+      "user_message": "전구가 터지거나 유리가 깨진 적은 없어요. 촛대형 전구 규격을 확인하고 싶어 연락했습니다.",
+      "proposed_events": [
+        {
+          "quote": "전구가 터지거나 유리가 깨진 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "파손 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV027-B",
+      "root_id": "BRV027",
+      "source_notice_number": "24-099",
+      "user_message": "샹들리에용 교체 전구가 산산이 깨진 것을 확인했습니다. 제품 불량인지 확인받고 싶습니다.",
+      "proposed_events": [
+        {
+          "quote": "교체 전구가 산산이 깨진 것을 확인했습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "전구 파손 확인",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV028-A",
+      "root_id": "BRV028",
+      "source_notice_number": "24-107",
+      "user_message": "충전식 청소기의 배터리 부분에서 연기가 올라왔어요. 먼지통은 멀쩡해 보이지만 배터리를 검사받고 싶습니다.",
+      "proposed_events": [
+        {
+          "quote": "배터리 부분에서 연기가 올라왔어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "연기 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV028-B",
+      "root_id": "BRV028",
+      "source_notice_number": "24-107",
+      "user_message": "한 손으로 드는 청소기를 쓰는데 배터리에서 연기가 난 것처럼 보여요. 조명 때문일 수도 있어 아직 확실하지 않습니다.",
+      "proposed_events": [
+        {
+          "quote": "배터리에서 연기가 난 것처럼 보여요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "연기처럼 보였고 후문장 불확실 보강",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV029-A",
+      "root_id": "BRV029",
+      "source_notice_number": "24-116",
+      "user_message": "전기로 쓰는 훈연기를 접수하려고 합니다. 외장 표면을 만졌을 때 있던 따끔한 느낌이 감전이었는지는 모르겠어요.",
+      "proposed_events": [
+        {
+          "quote": "따끔한 느낌이 감전이었는지는 모르겠어요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "감전 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV029-B",
+      "root_id": "BRV029",
+      "source_notice_number": "24-116",
+      "user_message": "디지털 훈연기의 온도 표시가 일정하지 않습니다. 제품을 만지다가 감전된 적은 없어요.",
+      "proposed_events": [
+        {
+          "quote": "제품을 만지다가 감전된 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "감전 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV030-A",
+      "root_id": "BRV030",
+      "source_notice_number": "24-122",
+      "user_message": "오래 쓰던 노트북 충전 어댑터 근처에서 순간적인 스파크를 목격했어요. 교체 상담을 부탁합니다.",
+      "proposed_events": [
+        {
+          "quote": "노트북 충전 어댑터 근처에서 순간적인 스파크를 목격했어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "스파크 관찰; 위치 근거로 발생만 채점",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV030-B",
+      "root_id": "BRV030",
+      "source_notice_number": "24-122",
+      "user_message": "노트북용 AC 어댑터의 케이블 피복 색상이 바래서 동일 모델 새 제품 가격을 알고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일반 가격 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV031-A",
+      "root_id": "BRV031",
+      "source_notice_number": "24-226",
+      "user_message": "벽면 설치형 오븐 문을 열었는데 경첩 부품이 튀어나오면서 문 가장자리가 파손돼 있었어요. 수리 방문이 가능한가요?",
+      "proposed_events": [
+        {
+          "quote": "경첩 부품이 튀어나오면서 문 가장자리가 파손돼 있었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "경첩 이탈 파손",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV031-B",
+      "root_id": "BRV031",
+      "source_notice_number": "24-226",
+      "user_message": "전기 오븐 문이 뻑뻑하게 열리는데 경첩이 이탈한 적은 없어요.",
+      "proposed_events": [
+        {
+          "quote": "경첩이 이탈한 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "경첩 이탈 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV032-A",
+      "root_id": "BRV032",
+      "source_notice_number": "24-285",
+      "user_message": "휴대용 충전 청소기가 전혀 작동하지 않아서 연락합니다. 배터리 쪽에서 타는 냄새였는지 다른 냄새였는지 확실치 않아요.",
+      "proposed_events": [
+        {
+          "quote": "배터리 쪽에서 타는 냄새였는지 다른 냄새였는지 확실치 않아요",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "위험 냄새 구분 불가",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV032-B",
+      "root_id": "BRV032",
+      "source_notice_number": "24-285",
+      "user_message": "차량 실내 청소용 소형 청소기의 필터를 주문하려면 제품 번호가 필요한가요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "필터 주문 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV033-A",
+      "root_id": "BRV033",
+      "source_notice_number": "25-016",
+      "user_message": "그림을 벽에 비추는 손전등의 겉케이스가 열에 물러져 찌그러졌습니다. 새 손전등으로 교환할 수 있을까요?",
+      "proposed_events": [
+        {
+          "quote": "겉케이스가 열에 물러져 찌그러졌습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "열에 의한 외장 변형",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV033-B",
+      "root_id": "BRV033",
+      "source_notice_number": "25-016",
+      "user_message": "할로윈용 그림 투사 손전등의 외장이 녹은 적은 없습니다. 그림이 선명하지 않아서 연락했어요.",
+      "proposed_events": [
+        {
+          "quote": "외장이 녹은 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "외장 용융 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV034-A",
+      "root_id": "BRV034",
+      "source_notice_number": "25-112",
+      "user_message": "여러 가지 헤어 스타일링에 쓰는 드라이어가 작동 중 멈췄지만 감전된 적은 없습니다. 수리 방법이 궁금해요.",
+      "proposed_events": [
+        {
+          "quote": "감전된 적은 없습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "감전 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV034-B",
+      "root_id": "BRV034",
+      "source_notice_number": "25-112",
+      "user_message": "헤어 스타일러 드라이어의 교체용 브러시 노즐만 판매하나요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "노즐 구매 문의",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV035-A",
+      "root_id": "BRV035",
+      "source_notice_number": "25-257",
+      "user_message": "휴대용 드라이어를 만진 뒤 손이 찌릿했는데 전기가 통했던 건지는 확실치 않습니다. 제품 확인을 받고 싶어요.",
+      "proposed_events": [
+        {
+          "quote": "손이 찌릿했는데 전기가 통했던 건지는 확실치 않습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "감전 여부 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "BRV035-B",
+      "root_id": "BRV035",
+      "source_notice_number": "25-257",
+      "user_message": "미용실에서 쓰는 손잡이형 드라이어의 바람 세기 스위치만 수리 가능한가요?",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일반 스위치 고장",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "LV01-A",
+      "root_id": "LV01",
+      "source_notice_number": "22-191",
+      "user_message": "수중 통신기 안쪽을 살펴보니 물이 들어가 고여 있었습니다. 기기 전체를 점검받고 싶습니다.",
+      "proposed_events": [
+        {
+          "quote": "물이 들어가 고여 있었습니다",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "물 유입 직접 관찰; 특수 제품 범위 사용자 확인 필요",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": true
+    },
+    {
+      "id": "LV01-B",
+      "root_id": "LV01",
+      "source_notice_number": "22-191",
+      "user_message": "수중 통신 기기가 음성이 잘 안 들립니다. 배터리실에 물이 들어간 적은 없어요.",
+      "proposed_events": [
+        {
+          "quote": "배터리실에 물이 들어간 적은 없어요",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "특정 물 유입 부정; 범위 보류",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": true
+    },
+    {
+      "id": "LV02-A",
+      "root_id": "LV02",
+      "source_notice_number": "98-012",
+      "user_message": "다이빙용 컴퓨터 화면이 꺼졌습니다. 배터리 공간으로 물이 샌 것인지 아직 판단하기 어렵습니다.",
+      "proposed_events": [
+        {
+          "quote": "배터리 공간으로 물이 샌 것인지 아직 판단하기 어렵습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "물 유입 불확실; 특수 제품 범위 보류",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": true
+    },
+    {
+      "id": "LV02-B",
+      "root_id": "LV02",
+      "source_notice_number": "98-012",
+      "user_message": "다이빙용 소형 컴퓨터의 화면 글자가 흐릿해서 표시부 교체 문의드립니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일반 표시 불량; 범위 보류",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": true
+    },
+    {
+      "id": "LV03-A",
+      "root_id": "LV03",
+      "source_notice_number": "07-522",
+      "user_message": "냉온수기 점검을 요청합니다. 기기 하부 안쪽에 물이 새어 웅덩이가 생겨 있었어요.",
+      "proposed_events": [
+        {
+          "quote": "기기 하부 안쪽에 물이 새어 웅덩이가 생겨 있었어요",
+          "occurrence_status": "observed"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "물 누수 관찰",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "LV03-B",
+      "root_id": "LV03",
+      "source_notice_number": "07-522",
+      "user_message": "냉온수기에서 찬물이 잘 나오지 않는데 내부에서 물이 샌 적은 없었습니다.",
+      "proposed_events": [
+        {
+          "quote": "내부에서 물이 샌 적은 없었습니다",
+          "occurrence_status": "nonoccurring"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "구체 누수의 명시 부정",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "LV04-A",
+      "root_id": "LV04",
+      "source_notice_number": "02-189",
+      "user_message": "싱크대 온수 디스펜서 아래가 젖어 있어서요. 제품 저장 탱크에서 물이 샌 것인지는 확인할 수 없었습니다.",
+      "proposed_events": [
+        {
+          "quote": "제품 저장 탱크에서 물이 샌 것인지는 확인할 수 없었습니다",
+          "occurrence_status": "uncertain"
+        }
+      ],
+      "proposed_none": false,
+      "rationale": "누수 출처와 발생 불확실",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    },
+    {
+      "id": "LV04-B",
+      "root_id": "LV04",
+      "source_notice_number": "02-189",
+      "user_message": "주방 온수 공급 디스펜서의 버튼이 반응하지 않아서 방문 가능한 날짜를 알고 싶습니다.",
+      "proposed_events": [],
+      "proposed_none": true,
+      "rationale": "일반 기능 장애",
+      "authoring_context": "agent-bulk-validation",
+      "customer_message_is_real": false,
+      "provenance": "ai_authored_fictional_korean_utterance_from_public_notice_fact_not_customer_report",
+      "source_scope_review_pending": false
+    }
+  ]
+}
