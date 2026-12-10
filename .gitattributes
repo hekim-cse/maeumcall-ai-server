@@ -18,3 +18,7 @@ docs/portfolio/nlu_safety_span_nd_candidate_negative_review.md text eol=lf
 evals/structured_nlu/results/as-safety-span-training-nd-semantic-audit-development.*.json text eol=lf
 
 docs/portfolio/nlu_safety_span_nd_negative_decision_review.md text eol=lf
+# Byte-pinned acquisition pilot source and review files.
+evals/structured_nlu/drafts/acquisition_pilot_sources/*.tsv text eol=lf
+docs/portfolio/nlu_safety_span_acquisition_pilot_review.md text eol=lf
+docs/portfolio/nlu_safety_span_acq_candidate_negative_review.md text eol=lf

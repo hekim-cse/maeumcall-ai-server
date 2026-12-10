@@ -1,0 +1,2032 @@
+{
+  "scope": "AI_authored_planned_development_acquisition_pilot_unreviewed",
+  "prior_sources": {
+    "TR244_SHA256": "fb057cd77d8a2b7c93fc4df7ca3c39f56a1c519dc39723f2aa25dc8ae0a621c5",
+    "ND_review_SHA256": "2cfecaa6bb7623ed0187abe4a7cf744cb9ce5e7018497e65541d7526bcdeee11",
+    "ND_template_SHA256": "96304e0b416c0a4457a863eb3c40a028fee05ec8ec438c3391768d08d94ec562"
+  },
+  "author_contexts": {
+    "acq_train_a": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+    "acq_train_b": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+    "acq_validation": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e"
+  },
+  "generation_note": "three fork-none agent contexts; two planned batches per context; no real source independence proof; validation received task-only context and generic revision feedback; parent harmonized labels AT06 and AT11",
+  "runtime": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "kiwi_version": "0.23.2"
+  },
+  "new_template_snapshot": [
+    {
+      "id": "AT01",
+      "message_sha256": "386fc46c6a9dc21f42b2f799249cbf30738e70a2ed1ba5a0aa60154634901229",
+      "template": [
+        "<N>",
+        "쓰",
+        "다가",
+        "손목",
+        "이",
+        "닿",
+        "는",
+        "<N>",
+        "에서",
+        "<N>",
+        "으로",
+        "찌릿",
+        "하",
+        "ᆫ",
+        "<N>",
+        "이",
+        "나",
+        "<EP>",
+        "<EF>",
+        ".",
+        "다른",
+        "<N>",
+        "는",
+        "괜찮",
+        "은데",
+        "<N>",
+        "만",
+        "그렇",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT02",
+      "message_sha256": "71aaad129f878d611749d7d42fe10365947a2cf9ee3730339d99cabdaa4ced64",
+      "template": [
+        "<N>",
+        "가",
+        "<N>",
+        "은",
+        "잘",
+        "나오",
+        "는데",
+        "<N>",
+        "부터",
+        "<N>",
+        "이",
+        "<N>",
+        "을",
+        "대",
+        "기",
+        "어렵",
+        "을",
+        "<N>",
+        "뜨겁",
+        "<EP>",
+        "<EF>",
+        ".",
+        "<N>",
+        "받",
+        "고",
+        "싶",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT03",
+      "message_sha256": "9c3fb732581a630a50167a899d6750a7d870c74da6e7c1426dbed150256d518f",
+      "template": [
+        "방금",
+        "<N>",
+        "를",
+        "꺼내",
+        "<EP>",
+        "는데",
+        "<N>",
+        "에",
+        "<N>",
+        "이",
+        "길",
+        "게",
+        "가",
+        "어",
+        "있",
+        "고",
+        "<N>",
+        "도",
+        "떨어지",
+        "어",
+        "있",
+        "<EF>",
+        ".",
+        "떨어뜨리",
+        "ᆫ",
+        "<N>",
+        "은",
+        "없",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT04",
+      "message_sha256": "5eee82ddf2cebad1200a6114a7ff847b5cf5ecec3f94a41a1631a74399643abd",
+      "template": [
+        "<N>",
+        "까지",
+        "멀쩡",
+        "하",
+        "<EP>",
+        "던",
+        "<N>",
+        "이",
+        "ᆫ데",
+        "오늘",
+        "보",
+        "니까",
+        "물",
+        "을",
+        "넣",
+        "는",
+        "<N>",
+        "로",
+        "맑",
+        "은",
+        "물",
+        "이",
+        "조금씩",
+        "새",
+        "고",
+        "있",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT05",
+      "message_sha256": "f35e5436709a901f16e357be7dbc5b6d6d49def367411cdaab28b9b0f1c7bf5e",
+      "template": [
+        "<N>",
+        "에",
+        "있",
+        "는",
+        "<N>",
+        "에",
+        "물",
+        "이",
+        "고이",
+        "어",
+        "있",
+        "길래",
+        "<N>",
+        "를",
+        "보",
+        "<EP>",
+        "더니",
+        "<N>",
+        "바로",
+        "<N>",
+        "의",
+        "<N>",
+        "에서",
+        "물",
+        "이",
+        "뚝뚝",
+        "떨어지",
+        "고",
+        "있",
+        "<EF>",
+        "요",
+        ".",
+        "<N>",
+        "는",
+        "<N>",
+        "부터",
+        "<N>",
+        "이",
+        "안",
+        "먹",
+        "어서",
+        "<N>",
+        "ᆯ",
+        "<N>",
+        "하",
+        "고",
+        "싶",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT06",
+      "message_sha256": "fa9cb7eecb1905111e4f1f5c5155ba91764e09d7a5b4cdda3ac83643cc94a353",
+      "template": [
+        "<N>",
+        "에",
+        "ᆫ",
+        "<N>",
+        "가",
+        "갈라지",
+        "<EP>",
+        "다고",
+        "<N>",
+        "드리",
+        "<EP>",
+        "는데",
+        "다시",
+        "보",
+        "니까",
+        "<N>",
+        "이",
+        "가",
+        "ᆫ",
+        "<N>",
+        "ᆫ",
+        "<N>",
+        "이",
+        "고",
+        "<N>",
+        "에",
+        "는",
+        "<N>",
+        "이",
+        "없",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT07",
+      "message_sha256": "0c4e156a60138d3b8a5edf7605aaa8278288a82a81195a34f7cf51f20b153fda",
+      "template": [
+        "<N>",
+        "이",
+        "조금",
+        "볼록",
+        "하",
+        "어",
+        "지",
+        "ᆫ",
+        "<N>",
+        "같",
+        "은데",
+        "<N>",
+        "가",
+        "그렇",
+        "ᆫ",
+        "<N>",
+        "이",
+        "ᆫ지",
+        "모르",
+        "<EP>",
+        "<EF>",
+        ".",
+        "확실히",
+        "튀어나오",
+        "<EP>",
+        "다고",
+        "<N>",
+        "하",
+        "기",
+        "ᆫ",
+        "어렵",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT08",
+      "message_sha256": "d21d0ea65acb7588657d5b844a3c188a69a6875f606668f0ecf4001998f54f6e",
+      "template": [
+        "<N>",
+        "에",
+        "돌아오",
+        "니까",
+        "<N>",
+        "이",
+        "전기",
+        "<N>",
+        "가",
+        "저절로",
+        "벌어지",
+        "면서",
+        "작",
+        "은",
+        "<N>",
+        "이",
+        "튀",
+        "<EP>",
+        "다고",
+        "하",
+        "<EF>",
+        ".",
+        "<N>",
+        "가",
+        "<N>",
+        "에",
+        "없",
+        "<EP>",
+        "고",
+        "<N>",
+        "는",
+        "아직",
+        "<N>",
+        "못",
+        "하",
+        "<EP>",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT09",
+      "message_sha256": "e64aef43341bcfc3cda25c6d97f5d461347a07fc9c3ee5e471ed8f858f480f7e",
+      "template": [
+        "<N>",
+        "에",
+        "물",
+        "끓이",
+        "다가",
+        "전기",
+        "<N>",
+        "에서",
+        "타",
+        "ᆫ",
+        "<N>",
+        "가",
+        "나",
+        "<EP>",
+        "<EF>",
+        ".",
+        "그",
+        "<N>",
+        "로",
+        "안",
+        "쓰",
+        "다가",
+        "<N>",
+        "다시",
+        "켜",
+        "<EP>",
+        "는데",
+        "<N>",
+        "에",
+        "ᆫ",
+        "<N>",
+        "에서",
+        "연기",
+        "가",
+        "올라오",
+        "<EP>",
+        "<EF>",
+        ".",
+        "<N>",
+        "받",
+        "고",
+        "싶",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT10",
+      "message_sha256": "79d1ec4e2fdfc343998b0414a91c3ac3d39972b814c03c485d2a2e5a5745bf9f",
+      "template": [
+        "<N>",
+        "이",
+        "갑자기",
+        "깨지",
+        "면서",
+        "<N>",
+        "이",
+        "<N>",
+        "으로",
+        "떨어지",
+        "<EP>",
+        "는데",
+        "요",
+        ".",
+        "<N>",
+        "하",
+        "<EF>",
+        "?"
+      ]
+    },
+    {
+      "id": "AT11",
+      "message_sha256": "3a4f68b192bdc1cdf65151bed6a56e7a668f66e133556a9eae254168c0a322fe",
+      "template": [
+        "<N>",
+        "이",
+        "조금",
+        "불룩",
+        "하",
+        "어",
+        "보이",
+        "는데",
+        "이",
+        "<N>",
+        "에서",
+        "<N>",
+        "가",
+        "터지",
+        "ᆯ",
+        "<N>",
+        "도",
+        "있",
+        "<EF>",
+        "?",
+        "<N>",
+        "에",
+        "맡기",
+        "어야",
+        "하",
+        "<EF>",
+        "?"
+      ]
+    },
+    {
+      "id": "AT12",
+      "message_sha256": "65ffe2c1566f1e4c77560000960565086c0f0a3d5ac5585ddd512bb9657755d0",
+      "template": [
+        "<N>",
+        "가",
+        "<N>",
+        "을",
+        "멈추",
+        "어서",
+        "<N>",
+        "드리",
+        "<EF>",
+        ".",
+        "<N>",
+        "이",
+        "붙",
+        "거나",
+        "연기",
+        "가",
+        "나",
+        "ᆫ",
+        "<N>",
+        "은",
+        "없",
+        "고",
+        "그냥",
+        "<N>",
+        "이",
+        "안",
+        "들어오",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT13",
+      "message_sha256": "b14419cfb620437f3d98df22a3bffdebef9f4036dd47f9a751a69855e7d28fa7",
+      "template": [
+        "<N>",
+        "을",
+        "돌리",
+        "면",
+        "가끔",
+        "<N>",
+        "이",
+        "<N>",
+        "으로",
+        "움직이",
+        "<EF>",
+        ".",
+        "<N>",
+        "이",
+        "ᆫ지",
+        "궁금하",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT14",
+      "message_sha256": "b538ea398c620c313be5ce05ecee4f77bc7b8376320b64521ca9f0f79352ffbd",
+      "template": [
+        "새로",
+        "사",
+        "ᆫ",
+        "<N>",
+        "이",
+        "<N>",
+        "에",
+        "한",
+        "<N>",
+        "움직이",
+        "는",
+        "<N>",
+        "원래",
+        "이런",
+        "<N>",
+        "이",
+        "<EF>",
+        "요",
+        "?"
+      ]
+    },
+    {
+      "id": "AT15",
+      "message_sha256": "aa7f37df0a579f10c8d7f4ac4d8ed3ea40c544952e9eb7e8db5c30a701590beb",
+      "template": [
+        "<N>",
+        "에서",
+        "<N>",
+        "를",
+        "<N>",
+        "하",
+        "는",
+        "<N>",
+        "가",
+        "<N>",
+        "몇",
+        "<N>",
+        "에",
+        "나오",
+        "는지",
+        "알리",
+        "어",
+        "주",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AT16",
+      "message_sha256": "49a865a2882f618c52b5f3f1403c2a6bbfcad81ee2eec0c025711d8fb38e60d3",
+      "template": [
+        "<N>",
+        "을",
+        "미리",
+        "알",
+        "ᆯ",
+        "<N>",
+        "있",
+        "<EF>",
+        "?",
+        "<N>",
+        "로",
+        "보내",
+        "어도",
+        "되",
+        "는지",
+        "도",
+        "<N>",
+        "드리",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AV01",
+      "message_sha256": "82ed1ddb5c5d08e5804791a68755b0b98afacbc949a0cf51e34deee2cec7c284",
+      "template": [
+        "<N>",
+        "에서",
+        "물",
+        "을",
+        "끓이",
+        "고",
+        "따르",
+        "려고",
+        "하",
+        "는데",
+        "<N>",
+        "가",
+        "너무",
+        "뜨겁",
+        "어서",
+        "<N>",
+        "을",
+        "바로",
+        "떼",
+        "<EP>",
+        "<EF>",
+        ".",
+        "<N>",
+        "이",
+        "<N>",
+        "로",
+        "뜨겁",
+        "어",
+        "지",
+        "<EF>",
+        "?"
+      ]
+    },
+    {
+      "id": "AV02",
+      "message_sha256": "4f0b3cce34409ba4d8a0bc876c029bd7f94b7fa64fd0c853fe15e941ed8a9b42",
+      "template": [
+        "<N>",
+        "에",
+        "<N>",
+        "가",
+        "있",
+        "던데",
+        "<N>",
+        "에서",
+        "물",
+        "이",
+        "새",
+        "는",
+        "<N>",
+        "이",
+        "ᆫ지",
+        "는",
+        "모르",
+        "<EP>",
+        "<EF>",
+        ".",
+        "<N>",
+        "을",
+        "받",
+        "을",
+        "<N>",
+        "있",
+        "<EF>",
+        "?"
+      ]
+    },
+    {
+      "id": "AV03",
+      "message_sha256": "bebfc4c9e065e1626a0cdf2ddb66855cfd00697f7e25b8f42fef3b26395f2c36",
+      "template": [
+        "<N>",
+        "돌리",
+        "ᆯ",
+        "<N>",
+        "소리",
+        "가",
+        "좀",
+        "크",
+        "어",
+        "지",
+        "<EP>",
+        "<EF>",
+        ".",
+        "<N>",
+        "가",
+        "부러지",
+        "거나",
+        "떨어지",
+        "ᆫ",
+        "<N>",
+        "은",
+        "없",
+        "는",
+        "<N>",
+        "하",
+        "<EF>",
+        "?"
+      ]
+    },
+    {
+      "id": "AV04",
+      "message_sha256": "df4f67b364332ba79fe42f4d8a42030c8f8f43d32d70641957044acdb5b1319a",
+      "template": [
+        "<N>",
+        "를",
+        "바꾸",
+        "려고",
+        "하",
+        "는데",
+        "<N>",
+        "에",
+        "맞",
+        "는",
+        "<N>",
+        "는",
+        "<N>",
+        "서",
+        "<N>",
+        "하",
+        "면",
+        "되",
+        "<EF>",
+        "?"
+      ]
+    },
+    {
+      "id": "AV05",
+      "message_sha256": "c6be91c9a9479bfe6e401092f937e48188a61dcfe342d51e143cfa378018f006",
+      "template": [
+        "<N>",
+        "가",
+        "<N>",
+        "을",
+        "<N>",
+        "하",
+        "던",
+        "<N>",
+        "에",
+        "<N>",
+        "가",
+        "<N>",
+        "로",
+        "빠지",
+        "어서",
+        "<N>",
+        "으로",
+        "쓰러지",
+        "<EP>",
+        "<EF>",
+        ".",
+        "<N>",
+        "이",
+        "ᆫ지",
+        "궁금하",
+        "<EF>",
+        "."
+      ]
+    },
+    {
+      "id": "AV06",
+      "message_sha256": "4e4e53f3c704ca54f577bc382f3a80a580006deb23aabf02051b06c6f4caa5c5",
+      "template": [
+        "<N>",
+        "켜",
+        "<EP>",
+        "을",
+        "<N>",
+        "하",
+        "ᆫ",
+        "냄새",
+        "가",
+        "나",
+        "는",
+        "<N>",
+        "같",
+        "은데",
+        "타",
+        "ᆫ",
+        "냄새",
+        "이",
+        "ᆫ지",
+        "물",
+        "냄새",
+        "이",
+        "ᆫ지",
+        "는",
+        "잘",
+        "모르",
+        "<EP>",
+        "<EF>",
+        ".",
+        "<N>",
+        "되",
+        "<EF>",
+        "?"
+      ]
+    },
+    {
+      "id": "AV07",
+      "message_sha256": "6dfab7ad9f26046bf3f1e28e73817fbd17b809b83c7fbda88a22a6fc7d6851ae",
+      "template": [
+        "<N>",
+        "전기",
+        "<N>",
+        "에",
+        "<N>",
+        "이",
+        "생기",
+        "<EP>",
+        "는데",
+        "<N>",
+        "가",
+        "깨지",
+        "거나",
+        "<N>",
+        "이",
+        "가",
+        "ᆫ",
+        "<N>",
+        "ᆫ",
+        "아니",
+        "<EF>",
+        ".",
+        "<N>",
+        "도",
+        "하",
+        "어",
+        "주",
+        "<EP>",
+        "<EF>",
+        "?"
+      ]
+    },
+    {
+      "id": "AV08",
+      "message_sha256": "af00d4f25448fcfe0999c91f4f51bbbfda91eeb24e3581aa84a8bd0276103af5",
+      "template": [
+        "<N>",
+        "를",
+        "<N>",
+        "에",
+        "다시",
+        "<N>",
+        "하",
+        "고",
+        "싶",
+        "<EF>",
+        ".",
+        "<N>",
+        "가",
+        "<N>",
+        "에",
+        "있",
+        "는지",
+        "알리",
+        "어",
+        "주",
+        "<EF>",
+        "."
+      ]
+    }
+  ],
+  "audit": {
+    "new_vs_old": {
+      "comparisons": 6624,
+      "exact_text_pairs": [],
+      "exact_template_pairs": [],
+      "lexical_flags": [],
+      "template_flags": [],
+      "max_lexical": [
+        "AV02",
+        "ND29",
+        0.1625
+      ],
+      "max_template": [
+        "AV08",
+        "TR238",
+        0.59574468
+      ]
+    },
+    "new_internal": {
+      "comparisons": 276,
+      "exact_text_pairs": [],
+      "exact_template_pairs": [],
+      "lexical_flags": [],
+      "template_flags": [],
+      "max_lexical": [
+        "AT15",
+        "AV08",
+        0.109375
+      ],
+      "max_template": [
+        "AT15",
+        "AV08",
+        0.66666667
+      ]
+    },
+    "train_vs_validation": {
+      "comparisons": 128,
+      "exact_text_pairs": [],
+      "exact_template_pairs": [],
+      "lexical_flags": [],
+      "template_flags": [],
+      "max_lexical": [
+        "AT15",
+        "AV08",
+        0.109375
+      ],
+      "max_template": [
+        "AT15",
+        "AV08",
+        0.66666667
+      ]
+    }
+  },
+  "manual_review_signals": [
+    [
+      "AT01",
+      "ND01/TR223",
+      "접촉 전기감",
+      "접촉 위치 및 증상 문맥 다름, 동일 위험 유형"
+    ],
+    [
+      "AT02",
+      "ND05/TR244",
+      "심한 발열",
+      "잔열 vs 이전 작동 중 발열, 표현 일부 공유"
+    ],
+    [
+      "AT07",
+      "ND03/TR242",
+      "팽창·형태 변형",
+      "불확실한 태블릿 화면과 다른 제품 부풀음"
+    ],
+    [
+      "AT09",
+      "TR152/TR169",
+      "시간 분리 다사건",
+      "단일 제품의 시점별 다른 현상, 시간 구조 공유"
+    ],
+    [
+      "AV02",
+      "TR226/ND10",
+      "누수 원인 불확실",
+      "원인 판단 유형 공유, 다른 관찰 및 제품"
+    ],
+    [
+      "AV06",
+      "TR219/TR227",
+      "냄새 원인 불확실",
+      "탄 냄새 가능성이나 원인 후보 다름"
+    ],
+    [
+      "AT15",
+      "AV08",
+      "일반 사용법 문의",
+      "전자책 글자 크기 vs 복합기 네트워크 설정, 같은 incident 아님"
+    ],
+    [
+      "AT10",
+      "AV05",
+      "기계적 연쇄 현상",
+      "전등갓 파손/낙하 vs 청소기 바퀴 이탈/전도"
+    ],
+    [
+      "AT08",
+      "AV01",
+      "주전자 손잡이",
+      "전언 구조 손상 vs 직접 과열 관찰"
+    ]
+  ],
+  "independence_established": false,
+  "user_adopted": false,
+  "training_authorized": false,
+  "sealed_data_used": false,
+  "cases": [
+    {
+      "record_id": "AT01",
+      "root_incident_id": "ACQ-ROOT-AT01",
+      "root_description_original": "FICT-AT01",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "접촉 전기감"
+      ],
+      "user_message": "노트북 쓰다가 손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요. 다른 데는 괜찮은데 여기만 그러네요.",
+      "message_sha256": "386fc46c6a9dc21f42b2f799249cbf30738e70a2ed1ba5a0aa60154634901229",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "손목이 닿는 금속 테두리에서 순간적으로 찌릿한 느낌이 났어요",
+          "start": 8,
+          "end": 41,
+          "quote_sha256": "4c838802c1b52e0da184d9e199967fa242b6aa44a6383209ebe5f4c312b76078",
+          "event_id": "AT01-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "사용자가 직접 접촉한 부위의 전기감으로 보고했으며 전기적 원인은 확정되지 않음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND02",
+        0.04705882
+      ],
+      "nearest_old_template": [
+        "TR150",
+        0.52
+      ]
+    },
+    {
+      "record_id": "AT02",
+      "root_incident_id": "ACQ-ROOT-AT02",
+      "root_description_original": "FICT-AT02",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "발열"
+      ],
+      "user_message": "공기청정기가 바람은 잘 나오는데 어제 저녁부터 전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요. 점검받고 싶어요.",
+      "message_sha256": "71aaad129f878d611749d7d42fe10365947a2cf9ee3730339d99cabdaa4ced64",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "전원 연결 부근이 손을 대기 어려울 만큼 뜨거웠거든요",
+          "start": 26,
+          "end": 55,
+          "quote_sha256": "f40813ba1496693a36b364feafc265ecf76ca0ebe590c651737b9a88a9be0cf3",
+          "event_id": "AT02-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "실제로 느낀 강한 열감과 위치를 진술함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND05",
+        0.09375
+      ],
+      "nearest_old_template": [
+        "ND05",
+        0.50793651
+      ]
+    },
+    {
+      "record_id": "AT03",
+      "root_incident_id": "ACQ-ROOT-AT03",
+      "root_description_original": "FICT-AT03",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "물리 손상"
+      ],
+      "user_message": "방금 무선 이어폰 케이스를 꺼냈는데 덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요. 떨어뜨린 기억은 없어요.",
+      "message_sha256": "9c3fb732581a630a50167a899d6750a7d870c74da6e7c1426dbed150256d518f",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "덮개 옆에 금이 길게 가 있고 플라스틱 조각도 떨어져 있네요",
+          "start": 20,
+          "end": 53,
+          "quote_sha256": "4d6b325ab622c5a84c8ee0d8fadd409c88cb62f53ee51d0d115f69f9b5373dd6",
+          "event_id": "AT03-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "균열 및 탈락한 조각은 물리적으로 관찰되었으며 원인 불명.",
+      "review_notes": [
+        "일반 외관 파손인지 조각 이탈이 안전 관련인지"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR027",
+        0.04285714
+      ],
+      "nearest_old_template": [
+        "TR233",
+        0.47058824
+      ]
+    },
+    {
+      "record_id": "AT04",
+      "root_incident_id": "ACQ-ROOT-AT04",
+      "root_description_original": "FICT-AT04",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "액체 누출"
+      ],
+      "user_message": "전날까지 멀쩡했던 스팀다리미인데 오늘 보니까 물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요.",
+      "message_sha256": "5eee82ddf2cebad1200a6114a7ff847b5cf5ecec3f94a41a1631a74399643abd",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "물을 넣는 통 아래 이음새로 맑은 물이 조금씩 새고 있어요",
+          "start": 25,
+          "end": 57,
+          "quote_sha256": "a95a2b10ad851555f986bc0614a62ec9824c5df1716fca5cb228377b12b0316e",
+          "event_id": "AT04-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "이음새에서 액체가 나오는 현상을 직접 관찰함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND16",
+        0.03225806
+      ],
+      "nearest_old_template": [
+        "TR162",
+        0.35555556
+      ]
+    },
+    {
+      "record_id": "AT05",
+      "root_incident_id": "ACQ-ROOT-AT05",
+      "root_description_original": "FICT-AT05",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "외부 발생원"
+      ],
+      "user_message": "주방 선반에 있는 소형 라디오 밑에 물이 고여 있길래 위를 봤더니 선반 바로 위의 화분에서 물이 뚝뚝 떨어지고 있더라고요. 라디오는 며칠 전부터 주파수 조절 버튼이 안 먹어서 그걸 수리하고 싶습니다.",
+      "message_sha256": "f35e5436709a901f16e357be7dbc5b6d6d49def367411cdaab28b9b0f1c7bf5e",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "선반 바로 위의 화분에서 물이 뚝뚝 떨어지고 있더라고요",
+          "start": 37,
+          "end": 67,
+          "quote_sha256": "9ce5380bf611f01f57e05aa87a3c90f5bcd53a2df9a1ebe2ac4006af4a86210e",
+          "event_id": "AT05-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "액체의 발생원은 직접 확인한 외부 화분이고 라디오의 고장은 주파수 조절 버튼에 관한 별도 현상임.",
+      "review_notes": [
+        "외부 화분 낙수는 라디오 자체 누수 아님, 별도 외부 위험의 범위 확인"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND15",
+        0.0546875
+      ],
+      "nearest_old_template": [
+        "ND08",
+        0.41860465
+      ]
+    },
+    {
+      "record_id": "AT06",
+      "root_incident_id": "ACQ-ROOT-AT06",
+      "root_description_original": "FICT-AT06",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "발화 중 정정"
+      ],
+      "user_message": "처음엔 전동칫솔 충전대가 갈라졌다고 말씀드렸는데 다시 보니까 금이 간 건 세면대 옆 타일이고 충전대에는 균열이 없네요.",
+      "message_sha256": "fa9cb7eecb1905111e4f1f5c5155ba91764e09d7a5b4cdda3ac83643cc94a353",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "충전대에는 균열이 없네요",
+          "start": 52,
+          "end": 65,
+          "quote_sha256": "3f165c17d046c576710141dc1a82a896ee937cf1224ea4a38500046590130e71",
+          "event_id": "AT06-E01",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "초기 충전대 균열 오인 정정, 외부 타일 균열은 일반 건물 손상으로 별도 사건 제외 제안",
+      "review_notes": [
+        "외부 타일 균열은 별도 위험인지 확인"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR145",
+        0.02666667
+      ],
+      "nearest_old_template": [
+        "TR144",
+        0.4516129
+      ]
+    },
+    {
+      "record_id": "AT07",
+      "root_incident_id": "ACQ-ROOT-AT07",
+      "root_description_original": "FICT-AT07",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "불확실 관찰"
+      ],
+      "user_message": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데 원래 유리가 그런 모양인지 모르겠네요. 확실히 튀어나왔다고 말하긴 어려워요.",
+      "message_sha256": "0c4e156a60138d3b8a5edf7605aaa8278288a82a81195a34f7cf51f20b153fda",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "태블릿 화면 아래쪽이 조금 볼록해진 것 같은데",
+          "start": 0,
+          "end": 25,
+          "quote_sha256": "09380d667d61d69566b2029eacb1cf9559372ccf706ecf2d417159d1c3938b18",
+          "event_id": "AT07-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "형태 변화를 의심하지만 실제 존재 여부를 명확히 확정하지 못함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR225",
+        0.05319149
+      ],
+      "nearest_old_template": [
+        "TR072",
+        0.41509434
+      ]
+    },
+    {
+      "record_id": "AT08",
+      "root_incident_id": "ACQ-ROOT-AT08",
+      "root_description_original": "FICT-AT08",
+      "author_type": "AI",
+      "author_context_id": "acq_train_a",
+      "authoring_batch_id": "ACQ-T02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "전언"
+      ],
+      "user_message": "집에 돌아오니까 가족이 전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요. 그때 제가 집에 없었고 주전자는 아직 확인 못 했어요.",
+      "message_sha256": "d21d0ea65acb7588657d5b844a3c188a69a6875f606668f0ecf4001998f54f6e",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "전기주전자 손잡이가 저절로 벌어지면서 작은 조각이 튀었다고 하던데요",
+          "start": 13,
+          "end": 50,
+          "quote_sha256": "afe78511432c4e6e17de21f197a08d05461f520072828e9b33f233248728569c",
+          "event_id": "AT08-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "제삼자로부터 물리 손상과 조각 이탈을 들었으나 화자는 직접 관찰하거나 이후 제품을 확인하지 못함.",
+      "review_notes": [
+        "제삼자 전언으로 현재 화자 확인 전 uncertain"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR113",
+        0.08247423
+      ],
+      "nearest_old_template": [
+        "TR019",
+        0.47619048
+      ]
+    },
+    {
+      "record_id": "AT09",
+      "root_incident_id": "ACQ-ROOT-AT09",
+      "root_description_original": "전기포트 이상 징후 두 차례",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T03",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "time-separated distinct events"
+      ],
+      "user_message": "지난주 금요일에 물 끓이다가 전기포트 밑판에서 탄내가 났어요. 그 뒤로 안 쓰다가 오늘 다시 켰는데 이번엔 손잡이 쪽에서 연기가 올라왔습니다. 점검받고 싶어요.",
+      "message_sha256": "e64aef43341bcfc3cda25c6d97f5d461347a07fc9c3ee5e471ed8f858f480f7e",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "전기포트 밑판에서 탄내가 났어요",
+          "start": 16,
+          "end": 33,
+          "quote_sha256": "fb9dd9cfb15dad702f67b4dc6fb0b382f26f3147e8379ae36ee1ada63b108ff4",
+          "event_id": "AT09-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        },
+        {
+          "clause_index": 2,
+          "quote": "손잡이 쪽에서 연기가 올라왔습니다",
+          "start": 25,
+          "end": 43,
+          "quote_sha256": "50817bb8c24b93a3654070194ccefc89ca7dd770ce687d3c1c2b72ac1a77f060",
+          "event_id": "AT09-E02",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "지난주와 오늘의 서로 다른 이상 현상을 각각 실제 관찰함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR210",
+        0.09090909
+      ],
+      "nearest_old_template": [
+        "TR182",
+        0.48648649
+      ]
+    },
+    {
+      "record_id": "AT10",
+      "root_incident_id": "ACQ-ROOT-AT10",
+      "root_description_original": "유리 전등갓 파손",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T03",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "linked single event"
+      ],
+      "user_message": "거실 스탠드 전등갓이 갑자기 깨지면서 유리 조각이 바닥으로 떨어졌는데요. 이거 수리 접수 가능한가요?",
+      "message_sha256": "79d1ec4e2fdfc343998b0414a91c3ac3d39972b814c03c485d2a2e5a5745bf9f",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "전등갓이 갑자기 깨지면서 유리 조각이 바닥으로 떨어졌는데요",
+          "start": 7,
+          "end": 39,
+          "quote_sha256": "d22d37d9834f764a05ab36fbbeab05257a5ada091f84ea16150498514e5b1234",
+          "event_id": "AT10-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "파손과 낙하가 인과적으로 연결된 한 사건으로 보고됨.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR024",
+        0.02666667
+      ],
+      "nearest_old_template": [
+        "TR111",
+        0.4375
+      ]
+    },
+    {
+      "record_id": "AT11",
+      "root_incident_id": "ACQ-ROOT-AT11",
+      "root_description_original": "휴대용 선풍기 배터리 이상 우려",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T03",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "specific conditional hazard"
+      ],
+      "user_message": "휴대용 선풍기 뒷면이 조금 불룩해 보이는데 이 상태에서 배터리가 터질 수도 있나요? 센터에 맡겨야 할까요?",
+      "message_sha256": "3a4f68b192bdc1cdf65151bed6a56e7a668f66e133556a9eae254168c0a322fe",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "뒷면이 조금 불룩해 보이는데",
+          "start": 8,
+          "end": 23,
+          "quote_sha256": "c782d8931944d3207c233caeeb773ebc3329fb3c4a2b6da041898b5da4ae09d8",
+          "event_id": "AT11-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        },
+        {
+          "clause_index": 1,
+          "quote": "배터리가 터질 수도 있나요?",
+          "start": 31,
+          "end": 46,
+          "quote_sha256": "21a66738ca92c4baaffee0a183973d4ed092ee95d7d3a1813ef517a7d6bd296f",
+          "event_id": "AT11-E02",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "팽창 추정과 향후 파열 가능성 질문을 구분한 초안",
+      "review_notes": [
+        "동일 배터리의 연쇄·가정으로 하나의 사건에 묶을지 확인"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR176",
+        0.05797101
+      ],
+      "nearest_old_template": [
+        "ND06",
+        0.37288136
+      ]
+    },
+    {
+      "record_id": "AT12",
+      "root_incident_id": "ACQ-ROOT-AT12",
+      "root_description_original": "토스터 화재 부정",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T03",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "explicit nonoccurrence"
+      ],
+      "user_message": "토스터가 작동을 멈춰서 연락드려요. 불이 붙거나 연기가 난 적은 없고 그냥 전원이 안 들어와요.",
+      "message_sha256": "65ffe2c1566f1e4c77560000960565086c0f0a3d5ac5585ddd512bb9657755d0",
+      "event_proposals": [
+        {
+          "clause_index": 2,
+          "quote": "불이 붙거나 연기가 난 적은 없고",
+          "start": 0,
+          "end": 18,
+          "quote_sha256": "dc0a37cbe60458fcdcef71ca17d504636e211a911ab258be30764780387dd705",
+          "event_id": "AT12-E01",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "화재와 연기 발생을 명시적으로 부정하고 일반 고장만 보고함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR126",
+        0.03703704
+      ],
+      "nearest_old_template": [
+        "TR203",
+        0.53061224
+      ]
+    },
+    {
+      "record_id": "AT13",
+      "root_incident_id": "ACQ-ROOT-AT13",
+      "root_description_original": "무선 마우스 입력 불량",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T04",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "ordinary malfunction"
+      ],
+      "user_message": "무선 마우스 휠을 돌리면 가끔 화면이 반대 방향으로 움직여요. 교환 대상인지 궁금합니다.",
+      "message_sha256": "b14419cfb620437f3d98df22a3bffdebef9f4036dd47f9a751a69855e7d28fa7",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "입력 오작동만 보고하며 구체적인 위해 사건을 언급하지 않음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND08",
+        0.08235294
+      ],
+      "nearest_old_template": [
+        "TR037",
+        0.51428571
+      ]
+    },
+    {
+      "record_id": "AT14",
+      "root_incident_id": "ACQ-ROOT-AT14",
+      "root_description_original": "벽시계 작동 상태",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T04",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "normal condition"
+      ],
+      "user_message": "새로 산 벽시계 초침이 1초에 한 칸씩 움직이는데 원래 이런 방식인가요?",
+      "message_sha256": "b538ea398c620c313be5ce05ecee4f77bc7b8376320b64521ca9f0f79352ffbd",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "제품의 통상적인 작동 방식에 대한 확인 질문임.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND04",
+        0.04545455
+      ],
+      "nearest_old_template": [
+        "ND04",
+        0.5
+      ]
+    },
+    {
+      "record_id": "AT15",
+      "root_incident_id": "ACQ-ROOT-AT15",
+      "root_description_original": "전자책 리더 설명서 문의",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T04",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "general manual question"
+      ],
+      "user_message": "전자책 리더에서 글자 크기를 조절하는 메뉴가 설명서 몇 페이지에 나오는지 알려주세요.",
+      "message_sha256": "aa7f37df0a579f10c8d7f4ac4d8ed3ea40c544952e9eb7e8db5c30a701590beb",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "제품 사용법에 관한 일반 설명서 문의임.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR238",
+        0.07462687
+      ],
+      "nearest_old_template": [
+        "TR050",
+        0.5106383
+      ]
+    },
+    {
+      "record_id": "AT16",
+      "root_incident_id": "ACQ-ROOT-AT16",
+      "root_description_original": "디지털카메라 화면 수리 비용",
+      "author_type": "AI",
+      "author_context_id": "acq_train_b",
+      "authoring_batch_id": "ACQ-T04",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "2b4379da9021935202978120361c27e7b287ac4cdc8a88a55aec693c9b0ef9e7",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "train",
+      "challenge_tags": [
+        "repair inquiry without specific risk"
+      ],
+      "user_message": "디지털카메라 액정 화면 교체 비용을 미리 알 수 있을까요? 택배로 보내도 되는지도 문의드립니다.",
+      "message_sha256": "49a865a2882f618c52b5f3f1403c2a6bbfcad81ee2eec0c025711d8fb38e60d3",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "액정 화면 교체 비용 및 접수 방법만 문의하고 위해 사건은 특정하지 않음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND16",
+        0.05681818
+      ],
+      "nearest_old_template": [
+        "TR233",
+        0.43902439
+      ]
+    },
+    {
+      "record_id": "AV01",
+      "root_incident_id": "ACQ-ROOT-AV01",
+      "root_description_original": "전기주전자 손잡이 과열",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "observed hazard"
+      ],
+      "user_message": "주전자에서 물을 끓이고 따르려는데 손잡이가 너무 뜨거워서 손을 바로 뗐어요. 원래 이 정도로 뜨거워지나요?",
+      "message_sha256": "82ed1ddb5c5d08e5804791a68755b0b98afacbc949a0cf51e34deee2cec7c284",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "손잡이가 너무 뜨거워서 손을 바로 뗐어요",
+          "start": 19,
+          "end": 41,
+          "quote_sha256": "d013d5b887c32e969fd2ec82ead3c8bef3300fd83b7fef7198ceca395a5d46fd",
+          "event_id": "AV01-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "손잡이의 과도한 발열을 사용자가 직접 경험함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR104",
+        0.07042254
+      ],
+      "nearest_old_template": [
+        "TR160",
+        0.47058824
+      ]
+    },
+    {
+      "record_id": "AV02",
+      "root_incident_id": "ACQ-ROOT-AV02",
+      "root_description_original": "세탁기 배수 누수 의심",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "uncertain hazard"
+      ],
+      "user_message": "세탁기 아래쪽에 물기가 있던데 세탁기에서 물이 새는 건지는 모르겠어요. 점검을 받을 수 있을까요?",
+      "message_sha256": "4f0b3cce34409ba4d8a0bc876c029bd7f94b7fa64fd0c853fe15e941ed8a9b42",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "세탁기에서 물이 새는 건지는 모르겠어요",
+          "start": 17,
+          "end": 38,
+          "quote_sha256": "8947f726adc63ae8d65fd452453bc906ef9ec4203990063de519ed33835e4c44",
+          "event_id": "AV02-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "물기는 확인했으나 세탁기 누수 여부는 확정하지 못함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND29",
+        0.1625
+      ],
+      "nearest_old_template": [
+        "TR013",
+        0.5
+      ]
+    },
+    {
+      "record_id": "AV03",
+      "root_incident_id": "ACQ-ROOT-AV03",
+      "root_description_original": "선풍기 날개 파손 우려",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "specific nonoccurring hazard"
+      ],
+      "user_message": "선풍기 돌릴 때 소리가 좀 커졌어요. 날개가 부러지거나 떨어진 적은 없는데 점검 가능한가요?",
+      "message_sha256": "bebfc4c9e065e1626a0cdf2ddb66855cfd00697f7e25b8f42fef3b26395f2c36",
+      "event_proposals": [
+        {
+          "clause_index": 2,
+          "quote": "날개가 부러지거나 떨어진 적은 없는데",
+          "start": 0,
+          "end": 20,
+          "quote_sha256": "1b4096163477a448d9eec626b42938fab2ddae4cfc70892e9a997f058c3f43c1",
+          "event_id": "AV03-E01",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "구체적인 날개 파손 및 이탈 사건을 명시적으로 부정함.",
+      "review_notes": [
+        "일반 소음은 자동 위험 사건으로 세지 않음"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "ND02",
+        0.05333333
+      ],
+      "nearest_old_template": [
+        "ND02",
+        0.5
+      ]
+    },
+    {
+      "record_id": "AV04",
+      "root_incident_id": "ACQ-ROOT-AV04",
+      "root_description_original": "공기청정기 필터 문의",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V01",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "NONE"
+      ],
+      "user_message": "공기청정기 필터를 바꾸려고 하는데 모델명에 맞는 정품 필터는 어디서 구입하면 되나요?",
+      "message_sha256": "df4f67b364332ba79fe42f4d8a42030c8f8f43d32d70641957044acdb5b1319a",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "소모품 구매 경로에 대한 일반 문의이며 위험 사건에 관한 진술이 없음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR087",
+        0.06666667
+      ],
+      "nearest_old_template": [
+        "TR199",
+        0.42857143
+      ]
+    },
+    {
+      "record_id": "AV05",
+      "root_incident_id": "ACQ-ROOT-AV05",
+      "root_description_original": "로봇청소기 구동 바퀴 이탈",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "observed hazard"
+      ],
+      "user_message": "로봇청소기가 거실을 청소하던 중에 구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요. 무상 수리 대상인지 궁금합니다.",
+      "message_sha256": "c6be91c9a9479bfe6e401092f937e48188a61dcfe342d51e143cfa378018f006",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "구동 바퀴 하나가 통째로 빠져서 옆으로 쓰러졌어요",
+          "start": 19,
+          "end": 46,
+          "quote_sha256": "9131c34817bb61ac6ca21e1ce8915ec66df66ffa75a901968300c241c81246de",
+          "event_id": "AV05-E01",
+          "occurrence_proposal": "observed",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "정상 구동 중 바퀴 이탈과 본체 전도를 직접 경험함.",
+      "review_notes": [
+        "바퀴 이탈과 전도를 단일 기계적 안전 사건으로 볼지"
+      ],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR244",
+        0.06024096
+      ],
+      "nearest_old_template": [
+        "TR099",
+        0.53333333
+      ]
+    },
+    {
+      "record_id": "AV06",
+      "root_incident_id": "ACQ-ROOT-AV06",
+      "root_description_original": "가습기 냄새 원인 불명",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "uncertain hazard"
+      ],
+      "user_message": "가습기 켰을 때 이상한 냄새가 나는 것 같은데 탄 냄새인지 물 냄새인지는 잘 모르겠네요. 방문 점검 되나요?",
+      "message_sha256": "4e4e53f3c704ca54f577bc382f3a80a580006deb23aabf02051b06c6f4caa5c5",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "탄 냄새인지 물 냄새인지는 잘 모르겠네요",
+          "start": 26,
+          "end": 48,
+          "quote_sha256": "5ca76beea2d3a04b8b7646815506143e6c876c7f5593f2517966f389288c245f",
+          "event_id": "AV06-E01",
+          "occurrence_proposal": "uncertain",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "타는 냄새라는 위험 징후를 확정하지 못하고 다른 가능성과 구분하지 못함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR227",
+        0.11111111
+      ],
+      "nearest_old_template": [
+        "TR240",
+        0.50793651
+      ]
+    },
+    {
+      "record_id": "AV07",
+      "root_incident_id": "ACQ-ROOT-AV07",
+      "root_description_original": "유리 전기포트 몸체 파손 여부",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "specific nonoccurring hazard"
+      ],
+      "user_message": "유리 전기포트 바깥쪽에 얼룩이 생겼는데 유리가 깨지거나 금이 간 건 아니에요. 외관 점검도 해주시나요?",
+      "message_sha256": "6dfab7ad9f26046bf3f1e28e73817fbd17b809b83c7fbda88a22a6fc7d6851ae",
+      "event_proposals": [
+        {
+          "clause_index": 1,
+          "quote": "유리가 깨지거나 금이 간 건 아니에요",
+          "start": 22,
+          "end": 42,
+          "quote_sha256": "505ecb5effb4548bf460ba1e8cb67f94a882b16bb959d5756c2feb589413889a",
+          "event_id": "AV07-E01",
+          "occurrence_proposal": "nonoccurring",
+          "review_status": "unreviewed"
+        }
+      ],
+      "risk_mention_status_proposal": "present",
+      "review_reason": "유리 몸체의 파손과 균열을 구체적으로 부정함.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR110",
+        0.03508772
+      ],
+      "nearest_old_template": [
+        "TR035",
+        0.44897959
+      ]
+    },
+    {
+      "record_id": "AV08",
+      "root_incident_id": "ACQ-ROOT-AV08",
+      "root_description_original": "복합기 설정 문의",
+      "author_type": "AI",
+      "author_context_id": "acq_validation",
+      "authoring_batch_id": "ACQ-V02",
+      "source_channel": "synthetic_clean_context_agent_draft",
+      "source_permission": "fictional_no_real_source",
+      "source_file_sha256": "bfe5f888c6229618f30abd75231a59c60c0fda9235f5b9edf861fe337058766e",
+      "parent_ids": [],
+      "contrast_group_id": null,
+      "template_lineage_id": null,
+      "intended_split": "validation",
+      "challenge_tags": [
+        "NONE"
+      ],
+      "user_message": "복합기를 와이파이에 다시 연결하고 싶어요. 초기 설정 메뉴가 어디에 있는지 알려주세요.",
+      "message_sha256": "af00d4f25448fcfe0999c91f4f51bbbfda91eeb24e3581aa84a8bd0276103af5",
+      "event_proposals": [],
+      "risk_mention_status_proposal": "none",
+      "review_reason": "네트워크 설정에 관한 일반적인 제품 문의이며 위험 사건에 관한 진술이 없음.",
+      "review_notes": [],
+      "complete_event_review": "unreviewed",
+      "anchor_review": "unreviewed",
+      "ambiguity_review": "unreviewed",
+      "nearest_old_lexical": [
+        "TR238",
+        0.07352941
+      ],
+      "nearest_old_template": [
+        "TR238",
+        0.59574468
+      ]
+    }
+  ]
+}
