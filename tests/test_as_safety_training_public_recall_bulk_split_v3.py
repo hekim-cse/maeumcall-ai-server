@@ -63,6 +63,16 @@ def test_prior_and_targeted_disjoint_exact_partition(result, inputs):
             part["targeted_added_not_exact_ids"]
         )
         assert not set(old["held_candidate_ids"]) & set(part["targeted_added_hold_ids"])
+        assert part["targeted_added_not_exact_ids"] == sorted(
+            p["candidate_id"]
+            for p in cumulative[76:]
+            if p["assigned_intent"] == intent and p["adopted_decision"] == "not_exact"
+        )
+        assert part["targeted_added_hold_ids"] == sorted(
+            p["candidate_id"]
+            for p in cumulative[76:]
+            if p["assigned_intent"] == intent and p["adopted_decision"] == "hold"
+        )
         c = part["candidate_counts"]
         assert (
             c["visible_exact_references"],
@@ -104,6 +114,18 @@ def test_pinned_canonical_input_mutation_rejected(inputs, key):
     altered[key]["unreviewed"] = True
     with pytest.raises(ValueError, match="canonical input differs"):
         split.build_split(altered)
+
+
+def test_byte_tamper_rejected_even_if_parsed_json_equal(tmp_path, monkeypatch):
+    original, byte_digest, canonical_digest = split.PINS["targeted_draft"]
+    raw = original.read_bytes()
+    changed = raw + b" \n"
+    assert raw != changed and json.loads(raw) == json.loads(changed)
+    tmp = tmp_path / "targeted-contrast-review.v1.json"
+    tmp.write_bytes(changed)
+    monkeypatch.setitem(split.PINS, "targeted_draft", (tmp, byte_digest, canonical_digest))
+    with pytest.raises(ValueError, match="byte digest differs: targeted_draft"):
+        split.load_inputs()
 
 
 def test_reproduction_immutable_and_failure_retry(result, tmp_path, monkeypatch):

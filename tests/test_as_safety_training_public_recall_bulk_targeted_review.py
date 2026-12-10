@@ -98,3 +98,67 @@ def test_manual_recommendations_missing_row_rejected(monkeypatch):
     monkeypatch.setattr(mod, "RECOMMENDATIONS", recommendations)
     with pytest.raises(ValueError, match="recommendation coverage differs"):
         mod.build(*mod._inputs())
+
+
+def test_cli_publication_failure_can_retry_same_path(tmp_path, monkeypatch):
+    import sys
+    from os import link
+
+    from scripts import as_safety_training_artifact_io as io
+
+    expected = mod.OUTPUT.read_bytes()
+    output = tmp_path / "targeted-review.json"
+    monkeypatch.setattr(mod, "OUTPUT", output)
+    monkeypatch.setattr(sys, "argv", ["targeted-review"])
+
+    def fail_link(source, destination):
+        assert destination == output
+        raise PermissionError("injected final publication failure")
+
+    monkeypatch.setattr(io.os, "link", fail_link)
+    with pytest.raises(PermissionError, match="injected"):
+        mod.main()
+    assert not output.exists()
+    assert not list(tmp_path.iterdir())
+
+    monkeypatch.setattr(io.os, "link", link)
+    mod.main()
+    assert output.read_bytes() == expected
+    monkeypatch.setattr(sys, "argv", ["targeted-review", "--check"])
+    mod.main()
+
+
+def test_sampling_visible_cap_activity_at_boundary(monkeypatch):
+    source, coords, previous = mod._inputs()
+    monkeypatch.setattr(mod, "MAX_CANDIDATES", 5)
+    selected, _ = mod.sample(source, coords, previous)
+    ids = {r["candidate_id"] for r in selected}
+    assert "BRT001-B-V2-P005" in ids
+    assert "BRT001-B-V2-P006" not in ids
+    assert all(int(cid.rsplit("P", 1)[1]) <= 5 for cid in ids)
+
+    # The same source contains a sixth coordinate which becomes eligible and
+    # actually wins selection as soon as the cap is raised.
+    monkeypatch.setattr(mod, "MAX_CANDIDATES", 6)
+    expanded, _ = mod.sample(source, coords, previous)
+    expanded_ids = {r["candidate_id"] for r in expanded}
+    assert "BRT001-B-V2-P006" in expanded_ids
+
+
+@pytest.mark.parametrize("index", [0, 1, 2])
+def test_unknown_input_field_rejected_before_sampling(index):
+    inputs = list(mod._inputs())
+    inputs[index]["unexpected_field"] = True
+    with pytest.raises(ValueError, match="input pin differs"):
+        mod.build(*inputs)
+
+
+@pytest.mark.parametrize("invalid", ["decision", "blank_reason"])
+def test_invalid_manual_recommendation_value_rejected(monkeypatch, invalid):
+    recommendations = dict(mod.RECOMMENDATIONS)
+    key = next(iter(recommendations))
+    decision, reason = recommendations[key]
+    recommendations[key] = ("approved", reason) if invalid == "decision" else (decision, " ")
+    monkeypatch.setattr(mod, "RECOMMENDATIONS", recommendations)
+    with pytest.raises(ValueError, match="invalid pending recommendation"):
+        mod.build(*mod._inputs())
