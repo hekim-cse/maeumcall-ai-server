@@ -1,0 +1,1271 @@
+{
+  "scope": "exposed_development_coordinate_recall_only",
+  "inputs_sha256": {
+    "TR": "8a48c4fe59d4af5e91a32287bd458fc476069f1c32048c1f4e2f9b91ee4bb842",
+    "ND": "e699341b7141aeeefe733bf6a44172d877e15bf1e053814c584f03ceb16f276d",
+    "ACQ": "3b8727b33c05cbbfcd1c49cfa34ea31360d55864c702ad9c73bdddf8fe1b163b"
+  },
+  "snapshot_sha256": "690508b1040d50670a17136230a864a98e06b0f01faff821ae88a8b322e83e27",
+  "generator_source_sha256": {
+    "experiments/as_safety_inventory_selection.py": "06195c7fd9ad317d4795f0bfc0845f53bebfb6888b5e8d5ea3dbe29cd99ff7de",
+    "experiments/as_safety_inventory_selection_v2.py": "14876c7272560551a6724f7ae99d239ca3c8bf5531571579a631c56fceb4a062",
+    "experiments/as_safety_v2/source_lattice.py": "206a7984a921e05e18274bc6468b2e231f9c86c0aa0d923f2dec0875f9e53262",
+    "experiments/as_safety_v2/quotes.py": "580d7816523c40cdda89850afde042bf5f29a28805e984a1cac643ed0a2a2f88"
+  },
+  "capture_runtime": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "27.2.0",
+    "python_version": "3.11.15",
+    "kiwi_version": "0.23.2",
+    "kiwi_num_workers": 1
+  },
+  "snapshot_replay_recomputes_metrics_without_runtime_tokenization": true,
+  "runtime_equivalence_across_platforms_established": false,
+  "historical_recorded_label_presence_drift_vs_local_v1": [],
+  "conditions": [
+    {
+      "condition_id": "000",
+      "switches": {
+        "polite_yo": false,
+        "connect_de": false,
+        "terminal_question": false
+      },
+      "by_dataset": {
+        "TR": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 473,
+            "budget_truncated_cases": 0,
+            "extra_generated": 0,
+            "extra_unreviewed_coordinates": 0,
+            "extra_visible": 0,
+            "generated": 4718,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 1,
+            "max_generated_per_case": 62,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 279,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 1,
+            "utterances": 244,
+            "visible": 4718
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ND": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 98,
+            "budget_truncated_cases": 0,
+            "extra_generated": 0,
+            "extra_unreviewed_coordinates": 0,
+            "extra_visible": 0,
+            "generated": 1117,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 29,
+            "max_generated_per_case": 53,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 1,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 26,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 32,
+            "visible": 1117
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "ND17-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ACQ": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 59,
+            "budget_truncated_cases": 0,
+            "extra_generated": 0,
+            "extra_unreviewed_coordinates": 0,
+            "extra_visible": 0,
+            "generated": 735,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 36,
+            "max_generated_per_case": 69,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 4,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 16,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 24,
+            "visible": 735
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "AT05-E01",
+              "AT10-E01",
+              "AT11-E02",
+              "AV03-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        }
+      },
+      "combined_summary": {
+        "approved_negative_absent": 0,
+        "approved_negative_generated_only": 0,
+        "approved_negative_visible": 630,
+        "budget_truncated_cases": 0,
+        "extra_generated": 0,
+        "extra_unreviewed_coordinates": 0,
+        "extra_visible": 0,
+        "generated": 6570,
+        "held_absent": 0,
+        "held_generated_only": 0,
+        "held_visible": 66,
+        "max_generated_per_case": 69,
+        "newly_budget_truncated_cases": 0,
+        "positive_reference_absent": 5,
+        "positive_reference_generated_only": 0,
+        "positive_reference_visible": 321,
+        "quarantined_absent": 0,
+        "quarantined_generated_only": 0,
+        "quarantined_visible": 1,
+        "utterances": 300,
+        "visible": 6570
+      }
+    },
+    {
+      "condition_id": "001",
+      "switches": {
+        "polite_yo": false,
+        "connect_de": false,
+        "terminal_question": true
+      },
+      "by_dataset": {
+        "TR": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 473,
+            "budget_truncated_cases": 0,
+            "extra_generated": 11,
+            "extra_unreviewed_coordinates": 11,
+            "extra_visible": 11,
+            "generated": 4729,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 1,
+            "max_generated_per_case": 62,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 279,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 1,
+            "utterances": 244,
+            "visible": 4729
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ND": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 98,
+            "budget_truncated_cases": 0,
+            "extra_generated": 55,
+            "extra_unreviewed_coordinates": 55,
+            "extra_visible": 55,
+            "generated": 1172,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 29,
+            "max_generated_per_case": 53,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 1,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 26,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 32,
+            "visible": 1172
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "ND17-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ACQ": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 59,
+            "budget_truncated_cases": 0,
+            "extra_generated": 60,
+            "extra_unreviewed_coordinates": 59,
+            "extra_visible": 60,
+            "generated": 795,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 36,
+            "max_generated_per_case": 69,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 3,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 17,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 24,
+            "visible": 795
+          },
+          "newly_visible_positive_reference_ids": [
+            "AT11-E02"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "AT05-E01",
+              "AT10-E01",
+              "AV03-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        }
+      },
+      "combined_summary": {
+        "approved_negative_absent": 0,
+        "approved_negative_generated_only": 0,
+        "approved_negative_visible": 630,
+        "budget_truncated_cases": 0,
+        "extra_generated": 126,
+        "extra_unreviewed_coordinates": 125,
+        "extra_visible": 126,
+        "generated": 6696,
+        "held_absent": 0,
+        "held_generated_only": 0,
+        "held_visible": 66,
+        "max_generated_per_case": 69,
+        "newly_budget_truncated_cases": 0,
+        "positive_reference_absent": 4,
+        "positive_reference_generated_only": 0,
+        "positive_reference_visible": 322,
+        "quarantined_absent": 0,
+        "quarantined_generated_only": 0,
+        "quarantined_visible": 1,
+        "utterances": 300,
+        "visible": 6696
+      }
+    },
+    {
+      "condition_id": "010",
+      "switches": {
+        "polite_yo": false,
+        "connect_de": true,
+        "terminal_question": false
+      },
+      "by_dataset": {
+        "TR": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 473,
+            "budget_truncated_cases": 0,
+            "extra_generated": 0,
+            "extra_unreviewed_coordinates": 0,
+            "extra_visible": 0,
+            "generated": 4718,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 1,
+            "max_generated_per_case": 62,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 279,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 1,
+            "utterances": 244,
+            "visible": 4718
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ND": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 98,
+            "budget_truncated_cases": 0,
+            "extra_generated": 0,
+            "extra_unreviewed_coordinates": 0,
+            "extra_visible": 0,
+            "generated": 1117,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 29,
+            "max_generated_per_case": 53,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 1,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 26,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 32,
+            "visible": 1117
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "ND17-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ACQ": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 59,
+            "budget_truncated_cases": 0,
+            "extra_generated": 5,
+            "extra_unreviewed_coordinates": 4,
+            "extra_visible": 5,
+            "generated": 740,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 36,
+            "max_generated_per_case": 69,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 3,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 17,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 24,
+            "visible": 740
+          },
+          "newly_visible_positive_reference_ids": [
+            "AV03-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "AT05-E01",
+              "AT10-E01",
+              "AT11-E02"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        }
+      },
+      "combined_summary": {
+        "approved_negative_absent": 0,
+        "approved_negative_generated_only": 0,
+        "approved_negative_visible": 630,
+        "budget_truncated_cases": 0,
+        "extra_generated": 5,
+        "extra_unreviewed_coordinates": 4,
+        "extra_visible": 5,
+        "generated": 6575,
+        "held_absent": 0,
+        "held_generated_only": 0,
+        "held_visible": 66,
+        "max_generated_per_case": 69,
+        "newly_budget_truncated_cases": 0,
+        "positive_reference_absent": 4,
+        "positive_reference_generated_only": 0,
+        "positive_reference_visible": 322,
+        "quarantined_absent": 0,
+        "quarantined_generated_only": 0,
+        "quarantined_visible": 1,
+        "utterances": 300,
+        "visible": 6575
+      }
+    },
+    {
+      "condition_id": "011",
+      "switches": {
+        "polite_yo": false,
+        "connect_de": true,
+        "terminal_question": true
+      },
+      "by_dataset": {
+        "TR": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 473,
+            "budget_truncated_cases": 0,
+            "extra_generated": 11,
+            "extra_unreviewed_coordinates": 11,
+            "extra_visible": 11,
+            "generated": 4729,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 1,
+            "max_generated_per_case": 62,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 279,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 1,
+            "utterances": 244,
+            "visible": 4729
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ND": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 98,
+            "budget_truncated_cases": 0,
+            "extra_generated": 55,
+            "extra_unreviewed_coordinates": 55,
+            "extra_visible": 55,
+            "generated": 1172,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 29,
+            "max_generated_per_case": 53,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 1,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 26,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 32,
+            "visible": 1172
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "ND17-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ACQ": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 59,
+            "budget_truncated_cases": 0,
+            "extra_generated": 65,
+            "extra_unreviewed_coordinates": 63,
+            "extra_visible": 65,
+            "generated": 800,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 36,
+            "max_generated_per_case": 69,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 2,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 18,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 24,
+            "visible": 800
+          },
+          "newly_visible_positive_reference_ids": [
+            "AT11-E02",
+            "AV03-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "AT05-E01",
+              "AT10-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        }
+      },
+      "combined_summary": {
+        "approved_negative_absent": 0,
+        "approved_negative_generated_only": 0,
+        "approved_negative_visible": 630,
+        "budget_truncated_cases": 0,
+        "extra_generated": 131,
+        "extra_unreviewed_coordinates": 129,
+        "extra_visible": 131,
+        "generated": 6701,
+        "held_absent": 0,
+        "held_generated_only": 0,
+        "held_visible": 66,
+        "max_generated_per_case": 69,
+        "newly_budget_truncated_cases": 0,
+        "positive_reference_absent": 3,
+        "positive_reference_generated_only": 0,
+        "positive_reference_visible": 323,
+        "quarantined_absent": 0,
+        "quarantined_generated_only": 0,
+        "quarantined_visible": 1,
+        "utterances": 300,
+        "visible": 6701
+      }
+    },
+    {
+      "condition_id": "100",
+      "switches": {
+        "polite_yo": true,
+        "connect_de": false,
+        "terminal_question": false
+      },
+      "by_dataset": {
+        "TR": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 473,
+            "budget_truncated_cases": 0,
+            "extra_generated": 117,
+            "extra_unreviewed_coordinates": 117,
+            "extra_visible": 117,
+            "generated": 4835,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 1,
+            "max_generated_per_case": 62,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 279,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 1,
+            "utterances": 244,
+            "visible": 4835
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ND": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 98,
+            "budget_truncated_cases": 0,
+            "extra_generated": 29,
+            "extra_unreviewed_coordinates": 28,
+            "extra_visible": 29,
+            "generated": 1146,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 29,
+            "max_generated_per_case": 53,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 27,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 32,
+            "visible": 1146
+          },
+          "newly_visible_positive_reference_ids": [
+            "ND17-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ACQ": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 59,
+            "budget_truncated_cases": 0,
+            "extra_generated": 21,
+            "extra_unreviewed_coordinates": 19,
+            "extra_visible": 21,
+            "generated": 756,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 36,
+            "max_generated_per_case": 81,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 2,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 18,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 24,
+            "visible": 756
+          },
+          "newly_visible_positive_reference_ids": [
+            "AT05-E01",
+            "AT10-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "AT11-E02",
+              "AV03-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        }
+      },
+      "combined_summary": {
+        "approved_negative_absent": 0,
+        "approved_negative_generated_only": 0,
+        "approved_negative_visible": 630,
+        "budget_truncated_cases": 0,
+        "extra_generated": 167,
+        "extra_unreviewed_coordinates": 164,
+        "extra_visible": 167,
+        "generated": 6737,
+        "held_absent": 0,
+        "held_generated_only": 0,
+        "held_visible": 66,
+        "max_generated_per_case": 81,
+        "newly_budget_truncated_cases": 0,
+        "positive_reference_absent": 2,
+        "positive_reference_generated_only": 0,
+        "positive_reference_visible": 324,
+        "quarantined_absent": 0,
+        "quarantined_generated_only": 0,
+        "quarantined_visible": 1,
+        "utterances": 300,
+        "visible": 6737
+      }
+    },
+    {
+      "condition_id": "101",
+      "switches": {
+        "polite_yo": true,
+        "connect_de": false,
+        "terminal_question": true
+      },
+      "by_dataset": {
+        "TR": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 473,
+            "budget_truncated_cases": 0,
+            "extra_generated": 128,
+            "extra_unreviewed_coordinates": 128,
+            "extra_visible": 128,
+            "generated": 4846,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 1,
+            "max_generated_per_case": 62,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 279,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 1,
+            "utterances": 244,
+            "visible": 4846
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ND": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 98,
+            "budget_truncated_cases": 0,
+            "extra_generated": 84,
+            "extra_unreviewed_coordinates": 83,
+            "extra_visible": 84,
+            "generated": 1201,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 29,
+            "max_generated_per_case": 53,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 27,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 32,
+            "visible": 1201
+          },
+          "newly_visible_positive_reference_ids": [
+            "ND17-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ACQ": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 59,
+            "budget_truncated_cases": 0,
+            "extra_generated": 92,
+            "extra_unreviewed_coordinates": 89,
+            "extra_visible": 92,
+            "generated": 827,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 36,
+            "max_generated_per_case": 81,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 1,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 19,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 24,
+            "visible": 827
+          },
+          "newly_visible_positive_reference_ids": [
+            "AT05-E01",
+            "AT10-E01",
+            "AT11-E02"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "AV03-E01"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        }
+      },
+      "combined_summary": {
+        "approved_negative_absent": 0,
+        "approved_negative_generated_only": 0,
+        "approved_negative_visible": 630,
+        "budget_truncated_cases": 0,
+        "extra_generated": 304,
+        "extra_unreviewed_coordinates": 300,
+        "extra_visible": 304,
+        "generated": 6874,
+        "held_absent": 0,
+        "held_generated_only": 0,
+        "held_visible": 66,
+        "max_generated_per_case": 81,
+        "newly_budget_truncated_cases": 0,
+        "positive_reference_absent": 1,
+        "positive_reference_generated_only": 0,
+        "positive_reference_visible": 325,
+        "quarantined_absent": 0,
+        "quarantined_generated_only": 0,
+        "quarantined_visible": 1,
+        "utterances": 300,
+        "visible": 6874
+      }
+    },
+    {
+      "condition_id": "110",
+      "switches": {
+        "polite_yo": true,
+        "connect_de": true,
+        "terminal_question": false
+      },
+      "by_dataset": {
+        "TR": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 473,
+            "budget_truncated_cases": 0,
+            "extra_generated": 117,
+            "extra_unreviewed_coordinates": 117,
+            "extra_visible": 117,
+            "generated": 4835,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 1,
+            "max_generated_per_case": 62,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 279,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 1,
+            "utterances": 244,
+            "visible": 4835
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ND": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 98,
+            "budget_truncated_cases": 0,
+            "extra_generated": 29,
+            "extra_unreviewed_coordinates": 28,
+            "extra_visible": 29,
+            "generated": 1146,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 29,
+            "max_generated_per_case": 53,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 27,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 32,
+            "visible": 1146
+          },
+          "newly_visible_positive_reference_ids": [
+            "ND17-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ACQ": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 59,
+            "budget_truncated_cases": 0,
+            "extra_generated": 26,
+            "extra_unreviewed_coordinates": 23,
+            "extra_visible": 26,
+            "generated": 761,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 36,
+            "max_generated_per_case": 81,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 1,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 19,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 24,
+            "visible": 761
+          },
+          "newly_visible_positive_reference_ids": [
+            "AT05-E01",
+            "AT10-E01",
+            "AV03-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [
+              "AT11-E02"
+            ],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        }
+      },
+      "combined_summary": {
+        "approved_negative_absent": 0,
+        "approved_negative_generated_only": 0,
+        "approved_negative_visible": 630,
+        "budget_truncated_cases": 0,
+        "extra_generated": 172,
+        "extra_unreviewed_coordinates": 168,
+        "extra_visible": 172,
+        "generated": 6742,
+        "held_absent": 0,
+        "held_generated_only": 0,
+        "held_visible": 66,
+        "max_generated_per_case": 81,
+        "newly_budget_truncated_cases": 0,
+        "positive_reference_absent": 1,
+        "positive_reference_generated_only": 0,
+        "positive_reference_visible": 325,
+        "quarantined_absent": 0,
+        "quarantined_generated_only": 0,
+        "quarantined_visible": 1,
+        "utterances": 300,
+        "visible": 6742
+      }
+    },
+    {
+      "condition_id": "111",
+      "switches": {
+        "polite_yo": true,
+        "connect_de": true,
+        "terminal_question": true
+      },
+      "by_dataset": {
+        "TR": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 473,
+            "budget_truncated_cases": 0,
+            "extra_generated": 128,
+            "extra_unreviewed_coordinates": 128,
+            "extra_visible": 128,
+            "generated": 4846,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 1,
+            "max_generated_per_case": 62,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 279,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 1,
+            "utterances": 244,
+            "visible": 4846
+          },
+          "newly_visible_positive_reference_ids": [],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ND": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 98,
+            "budget_truncated_cases": 0,
+            "extra_generated": 84,
+            "extra_unreviewed_coordinates": 83,
+            "extra_visible": 84,
+            "generated": 1201,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 29,
+            "max_generated_per_case": 53,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 27,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 32,
+            "visible": 1201
+          },
+          "newly_visible_positive_reference_ids": [
+            "ND17-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        },
+        "ACQ": {
+          "summary": {
+            "approved_negative_absent": 0,
+            "approved_negative_generated_only": 0,
+            "approved_negative_visible": 59,
+            "budget_truncated_cases": 0,
+            "extra_generated": 97,
+            "extra_unreviewed_coordinates": 93,
+            "extra_visible": 97,
+            "generated": 832,
+            "held_absent": 0,
+            "held_generated_only": 0,
+            "held_visible": 36,
+            "max_generated_per_case": 81,
+            "newly_budget_truncated_cases": 0,
+            "positive_reference_absent": 0,
+            "positive_reference_generated_only": 0,
+            "positive_reference_visible": 20,
+            "quarantined_absent": 0,
+            "quarantined_generated_only": 0,
+            "quarantined_visible": 0,
+            "utterances": 24,
+            "visible": 832
+          },
+          "newly_visible_positive_reference_ids": [
+            "AT05-E01",
+            "AT10-E01",
+            "AT11-E02",
+            "AV03-E01"
+          ],
+          "absent_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          },
+          "generated_only_reviewed_ids": {
+            "positive_reference": [],
+            "approved_negative": [],
+            "held": [],
+            "quarantined": []
+          }
+        }
+      },
+      "combined_summary": {
+        "approved_negative_absent": 0,
+        "approved_negative_generated_only": 0,
+        "approved_negative_visible": 630,
+        "budget_truncated_cases": 0,
+        "extra_generated": 309,
+        "extra_unreviewed_coordinates": 304,
+        "extra_visible": 309,
+        "generated": 6879,
+        "held_absent": 0,
+        "held_generated_only": 0,
+        "held_visible": 66,
+        "max_generated_per_case": 81,
+        "newly_budget_truncated_cases": 0,
+        "positive_reference_absent": 0,
+        "positive_reference_generated_only": 0,
+        "positive_reference_visible": 326,
+        "quarantined_absent": 0,
+        "quarantined_generated_only": 0,
+        "quarantined_visible": 1,
+        "utterances": 300,
+        "visible": 6879
+      }
+    }
+  ],
+  "service_changed": false,
+  "model_executed": false,
+  "training_executed": false,
+  "sealed_data_used": false,
+  "semantic_accuracy_measured": false
+}
