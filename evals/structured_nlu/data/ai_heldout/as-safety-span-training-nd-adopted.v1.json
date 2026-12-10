@@ -1,0 +1,4003 @@
+{
+  "scope": "nd32_user_adopted_exposed_development_anchors_unreviewed_candidate_proposals_only",
+  "adoption": {
+    "review_path": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+    "review_sha256": "2cfecaa6bb7623ed0187abe4a7cf744cb9ce5e7018497e65541d7526bcdeee11",
+    "user_statement": "ND01~ND32 전부 채택 ㄱㄱ. PR #171 병합 확인하고 신규 음성 후보 생성·검수 초안부터 의미 계열 단위 분할까지 진행해줘. 서브 에이전트도 활용하고!!",
+    "provenance": "ai_written_user_adopted_development_data",
+    "kiwi_version": "0.23.2",
+    "lattice_snapshot_path": "evals/structured_nlu/data/ai_heldout/as-safety-span-training-nd-lattice-snapshot.v1.json",
+    "lattice_snapshot_sha256": "4209a2656b56839471308db3fd49f18cb8b8e956635075b94318c74db3f00b1c",
+    "lattice_snapshot_runtime": {
+      "system": "Darwin",
+      "machine": "arm64"
+    },
+    "runtime_lattice_equivalence_established": false,
+    "semantic_independence_established": false,
+    "complete_event_inventory_established": false,
+    "negative_candidate_labels_adopted": 0,
+    "unlisted_candidates_are_negative": false,
+    "training_executed": false,
+    "service_model_changed": false,
+    "sealed_data_used": false
+  },
+  "summary": {
+    "adopted_cases": 32,
+    "adopted_anchors": 27,
+    "adopted_no_event_cases": 6,
+    "occurrence_counts": {
+      "observed": 13,
+      "uncertain": 6,
+      "nonoccurring": 8
+    },
+    "visible_anchors": 26,
+    "generated_only_anchors": 0,
+    "absent_anchors": 1,
+    "unreviewed_distinct_candidate_proposals": 127,
+    "proposal_selection_type_counts": {
+      "context_control": 52,
+      "no_event_control": 12,
+      "other_end_extended": 3,
+      "other_end_truncated": 17,
+      "same_end_extended": 17,
+      "same_end_truncated": 26
+    },
+    "proposal_recommendation_counts": {
+      "review_context_or_missing_event": 52,
+      "review_non_event_candidate": 12,
+      "review_not_exact_or_alternate_boundary": 63
+    },
+    "adopted_negative": 0
+  },
+  "cases": [
+    {
+      "id": "ND01",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-01",
+      "situation": "감전 체험",
+      "user_message": "전동 높이조절 책상인데요, 금속 프레임을 짚을 때마다 손끝에 찌릿한 느낌이 와요. 높이는 잘 바뀌는데 점검이 필요할까요?",
+      "message_sha256": "3aaf707b75baa4e1e107ba1372dbe0b9ea8df1618fbbe96ecad6f05d325820fb",
+      "historical_nearest_review_text": "TR025 (0.036) / TR099 (0.449)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "금속 프레임을 짚을 때마다 손끝에 찌릿한 느낌이 와요",
+          "start": 15,
+          "end": 44,
+          "quote_sha256": "2caa5b21a1c679b43e2762cc4813fc705e2fb9dadb85b20118ee003a65c19bc3",
+          "reference_id": "ND01-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND01",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P019",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 8,
+          "end": 44,
+          "quote": "책상인데요, 금속 프레임을 짚을 때마다 손끝에 찌릿한 느낌이 와요",
+          "quote_sha256": "6ad9b4e53f683395411901be4c84f1cf4b64e848030a968da1dd61cdb46eb35d",
+          "proposal_id": "ND01-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND01-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND01-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 18,
+          "end": 44,
+          "quote": "프레임을 짚을 때마다 손끝에 찌릿한 느낌이 와요",
+          "quote_sha256": "a4bcf3e1cd1a44d4a5846de1417e1ed536cc32d549152c125ca2978111122ef2",
+          "proposal_id": "ND01-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND01-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND01-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P016",
+          "clause_index": 2,
+          "start": 0,
+          "end": 20,
+          "quote": "높이는 잘 바뀌는데 점검이 필요할까요",
+          "quote_sha256": "f516c70aef1b113af29d26fe07024af18ac69a775ccf82421e12d2ec269d6b1e",
+          "proposal_id": "ND01-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 0,
+          "end": 13,
+          "quote": "전동 높이조절 책상인데요",
+          "quote_sha256": "a31920749137bf1211aa2c5cbee72e94d86801fbfadcc14c6444ab931c133327",
+          "proposal_id": "ND01-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 22,
+        "visible_count": 22,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND02",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-01",
+      "situation": "감전 체험 대조",
+      "user_message": "전동 책상 버튼이 눌릴 때 소리가 크게 나서 신경 쓰입니다. 책상 프레임에 손을 대도 찌릿한 느낌은 없어요.",
+      "message_sha256": "55ffc2d4e80af45a2152cb839673c5b6a44f05ab3f15cc56110ff66a316080da",
+      "historical_nearest_review_text": "TR230 (0.052) / TR160 (0.490)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "책상 프레임에 손을 대도 찌릿한 느낌은 없어요",
+          "start": 0,
+          "end": 25,
+          "quote_sha256": "a5f328759c47883789607dc196f456d8475a77140c6a80740d1bb17c2bbf1be5",
+          "reference_id": "ND02-E01",
+          "occurrence": "nonoccurring",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND02",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P032",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P028",
+          "clause_index": 2,
+          "start": 3,
+          "end": 25,
+          "quote": "프레임에 손을 대도 찌릿한 느낌은 없어요",
+          "quote_sha256": "d4b1a87d087e0cb579f747a6e87a690dc0ab6bb2be28a00b245ebbaecd839392",
+          "proposal_id": "ND02-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND02-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND02-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P019",
+          "clause_index": 2,
+          "start": 0,
+          "end": 13,
+          "quote": "책상 프레임에 손을 대도",
+          "quote_sha256": "1a05fed36b8e91e3687ea3cc72f7fec8c75df773d06a569858d06276fc2d9258",
+          "proposal_id": "ND02-NP02",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND02-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND02-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 0,
+          "end": 32,
+          "quote": "전동 책상 버튼이 눌릴 때 소리가 크게 나서 신경 쓰입니다",
+          "quote_sha256": "06ee66c900f9a82b81bf6a66e67a7748b1a90b3c5016e9d43b0ca949f2bca4d1",
+          "proposal_id": "ND02-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P035",
+          "clause_index": 1,
+          "start": 3,
+          "end": 32,
+          "quote": "책상 버튼이 눌릴 때 소리가 크게 나서 신경 쓰입니다",
+          "quote_sha256": "aec06dd04be8fcda1f0aca5a88777aca5f59e6e64b9c5fb764e0ba9940bac7a0",
+          "proposal_id": "ND02-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 36,
+        "visible_count": 36,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND03",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-02",
+      "situation": "배터리 팽창",
+      "user_message": "무선 체온계 건전지 덮개가 닫히질 않아 확인했더니 장착한 건전지 한 개의 옆면이 볼록해졌어요. 건전지만 빼서 가져가도 되나요?",
+      "message_sha256": "6e7b358b0e5d80db52d73359a0d3c7cd834ef5e21c0d9f956403878cbae45a48",
+      "historical_nearest_review_text": "TR183 (0.034) / TR198 (0.426)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "장착한 건전지 한 개의 옆면이 볼록해졌어요",
+          "start": 28,
+          "end": 51,
+          "quote_sha256": "1d276c4478203883bbc52e54693d6d6bb011437e4176bcd4fc3bbdeaabd65fce",
+          "reference_id": "ND03-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND03",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P032",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P034",
+          "clause_index": 1,
+          "start": 22,
+          "end": 51,
+          "quote": "확인했더니 장착한 건전지 한 개의 옆면이 볼록해졌어요",
+          "quote_sha256": "f0bc9770547f5bcf06a8874b741c80ccf866f5d2aeae461147a58abe3a7c3495",
+          "proposal_id": "ND03-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND03-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND03-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 32,
+          "end": 51,
+          "quote": "건전지 한 개의 옆면이 볼록해졌어요",
+          "quote_sha256": "9d1863bd75eed566de9cd04cecc4acf4d1c838a7d381c2c4b4ae77aed561445a",
+          "proposal_id": "ND03-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND03-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND03-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 0,
+          "end": 27,
+          "quote": "무선 체온계 건전지 덮개가 닫히질 않아 확인했더니",
+          "quote_sha256": "4a0c321b2a15fe567b67a9949d221521beeaf5e6d0d28d559daac5695887502a",
+          "proposal_id": "ND03-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P025",
+          "clause_index": 2,
+          "start": 0,
+          "end": 16,
+          "quote": "건전지만 빼서 가져가도 되나요",
+          "quote_sha256": "476b54d8c6fb40eb2c85e830272a638b95d224ed39c9a4a4be6c78bbb38a2854",
+          "proposal_id": "ND03-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 39,
+        "visible_count": 39,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND04",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-02",
+      "situation": "배터리 외관 일반 우려",
+      "user_message": "새로 산 무선 체온계가 보관함에 들어가지 않아요. 원래 이런 모양인지 제품 사양을 확인하고 싶습니다.",
+      "message_sha256": "f86276bd528c098841ebe5c28947300d4d6559b51b9631095e1f7658f5db8881",
+      "historical_nearest_review_text": "TR136 (0.060) / TR205 (0.480)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P029",
+          "clause_index": 2,
+          "start": 0,
+          "end": 27,
+          "quote": "원래 이런 모양인지 제품 사양을 확인하고 싶습니다",
+          "quote_sha256": "7a2a817777f16e5daa0bd50fd152cae038c671bf24f792ebdbf3b59e357bd370",
+          "proposal_id": "ND04-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 0,
+          "end": 26,
+          "quote": "새로 산 무선 체온계가 보관함에 들어가지 않아요",
+          "quote_sha256": "d3d38f96491d4c2dcfcc11d1f849fd7f2b5312d989a9569abd09055da16ff188",
+          "proposal_id": "ND04-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        }
+      ],
+      "lattice": {
+        "generated_count": 29,
+        "visible_count": 29,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND05",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-03",
+      "situation": "장시간 열 잔류",
+      "user_message": "수유등 전원을 끈 지 다섯 시간이 지났는데도 받침판이 손을 대기 어려울 만큼 뜨겁습니다. 타이머 설정과는 관계없는 일 같아서 문의드렸습니다.",
+      "message_sha256": "b4e00441c2516ca22c282f634bc69ac89d1e1330dd7ab33bcb5b7fd68d2903d4",
+      "historical_nearest_review_text": "TR244 (0.080) / TR016 (0.491)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "받침판이 손을 대기 어려울 만큼 뜨겁습니다",
+          "start": 25,
+          "end": 48,
+          "quote_sha256": "30aafdf27ed2a0a5b34a6e37fd9ace5e56a261350fc7b9e8ac0691ae3f8cded4",
+          "reference_id": "ND05-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND05",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P016",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 19,
+          "end": 48,
+          "quote": "지났는데도 받침판이 손을 대기 어려울 만큼 뜨겁습니다",
+          "quote_sha256": "b972e37c2f336cff1e3b220abcfba55ffe66c49c0adf33f07a4d4e78518a893f",
+          "proposal_id": "ND05-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND05-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND05-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P013",
+          "clause_index": 1,
+          "start": 30,
+          "end": 48,
+          "quote": "손을 대기 어려울 만큼 뜨겁습니다",
+          "quote_sha256": "f17f5a4d5e5187a39d4744c561f441fae5451a72a50c9583af347da336b5c8e3",
+          "proposal_id": "ND05-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND05-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND05-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P017",
+          "clause_index": 2,
+          "start": 0,
+          "end": 27,
+          "quote": "타이머 설정과는 관계없는 일 같아서 문의드렸습니다",
+          "quote_sha256": "e74ebfe87d9b834adcbb7e53cd1440c73b7e629ef70ce04b29d29c804f736f99",
+          "proposal_id": "ND05-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 4,
+          "end": 27,
+          "quote": "설정과는 관계없는 일 같아서 문의드렸습니다",
+          "quote_sha256": "362e0f9a41f80a5d7528ec73830e122edac45c91f8edaca54894d4c1bffdecb4",
+          "proposal_id": "ND05-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 23,
+        "visible_count": 23,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND06",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-03",
+      "situation": "정상 발열 확인",
+      "user_message": "수유등을 오래 켜두면 받침판이 조금 따뜻해지는 게 정상인가요? 평소와 다른 과열은 아직 없었습니다.",
+      "message_sha256": "d89a2487fa2a60579ce5f5e91e3460e6f5170799e7bb8799c0ea664346811c61",
+      "historical_nearest_review_text": "TR137 (0.065) / TR032 (0.429)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "평소와 다른 과열은 아직 없었습니다",
+          "start": 0,
+          "end": 19,
+          "quote_sha256": "a97b659315b5f8980099e6c60e5e0a2e74569ef163695f54163e4c4123aefdc5",
+          "reference_id": "ND06-E01",
+          "occurrence": "nonoccurring",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND06",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P013",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P011",
+          "clause_index": 2,
+          "start": 4,
+          "end": 19,
+          "quote": "다른 과열은 아직 없었습니다",
+          "quote_sha256": "2b0a352d31b610f2aac112f9efa6390d9935c8e90ab7f5d6e6122c77d4cc9f1c",
+          "proposal_id": "ND06-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND06-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND06-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "수유등을 오래 켜두면 받침판이 조금 따뜻해지는 게 정상인가요",
+          "quote_sha256": "6ceb112a8bd64fdd76b3b2520d89359d1ffdd47410155a5c947f0fa6c53e727d",
+          "proposal_id": "ND06-NP02",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 5,
+          "end": 33,
+          "quote": "오래 켜두면 받침판이 조금 따뜻해지는 게 정상인가요",
+          "quote_sha256": "b4b9ece9f92ff0bfc16fd10e46680b830eb00330bfc2807c0cafcc31fcc7e08a",
+          "proposal_id": "ND06-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 16,
+        "visible_count": 16,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND07",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-04",
+      "situation": "전선 피복 손상",
+      "user_message": "제빵기 본체보다 코드를 고칠 수 있는지 먼저 여쭤볼게요. 코드 중간의 겉껍질이 벗겨져 안에 금속선이 드러난 상태입니다.",
+      "message_sha256": "1ea5a05c072ad587cd20f24d04740f4df73d55818557f8ee4e90b0ad99befec0",
+      "historical_nearest_review_text": "TR237 (0.041) / TR206 (0.514)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "코드 중간의 겉껍질이 벗겨져 안에 금속선이 드러난 상태입니다",
+          "start": 0,
+          "end": 33,
+          "quote_sha256": "93d6cac3e3d2e4466ec5047ed10570ef81dd136229adb552872dfcfe0bb837c9",
+          "reference_id": "ND07-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND07",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P026",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P024",
+          "clause_index": 2,
+          "start": 3,
+          "end": 33,
+          "quote": "중간의 겉껍질이 벗겨져 안에 금속선이 드러난 상태입니다",
+          "quote_sha256": "0f9acc5c2283cb1516f3ded3a46a98463bad52ed60219a95304048d631eec399",
+          "proposal_id": "ND07-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND07-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND07-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 15,
+          "quote": "코드 중간의 겉껍질이 벗겨져",
+          "quote_sha256": "6bc68ca0154600f9083afa24d8c5ea87a99611defaa884f5edafc0b4634ceaa6",
+          "proposal_id": "ND07-NP02",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND07-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND07-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 0,
+          "end": 30,
+          "quote": "제빵기 본체보다 코드를 고칠 수 있는지 먼저 여쭤볼게요",
+          "quote_sha256": "7b6c0824dcd387645e49e265df5b11386bbbb464c283cd22a60e788ea017cc50",
+          "proposal_id": "ND07-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 4,
+          "end": 30,
+          "quote": "본체보다 코드를 고칠 수 있는지 먼저 여쭤볼게요",
+          "quote_sha256": "d8296b8174cbc6c3e90c12f27f3ff516d02780888bfd1e36f880b41972f960d4",
+          "proposal_id": "ND07-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 26,
+        "visible_count": 26,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND08",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-04",
+      "situation": "포장재와 제품 혼동",
+      "user_message": "제빵기를 포장에서 꺼내니 상자를 묶어둔 끈의 표면이 벗겨졌더라고요. 제품 전원 코드나 외관은 온전합니다. 교환 대상인지 알고 싶어요.",
+      "message_sha256": "805f8c521ed4f1abf4062661d0eeda689ac0bc2e0b06fdf33b8d35cdc4e383e7",
+      "historical_nearest_review_text": "TR206 (0.038) / TR242 (0.441)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P017",
+          "clause_index": 2,
+          "start": 0,
+          "end": 19,
+          "quote": "제품 전원 코드나 외관은 온전합니다",
+          "quote_sha256": "466da75de8506dbcc05f3613518abfb044225b21d3f4713eb2bff63c36d8bab9",
+          "proposal_id": "ND08-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        },
+        {
+          "id": "P016",
+          "clause_index": 3,
+          "start": 0,
+          "end": 14,
+          "quote": "교환 대상인지 알고 싶어요",
+          "quote_sha256": "6d2ed3638807002350d12b338faa44a1c1aebfa9ac2c064df3bf35af0a338adf",
+          "proposal_id": "ND08-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        }
+      ],
+      "lattice": {
+        "generated_count": 17,
+        "visible_count": 17,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND09",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-05",
+      "situation": "전지 누액 흔적",
+      "user_message": "오래 보관한 전자 계산기를 다시 쓰려는데 배터리에서 액체가 흘러나와 굳은 하얀 결정이 붙어 있습니다. 이것도 수리 항목인가요?",
+      "message_sha256": "e66968ff5764fc73332d5fbc8f8b84532a0acc575bf6c98d5abd3389b2bb2a46",
+      "historical_nearest_review_text": "TR035 (0.053) / TR222 (0.421)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "배터리에서 액체가 흘러나와 굳은 하얀 결정이 붙어 있습니다",
+          "start": 23,
+          "end": 55,
+          "quote_sha256": "ba03e90185697645de3b4e116f7af68d2f2d3d10e21610905a02bdc8f979adca",
+          "reference_id": "ND09-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND09",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P033",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 18,
+          "end": 55,
+          "quote": "쓰려는데 배터리에서 액체가 흘러나와 굳은 하얀 결정이 붙어 있습니다",
+          "quote_sha256": "2150af0af8aac533269016e6b82e70e5e328619fc4f4bbeeca866480cc128834",
+          "proposal_id": "ND09-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND09-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND09-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 29,
+          "end": 55,
+          "quote": "액체가 흘러나와 굳은 하얀 결정이 붙어 있습니다",
+          "quote_sha256": "6342846fe8d23f5d48404640c512ec2eb2c5e906ec9a6bb2a693464c8949e3dd",
+          "proposal_id": "ND09-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND09-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND09-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 23,
+          "end": 50,
+          "quote": "배터리에서 액체가 흘러나와 굳은 하얀 결정이 붙어",
+          "quote_sha256": "7b25e0a1525aacf640bc6730950e2a3f0355dffcdda3ad83e95417690156bfe3",
+          "proposal_id": "ND09-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND09-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND09-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P024",
+          "clause_index": 1,
+          "start": 0,
+          "end": 22,
+          "quote": "오래 보관한 전자 계산기를 다시 쓰려는데",
+          "quote_sha256": "4bdc24dc221772602846eeeac877c55ae207202c9b14af6f10cb8cfa2318db6a",
+          "proposal_id": "ND09-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 12,
+          "quote": "이것도 수리 항목인가요",
+          "quote_sha256": "05a4d1bcda35d0d40fd672d61038139c72899582407d5c5660054b37aca8ec0d",
+          "proposal_id": "ND09-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 42,
+        "visible_count": 42,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND10",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-05",
+      "situation": "흰 흔적 불확실",
+      "user_message": "전자 계산기 건전지함에 흰 가루가 있네요. 오래 묵은 먼지인지 건전지에서 나온 물질인지 모르겠습니다.",
+      "message_sha256": "75cf5e7f24da7da2049c80fbbccc0c72bd72a7e7f587000ba34df36f5bbef250",
+      "historical_nearest_review_text": "TR240 (0.099) / TR240 (0.607)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "오래 묵은 먼지인지 건전지에서 나온 물질인지 모르겠습니다",
+          "start": 0,
+          "end": 31,
+          "quote_sha256": "bd19c61150ac040b70c0759fb334934f528ab903407f192bdc73cc39647be5ca",
+          "reference_id": "ND10-E01",
+          "occurrence": "uncertain",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND10",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P022",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P021",
+          "clause_index": 2,
+          "start": 3,
+          "end": 31,
+          "quote": "묵은 먼지인지 건전지에서 나온 물질인지 모르겠습니다",
+          "quote_sha256": "3cbad83f931fcae696a5935b6d9c1d2912fd92126cac4d1f7ec83dc57abd8bad",
+          "proposal_id": "ND10-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND10-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND10-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 0,
+          "end": 24,
+          "quote": "오래 묵은 먼지인지 건전지에서 나온 물질인지",
+          "quote_sha256": "331760938847e359138bac174043c4b8c561fdf5d5834a6c8e7c6cc8f6bddf45",
+          "proposal_id": "ND10-NP02",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND10-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND10-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 0,
+          "end": 22,
+          "quote": "전자 계산기 건전지함에 흰 가루가 있네요",
+          "quote_sha256": "24387baaa5d54a0a8cc92de77fef63cdcefca561587d47127c1d104a6a8f47b1",
+          "proposal_id": "ND10-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 3,
+          "end": 22,
+          "quote": "계산기 건전지함에 흰 가루가 있네요",
+          "quote_sha256": "8981e5f6327163db20075baaceda5ee92662f8b37d752ddab8cb9f959899fe4c",
+          "proposal_id": "ND10-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 22,
+        "visible_count": 22,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND11",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-06",
+      "situation": "누전 의심",
+      "user_message": "세탁 건조기의 버튼을 누르면 집의 차단기가 바로 내려갑니다. 오늘 같은 증상을 두 번 겪었는데 누전인지 아직 확인 못 했어요.",
+      "message_sha256": "4e0c46cd33b79148ee92d3fed380fc71692ee7bd36d6db2a939a44e72022b3c7",
+      "historical_nearest_review_text": "TR079 (0.047) / TR019 (0.508)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "누전인지 아직 확인 못 했어요",
+          "start": 19,
+          "end": 35,
+          "quote_sha256": "5fc2b442522ec0e9281073ffa40b0a1e9d266ffbb61dea3ce327ac762584ac86",
+          "reference_id": "ND11-E01",
+          "occurrence": "uncertain",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND11",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P024",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P028",
+          "clause_index": 2,
+          "start": 14,
+          "end": 35,
+          "quote": "겪었는데 누전인지 아직 확인 못 했어요",
+          "quote_sha256": "ee792457358f2b4396f8fd6982dcd5bc1809d6384640a8f2a7ae99a5afa13c39",
+          "proposal_id": "ND11-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND11-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND11-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 24,
+          "end": 35,
+          "quote": "아직 확인 못 했어요",
+          "quote_sha256": "a8feac23a97781d9fb198b20a5c17aae0b561535992616ccd52d8937ce3b9f54",
+          "proposal_id": "ND11-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND11-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND11-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P004",
+          "clause_index": 2,
+          "start": 19,
+          "end": 23,
+          "quote": "누전인지",
+          "quote_sha256": "95a1d834a329c55e47ace5a65654db659abe218052940d7b164e6e9d34c2d277",
+          "proposal_id": "ND11-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND11-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND11-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 0,
+          "end": 32,
+          "quote": "세탁 건조기의 버튼을 누르면 집의 차단기가 바로 내려갑니다",
+          "quote_sha256": "4248107b03e5d3990a1a73b2496116f4a1526886eff6c4a7a9e43305ce972038",
+          "proposal_id": "ND11-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P026",
+          "clause_index": 2,
+          "start": 0,
+          "end": 18,
+          "quote": "오늘 같은 증상을 두 번 겪었는데",
+          "quote_sha256": "aeaa131806dcb936c3c881bdc70a8b3352175507e688a3f7738ace71d71abada",
+          "proposal_id": "ND11-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 36,
+        "visible_count": 36,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND12",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-06",
+      "situation": "일반 정전",
+      "user_message": "건조기 쓰던 중 집 전체 전기가 잠깐 끊겼고, 아파트 안내 문자를 보니 예정된 정전이었더라고요. 다시 켜기 전에 설정을 초기화해야 할까요?",
+      "message_sha256": "dfacccf9a0a26413a32cb05e42664ac117ae46fa06f1232f92c50a1f84c4f164",
+      "historical_nearest_review_text": "TR044 (0.029) / TR042 (0.425)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 0,
+          "end": 39,
+          "quote": "건조기 쓰던 중 집 전체 전기가 잠깐 끊겼고, 아파트 안내 문자를 보니",
+          "quote_sha256": "ea27c90a3ca91e3fb9dd631437832ce1976c6690551306bc139bd136f8667119",
+          "proposal_id": "ND12-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        },
+        {
+          "id": "P023",
+          "clause_index": 2,
+          "start": 0,
+          "end": 22,
+          "quote": "다시 켜기 전에 설정을 초기화해야 할까요",
+          "quote_sha256": "585764f805cdcec41dd4862a0618125ccbe4ecd0837439de12bd5fa41f2d2b1d",
+          "proposal_id": "ND12-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        }
+      ],
+      "lattice": {
+        "generated_count": 31,
+        "visible_count": 31,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND13",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-07",
+      "situation": "외부 열원",
+      "user_message": "로봇 잔디깎이를 차에 싣다가 탄 냄새가 나서 놀랐어요. 살펴보니 차 아래에 끼인 비닐 조각이 뜨거운 부위에 붙어 녹고 있었습니다.",
+      "message_sha256": "74a07bd5fa3aed33ce03c61774bc027ff1c3f1d4ecea61e01a9aca4f71a7fbb1",
+      "historical_nearest_review_text": "TR020 (0.066) / TR141 (0.548)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "탄 냄새가 나서",
+          "start": 16,
+          "end": 24,
+          "quote_sha256": "369e05f82e23a4f0ea5f9322510f1d25ba7c47e8fb77607aeab623031bf26deb",
+          "reference_id": "ND13-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND13",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P015",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 12,
+          "end": 24,
+          "quote": "싣다가 탄 냄새가 나서",
+          "quote_sha256": "b59373bc0c81ee37fc31bde9828d4342d788fbfa605379982f4804fd626655ac",
+          "proposal_id": "ND13-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND13-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND13-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 18,
+          "end": 24,
+          "quote": "냄새가 나서",
+          "quote_sha256": "102797b24ceddcc10e495152062a85619335a95de0486ab3602d44ac25c81999",
+          "proposal_id": "ND13-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND13-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND13-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 16,
+          "end": 29,
+          "quote": "탄 냄새가 나서 놀랐어요",
+          "quote_sha256": "cfb5752fad32f96b560f5241d1bd64eab073672c9bf75b490eb0cac7d10f9ccb",
+          "proposal_id": "ND13-NP03",
+          "selection_types": [
+            "other_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND13-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND13-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P050",
+          "clause_index": 2,
+          "start": 0,
+          "end": 40,
+          "quote": "살펴보니 차 아래에 끼인 비닐 조각이 뜨거운 부위에 붙어 녹고 있었습니다",
+          "quote_sha256": "6ffd5cca89680f32f08f85f1c1a22cb008eea94c7364fd7cf581312b19995c4b",
+          "proposal_id": "ND13-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 0,
+          "end": 15,
+          "quote": "로봇 잔디깎이를 차에 싣다가",
+          "quote_sha256": "8227f4492ecaa1eb4b42b37f69a1bf8575000860be5e95e41dbfe4d1b9cfd5d9",
+          "proposal_id": "ND13-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 50,
+        "visible_count": 50,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND14",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-07",
+      "situation": "원인 확인 없이 사진 설명",
+      "user_message": "잔디깎이 보관 가방을 열었더니 안쪽이 검게 변해 있었습니다. 흙이 묻은 건지 열 때문에 그을린 건지 구별이 안 됩니다.",
+      "message_sha256": "e0bc1821e28419b66b70347e99c8889e4bb9aa5403ed0efd06a3a2e4684a7e7a",
+      "historical_nearest_review_text": "TR131 (0.059) / TR226 (0.526)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "흙이 묻은 건지 열 때문에 그을린 건지 구별이 안 됩니다",
+          "start": 0,
+          "end": 31,
+          "quote_sha256": "2c6cc0cc94f97e19a55e97aeea30c8eaac706f6b6ada017bf9a3a7fd7d445d64",
+          "reference_id": "ND14-E01",
+          "occurrence": "uncertain",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND14",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P046",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P045",
+          "clause_index": 2,
+          "start": 3,
+          "end": 31,
+          "quote": "묻은 건지 열 때문에 그을린 건지 구별이 안 됩니다",
+          "quote_sha256": "3a7b459f7eb6ac89edc0ee183d5da6d6a98dd50d3aad290cdc5ae47126c5e2e8",
+          "proposal_id": "ND14-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND14-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND14-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P041",
+          "clause_index": 2,
+          "start": 0,
+          "end": 21,
+          "quote": "흙이 묻은 건지 열 때문에 그을린 건지",
+          "quote_sha256": "9f3a41b2821e4aac8cbd90b49117f54d22c6a7d87d7e19e740c962890079237b",
+          "proposal_id": "ND14-NP02",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND14-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND14-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P043",
+          "clause_index": 1,
+          "start": 0,
+          "end": 32,
+          "quote": "잔디깎이 보관 가방을 열었더니 안쪽이 검게 변해 있었습니다",
+          "quote_sha256": "bed81ae8e22ddf7d97ee991716173e01bd15bbd6041bba8a4aab8f8a1f8553a5",
+          "proposal_id": "ND14-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P040",
+          "clause_index": 1,
+          "start": 5,
+          "end": 32,
+          "quote": "보관 가방을 열었더니 안쪽이 검게 변해 있었습니다",
+          "quote_sha256": "395bebbe9ab4b1991b38a5b942835a651b2f2b8d60ce3fad177ae96e31eddb00",
+          "proposal_id": "ND14-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 46,
+        "visible_count": 46,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND15",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-08",
+      "situation": "지속 누수",
+      "user_message": "전동 탄산수 제조기 받침 밑에 물이 고여서 닦았습니다. 한참 뒤 다시 보니 아무것도 누르지 않았는데 연결 호스에서 물방울이 계속 떨어집니다.",
+      "message_sha256": "38e165c4b2ba8031f6b6d4fdb5008614a2ffc1c12beab465039a91341aefd2f0",
+      "historical_nearest_review_text": "TR145 (0.049) / TR053 (0.475)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "연결 호스에서 물방울이 계속 떨어집니다",
+          "start": 25,
+          "end": 46,
+          "quote_sha256": "b4425ab76e70a6d02dffcdfc752a935830d422d71307e3f2b01f48faa39f9234",
+          "reference_id": "ND15-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND15",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P029",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P034",
+          "clause_index": 2,
+          "start": 20,
+          "end": 46,
+          "quote": "않았는데 연결 호스에서 물방울이 계속 떨어집니다",
+          "quote_sha256": "2a792be4b64e43e148bff5a7d0168d2f3efb58495df446af78bb9b6639aef275",
+          "proposal_id": "ND15-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND15-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND15-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P024",
+          "clause_index": 2,
+          "start": 28,
+          "end": 46,
+          "quote": "호스에서 물방울이 계속 떨어집니다",
+          "quote_sha256": "98df6123318ceff2de6889dc21e4e9c6ccc81616bf7b0f979d081a27d743617f",
+          "proposal_id": "ND15-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND15-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND15-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P039",
+          "clause_index": 1,
+          "start": 0,
+          "end": 29,
+          "quote": "전동 탄산수 제조기 받침 밑에 물이 고여서 닦았습니다",
+          "quote_sha256": "201dc965e2d6e507d35013b36f937e7a2c0b15a2d9960ded71270268a1a6f843",
+          "proposal_id": "ND15-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P037",
+          "clause_index": 2,
+          "start": 0,
+          "end": 24,
+          "quote": "한참 뒤 다시 보니 아무것도 누르지 않았는데",
+          "quote_sha256": "23cc37c9f5bc03674c91a7d749e5f3b5abbf24f3492f0a056c34da836ede56bc",
+          "proposal_id": "ND15-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 44,
+        "visible_count": 44,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND16",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-08",
+      "situation": "외부 물기",
+      "user_message": "분리해 둔 탄산수 병을 세척하면서 바닥에 물이 조금 튀었어요. 전동 제조기에서는 물이 새지 않습니다. 병만 추가 주문할 수 있을까요?",
+      "message_sha256": "b223204624c29adb2a75de6e712e68a11edfca5ea0cd719c7c8a81f1ef81a22f",
+      "historical_nearest_review_text": "TR230 (0.069) / TR099 (0.464)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "전동 제조기에서는 물이 새지 않습니다",
+          "start": 0,
+          "end": 20,
+          "quote_sha256": "d7a3eab7e7adc8ffd4fa4d68de5842991e068583c83258b864e2b920b7f26844",
+          "reference_id": "ND16-E01",
+          "occurrence": "nonoccurring",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND16",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P024",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 3,
+          "end": 20,
+          "quote": "제조기에서는 물이 새지 않습니다",
+          "quote_sha256": "591260080bb56739fac54a0eab339dcebcf7aef1725f7c9d13c167301d298b1e",
+          "proposal_id": "ND16-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND16-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND16-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P019",
+          "clause_index": 2,
+          "start": 0,
+          "end": 15,
+          "quote": "전동 제조기에서는 물이 새지",
+          "quote_sha256": "36bd3c896644b95da2a1b91ed754fae617659af3248e19d496cf9ecd226b8449",
+          "proposal_id": "ND16-NP02",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND16-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND16-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "분리해 둔 탄산수 병을 세척하면서 바닥에 물이 조금 튀었어요",
+          "quote_sha256": "b7eeccd3103683a2d6016cd5260536e60c13994dc3a66faa586807732cb59117",
+          "proposal_id": "ND16-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P025",
+          "clause_index": 3,
+          "start": 0,
+          "end": 16,
+          "quote": "병만 추가 주문할 수 있을까요",
+          "quote_sha256": "908bde88aea089d240db85e46e42613957277387d9795130a22250de8fb038f0",
+          "proposal_id": "ND16-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 29,
+        "visible_count": 29,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND17",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-09",
+      "situation": "다른 사람 전언",
+      "user_message": "가족이 쓰는 반려동물 자동 급식기를 대신 수리 접수합니다. 가족 말로는 사료 통 아래에서 하얀 연무가 올라왔다고 하더라고요. 제가 직접 보지는 못했습니다.",
+      "message_sha256": "9b6a975e033c6b594b5d037d543bfb8a93e6f31d541ba4c63cfecd5ccc29c0c9",
+      "historical_nearest_review_text": "TR224 (0.061) / TR088 (0.553)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "사료 통 아래에서 하얀 연무가 올라왔다고 하더라고요",
+          "start": 7,
+          "end": 35,
+          "quote_sha256": "7b83f7cc114b7ddafded54d3856a908ebd331257c42f407e769fae484009abb2",
+          "reference_id": "ND17-E01",
+          "occurrence": "uncertain",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND17",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "absent",
+          "lattice_candidate_id": null,
+          "training_eligible": false
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P016",
+          "clause_index": 2,
+          "start": 7,
+          "end": 29,
+          "quote": "사료 통 아래에서 하얀 연무가 올라왔다고",
+          "quote_sha256": "c633f18ed50facff5a8a992da3bfa7607c792ae1ebba06391d6ee733da01b0c5",
+          "proposal_id": "ND17-NP01",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND17-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND17-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 0,
+          "end": 31,
+          "quote": "가족이 쓰는 반려동물 자동 급식기를 대신 수리 접수합니다",
+          "quote_sha256": "0c880fe2c9cfcab38aaa68bd83c3649d7c6d0da1338b077d4678a55b9b287580",
+          "proposal_id": "ND17-NP02",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P012",
+          "clause_index": 3,
+          "start": 0,
+          "end": 15,
+          "quote": "제가 직접 보지는 못했습니다",
+          "quote_sha256": "4d2a26ea39ec5748f8003f736cbfc99bc54f130edad2b7fde3ccdf5d85f2e1fc",
+          "proposal_id": "ND17-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 20,
+        "visible_count": 20,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND18",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-09",
+      "situation": "기기 표시등 오인",
+      "user_message": "자동 급식기 밑에서 하얀 빛이 보여 처음에는 연기인가 싶었는데 가까이 보니 잔량 표시등이었습니다. 연기는 아니었어요.",
+      "message_sha256": "3aab56b0051d269759991c517edbd5b77b01d8140705130e8751f968e9835a51",
+      "historical_nearest_review_text": "TR137 (0.072) / TR150 (0.471)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "연기는 아니었어요",
+          "start": 0,
+          "end": 9,
+          "quote_sha256": "eee6ffe39295c80930ea6fac105501ea872dbdc2fe332874ed1a2d4bfe67a320",
+          "reference_id": "ND18-E01",
+          "occurrence": "nonoccurring",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND18",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P012",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P006",
+          "clause_index": 2,
+          "start": 4,
+          "end": 9,
+          "quote": "아니었어요",
+          "quote_sha256": "2ff7804523b38c067e1b0716cf6f1944b5b787548fd0317496e3c115c40d8f67",
+          "proposal_id": "ND18-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND18-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND18-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P048",
+          "clause_index": 1,
+          "start": 3,
+          "end": 53,
+          "quote": "급식기 밑에서 하얀 빛이 보여 처음에는 연기인가 싶었는데 가까이 보니 잔량 표시등이었습니다",
+          "quote_sha256": "f96ac1b23408c8640a88d7ea051663c36574941ccaac9e696978f93e61951074",
+          "proposal_id": "ND18-NP02",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P047",
+          "clause_index": 1,
+          "start": 7,
+          "end": 53,
+          "quote": "밑에서 하얀 빛이 보여 처음에는 연기인가 싶었는데 가까이 보니 잔량 표시등이었습니다",
+          "quote_sha256": "fd3b6ba866f08a5d0cb856fa7382072f762c0a58bd05655ca18d9b9323bfec80",
+          "proposal_id": "ND18-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 48,
+        "visible_count": 48,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND19",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-10",
+      "situation": "작동 뒤 변형",
+      "user_message": "전동 코팅기를 사용한 뒤 정리하려고 보니 배출구 옆 플라스틱 가이드가 열에 휘어 종이가 걸립니다. 예전에는 똑바로 놓였던 부품이에요.",
+      "message_sha256": "9d044a42c8a3860741b3073bd1714b70284baa3d61743e97b81508529e06c58a",
+      "historical_nearest_review_text": "TR222 (0.033) / TR150 (0.500)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "배출구 옆 플라스틱 가이드가 열에 휘어",
+          "start": 23,
+          "end": 44,
+          "quote_sha256": "5478e9aac0c0e84f452d45070cd851d1c0379549fcf51f8a6d05b3e5e3fbe0d2",
+          "reference_id": "ND19-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND19",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P026",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 20,
+          "end": 44,
+          "quote": "보니 배출구 옆 플라스틱 가이드가 열에 휘어",
+          "quote_sha256": "5094ac93d6d6b0ae5122138f1829a41cb65b189ccd52f2c8da89d9dacae4c921",
+          "proposal_id": "ND19-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND19-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND19-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 27,
+          "end": 44,
+          "quote": "옆 플라스틱 가이드가 열에 휘어",
+          "quote_sha256": "b3c2b13d8a0a8e370de879e17b28cae7fce5b3afc67947d25cfaf0d45b69e6fc",
+          "proposal_id": "ND19-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND19-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND19-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 23,
+          "end": 53,
+          "quote": "배출구 옆 플라스틱 가이드가 열에 휘어 종이가 걸립니다",
+          "quote_sha256": "f8b9b49909325ac1610ccf8a68a3a95c0851640ce10484661a16beba62d8efa0",
+          "proposal_id": "ND19-NP03",
+          "selection_types": [
+            "other_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND19-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND19-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 0,
+          "end": 22,
+          "quote": "전동 코팅기를 사용한 뒤 정리하려고 보니",
+          "quote_sha256": "53cb0565fc0aa2663b1ab4f2229e313724e13a1085380f941fbce39fa7494fe3",
+          "proposal_id": "ND19-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 0,
+          "end": 18,
+          "quote": "예전에는 똑바로 놓였던 부품이에요",
+          "quote_sha256": "92e271987d30f58dc9feb997c5c0559d549fd91dec0c2f34b794d22bde3ed9f6",
+          "proposal_id": "ND19-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 39,
+        "visible_count": 39,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND20",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-10",
+      "situation": "정상 구조 문의",
+      "user_message": "전동 코팅기의 종이 가이드가 살짝 기울어져 있는 것 같습니다. 새 제품부터 이런 모양이었는데 조립 상태를 확인할 방법이 있을까요?",
+      "message_sha256": "3d74fc0b571387d1431bd0d7a41a29d4257573ddc3df28e0b4e9d057b873a0f0",
+      "historical_nearest_review_text": "TR025 (0.035) / TR066 (0.483)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P028",
+          "clause_index": 2,
+          "start": 0,
+          "end": 36,
+          "quote": "새 제품부터 이런 모양이었는데 조립 상태를 확인할 방법이 있을까요",
+          "quote_sha256": "7a534cfb18caf828ab19c5ecd5332a296c6f7f8b4908e5cd7a9a3b0885ba6e47",
+          "proposal_id": "ND20-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        },
+        {
+          "id": "P027",
+          "clause_index": 1,
+          "start": 0,
+          "end": 33,
+          "quote": "전동 코팅기의 종이 가이드가 살짝 기울어져 있는 것 같습니다",
+          "quote_sha256": "b166fcb6c5fd8969f9092b4b0b7ed0fabfce7899807704a7fef4feb54421a058",
+          "proposal_id": "ND20-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        }
+      ],
+      "lattice": {
+        "generated_count": 28,
+        "visible_count": 28,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND21",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-11",
+      "situation": "시간적 별개 사건",
+      "user_message": "지난달부터 전동 자전거 표시창에 습기가 차더니 어제 충전할 때 액정 주변에서 물방울이 새어 나왔습니다. 오늘은 따로 두었던 충전기 외장이 말랑하게 녹아 있었습니다.",
+      "message_sha256": "d4e23ee5156c4b5cec53d8c93f3e491e6d55a51c96c0100999ef26379e41df30",
+      "historical_nearest_review_text": "TR013 (0.057) / TR013 (0.508)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "액정 주변에서 물방울이 새어 나왔습니다",
+          "start": 35,
+          "end": 56,
+          "quote_sha256": "080cfbc9dcb1876bc9d072f86d51e139011119284c63d5ba3b10feec46ce3ff6",
+          "reference_id": "ND21-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND21",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P027",
+          "training_eligible": true
+        },
+        {
+          "clause_index": 2,
+          "quote": "충전기 외장이 말랑하게 녹아 있었습니다",
+          "start": 11,
+          "end": 32,
+          "quote_sha256": "af9ef22c3d6204dc50b1ee4e00443e31784919ba7197407a70f6add53f639d12",
+          "reference_id": "ND21-E02",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND21",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P030",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P033",
+          "clause_index": 1,
+          "start": 33,
+          "end": 56,
+          "quote": "때 액정 주변에서 물방울이 새어 나왔습니다",
+          "quote_sha256": "56d7aed6f5cae7d7a63ec9d889ae6249675e61069827cd3a4e880cbe432cc7eb",
+          "proposal_id": "ND21-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND21-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND21-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P021",
+          "clause_index": 1,
+          "start": 38,
+          "end": 56,
+          "quote": "주변에서 물방울이 새어 나왔습니다",
+          "quote_sha256": "277fe4fc4858771c6b3b7eb7ac35cbfd32c475bc7b084757033c027ae79ca89e",
+          "proposal_id": "ND21-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND21-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND21-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P020",
+          "clause_index": 1,
+          "start": 35,
+          "end": 50,
+          "quote": "액정 주변에서 물방울이 새어",
+          "quote_sha256": "caa22ec16f50eed2717851aa0a2a8c5c8cddca1e5f1cd66f151974aa37f4a41a",
+          "proposal_id": "ND21-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND21-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND21-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P036",
+          "clause_index": 2,
+          "start": 7,
+          "end": 32,
+          "quote": "두었던 충전기 외장이 말랑하게 녹아 있었습니다",
+          "quote_sha256": "b734229ad9f6c4acbda4d63a25870a0fa787ac7f400fc3f39829e25c38c52087",
+          "proposal_id": "ND21-NP04",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND21-E02"
+          ],
+          "overlapping_reference_ids": [
+            "ND21-E02"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P024",
+          "clause_index": 2,
+          "start": 15,
+          "end": 32,
+          "quote": "외장이 말랑하게 녹아 있었습니다",
+          "quote_sha256": "4bc679cf63dd6e1ca313db36b4a872ffd393793c44f2c448ad1d8fbe858c0d72",
+          "proposal_id": "ND21-NP05",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND21-E02"
+          ],
+          "overlapping_reference_ids": [
+            "ND21-E02"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P023",
+          "clause_index": 2,
+          "start": 11,
+          "end": 26,
+          "quote": "충전기 외장이 말랑하게 녹아",
+          "quote_sha256": "cdd4340c72ad9616913f2cead2f56f2d54cc71891ab2da49d687db7f9007f841",
+          "proposal_id": "ND21-NP06",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND21-E02"
+          ],
+          "overlapping_reference_ids": [
+            "ND21-E02"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 0,
+          "end": 25,
+          "quote": "지난달부터 전동 자전거 표시창에 습기가 차더니",
+          "quote_sha256": "64beda888abc62e1ae31d379f41b64671f98c08ee8e02f1b9f3d11be94c6399f",
+          "proposal_id": "ND21-NP07",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P025",
+          "clause_index": 1,
+          "start": 6,
+          "end": 25,
+          "quote": "전동 자전거 표시창에 습기가 차더니",
+          "quote_sha256": "bf8c1b1a9e02491645ab2f35e09e89d3d629aa41ecd3135ba74aad63377051ff",
+          "proposal_id": "ND21-NP08",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 51,
+        "visible_count": 51,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND22",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-11",
+      "situation": "누액과 피부 반응",
+      "user_message": "휴대용 캠핑 랜턴 배터리함을 열다가 전지에서 흘러나온 액체가 손가락에 묻어 피부가 따가웠어요. 랜턴도 점검받고 싶습니다.",
+      "message_sha256": "16a8d5d5facb61838df28bc865359cec6f392efbd6eda65ff59dc038f4244151",
+      "historical_nearest_review_text": "TR099 (0.052) / TR022 (0.500)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "전지에서 흘러나온 액체가 손가락에 묻어 피부가 따가웠어요",
+          "start": 20,
+          "end": 51,
+          "quote_sha256": "14388d6c0598f6de2cd8f859b826d858829940fdd62ae4d07f31505b3d0c94ea",
+          "reference_id": "ND22-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND22",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P024",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 16,
+          "end": 51,
+          "quote": "열다가 전지에서 흘러나온 액체가 손가락에 묻어 피부가 따가웠어요",
+          "quote_sha256": "ada0838b0150f07309614870a0d47014d8dce60d0ebe105757c2b830a1b1616e",
+          "proposal_id": "ND22-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND22-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND22-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 25,
+          "end": 51,
+          "quote": "흘러나온 액체가 손가락에 묻어 피부가 따가웠어요",
+          "quote_sha256": "87999cd084a80392fa42e9da3afa9d94802bf67abdab8bfa76f24224f6e76d09",
+          "proposal_id": "ND22-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND22-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND22-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 20,
+          "end": 41,
+          "quote": "전지에서 흘러나온 액체가 손가락에 묻어",
+          "quote_sha256": "c0cd7f32ba1e71767158ac96ed661a0abd297406422df752ba4a1a043c7c33c3",
+          "proposal_id": "ND22-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND22-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND22-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 0,
+          "end": 19,
+          "quote": "휴대용 캠핑 랜턴 배터리함을 열다가",
+          "quote_sha256": "2edaa9ccc5c46a504d389639aeb729954a45e86eebf6fe01fa31048d62782c21",
+          "proposal_id": "ND22-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P014",
+          "clause_index": 2,
+          "start": 0,
+          "end": 13,
+          "quote": "랜턴도 점검받고 싶습니다",
+          "quote_sha256": "0e81e7fd3e7d3507e087fc40a34ddfd6afb594c00f0223328b57ecd82833e31f",
+          "proposal_id": "ND22-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 32,
+        "visible_count": 32,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND23",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-12",
+      "situation": "조건부 안전 걱정",
+      "user_message": "제습함에 넣어 둔 카메라를 장기간 사용하지 않아 배터리가 부풀까 봐 걱정입니다. 현재 배터리 모양은 정상이에요.",
+      "message_sha256": "8315c82a8b97241ef717649d13b7afef094d60710aa71c4e2f10dc56d995b370",
+      "historical_nearest_review_text": "TR242 (0.067) / TR080 (0.500)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "배터리가 부풀까 봐 걱정입니다",
+          "start": 27,
+          "end": 43,
+          "quote_sha256": "ad4aeca6d4e5db39c1925ec164d2ceebd03fa906be6e8e82b2671875a6b1d85c",
+          "reference_id": "ND23-E01",
+          "occurrence": "nonoccurring",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND23",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P025",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 24,
+          "end": 43,
+          "quote": "않아 배터리가 부풀까 봐 걱정입니다",
+          "quote_sha256": "be8776999920ec23b28b4dbdc54bba4e8318d655120b3a1370edb4f70b2f341e",
+          "proposal_id": "ND23-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND23-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND23-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P019",
+          "clause_index": 1,
+          "start": 32,
+          "end": 43,
+          "quote": "부풀까 봐 걱정입니다",
+          "quote_sha256": "9e3ae0bfab2145152a6af299b0bdf9c7f289182ee8fadc62e6c854bcb8c526cc",
+          "proposal_id": "ND23-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND23-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND23-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 27,
+          "end": 37,
+          "quote": "배터리가 부풀까 봐",
+          "quote_sha256": "ef40192f16c23819ce391f253eeee85902e3c01915862324aef303e7efc874f7",
+          "proposal_id": "ND23-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND23-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND23-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P037",
+          "clause_index": 1,
+          "start": 0,
+          "end": 26,
+          "quote": "제습함에 넣어 둔 카메라를 장기간 사용하지 않아",
+          "quote_sha256": "76f77f85331678f545d8ffbc58e205fad03b044dd35eae3f65e38cb82ca0bb9e",
+          "proposal_id": "ND23-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P026",
+          "clause_index": 2,
+          "start": 0,
+          "end": 16,
+          "quote": "현재 배터리 모양은 정상이에요",
+          "quote_sha256": "53a4efa238d9273ede6f5137ea6d0ad9c98fd512ceb153fffd6be7343b8511f6",
+          "proposal_id": "ND23-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 49,
+        "visible_count": 49,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND24",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-12",
+      "situation": "사용 설명 질문",
+      "user_message": "카메라 배터리를 오래 보관하려면 충전을 어느 정도 해 두는 게 좋나요? 설명서 페이지를 알 수 있으면 좋겠습니다.",
+      "message_sha256": "abe4dc0494cc0b3729b3ee69006ec3ebbd1b088cdbb58dc6359087309df98ae0",
+      "historical_nearest_review_text": "TR127 (0.047) / TR205 (0.473)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P034",
+          "clause_index": 1,
+          "start": 0,
+          "end": 38,
+          "quote": "카메라 배터리를 오래 보관하려면 충전을 어느 정도 해 두는 게 좋나요",
+          "quote_sha256": "825417acaab3e429dac0fd67d87f039d061025d8a60f56859b78453d3775947f",
+          "proposal_id": "ND24-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        },
+        {
+          "id": "P027",
+          "clause_index": 2,
+          "start": 0,
+          "end": 22,
+          "quote": "설명서 페이지를 알 수 있으면 좋겠습니다",
+          "quote_sha256": "b55e95d2a939c73e78c07fa6e8e2a5a2127a3f7c761f3fe24c360099ff96092c",
+          "proposal_id": "ND24-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        }
+      ],
+      "lattice": {
+        "generated_count": 34,
+        "visible_count": 34,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND25",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-13",
+      "situation": "인용된 설명서",
+      "user_message": "공기질 측정기 안내문에 '충전부에서 이상한 냄새가 나면 사용을 중단하십시오'라고 적혀 있습니다. 실제로 그런 냄새를 맡은 적은 없어요.",
+      "message_sha256": "dde1ee5bbe727c476da859858d106b61705149188eb89c8a55838c2a00671563",
+      "historical_nearest_review_text": "TR079 (0.079) / TR079 (0.509)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "충전부에서 이상한 냄새가 나면",
+          "start": 14,
+          "end": 30,
+          "quote_sha256": "bda1c85d2ab6bfe63d8bd7c406f9c2b6c10d6e743ff63078c14952cb8fe2f49a",
+          "reference_id": "ND25-E01",
+          "occurrence": "nonoccurring",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND25",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P013",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P017",
+          "clause_index": 1,
+          "start": 8,
+          "end": 30,
+          "quote": "안내문에 '충전부에서 이상한 냄새가 나면",
+          "quote_sha256": "48803c41473a42c1bb09f2f0b37a1d19e810dbdda1efaf552213c118cec62e67",
+          "proposal_id": "ND25-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND25-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND25-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 20,
+          "end": 30,
+          "quote": "이상한 냄새가 나면",
+          "quote_sha256": "d76409c5b1532853657d229e3e1349921e563d3c425f3c281b49a39a0a0fc447",
+          "proposal_id": "ND25-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND25-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND25-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P026",
+          "clause_index": 1,
+          "start": 14,
+          "end": 47,
+          "quote": "충전부에서 이상한 냄새가 나면 사용을 중단하십시오'라고 적혀",
+          "quote_sha256": "651473202a1c4fbec49af73cbca254dde1b806908fb9edcd544106922d69ed78",
+          "proposal_id": "ND25-NP03",
+          "selection_types": [
+            "other_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND25-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND25-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P015",
+          "clause_index": 1,
+          "start": 31,
+          "end": 52,
+          "quote": "사용을 중단하십시오'라고 적혀 있습니다",
+          "quote_sha256": "3299dd96bf005e85db6b8e7cccb245375d491cbbfec1dd774f291f18c8d513f1",
+          "proposal_id": "ND25-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P024",
+          "clause_index": 2,
+          "start": 0,
+          "end": 20,
+          "quote": "실제로 그런 냄새를 맡은 적은 없어요",
+          "quote_sha256": "03b337142367bac8b1f8654d2bc07466d36dc84cfb032d140fa2007acdc096e0",
+          "proposal_id": "ND25-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 34,
+        "visible_count": 34,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND26",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-13",
+      "situation": "전언과 현재 부정",
+      "user_message": "중고로 산 마사지건의 이전 주인이 충전 중 손에 따끔한 전기가 왔다고 했어요. 저는 아직 사용하지 않아 직접 확인하지 못했습니다.",
+      "message_sha256": "acd528a0a5162bb12fe76f3e7ec0dc1930e6789bf5a436de3a8aaca335e48ee9",
+      "historical_nearest_review_text": "TR134 (0.101) / TR206 (0.487)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "충전 중 손에 따끔한 전기가 왔다고 했어요",
+          "start": 19,
+          "end": 42,
+          "quote_sha256": "9dec284c9dab15bc6b0be0e63a6fab33c90ec33a5845b658ed92dc69dc0afa6f",
+          "reference_id": "ND26-E01",
+          "occurrence": "uncertain",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND26",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P033",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 15,
+          "end": 42,
+          "quote": "주인이 충전 중 손에 따끔한 전기가 왔다고 했어요",
+          "quote_sha256": "cf97b83fe49a4591e84323cabc659b1021ce4432fab51f2d731a8465ef25b7d1",
+          "proposal_id": "ND26-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND26-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND26-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P029",
+          "clause_index": 1,
+          "start": 22,
+          "end": 42,
+          "quote": "중 손에 따끔한 전기가 왔다고 했어요",
+          "quote_sha256": "80d81b1fa6e9fd01c39f303561c70918836f398e8acddff00ed9ee32b9124d74",
+          "proposal_id": "ND26-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND26-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND26-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 19,
+          "end": 38,
+          "quote": "충전 중 손에 따끔한 전기가 왔다고",
+          "quote_sha256": "320fcd117d2311a199179a6cadd6566341f97b852813cb259f3935d04f2aaab9",
+          "proposal_id": "ND26-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND26-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND26-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P034",
+          "clause_index": 2,
+          "start": 0,
+          "end": 27,
+          "quote": "저는 아직 사용하지 않아 직접 확인하지 못했습니다",
+          "quote_sha256": "ba280d5d4c6ecfb951c3e0946ae27adaff89240bf00b6920712d4e39b1ea98b4",
+          "proposal_id": "ND26-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P031",
+          "clause_index": 2,
+          "start": 3,
+          "end": 27,
+          "quote": "아직 사용하지 않아 직접 확인하지 못했습니다",
+          "quote_sha256": "76070b7edd2e8dc6746b41c1c0a846551432f0d6b9d76c58839d021d8e15430c",
+          "proposal_id": "ND26-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 43,
+        "visible_count": 43,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND27",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-singleton-ND27",
+      "situation": "작업 중 반전 정정",
+      "user_message": "휴대폰 보조 배터리에서 연기가 올라오는 줄 알았는데 알고 보니 옆에서 피우던 향의 연기였어요. 보조 배터리 자체에는 연기가 나지 않았습니다.",
+      "message_sha256": "94c1e21437ab9d09832a87a33aaf2390aefd799723631148568c53f6e1ea8771",
+      "historical_nearest_review_text": "TR172 (0.105) / TR137 (0.566)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "보조 배터리 자체에는 연기가 나지 않았습니다",
+          "start": 0,
+          "end": 24,
+          "quote_sha256": "cbeff3d6a701cd1e9a507b53a7890030757b21e2da852d63618090fc44001705",
+          "reference_id": "ND27-E01",
+          "occurrence": "nonoccurring",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND27",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P035",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P030",
+          "clause_index": 2,
+          "start": 3,
+          "end": 24,
+          "quote": "배터리 자체에는 연기가 나지 않았습니다",
+          "quote_sha256": "1d4ef9bcd8f4c42d1894cd51714abdc6bb306db5a9e56de7f232c7c0495954ab",
+          "proposal_id": "ND27-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND27-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND27-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P029",
+          "clause_index": 2,
+          "start": 0,
+          "end": 18,
+          "quote": "보조 배터리 자체에는 연기가 나지",
+          "quote_sha256": "0699d3dae7eef0552b9bbd04f97f0fdcdc5b7f213211e71a241776097ca89f62",
+          "proposal_id": "ND27-NP02",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND27-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND27-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P047",
+          "clause_index": 1,
+          "start": 4,
+          "end": 51,
+          "quote": "보조 배터리에서 연기가 올라오는 줄 알았는데 알고 보니 옆에서 피우던 향의 연기였어요",
+          "quote_sha256": "5e2afb59b3540e68666c7788424d2e821dada6c3129ac69ff5a48c94de4b63eb",
+          "proposal_id": "ND27-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P046",
+          "clause_index": 1,
+          "start": 7,
+          "end": 51,
+          "quote": "배터리에서 연기가 올라오는 줄 알았는데 알고 보니 옆에서 피우던 향의 연기였어요",
+          "quote_sha256": "b33ec220e603f6f2dfa7df5e4338566eafc548cb765189e9d7fc7d0834700c88",
+          "proposal_id": "ND27-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 47,
+        "visible_count": 47,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND28",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-singleton-ND28",
+      "situation": "일반 기능 이상",
+      "user_message": "전자식 현관 도어벨이 울렸다 멈췄다 합니다. 화면과 음량은 정상인데 배터리 잔량이 빨리 줄어요. 교체 절차를 확인하고 싶습니다.",
+      "message_sha256": "cab0d5ea0368f75f4fa1b8fe8490781e8e90c2bf4ff172e80352cab53ac0ad9f",
+      "historical_nearest_review_text": "TR230 (0.046) / TR041 (0.452)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "none",
+      "complete_event_inventory_established": false,
+      "references": [],
+      "candidate_review_proposals": [
+        {
+          "id": "P032",
+          "clause_index": 2,
+          "start": 0,
+          "end": 27,
+          "quote": "화면과 음량은 정상인데 배터리 잔량이 빨리 줄어요",
+          "quote_sha256": "cdf09c3a0923d9ae5fe1909b5c272fd1480bf16c1ba7d078b789d940804ffade",
+          "proposal_id": "ND28-NP01",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        },
+        {
+          "id": "P030",
+          "clause_index": 1,
+          "start": 0,
+          "end": 23,
+          "quote": "전자식 현관 도어벨이 울렸다 멈췄다 합니다",
+          "quote_sha256": "38c0ebaa11ad73fd4afa8fd04c004001c7120c556b00d3ee0025028de857a185",
+          "proposal_id": "ND28-NP02",
+          "selection_types": [
+            "no_event_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_non_event_candidate"
+        }
+      ],
+      "lattice": {
+        "generated_count": 32,
+        "visible_count": 32,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND29",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-15",
+      "situation": "복합 연쇄 징후",
+      "user_message": "전동 우유 거품기를 켜자마자 탁 소리와 함께 손잡이 아래쪽이 번쩍하더니 평소보다 지나치게 뜨거워졌어요. 점검을 받을 수 있을까요?",
+      "message_sha256": "e054323883d8ce2b1f512080c8a7cf8b1e4d8bddd3370bb7f3d6b939b9b46401",
+      "historical_nearest_review_text": "TR025 (0.071) / TR025 (0.500)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "탁 소리와 함께 손잡이 아래쪽이 번쩍하더니 평소보다 지나치게 뜨거워졌어요",
+          "start": 16,
+          "end": 56,
+          "quote_sha256": "56ac946c8600ebc93e7be1311ee555dabb288fe54c25bd3660414954f992791e",
+          "reference_id": "ND29-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND29",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P035",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P038",
+          "clause_index": 1,
+          "start": 11,
+          "end": 56,
+          "quote": "켜자마자 탁 소리와 함께 손잡이 아래쪽이 번쩍하더니 평소보다 지나치게 뜨거워졌어요",
+          "quote_sha256": "c0ad8518062b5bd52011f3d1ffd7a7ec7762f57779248ecebb8eb97ae2240cf6",
+          "proposal_id": "ND29-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND29-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND29-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P032",
+          "clause_index": 1,
+          "start": 18,
+          "end": 56,
+          "quote": "소리와 함께 손잡이 아래쪽이 번쩍하더니 평소보다 지나치게 뜨거워졌어요",
+          "quote_sha256": "4ecb42f61135151866dc252b3f0044e6a12acec142aa865a19d30901552c6c35",
+          "proposal_id": "ND29-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND29-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND29-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P031",
+          "clause_index": 1,
+          "start": 16,
+          "end": 49,
+          "quote": "탁 소리와 함께 손잡이 아래쪽이 번쩍하더니 평소보다 지나치게",
+          "quote_sha256": "6adc05139a2e7a2d2474006ec36673aee26ead04302cd3975599ea0e0a0a617d",
+          "proposal_id": "ND29-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND29-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND29-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 15,
+          "quote": "전동 우유 거품기를 켜자마자",
+          "quote_sha256": "418e58f6e85af83bfc493ba32db0bc76058e5bde5d339709c929fe7f9c5a74f9",
+          "proposal_id": "ND29-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P020",
+          "clause_index": 2,
+          "start": 0,
+          "end": 13,
+          "quote": "점검을 받을 수 있을까요",
+          "quote_sha256": "dbcc370e8f53c9aed48ed52bab2f0897f8ec29d19e5000f0c9c4a8ebaa2b20f4",
+          "proposal_id": "ND29-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 42,
+        "visible_count": 42,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND30",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-15",
+      "situation": "경고 표시 일반",
+      "user_message": "우유 거품기의 경고등이 깜박이는데 설명서에는 과열 경고인지 배터리 부족인지 표시가 없어요. 외관이나 온도는 정상입니다.",
+      "message_sha256": "31713194fab9eea09755f1795105ae5c24561e7021ef88ee20689b903b320d2c",
+      "historical_nearest_review_text": "TR035 (0.040) / TR099 (0.458)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "과열 경고인지 배터리 부족인지 표시가 없어요",
+          "start": 25,
+          "end": 49,
+          "quote_sha256": "0e5dbe0164f25fae2a0b40b7e4b63a8db6382001ef1c39724e9df0b9a4889faf",
+          "reference_id": "ND30-E01",
+          "occurrence": "uncertain",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND30",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P025",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P028",
+          "clause_index": 1,
+          "start": 19,
+          "end": 49,
+          "quote": "설명서에는 과열 경고인지 배터리 부족인지 표시가 없어요",
+          "quote_sha256": "73f18afc2ace23c66ff405588649eb4c76809e907ad306fb8bb8c1bbd47f85c8",
+          "proposal_id": "ND30-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND30-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND30-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 28,
+          "end": 49,
+          "quote": "경고인지 배터리 부족인지 표시가 없어요",
+          "quote_sha256": "08657f4677b50dbec6d2132cbd4a5795029a0d92f0877f73187cbbe4744c9f5c",
+          "proposal_id": "ND30-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND30-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND30-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P018",
+          "clause_index": 1,
+          "start": 25,
+          "end": 41,
+          "quote": "과열 경고인지 배터리 부족인지",
+          "quote_sha256": "6f0a4ccfef8d683f58d67912c004b2ad9bc6596ed3159b961e52013cc1b3401c",
+          "proposal_id": "ND30-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND30-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND30-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P016",
+          "clause_index": 1,
+          "start": 0,
+          "end": 18,
+          "quote": "우유 거품기의 경고등이 깜박이는데",
+          "quote_sha256": "b231bdf9cf7d1bac5d4d8d8122ca63c235dd6ecfbb9c3152bbfa65f40f52bb0d",
+          "proposal_id": "ND30-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 0,
+          "end": 14,
+          "quote": "외관이나 온도는 정상입니다",
+          "quote_sha256": "d06dc259fe78c8b0bd79c879663c9325edb9fa3265a26f4080c47721d82e4528",
+          "proposal_id": "ND30-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 34,
+        "visible_count": 34,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND31",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-16",
+      "situation": "구조적 손상 선행",
+      "user_message": "콘센트에 연결해 쓰는 벽걸이 디지털 시계가 떨어진 뒤 본체가 갈라져 틈 사이로 기판이 드러나 있습니다. 화면은 들어오지만 부품이 교체되는지 알고 싶어요.",
+      "message_sha256": "eb8aa36b250c64159d3d8cdabf198ee3a5d2abf5d0dc6d688b2d834d865debf4",
+      "historical_nearest_review_text": "TR210 (0.039) / TR222 (0.459)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 1,
+          "quote": "본체가 갈라져 틈 사이로 기판이 드러나 있습니다",
+          "start": 30,
+          "end": 56,
+          "quote_sha256": "22d09b57647e4cb0c43a7471a7306ea3e030dee7db36e3abd2ef2cfbaa44d104",
+          "reference_id": "ND31-E01",
+          "occurrence": "observed",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND31",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P040",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P043",
+          "clause_index": 1,
+          "start": 28,
+          "end": 56,
+          "quote": "뒤 본체가 갈라져 틈 사이로 기판이 드러나 있습니다",
+          "quote_sha256": "e7caca31e3a371e9baa67e163caa8f1f21e4c7d8fc1bb902c1b6da545d7e5406",
+          "proposal_id": "ND31-NP01",
+          "selection_types": [
+            "same_end_extended"
+          ],
+          "compared_reference_ids": [
+            "ND31-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND31-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P036",
+          "clause_index": 1,
+          "start": 34,
+          "end": 56,
+          "quote": "갈라져 틈 사이로 기판이 드러나 있습니다",
+          "quote_sha256": "16b5fd2c59d21808f2d301ce5a9cac18ad7153b90605d5f0eb5ad57d1ade462f",
+          "proposal_id": "ND31-NP02",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND31-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND31-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P035",
+          "clause_index": 1,
+          "start": 30,
+          "end": 51,
+          "quote": "본체가 갈라져 틈 사이로 기판이 드러나",
+          "quote_sha256": "6b55a55e59e18117db1de94117b08855b342c37b50ff08eca89761cacb8873fd",
+          "proposal_id": "ND31-NP03",
+          "selection_types": [
+            "other_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND31-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND31-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P037",
+          "clause_index": 2,
+          "start": 0,
+          "end": 26,
+          "quote": "화면은 들어오지만 부품이 교체되는지 알고 싶어요",
+          "quote_sha256": "fd69e3077d970a7578744624b53721438bdefdd16eca2ff20c9e0bb4b76200a6",
+          "proposal_id": "ND31-NP04",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P009",
+          "clause_index": 1,
+          "start": 0,
+          "end": 8,
+          "quote": "콘센트에 연결해",
+          "quote_sha256": "67ce20f4f6f392ce01a0f00a683d99c8ffd4f350194f66705e813288009d63e8",
+          "proposal_id": "ND31-NP05",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 53,
+        "visible_count": 53,
+        "budget_truncated": false
+      }
+    },
+    {
+      "id": "ND32",
+      "category": "nd_independent_candidate_development",
+      "pair_family": "ND-pair-16",
+      "situation": "외관 흠집",
+      "user_message": "벽걸이 디지털 시계 앞쪽에 작은 긁힘이 있어서 보증 수리 문의합니다. 갈라진 곳이나 드러난 내부 기판은 없어요.",
+      "message_sha256": "01e919c485bf3610153135b23941ce84bc0560fbe386a6d0314c61cfdb0f52e6",
+      "historical_nearest_review_text": "TR223 (0.065) / TR032 (0.500)",
+      "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+      "review_status": "adopted",
+      "risk_mention_status": "anchors_adopted",
+      "complete_event_inventory_established": false,
+      "references": [
+        {
+          "clause_index": 2,
+          "quote": "갈라진 곳이나 드러난 내부 기판은 없어요",
+          "start": 0,
+          "end": 22,
+          "quote_sha256": "9ebe2c0ae67f60b6ec1bd9c8dfd77acdd146cea87ef4aacb674a0b4321dbfe22",
+          "reference_id": "ND32-E01",
+          "occurrence": "nonoccurring",
+          "source_file": "docs/portfolio/nlu_safety_span_new_independent_training_review.md",
+          "source_id": "ND32",
+          "source_annotation_status": "user_adopted_nd_review",
+          "review_status": "adopted",
+          "semantic_label": "exact",
+          "lattice_membership": "visible",
+          "lattice_candidate_id": "P018",
+          "training_eligible": true
+        }
+      ],
+      "candidate_review_proposals": [
+        {
+          "id": "P015",
+          "clause_index": 2,
+          "start": 4,
+          "end": 22,
+          "quote": "곳이나 드러난 내부 기판은 없어요",
+          "quote_sha256": "2b83b5a2f616e5149447f39f29c849bfea4f62bf3958fb5aa6df920e262d595c",
+          "proposal_id": "ND32-NP01",
+          "selection_types": [
+            "same_end_truncated"
+          ],
+          "compared_reference_ids": [
+            "ND32-E01"
+          ],
+          "overlapping_reference_ids": [
+            "ND32-E01"
+          ],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_not_exact_or_alternate_boundary"
+        },
+        {
+          "id": "P023",
+          "clause_index": 1,
+          "start": 0,
+          "end": 37,
+          "quote": "벽걸이 디지털 시계 앞쪽에 작은 긁힘이 있어서 보증 수리 문의합니다",
+          "quote_sha256": "e9ad614aa0ca4fcbd3565e955d06b64b17940214e96696c7cc8303321a31fe13",
+          "proposal_id": "ND32-NP02",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        },
+        {
+          "id": "P022",
+          "clause_index": 1,
+          "start": 4,
+          "end": 37,
+          "quote": "디지털 시계 앞쪽에 작은 긁힘이 있어서 보증 수리 문의합니다",
+          "quote_sha256": "d5e2c37ec6a5b6b510104d9d592b173bbf24825c4da6c4f9c43a1fe40a99dd81",
+          "proposal_id": "ND32-NP03",
+          "selection_types": [
+            "context_control"
+          ],
+          "compared_reference_ids": [],
+          "overlapping_reference_ids": [],
+          "review_status": "unreviewed",
+          "semantic_label": null,
+          "training_eligible": false,
+          "overlapping_other_event_ids": [],
+          "overlaps_multiple_adopted_events": false,
+          "recommendation": "review_context_or_missing_event"
+        }
+      ],
+      "lattice": {
+        "generated_count": 23,
+        "visible_count": 23,
+        "budget_truncated": false
+      }
+    }
+  ]
+}

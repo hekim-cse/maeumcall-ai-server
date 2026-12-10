@@ -12,3 +12,9 @@ evals/structured_nlu/data/ai_heldout/*.json text eol=lf
 # Byte-pinned v2 inventory review and development audit.
 docs/portfolio/nlu_safety_span_inventory_missing_review.md text eol=lf
 evals/structured_nlu/results/as-safety-span-training-semantic-audit-development.*.json text eol=lf
+# Byte-pinned new development review and semantic audit.
+docs/portfolio/nlu_safety_span_new_independent_training_review.md text eol=lf
+docs/portfolio/nlu_safety_span_nd_candidate_negative_review.md text eol=lf
+evals/structured_nlu/results/as-safety-span-training-nd-semantic-audit-development.*.json text eol=lf
+
+docs/portfolio/nlu_safety_span_nd_negative_decision_review.md text eol=lf

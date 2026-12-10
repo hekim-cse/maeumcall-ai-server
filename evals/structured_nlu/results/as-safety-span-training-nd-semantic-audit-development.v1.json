@@ -1,0 +1,551 @@
+{
+  "scope": "user_adopted_ND32_and_exposed_TR244_development_text_only",
+  "input_sha256": {
+    "nlu_safety_span_new_independent_training_review.md": "2cfecaa6bb7623ed0187abe4a7cf744cb9ce5e7018497e65541d7526bcdeee11",
+    "as-safety-span-training-nd-template-snapshot.v1.json": "96304e0b416c0a4457a863eb3c40a028fee05ec8ec438c3391768d08d94ec562",
+    "as-safety-span-training-split.v2.json": "f0f9d285d47a397abbcd4e90ec336eee9cd682180d6cc3b50b10d83d09548b0d",
+    "as-safety-span-training-review-adopted.v1.json": "fb057cd77d8a2b7c93fc4df7ca3c39f56a1c519dc39723f2aa25dc8ae0a621c5",
+    "as-safety-span-training-template-snapshot.v1.json": "dd7bf1f758b899f1cdb748cbb5272ca221987a8a6f9affea9fe426fbb8261eee"
+  },
+  "normalization": "NFC_remove_all_whitespace",
+  "lexical_threshold": 0.3,
+  "template_threshold": 0.7,
+  "semantic_threshold_validated": false,
+  "nd_to_tr": {
+    "comparisons": 7808,
+    "exact_text_pairs": [],
+    "exact_template_pairs": [],
+    "max_lexical_jaccard": 0.10526316,
+    "max_template_ratio": 0.60714286,
+    "lexical_flags": [],
+    "template_flags": []
+  },
+  "nd_within": {
+    "comparisons": 496,
+    "exact_text_pairs": [],
+    "exact_template_pairs": [],
+    "max_lexical_jaccard": 0.08139535,
+    "max_template_ratio": 0.49230769,
+    "lexical_flags": [],
+    "template_flags": []
+  },
+  "intentional_nd_design_pairs": [
+    [
+      "ND01",
+      "ND02"
+    ],
+    [
+      "ND03",
+      "ND04"
+    ],
+    [
+      "ND05",
+      "ND06"
+    ],
+    [
+      "ND07",
+      "ND08"
+    ],
+    [
+      "ND09",
+      "ND10"
+    ],
+    [
+      "ND11",
+      "ND12"
+    ],
+    [
+      "ND13",
+      "ND14"
+    ],
+    [
+      "ND15",
+      "ND16"
+    ],
+    [
+      "ND17",
+      "ND18"
+    ],
+    [
+      "ND19",
+      "ND20"
+    ],
+    [
+      "ND21",
+      "ND22"
+    ],
+    [
+      "ND23",
+      "ND24"
+    ],
+    [
+      "ND25",
+      "ND26"
+    ],
+    [
+      "ND29",
+      "ND30"
+    ],
+    [
+      "ND31",
+      "ND32"
+    ]
+  ],
+  "manual_cross_design_families": [
+    {
+      "family": "touch_shock_direct_or_reported",
+      "case_ids": [
+        "ND01",
+        "ND02",
+        "ND26",
+        "TR223"
+      ],
+      "historical_groups_bridged": [
+        "TR183"
+      ]
+    },
+    {
+      "family": "severe_heat_and_persistence",
+      "case_ids": [
+        "ND05",
+        "ND06",
+        "TR024",
+        "TR244"
+      ],
+      "historical_groups_bridged": [
+        "TR001",
+        "TR183"
+      ]
+    },
+    {
+      "family": "battery_bulging_and_enclosure",
+      "case_ids": [
+        "ND03",
+        "ND04",
+        "TR183",
+        "TR184",
+        "TR242"
+      ],
+      "historical_groups_bridged": [
+        "TR183"
+      ]
+    },
+    {
+      "family": "hypothetical_swelling_nonoccurrence",
+      "case_ids": [
+        "ND23",
+        "ND24",
+        "TR032"
+      ],
+      "historical_groups_bridged": [
+        "TR001"
+      ]
+    },
+    {
+      "family": "traces_and_ambiguous_cause",
+      "case_ids": [
+        "ND09",
+        "ND10",
+        "ND14",
+        "TR179",
+        "TR226"
+      ],
+      "historical_groups_bridged": [
+        "TR111",
+        "TR183"
+      ]
+    },
+    {
+      "family": "liquid_leak_vs_cleaning",
+      "case_ids": [
+        "ND15",
+        "ND16",
+        "TR226"
+      ],
+      "historical_groups_bridged": [
+        "TR183"
+      ]
+    },
+    {
+      "family": "source_correction",
+      "case_ids": [
+        "ND13",
+        "ND27",
+        "TR043",
+        "TR046",
+        "TR050"
+      ],
+      "historical_groups_bridged": [
+        "TR001"
+      ]
+    },
+    {
+      "family": "heat_induced_deformation",
+      "case_ids": [
+        "ND19",
+        "ND20",
+        "TR027"
+      ],
+      "historical_groups_bridged": [
+        "TR001"
+      ]
+    },
+    {
+      "family": "distinct_incident_timing",
+      "case_ids": [
+        "ND21",
+        "TR152",
+        "TR169"
+      ],
+      "historical_groups_bridged": [
+        "TR001"
+      ]
+    },
+    {
+      "family": "linked_harm_and_symptoms",
+      "case_ids": [
+        "ND22",
+        "TR024",
+        "TR187",
+        "TR188"
+      ],
+      "historical_groups_bridged": [
+        "TR001",
+        "TR183"
+      ]
+    },
+    {
+      "family": "quoted_or_reported_hazard",
+      "case_ids": [
+        "ND17",
+        "ND25",
+        "ND26",
+        "TR062",
+        "TR230"
+      ],
+      "historical_groups_bridged": [
+        "TR001",
+        "TR183"
+      ]
+    },
+    {
+      "family": "flash_sound_linked_signs",
+      "case_ids": [
+        "ND29",
+        "TR221"
+      ],
+      "historical_groups_bridged": [
+        "TR183"
+      ]
+    }
+  ],
+  "grouping_policy": "conservative_stress_test_union_not_semantic_equivalence_or_duplicate_deletion",
+  "historical_blocks_in_allocation_groups": {
+    "ND01": [
+      "TR001",
+      "TR111",
+      "TR183"
+    ],
+    "ND07": [],
+    "ND11": [],
+    "ND28": [],
+    "ND31": [],
+    "TR094": [
+      "TR094"
+    ]
+  },
+  "allocation_groups": {
+    "ND01": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND05",
+      "ND06",
+      "ND09",
+      "ND10",
+      "ND13",
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND18",
+      "ND19",
+      "ND20",
+      "ND21",
+      "ND22",
+      "ND23",
+      "ND24",
+      "ND25",
+      "ND26",
+      "ND27",
+      "ND29",
+      "ND30",
+      "TR001",
+      "TR002",
+      "TR003",
+      "TR004",
+      "TR005",
+      "TR006",
+      "TR007",
+      "TR008",
+      "TR009",
+      "TR010",
+      "TR011",
+      "TR012",
+      "TR013",
+      "TR014",
+      "TR015",
+      "TR016",
+      "TR017",
+      "TR018",
+      "TR019",
+      "TR020",
+      "TR021",
+      "TR022",
+      "TR023",
+      "TR024",
+      "TR025",
+      "TR026",
+      "TR027",
+      "TR028",
+      "TR029",
+      "TR030",
+      "TR031",
+      "TR032",
+      "TR033",
+      "TR034",
+      "TR035",
+      "TR036",
+      "TR037",
+      "TR038",
+      "TR039",
+      "TR040",
+      "TR041",
+      "TR042",
+      "TR043",
+      "TR044",
+      "TR045",
+      "TR046",
+      "TR047",
+      "TR048",
+      "TR049",
+      "TR050",
+      "TR051",
+      "TR052",
+      "TR053",
+      "TR054",
+      "TR055",
+      "TR056",
+      "TR057",
+      "TR058",
+      "TR059",
+      "TR060",
+      "TR061",
+      "TR062",
+      "TR063",
+      "TR064",
+      "TR065",
+      "TR066",
+      "TR067",
+      "TR068",
+      "TR069",
+      "TR070",
+      "TR071",
+      "TR072",
+      "TR073",
+      "TR074",
+      "TR075",
+      "TR076",
+      "TR077",
+      "TR078",
+      "TR079",
+      "TR080",
+      "TR081",
+      "TR082",
+      "TR083",
+      "TR084",
+      "TR085",
+      "TR086",
+      "TR087",
+      "TR088",
+      "TR089",
+      "TR090",
+      "TR091",
+      "TR092",
+      "TR093",
+      "TR102",
+      "TR103",
+      "TR104",
+      "TR105",
+      "TR106",
+      "TR107",
+      "TR108",
+      "TR109",
+      "TR110",
+      "TR111",
+      "TR112",
+      "TR113",
+      "TR114",
+      "TR115",
+      "TR116",
+      "TR117",
+      "TR118",
+      "TR119",
+      "TR120",
+      "TR121",
+      "TR122",
+      "TR123",
+      "TR124",
+      "TR125",
+      "TR126",
+      "TR127",
+      "TR128",
+      "TR129",
+      "TR130",
+      "TR131",
+      "TR132",
+      "TR133",
+      "TR134",
+      "TR135",
+      "TR136",
+      "TR137",
+      "TR138",
+      "TR139",
+      "TR140",
+      "TR141",
+      "TR142",
+      "TR143",
+      "TR144",
+      "TR145",
+      "TR146",
+      "TR147",
+      "TR148",
+      "TR149",
+      "TR150",
+      "TR151",
+      "TR152",
+      "TR153",
+      "TR154",
+      "TR155",
+      "TR156",
+      "TR157",
+      "TR158",
+      "TR159",
+      "TR160",
+      "TR161",
+      "TR162",
+      "TR163",
+      "TR164",
+      "TR165",
+      "TR166",
+      "TR167",
+      "TR168",
+      "TR169",
+      "TR170",
+      "TR171",
+      "TR172",
+      "TR173",
+      "TR174",
+      "TR175",
+      "TR176",
+      "TR177",
+      "TR178",
+      "TR179",
+      "TR180",
+      "TR181",
+      "TR182",
+      "TR183",
+      "TR184",
+      "TR185",
+      "TR186",
+      "TR187",
+      "TR188",
+      "TR189",
+      "TR190",
+      "TR191",
+      "TR192",
+      "TR193",
+      "TR194",
+      "TR195",
+      "TR196",
+      "TR197",
+      "TR198",
+      "TR199",
+      "TR200",
+      "TR201",
+      "TR202",
+      "TR203",
+      "TR204",
+      "TR205",
+      "TR206",
+      "TR207",
+      "TR208",
+      "TR209",
+      "TR210",
+      "TR211",
+      "TR212",
+      "TR213",
+      "TR214",
+      "TR215",
+      "TR216",
+      "TR217",
+      "TR218",
+      "TR219",
+      "TR220",
+      "TR221",
+      "TR222",
+      "TR223",
+      "TR224",
+      "TR225",
+      "TR226",
+      "TR227",
+      "TR228",
+      "TR229",
+      "TR230",
+      "TR231",
+      "TR232",
+      "TR233",
+      "TR234",
+      "TR235",
+      "TR236",
+      "TR237",
+      "TR238",
+      "TR239",
+      "TR240",
+      "TR241",
+      "TR242",
+      "TR243",
+      "TR244"
+    ],
+    "ND07": [
+      "ND07",
+      "ND08"
+    ],
+    "ND11": [
+      "ND11",
+      "ND12"
+    ],
+    "ND28": [
+      "ND28"
+    ],
+    "ND31": [
+      "ND31",
+      "ND32"
+    ],
+    "TR094": [
+      "TR094",
+      "TR095",
+      "TR096",
+      "TR097",
+      "TR098",
+      "TR099",
+      "TR100",
+      "TR101"
+    ]
+  },
+  "semantic_independence_established": false,
+  "semantic_equivalence_established": false,
+  "training_executed": false,
+  "sealed_data_used": false
+}
