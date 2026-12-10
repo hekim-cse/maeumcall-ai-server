@@ -25,3 +25,7 @@ docs/portfolio/nlu_safety_span_acq_candidate_negative_review.md text eol=lf
 
 # Byte-pinned candidate lattice v2 development artifacts.
 evals/structured_nlu/results/as-safety-event-lattice-v2-development-*.v1.json text eol=lf
+
+# Byte-pinned v2 supplemental candidate review and label audit.
+docs/portfolio/nlu_safety_span_lattice_v2_candidate_review.md text eol=lf
+evals/structured_nlu/results/as-safety-event-lattice-v2-label-audit-development.v1.json text eol=lf
