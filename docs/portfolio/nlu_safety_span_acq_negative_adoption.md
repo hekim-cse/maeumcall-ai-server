@@ -33,9 +33,9 @@ v1의 사전 배정 16/8 발화 및 실제 작성 맥락 2/1, 계보 교차 0, �
 
 ## 재현
 
-- [채택 원장 v2](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-adopted.v2.json) SHA-256: `f988375a7b9ade84f697af828771be2c1e5fd238f2e0624f3a0321a1a1cd319e`
-- [분할 v2](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-split.v2.json) SHA-256: `7f71a013fcd5e31ea6c2ecc5322d42c601b1b513831d2493d6caeeeebd539134`
-- [검수표](nlu_safety_span_acq_candidate_negative_review.md) SHA-256: `1474f0abf57a17bb2b4ef72d5b4f4b005486a2eb01530bed0cf91fc7bdaec006`
+- [채택 원장 v2](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-adopted.v2.json) SHA-256: `3b8727b33c05cbbfcd1c49cfa34ea31360d55864c702ad9c73bdddf8fe1b163b`
+- [분할 v2](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-split.v2.json) SHA-256: `883deb29eaec0815a8f83c3bf8ba17cf53b83ae4ce4706c6241582a186bbae0d`
+- [검수표](nlu_safety_span_acq_candidate_negative_review.md) SHA-256: `538840fe85f8ca59d9f6f9aa892850a585e19d94a5b4958ec7db0c22d2dc4f41`
 
 ```sh
 python -m scripts.as_safety_training_acq_review --check

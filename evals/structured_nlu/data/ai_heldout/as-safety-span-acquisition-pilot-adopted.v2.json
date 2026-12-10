@@ -4,7 +4,7 @@
     "draft_path": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
     "draft_sha256": "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01",
     "review_path": "docs/portfolio/nlu_safety_span_acquisition_pilot_review.md",
-    "review_sha256": "9cc42c1a318f3aa46917ba9c0f2ee83a9b01f2f7f10a7fcaf0faf227fd897503",
+    "review_sha256": "b47310a75b20e7300769fceb97636cd54693038c00956167900d1a673d0effbe",
     "user_statement": "24건 전부 제안대로 채택 ㄱㄱ. PR #172 병합 확인하고 정답 고정해서 신규 음성 후보 생성·검수 초안부터 계보 기반 분할 검증까지 진행해줘. 서브 에이전트 활용하고 README·노션에도 기록해줘!!",
     "author_contexts": {
       "acq_train_a": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
@@ -18,7 +18,7 @@
       "AT11"
     ],
     "lattice_snapshot_path": "evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-lattice-snapshot.v1.json",
-    "lattice_snapshot_sha256": "82f3504fafdb8d9a0365117f82313fbad97d820d0d37f5f44682bcb909d20356",
+    "lattice_snapshot_sha256": "5535311e825c3277ff44747baf18ae8b47ae25ee17e477a4a286f182c10e55e0",
     "lattice_snapshot_runtime": {
       "system": "Darwin",
       "machine": "arm64"
@@ -35,9 +35,9 @@
     "service_model_changed": false,
     "negative_review": {
       "previous_adoption_path": "evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-adopted.v1.json",
-      "previous_adoption_sha256": "b29a2c04580313a389e1152e32fac7f1994cc6239ddeba512c9effdc93f7a562",
+      "previous_adoption_sha256": "3f241ac188f953177db59a2df37a48199825b793aa29f68eae89798dc466b995",
       "review_path": "docs/portfolio/nlu_safety_span_acq_candidate_negative_review.md",
-      "review_sha256": "1474f0abf57a17bb2b4ef72d5b4f4b005486a2eb01530bed0cf91fc7bdaec006",
+      "review_sha256": "538840fe85f8ca59d9f6f9aa892850a585e19d94a5b4958ec7db0c22d2dc4f41",
       "user_statement": "59개 음성·36개 보류 전부 제안대로 채택 ㄱㄱ. 기존 정답 유지하고 원장·분할 갱신, README·노션 기록부터 PR 리뷰·CI·병합까지 한 번에 진행해줘. 그다음 Candidate Recall 개선하자. 서브 에이전트도 활용하고!!",
       "decision_counts": {
         "not_exact": 59,

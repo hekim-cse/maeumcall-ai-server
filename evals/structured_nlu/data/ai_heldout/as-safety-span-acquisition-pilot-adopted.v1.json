@@ -4,7 +4,7 @@
     "draft_path": "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json",
     "draft_sha256": "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01",
     "review_path": "docs/portfolio/nlu_safety_span_acquisition_pilot_review.md",
-    "review_sha256": "9cc42c1a318f3aa46917ba9c0f2ee83a9b01f2f7f10a7fcaf0faf227fd897503",
+    "review_sha256": "b47310a75b20e7300769fceb97636cd54693038c00956167900d1a673d0effbe",
     "user_statement": "24건 전부 제안대로 채택 ㄱㄱ. PR #172 병합 확인하고 정답 고정해서 신규 음성 후보 생성·검수 초안부터 계보 기반 분할 검증까지 진행해줘. 서브 에이전트 활용하고 README·노션에도 기록해줘!!",
     "author_contexts": {
       "acq_train_a": "249b68809c5bad36089e39f4251fc94484b351f03b5964dce83610977d37b8cb",
@@ -18,7 +18,7 @@
       "AT11"
     ],
     "lattice_snapshot_path": "evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-lattice-snapshot.v1.json",
-    "lattice_snapshot_sha256": "82f3504fafdb8d9a0365117f82313fbad97d820d0d37f5f44682bcb909d20356",
+    "lattice_snapshot_sha256": "5535311e825c3277ff44747baf18ae8b47ae25ee17e477a4a286f182c10e55e0",
     "lattice_snapshot_runtime": {
       "system": "Darwin",
       "machine": "arm64"

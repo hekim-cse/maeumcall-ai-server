@@ -24,7 +24,7 @@ from scripts.as_safety_training_artifact_io import publish_bytes
 DRAFT = ROOT / "evals/structured_nlu/drafts/as-safety-span-acquisition-pilot.v1.json"
 DRAFT_SHA256 = "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01"
 REVIEW = ROOT / "docs/portfolio/nlu_safety_span_acquisition_pilot_review.md"
-REVIEW_SHA256 = "9cc42c1a318f3aa46917ba9c0f2ee83a9b01f2f7f10a7fcaf0faf227fd897503"
+REVIEW_SHA256 = "b47310a75b20e7300769fceb97636cd54693038c00956167900d1a673d0effbe"
 PILOT_SOURCES = DRAFT.parent / "acquisition_pilot_sources"
 SOURCE_CONTEXTS = {
     "acq_train_a": (
@@ -42,7 +42,7 @@ SOURCE_CONTEXTS = {
 }
 CENTRAL_LABEL_ADJUSTMENTS = {"AT06", "AT11"}
 SNAPSHOT = DATA / "as-safety-span-acquisition-pilot-lattice-snapshot.v1.json"
-SNAPSHOT_SHA256 = "82f3504fafdb8d9a0365117f82313fbad97d820d0d37f5f44682bcb909d20356"
+SNAPSHOT_SHA256 = "5535311e825c3277ff44747baf18ae8b47ae25ee17e477a4a286f182c10e55e0"
 OUTPUT = DATA / "as-safety-span-acquisition-pilot-adopted.v1.json"
 PROPOSAL_REVIEW = ROOT / "docs/portfolio/nlu_safety_span_acq_candidate_negative_review.md"
 USER_STATEMENT = (
@@ -398,7 +398,7 @@ def _build(draft, cases, snapshot):
             "adopted_cases": len(cases),
             "adopted_anchors": sum(memberships.values()),
             "adopted_no_event_cases": sum(not c["references"] for c in cases),
-            "occurrence_counts": STATES,
+            "occurrence_counts": STATES.copy(),
             "visible_anchors": memberships["visible"],
             "generated_only_anchors": memberships["generated_only"],
             "absent_anchors": memberships["absent"],
@@ -487,6 +487,38 @@ def review_text(result):
     return "\n".join(lines).encode("utf-8")
 
 
+def _artifact_matches(path, data, *, required=False):
+    if path.is_symlink():
+        raise ValueError(f"pilot artifact differs: {path.name}")
+    try:
+        existing = path.read_bytes()
+    except FileNotFoundError:
+        if required:
+            raise ValueError(f"pilot artifact missing: {path.name}") from None
+        return False
+    if existing != data:
+        raise ValueError(f"pilot artifact differs: {path.name}")
+    return True
+
+
+def _publish_artifacts(artifacts, *, check=False):
+    # Preflight catches a divergent output before publishing another one.
+    for path, data in artifacts:
+        _artifact_matches(path, data, required=check)
+    if not check:
+        for path, data in artifacts:
+            # Another process may have published between preflight and write.
+            if _artifact_matches(path, data):
+                continue
+            try:
+                publish_bytes(path, data)
+            except FileExistsError:
+                # Accept only the exact bytes; this must not be a stale success.
+                _artifact_matches(path, data, required=True)
+    for path, data in artifacts:
+        _artifact_matches(path, data, required=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
@@ -506,12 +538,8 @@ def main():
         return
     result = load_acq_adopted()
     artifacts = ((OUTPUT, adoption_bytes(result)), (PROPOSAL_REVIEW, review_text(result)))
+    _publish_artifacts(artifacts, check=args.check)
     for path, data in artifacts:
-        if path.is_symlink() or ((args.check or path.exists()) and path.read_bytes() != data):
-            raise ValueError(f"pilot artifact differs: {path.name}")
-    for path, data in artifacts:
-        if not args.check and not path.exists():
-            publish_bytes(path, data)
         print(f"{path.name} {_sha(data)}")
     print(json.dumps(result["summary"]))
 

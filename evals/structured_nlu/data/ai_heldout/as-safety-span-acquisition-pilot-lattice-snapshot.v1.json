@@ -1,6 +1,6 @@
 {
   "scope": "acquisition_pilot_24_exposed_development_local_lattice_snapshot_only",
-  "source_review_sha256": "9cc42c1a318f3aa46917ba9c0f2ee83a9b01f2f7f10a7fcaf0faf227fd897503",
+  "source_review_sha256": "b47310a75b20e7300769fceb97636cd54693038c00956167900d1a673d0effbe",
   "kiwi_version": "0.23.2",
   "runtime": {
     "system": "Darwin",

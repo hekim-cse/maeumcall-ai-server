@@ -1,8 +1,8 @@
 {
   "scope": "acquisition_pilot_preassigned_reviewed_candidate_diagnostic_allocation_only",
   "draft_sha256": "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01",
-  "adopted_sha256": "f988375a7b9ade84f697af828771be2c1e5fd238f2e0624f3a0321a1a1cd319e",
-  "adopted_sha256_canonical_json": "0855f410a1b2477364535624f2e66e1048b4c04bab1334620ddd90e005bed33f",
+  "adopted_sha256": "3b8727b33c05cbbfcd1c49cfa34ea31360d55864c702ad9c73bdddf8fe1b163b",
+  "adopted_sha256_canonical_json": "52ac91041564b333f7f285021e760008a2d01f82f46ef0bf6304d7b1e823e940",
   "historical_276_development_data_joined": false,
   "split_policy": "preassigned_context_batches_not_selected_using_candidate_labels",
   "synthetic_ai_roots_are_verified_independent_samples": false,
@@ -748,6 +748,6 @@
   "model_invoked": false,
   "sealed_data_used": false,
   "service_model_changed": false,
-  "historical_split_v1_sha256": "f4f4a69a2b2e5ea822126fc3258621ba6227193bbd1b0c61de9c59b96301368a",
-  "historical_adopted_v1_sha256": "b29a2c04580313a389e1152e32fac7f1994cc6239ddeba512c9effdc93f7a562"
+  "historical_split_v1_sha256": "fef7f7f3861c05f4da72f489538abcc5cb7963e2ebf6df3b6d8afd826d316661",
+  "historical_adopted_v1_sha256": "3f241ac188f953177db59a2df37a48199825b793aa29f68eae89798dc466b995"
 }

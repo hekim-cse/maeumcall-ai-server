@@ -133,6 +133,7 @@ def test_hard_lineage_components_identify_crossing(inputs, field, value):
     "failure,error",
     [
         ("candidate", "pilot candidate has not been reviewed"),
+        ("proposal_enum", "pilot candidate has not been reviewed"),
         ("reference", "pilot adopted reference differs"),
         ("extra", "canonical pilot inputs differ"),
     ],
@@ -142,6 +143,8 @@ def test_invalid_labels_or_fields_rejected(inputs, failure, error):
     case = adopted["cases"][0]
     if failure == "candidate":
         case["candidate_review_proposals"][0]["semantic_label"] = "not_exact"
+    elif failure == "proposal_enum":
+        case["candidate_review_proposals"][0]["review_judgment_proposal"] = "unknown"
     elif failure == "reference":
         case["references"][0]["start"] += 1
     else:
@@ -178,3 +181,21 @@ def test_artifact_reproducible_and_no_training(result):
         and not result["model_invoked"]
         and not result["sealed_data_used"]
     )
+
+
+def test_builder_rejects_cross_partition_contrast_before_hash_check(inputs):
+    draft, adopted = deepcopy(inputs)
+    for source in (draft, adopted):
+        for case in source["cases"]:
+            if case["record_id"] in ("AT01", "AV01"):
+                case["contrast_group_id"] = "shared-cross-split-contrast"
+    with pytest.raises(ValueError, match="pilot hard lineage crosses preassigned split"):
+        split.build_split(draft, adopted)
+
+
+def test_builder_rejects_blank_lineage_before_hash_check(inputs):
+    draft, adopted = deepcopy(inputs)
+    for source in (draft, adopted):
+        source["cases"][0]["contrast_group_id"] = "   "
+    with pytest.raises(ValueError, match="invalid provenance field: contrast_group_id"):
+        split.build_split(draft, adopted)

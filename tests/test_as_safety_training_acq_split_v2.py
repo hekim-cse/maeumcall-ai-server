@@ -3,10 +3,12 @@
 import json
 import sys
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
 from scripts import as_safety_training_acq_split_v2 as split
+from scripts import as_safety_training_artifact_io as artifact_io
 
 
 @pytest.fixture(scope="module")
@@ -160,3 +162,66 @@ def test_reproducible_artifact_and_cli_symlink_rejected(result, tmp_path, monkey
     monkeypatch.setattr(split, "OUTPUT", link)
     with pytest.raises(ValueError, match="pilot v2 split differs"):
         split.main()
+
+
+@pytest.mark.parametrize("module", [split.v1, split], ids=["v1", "v2"])
+def test_cli_publish_failure_retry_and_no_overwrite(module, tmp_path, monkeypatch, capsys):
+    expected = module.OUTPUT.read_bytes()
+    target = tmp_path / "result.json"
+    monkeypatch.setattr(module, "OUTPUT", target)
+    monkeypatch.setattr(sys, "argv", ["acq-split"])
+
+    def fail_link(*args, **kwargs):
+        raise PermissionError("injected publication failure")
+
+    # An interrupted publication does not leave a partial artifact or staged file;
+    # repeated failure remains safe, then a retry after removing the fault works.
+    with monkeypatch.context() as fault:
+        fault.setattr(artifact_io.os, "link", fail_link)
+        for _ in range(2):
+            with pytest.raises(PermissionError, match="injected publication failure"):
+                module.main()
+            assert not target.exists()
+            assert not list(tmp_path.iterdir())
+            assert not capsys.readouterr().out
+
+    module.main()
+    assert target.read_bytes() == expected
+    assert capsys.readouterr().out.strip() == split.v1._sha(expected)
+    with pytest.raises(FileExistsError):
+        module.main()
+    assert target.read_bytes() == expected
+    assert list(tmp_path.iterdir()) == [target]
+
+
+@pytest.mark.parametrize("module", [split.v1, split], ids=["v1", "v2"])
+def test_cli_linked_artifact_reports_hash_despite_cleanup_warning(
+    module, tmp_path, monkeypatch, capsys, caplog
+):
+    expected = module.OUTPUT.read_bytes()
+    target = tmp_path / "result.json"
+    monkeypatch.setattr(module, "OUTPUT", target)
+    monkeypatch.setattr(sys, "argv", ["acq-split"])
+    unlink = Path.unlink
+
+    def fail_staged_cleanup(path, *args, **kwargs):
+        if (
+            path.parent == tmp_path
+            and path.name.startswith(".result.json.")
+            and path.suffix == ".tmp"
+        ):
+            raise PermissionError("injected staging cleanup failure")
+        return unlink(path, *args, **kwargs)
+
+    with monkeypatch.context() as fault:
+        fault.setattr(Path, "unlink", fail_staged_cleanup)
+        module.main()
+    assert target.read_bytes() == expected
+    assert capsys.readouterr().out.strip() == split.v1._sha(expected)
+    assert "Artifact staging cleanup failed (published=True)" in caplog.text
+    staged = [path for path in tmp_path.iterdir() if path != target]
+    assert len(staged) == 1 and staged[0].read_bytes() == expected
+    with pytest.raises(FileExistsError):
+        module.main()
+    assert target.read_bytes() == expected
+    staged[0].unlink()

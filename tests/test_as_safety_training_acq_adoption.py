@@ -189,3 +189,25 @@ def test_successor_check_rejects_symlink(tmp_path, monkeypatch):
     monkeypatch.setattr(acq, "OUTPUT", link)
     with pytest.raises(ValueError, match="pilot successor ledger differs"):
         acq.main()
+
+
+def test_decision_parser_rejects_unknown_extra_column():
+    text = acq.DECISION_REVIEW.read_text(encoding="utf-8")
+    row = next(line for line in text.splitlines() if line.startswith("| AT01-NP01 |"))
+    with pytest.raises(ValueError, match="pilot decision table row differs"):
+        acq._decision_rows(text.replace(row, row + " unexpected |", 1))
+
+
+def test_returned_review_metadata_cannot_modify_next_load():
+    changed = acq.load_acq_adopted_v2()
+    changed["adoption"]["negative_review"]["decision_counts"].pop("hold")
+    changed["adoption"]["negative_review"]["absent_reference_ids_preserved"].clear()
+    again = acq.load_acq_adopted_v2()
+    assert again["adoption"]["negative_review"]["decision_counts"] == {"not_exact": 59, "hold": 36}
+    assert again["adoption"]["negative_review"]["absent_reference_ids_preserved"] == [
+        "AT05-E01",
+        "AT10-E01",
+        "AT11-E02",
+        "AV03-E01",
+    ]
+    assert acq.OUTPUT.read_bytes() == acq.adoption_bytes(again)

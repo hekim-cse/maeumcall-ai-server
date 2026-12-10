@@ -166,3 +166,99 @@ def test_review_parser_rejects_malformed_rows(source, target, error):
     assert source in text
     with pytest.raises(ValueError, match=error):
         acq._reviewed_rows(text.replace(source, target, 1))
+
+
+def test_review_parser_rejects_unknown_extra_column():
+    text = acq.REVIEW.read_text(encoding="utf-8")
+    row = next(line for line in text.splitlines() if line.startswith("| AT01 |"))
+    with pytest.raises(ValueError, match="pilot review table row differs"):
+        acq._reviewed_rows(text.replace(row, row + " extra |", 1))
+
+
+def test_returned_occurrence_metadata_cannot_modify_frozen_validation():
+    changed = acq.load_acq_adopted()
+    changed["summary"]["occurrence_counts"].clear()
+    assert acq.load_acq_adopted()["summary"]["occurrence_counts"] == {
+        "observed": 10,
+        "uncertain": 5,
+        "nonoccurring": 5,
+    }
+
+
+def test_partial_cli_publication_retries_without_rewriting_first_artifact(
+    tmp_path, monkeypatch, capsys, result
+):
+    import sys
+
+    first, second = tmp_path / "ledger.json", tmp_path / "review.md"
+    monkeypatch.setattr(sys, "argv", ["acq-review"])
+    monkeypatch.setattr(acq, "OUTPUT", first)
+    monkeypatch.setattr(acq, "PROPOSAL_REVIEW", second)
+    real_publish = acq.publish_bytes
+    writes = []
+    failing = True
+
+    def publish(path, data):
+        writes.append(path)
+        if path == second and failing:
+            raise OSError("simulated second artifact failure")
+        real_publish(path, data)
+
+    monkeypatch.setattr(acq, "publish_bytes", publish)
+    for _ in range(2):
+        with pytest.raises(OSError, match="simulated second"):
+            acq.main()
+        assert capsys.readouterr().out == ""
+        assert not second.exists()
+        assert first.read_bytes() == acq.adoption_bytes(result)
+    assert writes == [first, second, second]
+    failing = False
+    acq.main()
+    assert writes == [first, second, second, second]
+    assert first.read_bytes() == acq.adoption_bytes(result)
+    assert second.read_bytes() == acq.review_text(result)
+    assert first.name in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("same_bytes", [True, False])
+def test_concurrent_second_artifact_before_publish_is_validated(tmp_path, monkeypatch, same_bytes):
+    first, second = tmp_path / "first.json", tmp_path / "second.md"
+    expected = b"expected second"
+    other = expected if same_bytes else b"conflicting second"
+    real_publish = acq.publish_bytes
+    writes = []
+
+    def publish(path, data):
+        writes.append(path)
+        real_publish(path, data)
+        if path == first:
+            second.write_bytes(other)
+
+    monkeypatch.setattr(acq, "publish_bytes", publish)
+    if same_bytes:
+        acq._publish_artifacts(((first, b"first"), (second, expected)))
+    else:
+        with pytest.raises(ValueError, match="pilot artifact differs: second.md"):
+            acq._publish_artifacts(((first, b"first"), (second, expected)))
+    assert writes == [first]
+    assert first.read_bytes() == b"first"
+    assert second.read_bytes() == other
+
+
+@pytest.mark.parametrize("same_bytes", [True, False])
+def test_file_exists_race_compares_actual_bytes(tmp_path, monkeypatch, same_bytes):
+    path = tmp_path / "artifact.json"
+    expected = b"expected"
+    other = expected if same_bytes else b"conflicting"
+
+    def publish(racing_path, data):
+        racing_path.write_bytes(other)
+        raise FileExistsError(racing_path)
+
+    monkeypatch.setattr(acq, "publish_bytes", publish)
+    if same_bytes:
+        acq._publish_artifacts(((path, expected),))
+    else:
+        with pytest.raises(ValueError, match="pilot artifact differs"):
+            acq._publish_artifacts(((path, expected),))
+    assert path.read_bytes() == other

@@ -14,11 +14,11 @@ from copy import deepcopy
 from scripts import as_safety_training_acq_split as v1
 from scripts.as_safety_training_artifact_io import publish_bytes
 
-PREVIOUS_SHA256 = "f4f4a69a2b2e5ea822126fc3258621ba6227193bbd1b0c61de9c59b96301368a"
-PREVIOUS_CANONICAL_SHA256 = "49c27d0bb78997611009bed85f40932ff3516fea8ecce8566b2478374d4081d1"
+PREVIOUS_SHA256 = "fef7f7f3861c05f4da72f489538abcc5cb7963e2ebf6df3b6d8afd826d316661"
+PREVIOUS_CANONICAL_SHA256 = "43f133057e45d3fa1f2b965897205d473f0009089f6e6e505b0513ec36eb52ee"
 ADOPTED_V2 = v1.ADOPTED.with_name("as-safety-span-acquisition-pilot-adopted.v2.json")
-ADOPTED_V2_SHA256 = "f988375a7b9ade84f697af828771be2c1e5fd238f2e0624f3a0321a1a1cd319e"
-ADOPTED_V2_CANONICAL_SHA256 = "0855f410a1b2477364535624f2e66e1048b4c04bab1334620ddd90e005bed33f"
+ADOPTED_V2_SHA256 = "3b8727b33c05cbbfcd1c49cfa34ea31360d55864c702ad9c73bdddf8fe1b163b"
+ADOPTED_V2_CANONICAL_SHA256 = "52ac91041564b333f7f285021e760008a2d01f82f46ef0bf6304d7b1e823e940"
 OUTPUT = v1.OUTPUT.with_name("as-safety-span-acquisition-pilot-split.v2.json")
 DECISION_FIELDS = {"review_status", "semantic_label", "training_eligible"}
 REVIEW_FIELDS = {"decision_review_decision", "decision_review_reason"}

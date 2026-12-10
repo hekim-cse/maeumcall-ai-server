@@ -1,8 +1,8 @@
 {
   "scope": "acquisition_pilot_preassigned_provenance_diagnostic_allocation_only",
   "draft_sha256": "21aaa135d1f752fc28e17114d71992912008cb823582e58286d6381147e6bb01",
-  "adopted_sha256": "b29a2c04580313a389e1152e32fac7f1994cc6239ddeba512c9effdc93f7a562",
-  "adopted_sha256_canonical_json": "9642573d2cb0325a015793ddcdfa6472e71f2568a484db9db872c5e9c934a348",
+  "adopted_sha256": "3f241ac188f953177db59a2df37a48199825b793aa29f68eae89798dc466b995",
+  "adopted_sha256_canonical_json": "b02cd92773961a35491bfa65772be5c72a5b11d47de72e42ea8701e4774fcd16",
   "historical_276_development_data_joined": false,
   "split_policy": "preassigned_context_batches_not_selected_using_candidate_labels",
   "synthetic_ai_roots_are_verified_independent_samples": false,

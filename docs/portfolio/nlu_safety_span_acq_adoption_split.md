@@ -30,15 +30,15 @@
 
 학습 의도 16개와 검증 의도 8개를 사전 배정한 뒤 원본·파생/대조 관계·실제 작성 맥락·원본 출처와 계획 배치 계보 교차를 점검했다. 계보 연결 교차 0으로, 실제 작성 맥락을 그룹으로 묶은 결과는 8개 발화씩 3개 그룹(학습 2/검증 1)이다. 가상 사건 원본 24개와 계획 배치 6개는 이보다 느슨한 구분이다.
 
-기존 276개와의 비교 6,624쌍, 신규 내부 276쌍, 학습/검증 128쌍에서 정확 일치 및 문자/문형 임계값 초과 0으로 재검증했다. 수동 의미 검토에서 동일 유형 공유를 전부 강제 연결하는 보수적 민감도 분석, 공통 AI 작성 계보 전체를 하나로 묶는 민감도 분석 모두 24개가 한 성분으로 연결되며 분할이 불가능하다. 일반 위험 유형이 같다는 것만으로 동일 사건 재사용으로 확정하지 않으며, 이 스트레스 결과를 독립 중복 수로 해석하지 않는다.
+초안의 기존 276개와의 비교 6,624쌍은 처음 감사에서 정확 일치 및 문자/문형 임계값 초과 0이었으며, 이번 분할 재현에서는 고정된 초안 결과를 참조한다. 신규 내부 276쌍과 학습/검증 128쌍은 분할 스크립트에서 재계산해 동일한 결과를 확인했다. 수동 의미 검토에서 동일 유형 공유를 전부 강제 연결하는 보수적 민감도 분석, 공통 AI 작성 계보 전체를 하나로 묶는 민감도 분석 모두 24개가 한 성분으로 연결되며 분할이 불가능하다. 일반 위험 유형이 같다는 것만으로 동일 사건 재사용으로 확정하지 않으며, 이 스트레스 결과를 독립 중복 수로 해석하지 않는다.
 
 **24개 가상 원본 슬롯은 확보됐지만 독립 실제 출처 또는 의미적으로 독립한 24개 사건이 검증됐다는 뜻이 아니다.** 기존 TR/ND 276개와 v4 분할은 그대로 보존했고 파일럿은 별도로 유지한다. 신규 음성 미검수 및 실제 작성 계보 그룹 부족으로 학습·독립 검증 방출 금지 상태를 유지한다. 기존 서비스 모델 및 봉인 평가 자료 접근·변경 없음.
 
 ## 재현
 
-- [파일럿 채택 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-adopted.v1.json) SHA-256: `b29a2c04580313a389e1152e32fac7f1994cc6239ddeba512c9effdc93f7a562`
-- [후보 격자 스냅샷](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-lattice-snapshot.v1.json) SHA-256: `82f3504fafdb8d9a0365117f82313fbad97d820d0d37f5f44682bcb909d20356`
-- [계보 기반 잠정 분할](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-split.v1.json) SHA-256: `f4f4a69a2b2e5ea822126fc3258621ba6227193bbd1b0c61de9c59b96301368a`
+- [파일럿 채택 원장](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-adopted.v1.json) SHA-256: `3f241ac188f953177db59a2df37a48199825b793aa29f68eae89798dc466b995`
+- [후보 격자 스냅샷](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-lattice-snapshot.v1.json) SHA-256: `5535311e825c3277ff44747baf18ae8b47ae25ee17e477a4a286f182c10e55e0`
+- [계보 기반 잠정 분할](../../evals/structured_nlu/data/ai_heldout/as-safety-span-acquisition-pilot-split.v1.json) SHA-256: `fef7f7f3861c05f4da72f489538abcc5cb7963e2ebf6df3b6d8afd826d316661`
 
 ```sh
 python -m scripts.as_safety_training_acq_review --check

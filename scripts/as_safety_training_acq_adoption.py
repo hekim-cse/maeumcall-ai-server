@@ -21,9 +21,9 @@ from scripts.as_safety_training_adoption import DATA, ROOT
 from scripts.as_safety_training_artifact_io import publish_bytes
 
 V1 = acq.OUTPUT
-V1_SHA256 = "b29a2c04580313a389e1152e32fac7f1994cc6239ddeba512c9effdc93f7a562"
+V1_SHA256 = "3f241ac188f953177db59a2df37a48199825b793aa29f68eae89798dc466b995"
 DECISION_REVIEW = acq.PROPOSAL_REVIEW
-DECISION_SHA256 = "1474f0abf57a17bb2b4ef72d5b4f4b005486a2eb01530bed0cf91fc7bdaec006"
+DECISION_SHA256 = "538840fe85f8ca59d9f6f9aa892850a585e19d94a5b4958ec7db0c22d2dc4f41"
 OUTPUT = DATA / "as-safety-span-acquisition-pilot-adopted.v2.json"
 USER_STATEMENT = (
     "59개 음성·36개 보류 전부 제안대로 채택 ㄱㄱ. 기존 정답 유지하고 원장·분할 갱신, "
@@ -194,8 +194,8 @@ def _build(v1, decisions):
             "review_path": DECISION_REVIEW.relative_to(ROOT).as_posix(),
             "review_sha256": DECISION_SHA256,
             "user_statement": USER_STATEMENT,
-            "decision_counts": DECISIONS,
-            "absent_reference_ids_preserved": ABSENT_IDS,
+            "decision_counts": DECISIONS.copy(),
+            "absent_reference_ids_preserved": ABSENT_IDS.copy(),
             "label_scope": "explicit_reviewed_exact_candidate_boundary_pairs_only",
             "negative_label_means_no_hazard": False,
             "unlisted_candidates_are_negative": False,
