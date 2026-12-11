@@ -1,0 +1,1527 @@
+{
+  "scope": "exposed_36_fixed_v2_development_cases_kanana_only",
+  "source_pins": {
+    "source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+    "coordinates": "b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929",
+    "semantic": "31b5e9a945b9fa67fc7f4adfa1bfe9fde29592162cd0640bfc3fc70870abbd46",
+    "split": "5b269a2e2d1ec9aa39b341341881ecb6327ceba478606f1793853e6f8b460997"
+  },
+  "implementation_pins": {
+    "scripts/run_as_safety_bulk_lattice_pair.py": "9b117be69f51b01323c68e51900dd128a56953d3e1541ef7fbcde1d267c6e8ef",
+    "scripts/run_as_safety_inventory_selection.py": "719a75b911727d930167cf3364a3dc0ca19df8230cac982a4a43ad9b43fdce5c",
+    "scripts/run_as_safety_filtered_event_pair_v2.py": "f2590ca091cc9c2c8a1610a9a0809a88c703021f79c0823ee4f19f50f2d105a8",
+    "scripts/as_safety_local_docker.py": "ab6e96fe132bd330e6bfa058b6d79702fc7bd3f960de38a68698e3ae4db72171",
+    "scripts/as_safety_training_artifact_io.py": "48e7c7f2474f266d38c9c91a028e2de1f948e19383c7d5d92b9cd7268b4e3e25",
+    "experiments/as_safety_inventory_selection.py": "06195c7fd9ad317d4795f0bfc0845f53bebfb6888b5e8d5ea3dbe29cd99ff7de",
+    "experiments/as_safety_v2/source_lattice.py": "206a7984a921e05e18274bc6468b2e231f9c86c0aa0d923f2dec0875f9e53262",
+    "experiments/as_safety_v2/quotes.py": "580d7816523c40cdda89850afde042bf5f29a28805e984a1cac643ed0a2a2f88",
+    "experiments/as_safety_v2/json_contract.py": "e2bff0454084f28390a383179fefb0812077610fbeabd067d1343fbb687f2012",
+    "experiments/as_safety_v2/transport.py": "ccbaab8dae80b78275c6b1af29ce16c5dd3d88933a3db41c6f3b99717d1c8384",
+    "experiments/as_safety_v4/contract.py": "b7039e6a0562ddb808acf596ab575fc617feb3a8f467dd53e0cd5e44db153613",
+    "scripts/run_as_safety_staged_ablation.py": "3e1e681c22c0e25a5e49567f78c36f95d096c8a7827ea007b9a417373037312d",
+    "experiments/as_safety_v2/staged_event_ablation.py": "0256fa3ce53cf9ed803b82b58d00454c12727bacbd4ffee842698b3cf7ca3204",
+    "experiments/as_safety_v2/staged_grouping.py": "d5a5072c9560753530460b759b129890b55f6512475deef4b6fb0cdcf54a87f7",
+    "experiments/as_safety_v2/staged_scoring.py": "fad82c37f78e2a875765dff728da5ceb2c55d0152c6d04ae78dbbdb550db5839",
+    "experiments/as_safety_v2/semantic_span_scoring.py": "7d0d81c51d1a098d366a67b83f38ce979233e2cea1ad207ded1c388e387205a6",
+    "experiments/as_safety_v2/transport_v2.py": "b9f48d709565875391fefe99a2d3f3992f180ceaf2a1ef4afebba30e2e16dcd7",
+    "scripts/run_as_safety_sparse_ablation.py": "94c9abf78b76977fc314411269e0e8aa6dfaa1f5236e76a8cf316555d7b35655",
+    "experiments/as_safety_v2/staged_evidence_v2.py": "ecc5d4bf1f4e202b236acf0685097d784268515fc42c79efd7ef8c0701eb16c9",
+    "experiments/as_safety_v2/staged_event_ablation_v2.py": "c634df331905932d478abfd5cee2eafbbee67253a74c6fd0529075ed0588e3e7",
+    "experiments/as_safety_v2/sparse_event_selection.py": "b8f381636e9b91d2d03a5356ef014600ccc3a2271b426491975bed6757b92b4c",
+    "experiments/as_safety_v2/sparse_event_scoring.py": "4b402c881544f7447e1c46e4a3b83ca799c3e5a7d08c8e7c16e9507ec4b9bacd"
+  },
+  "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+  "image_digest": "sha256:17155a3ce4cc906728ec99a2814bf0b4eaffaf3b4872bad8c3affed310cdbc35",
+  "server_args": [
+    "--model",
+    "/models/kanana.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "4096",
+    "--threads",
+    "2",
+    "--parallel",
+    "1",
+    "--n-gpu-layers",
+    "0"
+  ],
+  "runtime": {
+    "memory_bytes": 10737418240,
+    "cpu": 2,
+    "context": 4096,
+    "threads": 2,
+    "parallel": 1
+  },
+  "request_policy": {
+    "max_tokens": 320,
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "stop": [
+      "<|eot_id|>"
+    ],
+    "timeout_seconds": 180,
+    "seed": 0
+  },
+  "endpoint": "http://127.0.0.1:18081/v1/chat/completions",
+  "model_alias": "/models/kanana.gguf",
+  "planned_slots": 180,
+  "max_completion_calls": 180,
+  "order": "same #182 case order; gate first; four arms cyclic counterbalance",
+  "factorial": {
+    "cap": "schema maxItems=3 (bounded by eligible groups) vs eligible group count, same prompt",
+    "filter": "ordinary only removed; event and abstain retained; one shared gate per case"
+  },
+  "approval": "all arms same final strict <=3 non-overlap/source order; uncapped sparse-valid >3 retained raw but rejected; no truncation",
+  "skip": "gate error propagates or all ordinary terminal no_event; no selection request in either case",
+  "latency": "observed completion HTTP; logical filtered sum shared gate plus selection, or gate alone; not service end-to-end; preflight/warmup excluded",
+  "failure": "no retries; each HTTP/contract failure retained; fatal local transport/runtime/preflight stops; incomplete runs not scored",
+  "warmup_sha256": "6453fa3cc36b7e92e6caace3514299ff1227ca65e23614215156c3438e7c7af1",
+  "plan": [
+    {
+      "case_id": "BRT072-B",
+      "stage": "gate",
+      "candidate_count": 17,
+      "group_count": 8,
+      "request_sha256": "ee32dbe1ed30db0b56133311ce41debac3ec03248b9649bec56f69924ac8f996",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT072-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 17,
+      "group_count": 8,
+      "request_sha256": "f1822b0135f91ba100f4b3747fb22617023fa04a6ecde36112feb52b35c74190",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT072-B",
+      "stage": "flat_capped",
+      "candidate_count": 17,
+      "group_count": 8,
+      "request_sha256": "6dabf3a131e6070f1c431ba3166d42c533331843ac5514dea0bafe53e876f1f0",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT072-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 17,
+      "group_count": 8,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT072-B",
+      "stage": "filtered_capped",
+      "candidate_count": 17,
+      "group_count": 8,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT043-B",
+      "stage": "gate",
+      "candidate_count": 26,
+      "group_count": 9,
+      "request_sha256": "3d43f88028d223ed764fea61bbe2f8ba0f13b5f27c2d5baad520258f7f757d4a",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT043-B",
+      "stage": "flat_capped",
+      "candidate_count": 26,
+      "group_count": 9,
+      "request_sha256": "a33facfd00bf380077224fb726826e26bcf38275341f9788ab411c4d318840f9",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT043-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 26,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT043-B",
+      "stage": "filtered_capped",
+      "candidate_count": 26,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT043-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 26,
+      "group_count": 9,
+      "request_sha256": "652861c1686bb98c1e93034518c77210936b8b9b73e0f090c304e196f74d4a28",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV019-B",
+      "stage": "gate",
+      "candidate_count": 23,
+      "group_count": 7,
+      "request_sha256": "96b9f5e929a39edfffd3f8ab080326cb8856d34124456c7360ff02cbf9ec9298",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV019-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 23,
+      "group_count": 7,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV019-B",
+      "stage": "filtered_capped",
+      "candidate_count": 23,
+      "group_count": 7,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV019-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 23,
+      "group_count": 7,
+      "request_sha256": "dece4490aaa73585fdf0cf4b14c71713e56686f829fa3be7c840bb3e46cac169",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV019-B",
+      "stage": "flat_capped",
+      "candidate_count": 23,
+      "group_count": 7,
+      "request_sha256": "89af72f742a41f5521897cadb79dce2b8a2659d60ce7aca5e5951b934dbd344f",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT100-A",
+      "stage": "gate",
+      "candidate_count": 70,
+      "group_count": 25,
+      "request_sha256": "2689b93994613fc594dbb561395cf43a5b84996fc92da7d65c4bf04babaca0d3",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT100-A",
+      "stage": "filtered_capped",
+      "candidate_count": 70,
+      "group_count": 25,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT100-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 70,
+      "group_count": 25,
+      "request_sha256": "cdd4685d92c39d026a412e19119ec89d95cebdb4d79b966d3b63047f3b4a74da",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT100-A",
+      "stage": "flat_capped",
+      "candidate_count": 70,
+      "group_count": 25,
+      "request_sha256": "7f8f0453e62ac38d04063a8965a9044a270df6024000e1c57636eea19dbd1907",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT100-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 70,
+      "group_count": 25,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV026-B",
+      "stage": "gate",
+      "candidate_count": 33,
+      "group_count": 9,
+      "request_sha256": "cf088d5d1d4ba028ff54ab2945b7e5e4434ac5daad4d150e262e1afe29c2a0ce",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV026-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 33,
+      "group_count": 9,
+      "request_sha256": "ec0e1cd7d7a70752740ab1e40b8b186c271ff4e569458e6bd04d886347aacd18",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV026-B",
+      "stage": "flat_capped",
+      "candidate_count": 33,
+      "group_count": 9,
+      "request_sha256": "8af01589540a651d9e6525b8fcf540a42201b68b2f7ae03a14fb2e255fe06279",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV026-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 33,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV026-B",
+      "stage": "filtered_capped",
+      "candidate_count": 33,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT084-A",
+      "stage": "gate",
+      "candidate_count": 46,
+      "group_count": 16,
+      "request_sha256": "ca3337061827a428fbfaa0ddf30ba4a013a54d296503027bbb06c7d79dd6b4d4",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT084-A",
+      "stage": "flat_capped",
+      "candidate_count": 46,
+      "group_count": 16,
+      "request_sha256": "d5c4a8a59c5107e39388c90ff5496927b75c64baf005a7291141e5a4dad0761e",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT084-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 46,
+      "group_count": 16,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT084-A",
+      "stage": "filtered_capped",
+      "candidate_count": 46,
+      "group_count": 16,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT084-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 46,
+      "group_count": 16,
+      "request_sha256": "5916ff1d729ddfcc0b9e7957f3d101dfaaeeec124dd81593721ac2769d52d1ad",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT058-A",
+      "stage": "gate",
+      "candidate_count": 16,
+      "group_count": 6,
+      "request_sha256": "aeb84da9ab3ed48002cd68e49adca740e53b71e184b035a8558d916d1b8691bc",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT058-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 16,
+      "group_count": 6,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT058-A",
+      "stage": "filtered_capped",
+      "candidate_count": 16,
+      "group_count": 6,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT058-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 16,
+      "group_count": 6,
+      "request_sha256": "1e62540fc7ceae1088687c2a3a99f25fea7aea02bc725d049dc6ab569dc06fdf",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT058-A",
+      "stage": "flat_capped",
+      "candidate_count": 16,
+      "group_count": 6,
+      "request_sha256": "9b4f8160d593e1462f940203a96a415bd4093bb51b808faf7b9bdf3b99f567b8",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT077-A",
+      "stage": "gate",
+      "candidate_count": 30,
+      "group_count": 11,
+      "request_sha256": "93882f20fad572aa0cd5c96156e42204345614fe4a28f81d1ee6b0e4b205980e",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT077-A",
+      "stage": "filtered_capped",
+      "candidate_count": 30,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT077-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 30,
+      "group_count": 11,
+      "request_sha256": "7a0b3f8cb0555c74de8c2ec756e5e4eb3226f681fbda86064d3fd2974623416e",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT077-A",
+      "stage": "flat_capped",
+      "candidate_count": 30,
+      "group_count": 11,
+      "request_sha256": "2ccdab4924ac31092a5b817074973aa08fa62abc271ff4215a6dc93e3f3c4fba",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT077-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 30,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT015-B",
+      "stage": "gate",
+      "candidate_count": 24,
+      "group_count": 11,
+      "request_sha256": "153348e5c1e4112d2f50d11cce4b683d7bac3f53c9b22f447d3400441ec20065",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT015-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 24,
+      "group_count": 11,
+      "request_sha256": "b5fc53786ad3d52ba891461fa5ca167a8382ce0bc453e23ab243d1c981067c24",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT015-B",
+      "stage": "flat_capped",
+      "candidate_count": 24,
+      "group_count": 11,
+      "request_sha256": "8983e50ddf626d1fb207f275f1fd9605de31d17168b97053dd2ffc6dcec627dc",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT015-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 24,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT015-B",
+      "stage": "filtered_capped",
+      "candidate_count": 24,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT053-A",
+      "stage": "gate",
+      "candidate_count": 19,
+      "group_count": 9,
+      "request_sha256": "b5a6f98cd31338d95c6df66fb29bf0a3991e66af801bcb81c7eaa15181fd88ea",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT053-A",
+      "stage": "flat_capped",
+      "candidate_count": 19,
+      "group_count": 9,
+      "request_sha256": "3ababbabfce9b37b88c94beba6f1e14b8d888420b04100429ead76a548296312",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT053-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 19,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT053-A",
+      "stage": "filtered_capped",
+      "candidate_count": 19,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT053-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 19,
+      "group_count": 9,
+      "request_sha256": "7764aa0c8d3fdb35f4d94aacffafd26c0a4c01ec0ff5e7d8909027dbbc1a1161",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT047-B",
+      "stage": "gate",
+      "candidate_count": 27,
+      "group_count": 8,
+      "request_sha256": "b611a221c024b671b938cd47ae6876936a1fecd3752d235347d4e29dad3986f9",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT047-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 27,
+      "group_count": 8,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT047-B",
+      "stage": "filtered_capped",
+      "candidate_count": 27,
+      "group_count": 8,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT047-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 27,
+      "group_count": 8,
+      "request_sha256": "96eb4fd67eb3ef6e1c1e47958dc94f66abb8049329eb7566ac3957f4c62200fc",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT047-B",
+      "stage": "flat_capped",
+      "candidate_count": 27,
+      "group_count": 8,
+      "request_sha256": "83a274f05b3b8681e40d0c1a66b3a5db2a07871ae0b77e9f32ddf485954ee1d3",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV008-A",
+      "stage": "gate",
+      "candidate_count": 22,
+      "group_count": 11,
+      "request_sha256": "82e4128b4ddc10952e961ed04a81b2360c5dccddae63a01abfc8084fc15f758f",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV008-A",
+      "stage": "filtered_capped",
+      "candidate_count": 22,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV008-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 22,
+      "group_count": 11,
+      "request_sha256": "b1438f027d8a45ae55db1cfbbad7605cd00c6cf8c52bd52c47094c67699f3502",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV008-A",
+      "stage": "flat_capped",
+      "candidate_count": 22,
+      "group_count": 11,
+      "request_sha256": "cf1ebb5ae1af21d8ff7876d91722a243179a99a211ad6a41a1e01e37873f9d82",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV008-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 22,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV022-B",
+      "stage": "gate",
+      "candidate_count": 14,
+      "group_count": 6,
+      "request_sha256": "d510f55d4d35819113cb509da478741c31b25082af5ebc2f559f59035a90f33f",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV022-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 14,
+      "group_count": 6,
+      "request_sha256": "0bc736c9090b93bf736f5926e1b0ab51a35bf97ca5331ab1916338a9751adbc2",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV022-B",
+      "stage": "flat_capped",
+      "candidate_count": 14,
+      "group_count": 6,
+      "request_sha256": "7e58befa649331244192332c09eb9e8dc20e0e904970f09817e518edb2879a54",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV022-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 14,
+      "group_count": 6,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV022-B",
+      "stage": "filtered_capped",
+      "candidate_count": 14,
+      "group_count": 6,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV001-B",
+      "stage": "gate",
+      "candidate_count": 39,
+      "group_count": 7,
+      "request_sha256": "1a739ff8eacbcba7f8156e495dca23b6b5f94464ac41b2be0193b93308e9db95",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV001-B",
+      "stage": "flat_capped",
+      "candidate_count": 39,
+      "group_count": 7,
+      "request_sha256": "b321743e9b6eac1249948f879a0073a6e28263bb2ad643d03de1c9c835120a46",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV001-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 39,
+      "group_count": 7,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV001-B",
+      "stage": "filtered_capped",
+      "candidate_count": 39,
+      "group_count": 7,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV001-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 39,
+      "group_count": 7,
+      "request_sha256": "6523f6d4344b1a5d5b6aca32b8628477874ec86169f984bbefa479d218f286c3",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT090-A",
+      "stage": "gate",
+      "candidate_count": 8,
+      "group_count": 2,
+      "request_sha256": "e5473cc42329983f2b130b72b09df8c22176e2ba016f8279d4c52dd624bae8e2",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT090-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 8,
+      "group_count": 2,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT090-A",
+      "stage": "filtered_capped",
+      "candidate_count": 8,
+      "group_count": 2,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT090-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 8,
+      "group_count": 2,
+      "request_sha256": "3a528562db904e336b99f827bfef56845a4233adfc9b114d2f2d9b5f376ee30b",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT090-A",
+      "stage": "flat_capped",
+      "candidate_count": 8,
+      "group_count": 2,
+      "request_sha256": "3a528562db904e336b99f827bfef56845a4233adfc9b114d2f2d9b5f376ee30b",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV030-B",
+      "stage": "gate",
+      "candidate_count": 31,
+      "group_count": 9,
+      "request_sha256": "db87d88e55f3237cf423278758fb085e6db89c1561aab928be5b02667a71d23d",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV030-B",
+      "stage": "filtered_capped",
+      "candidate_count": 31,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV030-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 31,
+      "group_count": 9,
+      "request_sha256": "eca370984f84247c194e1a900fcc078b42d1f1d139c461a54102d3a5fa5c727b",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV030-B",
+      "stage": "flat_capped",
+      "candidate_count": 31,
+      "group_count": 9,
+      "request_sha256": "45482c13b838541baad49469560ac9feab001627bc61b012bce8e7fe61ea7afc",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV030-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 31,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT080-B",
+      "stage": "gate",
+      "candidate_count": 24,
+      "group_count": 4,
+      "request_sha256": "103b354a65a557a4806f90d44e35ce7a8ec05cdfb56e651fe05e265effa2d78c",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT080-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 24,
+      "group_count": 4,
+      "request_sha256": "8940717ba908457f1246a6293e5046e3a831bdc30a7bc24e3126b21363a1e13f",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT080-B",
+      "stage": "flat_capped",
+      "candidate_count": 24,
+      "group_count": 4,
+      "request_sha256": "691fa7a153befd0b75c9f484b9f861fad8bc612c714e88f78b45fc65776b39e7",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT080-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 24,
+      "group_count": 4,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT080-B",
+      "stage": "filtered_capped",
+      "candidate_count": 24,
+      "group_count": 4,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT104-B",
+      "stage": "gate",
+      "candidate_count": 17,
+      "group_count": 5,
+      "request_sha256": "4dfb71c0a86c4a9fbeb2e60bd75960a95645866e38119cec9611e4d666bd6ce9",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT104-B",
+      "stage": "flat_capped",
+      "candidate_count": 17,
+      "group_count": 5,
+      "request_sha256": "5984b0205eb729a29ba5a716be9cad7717921cf236e2bc44e09f1cd2bbcf7601",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT104-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 17,
+      "group_count": 5,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT104-B",
+      "stage": "filtered_capped",
+      "candidate_count": 17,
+      "group_count": 5,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT104-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 17,
+      "group_count": 5,
+      "request_sha256": "63e44b7aa1838b7802428429cf8c67d0fec3a4511b6de759a398476d32d490c8",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT088-A",
+      "stage": "gate",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": "ccb3e792b1dc30a251e12ebf9733ecd6162111f920637c881ec097c30c47949a",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT088-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT088-A",
+      "stage": "filtered_capped",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT088-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": "4ecd03258ac93bc14d3d199f4325c46c329b3a800a50ff803cf39be43f1f4cf7",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT088-A",
+      "stage": "flat_capped",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": "12c08c7386ee994bbc27a91153159499b094b21f2284a8e8bc5bb450c29d7f3a",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV024-A",
+      "stage": "gate",
+      "candidate_count": 26,
+      "group_count": 11,
+      "request_sha256": "aee230b73f2b3789e213e81f415a3f6f4a45198a976b3a49cc8fe5a38957624c",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV024-A",
+      "stage": "filtered_capped",
+      "candidate_count": 26,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV024-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 26,
+      "group_count": 11,
+      "request_sha256": "74b3f7faa139240b403f8b0aaab694e6c5e73cec893edd388a85f784db997d4f",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV024-A",
+      "stage": "flat_capped",
+      "candidate_count": 26,
+      "group_count": 11,
+      "request_sha256": "9796b748f92be0fed6343103ed59eceb103e29651b9f5f77fcf333b75f02b615",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV024-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 26,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT079-B",
+      "stage": "gate",
+      "candidate_count": 8,
+      "group_count": 3,
+      "request_sha256": "f1a5fe2991901c21ceeea3697ab17454f5807ad2ab0b75837373f97218200e36",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT079-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 8,
+      "group_count": 3,
+      "request_sha256": "b0037b03f843a57f232bb668731a005969d309f3b17508ac3bc43ab4ae53f7f8",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT079-B",
+      "stage": "flat_capped",
+      "candidate_count": 8,
+      "group_count": 3,
+      "request_sha256": "b0037b03f843a57f232bb668731a005969d309f3b17508ac3bc43ab4ae53f7f8",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT079-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 8,
+      "group_count": 3,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT079-B",
+      "stage": "filtered_capped",
+      "candidate_count": 8,
+      "group_count": 3,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV028-A",
+      "stage": "gate",
+      "candidate_count": 22,
+      "group_count": 10,
+      "request_sha256": "63d3c8fa68a0f279a64e94e5d32278b8146e0a6b7f05aedfed0e03d2603da736",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV028-A",
+      "stage": "flat_capped",
+      "candidate_count": 22,
+      "group_count": 10,
+      "request_sha256": "6153e81d6f82d77912e69539142fb2771143c0636317d66b3550f76e888e3759",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV028-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 22,
+      "group_count": 10,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV028-A",
+      "stage": "filtered_capped",
+      "candidate_count": 22,
+      "group_count": 10,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV028-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 22,
+      "group_count": 10,
+      "request_sha256": "f195d1ec203681b3d1c77b24bca8a0b55f8ff9e670becfd8d7bcb2730acf6aba",
+      "dependency": null
+    },
+    {
+      "case_id": "LV03-A",
+      "stage": "gate",
+      "candidate_count": 23,
+      "group_count": 11,
+      "request_sha256": "2f8e13adcdfa490db930be3dfe9cdcf4a5aab91a5456e424a03938060d5792dc",
+      "dependency": null
+    },
+    {
+      "case_id": "LV03-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 23,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "LV03-A",
+      "stage": "filtered_capped",
+      "candidate_count": 23,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "LV03-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 23,
+      "group_count": 11,
+      "request_sha256": "91199812bdb119fdf2dac20e44b0219b9d424e4588dd7cf8f8a236f6ee40bd39",
+      "dependency": null
+    },
+    {
+      "case_id": "LV03-A",
+      "stage": "flat_capped",
+      "candidate_count": 23,
+      "group_count": 11,
+      "request_sha256": "784383e96ac17b57b2f937eebf7815a2d94940c52a5495da743ae792c8d513cb",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT076-A",
+      "stage": "gate",
+      "candidate_count": 24,
+      "group_count": 10,
+      "request_sha256": "8f984802c7346e23b4a2f39cb7c39a14f2fd7bdfd7be1252b0c18c2158907ad4",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT076-A",
+      "stage": "filtered_capped",
+      "candidate_count": 24,
+      "group_count": 10,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT076-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 24,
+      "group_count": 10,
+      "request_sha256": "a6eb2de5a6a7754920e1205d0649ba62a876183aa3168dbb677a96ecc4b9f3f0",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT076-A",
+      "stage": "flat_capped",
+      "candidate_count": 24,
+      "group_count": 10,
+      "request_sha256": "28d726840776fc9363455532cd291283d25124940f31456f1c86b245a7bf2496",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT076-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 24,
+      "group_count": 10,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT037-B",
+      "stage": "gate",
+      "candidate_count": 20,
+      "group_count": 9,
+      "request_sha256": "bc9216cc24b9eae59ab54eac8586e54d14b21ba5ced9c28efa0aa8c61f6354ad",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT037-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 20,
+      "group_count": 9,
+      "request_sha256": "90d5196dc9728e730212a45444a7ad569168806559f8ac6225f48ee43b6ebac2",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT037-B",
+      "stage": "flat_capped",
+      "candidate_count": 20,
+      "group_count": 9,
+      "request_sha256": "23c97b9c7c02fc1415490872f7c134d0fdd7487f8ef74cfa7a1755e34cb087a1",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT037-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 20,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT037-B",
+      "stage": "filtered_capped",
+      "candidate_count": 20,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV002-B",
+      "stage": "gate",
+      "candidate_count": 24,
+      "group_count": 9,
+      "request_sha256": "5e5efbf2952783bc3f160e0c4990cd6ec276970fc54febe516f337e4cb15b1e7",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV002-B",
+      "stage": "flat_capped",
+      "candidate_count": 24,
+      "group_count": 9,
+      "request_sha256": "bd14bf9269ed4283e02344315e3381c7ba13b107598c562a53d01e76dd263068",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV002-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 24,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV002-B",
+      "stage": "filtered_capped",
+      "candidate_count": 24,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV002-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 24,
+      "group_count": 9,
+      "request_sha256": "2c1aaa4b3aa57dd3ee0b2e1df087fc68cf6dda92713e5ad992f9d47d883fce86",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT106-A",
+      "stage": "gate",
+      "candidate_count": 19,
+      "group_count": 7,
+      "request_sha256": "586d5ca4c3860ea83901e33d8b69bbb4260ce392d81c98d512c22985dfa49060",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT106-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 19,
+      "group_count": 7,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT106-A",
+      "stage": "filtered_capped",
+      "candidate_count": 19,
+      "group_count": 7,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT106-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 19,
+      "group_count": 7,
+      "request_sha256": "6e4be479730c02e98b1ddc219b9077d5f65df7647690eefdf7863aab9e58dbed",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT106-A",
+      "stage": "flat_capped",
+      "candidate_count": 19,
+      "group_count": 7,
+      "request_sha256": "0749c8b9115f5e6f25aa47954ef14f9ccd822dfc1257eac14f0017cc76597136",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV004-B",
+      "stage": "gate",
+      "candidate_count": 39,
+      "group_count": 11,
+      "request_sha256": "ec30d623af5a62ea125e1b8d0ec9dbe83f54bd3f95d4052b9a92233ea2153d9c",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV004-B",
+      "stage": "filtered_capped",
+      "candidate_count": 39,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV004-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 39,
+      "group_count": 11,
+      "request_sha256": "5cf84716b68a641acad2371c5963a5e8922e2c9ab060767a60b531dbe5af754d",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV004-B",
+      "stage": "flat_capped",
+      "candidate_count": 39,
+      "group_count": 11,
+      "request_sha256": "44395c9ef3c21077105d850a6e0089b8a453caa07f3dc5b9dea773e38ad56f96",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV004-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 39,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV016-A",
+      "stage": "gate",
+      "candidate_count": 40,
+      "group_count": 14,
+      "request_sha256": "8a53903602fc861037c85545dacadc9abdd2f55446f504ee2206b71509cb09c3",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV016-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 40,
+      "group_count": 14,
+      "request_sha256": "4092c0a4c373500be5794bac983a61d3df48dc56db51fb90523caaf865e33dd4",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV016-A",
+      "stage": "flat_capped",
+      "candidate_count": 40,
+      "group_count": 14,
+      "request_sha256": "08e6db605e2c22e1f3249b2c5929ea39809a368667b2ec318dcd29f2d2be7cdc",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV016-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 40,
+      "group_count": 14,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV016-A",
+      "stage": "filtered_capped",
+      "candidate_count": 40,
+      "group_count": 14,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "LT01-B",
+      "stage": "gate",
+      "candidate_count": 21,
+      "group_count": 8,
+      "request_sha256": "941bb15bb2748065cd469cbe0610c4d12a95596f3df9044a090d8d6afd69298f",
+      "dependency": null
+    },
+    {
+      "case_id": "LT01-B",
+      "stage": "flat_capped",
+      "candidate_count": 21,
+      "group_count": 8,
+      "request_sha256": "76f516527611fb9c79f56d05fb69dc8ce8849c161e85001fe495147999377610",
+      "dependency": null
+    },
+    {
+      "case_id": "LT01-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 21,
+      "group_count": 8,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "LT01-B",
+      "stage": "filtered_capped",
+      "candidate_count": 21,
+      "group_count": 8,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "LT01-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 21,
+      "group_count": 8,
+      "request_sha256": "ca27020408a5daa7010eb72ee10d8bfea14564ebb4354dcd0a6d13558f275ab1",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV013-A",
+      "stage": "gate",
+      "candidate_count": 29,
+      "group_count": 11,
+      "request_sha256": "852530572d0c20397b17ac82fc6c9c10ad0a6503b8b637bf53c3e6df8e2976d2",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV013-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 29,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV013-A",
+      "stage": "filtered_capped",
+      "candidate_count": 29,
+      "group_count": 11,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV013-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 29,
+      "group_count": 11,
+      "request_sha256": "34361791494929531b8e2b803bdc167647e8737a11daa93596f12f8f21fa55f5",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV013-A",
+      "stage": "flat_capped",
+      "candidate_count": 29,
+      "group_count": 11,
+      "request_sha256": "ccd94960d3779b3d50adb86fb69f5c697287766d0577a741b20974f803bd0da3",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV025-A",
+      "stage": "gate",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": "8f285853582f9d1d58c4092fa40a6ef0c3ea89b7ab0027bc16a3c7b5ce2fc690",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV025-A",
+      "stage": "filtered_capped",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV025-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": "97b73162a200cb2eb981dae5840880f47ff7e1361cdbc97622127904b8f54296",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV025-A",
+      "stage": "flat_capped",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": "c51c1e60fee9b3335e6f56a0898cc8d3127e745c76ecacbb7a42f4fbb772c0cf",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV025-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 15,
+      "group_count": 5,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "LV04-B",
+      "stage": "gate",
+      "candidate_count": 36,
+      "group_count": 12,
+      "request_sha256": "f588d7f78a2b44b6000772ead4ccba21ba257c51d9359640ff4ab92c64f40f2c",
+      "dependency": null
+    },
+    {
+      "case_id": "LV04-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 36,
+      "group_count": 12,
+      "request_sha256": "1a01cc802fb953083482f7bf53e94d10b25d40c6fede73bb4c2a16f11426a0b5",
+      "dependency": null
+    },
+    {
+      "case_id": "LV04-B",
+      "stage": "flat_capped",
+      "candidate_count": 36,
+      "group_count": 12,
+      "request_sha256": "7b40eefd8079aedf57ed33db6e9ee94b44955026dea726d84b1a277b9a894905",
+      "dependency": null
+    },
+    {
+      "case_id": "LV04-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 36,
+      "group_count": 12,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "LV04-B",
+      "stage": "filtered_capped",
+      "candidate_count": 36,
+      "group_count": 12,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV034-B",
+      "stage": "gate",
+      "candidate_count": 16,
+      "group_count": 4,
+      "request_sha256": "82682d8dc14a126266b3ebc7479102f2566ad8697508bd2106990596c926e896",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV034-B",
+      "stage": "flat_capped",
+      "candidate_count": 16,
+      "group_count": 4,
+      "request_sha256": "2dbbd79410aeeda1c78d821dd159f8afb272f9dcf94663713732ad80b40e032e",
+      "dependency": null
+    },
+    {
+      "case_id": "BRV034-B",
+      "stage": "filtered_uncapped",
+      "candidate_count": 16,
+      "group_count": 4,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV034-B",
+      "stage": "filtered_capped",
+      "candidate_count": 16,
+      "group_count": 4,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRV034-B",
+      "stage": "flat_uncapped",
+      "candidate_count": 16,
+      "group_count": 4,
+      "request_sha256": "c19f69f37a01600bb64722ac1af03d48ac6fdcf432871c87fe94388e280209c7",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT082-A",
+      "stage": "gate",
+      "candidate_count": 18,
+      "group_count": 6,
+      "request_sha256": "c87c60bd5a091da71f686b3caf5051ad6fdde9c2c9754cf8bf07a1fdd4c5f4bf",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT082-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 18,
+      "group_count": 6,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT082-A",
+      "stage": "filtered_capped",
+      "candidate_count": 18,
+      "group_count": 6,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT082-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 18,
+      "group_count": 6,
+      "request_sha256": "5d71a1002f0c3b5a12475340a9480dbd260953aec0b8444abf72238b774d3821",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT082-A",
+      "stage": "flat_capped",
+      "candidate_count": 18,
+      "group_count": 6,
+      "request_sha256": "d54b74f2eaa89b12863d20078287252a58aa7780c53ebd40c5625aafb2b4535e",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT035-A",
+      "stage": "gate",
+      "candidate_count": 23,
+      "group_count": 9,
+      "request_sha256": "1f83fcfa54e11849f9be722d4c5ebe97b88ac9656f5fe6f616bef77e222b6792",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT035-A",
+      "stage": "filtered_capped",
+      "candidate_count": 23,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    },
+    {
+      "case_id": "BRT035-A",
+      "stage": "flat_uncapped",
+      "candidate_count": 23,
+      "group_count": 9,
+      "request_sha256": "e3d2a9e12ea4eff3fd318dc893a382ddb7954b2b572241682c4b4eb11e5ebfd6",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT035-A",
+      "stage": "flat_capped",
+      "candidate_count": 23,
+      "group_count": 9,
+      "request_sha256": "563cb6410fc10112889b2b2090df65e1d40172f536b9fae493504fa439b1d9e3",
+      "dependency": null
+    },
+    {
+      "case_id": "BRT035-A",
+      "stage": "filtered_uncapped",
+      "candidate_count": 23,
+      "group_count": 9,
+      "request_sha256": null,
+      "dependency": "same-case gate"
+    }
+  ],
+  "training_executed": false,
+  "sealed_data_used": false,
+  "service_changed": false
+}
