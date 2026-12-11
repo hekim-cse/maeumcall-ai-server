@@ -174,3 +174,36 @@ def test_repeated_unknown_or_uncertain_stays_excluded_from_known_precision():
         "remain_uncertain",
         "remain_uncertain",
     ]
+
+
+@pytest.mark.parametrize("case_id", ["", " \t\n"])
+def test_blank_case_identity_rejected(case_id):
+    with pytest.raises(ValueError, match="case identity must be nonblank"):
+        score_case(case_id=case_id, references=[], predictions=[], semantic_rows=[])
+
+
+@pytest.mark.parametrize("rid", ["", " \t\n"])
+def test_blank_reference_identity_rejected(rid):
+    with pytest.raises(ValueError, match="invalid or duplicate reference"):
+        score([reference(rid, (1, 0, 5))], [])
+
+
+@pytest.mark.parametrize("occurrence", ["", "none", "unknown"])
+def test_invalid_reference_occurrence_enum_rejected(occurrence):
+    with pytest.raises(ValueError, match="invalid or duplicate reference"):
+        score([reference("R1", (1, 0, 5), occurrence)], [])
+
+
+def test_permitted_extra_metadata_does_not_change_coordinate_score():
+    ref = reference("R1", (1, 1, 9))
+    row = alternative((1, 0, 9))
+    original = score([ref], [(1, 0, 9)], [row])
+    enriched_ref = {**ref, "quote": "reference text", "quote_sha256": "extra provenance"}
+    enriched_alias = {
+        **row,
+        "candidate_id": "C1-V2-P001",
+        "source_hold_batch": "initial",
+        "quote": "alternative text",
+        "reason": "review rationale",
+    }
+    assert score([enriched_ref], [(1, 0, 9)], [enriched_alias]) == original
