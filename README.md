@@ -359,6 +359,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 [유형별 대조 구간 추가 채택 및 의미 계약 검토](docs/portfolio/nlu_safety_public_recall_bulk_targeted_adoption.md): 추가 음성 32개·보류 57개 채택, 누적 53/112개. 무사건 음성 수량 목표만 충족, 의미 대체/정확 경계 분리 검토 및 독립성 관문 미충족. 학습/운영 미승인.
 [의미 대체 구간 채택 및 정확·의미 이중 평가](docs/portfolio/nlu_safety_public_recall_bulk_semantic_adoption.md): 기존 정확 판단을 보존하며 별도 의미 충분 14개, 불충분 7개, 추가 보류 3개 채택. 일대일 매칭, 미판정·중복 분리. 개발 평가 전용, 학습 및 서비스 미승인.
 [고정 후보 격자 실모델 이중 평가](docs/portfolio/nlu_safety_bulk_lattice_pair_result.md): 36발화·2모델·2조건 총 144회. Kanana/Qwen 모두 엄격 F1 0, 승인된 의미 적중 0/23; Qwen 계약 통과 14/36→18/36, 원시 겹침과 빈 선택 부재가 병목. 기노출 개발 진단, 서비스 변경 없음.
+[사건 존재·후보 그룹화·단일 선택·보류 단계 비교](docs/portfolio/nlu_safety_staged_ablation_result.md): 같은 Kanana Q5 36발화·180회. 존재 판별 29/36(언급 분류), 무사건 원시 비어 있지 않은 선택 13/13→3/13, 미발생 참조 4건 누락. 그룹 맵은 과잉 선택을 악화시키며 전 조건 승인 정확 F1 0. 개발 진단, 서비스 모델 유지.
 
 ---
 
