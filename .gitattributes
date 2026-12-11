@@ -47,3 +47,6 @@ experiments/as_safety_inventory_selection.py text eol=lf
 experiments/as_safety_inventory_selection_v2.py text eol=lf
 experiments/as_safety_v2/source_lattice.py text eol=lf
 experiments/as_safety_v2/quotes.py text eol=lf
+
+# Byte-pinned dual semantic/strict scorer for offline audit.
+experiments/as_safety_v2/semantic_span_scoring.py text eol=lf
