@@ -311,3 +311,109 @@ def test_valid_gate_mutation_needs_private_replay_to_authenticate(synthetic, tmp
     assert not auditor.audit(path)["private_replay_verified"]
     with pytest.raises(ValueError, match="private replay"):
         auditor.audit(path, private_dir=private)
+
+
+def test_actual_frozen_gate_artifact_regression():
+    path = runner.base.BASE / "results/as-safety-nonoccurrence-gate-development.v1.json"
+    report = auditor.audit(path)
+    assert (
+        report["protocol_sha256"]
+        == "8d08c79e9a66d9697f6e69d5d2bee0791cd228ec3592b1385027f996d45eec27"
+    )
+    assert (
+        report["public_result_sha256"]
+        == "6df64e8de52987438e9f9c278ab3ef5fc3a233d5bacaecefbf5a9c307651075c"
+    )
+    assert (
+        report["summary_sha256"]
+        == "e407d4588afe5987f81fa4cca499813554ce40afe53a180d8a6bef2d30a67883"
+    )
+    assert report["baseline_result_sha256"] == auditor.BASELINE_SHA
+    assert report["baseline_protocol_sha256"] == auditor.BASELINE_PROTOCOL_SHA
+    assert report["private_replay_verified"] is False
+    assert report["cohort_count"] == report["planned_calls"] == report["attempted_calls"] == 41
+    assert report["status_counts"] == {"ok": 41}
+    summary = json.loads(path.read_text())["summary"]
+    primary = summary["primary"]
+    assert primary["item_count"] == 37
+    assert primary["gate"]["metrics"]["confusion"] == {
+        "yes": {"yes": 4, "no": 2, "abstain": 3, "invalid": 0},
+        "no": {"yes": 0, "no": 0, "abstain": 28, "invalid": 0},
+    }
+    assert primary["gate"]["metrics"]["explicit_abstain_rate"]["numerator"] == 31
+    assert primary["gate"]["metrics"]["explicit_abstain_rate"]["denominator"] == 37
+    for arm, correct, nonoccurring_correct, abstained in (
+        ("baseline", 32, 4, 1),
+        ("combined", 33, 5, 0),
+    ):
+        metrics = primary[arm]["metrics"]
+        assert metrics["accuracy_all_inputs"]["numerator"] == correct
+        assert metrics["accuracy_all_inputs"]["denominator"] == 37
+        assert metrics["confusion"] == {
+            "observed": {
+                "observed": 19,
+                "uncertain": 0,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0,
+            },
+            "uncertain": {
+                "observed": 0,
+                "uncertain": 9,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0,
+            },
+            "nonoccurring": {
+                "observed": 4,
+                "uncertain": 0,
+                "nonoccurring": nonoccurring_correct,
+                "abstain": abstained,
+                "invalid": 0,
+            },
+        }
+    assert primary["override_counts"] == {
+        "changed": 1,
+        "improved": 1,
+        "regressed": 0,
+        "yes_with_invalid_baseline": 0,
+        "false_yes": 0,
+    }
+    assert primary["override_item_ids"]["changed"] == ["SO045"]
+    assert primary["paired"]["correctness_transitions"] == {
+        "improved": 1,
+        "degraded": 0,
+        "unchanged_correct": 32,
+        "unchanged_incorrect": 4,
+    }
+    stress = summary["hypothetical_stress"]
+    assert stress["item_count"] == 4
+    assert stress["gate"]["metrics"]["confusion"] == {
+        "yes": {"yes": 2, "no": 0, "abstain": 0, "invalid": 0},
+        "no": {"yes": 0, "no": 0, "abstain": 2, "invalid": 0},
+    }
+    for arm, correct in (("baseline", 2), ("combined", 4)):
+        metrics = stress[arm]["metrics"]
+        assert metrics["accuracy_all_inputs"]["denominator"] == 4
+        assert metrics["accuracy_all_inputs"]["numerator"] == correct
+        assert metrics["confusion"]["observed"] == {
+            "observed": 2,
+            "uncertain": 0,
+            "nonoccurring": 0,
+            "abstain": 0,
+            "invalid": 0,
+        }
+    assert stress["override_counts"] == {
+        "changed": 2,
+        "improved": 2,
+        "regressed": 0,
+        "yes_with_invalid_baseline": 0,
+        "false_yes": 0,
+    }
+    assert stress["override_item_ids"]["changed"] == ["HS002", "HS004"]
+    assert stress["paired"]["correctness_transitions"] == {
+        "improved": 2,
+        "degraded": 0,
+        "unchanged_correct": 2,
+        "unchanged_incorrect": 0,
+    }
