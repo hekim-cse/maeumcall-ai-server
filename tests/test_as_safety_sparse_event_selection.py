@@ -234,6 +234,11 @@ def test_gated_out_candidate_is_not_approved_or_erased_from_raw_diagnostic(latti
         (_json("P001", decision="no_event"), "selection_decision_conflict"),
         (_json(decision=" "), "selection_decision_invalid"),
         (_json("P001", occurrence=" "), "occurrence_invalid"),
+        (_json("P001", occurrence="reported"), "occurrence_invalid"),
+        (
+            '{"decision":"select","events":[{"event_id":"P001","occurrence":"observed","extra":true}]}',
+            "event_fields_invalid",
+        ),
         (_json("P999"), "candidate_id_invalid"),
         ('{"decision":"no_event","events":[],"extra":false}', "selection_fields_invalid"),
         ('{"decision":"no_event","events":1e400}', "nonfinite_number"),

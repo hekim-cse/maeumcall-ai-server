@@ -17,6 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 from experiments.as_safety_v2.sparse_event_scoring import summarize
+from experiments.as_safety_v2.sparse_event_scoring_v2 import summarize as summarize_reviewed
 from experiments.as_safety_v2.sparse_event_selection import (
     GATE_DECISIONS,
     SELECTION_DECISIONS,
@@ -27,6 +28,7 @@ from experiments.as_safety_v2.staged_event_ablation_v2 import parse_finite_model
 from experiments.as_safety_v2.staged_evidence_v2 import guard_result_path, private_bytes
 from experiments.as_safety_v2.staged_grouping import group_candidates
 from experiments.as_safety_v4.contract import MAX_EVENTS, OCCURRENCES
+from scripts import as_safety_sparse_replay_v2 as replay_reviewed
 from scripts import run_as_safety_sparse_ablation as runner
 
 HEADER_FIELDS = frozenset(
@@ -76,6 +78,21 @@ SPARSE_FAILURES = PARSE_FAILURES | {
     "selection_group_duplicate",
     "selection_order_invalid",
 }
+# These checks occur only after the array-size check in decode_selection.
+# If every raw ID resolves, a reported over-limit array cannot have failed
+# first at one of these later checks. Earlier fields/decision errors remain
+# possible even for an over-limit array.
+POST_COUNT_FAILURES = frozenset(
+    {
+        "selection_decision_conflict",
+        "event_fields_invalid",
+        "candidate_id_invalid",
+        "candidate_group_excluded",
+        "occurrence_invalid",
+        "selection_group_duplicate",
+        "selection_order_invalid",
+    }
+)
 
 
 def _same(left, right):
@@ -219,7 +236,7 @@ def _verify_skip(row, skip, gate, dependency):
         raise ValueError("public skipped selection decision differs")
 
 
-def _verify_completion(row, *, last):
+def _verify_completion(row):
     """Return transport/length status or None for a fully received completion."""
     if (
         row["kind"] != "call"
@@ -236,7 +253,10 @@ def _verify_completion(row, *, last):
             type(transport) is not str
             or transport not in runner.previous.TRANSPORT_CODES
             or finish != "transport_error"
-            or (transport not in runner.previous.CONTINUABLE_TRANSPORT and not last)
+            # This reviewed audit certifies only completed results with no
+            # fatal transport at ANY slot. The historical runner's final-slot
+            # exception remains pinned but is not a valid reviewed completion.
+            or transport not in runner.previous.CONTINUABLE_TRANSPORT
         ):
             raise ValueError("public transport or stop policy differs")
         expected = "transport:" + transport
@@ -340,6 +360,7 @@ def _verify_selection(row, groups, allowed_groups, completion_error):
     # predicate on unavailable raw text or certify the first actual error.
     if raw and (
         (status == "selection_count_invalid" and len(raw) <= maximum)
+        or (len(raw) > maximum and status in POST_COUNT_FAILURES)
         or (status == "candidate_group_excluded" and set(raw) <= set(eligible))
         or (status == "selection_group_duplicate" and len({all_coords[c] for c in raw}) == len(raw))
         or (status == "selection_order_invalid" and raw == sorted(raw))
@@ -347,7 +368,7 @@ def _verify_selection(row, groups, allowed_groups, completion_error):
         raise ValueError("public sparse failure contradicts available raw geometry")
 
 
-def _verify_stage(row, spec, message, lattice, gate, *, last):
+def _verify_stage(row, spec, message, lattice, gate):
     groups = group_candidates(lattice)
     gate_stage = spec["stage"] == "gate"
     fields = set(spec) | META_FIELDS | (GATE_FIELDS if gate_stage else SELECT_FIELDS)
@@ -370,7 +391,7 @@ def _verify_stage(row, spec, message, lattice, gate, *, last):
     if skip:
         _verify_skip(row, skip, gate, dependency)
         return
-    completion_error = _verify_completion(row, last=last)
+    completion_error = _verify_completion(row)
     if gate_stage:
         _verify_gate(row, groups, completion_error)
     else:
@@ -397,10 +418,14 @@ def _verify_public(public, protocol_sha, plan, cases, lattices, semantic):
     if type(stages) is not list or len(stages) != len(plan):
         raise ValueError("public stage coverage differs")
     gate = None
-    for index, (row, (spec, message, lattice)) in enumerate(zip(stages, plan, strict=True), 1):
-        _verify_stage(row, spec, message, lattice, gate, last=index == len(plan))
+    for row, (spec, message, lattice) in zip(stages, plan, strict=True):
+        _verify_stage(row, spec, message, lattice, gate)
         if spec["stage"] == "gate":
             gate = row
+    if not replay_reviewed.is_complete(
+        stages, public["runtime_final_attested"], public["planned_slots"]
+    ):
+        raise ValueError("reviewed completion policy differs")
     calls = sum(row["kind"] == "call" for row in stages)
     skips = len(stages) - calls
     if public["completion_calls"] != calls:
@@ -408,23 +433,24 @@ def _verify_public(public, protocol_sha, plan, cases, lattices, semantic):
     rows = runner.compose(stages)
     if len(rows) != 144 or not _same(rows, public["rows"]):
         raise ValueError("public logical arm composition differs")
-    recomputed = summarize(
-        cases,
-        semantic,
-        rows,
-        allowed_coordinates={
+    scoring_kwargs = {
+        "allowed_coordinates": {
             cid: [_position(c) for c in lat.candidates] for cid, lat in lattices.items()
         },
-        group_coordinates={
+        "group_coordinates": {
             cid: {
                 group.id: [_position(c) for c in group.candidates]
                 for group in group_candidates(lat)
             }
             for cid, lat in lattices.items()
         },
-    )
+    }
+    recomputed = summarize(cases, semantic, rows, **scoring_kwargs)
     if not _same(recomputed, public["summary"]):
         raise ValueError("public recomputed summary differs")
+    reviewed = summarize_reviewed(cases, semantic, rows, **scoring_kwargs)
+    if not _same(recomputed, reviewed):
+        raise ValueError("reviewed summary differs from the frozen historical result")
     return {
         "case_count": len(cases),
         "reference_count": sum(len(case["references"]) for case in cases),
@@ -443,6 +469,7 @@ def _verify_public(public, protocol_sha, plan, cases, lattices, semantic):
         },
         "request_contrast_counts": _request_contrasts(stages, cases),
         "summary_sha256": runner.base.sha(runner.base.bytes_json(recomputed)),
+        "reviewed_summary_reproduced": True,
         "public_raw_diagnostics_scope": "reported ID-resolved coordinates and decisions, not authenticated model text; optional private replay checks reconstructed bytes",
     }
 
@@ -493,10 +520,14 @@ def audit(result_path: Path, *, private_dir: Path | None = None):
         replay = runner.replay(Path(private_dir))
         if raw != runner.base.bytes_json(replay):
             raise ValueError("private replay and public result bytes differ")
+        reviewed_replay = replay_reviewed.replay(Path(private_dir))
+        if raw != runner.base.bytes_json(reviewed_replay):
+            raise ValueError("reviewed private replay and frozen public result bytes differ")
     return {
         "protocol_sha256": context[0],
         "public_result_sha256": runner.base.sha(raw),
         "private_replay_verified": private_dir is not None,
+        "reviewed_private_replay_verified": private_dir is not None,
         **findings,
     }
 

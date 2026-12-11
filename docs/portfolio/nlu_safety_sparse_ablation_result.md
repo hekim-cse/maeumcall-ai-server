@@ -6,7 +6,7 @@
 
 ## 2×2 결과
 
-A 전체 후보/비제한, B 전체 후보/제한, C 그룹 필터/비제한, D 그룹 필터/제한. 모든 조건 동일 희소 배열, cap은 같은 후보의 스키마 `maxItems`만 변경, 필터는 gate가 ordinary인 그룹만 제거. 승인에는 모든 조건 공통 최대 3·원문 순서·겹침 금지 계약. 원시 결과가 거절되면 점수에 사용하지 않는다.
+A 전체 후보/비제한, B 전체 후보/제한, C 그룹 필터/비제한, D 그룹 필터/제한. 모든 조건 동일 희소 배열, cap은 같은 후보의 스키마 `maxItems`만 변경, 필터는 gate가 ordinary인 그룹만 제거. 승인에는 모든 조건 공통 최대 3·원문 순서·겹침 금지 계약. 거절된 선택은 승인 정확·의미 지표에는 포함하지 않는다. 정상 종료 후 배열의 모든 후보 ID를 좌표로 해석할 수 있으면 원시 선택량, 초과, 겹침 등 원시 지표에는 포함한다.
 
 | 지표 | A 전체/비제한 | B 전체/제한 | C 필터/비제한 | D 필터/제한 |
 |---|---:|---:|---:|---:|
@@ -57,4 +57,12 @@ A 전체 후보/비제한, B 전체 후보/제한, C 그룹 필터/비제한, D 
 
 ## 증거 및 재현
 
-공개 [결과](../../evals/structured_nlu/results/as-safety-sparse-ablation-development.v1.json) SHA-256 `f4336cccb5d8d3a48b5d5321b42d48bf8e17772769d6c8e3480450f36b8fb287`, 원래 집계 SHA-256 `aa346f8066516a65868a1d063eca1f00ac7b894adae92096f5c5b3ca7d18a98a`. `python -m scripts.audit_as_safety_sparse_ablation --public-result <RESULT>`로 180 계획·요청 파생·후보, 집계 검증. `--private-dir <DIR>` 추가 시 저장소 밖 원시 증거의 byte replay를 확인(실제 전수 일치); 공개 좌표만으로 원본 모델 응답을 인증할 수 없다. 각 호출 직전/후 모델/런타임 비교, 시작 및 종료 식별값은 private 기록. 이전 리뷰의 versioned 원자적 저장/경로 guard/유한 값 파싱을 새 프로토콜에서 사용. Docker 컨테이너 제거 및 Desktop 종료, AWS·KT Cloud 미사용.
+공개 [결과](../../evals/structured_nlu/results/as-safety-sparse-ablation-development.v1.json) SHA-256 `f4336cccb5d8d3a48b5d5321b42d48bf8e17772769d6c8e3480450f36b8fb287`, 원래 집계 SHA-256 `aa346f8066516a65868a1d063eca1f00ac7b894adae92096f5c5b3ca7d18a98a`. `python -m scripts.audit_as_safety_sparse_ablation --public-result <RESULT>`로 180 계획·요청 파생·후보, 집계 검증. `--private-dir <DIR>` 추가 시 저장소 밖 원시 증거의 byte replay를 확인(실행자 보고: 별도 비공개 증거를 전수 재생해 공개 파일과 바이트 단위 일치); 저장소 CI는 실제 공개 결과 검증과 합성 비공개 증거의 재생을 수행한다. 실제 비공개 원시 파일은 저장소 밖에 있어 공개 좌표만으로 원본 모델 응답을 인증할 수 없다. 각 호출 직전/후 모델/런타임 비교, 시작 및 종료 식별값은 private 기록. 이전 리뷰의 versioned 원자적 저장/경로 guard/유한 값 파싱을 새 프로토콜에서 사용. Docker 컨테이너 제거 및 Desktop 종료, AWS·KT Cloud 미사용.
+
+## 리뷰 보완 및 고정 기록 보존
+
+CodeRabbit 지적을 반영해 원시 지표의 ID 해석 범위, 비공개 재생의 공개 CI와 실행자 보고 범위를 명시했다. 공개 감사에서 원시 선택 수 상한보다 나중 단계의 불가능한 오류 코드와 잘못된 gate enum/추가 필드를 거절하도록 회귀 검증을 보강한다.
+
+- [보완 채점 계약](../../experiments/as_safety_v2/sparse_event_scoring_v2.py): 고정 그룹맵 필수, 공유 gate 실패 사유 일치 검증. 새 wrapper를 공개 감사에 연결하여 역사 집계와 정확히 같은 수치임을 검증. 잘못된 그룹/보류 그룹의 손실을 두 filtered arm이 동시에 갖는 사례를 포함해 테스트한다.
+- [보완 재생/후속 실행 계약](../../scripts/as_safety_sparse_replay_v2.py): 종료 카운터의 엄격한 JSON 정수 검사, 게시된 증거의 동일 inode 임시 이름만 허용하는 파일 목록 확인(임의 파일 삭제 없음), 치명적 전송 오류가 마지막 슬롯에 있더라도 불완결로 처리, 결과 상위 경로 사전 검사. 새 재생기로 실제 원시 증거를 다시 대조한다. **후속 모델 호출 전 새 프로토콜에서 이 실행 경계들을 연결·핀 고정해야 하며, 과거 실행기는 역사 재현용으로 보존한다.** 이번에는 재실행하지 않는다.
+- 실제 종료 카운터 180/180은 int, raw 증거 183파일(숫자 슬롯180 + 시작/준비/종료), 임시 leftover 0, 권한 0700/0600, 전 슬롯 `stop`·전송 오류 없음. 실제 결과는 지적된 오류 경계에 해당하지 않으며 원래 사전 고정 프로토콜/공개 결과/집계 해시는 유지한다.

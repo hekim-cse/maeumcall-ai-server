@@ -203,11 +203,17 @@ def test_public_and_private_replay_exact(tmp_path, synthetic):
     public = auditor.audit(path)
     verified = auditor.audit(path, private_dir=private)
     assert public["private_replay_verified"] is False
-    assert verified == {**public, "private_replay_verified": True}
+    assert public["reviewed_private_replay_verified"] is False
+    assert verified == {
+        **public,
+        "private_replay_verified": True,
+        "reviewed_private_replay_verified": True,
+    }
     assert (verified["case_count"], verified["reference_count"]) == (36, 23)
     assert (verified["stage_count"], verified["logical_row_count"]) == (180, 144)
     assert verified["completion_calls"] == 176 and verified["skipped_slots"] == 4
     assert verified["skip_reasons"] == {"all_groups_ordinary": 2, "gate_error": 2}
+    assert verified["reviewed_summary_reproduced"] is True
     assert "not authenticated model text" in verified["public_raw_diagnostics_scope"]
     contrasts = verified["request_contrast_counts"]
     assert contrasts["flat_uncapped->flat_capped"] == {
@@ -301,6 +307,31 @@ def test_gate_missing_group_key(tmp_path, synthetic):
         auditor.audit(_save(tmp_path, result))
 
 
+@pytest.mark.parametrize("invalid", ["no_event", " \t\n ", None])
+def test_public_gate_invalid_enum_and_whitespace_rejected_before_summary(
+    tmp_path, synthetic, invalid
+):
+    _, result = synthetic
+    gate = _find(result, stage="gate", status="ok")
+    gate["decisions"][next(iter(gate["decisions"]))] = invalid
+    with pytest.raises(ValueError, match="gate choices"):
+        auditor.audit(_save(tmp_path, result))
+
+
+@pytest.mark.parametrize("location", ["group", "stage"])
+def test_public_gate_unknown_fields_rejected_before_summary(tmp_path, synthetic, location):
+    _, result = synthetic
+    gate = _find(result, stage="gate", status="ok")
+    if location == "group":
+        gate["decisions"]["G999"] = "event"
+        expected = "gate choices"
+    else:
+        gate["unknown_field"] = "ignored?"
+        expected = "stage fields"
+    with pytest.raises(ValueError, match=expected):
+        auditor.audit(_save(tmp_path, result))
+
+
 def test_skip_cannot_claim_abstain_or_unrelated_digest(tmp_path, synthetic):
     _, result = synthetic
     stage = _find(result, stage="filtered_capped", kind="skip", status="ok")
@@ -338,6 +369,52 @@ def test_sparse_valid_over_cap_is_not_common_approved(tmp_path, synthetic):
     capped["status"] = "events_invalid"
     with pytest.raises(ValueError, match="sparse-valid decision"):
         auditor.audit(_save(tmp_path, result))
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "selection_decision_conflict",
+        "event_fields_invalid",
+        "candidate_group_excluded",
+        "occurrence_invalid",
+        "selection_group_duplicate",
+        "selection_order_invalid",
+    ],
+)
+def test_over_limit_raw_array_cannot_report_later_validation_failure(tmp_path, synthetic, status):
+    _, result = synthetic
+    if status == "candidate_group_excluded":
+        stage = _find(result, stage="filtered_capped", kind="call")
+        _, lattices, _ = runner.previous.inputs()
+        lattice = lattices[stage["case_id"]]
+        excluded = next(g for g in group_candidates(lattice) if g.id not in stage["allowed_groups"])
+        stage.update(
+            raw_coordinates=[list(_position(excluded.candidates[0]))] * 4,
+            predictions=[],
+            selection_valid=False,
+            decision=None,
+            abstained=None,
+        )
+    else:
+        stage = _find(result, stage="flat_capped", status="selection_count_invalid")
+    assert len(stage["raw_coordinates"]) == 4
+    # Satisfy geometry checks for duplicate, order and excluded-group
+    # statuses wherever possible: the known array size is still conclusive.
+    stage["raw_coordinates"][-1] = stage["raw_coordinates"][0]
+    stage["status"] = status
+    with pytest.raises(ValueError, match="sparse failure contradicts available raw geometry"):
+        auditor.audit(_save(tmp_path, result))
+
+
+@pytest.mark.parametrize("status", ["selection_fields_invalid", "selection_decision_invalid"])
+def test_over_limit_raw_array_can_report_earlier_validation_failure(tmp_path, synthetic, status):
+    _, result = synthetic
+    stage = _find(result, stage="flat_capped", status="selection_count_invalid")
+    stage["status"] = status
+    _recompose(result)
+    report = auditor.audit(_save(tmp_path, result))
+    assert report["status_counts_by_stage"]["flat_capped"][status] == 1
 
 
 def test_removed_geometry_cannot_be_approved(tmp_path, synthetic):
@@ -430,6 +507,27 @@ def test_fatal_transport_cannot_precede_more_slots(tmp_path, synthetic):
         auditor.audit(_save(tmp_path, result))
 
 
+def test_reviewed_complete_public_audit_rejects_final_slot_fatal_transport(tmp_path, synthetic):
+    _, result = synthetic
+    stage = result["stages"][-1]
+    assert stage["kind"] == "call"
+    stage.update(
+        transport_error="timeout",
+        finish_reason="transport_error",
+        status="transport:timeout",
+        selection_valid=False,
+        predictions=[],
+        raw_coordinates=[],
+        decision=None,
+        abstained=None,
+    )
+    _recompose(result)
+    # The original byte-pinned replay regarded an attempted final slot as
+    # complete. The review supplement deliberately does not certify it.
+    with pytest.raises(ValueError, match="stop policy"):
+        auditor.audit(_save(tmp_path, result))
+
+
 def test_public_composition_and_summary_are_exact(tmp_path, synthetic):
     _, result = synthetic
     result["rows"][0]["calls"] += 1
@@ -438,6 +536,20 @@ def test_public_composition_and_summary_are_exact(tmp_path, synthetic):
     _recompose(result)
     result["summary"]["not_real_metric"] = 1
     with pytest.raises(ValueError, match="recomputed summary"):
+        auditor.audit(_save(tmp_path, result))
+
+
+def test_reviewed_scoring_must_preserve_frozen_summary_bytes(tmp_path, synthetic, monkeypatch):
+    _, result = synthetic
+    original = auditor.summarize_reviewed
+
+    def changed_summary(*args, **kwargs):
+        summary = original(*args, **kwargs)
+        summary["reference_count"] += 1
+        return summary
+
+    monkeypatch.setattr(auditor, "summarize_reviewed", changed_summary)
+    with pytest.raises(ValueError, match="reviewed summary differs"):
         auditor.audit(_save(tmp_path, result))
 
 
@@ -450,6 +562,20 @@ def test_coherent_forged_public_latency_not_verified_by_private_evidence(tmp_pat
     assert auditor.audit(path)["private_replay_verified"] is False
     with pytest.raises(ValueError, match="private replay and public result bytes differ"):
         auditor.audit(path, private_dir=private)
+
+
+def test_reviewed_private_replay_must_preserve_frozen_bytes(tmp_path, synthetic, monkeypatch):
+    private, result = synthetic
+    original = auditor.replay_reviewed.replay
+
+    def changed_result(*args, **kwargs):
+        replayed = original(*args, **kwargs)
+        replayed["summary"]["reference_count"] += 1
+        return replayed
+
+    monkeypatch.setattr(auditor.replay_reviewed, "replay", changed_result)
+    with pytest.raises(ValueError, match="reviewed private replay"):
+        auditor.audit(_save(tmp_path, result), private_dir=private)
 
 
 def test_actual_public_artifact_reproduces_locked_experiment_without_private_evidence():
@@ -473,8 +599,10 @@ def test_actual_public_artifact_reproduces_locked_experiment_without_private_evi
     assert report["logical_row_count"] == 144
     assert report["completion_calls"] == 180
     assert report["skipped_slots"] == 0
+    assert report["reviewed_summary_reproduced"] is True
     assert report["skip_reasons"] == {}
     assert report["private_replay_verified"] is False
+    assert report["reviewed_private_replay_verified"] is False
     assert report["status_counts_by_stage"] == {
         "gate": {"ok": 36},
         "flat_uncapped": {"event_order_invalid": 1, "ok": 28, "selection_group_duplicate": 7},
