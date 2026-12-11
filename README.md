@@ -361,6 +361,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 [고정 후보 격자 실모델 이중 평가](docs/portfolio/nlu_safety_bulk_lattice_pair_result.md): 36발화·2모델·2조건 총 144회. Kanana/Qwen 모두 엄격 F1 0, 승인된 의미 적중 0/23; Qwen 계약 통과 14/36→18/36, 원시 겹침과 빈 선택 부재가 병목. 기노출 개발 진단, 서비스 변경 없음.
 [사건 존재·후보 그룹화·단일 선택·보류 단계 비교](docs/portfolio/nlu_safety_staged_ablation_result.md): 같은 Kanana Q5 36발화·180회. 존재 판별 29/36(언급 분류), 무사건 원시 비어 있지 않은 선택 13/13→3/13, 미발생 참조 4건 누락. 그룹 맵은 과잉 선택을 악화시키며 전 조건 승인 정확 F1 0. 개발 진단, 서비스 모델 유지.
 [전체 사건 수 제한과 그룹별 음성 판별 2×2 비교](docs/portfolio/nlu_safety_sparse_ablation_result.md): 같은 Kanana Q5 36발화·180회. 제한 적용 시 동일 승인(36/36)과 3개 초과 원시 선택 3→0건(필터 없음), 겹침 99→16쌍. 그룹 필터 후보 904→581·F1 3.64→7.55%, 미발생 경계 누락 4/5→5/5 및 관찰 후보 1개 제외. 기노출 개발 진단, 운영 적용 없음.
+[사건 의미 충분성과 발생 상태 분리 진단](docs/portfolio/nlu_safety_semantic_occurrence_diagnostic_result.md): 같은 Kanana Q5 76개 고유 구간, 113회. 의미 검수44개 정확도 22.73%, 충분 재현 4/37. 발생 상태 조건부 32/37(86.49%), 기존 실제 선택의 검수 구간 3/5→5/5 및 3/6→6/6, 의미 gate는 해당 정답 전부 거절. 기노출 개발 진단, 운영 미적용.
 
 ---
 
