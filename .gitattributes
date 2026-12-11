@@ -50,3 +50,6 @@ experiments/as_safety_v2/quotes.py text eol=lf
 
 # Byte-pinned dual semantic/strict scorer for offline audit.
 experiments/as_safety_v2/semantic_span_scoring.py text eol=lf
+
+# Byte-pinned bulk real-model comparison runner.
+scripts/run_as_safety_bulk_lattice_pair.py text eol=lf
