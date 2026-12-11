@@ -162,6 +162,7 @@ def test_latency_uses_all_attempts_and_retains_failed_timing():
         (lambda r: r[0].update(item_id="MISSING"), "out-of-scope or duplicate"),
         (lambda r: r[0].update(stage="unknown"), "out-of-scope or duplicate"),
         (lambda r: r[0].update(decision="observed"), "decision or status"),
+        (lambda r: r[1].update(decision="sufficient"), "decision or status"),
         (lambda r: r[0].update(status=" "), "decision or status"),
         (lambda r: r[0].update(status="failed", decision="abstain"), "decision or status"),
         (lambda r: r[0].update(decision=None), "decision or status"),
@@ -196,6 +197,8 @@ def test_attempt_mutations_rejected(mutate, match):
             "historical selection metadata",
         ),
         (lambda i: i[0].update(quote="원문과 다른 구간"), "not anchored"),
+        (lambda i: i[0].update(message=" \t\n"), "invalid source or candidate quote"),
+        (lambda i: i[0].update(quote=" \t\n"), "invalid source or candidate quote"),
         (lambda i: i[0]["coordinate"].update(clause_index=True), "invalid event coordinate"),
         (lambda i: i[1].update(case_id=i[0]["case_id"]), "case source text differs"),
     ],
@@ -214,3 +217,20 @@ def test_optional_empty_metric_strata_use_none_ratio():
     assert summary["semantic"]["reviewed_known"]["accuracy_all_inputs"]["ratio"] is None
     assert summary["occurrence"]["all_known"]["macro_f1"] is None
     assert summary["latency"]["occurrence"]["all_attempts"]["p50_seconds"] is None
+
+
+def test_runner_metadata_does_not_change_summary():
+    items, rows = _fixture()
+    expected = summarize(items, rows)
+    recorded_rows = [
+        {
+            **row,
+            "request_sha256": "a" * 64,
+            "evidence_sha256": "b" * 64,
+            "input_tokens": 120,
+            "finish_reason": "stop",
+            "transport_error": None,
+        }
+        for row in rows
+    ]
+    assert summarize(items, recorded_rows) == expected

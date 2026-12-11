@@ -138,3 +138,60 @@ def test_duplicate_or_unapproved_prior_rows_cannot_enter_the_cohort(frozen_input
     row["status"] = "event_order_invalid"
     with pytest.raises(ValueError, match="historical unapproved predictions present"):
         cohort_module._build(cases, lattices, semantic, unapproved)
+
+
+def test_unknown_approved_occurrence_cannot_enter_the_cohort(frozen_inputs):
+    cases, lattices, semantic, result = frozen_inputs
+    broken_result = deepcopy(result)
+    row = next(
+        row
+        for row in broken_result["rows"]
+        if row["arm"] in cohort_module.BASELINE_ARMS
+        and row["status"] == "ok"
+        and row["predictions"]
+    )
+    row["predictions"][0]["occurrence"] = "reported"
+    with pytest.raises(
+        ValueError, match="historical approval outside visible coordinates or state"
+    ):
+        cohort_module._build(cases, lattices, semantic, broken_result)
+
+
+def test_extra_approved_prediction_field_cannot_enter_the_cohort(frozen_inputs):
+    cases, lattices, semantic, result = frozen_inputs
+    broken_result = deepcopy(result)
+    row = next(
+        row
+        for row in broken_result["rows"]
+        if row["arm"] in cohort_module.BASELINE_ARMS
+        and row["status"] == "ok"
+        and row["predictions"]
+    )
+    row["predictions"][0]["extra"] = "unexpected"
+    with pytest.raises(ValueError, match="historical prediction fields differ"):
+        cohort_module._build(cases, lattices, semantic, broken_result)
+
+
+def test_whitespace_reference_quote_is_rejected(frozen_inputs):
+    cases, lattices, semantic, result = frozen_inputs
+    broken_cases = deepcopy(cases)
+    reference = next(case for case in broken_cases if case["references"])["references"][0]
+    reference["quote"] = " \t\n"
+    reference["quote_sha256"] = cohort_module.base.sha(reference["quote"].encode("utf-8"))
+    with pytest.raises(ValueError, match="reference differs from visible source"):
+        cohort_module._build(broken_cases, lattices, semantic, result)
+
+
+def test_whitespace_candidate_quote_is_rejected_even_with_matching_quote_hash(frozen_inputs):
+    cases, lattices, semantic, result = frozen_inputs
+    broken_lattices = dict(lattices)
+    cid, lattice = next(iter(broken_lattices.items()))
+    whitespace = " \t\n"
+    bad_candidate = replace(
+        lattice.candidates[0],
+        quote=whitespace,
+        quote_sha256=cohort_module.base.sha(whitespace.encode("utf-8")),
+    )
+    broken_lattices[cid] = replace(lattice, candidates=(bad_candidate, *lattice.candidates[1:]))
+    with pytest.raises(ValueError, match="frozen candidate source anchoring differs"):
+        cohort_module._build(cases, broken_lattices, semantic, result)
