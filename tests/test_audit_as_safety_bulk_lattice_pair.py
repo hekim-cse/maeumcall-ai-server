@@ -1,0 +1,248 @@
+"""Offline bulk model result verification using synthetic response evidence only."""
+
+import json
+import sys
+from copy import deepcopy
+
+import pytest
+
+from scripts import audit_as_safety_bulk_lattice_pair as audit
+from scripts import run_as_safety_bulk_lattice_pair as runner
+
+
+@pytest.fixture(scope="module")
+def context():
+    return audit._context()
+
+
+def public_result(context, count=2, *, model="kanana"):
+    protocol_sha, _, _, _, _, specs = context
+    rows = [
+        {
+            **spec,
+            "contract_valid": True,
+            "error": None,
+            "overflow": False,
+            "predictions": [],
+            "latency_ms": 12.0,
+            "raw_sha256": f"{i:064x}",
+            "finish_reason": "stop",
+            "transport_error": None,
+        }
+        for i, spec in enumerate(specs[:count], 1)
+    ]
+    return {
+        "scope": audit.SCOPE,
+        "model_name": model,
+        "model_sha256": runner.MODELS[model],
+        "protocol_sha256": protocol_sha,
+        "runtime_final_attested": count == len(specs),
+        "complete": count == len(specs),
+        "attempted_calls": count,
+        "planned_calls": len(specs),
+        "rows": rows,
+        "training_executed": False,
+        "sealed_data_used": False,
+        "service_changed": False,
+    }
+
+
+def test_partial_prefix_and_full_protocol_consistent(context):
+    protocol_sha, cases, subsets, semantic, allowed, specs = context
+    assert len(cases) == len(subsets) == 36 and len(semantic) == 24
+    assert len(specs) == 72
+    assert (
+        sum(
+            specs[i]["request_sha256"] == specs[i + 1]["request_sha256"]
+            for i in range(0, len(specs), 2)
+        )
+        == 24
+    )
+    assert all(allowed["v2"][cid][: len(old)] == old for cid, old in allowed["v1"].items())
+    for n in (0, 1, 2, 71, 72):
+        assert audit._verify_public(public_result(context, n), protocol_sha, specs) == "kanana"
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("scope", "unknown"),
+        ("model_sha256", "0" * 64),
+        ("protocol_sha256", "0" * 64),
+        ("attempted_calls", 3),
+        ("planned_calls", 2),
+        ("runtime_final_attested", True),
+        ("complete", True),
+        ("training_executed", True),
+        ("sealed_data_used", True),
+    ],
+)
+def test_bad_header_rejected(context, field, value):
+    protocol_sha, *_, specs = context
+    public = public_result(context)
+    public[field] = value
+    # Attestation of a partial attempted prefix is allowed after a fatal
+    # transport error, but not a claim of complete.
+    if field == "runtime_final_attested":
+        public["complete"] = True
+    with pytest.raises(ValueError, match="public result"):
+        audit._verify_public(public, protocol_sha, specs)
+
+
+def test_order_request_digest_and_terminal_transport_rejected(context):
+    protocol_sha, *_, specs = context
+    public = public_result(context, 4)
+    changed = deepcopy(public)
+    changed["rows"][0], changed["rows"][1] = changed["rows"][1], changed["rows"][0]
+    with pytest.raises(ValueError, match="row/order"):
+        audit._verify_public(changed, protocol_sha, specs)
+    changed = deepcopy(public)
+    changed["rows"][0]["request_sha256"] = "f" * 64
+    with pytest.raises(ValueError, match="row/order"):
+        audit._verify_public(changed, protocol_sha, specs)
+    changed = deepcopy(public)
+    changed["rows"][0].update(
+        contract_valid=False,
+        overflow=None,
+        error="transport:timeout",
+        finish_reason="transport_error",
+        transport_error="timeout",
+    )
+    with pytest.raises(ValueError, match="continues beyond fatal"):
+        audit._verify_public(changed, protocol_sha, specs)
+    changed = deepcopy(public)
+    changed["rows"][0].update(
+        contract_valid=False, overflow=None, error="finish_reason:length", finish_reason="stop"
+    )
+    with pytest.raises(ValueError, match="contract failure status"):
+        audit._verify_public(changed, protocol_sha, specs)
+
+
+def test_public_only_partial_aggregate_and_allowlist(context, tmp_path):
+    public = public_result(context, 3)
+    path = tmp_path / "public.json"
+    path.write_bytes(runner.bytes_json(public))
+    result = audit.build([path])
+    model = result["models"]["kanana"]
+    assert model["public_protocol_contract_verified"]
+    assert not model["private_raw_replay_verified"]
+    assert model["private_raw_geometry_diagnostic"] is None
+    assert result["unattempted_calls_not_synthesized"]
+    bad = deepcopy(public)
+    bad["rows"][0]["predictions"] = [
+        {"clause_index": 100, "start": 0, "end": 1, "occurrence": "observed"}
+    ]
+    path.write_bytes(runner.bytes_json(bad))
+    with pytest.raises(ValueError, match="coordinate"):
+        audit.build([path])
+
+
+def test_private_replay_and_content_geometry_without_request_calls(context, tmp_path, monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("no model call allowed")
+
+    monkeypatch.setattr(runner, "post_json_completion", forbidden)
+    protocol_sha, _, _, _, _, _ = context
+    model = "kanana"
+    directory = tmp_path / "raw"
+    directory.mkdir(mode=0o700)
+    state = {"container_id": "synthetic", "started_at": "synthetic", "restart_count": 0}
+    runner._private_write(
+        directory,
+        "start.json",
+        {
+            "protocol_sha256": protocol_sha,
+            "model_name": model,
+            "model_sha256": runner.MODELS[model],
+            "runtime": state,
+        },
+    )
+    runner._private_write(
+        directory,
+        "warmup.json",
+        {
+            "request_sha256": runner.digest(runner._warmup_request()),
+            "raw": '{"ready":true}',
+            "finish_reason": "stop",
+            "transport_error": None,
+            "latency_ms": 1.0,
+        },
+    )
+    # Synthetic response text is identical across first two arms; raw evidence
+    # file digests differ because elapsed time differs.
+    text = '{"events":[],"overflow":false}'
+    for i, (spec, *_) in enumerate(runner.requests(runner._source())[:2], 1):
+        runner._private_write(
+            directory,
+            f"{i:03}.json",
+            {
+                "request_sha256": spec["request_sha256"],
+                "raw": text,
+                "finish_reason": "stop",
+                "transport_error": None,
+                "latency_ms": float(i),
+            },
+        )
+    public = runner.replay(directory)
+    path = tmp_path / "public.json"
+    path.write_bytes(runner.bytes_json(public))
+    aggregate = audit.build([path], private_evidence={model: directory})
+    result = aggregate["models"][model]
+    assert result["private_raw_replay_verified"]
+    raw = result["private_raw_geometry_diagnostic"]
+    assert all(
+        r["strict_json_parseable"] == 1 and r["all_event_ids_valid"] == 1
+        for r in raw["by_arm"].values()
+    )
+    if public["rows"][0]["request_sha256"] == public["rows"][1]["request_sha256"]:
+        assert raw["raw_text_repeat_on_unchanged_requests"]["identical_raw_content_pairs"] == 1
+        assert public["rows"][0]["raw_sha256"] != public["rows"][1]["raw_sha256"]
+    public["rows"][0]["latency_ms"] = 999
+    path.write_bytes(runner.bytes_json(public))
+    with pytest.raises(ValueError, match="private replay"):
+        audit.build([path], private_evidence={model: directory})
+
+
+def test_private_geometry_repeated_distinct_overlap_reverse_and_unknown(tmp_path):
+    directory = tmp_path / "raw"
+    directory.mkdir(mode=0o700)
+    allowed = {arm: {"C": [(1, 0, 4), (1, 2, 6), (1, 8, 9)]} for arm in runner.ARMS}
+    rows = []
+    for index, (arm, ids) in enumerate(
+        [
+            ("v1", ["P002", "P001", "P001", "P003"]),
+            ("v2", ["P999"]),
+            ("v2", []),
+        ],
+        1,
+    ):
+        raw = json.dumps({"events": [{"event_id": pid} for pid in ids]})
+        file_sha = runner._private_write(directory, f"{index:03}.json", {"raw": raw})
+        rows.append(
+            {"case_id": "C", "arm": arm, "request_sha256": "a" * 64, "raw_sha256": file_sha}
+        )
+    d = audit._raw_diagnostics(directory, {"rows": rows}, allowed)
+    v1 = d["by_arm"]["v1"]
+    assert v1["parseable_event_list"] == v1["all_event_ids_valid"] == 1
+    assert v1["responses_with_repeated_ids"] == v1["repeated_event_id_slots"] == 1
+    assert v1["responses_with_distinct_id_overlaps"] == v1["distinct_id_overlapping_pairs"] == 1
+    assert v1["responses_with_reversed_candidate_order"] == v1["reversed_order_pairs"] == 1
+    assert d["by_arm"]["v2"]["parseable_event_list"] == 2
+    assert d["by_arm"]["v2"]["all_event_ids_valid"] == 1
+    assert d["by_arm"]["v2"]["nonempty_all_event_ids_valid"] == 0
+    assert not d["raw_content_or_candidate_ids_published"]
+
+
+def test_cli_immutable_output_and_check(context, tmp_path, monkeypatch):
+    public = tmp_path / "public.json"
+    public.write_bytes(runner.bytes_json(public_result(context, 2)))
+    output = tmp_path / "audit.json"
+    argv = ["audit", "--public-result", str(public), "--output", str(output)]
+    monkeypatch.setattr(sys, "argv", argv)
+    audit.main()
+    old = output.read_bytes()
+    with pytest.raises(FileExistsError):
+        audit.main()
+    assert output.read_bytes() == old
+    monkeypatch.setattr(sys, "argv", [*argv, "--check"])
+    audit.main()
