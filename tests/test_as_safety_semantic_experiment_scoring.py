@@ -215,6 +215,7 @@ def _model_fixture():
         "model_name": "synthetic",
         "protocol_sha256": "f" * 64,
         "complete": True,
+        "runtime_final_attested": True,
         "rows": [
             row("A", "v1", [(ALTERNATE, "observed")], latency=2000),
             row("A", "v2", [(ALTERNATE, "uncertain")], latency=1500),
@@ -273,6 +274,7 @@ def test_partial_run_uses_only_recorded_complete_pairs():
     args = _model_fixture()
     model = args["model_result"]
     model["complete"] = False
+    model["runtime_final_attested"] = False
     model["rows"] = model["rows"][:3]
     r = score_model_result(**args)
     assert not r["complete_attempts"] and not r["runtime_attestation_complete"]
@@ -294,6 +296,7 @@ def test_partial_without_pairs_reports_no_comparison():
 
     args = _model_fixture()
     args["model_result"]["complete"] = False
+    args["model_result"]["runtime_final_attested"] = False
     args["model_result"]["rows"] = args["model_result"]["rows"][:1]
     r = score_model_result(**args)
     assert r["actual_attempt_count"] == 1
@@ -319,3 +322,50 @@ def test_model_adapter_rejects_contradictory_public_metadata(corruption):
         rows[2]["request_sha256"] = rows[3]["request_sha256"]
     with pytest.raises(ValueError):
         score_model_result(**args)
+
+
+def test_whitespace_failure_error_code_rejected():
+    args = _fixture()
+    args["results"][2]["error_code"] = " "
+    with pytest.raises(ValueError, match="failed result"):
+        score_paired_results(**args)
+
+
+def test_partial_fatal_run_can_still_have_final_runtime_attestation():
+    from experiments.as_safety_v2.semantic_experiment_scoring import score_model_result
+
+    args = _model_fixture()
+    result = args["model_result"]
+    # A fatal transport call is actual evidence, with a successful final
+    # runtime attestation but no other attempted calls.
+    result["rows"] = [result["rows"][-1]]
+    result["complete"] = False
+    result["runtime_final_attested"] = True
+    scored = score_model_result(**args)
+    assert scored["actual_attempt_count"] == 1
+    assert not scored["complete_attempts"]
+    assert scored["runtime_attestation_complete"]
+    assert scored["paired_case_count"] == 0
+    assert scored["overall"] is None
+
+
+@pytest.mark.parametrize("value", [None, "true", 1])
+def test_invalid_runtime_attestation_metadata_rejected(value):
+    from experiments.as_safety_v2.semantic_experiment_scoring import score_model_result
+
+    args = _model_fixture()
+    args["model_result"]["runtime_final_attested"] = value
+    with pytest.raises(ValueError, match="completion metadata"):
+        score_model_result(**args)
+
+
+def test_all_attempts_without_final_attestation_is_not_complete_runtime():
+    from experiments.as_safety_v2.semantic_experiment_scoring import score_model_result
+
+    args = _model_fixture()
+    args["model_result"]["complete"] = False
+    args["model_result"]["runtime_final_attested"] = False
+    r = score_model_result(**args)
+    assert r["complete_attempts"]
+    assert not r["runtime_attestation_complete"]
+    assert r["paired_case_count"] == 3

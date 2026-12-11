@@ -13,7 +13,7 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
-from experiments.as_safety_v2.json_contract import ValidationError, parse_model_json
+from experiments.as_safety_v2.json_contract import parse_model_json
 from experiments.as_safety_v2.semantic_experiment_scoring import (
     MODEL_ROW_FIELDS,
     score_model_result,
@@ -39,6 +39,23 @@ HEADER_FIELDS = frozenset(
     }
 )
 SCOPE = "exposed_bulk_development_model_lattice_pair_only"
+# Historical producer contract is protocol-pinned; this audit rejects labels
+# that its transport could not produce.
+FINISH_REASONS = frozenset({"stop", "length"})
+TRANSPORT_CODES = frozenset(
+    {
+        "redirect",
+        "request_too_large",
+        "http_status",
+        "http_error",
+        "network_error",
+        "timeout",
+        "response_too_large",
+        "invalid_response_json",
+        "response_fields_invalid",
+    }
+)
+CONTINUABLE_TRANSPORT = frozenset({"http_error", "http_status"})
 SCORER_PATHS = (
     "experiments/as_safety_v2/semantic_span_scoring.py",
     "experiments/as_safety_v2/semantic_experiment_scoring.py",
@@ -105,6 +122,7 @@ def _verify_public(public, protocol_sha, specs):
     model = public["model_name"]
     if (
         public["scope"] != SCOPE
+        or not isinstance(model, str)
         or model not in runner.MODELS
         or public["model_sha256"] != runner.MODELS[model]
         or public["protocol_sha256"] != protocol_sha
@@ -139,15 +157,15 @@ def _verify_public(public, protocol_sha, specs):
         if transport is not None:
             if (
                 not isinstance(transport, str)
-                or not transport.strip()
+                or transport not in TRANSPORT_CODES
                 or finish != "transport_error"
                 or row["error"] != f"transport:{transport}"
                 or row["contract_valid"] is not False
             ):
                 raise ValueError("public result transport failure differs")
-            if transport not in ("http_error", "http_status") and index != len(rows) - 1:
+            if transport not in CONTINUABLE_TRANSPORT and index != len(rows) - 1:
                 raise ValueError("public result continues beyond fatal transport failure")
-        elif not isinstance(finish, str) or not finish.strip() or finish == "transport_error":
+        elif not isinstance(finish, str) or finish not in FINISH_REASONS:
             raise ValueError("public result finish reason differs")
         elif finish != "stop":
             if row["error"] != f"finish_reason:{finish}" or row["contract_valid"] is not False:
@@ -156,6 +174,9 @@ def _verify_public(public, protocol_sha, specs):
             ("transport:", "finish_reason:")
         ):
             raise ValueError("public result contract failure status differs")
+    if public["runtime_final_attested"] and len(rows) < len(specs):
+        if not rows or rows[-1]["transport_error"] not in TRANSPORT_CODES - CONTINUABLE_TRANSPORT:
+            raise ValueError("public finalized partial must end in fatal transport")
     return model
 
 
@@ -252,7 +273,10 @@ def _raw_diagnostics(directory, public, allowed, cases, semantic):
         bodies[(cid, arm)] = runner.sha(content.encode("utf-8"))
         try:
             value = parse_model_json(content)
-        except ValidationError:
+        except (ValueError, RecursionError):
+            # A protocol-recorded length response can contain JSON that
+            # exceeds the host decoder limits. Raw presence is unknown; the
+            # already replay-verified rejected response remains intact.
             continue
         c["strict_json_parseable"] += 1
         if not isinstance(value, dict) or type(value.get("events")) is not list:
@@ -275,10 +299,11 @@ def _raw_diagnostics(directory, public, allowed, cases, semantic):
         # the correct ID somewhere. No span is repaired or accepted here.
         # Duplicates and several approved aliases for a single anchor do not
         # inflate the maximum matching count.
+        unique_ids = tuple(dict.fromkeys(ids))
         scores = score_case(
             case_id=cid,
             references=reference_rows,
-            predictions=[by_id[pid] for pid in ids],
+            predictions=[by_id[pid] for pid in unique_ids],
             semantic_rows=overlay[cid],
         )
         exact_hits = scores["strict"]["matched_reference_count"]
@@ -294,18 +319,26 @@ def _raw_diagnostics(directory, public, allowed, cases, semantic):
             pc["reference_bearing_responses_with_semantic_credited_anchor"] += bool(semantic_hits)
             pc["exact_anchors_present_in_raw_list"] += exact_hits
             pc["semantic_credited_anchors_present_in_raw_list"] += semantic_hits
-        repeats = len(ids) - len(set(ids))
+        repeats = len(ids) - len(unique_ids)
         c["responses_with_repeated_ids"] += bool(repeats)
         c["repeated_event_id_slots"] += repeats
+        first, last = {}, {}
+        for offset, pid in enumerate(ids):
+            first.setdefault(pid, offset)
+            last[pid] = offset
         distinct_overlap, reversed_order = set(), set()
-        for left, right in combinations(ids, 2):
-            if left == right:
-                continue
+        for left, right in combinations(unique_ids, 2):
             a, b = by_id[left], by_id[right]
             if a[0] == b[0] and max(a[1], b[1]) < min(a[2], b[2]):
                 distinct_overlap.add(tuple(sorted((left, right))))
-            if (a[0], a[1]) > (b[0], b[1]):
+            # Reverse source order exists iff a later-position candidate's
+            # first appearance precedes an earlier-position candidate's last.
+            # This captures repeated-slot inversions without quadratic work
+            # in the number of raw slots.
+            if (a[0], a[1]) > (b[0], b[1]) and first[left] < last[right]:
                 reversed_order.add((left, right))
+            elif (b[0], b[1]) > (a[0], a[1]) and first[right] < last[left]:
+                reversed_order.add((right, left))
         c["responses_with_distinct_id_overlaps"] += bool(distinct_overlap)
         c["distinct_id_overlapping_pairs"] += len(distinct_overlap)
         c["responses_with_reversed_candidate_order"] += bool(reversed_order)

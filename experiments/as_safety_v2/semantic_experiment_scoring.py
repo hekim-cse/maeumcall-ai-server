@@ -538,8 +538,10 @@ MODEL_ARMS = ("v1", "v2")
 
 
 def _normalize_model_rows(model_result, case_map, case_subsets, allowed_coordinates):
-    if type(model_result.get("complete")) is not bool or not isinstance(
-        model_result.get("rows"), list
+    if (
+        type(model_result.get("complete")) is not bool
+        or type(model_result.get("runtime_final_attested")) is not bool
+        or not isinstance(model_result.get("rows"), list)
     ):
         raise ValueError("model result completion metadata invalid")
     normalized = []
@@ -766,8 +768,10 @@ def score_model_result(*, model_result, cases, semantic_rows, allowed_coordinate
     raw_rows = {(r["arm"], r["case_id"]): r for r in model_result["rows"]}
     expected = {(arm, cid) for arm in MODEL_ARMS for cid in case_map}
     actual_all_attempts = set(actual) == expected
-    if model_result["complete"] and not actual_all_attempts:
-        raise ValueError("complete model result has missing planned attempts")
+    if model_result["complete"] != (actual_all_attempts and model_result["runtime_final_attested"]):
+        raise ValueError(
+            "model completion contradicts attempt coverage or final runtime attestation"
+        )
     paired_ids = [cid for cid in case_map if all((arm, cid) in actual for arm in MODEL_ARMS)]
 
     def score_for(ids, *, include_rows=False):
@@ -822,7 +826,7 @@ def score_model_result(*, model_result, cases, semantic_rows, allowed_coordinate
         "model_name": model_result["model_name"],
         "protocol_sha256": model_result["protocol_sha256"],
         "complete_attempts": actual_all_attempts,
-        "runtime_attestation_complete": model_result["complete"],
+        "runtime_attestation_complete": model_result["runtime_final_attested"],
         "planned_attempt_count": len(expected),
         "actual_attempt_count": len(actual),
         "paired_case_count": len(paired_ids),

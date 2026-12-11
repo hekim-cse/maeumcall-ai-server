@@ -137,3 +137,48 @@ def test_replay_partial_no_model_calls(tmp_path, monkeypatch):
     mod._private_write(directory, "003.json", evidence)
     with pytest.raises(ValueError, match="file inventory differs"):
         mod.replay(directory)
+
+
+@pytest.mark.parametrize(
+    ("raw", "finish", "error"),
+    [
+        (
+            '{"events":[{"event_id":"P001","occurrence":"unknown"}],"overflow":false}',
+            "stop",
+            "occurrence_invalid",
+        ),
+        ('{"events":[],"overflow":false,"extra":true}', "stop", "fields_invalid"),
+        (
+            '{"events":[{"event_id":"P001","occurrence":"observed","extra":true}],"overflow":false}',
+            "stop",
+            "event_fields_invalid",
+        ),
+        ("   ", "stop", "invalid_json"),
+        ("", "stop", "invalid_json"),
+        ("   ", "length", "finish_reason:length"),
+        ("", "length", "finish_reason:length"),
+    ],
+)
+def test_historical_row_for_classifies_raw_blank_and_invalid_contract(raw, finish, error):
+    spec, message, lattice, *_ = _item()
+    row = mod.row_for(spec, message, lattice, _evidence(spec, raw, finish), "f" * 64)
+    assert row["error"] == error
+    assert row["contract_valid"] is False
+    assert row["predictions"] == []
+    assert row["transport_error"] is None
+
+
+def test_historical_attempt_calls_transport_only_once(monkeypatch):
+    spec, _message, _lattice, messages, schema = _item()
+    calls = []
+
+    def timeout(*args, **kwargs):
+        calls.append((args, kwargs))
+        raise mod.TransportError("timeout")
+
+    monkeypatch.setattr(mod, "post_json_completion", timeout)
+    result = mod._attempt(messages, schema, spec["request_sha256"])
+    assert len(calls) == 1
+    assert result["transport_error"] == "timeout"
+    assert result["finish_reason"] == "transport_error"
+    assert result["raw"] is None

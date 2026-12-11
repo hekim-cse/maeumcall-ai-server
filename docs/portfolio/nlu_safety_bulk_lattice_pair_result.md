@@ -37,7 +37,7 @@
 모든 조건의 유효 출력 좌표는 의미 판단이 미검수되어 인정 하한 0일 뿐 의미 부적합이 증명된 것은 아니다. 유효 출력 3/3/42/54개는 모두 기존 엄격 정확 좌표와 불일치한다. 오류 요청은 예측으로 승인하지 않고 전체 승인 참조 기준 누락 수에 반영했다. 누락률은 관찰뿐 아니라 불확실·미발생을 포함한 채택 사건 추출 기준이며 서비스의 실제 위험 누락 또는 안전 경로 점수가 아니다. 관찰 사건 13개도 정확/검수 의미 적중 0개지만 경로 조치 여부는 미평가다.
 
 - 계약 거절: Kanana `event_order_invalid` 35→34, `overflow_invalid` 0→1; Qwen `event_order_invalid` 22→18. 파싱/전송 실패 0. 계약 통과는 Qwen에서 38.89→50.00%(+11.11%p), **정확도 증가 아님**.
-- `events=[]`는 무사건 출력과 실제 선택 보류를 구분하지 않는 계약이다. 명시 보류율은 산출 불가이며 빈 목록 비율을 대리지표로 별도 보고한다. 참조 보유 발화에서 유효 빈 목록 0/1, 0/1, 0/9, 0/12; 무사건 발화에서 0/0, 0/0, 0/5, 0/6(0/0 산출 불가). Qwen 무사건 유효 비어 있지 않은 선택은 각각 5/13, 6/13 전체 입력이며 안전 오경고율이 아니다.
+- `events=[]`는 무사건 출력과 실제 선택 보류를 구분하지 않는 계약이다. 명시 보류율은 산출 불가이며 유효 빈 목록 비율은 별도 관측치로 보고한다. 참조 보유 발화에서 유효 빈 목록 0/1, 0/1, 0/9, 0/12; 무사건 발화에서 0/0, 0/0, 0/5, 0/6(0/0 산출 불가). Qwen 무사건 유효 비어 있지 않은 선택은 각각 5/13, 6/13 전체 입력이며 안전 오경고율이 아니다.
 - 계약 통과한 공통 쌍은 Kanana 1개(지연 차이 v2−v1 +24.363초), Qwen 14개(p50 2.900→9.502초, paired delta p50 +7.575초, p95 +13.696초). Kanana의 유일한 공통 성공은 동일 요청 쌍이며 변화 요청의 공통 성공 지연은 산출 불가다. Qwen의 14개 공통 성공 중 10개는 동일 요청(paired delta p50 +7.996초/p95 +14.659초), 4개만 변화 요청(+1.012초/+8.897초)이다. 모든 호출 지연에는 성공/실패가 섞이고 순차 워밍업 및 캐시 영향 가능성이 있으므로 속도 인과나 일반 성능 개선을 주장하지 않는다.
 
 ## 중복과 계약 거절 원인 분리: 비공개 원시 응답 사후 진단
@@ -68,9 +68,11 @@
 
 - [Kanana 공개 좌표 기록](../../evals/structured_nlu/results/as-safety-bulk-lattice-pair-kanana-development.v1.json) SHA-256 `bce44e4804bdde91bb7cfe324c8e11e9f89448e4d106be42ced6e6b45d718edc`
 - [Qwen 공개 좌표 기록](../../evals/structured_nlu/results/as-safety-bulk-lattice-pair-qwen-development.v1.json) SHA-256 `c84e0651feeaa0ad074bed585aa0ad1e78aaef5306a84741b1b707b3df54a1e9`
-- [이중 평가 및 원시 기하학 진단](../../evals/structured_nlu/results/as-safety-bulk-lattice-pair-audit-development.v1.json) SHA-256 `46650d1ef8ead10436afd44263aeb786547a060818cf498c8c4d976b152f692b`
+- [이중 평가 및 원시 기하학 진단](../../evals/structured_nlu/results/as-safety-bulk-lattice-pair-audit-development.v1.json) SHA-256 `13c2045aafa3d902092689456ed1ee385ea1a3890832e479df2c4637e36beb8a`
 - [Kanana 토큰 예비 검증](../../evals/structured_nlu/results/as-safety-bulk-lattice-pair-kanana-preflight-development.v1.json), [Qwen 토큰 예비 검증](../../evals/structured_nlu/results/as-safety-bulk-lattice-pair-qwen-preflight-development.v1.json).
 
 원시 응답(각 모델 72개의 개별 응답 파일과 시작·워밍업·종료 증거)을 저장소 밖에서 소유자 전용 권한으로 보존하고 재생 검증했다. 공개 파일에는 원문 응답 전문을 포함하지 않는다. `python -m scripts.audit_as_safety_bulk_lattice_pair --public-result <KANANA> --public-result <QWEN>`으로 공개 좌표 기반 집계를 검증할 수 있고, `--evidence kanana=<PRIVATE_DIR> --evidence qwen=<PRIVATE_DIR> --output <AUDIT> --check`를 추가하면 비공개 원시 응답과 전체 공개 감사 산출물의 일치까지 검증한다. 비공개 증거가 없으면 원시 진단을 공개 좌표만으로 인증할 수 없다. 사전 목표와 채점 계약은 호출 전에 고정했고 원시 포함/중첩 분석은 사후 원인 분석으로 구분한다. 학습, 봉인 test 접근, 서비스 모델 교체, AWS·KT Cloud 사용은 없다.
 
 두 평가 컨테이너를 제거하고 Docker Desktop을 정상 중지했다. 종료 후 `docker desktop status`에서 실행 중인 상태를 조회할 수 없었으며 로컬 Docker 소켓 연결 실패를 확인했다. 실험 전 저장된 메모리 설정은 변경하지 않았다.
+
+리뷰 반영으로 부분 실행의 최종 런타임 확인과 전체 호출 완료를 분리하고, 공개 실패 행 검증 및 원시 구간 진단을 보강했다. 감사 산출물의 채점기 소스 해시만 `46650d1e…`에서 새 기록으로 바뀌었다. 두 모델의 실제 144행 공개 기록 및 모든 모델별 지표가 기존 감사 결과와 완전히 동일함을 비교 검증했다.

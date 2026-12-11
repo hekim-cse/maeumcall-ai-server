@@ -342,7 +342,7 @@ def test_checked_in_public_records_reproduce_frozen_scores_without_private_evide
     frozen_path = result_dir / "as-safety-bulk-lattice-pair-audit-development.v1.json"
     frozen_raw = frozen_path.read_bytes()
     assert (
-        runner.sha(frozen_raw) == "46650d1ef8ead10436afd44263aeb786547a060818cf498c8c4d976b152f692b"
+        runner.sha(frozen_raw) == "13c2045aafa3d902092689456ed1ee385ea1a3890832e479df2c4637e36beb8a"
     )
     frozen = json.loads(frozen_raw)
     replay = audit.build(paths)
@@ -368,3 +368,125 @@ def test_checked_in_public_records_reproduce_frozen_scores_without_private_evide
         )
         assert not value["private_raw_replay_verified"]
         assert value["private_raw_geometry_diagnostic"] is None
+
+
+def test_finalized_partial_requires_terminal_fatal_transport(context):
+    protocol_sha, *_, specs = context
+    partial = public_result(context, 1)
+    partial["runtime_final_attested"] = True
+    with pytest.raises(ValueError, match="finalized partial"):
+        audit._verify_public(partial, protocol_sha, specs)
+    partial["rows"][0].update(
+        contract_valid=False,
+        overflow=None,
+        error="transport:http_error",
+        finish_reason="transport_error",
+        transport_error="http_error",
+    )
+    with pytest.raises(ValueError, match="finalized partial"):
+        audit._verify_public(partial, protocol_sha, specs)
+    partial["rows"][0].update(error="transport:timeout", transport_error="timeout")
+    assert audit._verify_public(partial, protocol_sha, specs) == "kanana"
+    empty = public_result(context, 0)
+    empty["runtime_final_attested"] = True
+    with pytest.raises(ValueError, match="finalized partial"):
+        audit._verify_public(empty, protocol_sha, specs)
+
+
+@pytest.mark.parametrize(
+    "mutation,match",
+    [
+        (
+            {
+                "contract_valid": False,
+                "overflow": None,
+                "finish_reason": " ",
+                "error": "finish_reason: ",
+            },
+            "finish reason differs",
+        ),
+        (
+            {
+                "contract_valid": False,
+                "overflow": None,
+                "finish_reason": "other",
+                "error": "finish_reason:other",
+            },
+            "finish reason differs",
+        ),
+        (
+            {
+                "contract_valid": False,
+                "overflow": None,
+                "finish_reason": "transport_error",
+                "error": "transport:other",
+                "transport_error": "other",
+            },
+            "transport failure differs",
+        ),
+        ({"unknown_metadata": True}, "row/order/request hash differs"),
+    ],
+)
+def test_public_build_rejects_impossible_or_unknown_row_metadata(
+    context, tmp_path, mutation, match
+):
+    public = public_result(context, 1)
+    public["rows"][0].update(mutation)
+    path = tmp_path / "public.json"
+    path.write_bytes(runner.bytes_json(public))
+    with pytest.raises(ValueError, match=match):
+        audit.build([path])
+
+
+def test_raw_decode_limit_marks_presence_unknown(tmp_path, monkeypatch):
+    directory = tmp_path / "raw"
+    directory.mkdir(mode=0o700)
+    sha = runner._private_write(
+        directory, "001.json", {"raw": '{"events":[],"too_large":' + "9" * 4301 + "}"}
+    )
+    row = {
+        "case_id": "C",
+        "arm": "v1",
+        "contract_valid": False,
+        "request_sha256": "a" * 64,
+        "raw_sha256": sha,
+    }
+    allowed = {arm: {"C": [(1, 0, 4)]} for arm in runner.ARMS}
+    refs = [{"id": "R1", "clause_index": 1, "start": 0, "end": 4, "occurrence_status": "observed"}]
+
+    def limit_error(raw):
+        raise ValueError("Exceeds decoder integer length limit")
+
+    monkeypatch.setattr(audit, "parse_model_json", limit_error)
+    result = audit._raw_diagnostics(
+        directory, {"rows": [row]}, allowed, [{"id": "C", "references": refs}], []
+    )
+    assert result["by_arm"]["v1"]["raw_response_available"] == 1
+    assert result["by_arm"]["v1"]["strict_json_parseable"] == 0
+    presence = result["post_hoc_raw_candidate_presence"]["by_arm"]["v1"]["rejected_contract"]
+    assert presence["anchor_presence_unknown_count"] == 1
+    assert presence["reference_anchors_with_id_valid_response"] == 0
+
+
+def test_unique_pair_geometry_captures_reversal_after_first_occurrence(tmp_path):
+    directory = tmp_path / "raw"
+    directory.mkdir(mode=0o700)
+    ids = ["P001", "P002"] + ["P001"] * 5000
+    raw = json.dumps({"events": [{"event_id": pid} for pid in ids]})
+    sha = runner._private_write(directory, "001.json", {"raw": raw})
+    row = {
+        "case_id": "C",
+        "arm": "v1",
+        "contract_valid": False,
+        "request_sha256": "a" * 64,
+        "raw_sha256": sha,
+    }
+    allowed = {arm: {"C": [(1, 0, 4), (1, 2, 6)]} for arm in runner.ARMS}
+    result = audit._raw_diagnostics(
+        directory, {"rows": [row]}, allowed, [{"id": "C", "references": []}], []
+    )
+    counts = result["by_arm"]["v1"]
+    assert counts["event_slots_all_ids_valid"] == 5002
+    assert counts["repeated_event_id_slots"] == 5000
+    assert counts["distinct_id_overlapping_pairs"] == 1
+    assert counts["reversed_order_pairs"] == 1

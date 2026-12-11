@@ -3,7 +3,7 @@
   "protocol_sha256": "30d8682d3fd6708396a2e39d4351068dbd3b9e7b2118ea5d69ff51d144b77926",
   "scoring_source_sha256": {
     "experiments/as_safety_v2/semantic_span_scoring.py": "7d0d81c51d1a098d366a67b83f38ce979233e2cea1ad207ded1c388e387205a6",
-    "experiments/as_safety_v2/semantic_experiment_scoring.py": "2cee73f9d35ed9a6591b6c245c53bab98000821728983da683dafca6ec3b5ee6"
+    "experiments/as_safety_v2/semantic_experiment_scoring.py": "fce140a2743c496d139645cde18a1bc182ab790d8fa46d0ac3ecd4e438f22f8c"
   },
   "case_count": 36,
   "planned_calls_per_model": 72,
