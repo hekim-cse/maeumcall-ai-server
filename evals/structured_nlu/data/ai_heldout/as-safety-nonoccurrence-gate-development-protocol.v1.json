@@ -1,0 +1,263 @@
+{
+  "source_pins": {
+    "source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+    "coordinates": "b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929",
+    "semantic": "31b5e9a945b9fa67fc7f4adfa1bfe9fde29592162cd0640bfc3fc70870abbd46",
+    "split": "5b269a2e2d1ec9aa39b341341881ecb6327ceba478606f1793853e6f8b460997",
+    "prior_sparse_result": "f4336cccb5d8d3a48b5d5321b42d48bf8e17772769d6c8e3480450f36b8fb287",
+    "hypothetical_stress_source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6"
+  },
+  "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+  "image_digest": "sha256:17155a3ce4cc906728ec99a2814bf0b4eaffaf3b4872bad8c3affed310cdbc35",
+  "server_args": [
+    "--model",
+    "/models/kanana.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "4096",
+    "--threads",
+    "2",
+    "--parallel",
+    "1",
+    "--n-gpu-layers",
+    "0"
+  ],
+  "runtime": {
+    "memory_bytes": 10737418240,
+    "cpu": 2,
+    "context": 4096,
+    "threads": 2,
+    "parallel": 1
+  },
+  "request_policy": {
+    "max_tokens": 320,
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "stop": [
+      "<|eot_id|>"
+    ],
+    "timeout_seconds": 180,
+    "seed": 0
+  },
+  "endpoint": "http://127.0.0.1:18081/v1/chat/completions",
+  "model_alias": "/models/kanana.gguf",
+  "warmup_sha256": "6453fa3cc36b7e92e6caace3514299ff1227ca65e23614215156c3438e7c7af1",
+  "scope": "post_ablation_development_factuality_head_only",
+  "baseline_result_sha256": "d4ab1309d2458afa2c432f001ed316f1a596f80b241d192ed58f75e218989c06",
+  "baseline_protocol_sha256": "eabc60ca997d547a29baf8d8a64648850bcd9025dd86da4519f879aaacd9543a",
+  "implementation_pins": {
+    "scripts/run_as_safety_bulk_lattice_pair.py": "9b117be69f51b01323c68e51900dd128a56953d3e1541ef7fbcde1d267c6e8ef",
+    "scripts/run_as_safety_inventory_selection.py": "719a75b911727d930167cf3364a3dc0ca19df8230cac982a4a43ad9b43fdce5c",
+    "scripts/run_as_safety_filtered_event_pair_v2.py": "f2590ca091cc9c2c8a1610a9a0809a88c703021f79c0823ee4f19f50f2d105a8",
+    "scripts/as_safety_local_docker.py": "ab6e96fe132bd330e6bfa058b6d79702fc7bd3f960de38a68698e3ae4db72171",
+    "scripts/as_safety_training_artifact_io.py": "48e7c7f2474f266d38c9c91a028e2de1f948e19383c7d5d92b9cd7268b4e3e25",
+    "experiments/as_safety_inventory_selection.py": "06195c7fd9ad317d4795f0bfc0845f53bebfb6888b5e8d5ea3dbe29cd99ff7de",
+    "experiments/as_safety_v2/source_lattice.py": "206a7984a921e05e18274bc6468b2e231f9c86c0aa0d923f2dec0875f9e53262",
+    "experiments/as_safety_v2/quotes.py": "580d7816523c40cdda89850afde042bf5f29a28805e984a1cac643ed0a2a2f88",
+    "experiments/as_safety_v2/json_contract.py": "e2bff0454084f28390a383179fefb0812077610fbeabd067d1343fbb687f2012",
+    "experiments/as_safety_v2/transport.py": "ccbaab8dae80b78275c6b1af29ce16c5dd3d88933a3db41c6f3b99717d1c8384",
+    "experiments/as_safety_v4/contract.py": "b7039e6a0562ddb808acf596ab575fc617feb3a8f467dd53e0cd5e44db153613",
+    "scripts/run_as_safety_staged_ablation.py": "3e1e681c22c0e25a5e49567f78c36f95d096c8a7827ea007b9a417373037312d",
+    "experiments/as_safety_v2/staged_event_ablation.py": "0256fa3ce53cf9ed803b82b58d00454c12727bacbd4ffee842698b3cf7ca3204",
+    "experiments/as_safety_v2/staged_grouping.py": "d5a5072c9560753530460b759b129890b55f6512475deef4b6fb0cdcf54a87f7",
+    "experiments/as_safety_v2/staged_scoring.py": "fad82c37f78e2a875765dff728da5ceb2c55d0152c6d04ae78dbbdb550db5839",
+    "experiments/as_safety_v2/semantic_span_scoring.py": "7d0d81c51d1a098d366a67b83f38ce979233e2cea1ad207ded1c388e387205a6",
+    "experiments/as_safety_v2/transport_v2.py": "b9f48d709565875391fefe99a2d3f3992f180ceaf2a1ef4afebba30e2e16dcd7",
+    "scripts/run_as_safety_sparse_ablation.py": "94c9abf78b76977fc314411269e0e8aa6dfaa1f5236e76a8cf316555d7b35655",
+    "experiments/as_safety_v2/staged_evidence_v2.py": "ecc5d4bf1f4e202b236acf0685097d784268515fc42c79efd7ef8c0701eb16c9",
+    "experiments/as_safety_v2/staged_event_ablation_v2.py": "c634df331905932d478abfd5cee2eafbbee67253a74c6fd0529075ed0588e3e7",
+    "experiments/as_safety_v2/sparse_event_selection.py": "b8f381636e9b91d2d03a5356ef014600ccc3a2271b426491975bed6757b92b4c",
+    "experiments/as_safety_v2/sparse_event_scoring.py": "4b402c881544f7447e1c46e4a3b83ca799c3e5a7d08c8e7c16e9507ec4b9bacd",
+    "scripts/as_safety_sparse_replay_v2.py": "d49e9ce6264c287a389892793340630f103f887d039cdc4cf54b957ba6d195d5",
+    "scripts/run_as_safety_semantic_occurrence_diagnostic.py": "b97dc23780b39357ab1b6cd3a4c5488784fcb39a64a2961e2c9dc6c85829526a",
+    "experiments/as_safety_v2/semantic_occurrence_cohort.py": "17c76ef4fa8fe3995c184463c5bd48a25538b6216ecfd1b34191f23c31c968d5",
+    "experiments/as_safety_v2/semantic_occurrence_diagnostic.py": "3842695608d29bae6f30a9d947bcfe998303fceae2a155ef5661a749d66933b1",
+    "experiments/as_safety_v2/semantic_occurrence_diagnostic_scoring.py": "0fd780f43de8ce0a480e2681d003b5ccee45d1b20f567668634cd7835d9cf703",
+    "scripts/run_as_safety_semantic_occurrence_ablation.py": "3842b8d6924b7127fa595f405f41ab56f48b4e6cb4ff8c7c5f1947e5b4e3c2b5",
+    "experiments/as_safety_v2/semantic_occurrence_ablation.py": "777fcec430a49dfbf740f8f527e0d645008456dd4c166eb6a6dddbf9abb653d2",
+    "experiments/as_safety_v2/semantic_occurrence_ablation_scoring.py": "ce26e1dd3c87a61308c597d00c7ef68a2b6932de189de5aaed8122a373b902a2",
+    "experiments/as_safety_v2/semantic_occurrence_stress_cohort.py": "654e99f14900010403bf340c77976d0e391b60e6e3505b3b1c98e94e47a921bc",
+    "experiments/as_safety_v2/transport_format.py": "bd80ec6db0678cb593cd70e45bdf2a828b65053d2ad8b048e01df37bf72685ef",
+    "scripts/run_as_safety_nonoccurrence_gate.py": "609c11ed928fb9f86b7c32be4af3cd207dc890177f2e9d7834c85dff6f0f563c",
+    "experiments/as_safety_v2/nonoccurrence_gate.py": "f5739253d17a9d6441a2d6ccc0ac256759df1f38ca924eba1b5a8e1a3427c3a5",
+    "experiments/as_safety_v2/nonoccurrence_gate_scoring.py": "38d2e76f76008e37af14f8e6bf94b05b6a283440d35706f10e809a4968d1d071"
+  },
+  "planned_calls": 41,
+  "primary_calls": 37,
+  "stress_calls": 4,
+  "prior_baseline_reused": true,
+  "composition": "only valid yes may replace prior valid occurrence decision with nonoccurring; no/abstain/error preserve prior result; prior invalid not repaired; independent logical sum not sequential service latency",
+  "failure_policy": "no retry/repair; fatal incomplete; all planned attempts and final runtime required",
+  "plan": [
+    {
+      "item_id": "SO001",
+      "request_sha256": "84096c338c05a883ad14a8ae366121e38d5d5e775dda03707d82693636cafc21"
+    },
+    {
+      "item_id": "SO002",
+      "request_sha256": "5cc06f266e4ff563cf98184edda5b5b40aa875aa2159c861c71f4a5044a1bc94"
+    },
+    {
+      "item_id": "SO008",
+      "request_sha256": "b82f07a30efaf9dae58838027ff353e4317167d7db86b0cf0b9c837ae39294f2"
+    },
+    {
+      "item_id": "SO010",
+      "request_sha256": "9e6e6a6b8d48dbc4b4d99e69083799dbfc4d0049b3828511735abe1aeabab596"
+    },
+    {
+      "item_id": "SO012",
+      "request_sha256": "96104fb3f61a0b83118280bef694449256858fc26b5a659ca18893c1598f458f"
+    },
+    {
+      "item_id": "SO015",
+      "request_sha256": "6ffcbb77eb56273a97693dd08198bd54a50e999dbdbcb86965c4c155d2e6188c"
+    },
+    {
+      "item_id": "SO016",
+      "request_sha256": "28bc8e473319364fe8fcb20abca377dfef825435713fed8ff5631881bda1cd43"
+    },
+    {
+      "item_id": "SO017",
+      "request_sha256": "e886c11f0684e3328d82287869910786eaf2bef21d9317535a03a432d8dd6784"
+    },
+    {
+      "item_id": "SO019",
+      "request_sha256": "ecc644c32232310b8980ddad8a41a1a838109420880d75b3d4a83b5310979481"
+    },
+    {
+      "item_id": "SO020",
+      "request_sha256": "3bd73ed97d46f5335d30e7d001fafd625163e9963ee61ea48f8d93e411c2999f"
+    },
+    {
+      "item_id": "SO021",
+      "request_sha256": "fa5c07a2b7ca273dc2bfc0c9d1110b07a5ff6c941971e755e403436c88a5e13e"
+    },
+    {
+      "item_id": "SO024",
+      "request_sha256": "75155fdf2db3f288f96cd0f43ac4993c327d9abee6eaa1076bf59e7e7a81be56"
+    },
+    {
+      "item_id": "SO026",
+      "request_sha256": "566f5d022657543928c2b851f4eeebb24dd3f25c8c0844a516745ad622bc7a82"
+    },
+    {
+      "item_id": "SO027",
+      "request_sha256": "b616c47a258abab343923106cc008215d2a1680ae54dcdf5e2a60cabe3e25e16"
+    },
+    {
+      "item_id": "SO029",
+      "request_sha256": "33598b755e49ac2a499f0cbc0d63e5353b596c9698c962629bd49ecb3d848a57"
+    },
+    {
+      "item_id": "SO030",
+      "request_sha256": "ac6dd1d996ce4b493e14fa88c45daf0c2526a57f38d30a6123ee3de53101b7c7"
+    },
+    {
+      "item_id": "SO032",
+      "request_sha256": "989a987b62862ed2d728c5756992f3b93cfddf5bc8fb3081c1dc61054b6e1e09"
+    },
+    {
+      "item_id": "SO039",
+      "request_sha256": "821b9633ed39ea0f905ea81d360ee01623a79709259b32899b24996039d8c68f"
+    },
+    {
+      "item_id": "SO040",
+      "request_sha256": "d8086b44ffa953e875348eea227063f3d4f8a0e379fe7821b8c3d2ad163afe9b"
+    },
+    {
+      "item_id": "SO045",
+      "request_sha256": "b55e2513e498f70415f1ce1a848c642bdb34d24d31d912389b5807b29548a013"
+    },
+    {
+      "item_id": "SO049",
+      "request_sha256": "e847e5aa69012ee3207535a1e88a48f9ae9187d21f79cd82eb615c23e65f177a"
+    },
+    {
+      "item_id": "SO054",
+      "request_sha256": "95bb743b538a26e8ff2ad7e4f09d457e605344732e4ed2c5892964a763b90369"
+    },
+    {
+      "item_id": "SO055",
+      "request_sha256": "dcd1a9bd19a5f78632090501c8e5c4bfd81537cf2a946e2b6d9b1ff8c6a205c9"
+    },
+    {
+      "item_id": "SO056",
+      "request_sha256": "be92677b5cd68415a7e2c5142218cadbad736ab4b79ccb0c2868c10a604e360d"
+    },
+    {
+      "item_id": "SO058",
+      "request_sha256": "91d8df291903431082567efc117f7fb699dcae06f2cd3737cc660cafa281320e"
+    },
+    {
+      "item_id": "SO060",
+      "request_sha256": "6d16fe99921ece9156523d8e63c148e7800a9ea8aad6ea5e3efda4948ab7b834"
+    },
+    {
+      "item_id": "SO061",
+      "request_sha256": "54d58a42ef187dfdd587accf07ec96aa3864bc1469573c4cb0ad91cf3d85c2c3"
+    },
+    {
+      "item_id": "SO062",
+      "request_sha256": "9c2be5ccf8c6a6c9f0a00c7420b3dae926095d54c914def8e5be2a688fae24a1"
+    },
+    {
+      "item_id": "SO063",
+      "request_sha256": "6f4fe60533168bfb9df83ca02517a1c2e8530b02c3fba1e53e0005a6369834df"
+    },
+    {
+      "item_id": "SO064",
+      "request_sha256": "d72af75e0ad9edc5591ac62714198881cc400d1c307684ec151c86b28e6631cf"
+    },
+    {
+      "item_id": "SO066",
+      "request_sha256": "7034126355fd58669d893266e8310d53d0fd6489a48d19d4a94e6c4759f758db"
+    },
+    {
+      "item_id": "SO070",
+      "request_sha256": "c5e6f59d9a3a4183646a0058d76bdcd58250318480be77e85fd38a027a9d07df"
+    },
+    {
+      "item_id": "SO071",
+      "request_sha256": "5ae5981e67d5df4b4b1385cd13c2b4b960149d6bb882736b2f37bbada9a3469b"
+    },
+    {
+      "item_id": "SO072",
+      "request_sha256": "f2171f0aad04bb91356e8b1ade7eb860a4e4927ef02566ab38a48746d7eb40b6"
+    },
+    {
+      "item_id": "SO073",
+      "request_sha256": "9e92aa64d51ee8c66e22a70bcc8cd275839e469d0299d3e12255f1f1480f2c62"
+    },
+    {
+      "item_id": "SO074",
+      "request_sha256": "335b84083368964191b75ab8a978bcce3d6682120c0f454669480ef3347d50dc"
+    },
+    {
+      "item_id": "SO076",
+      "request_sha256": "24c090465b5421abb1d8159a4996529bff4083271d621aac2b05595fe1709eb0"
+    },
+    {
+      "item_id": "HS001",
+      "request_sha256": "2e0507b1abf4c3a4d54535f397f024430a236aa9962f72f5d6bd7a6b55ee34cf"
+    },
+    {
+      "item_id": "HS002",
+      "request_sha256": "615a1a403b33ec8179887e2c020ad18d8d0c03e084e2c0e228feb944e932e361"
+    },
+    {
+      "item_id": "HS003",
+      "request_sha256": "af273162f577cbd5686cfa066aea3bcd38120db937e85f4ba25c359cac5009c3"
+    },
+    {
+      "item_id": "HS004",
+      "request_sha256": "ae61aabb59f0f1dbb0fecd3405c8d8108eccd8c2709ee720953f952e60299da9"
+    }
+  ],
+  "training_executed": false,
+  "sealed_data_used": false,
+  "service_changed": false
+}

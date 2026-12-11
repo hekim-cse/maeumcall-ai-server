@@ -83,3 +83,13 @@ experiments/as_safety_v2/semantic_occurrence_*.py text eol=lf
 scripts/run_as_safety_semantic_occurrence_diagnostic.py text eol=lf
 evals/structured_nlu/results/as-safety-semantic-occurrence-development.v1.json text eol=lf
 scripts/as_safety_sparse_replay_v2.py text eol=lf
+
+# Byte-pinned response-format ablation controls.
+experiments/as_safety_v2/transport_format.py text eol=lf
+scripts/run_as_safety_semantic_occurrence_ablation.py text eol=lf
+evals/structured_nlu/results/as-safety-semantic-occurrence-ablation-development.v1.json text eol=lf
+
+# Byte-pinned post-ablation factuality head.
+experiments/as_safety_v2/nonoccurrence_gate*.py text eol=lf
+scripts/run_as_safety_nonoccurrence_gate.py text eol=lf
+evals/structured_nlu/results/as-safety-nonoccurrence-gate-development.v1.json text eol=lf
