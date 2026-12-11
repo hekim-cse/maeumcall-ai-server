@@ -93,3 +93,8 @@ evals/structured_nlu/results/as-safety-semantic-occurrence-ablation-development.
 experiments/as_safety_v2/nonoccurrence_gate*.py text eol=lf
 scripts/run_as_safety_nonoccurrence_gate.py text eol=lf
 evals/structured_nlu/results/as-safety-nonoccurrence-gate-development.v1.json text eol=lf
+
+# Byte-pinned negation scope comparison.
+experiments/as_safety_v2/negation_scope*.py text eol=lf
+scripts/run_as_safety_negation_scope.py text eol=lf
+evals/structured_nlu/results/as-safety-negation-scope-development.v1.json text eol=lf

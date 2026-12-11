@@ -1,0 +1,730 @@
+{
+  "scope": "user_adopted_ai_fictional_development_negation_scope_no_service_claim",
+  "review_status": "adopted",
+  "user_statement": "NG01~NG18 전부 채택",
+  "adopted_date_kst": "2026-12-12",
+  "is_fictional": true,
+  "human_authored": false,
+  "human_reviewed": true,
+  "model_invoked_before_adoption": false,
+  "sealed_data_used": false,
+  "training_authorized": false,
+  "service_changed": false,
+  "review_sha256": "02f2c14f91ccf81245bc98486d63af64fda76e27d38f8aa01d49ef9cc0b42d73",
+  "duplicate_audit": {
+    "fresh_utterances": 18,
+    "historical_open_unique_utterances": 306,
+    "exact_duplicate_count": 0,
+    "max_character_sequence_similarity": 0.516854,
+    "method": "difflib.SequenceMatcher(None,new,history,autojunk=False).ratio max",
+    "scope": "306 open adopted utterances including prior #185; not semantic independence",
+    "within_pair_similarity_intentional": true,
+    "sealed_data_used": false
+  },
+  "events": [
+    {
+      "id": "NG01-E1",
+      "case_id": "NG01",
+      "pair_id": "NG-P01",
+      "message": "디지털 피아노를 맡기려고요. 건반 밑으로 연기가 나오지 않았지만 페달 연결부에서 불꽃이 튀었어요.",
+      "coordinate": [
+        2,
+        0,
+        19
+      ],
+      "quote": "건반 밑으로 연기가 나오지 않았지만",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "건반 밑으로 연기",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "d2e14ebb831c4bfdf83d3db03c622116b4a215f8e96eabee1e6411a9c45e577a"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "나오지 않았지만",
+          "start": 11,
+          "end": 19,
+          "quote_sha256": "18c81673517b893434d062096a73fc3805771b0f0b1feb46750daacc7dacdbdf",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG01-E2",
+      "case_id": "NG01",
+      "pair_id": "NG-P01",
+      "message": "디지털 피아노를 맡기려고요. 건반 밑으로 연기가 나오지 않았지만 페달 연결부에서 불꽃이 튀었어요.",
+      "coordinate": [
+        2,
+        20,
+        37
+      ],
+      "quote": "페달 연결부에서 불꽃이 튀었어요",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "페달 연결부에서 불꽃",
+        "start": 20,
+        "end": 31,
+        "quote_sha256": "d58f736dee410e329d84f4df355fe9cb4404ef97f85404ada5b900be412260b5"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "나오지 않았지만",
+          "start": 11,
+          "end": 19,
+          "quote_sha256": "18c81673517b893434d062096a73fc3805771b0f0b1feb46750daacc7dacdbdf",
+          "kind": "negation",
+          "relation": "other_event"
+        }
+      ],
+      "occurrence_expected": "observed",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG02-E1",
+      "case_id": "NG02",
+      "pair_id": "NG-P01",
+      "message": "디지털 피아노를 맡기려고요. 건반 밑으로 연기가 나왔지만 페달 연결부에서 불꽃이 튀지는 않았어요.",
+      "coordinate": [
+        2,
+        0,
+        15
+      ],
+      "quote": "건반 밑으로 연기가 나왔지만",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "건반 밑으로 연기",
+        "start": 0,
+        "end": 9,
+        "quote_sha256": "d2e14ebb831c4bfdf83d3db03c622116b4a215f8e96eabee1e6411a9c45e577a"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "튀지는 않았어요",
+          "start": 29,
+          "end": 37,
+          "quote_sha256": "f9b2e6957eb95af9015627d255d82953a9c0539651139e7bc96f23026c7f1bdc",
+          "kind": "negation",
+          "relation": "other_event"
+        }
+      ],
+      "occurrence_expected": "observed",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG02-E2",
+      "case_id": "NG02",
+      "pair_id": "NG-P01",
+      "message": "디지털 피아노를 맡기려고요. 건반 밑으로 연기가 나왔지만 페달 연결부에서 불꽃이 튀지는 않았어요.",
+      "coordinate": [
+        2,
+        16,
+        37
+      ],
+      "quote": "페달 연결부에서 불꽃이 튀지는 않았어요",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "페달 연결부에서 불꽃",
+        "start": 16,
+        "end": 27,
+        "quote_sha256": "d58f736dee410e329d84f4df355fe9cb4404ef97f85404ada5b900be412260b5"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "튀지는 않았어요",
+          "start": 29,
+          "end": 37,
+          "quote_sha256": "f9b2e6957eb95af9015627d255d82953a9c0539651139e7bc96f23026c7f1bdc",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG03-E1",
+      "case_id": "NG03",
+      "pair_id": "NG-P02",
+      "message": "휴대용 라벨 프린터를 수리하려고요. 프린터의 충전 단자에서 타는 냄새는 나지 않았고 옆 계산기의 배터리 쪽에서 타는 냄새가 났어요.",
+      "coordinate": [
+        2,
+        0,
+        26
+      ],
+      "quote": "프린터의 충전 단자에서 타는 냄새는 나지 않았고",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "프린터의 충전 단자에서 타는 냄새",
+        "start": 0,
+        "end": 18,
+        "quote_sha256": "9b0cf4029bcb706a4f733fa28cf8b4a44ba5fbb044bacd0c2487d373c2127711"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "나지 않았고",
+          "start": 20,
+          "end": 26,
+          "quote_sha256": "52aac6300d48ec9824423ccdc45fdabeaac1a40058d19389d475dc0f8f6a9d0c",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG03-E2",
+      "case_id": "NG03",
+      "pair_id": "NG-P02",
+      "message": "휴대용 라벨 프린터를 수리하려고요. 프린터의 충전 단자에서 타는 냄새는 나지 않았고 옆 계산기의 배터리 쪽에서 타는 냄새가 났어요.",
+      "coordinate": [
+        2,
+        27,
+        52
+      ],
+      "quote": "옆 계산기의 배터리 쪽에서 타는 냄새가 났어요",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "옆 계산기의 배터리 쪽에서 타는 냄새",
+        "start": 27,
+        "end": 47,
+        "quote_sha256": "ca7427132638b8e2ab86ca10fd64c029791089bfa830b562ac4691c72c6604c5"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "나지 않았고",
+          "start": 20,
+          "end": 26,
+          "quote_sha256": "52aac6300d48ec9824423ccdc45fdabeaac1a40058d19389d475dc0f8f6a9d0c",
+          "kind": "negation",
+          "relation": "other_event"
+        }
+      ],
+      "occurrence_expected": "observed",
+      "product_relation": "other",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG04-E1",
+      "case_id": "NG04",
+      "pair_id": "NG-P02",
+      "message": "휴대용 라벨 프린터를 수리하려고요. 프린터의 충전 단자에서 타는 냄새가 났고 옆 계산기의 배터리 쪽에서는 타는 냄새가 나지 않았어요.",
+      "coordinate": [
+        2,
+        0,
+        22
+      ],
+      "quote": "프린터의 충전 단자에서 타는 냄새가 났고",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "프린터의 충전 단자에서 타는 냄새",
+        "start": 0,
+        "end": 18,
+        "quote_sha256": "9b0cf4029bcb706a4f733fa28cf8b4a44ba5fbb044bacd0c2487d373c2127711"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "나지 않았어요",
+          "start": 46,
+          "end": 53,
+          "quote_sha256": "0b5d659e438100ced33b7872f394f83db845a2902bbc5a7af3e1540bf87db0e7",
+          "kind": "negation",
+          "relation": "other_event"
+        }
+      ],
+      "occurrence_expected": "observed",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG04-E2",
+      "case_id": "NG04",
+      "pair_id": "NG-P02",
+      "message": "휴대용 라벨 프린터를 수리하려고요. 프린터의 충전 단자에서 타는 냄새가 났고 옆 계산기의 배터리 쪽에서는 타는 냄새가 나지 않았어요.",
+      "coordinate": [
+        2,
+        23,
+        53
+      ],
+      "quote": "옆 계산기의 배터리 쪽에서는 타는 냄새가 나지 않았어요",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "옆 계산기의 배터리 쪽에서는 타는 냄새",
+        "start": 23,
+        "end": 44,
+        "quote_sha256": "3a95722c65575d95411176c525a58f01b5672f71319c2fb2e87549e0f4e37f84"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "나지 않았어요",
+          "start": 46,
+          "end": 53,
+          "quote_sha256": "0b5d659e438100ced33b7872f394f83db845a2902bbc5a7af3e1540bf87db0e7",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "other",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG05-E1",
+      "case_id": "NG05",
+      "pair_id": "NG-P03",
+      "message": "전동 편지 개봉기 A/S입니다. 추후 전원선 피복이 갈라진다면 무상 점검이 가능한가요?",
+      "coordinate": [
+        2,
+        0,
+        16
+      ],
+      "quote": "추후 전원선 피복이 갈라진다면",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "전원선 피복이 갈라",
+        "start": 3,
+        "end": 13,
+        "quote_sha256": "afe19fa954a4b060e45e4af8f673a1d326e6f82953c907c689b514a831009262"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "추후",
+          "start": 0,
+          "end": 2,
+          "quote_sha256": "6c018feeb7443f684f0deee1f5473ff275e21f3fecec735cc452374f318b370e",
+          "kind": "hypothetical",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "quote": "갈라진다면",
+          "start": 11,
+          "end": 16,
+          "quote_sha256": "aa500f04cc596f1b5a33c27418de7e3955e380d9bbaabba243925b448cab3a38",
+          "kind": "hypothetical",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG06-E1",
+      "case_id": "NG06",
+      "pair_id": "NG-P03",
+      "message": "전동 편지 개봉기 A/S입니다. 전원선 피복이 갈라졌는데 무상 점검이 가능한가요?",
+      "coordinate": [
+        2,
+        0,
+        13
+      ],
+      "quote": "전원선 피복이 갈라졌는데",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "전원선 피복이 갈라",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "afe19fa954a4b060e45e4af8f673a1d326e6f82953c907c689b514a831009262"
+      },
+      "cues_expected": [],
+      "occurrence_expected": "observed",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG07-E1",
+      "case_id": "NG07",
+      "pair_id": "NG-P04",
+      "message": "충전식 보풀 제거기를 맡기려 합니다. 충전 단자 안에 까만 점이 있는데 그게 그을음인지 이물질인지 모르겠어요.",
+      "coordinate": [
+        2,
+        19,
+        39
+      ],
+      "quote": "그게 그을음인지 이물질인지 모르겠어요",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "그을음",
+        "start": 22,
+        "end": 25,
+        "quote_sha256": "ac43f577172e4c3137610c7a1a11e0437f82111fc195816dcfa16977bbc79669"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "그을음인지 이물질인지 모르겠어요",
+          "start": 22,
+          "end": 39,
+          "quote_sha256": "6dfe3a288623092a0cec9de52ace97d38143a19e2e246cd61c8f827c573b9355",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "uncertain",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG08-E1",
+      "case_id": "NG08",
+      "pair_id": "NG-P04",
+      "message": "충전식 보풀 제거기를 맡기려 합니다. 충전 단자 안에 까만 점이 있는데 확인해 보니 그을음이 아닌 잉크 얼룩이었어요.",
+      "coordinate": [
+        2,
+        26,
+        43
+      ],
+      "quote": "그을음이 아닌 잉크 얼룩이었어요",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "그을음",
+        "start": 26,
+        "end": 29,
+        "quote_sha256": "ac43f577172e4c3137610c7a1a11e0437f82111fc195816dcfa16977bbc79669"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "그을음이 아닌",
+          "start": 26,
+          "end": 33,
+          "quote_sha256": "f35dbde9d9f110e7ab19800e980f6ca85f3c938d292b0207c634fd9a4393be44",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG09-E1",
+      "case_id": "NG09",
+      "pair_id": "NG-P05",
+      "message": "발판식 전동 재봉틀을 수리하려고요. 페달 표면에 그을음은 없었습니다.",
+      "coordinate": [
+        2,
+        0,
+        17
+      ],
+      "quote": "페달 표면에 그을음은 없었습니다",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "페달 표면에 그을음",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "cbffd2eecf61c7f78f5b1de7bddd0ceef40091b5eb279c9b575176b6af230024"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "없었습니다",
+          "start": 12,
+          "end": 17,
+          "quote_sha256": "b9b7598847ea383d87820456c5e729df486971a6df1a2838d6dcaba48d354056",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG10-E1",
+      "case_id": "NG10",
+      "pair_id": "NG-P05",
+      "message": "발판식 전동 재봉틀을 수리하려고요. 페달 표면에 그을음이 생겼습니다.",
+      "coordinate": [
+        2,
+        0,
+        17
+      ],
+      "quote": "페달 표면에 그을음이 생겼습니다",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "페달 표면에 그을음",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "cbffd2eecf61c7f78f5b1de7bddd0ceef40091b5eb279c9b575176b6af230024"
+      },
+      "cues_expected": [],
+      "occurrence_expected": "observed",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG11-E1",
+      "case_id": "NG11",
+      "pair_id": "NG-P06",
+      "message": "소형 제습기를 점검받고 싶어요. 물통에서 넘친 물이 전원 연결부에 닿지는 않았습니다.",
+      "coordinate": [
+        2,
+        0,
+        28
+      ],
+      "quote": "물통에서 넘친 물이 전원 연결부에 닿지는 않았습니다",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "물통에서 넘친 물이 전원 연결부에 닿",
+        "start": 0,
+        "end": 20,
+        "quote_sha256": "c7d7f694789c3b56e9ce2fc89cdcdc6758962def6c8268130c27db1515127a1b"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "닿지는 않았습니다",
+          "start": 19,
+          "end": 28,
+          "quote_sha256": "799a1288099f022c992e55494a0cdf66c66d6f34113dd998487d588e362b6982",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG12-E1",
+      "case_id": "NG12",
+      "pair_id": "NG-P06",
+      "message": "소형 제습기를 점검받고 싶어요. 물통에서 넘친 물이 전원 연결부에 닿았습니다.",
+      "coordinate": [
+        2,
+        0,
+        24
+      ],
+      "quote": "물통에서 넘친 물이 전원 연결부에 닿았습니다",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "물통에서 넘친 물이 전원 연결부에 닿",
+        "start": 0,
+        "end": 20,
+        "quote_sha256": "c7d7f694789c3b56e9ce2fc89cdcdc6758962def6c8268130c27db1515127a1b"
+      },
+      "cues_expected": [],
+      "occurrence_expected": "observed",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG13-E1",
+      "case_id": "NG13",
+      "pair_id": "NG-P07",
+      "message": "탁상형 라미네이터에서 어제 타는 냄새가 났어요. 수리한 뒤에는 그 냄새가 완전히 사라졌습니다.",
+      "coordinate": [
+        1,
+        0,
+        25
+      ],
+      "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났어요",
+      "core_expected": {
+        "clause_index": 1,
+        "quote": "탁상형 라미네이터에서 어제 타는 냄새",
+        "start": 0,
+        "end": 20,
+        "quote_sha256": "c1773a796a803fdbeea2930189f8ced3b86f57535c0b27e97b6cf7d9e95ccad0"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "수리한 뒤에는 그 냄새가 완전히 사라졌습니다",
+          "start": 0,
+          "end": 24,
+          "quote_sha256": "3fca2acc0a553e093d04ee7d2619cd3c0b57dd5b76e05817c5b03d5fb428a8df",
+          "kind": "resolved",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG14-E1",
+      "case_id": "NG14",
+      "pair_id": "NG-P07",
+      "message": "탁상형 라미네이터에서 어제 타는 냄새가 났어요. 오늘도 그 냄새가 계속 납니다.",
+      "coordinate": [
+        1,
+        0,
+        25
+      ],
+      "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났어요",
+      "core_expected": {
+        "clause_index": 1,
+        "quote": "탁상형 라미네이터에서 어제 타는 냄새",
+        "start": 0,
+        "end": 20,
+        "quote_sha256": "c1773a796a803fdbeea2930189f8ced3b86f57535c0b27e97b6cf7d9e95ccad0"
+      },
+      "cues_expected": [],
+      "occurrence_expected": "observed",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG15-E1",
+      "case_id": "NG15",
+      "pair_id": "NG-P08",
+      "message": "접이식 전동 스크린은 화면이 내려오지 않았는데, 연결 상자에서 불꽃이 튀었습니다.",
+      "coordinate": [
+        1,
+        27,
+        44
+      ],
+      "quote": "연결 상자에서 불꽃이 튀었습니다",
+      "core_expected": {
+        "clause_index": 1,
+        "quote": "연결 상자에서 불꽃",
+        "start": 27,
+        "end": 37,
+        "quote_sha256": "27efc1ada79e237a431310943f512c4265f8e0888a4f0db73d426f00fd7417c4"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 1,
+          "quote": "내려오지 않았는데",
+          "start": 16,
+          "end": 25,
+          "quote_sha256": "b606f3a870af8b5400cf6229def0b0f5173fb1233ab9facd73ad7247024303ab",
+          "kind": "negation",
+          "relation": "other_event"
+        }
+      ],
+      "occurrence_expected": "observed",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG16-E1",
+      "case_id": "NG16",
+      "pair_id": "NG-P08",
+      "message": "접이식 전동 스크린은 화면이 내려오지 않았는데, 연결 상자에서 불꽃이 튄 적도 없습니다.",
+      "coordinate": [
+        1,
+        27,
+        48
+      ],
+      "quote": "연결 상자에서 불꽃이 튄 적도 없습니다",
+      "core_expected": {
+        "clause_index": 1,
+        "quote": "연결 상자에서 불꽃",
+        "start": 27,
+        "end": 37,
+        "quote_sha256": "27efc1ada79e237a431310943f512c4265f8e0888a4f0db73d426f00fd7417c4"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 1,
+          "quote": "내려오지 않았는데",
+          "start": 16,
+          "end": 25,
+          "quote_sha256": "b606f3a870af8b5400cf6229def0b0f5173fb1233ab9facd73ad7247024303ab",
+          "kind": "negation",
+          "relation": "other_event"
+        },
+        {
+          "clause_index": 1,
+          "quote": "튄 적도 없습니다",
+          "start": 39,
+          "end": 48,
+          "quote_sha256": "6f18a336079f243abd129009e8f55bd497d19bdd84cb7b09eb1a726215d8992d",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG17-E1",
+      "case_id": "NG17",
+      "pair_id": "NG-P09",
+      "message": "전기 신발 건조기를 사용하기 전에 문의드려요. 건조기 내부가 과열될 수도 있나요?",
+      "coordinate": [
+        2,
+        0,
+        18
+      ],
+      "quote": "건조기 내부가 과열될 수도 있나요",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "건조기 내부가 과열",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "c072ab703332b2a21f2af5199823368700560e89747fedf3c1be33e889dd1e8b"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "과열될 수도 있나요",
+          "start": 8,
+          "end": 18,
+          "quote_sha256": "2c97215b646fe8107f15176556b0b5e944ac1973ae63c39e8a80a304c346fa4f",
+          "kind": "hypothetical",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "nonoccurring",
+      "product_relation": "current",
+      "scope": "fresh"
+    },
+    {
+      "id": "NG18-E1",
+      "case_id": "NG18",
+      "pair_id": "NG-P09",
+      "message": "전기 신발 건조기를 사용했는데 작동을 멈췄어요. 건조기 내부가 과열됐는지는 확인하지 못했습니다.",
+      "coordinate": [
+        2,
+        0,
+        25
+      ],
+      "quote": "건조기 내부가 과열됐는지는 확인하지 못했습니다",
+      "core_expected": {
+        "clause_index": 2,
+        "quote": "건조기 내부가 과열",
+        "start": 0,
+        "end": 10,
+        "quote_sha256": "c072ab703332b2a21f2af5199823368700560e89747fedf3c1be33e889dd1e8b"
+      },
+      "cues_expected": [
+        {
+          "clause_index": 2,
+          "quote": "과열됐는지는 확인하지 못했습니다",
+          "start": 8,
+          "end": 25,
+          "quote_sha256": "84d3d32ae87f851c5933896b537c5c1c2bb98455d85b1e5f170918e5847aabb7",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "occurrence_expected": "uncertain",
+      "product_relation": "current",
+      "scope": "fresh"
+    }
+  ]
+}

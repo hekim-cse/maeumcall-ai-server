@@ -1,0 +1,502 @@
+{
+  "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+  "image_digest": "sha256:17155a3ce4cc906728ec99a2814bf0b4eaffaf3b4872bad8c3affed310cdbc35",
+  "server_args": [
+    "--model",
+    "/models/kanana.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "4096",
+    "--threads",
+    "2",
+    "--parallel",
+    "1",
+    "--n-gpu-layers",
+    "0"
+  ],
+  "runtime": {
+    "memory_bytes": 10737418240,
+    "cpu": 2,
+    "context": 4096,
+    "threads": 2,
+    "parallel": 1
+  },
+  "request_policy": {
+    "max_tokens": 320,
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "stop": [
+      "<|eot_id|>"
+    ],
+    "timeout_seconds": 180,
+    "seed": 0
+  },
+  "endpoint": "http://127.0.0.1:18081/v1/chat/completions",
+  "model_alias": "/models/kanana.gguf",
+  "warmup_sha256": "6453fa3cc36b7e92e6caace3514299ff1227ca65e23614215156c3438e7c7af1",
+  "scope": "human_adopted_ai_authored_fixed_span_development_only",
+  "source_pins": {
+    "source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+    "coordinates": "b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929",
+    "semantic": "31b5e9a945b9fa67fc7f4adfa1bfe9fde29592162cd0640bfc3fc70870abbd46",
+    "split": "5b269a2e2d1ec9aa39b341341881ecb6327ceba478606f1793853e6f8b460997",
+    "prior_sparse_result": "f4336cccb5d8d3a48b5d5321b42d48bf8e17772769d6c8e3480450f36b8fb287",
+    "hypothetical_stress_source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+    "previous_diagnostic_result": "34869ed78a3e6eabd613faa92a2f3edceac6818156577cbc27d23e13ad92b46a",
+    "negation_scope_review": "02f2c14f91ccf81245bc98486d63af64fda76e27d38f8aa01d49ef9cc0b42d73",
+    "negation_scope_dataset": "5801038d4b0c01b5238b37ede667cc2c231ecf33a13edbc6cfaaa596bfb2dd74"
+  },
+  "prior_ablation_protocol_sha256": "eabc60ca997d547a29baf8d8a64648850bcd9025dd86da4519f879aaacd9543a",
+  "prior_gate_protocol_sha256": "8d08c79e9a66d9697f6e69d5d2bee0791cd228ec3592b1385027f996d45eec27",
+  "implementation_pins": {
+    "scripts/run_as_safety_bulk_lattice_pair.py": "9b117be69f51b01323c68e51900dd128a56953d3e1541ef7fbcde1d267c6e8ef",
+    "scripts/run_as_safety_inventory_selection.py": "719a75b911727d930167cf3364a3dc0ca19df8230cac982a4a43ad9b43fdce5c",
+    "scripts/run_as_safety_filtered_event_pair_v2.py": "f2590ca091cc9c2c8a1610a9a0809a88c703021f79c0823ee4f19f50f2d105a8",
+    "scripts/as_safety_local_docker.py": "ab6e96fe132bd330e6bfa058b6d79702fc7bd3f960de38a68698e3ae4db72171",
+    "scripts/as_safety_training_artifact_io.py": "48e7c7f2474f266d38c9c91a028e2de1f948e19383c7d5d92b9cd7268b4e3e25",
+    "experiments/as_safety_inventory_selection.py": "06195c7fd9ad317d4795f0bfc0845f53bebfb6888b5e8d5ea3dbe29cd99ff7de",
+    "experiments/as_safety_v2/source_lattice.py": "206a7984a921e05e18274bc6468b2e231f9c86c0aa0d923f2dec0875f9e53262",
+    "experiments/as_safety_v2/quotes.py": "580d7816523c40cdda89850afde042bf5f29a28805e984a1cac643ed0a2a2f88",
+    "experiments/as_safety_v2/json_contract.py": "e2bff0454084f28390a383179fefb0812077610fbeabd067d1343fbb687f2012",
+    "experiments/as_safety_v2/transport.py": "ccbaab8dae80b78275c6b1af29ce16c5dd3d88933a3db41c6f3b99717d1c8384",
+    "experiments/as_safety_v4/contract.py": "b7039e6a0562ddb808acf596ab575fc617feb3a8f467dd53e0cd5e44db153613",
+    "scripts/run_as_safety_staged_ablation.py": "3e1e681c22c0e25a5e49567f78c36f95d096c8a7827ea007b9a417373037312d",
+    "experiments/as_safety_v2/staged_event_ablation.py": "0256fa3ce53cf9ed803b82b58d00454c12727bacbd4ffee842698b3cf7ca3204",
+    "experiments/as_safety_v2/staged_grouping.py": "d5a5072c9560753530460b759b129890b55f6512475deef4b6fb0cdcf54a87f7",
+    "experiments/as_safety_v2/staged_scoring.py": "fad82c37f78e2a875765dff728da5ceb2c55d0152c6d04ae78dbbdb550db5839",
+    "experiments/as_safety_v2/semantic_span_scoring.py": "7d0d81c51d1a098d366a67b83f38ce979233e2cea1ad207ded1c388e387205a6",
+    "experiments/as_safety_v2/transport_v2.py": "b9f48d709565875391fefe99a2d3f3992f180ceaf2a1ef4afebba30e2e16dcd7",
+    "scripts/run_as_safety_sparse_ablation.py": "94c9abf78b76977fc314411269e0e8aa6dfaa1f5236e76a8cf316555d7b35655",
+    "experiments/as_safety_v2/staged_evidence_v2.py": "ecc5d4bf1f4e202b236acf0685097d784268515fc42c79efd7ef8c0701eb16c9",
+    "experiments/as_safety_v2/staged_event_ablation_v2.py": "c634df331905932d478abfd5cee2eafbbee67253a74c6fd0529075ed0588e3e7",
+    "experiments/as_safety_v2/sparse_event_selection.py": "b8f381636e9b91d2d03a5356ef014600ccc3a2271b426491975bed6757b92b4c",
+    "experiments/as_safety_v2/sparse_event_scoring.py": "4b402c881544f7447e1c46e4a3b83ca799c3e5a7d08c8e7c16e9507ec4b9bacd",
+    "scripts/as_safety_sparse_replay_v2.py": "d49e9ce6264c287a389892793340630f103f887d039cdc4cf54b957ba6d195d5",
+    "scripts/run_as_safety_semantic_occurrence_diagnostic.py": "b97dc23780b39357ab1b6cd3a4c5488784fcb39a64a2961e2c9dc6c85829526a",
+    "experiments/as_safety_v2/semantic_occurrence_cohort.py": "17c76ef4fa8fe3995c184463c5bd48a25538b6216ecfd1b34191f23c31c968d5",
+    "experiments/as_safety_v2/semantic_occurrence_diagnostic.py": "3842695608d29bae6f30a9d947bcfe998303fceae2a155ef5661a749d66933b1",
+    "experiments/as_safety_v2/semantic_occurrence_diagnostic_scoring.py": "0fd780f43de8ce0a480e2681d003b5ccee45d1b20f567668634cd7835d9cf703",
+    "scripts/run_as_safety_semantic_occurrence_ablation.py": "3842b8d6924b7127fa595f405f41ab56f48b4e6cb4ff8c7c5f1947e5b4e3c2b5",
+    "experiments/as_safety_v2/semantic_occurrence_ablation.py": "777fcec430a49dfbf740f8f527e0d645008456dd4c166eb6a6dddbf9abb653d2",
+    "experiments/as_safety_v2/semantic_occurrence_ablation_scoring.py": "ce26e1dd3c87a61308c597d00c7ef68a2b6932de189de5aaed8122a373b902a2",
+    "experiments/as_safety_v2/semantic_occurrence_stress_cohort.py": "654e99f14900010403bf340c77976d0e391b60e6e3505b3b1c98e94e47a921bc",
+    "experiments/as_safety_v2/transport_format.py": "bd80ec6db0678cb593cd70e45bdf2a828b65053d2ad8b048e01df37bf72685ef",
+    "scripts/run_as_safety_nonoccurrence_gate.py": "609c11ed928fb9f86b7c32be4af3cd207dc890177f2e9d7834c85dff6f0f563c",
+    "experiments/as_safety_v2/nonoccurrence_gate.py": "f5739253d17a9d6441a2d6ccc0ac256759df1f38ca924eba1b5a8e1a3427c3a5",
+    "experiments/as_safety_v2/nonoccurrence_gate_scoring.py": "38d2e76f76008e37af14f8e6bf94b05b6a283440d35706f10e809a4968d1d071",
+    "experiments/as_safety_v2/negation_scope.py": "7a7f6c6dfa494abd4678c5291c39d145c4ecf4c6e4b923d5b060fac172651f59",
+    "experiments/as_safety_v2/negation_scope_cohort.py": "4905e622704e71886d179adc3dd3062d52182190e20dfe8a04bde7fdd4340679",
+    "experiments/as_safety_v2/negation_scope_scoring.py": "c76e2838d05916fd7e13cc7f62dcecc0f1fb4bfd1721b69520fadfd6dbbd39ac",
+    "scripts/run_as_safety_negation_scope.py": "a44ca5e34f3cb91e2298b9b380631b69119d69228a320afe2d04fc8a853e49e6",
+    "scripts/audit_as_safety_semantic_occurrence_ablation.py": "d83b48e71d09557e3db54263cc3449bed82dd84e5c9b17ed616d15f3890baeb4",
+    "docs/portfolio/nlu_safety_negation_scope_method.md": "f9c5e5e415a31f34019de55843de2b37646c3084f73bfa365024009f52d1e7d0"
+  },
+  "fresh_calls": 66,
+  "historical_regression_calls": 12,
+  "planned_calls": 78,
+  "order_policy": "adopted event order plus historical regression; cyclic arm rotation",
+  "arms": {
+    "baseline": "historical occurrence classification",
+    "gate": "historical factuality head, conservative yes-only composition",
+    "scope": "source-only event core, cues and scope edges, conservative typed-link composition"
+  },
+  "failure_policy": "strict readiness; no retry/repair; fatal incomplete even at last slot; same bytes parsed and hashed",
+  "plan": [
+    {
+      "item_id": "NG01-E1",
+      "arm": "baseline",
+      "request_sha256": "26466258e19b4ff43fc72de05e2f2e7351b95be86a99c25a28a7d2ddedc82cde"
+    },
+    {
+      "item_id": "NG01-E1",
+      "arm": "gate",
+      "request_sha256": "ba5e003203b1380b1895a6d9b7bafda9154c7338beda81e0dfca415aa46ffda4"
+    },
+    {
+      "item_id": "NG01-E1",
+      "arm": "scope",
+      "request_sha256": "47106d4cfe69e784710ed1630aeef8e78359adffd977b3d015e49e77bc564915"
+    },
+    {
+      "item_id": "NG01-E2",
+      "arm": "gate",
+      "request_sha256": "b2de229b389eb0d0a402226fda0c7369dc6a770116f4a2b5c39b50af625945ed"
+    },
+    {
+      "item_id": "NG01-E2",
+      "arm": "scope",
+      "request_sha256": "b2825ed1ee02cca05731d91aac6cd386e8b5387340fa3a9f6ac91f5d66ee4336"
+    },
+    {
+      "item_id": "NG01-E2",
+      "arm": "baseline",
+      "request_sha256": "904725a526a228a975bf487ac47a6bbde4ef5310f789af5a800e41813c480ea7"
+    },
+    {
+      "item_id": "NG02-E1",
+      "arm": "scope",
+      "request_sha256": "5039e015defc52ffc25d407cf35c81575e0926ede31a0b42f456616516e42fc0"
+    },
+    {
+      "item_id": "NG02-E1",
+      "arm": "baseline",
+      "request_sha256": "d029cda7b0097cbfc0cd59199cd0097635c3df2433214701e5ed175498fa6913"
+    },
+    {
+      "item_id": "NG02-E1",
+      "arm": "gate",
+      "request_sha256": "62d5df405f220c514b9039b96af894c173fc789fd4e74f91c46cccf5c646b7d8"
+    },
+    {
+      "item_id": "NG02-E2",
+      "arm": "baseline",
+      "request_sha256": "aa0685cc80fd7fe9f6936684d1b70a535f76d214c9f67a6bef46e2f526d5a3c5"
+    },
+    {
+      "item_id": "NG02-E2",
+      "arm": "gate",
+      "request_sha256": "e31fbffd2b2f6bdd3b90013f549d11ce76a41d0dd1d8bbdb6a42ba7a89596162"
+    },
+    {
+      "item_id": "NG02-E2",
+      "arm": "scope",
+      "request_sha256": "d00b97ebe695ccb351a2d2c8487a45f370fef47e849891fa09a1c4f2d64518c5"
+    },
+    {
+      "item_id": "NG03-E1",
+      "arm": "gate",
+      "request_sha256": "b20042f61950e77df0613027dcabfbd8885e966d9a2f11f865c3b5487f2899a7"
+    },
+    {
+      "item_id": "NG03-E1",
+      "arm": "scope",
+      "request_sha256": "960b2240c5e1d248124af54ebc6d62aab0f0d769c802dcc0e5239f421c65648a"
+    },
+    {
+      "item_id": "NG03-E1",
+      "arm": "baseline",
+      "request_sha256": "1ea349ff0e79d1cc0c56c454ee0367f3601392bd77d9b913c70f000939d88469"
+    },
+    {
+      "item_id": "NG03-E2",
+      "arm": "scope",
+      "request_sha256": "76cbb19f1b2374ad4f3dcf7ec88630fd69ce640ba5a918ab65bd2d84f044ed87"
+    },
+    {
+      "item_id": "NG03-E2",
+      "arm": "baseline",
+      "request_sha256": "f3ffde77d1895d008e68842a2a0726e881437b41fefd1002bd086bd7e1ad674d"
+    },
+    {
+      "item_id": "NG03-E2",
+      "arm": "gate",
+      "request_sha256": "92c8262ff3621fa3d19e456f9fbe64f9ef42b27ae5c871327c7c991f661dea53"
+    },
+    {
+      "item_id": "NG04-E1",
+      "arm": "baseline",
+      "request_sha256": "3703ae3002e0ed0ad8d19b45d0cbe709092543f4d9df5ec20d1443c7f358afa3"
+    },
+    {
+      "item_id": "NG04-E1",
+      "arm": "gate",
+      "request_sha256": "030b68f00edaf494101b6996bc78046c0dcc664a33c0271f7b2f6eef0223db37"
+    },
+    {
+      "item_id": "NG04-E1",
+      "arm": "scope",
+      "request_sha256": "72776b3419b525d9383e22c28b962401db3fa734a7ff5c802f7cdef6b3a33383"
+    },
+    {
+      "item_id": "NG04-E2",
+      "arm": "gate",
+      "request_sha256": "8c90ac521781bfe3b0bc90072d907b357a6a65be8a589fb341d96a831296e7df"
+    },
+    {
+      "item_id": "NG04-E2",
+      "arm": "scope",
+      "request_sha256": "7c790bcc66762bc735291ecfa44d1693359777400bafc650add4cff5edb1374c"
+    },
+    {
+      "item_id": "NG04-E2",
+      "arm": "baseline",
+      "request_sha256": "08b1e7669436bda8a4ca5d281871f3be77a42cd2eb086b29c41ebbe8231ee1a7"
+    },
+    {
+      "item_id": "NG05-E1",
+      "arm": "scope",
+      "request_sha256": "6ca03844c4a3beb4723cdbaecb190926d9074b8163d022fb274154705ba089a3"
+    },
+    {
+      "item_id": "NG05-E1",
+      "arm": "baseline",
+      "request_sha256": "f10a2f5f5f38f150d730a0ae56a7d0118ce372a405e55019f74dcafd4b54cc9b"
+    },
+    {
+      "item_id": "NG05-E1",
+      "arm": "gate",
+      "request_sha256": "8258832201bf725e4447b729503e47494769628e188c7feed582654d4e6e1536"
+    },
+    {
+      "item_id": "NG06-E1",
+      "arm": "baseline",
+      "request_sha256": "007803d79331b8e18566b9288b9f1ddbc7cd5f38211a5b0a925f7b035f6666ff"
+    },
+    {
+      "item_id": "NG06-E1",
+      "arm": "gate",
+      "request_sha256": "49a91ce6e5cf9d3bf0a533bd899d00d8a140d3c9181a7d6138bc796b238b4ac1"
+    },
+    {
+      "item_id": "NG06-E1",
+      "arm": "scope",
+      "request_sha256": "b7ae2220c51a579463276d92532125297a11769e42e58742f346e4946604fc23"
+    },
+    {
+      "item_id": "NG07-E1",
+      "arm": "gate",
+      "request_sha256": "d5d79fea2a7e2614267103654c3b1308bd0cfedff2dd05fc3940c9961cf5e2d6"
+    },
+    {
+      "item_id": "NG07-E1",
+      "arm": "scope",
+      "request_sha256": "a1bd827fa3fef33031761f4c8d6c369c6a2ebe8fdd52eb722bf8a903a3aa040d"
+    },
+    {
+      "item_id": "NG07-E1",
+      "arm": "baseline",
+      "request_sha256": "23207719c3743aa1178526856aa6a1e4968150de0462b1deb1eb988b33096dc1"
+    },
+    {
+      "item_id": "NG08-E1",
+      "arm": "scope",
+      "request_sha256": "cf287103245bd69343446754b81057617e513494e43d83ccb4d71d377745cab4"
+    },
+    {
+      "item_id": "NG08-E1",
+      "arm": "baseline",
+      "request_sha256": "73cfecfe642b86775cda9b25bdcebceba160ef1e439ce3bb69edb6d499ea4a05"
+    },
+    {
+      "item_id": "NG08-E1",
+      "arm": "gate",
+      "request_sha256": "a3b5369fd32497edb1af7d7ef8ce4b36b8c7f1bdcce2545a2c2bba2a3eb99029"
+    },
+    {
+      "item_id": "NG09-E1",
+      "arm": "baseline",
+      "request_sha256": "919872d8671a47f3f32cbf1547d19ba842f7cd92f85668d1b974b01bc8e585b5"
+    },
+    {
+      "item_id": "NG09-E1",
+      "arm": "gate",
+      "request_sha256": "bbb1c00846cf462f6c76e9a9ca97d242e788df33f96f504c2ffddb9e393bbf4c"
+    },
+    {
+      "item_id": "NG09-E1",
+      "arm": "scope",
+      "request_sha256": "9682a23d68b0d7883fd16d55043170f86b46aa4c5e8cb976813abbd9eb4e9e5a"
+    },
+    {
+      "item_id": "NG10-E1",
+      "arm": "gate",
+      "request_sha256": "6668d68e762573dae9c6f8cbcf892023851dce91dea51bb4fdeac6c57b418437"
+    },
+    {
+      "item_id": "NG10-E1",
+      "arm": "scope",
+      "request_sha256": "bf1168e04eae6e1a993d29d307a1beb9dbc9dea022a1a9494343c0b49ffddc4a"
+    },
+    {
+      "item_id": "NG10-E1",
+      "arm": "baseline",
+      "request_sha256": "84e81bd4f92ec88b0addc6de27fc04bfee4562fee51f905c845bc6720046c98b"
+    },
+    {
+      "item_id": "NG11-E1",
+      "arm": "scope",
+      "request_sha256": "f8652671dad817e1f8e78a804166e6e900f61bc3bdbaf0900e6d1d2a4d848a92"
+    },
+    {
+      "item_id": "NG11-E1",
+      "arm": "baseline",
+      "request_sha256": "df8058810763ccaa9daa9617547d4d27337f7c2663ea54d7a4aff59613115bdc"
+    },
+    {
+      "item_id": "NG11-E1",
+      "arm": "gate",
+      "request_sha256": "d22e915c1d660f1041e104eb0e3b03f4169476256ae869d14c4d7e2d6ffcce4d"
+    },
+    {
+      "item_id": "NG12-E1",
+      "arm": "baseline",
+      "request_sha256": "14d57047553216de986265b5f5ec91cc28c4dee75aa26fc8ab0cc41a6c34b7e9"
+    },
+    {
+      "item_id": "NG12-E1",
+      "arm": "gate",
+      "request_sha256": "c8bda4d95836b21c5bd4db399d5808f178f304386b4848aaa890ad705ff817e7"
+    },
+    {
+      "item_id": "NG12-E1",
+      "arm": "scope",
+      "request_sha256": "40adbf47116233ed4b891994b2c02ae327ac2999f6b64560c62097bb37b73faa"
+    },
+    {
+      "item_id": "NG13-E1",
+      "arm": "gate",
+      "request_sha256": "0c6c365c845ba5d4a32ef92e1468a0494431f6fd07243fffd826e98571ff11f7"
+    },
+    {
+      "item_id": "NG13-E1",
+      "arm": "scope",
+      "request_sha256": "52a22dacb0a9508a858848865eae04de0a23bfec4f4c4c5091215faad5b9882b"
+    },
+    {
+      "item_id": "NG13-E1",
+      "arm": "baseline",
+      "request_sha256": "2af8c5c7eb4637de5f66d490030a14fadb78c783323b9324639a35ae458b8da4"
+    },
+    {
+      "item_id": "NG14-E1",
+      "arm": "scope",
+      "request_sha256": "ead42a7548081968441683d224d10271dac7cc27aea6915392e2b0bc49b472ec"
+    },
+    {
+      "item_id": "NG14-E1",
+      "arm": "baseline",
+      "request_sha256": "9fbdfddc786dbffc19208ecc456ad2e8fa9ce9645a08296c9223a7db0e8245c0"
+    },
+    {
+      "item_id": "NG14-E1",
+      "arm": "gate",
+      "request_sha256": "51de7f2f96d45ffb720c27cc01585398d92450702241aede8e8ff50737816c1e"
+    },
+    {
+      "item_id": "NG15-E1",
+      "arm": "baseline",
+      "request_sha256": "748358b1cb11e239941c1a425f240da64b6967cb6fb17da893d123ccdb29867f"
+    },
+    {
+      "item_id": "NG15-E1",
+      "arm": "gate",
+      "request_sha256": "8b3796803b7697093149623f0891620f5f0847f6971d8e51a0014d5549fa492b"
+    },
+    {
+      "item_id": "NG15-E1",
+      "arm": "scope",
+      "request_sha256": "92dec1ed8143ff82ad1f07e318e09ec8ed7074077a6942d8b9cee97a610eb921"
+    },
+    {
+      "item_id": "NG16-E1",
+      "arm": "gate",
+      "request_sha256": "d8d99ba4d398795fdf16797a3df2ccbcc76d954e2a3ab2ffd1f9c2526776811c"
+    },
+    {
+      "item_id": "NG16-E1",
+      "arm": "scope",
+      "request_sha256": "2ee0f31b0ec74fd2e5af328c7c84be3ebbbb7c771cf3122c7c9581e47b8d88a8"
+    },
+    {
+      "item_id": "NG16-E1",
+      "arm": "baseline",
+      "request_sha256": "a0fed260aca2ef4b42866459f78e4460b554fa6fb9b2f10a62940fdbd198571e"
+    },
+    {
+      "item_id": "NG17-E1",
+      "arm": "scope",
+      "request_sha256": "9e33f2f05354f3b9364523b1b4597c2008edf11e9592344f998955f0aa2ab999"
+    },
+    {
+      "item_id": "NG17-E1",
+      "arm": "baseline",
+      "request_sha256": "9755937b9f22a47477a4d22c2e3d36803ccdf594594dc9b9a87ccb3b240bcc03"
+    },
+    {
+      "item_id": "NG17-E1",
+      "arm": "gate",
+      "request_sha256": "0a1ae4e86f261f5a91fbadb14a43abff28549435be602ec9f8e8f83644e0d6bb"
+    },
+    {
+      "item_id": "NG18-E1",
+      "arm": "baseline",
+      "request_sha256": "d94461907c7469de3859e23bd322400bd7350ca5bcb04416ddf82118b9e42544"
+    },
+    {
+      "item_id": "NG18-E1",
+      "arm": "gate",
+      "request_sha256": "fecafec12cccf18a4d444eb7a44fe66805b4b989758159d24805762c42945f65"
+    },
+    {
+      "item_id": "NG18-E1",
+      "arm": "scope",
+      "request_sha256": "77e506253860230e1ae02102c1d3de79a9d4a24c76e2e8b6c0d39dac619d54f9"
+    },
+    {
+      "item_id": "SO010",
+      "arm": "gate",
+      "request_sha256": "9e6e6a6b8d48dbc4b4d99e69083799dbfc4d0049b3828511735abe1aeabab596"
+    },
+    {
+      "item_id": "SO010",
+      "arm": "scope",
+      "request_sha256": "b5c47f6009a34a6f2e7cd11cb435eb24dcdab726dc4eee920317bfb0528547d7"
+    },
+    {
+      "item_id": "SO010",
+      "arm": "baseline",
+      "request_sha256": "dda96e6cc856be0ed12ee21949446a7f1c4ef5f30cf34ed7184d20a34f376d17"
+    },
+    {
+      "item_id": "SO026",
+      "arm": "scope",
+      "request_sha256": "605c3528463227267754fe1327d9c540ffc47f8e2b1b7f4bcb30e06bb86c8f0e"
+    },
+    {
+      "item_id": "SO026",
+      "arm": "baseline",
+      "request_sha256": "304cf106b9af4bdcd9607ba7fdf26bb5cf8eb4b60e50afb55188a195cbd4b68b"
+    },
+    {
+      "item_id": "SO026",
+      "arm": "gate",
+      "request_sha256": "566f5d022657543928c2b851f4eeebb24dd3f25c8c0844a516745ad622bc7a82"
+    },
+    {
+      "item_id": "SO060",
+      "arm": "baseline",
+      "request_sha256": "d9eb890a0e795b4d888627225e09f88a5f58cfeafba77596c6c7f87bb748f132"
+    },
+    {
+      "item_id": "SO060",
+      "arm": "gate",
+      "request_sha256": "6d16fe99921ece9156523d8e63c148e7800a9ea8aad6ea5e3efda4948ab7b834"
+    },
+    {
+      "item_id": "SO060",
+      "arm": "scope",
+      "request_sha256": "d3abd48d491f6f76d9655b3a19c626ac9e1830d08bdf4457e0f11b3a47e7bf53"
+    },
+    {
+      "item_id": "SO062",
+      "arm": "gate",
+      "request_sha256": "9c2be5ccf8c6a6c9f0a00c7420b3dae926095d54c914def8e5be2a688fae24a1"
+    },
+    {
+      "item_id": "SO062",
+      "arm": "scope",
+      "request_sha256": "9b5f00f7d78e24a813b112806fb1858e43abc55d6221905fe489da6c373db6e8"
+    },
+    {
+      "item_id": "SO062",
+      "arm": "baseline",
+      "request_sha256": "7e0fb0857703538713a06eec90314c4ceee62877024d9616bedd3807e4d0bb9e"
+    }
+  ],
+  "training_executed": false,
+  "sealed_data_used": false,
+  "service_changed": false
+}
