@@ -18,6 +18,7 @@ from experiments.as_safety_v2.semantic_experiment_scoring import (
     MODEL_ROW_FIELDS,
     score_model_result,
 )
+from experiments.as_safety_v2.semantic_span_scoring import score_case
 from scripts import run_as_safety_bulk_lattice_pair as runner
 from scripts.as_safety_training_artifact_io import publish_bytes
 
@@ -175,7 +176,38 @@ RAW_KEYS = (
 )
 
 
-def _raw_diagnostics(directory, public, allowed):
+PRESENCE_KEYS = (
+    "attempts",
+    "reference_bearing_attempts",
+    "adopted_reference_anchors_in_attempts",
+    "no_reference_attempts",
+    "id_valid_list_responses",
+    "reference_bearing_id_valid_responses",
+    "reference_anchors_with_id_valid_response",
+    "no_reference_id_valid_responses",
+    "no_reference_id_valid_nonempty_responses",
+    "no_reference_id_valid_empty_responses",
+    "reference_bearing_responses_with_exact_anchor",
+    "reference_bearing_responses_with_semantic_credited_anchor",
+    "exact_anchors_present_in_raw_list",
+    "semantic_credited_anchors_present_in_raw_list",
+)
+
+
+def _presence_summary(counter):
+    return {
+        **{key: counter[key] for key in PRESENCE_KEYS},
+        "raw_presence_unknown_responses": counter["attempts"] - counter["id_valid_list_responses"],
+        "reference_bearing_raw_presence_unknown_responses": counter["reference_bearing_attempts"]
+        - counter["reference_bearing_id_valid_responses"],
+        "anchor_presence_unknown_count": counter["adopted_reference_anchors_in_attempts"]
+        - counter["reference_anchors_with_id_valid_response"],
+        "no_reference_raw_presence_unknown_responses": counter["no_reference_attempts"]
+        - counter["no_reference_id_valid_responses"],
+    }
+
+
+def _raw_diagnostics(directory, public, allowed, cases, semantic):
     """Read only replay-confirmed evidence; no raw response content is returned.
 
     Diagnostics deliberately inspect event ID order even if a later contract
@@ -185,11 +217,28 @@ def _raw_diagnostics(directory, public, allowed):
     counts per response.
     """
     counts = {arm: Counter() for arm in runner.ARMS}
+    presence = {
+        arm: {key: Counter() for key in ("all_attempts", "accepted_contract", "rejected_contract")}
+        for arm in runner.ARMS
+    }
+    case_map = {case["id"]: case for case in cases}
+    overlay = {cid: [row for row in semantic if row["case_id"] == cid] for cid in case_map}
     bodies = {}
     for index, row in enumerate(public["rows"], 1):
         cid, arm = row["case_id"], row["arm"]
         c = counts[arm]
         c["attempts"] += 1
+        reference_rows = case_map[cid]["references"]
+        num_refs = len(reference_rows)
+        presence_targets = (
+            presence[arm]["all_attempts"],
+            presence[arm]["accepted_contract" if row["contract_valid"] else "rejected_contract"],
+        )
+        for pc in presence_targets:
+            pc["attempts"] += 1
+            pc["reference_bearing_attempts"] += bool(num_refs)
+            pc["adopted_reference_anchors_in_attempts"] += num_refs
+            pc["no_reference_attempts"] += not num_refs
         path = directory / f"{index:03}.json"
         if path.is_symlink() or not path.is_file():
             raise ValueError("private diagnostic evidence file differs")
@@ -222,6 +271,29 @@ def _raw_diagnostics(directory, public, allowed):
         c["nonempty_all_event_ids_valid"] += bool(events)
         ids = [event["event_id"] for event in events]
         c["event_slots_all_ids_valid"] += len(ids)
+        # Post-hoc candidate presence only: even a rejected output can contain
+        # the correct ID somewhere. No span is repaired or accepted here.
+        # Duplicates and several approved aliases for a single anchor do not
+        # inflate the maximum matching count.
+        scores = score_case(
+            case_id=cid,
+            references=reference_rows,
+            predictions=[by_id[pid] for pid in ids],
+            semantic_rows=overlay[cid],
+        )
+        exact_hits = scores["strict"]["matched_reference_count"]
+        semantic_hits = scores["semantic"]["matched_reference_count"]
+        for pc in presence_targets:
+            pc["id_valid_list_responses"] += 1
+            pc["reference_bearing_id_valid_responses"] += bool(num_refs)
+            pc["reference_anchors_with_id_valid_response"] += num_refs
+            pc["no_reference_id_valid_responses"] += not num_refs
+            pc["no_reference_id_valid_nonempty_responses"] += not num_refs and bool(ids)
+            pc["no_reference_id_valid_empty_responses"] += not num_refs and not ids
+            pc["reference_bearing_responses_with_exact_anchor"] += bool(exact_hits)
+            pc["reference_bearing_responses_with_semantic_credited_anchor"] += bool(semantic_hits)
+            pc["exact_anchors_present_in_raw_list"] += exact_hits
+            pc["semantic_credited_anchors_present_in_raw_list"] += semantic_hits
         repeats = len(ids) - len(set(ids))
         c["responses_with_repeated_ids"] += bool(repeats)
         c["repeated_event_id_slots"] += repeats
@@ -255,6 +327,17 @@ def _raw_diagnostics(directory, public, allowed):
             same += a == b
     return {
         "by_arm": {arm: {key: value[key] for key in RAW_KEYS} for arm, value in counts.items()},
+        "post_hoc_raw_candidate_presence": {
+            "by_arm": {
+                arm: {key: _presence_summary(value) for key, value in cohorts.items()}
+                for arm, cohorts in presence.items()
+            },
+            "scope": "raw_candidate_ID_presence_not_accepted_selection_or_occurrence_accuracy",
+            "conditional_id_valid_list_denominators": True,
+            "malformed_or_missing_raw_list_presence_unknown": True,
+            "rejected_raw_outputs_never_promoted_to_accepted_scores": True,
+            "no_reference_nonempty_not_verified_false_alarm": True,
+        },
         "raw_text_repeat_on_unchanged_requests": {
             "unchanged_attempted_pairs": unchanged,
             "both_raw_content_available_pairs": comparable,
@@ -306,7 +389,7 @@ def build(public_results, *, private_evidence=None):
             "runtime_final_attested_as_recorded": public["runtime_final_attested"],
             "complete_as_recorded": public["complete"],
             "private_raw_geometry_diagnostic": _raw_diagnostics(
-                Path(private_evidence[model]), public, allowed
+                Path(private_evidence[model]), public, allowed, cases, semantic
             )
             if replayed
             else None,

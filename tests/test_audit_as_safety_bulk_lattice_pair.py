@@ -219,9 +219,17 @@ def test_private_geometry_repeated_distinct_overlap_reverse_and_unknown(tmp_path
         raw = json.dumps({"events": [{"event_id": pid} for pid in ids]})
         file_sha = runner._private_write(directory, f"{index:03}.json", {"raw": raw})
         rows.append(
-            {"case_id": "C", "arm": arm, "request_sha256": "a" * 64, "raw_sha256": file_sha}
+            {
+                "case_id": "C",
+                "arm": arm,
+                "request_sha256": "a" * 64,
+                "raw_sha256": file_sha,
+                "contract_valid": False,
+            }
         )
-    d = audit._raw_diagnostics(directory, {"rows": rows}, allowed)
+    d = audit._raw_diagnostics(
+        directory, {"rows": rows}, allowed, [{"id": "C", "references": []}], []
+    )
     v1 = d["by_arm"]["v1"]
     assert v1["parseable_event_list"] == v1["all_event_ids_valid"] == 1
     assert v1["responses_with_repeated_ids"] == v1["repeated_event_id_slots"] == 1
@@ -246,3 +254,68 @@ def test_cli_immutable_output_and_check(context, tmp_path, monkeypatch):
     assert output.read_bytes() == old
     monkeypatch.setattr(sys, "argv", [*argv, "--check"])
     audit.main()
+
+
+def test_post_hoc_presence_separates_rejected_valid_ids_and_unknown(tmp_path):
+    directory = tmp_path / "raw"
+    directory.mkdir(mode=0o700)
+    refs = [{"id": "R1", "clause_index": 1, "start": 1, "end": 5, "occurrence_status": "observed"}]
+    alias = {
+        "case_id": "C",
+        "reference_id": "R1",
+        "coordinate": {"clause_index": 1, "start": 0, "end": 5},
+        "reference_occurrence": "observed",
+        "prior_strict_boundary_status": "hold",
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "semantic_label": "semantic_sufficient_alternative",
+        "strict_coordinate_label_changed": False,
+        "training_eligible": False,
+        "review_status": "adopted_semantic_review",
+    }
+    allowed = {arm: {"C": [(1, 1, 5), (1, 0, 5)], "N": [(1, 0, 3)]} for arm in runner.ARMS}
+    attempts = [
+        ("C", "v1", False, '{"events":[{"event_id":"P002"},{"event_id":"P002"}]}'),
+        ("C", "v2", True, '{"events":[{"event_id":"P001"}]}'),
+        ("C", "v1", False, '{"events":[{"event_id":"P999"}]}'),
+        ("N", "v1", False, '{"events":[{"event_id":"P001"},{"event_id":"P001"}]}'),
+        ("N", "v2", False, "not-json"),
+    ]
+    rows = []
+    for index, (cid, arm, valid, raw) in enumerate(attempts, 1):
+        digest = runner._private_write(directory, f"{index:03}.json", {"raw": raw})
+        rows.append(
+            {
+                "case_id": cid,
+                "arm": arm,
+                "contract_valid": valid,
+                "request_sha256": "a" * 64,
+                "raw_sha256": digest,
+            }
+        )
+    result = audit._raw_diagnostics(
+        directory,
+        {"rows": rows},
+        allowed,
+        [{"id": "C", "references": refs}, {"id": "N", "references": []}],
+        [alias],
+    )["post_hoc_raw_candidate_presence"]
+    assert result["rejected_raw_outputs_never_promoted_to_accepted_scores"]
+    v1 = result["by_arm"]["v1"]["rejected_contract"]
+    assert v1["attempts"] == 3 and v1["reference_bearing_attempts"] == 2
+    assert v1["id_valid_list_responses"] == 2 and v1["reference_bearing_id_valid_responses"] == 1
+    assert v1["reference_anchors_with_id_valid_response"] == 1
+    assert v1["anchor_presence_unknown_count"] == 1
+    assert v1["exact_anchors_present_in_raw_list"] == 0
+    assert v1["semantic_credited_anchors_present_in_raw_list"] == 1
+    assert v1["no_reference_id_valid_nonempty_responses"] == 1
+    accepted = result["by_arm"]["v2"]["accepted_contract"]
+    assert (
+        accepted["exact_anchors_present_in_raw_list"]
+        == accepted["semantic_credited_anchors_present_in_raw_list"]
+        == 1
+    )
+    rejected = result["by_arm"]["v2"]["rejected_contract"]
+    assert (
+        rejected["no_reference_raw_presence_unknown_responses"] == 1
+        and rejected["id_valid_list_responses"] == 0
+    )
