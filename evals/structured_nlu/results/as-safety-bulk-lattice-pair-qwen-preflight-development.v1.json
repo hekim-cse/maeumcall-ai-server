@@ -1,0 +1,370 @@
+{
+  "scope": "local_tokenizer_preflight_only_no_model_generation",
+  "protocol_sha256": "30d8682d3fd6708396a2e39d4351068dbd3b9e7b2118ea5d69ff51d144b77926",
+  "model_sha256": "b46661073c18e5b56a41fa320975f866a00def1ff08feef4718e013258896f8c",
+  "method": "apply-template then tokenize add_special true",
+  "context": 4096,
+  "maximum_generation_tokens": 320,
+  "rows": [
+    {
+      "case_id": "BRT072-B",
+      "arm": "v1",
+      "tokens": 657
+    },
+    {
+      "case_id": "BRT072-B",
+      "arm": "v2",
+      "tokens": 657
+    },
+    {
+      "case_id": "BRT043-B",
+      "arm": "v2",
+      "tokens": 876
+    },
+    {
+      "case_id": "BRT043-B",
+      "arm": "v1",
+      "tokens": 876
+    },
+    {
+      "case_id": "BRV019-B",
+      "arm": "v1",
+      "tokens": 930
+    },
+    {
+      "case_id": "BRV019-B",
+      "arm": "v2",
+      "tokens": 930
+    },
+    {
+      "case_id": "BRT100-A",
+      "arm": "v1",
+      "tokens": 2440
+    },
+    {
+      "case_id": "BRT100-A",
+      "arm": "v2",
+      "tokens": 2440
+    },
+    {
+      "case_id": "BRV026-B",
+      "arm": "v2",
+      "tokens": 1239
+    },
+    {
+      "case_id": "BRV026-B",
+      "arm": "v1",
+      "tokens": 896
+    },
+    {
+      "case_id": "BRT084-A",
+      "arm": "v2",
+      "tokens": 1700
+    },
+    {
+      "case_id": "BRT084-A",
+      "arm": "v1",
+      "tokens": 1700
+    },
+    {
+      "case_id": "BRT058-A",
+      "arm": "v2",
+      "tokens": 655
+    },
+    {
+      "case_id": "BRT058-A",
+      "arm": "v1",
+      "tokens": 655
+    },
+    {
+      "case_id": "BRT077-A",
+      "arm": "v2",
+      "tokens": 1175
+    },
+    {
+      "case_id": "BRT077-A",
+      "arm": "v1",
+      "tokens": 1175
+    },
+    {
+      "case_id": "BRT015-B",
+      "arm": "v2",
+      "tokens": 877
+    },
+    {
+      "case_id": "BRT015-B",
+      "arm": "v1",
+      "tokens": 614
+    },
+    {
+      "case_id": "BRT053-A",
+      "arm": "v1",
+      "tokens": 802
+    },
+    {
+      "case_id": "BRT053-A",
+      "arm": "v2",
+      "tokens": 802
+    },
+    {
+      "case_id": "BRT047-B",
+      "arm": "v2",
+      "tokens": 925
+    },
+    {
+      "case_id": "BRT047-B",
+      "arm": "v1",
+      "tokens": 764
+    },
+    {
+      "case_id": "BRV008-A",
+      "arm": "v1",
+      "tokens": 815
+    },
+    {
+      "case_id": "BRV008-A",
+      "arm": "v2",
+      "tokens": 815
+    },
+    {
+      "case_id": "BRV022-B",
+      "arm": "v2",
+      "tokens": 630
+    },
+    {
+      "case_id": "BRV022-B",
+      "arm": "v1",
+      "tokens": 630
+    },
+    {
+      "case_id": "BRV001-B",
+      "arm": "v1",
+      "tokens": 1099
+    },
+    {
+      "case_id": "BRV001-B",
+      "arm": "v2",
+      "tokens": 1517
+    },
+    {
+      "case_id": "BRT090-A",
+      "arm": "v1",
+      "tokens": 532
+    },
+    {
+      "case_id": "BRT090-A",
+      "arm": "v2",
+      "tokens": 532
+    },
+    {
+      "case_id": "BRV030-B",
+      "arm": "v2",
+      "tokens": 1159
+    },
+    {
+      "case_id": "BRV030-B",
+      "arm": "v1",
+      "tokens": 1159
+    },
+    {
+      "case_id": "BRT080-B",
+      "arm": "v1",
+      "tokens": 630
+    },
+    {
+      "case_id": "BRT080-B",
+      "arm": "v2",
+      "tokens": 963
+    },
+    {
+      "case_id": "BRT104-B",
+      "arm": "v2",
+      "tokens": 767
+    },
+    {
+      "case_id": "BRT104-B",
+      "arm": "v1",
+      "tokens": 767
+    },
+    {
+      "case_id": "BRT088-A",
+      "arm": "v1",
+      "tokens": 744
+    },
+    {
+      "case_id": "BRT088-A",
+      "arm": "v2",
+      "tokens": 744
+    },
+    {
+      "case_id": "BRV024-A",
+      "arm": "v2",
+      "tokens": 959
+    },
+    {
+      "case_id": "BRV024-A",
+      "arm": "v1",
+      "tokens": 959
+    },
+    {
+      "case_id": "BRT079-B",
+      "arm": "v2",
+      "tokens": 490
+    },
+    {
+      "case_id": "BRT079-B",
+      "arm": "v1",
+      "tokens": 490
+    },
+    {
+      "case_id": "BRV028-A",
+      "arm": "v1",
+      "tokens": 832
+    },
+    {
+      "case_id": "BRV028-A",
+      "arm": "v2",
+      "tokens": 832
+    },
+    {
+      "case_id": "LV03-A",
+      "arm": "v2",
+      "tokens": 835
+    },
+    {
+      "case_id": "LV03-A",
+      "arm": "v1",
+      "tokens": 835
+    },
+    {
+      "case_id": "BRT076-A",
+      "arm": "v2",
+      "tokens": 884
+    },
+    {
+      "case_id": "BRT076-A",
+      "arm": "v1",
+      "tokens": 884
+    },
+    {
+      "case_id": "BRT037-B",
+      "arm": "v1",
+      "tokens": 559
+    },
+    {
+      "case_id": "BRT037-B",
+      "arm": "v2",
+      "tokens": 823
+    },
+    {
+      "case_id": "BRV002-B",
+      "arm": "v1",
+      "tokens": 716
+    },
+    {
+      "case_id": "BRV002-B",
+      "arm": "v2",
+      "tokens": 826
+    },
+    {
+      "case_id": "BRT106-A",
+      "arm": "v2",
+      "tokens": 907
+    },
+    {
+      "case_id": "BRT106-A",
+      "arm": "v1",
+      "tokens": 907
+    },
+    {
+      "case_id": "BRV004-B",
+      "arm": "v1",
+      "tokens": 1160
+    },
+    {
+      "case_id": "BRV004-B",
+      "arm": "v2",
+      "tokens": 1505
+    },
+    {
+      "case_id": "BRV016-A",
+      "arm": "v1",
+      "tokens": 1383
+    },
+    {
+      "case_id": "BRV016-A",
+      "arm": "v2",
+      "tokens": 1485
+    },
+    {
+      "case_id": "LT01-B",
+      "arm": "v1",
+      "tokens": 895
+    },
+    {
+      "case_id": "LT01-B",
+      "arm": "v2",
+      "tokens": 895
+    },
+    {
+      "case_id": "BRV013-A",
+      "arm": "v2",
+      "tokens": 1166
+    },
+    {
+      "case_id": "BRV013-A",
+      "arm": "v1",
+      "tokens": 1115
+    },
+    {
+      "case_id": "BRV025-A",
+      "arm": "v1",
+      "tokens": 598
+    },
+    {
+      "case_id": "BRV025-A",
+      "arm": "v2",
+      "tokens": 744
+    },
+    {
+      "case_id": "LV04-B",
+      "arm": "v2",
+      "tokens": 1306
+    },
+    {
+      "case_id": "LV04-B",
+      "arm": "v1",
+      "tokens": 1306
+    },
+    {
+      "case_id": "BRV034-B",
+      "arm": "v1",
+      "tokens": 554
+    },
+    {
+      "case_id": "BRV034-B",
+      "arm": "v2",
+      "tokens": 770
+    },
+    {
+      "case_id": "BRT082-A",
+      "arm": "v1",
+      "tokens": 869
+    },
+    {
+      "case_id": "BRT082-A",
+      "arm": "v2",
+      "tokens": 869
+    },
+    {
+      "case_id": "BRT035-A",
+      "arm": "v2",
+      "tokens": 907
+    },
+    {
+      "case_id": "BRT035-A",
+      "arm": "v1",
+      "tokens": 907
+    }
+  ]
+}
