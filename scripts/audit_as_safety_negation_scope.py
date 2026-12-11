@@ -1,9 +1,11 @@
 """Independent offline public/private audit of the negation scope comparison.
 
-The public artifact proves reproducibility of the frozen source-only request
-plan, reported outcomes and scores. Original model response bytes, timings,
-input tokenization and runtime need the optional private evidence; a hash
-claimed by a public row is not proof by itself. No model or Docker calls.
+The public artifact reproduces the frozen source-only request plan, reported
+outcomes and scores. Optional private replay verifies recorded response bytes
+and metadata consistency, not independent measurements: it does not retokenize
+requests, remeasure latency, or independently attest historical runtime.
+Public hashes alone cannot authenticate the original response bytes. No model
+or Docker calls.
 """
 
 from __future__ import annotations
@@ -348,9 +350,10 @@ def _verify_public(public, protocol_sha, items, plan):
         },
         "summary_sha256": runner.base.sha(runner.base.bytes_json(recomputed)),
         "public_evidence_scope": (
-            "frozen source-only requests and reported decisions/spans/metrics reproduced; original "
-            "model responses, runtime, tokenization and timings require optional private replay "
-            "and are not authenticated by public hashes alone"
+            "frozen source-only requests and reported decisions/spans/metrics reproduced; optional "
+            "private replay checks recorded response bytes and metadata consistency only; it does "
+            "not retokenize requests, remeasure latency or independently attest historical runtime; "
+            "public hashes alone cannot authenticate original response bytes"
         ),
     }
 

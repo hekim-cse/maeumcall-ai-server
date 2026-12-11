@@ -184,6 +184,18 @@ def test_overlap_is_single_matching_not_double_credit(fixture):
     assert report["relation_exact"]["false_negative"] == 1
 
 
+def test_shorter_event_core_does_not_change_conditional_relation_score(fixture):
+    items, rows = fixture
+    core = _row(rows, "NG01-E1", "scope")["core"]
+    # Preserve the cue and fixed anchor, but miss the approved core boundary.
+    core.update(quote=core["quote"][1:], start=core["start"] + 1)
+    report = summarize(items, rows)["fresh"]["scope"]
+    assert report["core_exact"]["false_negative"] == 1
+    assert report["core_overlap"]["recall"]["ratio"] == 1
+    assert report["relation_exact"]["f1"]["ratio"] == 1
+    assert report["full_structure_exact_accuracy"]["numerator"] == 21
+
+
 @pytest.mark.parametrize(
     "mutation,expected",
     [
@@ -198,6 +210,8 @@ def test_overlap_is_single_matching_not_double_credit(fixture):
         ("no_core_nonempty_cues", "abstention"),
         ("unknown_relation", "kind or relation"),
         ("bad_core_quote", "not uniquely anchored"),
+        ("blank_core_quote", "not uniquely anchored"),
+        ("unknown_core_field", "invalid scope span fields"),
         ("duplicate_cue", "duplicate scope cue"),
         ("fake_decision_output", "invalid scope output shape"),
     ],
@@ -227,6 +241,10 @@ def test_invalid_outcomes_rejected(fixture, mutation, expected):
         scope["cues"][0]["relation"] = "unrelated"
     elif mutation == "bad_core_quote":
         scope["core"]["quote"] = "hallucination"
+    elif mutation == "blank_core_quote":
+        scope["core"]["quote"] = " "
+    elif mutation == "unknown_core_field":
+        scope["core"]["extra"] = True
     elif mutation == "duplicate_cue":
         scope["cues"].append(dict(scope["cues"][0]))
     elif mutation == "fake_decision_output":

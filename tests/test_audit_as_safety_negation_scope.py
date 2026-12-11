@@ -470,3 +470,27 @@ def test_actual_frozen_negation_scope_artifact_regression():
         assert replay["paired"][arm]["changed_count"] == 0
         assert replay["paired"][arm]["improved_count"] == 0
         assert replay["paired"][arm]["regressed_count"] == 0
+
+
+def test_private_replay_reports_consistency_not_independent_measurement(
+    synthetic, tmp_path, monkeypatch
+):
+    private, result, _ = synthetic
+    path = _save(tmp_path, result)
+
+    def forbidden(*_args, **_kwargs):
+        pytest.fail("offline audit must not remeasure model/runtime evidence")
+
+    monkeypatch.setattr(runner.sparse, "preflight", forbidden)
+    monkeypatch.setattr(runner.previous, "attempt", forbidden)
+    monkeypatch.setattr(runner.base.runtime, "runtime_check", forbidden)
+    monkeypatch.setattr(runner.base.prior, "model_identity", forbidden)
+    monkeypatch.setattr(runner.base, "_attest", forbidden)
+    verified = audit.audit(path, private_dir=private)
+    assert verified["private_replay_verified"] is True
+    assert verified["public_evidence_scope"] == (
+        "frozen source-only requests and reported decisions/spans/metrics reproduced; optional "
+        "private replay checks recorded response bytes and metadata consistency only; it does "
+        "not retokenize requests, remeasure latency or independently attest historical runtime; "
+        "public hashes alone cannot authenticate original response bytes"
+    )

@@ -166,3 +166,17 @@ def test_regression_truth_only(previous):
     for row in actual:
         for key in ("case_id", "coordinate", "quote", "message", "occurrence_expected"):
             assert row[key] == by_id[row["id"]][key]
+
+
+def test_historical_review_whitespace_core_is_rejected(review):
+    changed = review.replace("`페달 연결부에서 불꽃` |", "` 페달 연결부에서 불꽃` |", 1)
+    assert changed != review
+    with pytest.raises(ValueError, match="quote_blank: core"):
+        subject._parse_review(changed)
+
+
+def test_historical_review_additional_column_at_row_end_is_rejected(review):
+    first = next(line for line in review.splitlines() if line.startswith("| E1 |"))
+    changed = review.replace(first, first + " `extra` |", 1)
+    with pytest.raises(ValueError, match="review row contract differs"):
+        subject._parse_review(changed)

@@ -98,3 +98,7 @@ evals/structured_nlu/results/as-safety-nonoccurrence-gate-development.v1.json te
 experiments/as_safety_v2/negation_scope*.py text eol=lf
 scripts/run_as_safety_negation_scope.py text eol=lf
 evals/structured_nlu/results/as-safety-negation-scope-development.v1.json text eol=lf
+scripts/audit_as_safety_semantic_occurrence_ablation.py text eol=lf
+docs/portfolio/nlu_safety_negation_scope_method.md text eol=lf
+docs/portfolio/nlu_safety_negation_scope_fresh_review.md text eol=lf
+scripts/as_safety_negation_scope_runtime_v2.py text eol=lf
