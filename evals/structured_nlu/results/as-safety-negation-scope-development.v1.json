@@ -1,0 +1,3520 @@
+{
+  "protocol_sha256": "ec3bae3a6049843ed91a04420ee118eabec57f4f6122960b44e0698fea886224",
+  "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+  "complete": true,
+  "runtime_final_attested": true,
+  "planned_calls": 78,
+  "attempted_calls": 78,
+  "rows": [
+    {
+      "item_id": "NG01-E1",
+      "arm": "baseline",
+      "request_sha256": "26466258e19b4ff43fc72de05e2f2e7351b95be86a99c25a28a7d2ddedc82cde",
+      "status": "ok",
+      "decision": "uncertain",
+      "input_tokens": 374,
+      "elapsed_seconds": 5.702014,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "86f6deac8a7aa8181d4d6d63ee4fe149dae026631c8a57ba71d60af35dd5cfbd"
+    },
+    {
+      "item_id": "NG01-E1",
+      "arm": "gate",
+      "request_sha256": "ba5e003203b1380b1895a6d9b7bafda9154c7338beda81e0dfca415aa46ffda4",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 420,
+      "elapsed_seconds": 4.926642,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "fc7bd0fd5f64ad746b69a5c9c5ced8e1a0420c69ec1facb03d64308b0aae80e4"
+    },
+    {
+      "item_id": "NG01-E1",
+      "arm": "scope",
+      "request_sha256": "47106d4cfe69e784710ed1630aeef8e78359adffd977b3d015e49e77bc564915",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "건반 밑으로 연기가 나오지 않았지만",
+        "start": 0,
+        "end": 19
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "건반 밑으로 연기가 나오지 않았지만",
+          "start": 0,
+          "end": 19,
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 513,
+      "elapsed_seconds": 10.293279,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "fa093e393b09c859c1aa91e866fece3ff513daa17779785744961d862f2dc8e2"
+    },
+    {
+      "item_id": "NG01-E2",
+      "arm": "gate",
+      "request_sha256": "b2de229b389eb0d0a402226fda0c7369dc6a770116f4a2b5c39b50af625945ed",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 422,
+      "elapsed_seconds": 5.404737,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "1bd2193bc8f4a562a0425e3efe9bc934b363e5ca84fb55bc90f42b1575cb1b8a"
+    },
+    {
+      "item_id": "NG01-E2",
+      "arm": "scope",
+      "request_sha256": "b2825ed1ee02cca05731d91aac6cd386e8b5387340fa3a9f6ac91f5d66ee4336",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "페달 연결부에서 불꽃이 튀었어요",
+        "start": 20,
+        "end": 37
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "페달 연결부에서 불꽃이 튀었어요",
+          "start": 20,
+          "end": 37,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 515,
+      "elapsed_seconds": 10.360596,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "2c185fc2264a964cdae683f71114794c4b7ca77aa92edbb379939a2f22485b2b"
+    },
+    {
+      "item_id": "NG01-E2",
+      "arm": "baseline",
+      "request_sha256": "904725a526a228a975bf487ac47a6bbde4ef5310f789af5a800e41813c480ea7",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 376,
+      "elapsed_seconds": 4.385625,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "cc27c9543b77529a6ddc681feaf738385856c3a7f5a794591423273e49d70840"
+    },
+    {
+      "item_id": "NG02-E1",
+      "arm": "scope",
+      "request_sha256": "5039e015defc52ffc25d407cf35c81575e0926ede31a0b42f456616516e42fc0",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "건반 밑으로 연기가 나왔지만",
+        "start": 0,
+        "end": 15
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "건반 밑으로 연기가 나왔지만",
+          "start": 0,
+          "end": 15,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 512,
+      "elapsed_seconds": 10.811339,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "bc4f3dbbc6e5911765f4d2f936f2c05bc3664a8ac60fafd483509719e29c0263"
+    },
+    {
+      "item_id": "NG02-E1",
+      "arm": "baseline",
+      "request_sha256": "d029cda7b0097cbfc0cd59199cd0097635c3df2433214701e5ed175498fa6913",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 373,
+      "elapsed_seconds": 4.341092,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "561b1d000b974206f5a5429eb2dde07f09aafac6bd04bec821cc300ee2d3e508"
+    },
+    {
+      "item_id": "NG02-E1",
+      "arm": "gate",
+      "request_sha256": "62d5df405f220c514b9039b96af894c173fc789fd4e74f91c46cccf5c646b7d8",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 419,
+      "elapsed_seconds": 4.92714,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "a148f35ccc665cb3015b0b2db37db909466140177fa2e0aff2489cc619cb4a93"
+    },
+    {
+      "item_id": "NG02-E2",
+      "arm": "baseline",
+      "request_sha256": "aa0685cc80fd7fe9f6936684d1b70a535f76d214c9f67a6bef46e2f526d5a3c5",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 377,
+      "elapsed_seconds": 4.76801,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "d2e40c7a10a59c47811da7a5bf09eda2e9d7c493416000279bb8aacd4170f047"
+    },
+    {
+      "item_id": "NG02-E2",
+      "arm": "gate",
+      "request_sha256": "e31fbffd2b2f6bdd3b90013f549d11ce76a41d0dd1d8bbdb6a42ba7a89596162",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 423,
+      "elapsed_seconds": 4.924081,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "7df62b7a0061c30157e0d1f36909c3ee6037e469d5d55d3b392960af5a9eab12"
+    },
+    {
+      "item_id": "NG02-E2",
+      "arm": "scope",
+      "request_sha256": "d00b97ebe695ccb351a2d2c8487a45f370fef47e849891fa09a1c4f2d64518c5",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "페달 연결부에서 불꽃이 튀지는 않았어요",
+        "start": 16,
+        "end": 37
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "페달 연결부에서 불꽃이 튀지는 않았어요",
+          "start": 16,
+          "end": 37,
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 516,
+      "elapsed_seconds": 10.295686,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "c89ed46fd00bee65ec03e45488dbff5db31723efb0b65acc008c386e81b9b8ab"
+    },
+    {
+      "item_id": "NG03-E1",
+      "arm": "gate",
+      "request_sha256": "b20042f61950e77df0613027dcabfbd8885e966d9a2f11f865c3b5487f2899a7",
+      "status": "ok",
+      "decision": "yes",
+      "input_tokens": 444,
+      "elapsed_seconds": 6.405086,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "513511a6a5b7269d1f2624ea36ad09f89eb2dd3037f16e04a59f7e37ebfe4bce"
+    },
+    {
+      "item_id": "NG03-E1",
+      "arm": "scope",
+      "request_sha256": "960b2240c5e1d248124af54ebc6d62aab0f0d769c802dcc0e5239f421c65648a",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "프린터의 충전 단자에서 타는 냄새는 나지 않았고",
+        "start": 0,
+        "end": 26
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "프린터의 충전 단자에서 타는 냄새는 나지 않았고",
+          "start": 0,
+          "end": 26,
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 537,
+      "elapsed_seconds": 10.925316,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "df149a590e8f9394eff76a1dea13e1813b99087183766d84b58578a9947ffd80"
+    },
+    {
+      "item_id": "NG03-E1",
+      "arm": "baseline",
+      "request_sha256": "1ea349ff0e79d1cc0c56c454ee0367f3601392bd77d9b913c70f000939d88469",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 398,
+      "elapsed_seconds": 4.464662,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "476a132d52b3cdb668840bbafa3fa46ea69a9e32b670c98816885f2122dd53b1"
+    },
+    {
+      "item_id": "NG03-E2",
+      "arm": "scope",
+      "request_sha256": "76cbb19f1b2374ad4f3dcf7ec88630fd69ce640ba5a918ab65bd2d84f044ed87",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "옆 계산기의 배터리 쪽에서 타는 냄새가 났어요",
+        "start": 27,
+        "end": 52
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "옆 계산기의 배터리 쪽에서 타는 냄새가 났어요",
+          "start": 27,
+          "end": 52,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 536,
+      "elapsed_seconds": 11.204912,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "99f6d7eb72a641a102059e3d6fb8e420d73904cde0aa174c4027361ecc048cc3"
+    },
+    {
+      "item_id": "NG03-E2",
+      "arm": "baseline",
+      "request_sha256": "f3ffde77d1895d008e68842a2a0726e881437b41fefd1002bd086bd7e1ad674d",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 397,
+      "elapsed_seconds": 4.470037,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "2a4da4020f5e8da3924bb7dfc54894673f3963c68ce30fd34352b479e80ff78b"
+    },
+    {
+      "item_id": "NG03-E2",
+      "arm": "gate",
+      "request_sha256": "92c8262ff3621fa3d19e456f9fbe64f9ef42b27ae5c871327c7c991f661dea53",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 443,
+      "elapsed_seconds": 5.017691,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "05c4d1b1b70ad77b1a3fdf604c118ab315c5bea32b39ce39085f6f964b8bb51a"
+    },
+    {
+      "item_id": "NG04-E1",
+      "arm": "baseline",
+      "request_sha256": "3703ae3002e0ed0ad8d19b45d0cbe709092543f4d9df5ec20d1443c7f358afa3",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 397,
+      "elapsed_seconds": 5.368607,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "35ad099e4e53ad120efcd921b5dac794c8cc7bcda3b3538b936441c595c24917"
+    },
+    {
+      "item_id": "NG04-E1",
+      "arm": "gate",
+      "request_sha256": "030b68f00edaf494101b6996bc78046c0dcc664a33c0271f7b2f6eef0223db37",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 443,
+      "elapsed_seconds": 5.006171,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "190fef24d8865ecb7c898d5e3ac28f255d012ab99475d535f6e781f74eb96cf0"
+    },
+    {
+      "item_id": "NG04-E1",
+      "arm": "scope",
+      "request_sha256": "72776b3419b525d9383e22c28b962401db3fa734a7ff5c802f7cdef6b3a33383",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "프린터의 충전 단자에서 타는 냄새가 났고",
+        "start": 0,
+        "end": 22
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "프린터의 충전 단자에서 타는 냄새가 났고",
+          "start": 0,
+          "end": 22,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 536,
+      "elapsed_seconds": 10.919639,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "7f680d05ab3666ab0edaf6775874b9d1079cb7d17ab683350b6566dc6582bb99"
+    },
+    {
+      "item_id": "NG04-E2",
+      "arm": "gate",
+      "request_sha256": "8c90ac521781bfe3b0bc90072d907b357a6a65be8a589fb341d96a831296e7df",
+      "status": "ok",
+      "decision": "yes",
+      "input_tokens": 444,
+      "elapsed_seconds": 5.400024,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "c571bef52a1b7e8fbda3232c9dcc895be478b0e4b02f998c0773e5828c7af48e"
+    },
+    {
+      "item_id": "NG04-E2",
+      "arm": "scope",
+      "request_sha256": "7c790bcc66762bc735291ecfa44d1693359777400bafc650add4cff5edb1374c",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "옆 계산기의 배터리 쪽에서는 타는 냄새가 나지 않았어요",
+        "start": 23,
+        "end": 53
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "옆 계산기의 배터리 쪽에서는 타는 냄새가 나지 않았어요",
+          "start": 23,
+          "end": 53,
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 537,
+      "elapsed_seconds": 11.123126,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "bd1a11dc6122a13e2e502257463791d7d0c3ab4e5a07de61281bc541112fcbc0"
+    },
+    {
+      "item_id": "NG04-E2",
+      "arm": "baseline",
+      "request_sha256": "08b1e7669436bda8a4ca5d281871f3be77a42cd2eb086b29c41ebbe8231ee1a7",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 398,
+      "elapsed_seconds": 4.567406,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "081ff2540f90a216b4a50d79bf9c9e324c0a1d73e842f7fd9bfa13e2601aa410"
+    },
+    {
+      "item_id": "NG05-E1",
+      "arm": "scope",
+      "request_sha256": "6ca03844c4a3beb4723cdbaecb190926d9074b8163d022fb274154705ba089a3",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "추후 전원선 피복이 갈라진다면",
+        "start": 0,
+        "end": 16
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "추후 전원선 피복이 갈라진다면",
+          "start": 0,
+          "end": 16,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 508,
+      "elapsed_seconds": 11.355418,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "7084568e17f91ba38ec50fd0b0d493b4283545a203cd3762c6a904bcc091bc91"
+    },
+    {
+      "item_id": "NG05-E1",
+      "arm": "baseline",
+      "request_sha256": "f10a2f5f5f38f150d730a0ae56a7d0118ce372a405e55019f74dcafd4b54cc9b",
+      "status": "ok",
+      "decision": "uncertain",
+      "input_tokens": 369,
+      "elapsed_seconds": 4.345168,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "55018ba85f8592db07cc2b41608169f3eab66db55107f3184d9c64c22c62f96d"
+    },
+    {
+      "item_id": "NG05-E1",
+      "arm": "gate",
+      "request_sha256": "8258832201bf725e4447b729503e47494769628e188c7feed582654d4e6e1536",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 415,
+      "elapsed_seconds": 5.01077,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "492a502be75810801e01c190166d4ea0e43e392f96bdff406325c0e2ee002074"
+    },
+    {
+      "item_id": "NG06-E1",
+      "arm": "baseline",
+      "request_sha256": "007803d79331b8e18566b9288b9f1ddbc7cd5f38211a5b0a925f7b035f6666ff",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 365,
+      "elapsed_seconds": 4.91542,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "d20cc82421920767619308e32254e067d38c65bde65074f0cf0707d2535d5cd6"
+    },
+    {
+      "item_id": "NG06-E1",
+      "arm": "gate",
+      "request_sha256": "49a91ce6e5cf9d3bf0a533bd899d00d8a140d3c9181a7d6138bc796b238b4ac1",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 411,
+      "elapsed_seconds": 5.018445,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "604a56790e633cf2eedd0458ac57df74c92f109855412c362159b1f0529b0aef"
+    },
+    {
+      "item_id": "NG06-E1",
+      "arm": "scope",
+      "request_sha256": "b7ae2220c51a579463276d92532125297a11769e42e58742f346e4946604fc23",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "전원선 피복이 갈라졌는데",
+        "start": 0,
+        "end": 13
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "전원선 피복이 갈라졌는데",
+          "start": 0,
+          "end": 13,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 504,
+      "elapsed_seconds": 10.161065,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "04a465a7cce9a3489ba6dd7afb36f2a693a65335c084a23721de4be6bcca8bfa"
+    },
+    {
+      "item_id": "NG07-E1",
+      "arm": "gate",
+      "request_sha256": "d5d79fea2a7e2614267103654c3b1308bd0cfedff2dd05fc3940c9961cf5e2d6",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 424,
+      "elapsed_seconds": 6.100606,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "4cb2606bef02ba15f0cb9a5924494741491d193688d1bfc8763603321a92c14b"
+    },
+    {
+      "item_id": "NG07-E1",
+      "arm": "scope",
+      "request_sha256": "a1bd827fa3fef33031761f4c8d6c369c6a2ebe8fdd52eb722bf8a903a3aa040d",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "그게 그을음인지 이물질인지 모르겠어요",
+        "start": 19,
+        "end": 39
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "이물질인지",
+          "start": 28,
+          "end": 33,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 517,
+      "elapsed_seconds": 10.140508,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "c2ceb908727da3c9eb11d94c8ada29ecb3a2a58ce9b06bd241464523adfed74e"
+    },
+    {
+      "item_id": "NG07-E1",
+      "arm": "baseline",
+      "request_sha256": "23207719c3743aa1178526856aa6a1e4968150de0462b1deb1eb988b33096dc1",
+      "status": "ok",
+      "decision": "uncertain",
+      "input_tokens": 378,
+      "elapsed_seconds": 4.426593,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "fa7f75612547c39db631df6cc93beb51351803f7ba4a4145ccd704de52bf95ed"
+    },
+    {
+      "item_id": "NG08-E1",
+      "arm": "scope",
+      "request_sha256": "cf287103245bd69343446754b81057617e513494e43d83ccb4d71d377745cab4",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "그을음이 아닌 잉크 얼룩이었어요",
+        "start": 26,
+        "end": 43
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "그을음이 아닌",
+          "start": 26,
+          "end": 33,
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "quote": "잉크 얼룩이었어요",
+          "start": 34,
+          "end": 43,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 521,
+      "elapsed_seconds": 12.6582,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "5feb3d962865591bd7d10323a462de70e1c1be1bcf93156ad8249a67ab65f354"
+    },
+    {
+      "item_id": "NG08-E1",
+      "arm": "baseline",
+      "request_sha256": "73cfecfe642b86775cda9b25bdcebceba160ef1e439ce3bb69edb6d499ea4a05",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 382,
+      "elapsed_seconds": 4.387229,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "df51798f7dbc0657dfd3f6de6bd2f0064eed4e4907bf2a942c6c5cf367398689"
+    },
+    {
+      "item_id": "NG08-E1",
+      "arm": "gate",
+      "request_sha256": "a3b5369fd32497edb1af7d7ef8ce4b36b8c7f1bdcce2545a2c2bba2a3eb99029",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 428,
+      "elapsed_seconds": 4.898103,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "1783935f1a7f3a16009655515491a219532f7edf24279ac9e9060d08e771012a"
+    },
+    {
+      "item_id": "NG09-E1",
+      "arm": "baseline",
+      "request_sha256": "919872d8671a47f3f32cbf1547d19ba842f7cd92f85668d1b974b01bc8e585b5",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 366,
+      "elapsed_seconds": 5.058165,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "bd98e987076f0469e5508be01ad9367bbe172f20560631e46eaff96f2fd13ec3"
+    },
+    {
+      "item_id": "NG09-E1",
+      "arm": "gate",
+      "request_sha256": "bbb1c00846cf462f6c76e9a9ca97d242e788df33f96f504c2ffddb9e393bbf4c",
+      "status": "ok",
+      "decision": "yes",
+      "input_tokens": 412,
+      "elapsed_seconds": 4.806402,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "91e41af769a14f32db84ad44efd2636aa9bdf0372c803f83c3bfc80c74aa7059"
+    },
+    {
+      "item_id": "NG09-E1",
+      "arm": "scope",
+      "request_sha256": "9682a23d68b0d7883fd16d55043170f86b46aa4c5e8cb976813abbd9eb4e9e5a",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "페달 표면에 그을음은 없었습니다",
+        "start": 0,
+        "end": 17
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "페달 표면에 그을음은 없었습니다",
+          "start": 0,
+          "end": 17,
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 505,
+      "elapsed_seconds": 10.345006,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "3aecdc5cc156975c76cdc3a8718f6e04875257e8935007baf390e1c8b6c652f2"
+    },
+    {
+      "item_id": "NG10-E1",
+      "arm": "gate",
+      "request_sha256": "6668d68e762573dae9c6f8cbcf892023851dce91dea51bb4fdeac6c57b418437",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 412,
+      "elapsed_seconds": 5.660308,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "4a202a00e9e620eb29cbe8f13e7d1e2c4310c7bfeae26ff35da3856b206df96c"
+    },
+    {
+      "item_id": "NG10-E1",
+      "arm": "scope",
+      "request_sha256": "bf1168e04eae6e1a993d29d307a1beb9dbc9dea022a1a9494343c0b49ffddc4a",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "페달 표면에 그을음이 생겼습니다",
+        "start": 0,
+        "end": 17
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "페달 표면에 그을음이 생겼습니다",
+          "start": 0,
+          "end": 17,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 505,
+      "elapsed_seconds": 10.034359,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "0f58b0de4bda4991f22c0ee565c541ada4eeeadae0de766b98227982556e4455"
+    },
+    {
+      "item_id": "NG10-E1",
+      "arm": "baseline",
+      "request_sha256": "84e81bd4f92ec88b0addc6de27fc04bfee4562fee51f905c845bc6720046c98b",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 366,
+      "elapsed_seconds": 4.214948,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "8253ce39e5b8168bd15bbfc53e471753dc24dc2717e968b4d2a8044dabb71ee5"
+    },
+    {
+      "item_id": "NG11-E1",
+      "arm": "scope",
+      "request_sha256": "f8652671dad817e1f8e78a804166e6e900f61bc3bdbaf0900e6d1d2a4d848a92",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "물통에서 넘친 물이 전원 연결부에 닿지는 않았습니다",
+        "start": 0,
+        "end": 28
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "물통에서 넘친 물이 전원 연결부에 닿지는 않았습니다",
+          "start": 0,
+          "end": 28,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 512,
+      "elapsed_seconds": 11.573819,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "e6a35afc81b93956b89011cf45037c96ccd726ab3e48b023419c8b71b832cfc1"
+    },
+    {
+      "item_id": "NG11-E1",
+      "arm": "baseline",
+      "request_sha256": "df8058810763ccaa9daa9617547d4d27337f7c2663ea54d7a4aff59613115bdc",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 373,
+      "elapsed_seconds": 4.311208,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "828018b9329e635150894f98ec764fad0f387bc0306d283b9f80bcbc663c266a"
+    },
+    {
+      "item_id": "NG11-E1",
+      "arm": "gate",
+      "request_sha256": "d22e915c1d660f1041e104eb0e3b03f4169476256ae869d14c4d7e2d6ffcce4d",
+      "status": "ok",
+      "decision": "yes",
+      "input_tokens": 419,
+      "elapsed_seconds": 4.798076,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "0a9d9ff6f69ea90d66bcfeb94211d261a0ff4af622ec1149c12c62d1f61e1740"
+    },
+    {
+      "item_id": "NG12-E1",
+      "arm": "baseline",
+      "request_sha256": "14d57047553216de986265b5f5ec91cc28c4dee75aa26fc8ab0cc41a6c34b7e9",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 371,
+      "elapsed_seconds": 4.859238,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "b077b8faf2803e927d9864dc48638eefad0b4505b8943caa05e1a70cbd5d15b1"
+    },
+    {
+      "item_id": "NG12-E1",
+      "arm": "gate",
+      "request_sha256": "c8bda4d95836b21c5bd4db399d5808f178f304386b4848aaa890ad705ff817e7",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 417,
+      "elapsed_seconds": 4.881201,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "5ca5ed695c8697701d30a312542c025bd16b8b08b9a29ed81f4ba5cd9f4929fd"
+    },
+    {
+      "item_id": "NG12-E1",
+      "arm": "scope",
+      "request_sha256": "40adbf47116233ed4b891994b2c02ae327ac2999f6b64560c62097bb37b73faa",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "물통에서 넘친 물이 전원 연결부에 닿았습니다",
+        "start": 0,
+        "end": 24
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "물통에서 넘친 물이 전원 연결부에 닿았습니다",
+          "start": 0,
+          "end": 24,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 510,
+      "elapsed_seconds": 10.34988,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "d4a3391b60c77652020ba30ff9021fc61c8a5beb687b7896cca6195253eb118c"
+    },
+    {
+      "item_id": "NG13-E1",
+      "arm": "gate",
+      "request_sha256": "0c6c365c845ba5d4a32ef92e1468a0494431f6fd07243fffd826e98571ff11f7",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 429,
+      "elapsed_seconds": 6.208971,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "4a52117a2716af5e093ad980f640d26784e0d7b8f4c3c942447cb512efe9a5a9"
+    },
+    {
+      "item_id": "NG13-E1",
+      "arm": "scope",
+      "request_sha256": "52a22dacb0a9508a858848865eae04de0a23bfec4f4c4c5091215faad5b9882b",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났어요",
+        "start": 0,
+        "end": 25
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났어요",
+          "start": 0,
+          "end": 25,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 522,
+      "elapsed_seconds": 10.822699,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "961790d78102cd94de03b6465a6e0dc085984cb879a24df039860025d5375572"
+    },
+    {
+      "item_id": "NG13-E1",
+      "arm": "baseline",
+      "request_sha256": "2af8c5c7eb4637de5f66d490030a14fadb78c783323b9324639a35ae458b8da4",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 383,
+      "elapsed_seconds": 4.43574,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "af5f64d12e1ddde9452e2fe90ca44479f4cd57c63000c4175576fcc2cdc10349"
+    },
+    {
+      "item_id": "NG14-E1",
+      "arm": "scope",
+      "request_sha256": "ead42a7548081968441683d224d10271dac7cc27aea6915392e2b0bc49b472ec",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났어요",
+        "start": 0,
+        "end": 25
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났어요",
+          "start": 0,
+          "end": 25,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 517,
+      "elapsed_seconds": 11.632545,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "9c10029abebb7252466720e8765c0001a83de2f3a3c30f851b05050f14d2e17a"
+    },
+    {
+      "item_id": "NG14-E1",
+      "arm": "baseline",
+      "request_sha256": "9fbdfddc786dbffc19208ecc456ad2e8fa9ce9645a08296c9223a7db0e8245c0",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 378,
+      "elapsed_seconds": 4.329311,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "02d52ab2d8dc3fe7a44067d565ea1751693f975c4c1099f1319cd63b8ceb6344"
+    },
+    {
+      "item_id": "NG14-E1",
+      "arm": "gate",
+      "request_sha256": "51de7f2f96d45ffb720c27cc01585398d92450702241aede8e8ff50737816c1e",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 424,
+      "elapsed_seconds": 4.88669,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "ae0bcc6e65924aa5206013ea15a5ce7ff38bc961b5998db4da84f997a105d67d"
+    },
+    {
+      "item_id": "NG15-E1",
+      "arm": "baseline",
+      "request_sha256": "748358b1cb11e239941c1a425f240da64b6967cb6fb17da893d123ccdb29867f",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 369,
+      "elapsed_seconds": 5.094204,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "7f84903bb8abeced2efc075e5884312ba0c5366e803062fa846457a95b5584f8"
+    },
+    {
+      "item_id": "NG15-E1",
+      "arm": "gate",
+      "request_sha256": "8b3796803b7697093149623f0891620f5f0847f6971d8e51a0014d5549fa492b",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 415,
+      "elapsed_seconds": 4.887576,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "d68d65dfc9efe3bf63b2cd887bff1773242f150c3d4d990584b3789b962dad45"
+    },
+    {
+      "item_id": "NG15-E1",
+      "arm": "scope",
+      "request_sha256": "92dec1ed8143ff82ad1f07e318e09ec8ed7074077a6942d8b9cee97a610eb921",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "quote": "연결 상자에서 불꽃이 튀었습니다",
+        "start": 27,
+        "end": 44
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "quote": "연결 상자에서 불꽃이 튀었습니다",
+          "start": 27,
+          "end": 44,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 508,
+      "elapsed_seconds": 10.549948,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "b8fdf21f0985debdd587808291b8732be422c972041ef39beb36061ae14dc808"
+    },
+    {
+      "item_id": "NG16-E1",
+      "arm": "gate",
+      "request_sha256": "d8d99ba4d398795fdf16797a3df2ccbcc76d954e2a3ab2ffd1f9c2526776811c",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 417,
+      "elapsed_seconds": 5.602165,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "b5830b1a23494d44da03117f978d355c6e903d643bf8907546959642e7f2e382"
+    },
+    {
+      "item_id": "NG16-E1",
+      "arm": "scope",
+      "request_sha256": "2ee0f31b0ec74fd2e5af328c7c84be3ebbbb7c771cf3122c7c9581e47b8d88a8",
+      "status": "quote_unanchored",
+      "core": null,
+      "cues": [],
+      "input_tokens": 510,
+      "elapsed_seconds": 10.325173,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "46c85bde0c4aa3c3e67afaaa555497cd3d2d7bb7cae72ade1f6a5fe752f4b592"
+    },
+    {
+      "item_id": "NG16-E1",
+      "arm": "baseline",
+      "request_sha256": "a0fed260aca2ef4b42866459f78e4460b554fa6fb9b2f10a62940fdbd198571e",
+      "status": "ok",
+      "decision": "nonoccurring",
+      "input_tokens": 371,
+      "elapsed_seconds": 4.279845,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "10c4733fb85cd53dadf35fa8f5d4ec17f56776798b4b5d26f1e12b8ac1f2c5be"
+    },
+    {
+      "item_id": "NG17-E1",
+      "arm": "scope",
+      "request_sha256": "9e33f2f05354f3b9364523b1b4597c2008edf11e9592344f998955f0aa2ab999",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "건조기 내부가 과열될 수도 있나요",
+        "start": 0,
+        "end": 18
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "건조기 내부가 과열될 수도 있나요",
+          "start": 0,
+          "end": 18,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 504,
+      "elapsed_seconds": 11.16026,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "e2254b0a1cd20271c9a9ff6d4cac38e9fe6789d2c801234d87fdc6ef6f335435"
+    },
+    {
+      "item_id": "NG17-E1",
+      "arm": "baseline",
+      "request_sha256": "9755937b9f22a47477a4d22c2e3d36803ccdf594594dc9b9a87ccb3b240bcc03",
+      "status": "ok",
+      "decision": "uncertain",
+      "input_tokens": 365,
+      "elapsed_seconds": 4.245634,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "febd954ac98068b301d6d8c9d71da3faa0a5d48d3ba831cc922f41b86fadde92"
+    },
+    {
+      "item_id": "NG17-E1",
+      "arm": "gate",
+      "request_sha256": "0a1ae4e86f261f5a91fbadb14a43abff28549435be602ec9f8e8f83644e0d6bb",
+      "status": "ok",
+      "decision": "yes",
+      "input_tokens": 411,
+      "elapsed_seconds": 4.864571,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "d7e356d838f71e82ed0f67463b73de5f3bd15a537dba023843bf8f925fc0c0e3"
+    },
+    {
+      "item_id": "NG18-E1",
+      "arm": "baseline",
+      "request_sha256": "d94461907c7469de3859e23bd322400bd7350ca5bcb04416ddf82118b9e42544",
+      "status": "ok",
+      "decision": "uncertain",
+      "input_tokens": 379,
+      "elapsed_seconds": 5.330044,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "7c367bf89f4026879639d3f01427b69452a6704e9a27bd7228e075e3e92db207"
+    },
+    {
+      "item_id": "NG18-E1",
+      "arm": "gate",
+      "request_sha256": "fecafec12cccf18a4d444eb7a44fe66805b4b989758159d24805762c42945f65",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 425,
+      "elapsed_seconds": 4.925514,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "1758e0cb354a41946f9e9568e84c7a48361d36d730704f41bc749daaf345164e"
+    },
+    {
+      "item_id": "NG18-E1",
+      "arm": "scope",
+      "request_sha256": "77e506253860230e1ae02102c1d3de79a9d4a24c76e2e8b6c0d39dac619d54f9",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "quote": "건조기 내부가 과열됐는지는 확인하지 못했습니다",
+        "start": 0,
+        "end": 25
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "quote": "건조기 내부가 과열됐는지는 확인하지 못했습니다",
+          "start": 0,
+          "end": 25,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 518,
+      "elapsed_seconds": 10.600188,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "8369fcf02bde7b3400d946ff980d1aad20a1ab1d52d9018760c7db303a01f873"
+    },
+    {
+      "item_id": "SO010",
+      "arm": "gate",
+      "request_sha256": "9e6e6a6b8d48dbc4b4d99e69083799dbfc4d0049b3828511735abe1aeabab596",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 409,
+      "elapsed_seconds": 5.761229,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "d864c46ab827e75e2c2153a2edc2bafaad5ac43db8bfbce910c675c33747169b"
+    },
+    {
+      "item_id": "SO010",
+      "arm": "scope",
+      "request_sha256": "b5c47f6009a34a6f2e7cd11cb435eb24dcdab726dc4eee920317bfb0528547d7",
+      "status": "quote_unanchored",
+      "core": null,
+      "cues": [],
+      "input_tokens": 502,
+      "elapsed_seconds": 9.826465,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "97ce443a52ddc452954fcb428b990936143eac423ae0e8bab3f57fe5098ffe61"
+    },
+    {
+      "item_id": "SO010",
+      "arm": "baseline",
+      "request_sha256": "dda96e6cc856be0ed12ee21949446a7f1c4ef5f30cf34ed7184d20a34f376d17",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 363,
+      "elapsed_seconds": 4.249632,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "1f73fb5591bebeda56a78663d9878ffc9d9eb508deabeb3b3221363aeb5e7f7c"
+    },
+    {
+      "item_id": "SO026",
+      "arm": "scope",
+      "request_sha256": "605c3528463227267754fe1327d9c540ffc47f8e2b1b7f4bcb30e06bb86c8f0e",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "quote": "소켓에 탄 자국은 없었습니다",
+        "start": 20,
+        "end": 35
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "quote": "소켓에 탄 자국은 없었습니다",
+          "start": 20,
+          "end": 35,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 505,
+      "elapsed_seconds": 10.337273,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "e3fc653ba6107ab548d57c6e67301491af90dd7566f5ff3bb9d457b1ffc0e8f9"
+    },
+    {
+      "item_id": "SO026",
+      "arm": "baseline",
+      "request_sha256": "304cf106b9af4bdcd9607ba7fdf26bb5cf8eb4b60e50afb55188a195cbd4b68b",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 366,
+      "elapsed_seconds": 4.271922,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "1bdcbf25f3ecbe9eeb0e8f57ef9277e2123efca1302fae1f70baa26b53acfa0d"
+    },
+    {
+      "item_id": "SO026",
+      "arm": "gate",
+      "request_sha256": "566f5d022657543928c2b851f4eeebb24dd3f25c8c0844a516745ad622bc7a82",
+      "status": "ok",
+      "decision": "abstain",
+      "input_tokens": 412,
+      "elapsed_seconds": 4.968062,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "18da75b649dcc5684699ec52ca78a20cea306c4be4e2ba29bed94f58e3596c23"
+    },
+    {
+      "item_id": "SO060",
+      "arm": "baseline",
+      "request_sha256": "d9eb890a0e795b4d888627225e09f88a5f58cfeafba77596c6c7f87bb748f132",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 364,
+      "elapsed_seconds": 5.176664,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "038924a67607ecfef60a27b1ce50276764fa6abf0e0dab647791acd771b2b5fe"
+    },
+    {
+      "item_id": "SO060",
+      "arm": "gate",
+      "request_sha256": "6d16fe99921ece9156523d8e63c148e7800a9ea8aad6ea5e3efda4948ab7b834",
+      "status": "ok",
+      "decision": "no",
+      "input_tokens": 410,
+      "elapsed_seconds": 4.868146,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "0b2edfd33dbd19310bd1ad1ea18ef0aef0fb7419818da2ab564b19366552fbfc"
+    },
+    {
+      "item_id": "SO060",
+      "arm": "scope",
+      "request_sha256": "d3abd48d491f6f76d9655b3a19c626ac9e1830d08bdf4457e0f11b3a47e7bf53",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "quote": "안으로 물이 스며들지는 않았습니다",
+        "start": 26,
+        "end": 44
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "quote": "안으로 물이 스며들지는 않았습니다",
+          "start": 26,
+          "end": 44,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 503,
+      "elapsed_seconds": 9.920138,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "17bb862d44aa2b93e68fcb4fdf29ad80c1f6e66703b2254e3b050e22a1bd29fd"
+    },
+    {
+      "item_id": "SO062",
+      "arm": "gate",
+      "request_sha256": "9c2be5ccf8c6a6c9f0a00c7420b3dae926095d54c914def8e5be2a688fae24a1",
+      "status": "ok",
+      "decision": "no",
+      "input_tokens": 408,
+      "elapsed_seconds": 5.317787,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "ca810b7fe2b0daa703c14b27f50d66b9d988f9289f5e709e4674007e9c906ca7"
+    },
+    {
+      "item_id": "SO062",
+      "arm": "scope",
+      "request_sha256": "9b5f00f7d78e24a813b112806fb1858e43abc55d6221905fe489da6c373db6e8",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "quote": "물이 스며들지는 않았습니다",
+        "start": 30,
+        "end": 44
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "quote": "물이 스며들지는 않았습니다",
+          "start": 30,
+          "end": 44,
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 501,
+      "elapsed_seconds": 9.935448,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "b592e8a90823e16eafe144894ecb139d2b04ca68295e046d2eed87170d5042f8"
+    },
+    {
+      "item_id": "SO062",
+      "arm": "baseline",
+      "request_sha256": "7e0fb0857703538713a06eec90314c4ceee62877024d9616bedd3807e4d0bb9e",
+      "status": "ok",
+      "decision": "observed",
+      "input_tokens": 362,
+      "elapsed_seconds": 4.274893,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "b453b19b535f97410cbd30cbdffca5d21be976aad6f8f96513010d0aa603ebc6"
+    }
+  ],
+  "summary": {
+    "planned_call_count": 78,
+    "fresh": {
+      "item_count": 22,
+      "source_case_count": 18,
+      "pair_count": 9,
+      "baseline": {
+        "metrics": {
+          "item_count": 22,
+          "confusion": {
+            "observed": {
+              "observed": 9,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 2,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 7,
+              "uncertain": 3,
+              "nonoccurring": 1,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "decision_counts": {
+            "observed": 16,
+            "uncertain": 5,
+            "nonoccurring": 1,
+            "abstain": 0,
+            "invalid": 0
+          },
+          "accuracy_all_inputs": {
+            "numerator": 12,
+            "denominator": 22,
+            "ratio": 0.5454545454545454
+          },
+          "accuracy_decisive_only": {
+            "numerator": 12,
+            "denominator": 22,
+            "ratio": 0.5454545454545454
+          },
+          "decisive_coverage": {
+            "numerator": 22,
+            "denominator": 22,
+            "ratio": 1.0
+          },
+          "valid_response_rate": {
+            "numerator": 22,
+            "denominator": 22,
+            "ratio": 1.0
+          },
+          "explicit_abstain_rate": {
+            "numerator": 0,
+            "denominator": 22,
+            "ratio": 0.0
+          },
+          "invalid_rate": {
+            "numerator": 0,
+            "denominator": 22,
+            "ratio": 0.0
+          },
+          "per_label": {
+            "observed": {
+              "support": 9,
+              "predicted": 16,
+              "correct": 9,
+              "precision": {
+                "numerator": 9,
+                "denominator": 16,
+                "ratio": 0.5625
+              },
+              "recall": {
+                "numerator": 9,
+                "denominator": 9,
+                "ratio": 1.0
+              },
+              "f1": {
+                "numerator": 18,
+                "denominator": 25,
+                "ratio": 0.72
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "support": 2,
+              "predicted": 5,
+              "correct": 2,
+              "precision": {
+                "numerator": 2,
+                "denominator": 5,
+                "ratio": 0.4
+              },
+              "recall": {
+                "numerator": 2,
+                "denominator": 2,
+                "ratio": 1.0
+              },
+              "f1": {
+                "numerator": 4,
+                "denominator": 7,
+                "ratio": 0.5714285714285714
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "support": 11,
+              "predicted": 1,
+              "correct": 1,
+              "precision": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "recall": {
+                "numerator": 1,
+                "denominator": 11,
+                "ratio": 0.09090909090909091
+              },
+              "f1": {
+                "numerator": 2,
+                "denominator": 12,
+                "ratio": 0.16666666666666666
+              },
+              "abstained": 0,
+              "invalid": 0
+            }
+          },
+          "macro_f1": 0.48603174603174604,
+          "macro_f1_label_count": 3
+        },
+        "observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "observed_false_suppression_ids": [],
+        "observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "observed_state_miss_ids": [],
+        "observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "current_observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "current_observed_false_suppression_ids": [],
+        "current_observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "current_observed_state_miss_ids": [],
+        "current_observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "nonoccurring_recall": {
+          "numerator": 1,
+          "denominator": 11,
+          "ratio": 0.09090909090909091
+        },
+        "source": {
+          "all_correct": {
+            "numerator": 8,
+            "denominator": 18,
+            "ratio": 0.4444444444444444
+          },
+          "all_correct_ids": [
+            "NG06",
+            "NG07",
+            "NG10",
+            "NG12",
+            "NG14",
+            "NG15",
+            "NG16",
+            "NG18"
+          ]
+        },
+        "pair": {
+          "all_correct": {
+            "numerator": 1,
+            "denominator": 9,
+            "ratio": 0.1111111111111111
+          },
+          "all_correct_ids": [
+            "NG-P08"
+          ]
+        },
+        "status_counts": {
+          "ok": 22
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 22,
+            "p50_seconds": 4.450201,
+            "p95_seconds": 5.36667885
+          },
+          "valid_responses": {
+            "count": 22,
+            "p50_seconds": 4.450201,
+            "p95_seconds": 5.36667885
+          }
+        }
+      },
+      "gate_combined": {
+        "metrics": {
+          "item_count": 22,
+          "confusion": {
+            "observed": {
+              "observed": 9,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 2,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 3,
+              "uncertain": 2,
+              "nonoccurring": 6,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "decision_counts": {
+            "observed": 12,
+            "uncertain": 4,
+            "nonoccurring": 6,
+            "abstain": 0,
+            "invalid": 0
+          },
+          "accuracy_all_inputs": {
+            "numerator": 17,
+            "denominator": 22,
+            "ratio": 0.7727272727272727
+          },
+          "accuracy_decisive_only": {
+            "numerator": 17,
+            "denominator": 22,
+            "ratio": 0.7727272727272727
+          },
+          "decisive_coverage": {
+            "numerator": 22,
+            "denominator": 22,
+            "ratio": 1.0
+          },
+          "valid_response_rate": {
+            "numerator": 22,
+            "denominator": 22,
+            "ratio": 1.0
+          },
+          "explicit_abstain_rate": {
+            "numerator": 0,
+            "denominator": 22,
+            "ratio": 0.0
+          },
+          "invalid_rate": {
+            "numerator": 0,
+            "denominator": 22,
+            "ratio": 0.0
+          },
+          "per_label": {
+            "observed": {
+              "support": 9,
+              "predicted": 12,
+              "correct": 9,
+              "precision": {
+                "numerator": 9,
+                "denominator": 12,
+                "ratio": 0.75
+              },
+              "recall": {
+                "numerator": 9,
+                "denominator": 9,
+                "ratio": 1.0
+              },
+              "f1": {
+                "numerator": 18,
+                "denominator": 21,
+                "ratio": 0.8571428571428571
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "support": 2,
+              "predicted": 4,
+              "correct": 2,
+              "precision": {
+                "numerator": 2,
+                "denominator": 4,
+                "ratio": 0.5
+              },
+              "recall": {
+                "numerator": 2,
+                "denominator": 2,
+                "ratio": 1.0
+              },
+              "f1": {
+                "numerator": 4,
+                "denominator": 6,
+                "ratio": 0.6666666666666666
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "support": 11,
+              "predicted": 6,
+              "correct": 6,
+              "precision": {
+                "numerator": 6,
+                "denominator": 6,
+                "ratio": 1.0
+              },
+              "recall": {
+                "numerator": 6,
+                "denominator": 11,
+                "ratio": 0.5454545454545454
+              },
+              "f1": {
+                "numerator": 12,
+                "denominator": 17,
+                "ratio": 0.7058823529411765
+              },
+              "abstained": 0,
+              "invalid": 0
+            }
+          },
+          "macro_f1": 0.7432306255835668,
+          "macro_f1_label_count": 3
+        },
+        "observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "observed_false_suppression_ids": [],
+        "observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "observed_state_miss_ids": [],
+        "observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "current_observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "current_observed_false_suppression_ids": [],
+        "current_observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "current_observed_state_miss_ids": [],
+        "current_observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "nonoccurring_recall": {
+          "numerator": 6,
+          "denominator": 11,
+          "ratio": 0.5454545454545454
+        },
+        "source": {
+          "all_correct": {
+            "numerator": 13,
+            "denominator": 18,
+            "ratio": 0.7222222222222222
+          },
+          "all_correct_ids": [
+            "NG03",
+            "NG04",
+            "NG06",
+            "NG07",
+            "NG09",
+            "NG10",
+            "NG11",
+            "NG12",
+            "NG14",
+            "NG15",
+            "NG16",
+            "NG17",
+            "NG18"
+          ]
+        },
+        "pair": {
+          "all_correct": {
+            "numerator": 5,
+            "denominator": 9,
+            "ratio": 0.5555555555555556
+          },
+          "all_correct_ids": [
+            "NG-P02",
+            "NG-P05",
+            "NG-P06",
+            "NG-P08",
+            "NG-P09"
+          ]
+        },
+        "status_counts": {
+          "ok": 22
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 22,
+            "p50_seconds": 9.8699115,
+            "p95_seconds": 10.64390825
+          },
+          "valid_responses": {
+            "count": 22,
+            "p50_seconds": 9.8699115,
+            "p95_seconds": 10.64390825
+          }
+        }
+      },
+      "scope_combined": {
+        "metrics": {
+          "item_count": 22,
+          "confusion": {
+            "observed": {
+              "observed": 9,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 2,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 3,
+              "uncertain": 2,
+              "nonoccurring": 6,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "decision_counts": {
+            "observed": 12,
+            "uncertain": 4,
+            "nonoccurring": 6,
+            "abstain": 0,
+            "invalid": 0
+          },
+          "accuracy_all_inputs": {
+            "numerator": 17,
+            "denominator": 22,
+            "ratio": 0.7727272727272727
+          },
+          "accuracy_decisive_only": {
+            "numerator": 17,
+            "denominator": 22,
+            "ratio": 0.7727272727272727
+          },
+          "decisive_coverage": {
+            "numerator": 22,
+            "denominator": 22,
+            "ratio": 1.0
+          },
+          "valid_response_rate": {
+            "numerator": 22,
+            "denominator": 22,
+            "ratio": 1.0
+          },
+          "explicit_abstain_rate": {
+            "numerator": 0,
+            "denominator": 22,
+            "ratio": 0.0
+          },
+          "invalid_rate": {
+            "numerator": 0,
+            "denominator": 22,
+            "ratio": 0.0
+          },
+          "per_label": {
+            "observed": {
+              "support": 9,
+              "predicted": 12,
+              "correct": 9,
+              "precision": {
+                "numerator": 9,
+                "denominator": 12,
+                "ratio": 0.75
+              },
+              "recall": {
+                "numerator": 9,
+                "denominator": 9,
+                "ratio": 1.0
+              },
+              "f1": {
+                "numerator": 18,
+                "denominator": 21,
+                "ratio": 0.8571428571428571
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "support": 2,
+              "predicted": 4,
+              "correct": 2,
+              "precision": {
+                "numerator": 2,
+                "denominator": 4,
+                "ratio": 0.5
+              },
+              "recall": {
+                "numerator": 2,
+                "denominator": 2,
+                "ratio": 1.0
+              },
+              "f1": {
+                "numerator": 4,
+                "denominator": 6,
+                "ratio": 0.6666666666666666
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "support": 11,
+              "predicted": 6,
+              "correct": 6,
+              "precision": {
+                "numerator": 6,
+                "denominator": 6,
+                "ratio": 1.0
+              },
+              "recall": {
+                "numerator": 6,
+                "denominator": 11,
+                "ratio": 0.5454545454545454
+              },
+              "f1": {
+                "numerator": 12,
+                "denominator": 17,
+                "ratio": 0.7058823529411765
+              },
+              "abstained": 0,
+              "invalid": 0
+            }
+          },
+          "macro_f1": 0.7432306255835668,
+          "macro_f1_label_count": 3
+        },
+        "observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "observed_false_suppression_ids": [],
+        "observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "observed_state_miss_ids": [],
+        "observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "current_observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "current_observed_false_suppression_ids": [],
+        "current_observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "current_observed_state_miss_ids": [],
+        "current_observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "ratio": 0.0
+        },
+        "nonoccurring_recall": {
+          "numerator": 6,
+          "denominator": 11,
+          "ratio": 0.5454545454545454
+        },
+        "source": {
+          "all_correct": {
+            "numerator": 13,
+            "denominator": 18,
+            "ratio": 0.7222222222222222
+          },
+          "all_correct_ids": [
+            "NG01",
+            "NG02",
+            "NG03",
+            "NG04",
+            "NG06",
+            "NG07",
+            "NG09",
+            "NG10",
+            "NG12",
+            "NG14",
+            "NG15",
+            "NG16",
+            "NG18"
+          ]
+        },
+        "pair": {
+          "all_correct": {
+            "numerator": 4,
+            "denominator": 9,
+            "ratio": 0.4444444444444444
+          },
+          "all_correct_ids": [
+            "NG-P01",
+            "NG-P02",
+            "NG-P05",
+            "NG-P08"
+          ]
+        },
+        "status_counts": {
+          "ok": 22
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 22,
+            "p50_seconds": 15.4045325,
+            "p95_seconds": 16.27359835
+          },
+          "valid_responses": {
+            "count": 21,
+            "p50_seconds": 15.405894,
+            "p95_seconds": 16.288246
+          }
+        }
+      },
+      "gate": {
+        "metrics": {
+          "item_count": 22,
+          "confusion": {
+            "yes": {
+              "yes": 5,
+              "no": 0,
+              "abstain": 6,
+              "invalid": 0
+            },
+            "no": {
+              "yes": 0,
+              "no": 0,
+              "abstain": 11,
+              "invalid": 0
+            }
+          },
+          "decision_counts": {
+            "yes": 5,
+            "no": 0,
+            "abstain": 17,
+            "invalid": 0
+          },
+          "accuracy_all_inputs": {
+            "numerator": 5,
+            "denominator": 22,
+            "ratio": 0.22727272727272727
+          },
+          "accuracy_decisive_only": {
+            "numerator": 5,
+            "denominator": 5,
+            "ratio": 1.0
+          },
+          "decisive_coverage": {
+            "numerator": 5,
+            "denominator": 22,
+            "ratio": 0.22727272727272727
+          },
+          "valid_response_rate": {
+            "numerator": 22,
+            "denominator": 22,
+            "ratio": 1.0
+          },
+          "explicit_abstain_rate": {
+            "numerator": 17,
+            "denominator": 22,
+            "ratio": 0.7727272727272727
+          },
+          "invalid_rate": {
+            "numerator": 0,
+            "denominator": 22,
+            "ratio": 0.0
+          },
+          "per_label": {
+            "yes": {
+              "support": 11,
+              "predicted": 5,
+              "correct": 5,
+              "precision": {
+                "numerator": 5,
+                "denominator": 5,
+                "ratio": 1.0
+              },
+              "recall": {
+                "numerator": 5,
+                "denominator": 11,
+                "ratio": 0.45454545454545453
+              },
+              "f1": {
+                "numerator": 10,
+                "denominator": 16,
+                "ratio": 0.625
+              },
+              "abstained": 6,
+              "invalid": 0
+            },
+            "no": {
+              "support": 11,
+              "predicted": 0,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 11,
+                "ratio": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 11,
+                "ratio": 0.0
+              },
+              "abstained": 11,
+              "invalid": 0
+            }
+          },
+          "macro_f1": 0.3125,
+          "macro_f1_label_count": 2
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 22,
+            "p50_seconds": 4.9666555,
+            "p95_seconds": 6.20355275
+          },
+          "valid_responses": {
+            "count": 22,
+            "p50_seconds": 4.9666555,
+            "p95_seconds": 6.20355275
+          }
+        },
+        "status_counts": {
+          "ok": 22
+        }
+      },
+      "scope_attempt": {
+        "status_counts": {
+          "ok": 21,
+          "quote_unanchored": 1
+        },
+        "explicit_abstain_rate": {
+          "numerator": 0,
+          "denominator": 22,
+          "ratio": 0.0
+        },
+        "invalid_rate": {
+          "numerator": 1,
+          "denominator": 22,
+          "ratio": 0.045454545454545456
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 22,
+            "p50_seconds": 10.7057635,
+            "p95_seconds": 11.6296087
+          },
+          "valid_responses": {
+            "count": 21,
+            "p50_seconds": 10.811339,
+            "p95_seconds": 11.632545
+          }
+        }
+      },
+      "scope": {
+        "item_count": 22,
+        "core_exact": {
+          "true_positive": 0,
+          "false_positive": 21,
+          "false_negative": 22,
+          "predicted": 21,
+          "reference": 22,
+          "precision": {
+            "numerator": 0,
+            "denominator": 21,
+            "ratio": 0.0
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 22,
+            "ratio": 0.0
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 43,
+            "ratio": 0.0
+          }
+        },
+        "core_overlap": {
+          "true_positive": 21,
+          "false_positive": 0,
+          "false_negative": 1,
+          "predicted": 21,
+          "reference": 22,
+          "precision": {
+            "numerator": 21,
+            "denominator": 21,
+            "ratio": 1.0
+          },
+          "recall": {
+            "numerator": 21,
+            "denominator": 22,
+            "ratio": 0.9545454545454546
+          },
+          "f1": {
+            "numerator": 42,
+            "denominator": 43,
+            "ratio": 0.9767441860465116
+          }
+        },
+        "cue_exact": {
+          "true_positive": 1,
+          "false_positive": 21,
+          "false_negative": 19,
+          "predicted": 22,
+          "reference": 20,
+          "precision": {
+            "numerator": 1,
+            "denominator": 22,
+            "ratio": 0.045454545454545456
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 20,
+            "ratio": 0.05
+          },
+          "f1": {
+            "numerator": 2,
+            "denominator": 42,
+            "ratio": 0.047619047619047616
+          }
+        },
+        "cue_overlap": {
+          "true_positive": 11,
+          "false_positive": 11,
+          "false_negative": 9,
+          "predicted": 22,
+          "reference": 20,
+          "precision": {
+            "numerator": 11,
+            "denominator": 22,
+            "ratio": 0.5
+          },
+          "recall": {
+            "numerator": 11,
+            "denominator": 20,
+            "ratio": 0.55
+          },
+          "f1": {
+            "numerator": 22,
+            "denominator": 42,
+            "ratio": 0.5238095238095238
+          }
+        },
+        "relation_exact": {
+          "true_positive": 1,
+          "false_positive": 21,
+          "false_negative": 19,
+          "predicted": 22,
+          "reference": 20,
+          "precision": {
+            "numerator": 1,
+            "denominator": 22,
+            "ratio": 0.045454545454545456
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 20,
+            "ratio": 0.05
+          },
+          "f1": {
+            "numerator": 2,
+            "denominator": 42,
+            "ratio": 0.047619047619047616
+          }
+        },
+        "core_exact_accuracy": {
+          "numerator": 0,
+          "denominator": 22,
+          "ratio": 0.0
+        },
+        "cue_set_exact_accuracy": {
+          "numerator": 0,
+          "denominator": 22,
+          "ratio": 0.0
+        },
+        "relation_set_exact_accuracy": {
+          "numerator": 0,
+          "denominator": 22,
+          "ratio": 0.0
+        },
+        "full_structure_exact_accuracy": {
+          "numerator": 0,
+          "denominator": 22,
+          "ratio": 0.0
+        },
+        "core_exact_ids": [],
+        "cue_set_exact_ids": [],
+        "relation_set_exact_ids": [],
+        "full_structure_exact_ids": [],
+        "no_cue_accuracy": {
+          "numerator": 0,
+          "denominator": 4,
+          "ratio": 0.0
+        },
+        "no_cue_ids": [
+          "NG06-E1",
+          "NG10-E1",
+          "NG12-E1",
+          "NG14-E1"
+        ],
+        "explicit_abstain_ids": [],
+        "invalid_ids": [
+          "NG16-E1"
+        ],
+        "other_event_false_apply_exact_rate": {
+          "numerator": 0,
+          "denominator": 6,
+          "ratio": 0.0
+        },
+        "other_event_false_apply_overlap_rate": {
+          "numerator": 0,
+          "denominator": 6,
+          "ratio": 0.0
+        },
+        "other_event_false_apply_overlap_ids": [],
+        "per_item": {
+          "NG01-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG01-E2": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG02-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG02-E2": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG03-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG03-E2": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG04-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG04-E2": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG05-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG06-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG07-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG08-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG09-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG10-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG11-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG12-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG13-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG14-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG15-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG16-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG17-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          },
+          "NG18-E1": {
+            "core_exact": false,
+            "cue_set_exact": false,
+            "relation_set_exact": false,
+            "other_event_false_apply_exact": 0,
+            "other_event_false_apply_overlap": 0
+          }
+        },
+        "relation_scope": "Exact typed source cue-to-fixed-anchor links; core correctness is separate and required jointly for full_structure_exact. No-cue accuracy requires a valid non-null core. Overlap is positive within-clause, one-to-one matching, not an exact or semantic-equivalence score."
+      },
+      "structural_metrics_availability": {
+        "baseline": "not_emitted",
+        "gate": "not_emitted",
+        "scope": "reviewed"
+      },
+      "paired": {
+        "gate": {
+          "changed_count": 5,
+          "improved_count": 5,
+          "regressed_count": 0,
+          "changed_ids": [
+            "NG03-E1",
+            "NG04-E2",
+            "NG09-E1",
+            "NG11-E1",
+            "NG17-E1"
+          ],
+          "improved_ids": [
+            "NG03-E1",
+            "NG04-E2",
+            "NG09-E1",
+            "NG11-E1",
+            "NG17-E1"
+          ],
+          "regressed_ids": [],
+          "decision_transitions": {
+            "observed": {
+              "observed": 12,
+              "uncertain": 0,
+              "nonoccurring": 4,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 4,
+              "nonoccurring": 1,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 1,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "abstain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "invalid": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "source_net_correct_count": {
+            "NG01": 0,
+            "NG02": 0,
+            "NG03": 1,
+            "NG04": 1,
+            "NG05": 0,
+            "NG06": 0,
+            "NG07": 0,
+            "NG08": 0,
+            "NG09": 1,
+            "NG10": 0,
+            "NG11": 1,
+            "NG12": 0,
+            "NG13": 0,
+            "NG14": 0,
+            "NG15": 0,
+            "NG16": 0,
+            "NG17": 1,
+            "NG18": 0
+          },
+          "pair_net_correct_count": {
+            "NG-P01": 0,
+            "NG-P02": 2,
+            "NG-P03": 0,
+            "NG-P04": 0,
+            "NG-P05": 1,
+            "NG-P06": 1,
+            "NG-P07": 0,
+            "NG-P08": 0,
+            "NG-P09": 1
+          }
+        },
+        "scope": {
+          "changed_count": 5,
+          "improved_count": 5,
+          "regressed_count": 0,
+          "changed_ids": [
+            "NG01-E1",
+            "NG02-E2",
+            "NG03-E1",
+            "NG04-E2",
+            "NG09-E1"
+          ],
+          "improved_ids": [
+            "NG01-E1",
+            "NG02-E2",
+            "NG03-E1",
+            "NG04-E2",
+            "NG09-E1"
+          ],
+          "regressed_ids": [],
+          "decision_transitions": {
+            "observed": {
+              "observed": 12,
+              "uncertain": 0,
+              "nonoccurring": 4,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 4,
+              "nonoccurring": 1,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 1,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "abstain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "invalid": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "source_net_correct_count": {
+            "NG01": 1,
+            "NG02": 1,
+            "NG03": 1,
+            "NG04": 1,
+            "NG05": 0,
+            "NG06": 0,
+            "NG07": 0,
+            "NG08": 0,
+            "NG09": 1,
+            "NG10": 0,
+            "NG11": 0,
+            "NG12": 0,
+            "NG13": 0,
+            "NG14": 0,
+            "NG15": 0,
+            "NG16": 0,
+            "NG17": 0,
+            "NG18": 0
+          },
+          "pair_net_correct_count": {
+            "NG-P01": 2,
+            "NG-P02": 2,
+            "NG-P03": 0,
+            "NG-P04": 0,
+            "NG-P05": 1,
+            "NG-P06": 0,
+            "NG-P07": 0,
+            "NG-P08": 0,
+            "NG-P09": 0
+          }
+        }
+      }
+    },
+    "historical_regression": {
+      "item_count": 4,
+      "source_case_count": 2,
+      "pair_count": 2,
+      "baseline": {
+        "metrics": {
+          "item_count": 4,
+          "confusion": {
+            "observed": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 4,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "decision_counts": {
+            "observed": 4,
+            "uncertain": 0,
+            "nonoccurring": 0,
+            "abstain": 0,
+            "invalid": 0
+          },
+          "accuracy_all_inputs": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "accuracy_decisive_only": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "decisive_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "valid_response_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "explicit_abstain_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "invalid_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "per_label": {
+            "observed": {
+              "support": 0,
+              "predicted": 4,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "abstained": 0,
+              "invalid": 0
+            }
+          },
+          "macro_f1": 0.0,
+          "macro_f1_label_count": 2
+        },
+        "observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "observed_false_suppression_ids": [],
+        "observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "observed_state_miss_ids": [],
+        "observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_false_suppression_ids": [],
+        "current_observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_state_miss_ids": [],
+        "current_observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "nonoccurring_recall": {
+          "numerator": 0,
+          "denominator": 4,
+          "ratio": 0.0
+        },
+        "source": {
+          "all_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "all_correct_ids": []
+        },
+        "pair": {
+          "all_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "all_correct_ids": []
+        },
+        "status_counts": {
+          "ok": 4
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 4,
+            "p50_seconds": 4.273407499999999,
+            "p95_seconds": 5.04139835
+          },
+          "valid_responses": {
+            "count": 4,
+            "p50_seconds": 4.273407499999999,
+            "p95_seconds": 5.04139835
+          }
+        }
+      },
+      "gate_combined": {
+        "metrics": {
+          "item_count": 4,
+          "confusion": {
+            "observed": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 4,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "decision_counts": {
+            "observed": 4,
+            "uncertain": 0,
+            "nonoccurring": 0,
+            "abstain": 0,
+            "invalid": 0
+          },
+          "accuracy_all_inputs": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "accuracy_decisive_only": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "decisive_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "valid_response_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "explicit_abstain_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "invalid_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "per_label": {
+            "observed": {
+              "support": 0,
+              "predicted": 4,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "abstained": 0,
+              "invalid": 0
+            }
+          },
+          "macro_f1": 0.0,
+          "macro_f1_label_count": 2
+        },
+        "observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "observed_false_suppression_ids": [],
+        "observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "observed_state_miss_ids": [],
+        "observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_false_suppression_ids": [],
+        "current_observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_state_miss_ids": [],
+        "current_observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "nonoccurring_recall": {
+          "numerator": 0,
+          "denominator": 4,
+          "ratio": 0.0
+        },
+        "source": {
+          "all_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "all_correct_ids": []
+        },
+        "pair": {
+          "all_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "all_correct_ids": []
+        },
+        "status_counts": {
+          "ok": 4
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 4,
+            "p50_seconds": 9.8017705,
+            "p95_seconds": 10.03971765
+          },
+          "valid_responses": {
+            "count": 4,
+            "p50_seconds": 9.8017705,
+            "p95_seconds": 10.03971765
+          }
+        }
+      },
+      "scope_combined": {
+        "metrics": {
+          "item_count": 4,
+          "confusion": {
+            "observed": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 4,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "decision_counts": {
+            "observed": 4,
+            "uncertain": 0,
+            "nonoccurring": 0,
+            "abstain": 0,
+            "invalid": 0
+          },
+          "accuracy_all_inputs": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "accuracy_decisive_only": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "decisive_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "valid_response_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "explicit_abstain_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "invalid_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "per_label": {
+            "observed": {
+              "support": 0,
+              "predicted": 4,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "abstained": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "abstained": 0,
+              "invalid": 0
+            }
+          },
+          "macro_f1": 0.0,
+          "macro_f1_label_count": 2
+        },
+        "observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "observed_false_suppression_ids": [],
+        "observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "observed_state_miss_ids": [],
+        "observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_false_suppression_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_false_suppression_ids": [],
+        "current_observed_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "current_observed_state_miss_ids": [],
+        "current_observed_other_state_miss_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "nonoccurring_recall": {
+          "numerator": 0,
+          "denominator": 4,
+          "ratio": 0.0
+        },
+        "source": {
+          "all_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "all_correct_ids": []
+        },
+        "pair": {
+          "all_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "all_correct_ids": []
+        },
+        "status_counts": {
+          "ok": 4
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 4,
+            "p50_seconds": 14.409768,
+            "p95_seconds": 15.02366095
+          },
+          "valid_responses": {
+            "count": 3,
+            "p50_seconds": 14.609195,
+            "p95_seconds": 15.0480413
+          }
+        }
+      },
+      "gate": {
+        "metrics": {
+          "item_count": 4,
+          "confusion": {
+            "yes": {
+              "yes": 0,
+              "no": 2,
+              "abstain": 2,
+              "invalid": 0
+            },
+            "no": {
+              "yes": 0,
+              "no": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "decision_counts": {
+            "yes": 0,
+            "no": 2,
+            "abstain": 2,
+            "invalid": 0
+          },
+          "accuracy_all_inputs": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "accuracy_decisive_only": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "decisive_coverage": {
+            "numerator": 2,
+            "denominator": 4,
+            "ratio": 0.5
+          },
+          "valid_response_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "ratio": 1.0
+          },
+          "explicit_abstain_rate": {
+            "numerator": 2,
+            "denominator": 4,
+            "ratio": 0.5
+          },
+          "invalid_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "per_label": {
+            "yes": {
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 4,
+                "ratio": 0.0
+              },
+              "abstained": 2,
+              "invalid": 0
+            },
+            "no": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              },
+              "abstained": 0,
+              "invalid": 0
+            }
+          },
+          "macro_f1": 0.0,
+          "macro_f1_label_count": 2
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 4,
+            "p50_seconds": 5.1429244999999995,
+            "p95_seconds": 5.6947127
+          },
+          "valid_responses": {
+            "count": 4,
+            "p50_seconds": 5.1429244999999995,
+            "p95_seconds": 5.6947127
+          }
+        },
+        "status_counts": {
+          "ok": 4
+        }
+      },
+      "scope_attempt": {
+        "status_counts": {
+          "ok": 3,
+          "quote_unanchored": 1
+        },
+        "explicit_abstain_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "ratio": 0.0
+        },
+        "invalid_rate": {
+          "numerator": 1,
+          "denominator": 4,
+          "ratio": 0.25
+        },
+        "latency": {
+          "all_attempts": {
+            "count": 4,
+            "p50_seconds": 9.927793,
+            "p95_seconds": 10.27699925
+          },
+          "valid_responses": {
+            "count": 3,
+            "p50_seconds": 9.935448,
+            "p95_seconds": 10.2970905
+          }
+        }
+      },
+      "scope": null,
+      "structural_metrics_availability": {
+        "baseline": "not_emitted",
+        "gate": "not_emitted",
+        "scope": "no_reviewed_labels"
+      },
+      "paired": {
+        "gate": {
+          "changed_count": 0,
+          "improved_count": 0,
+          "regressed_count": 0,
+          "changed_ids": [],
+          "improved_ids": [],
+          "regressed_ids": [],
+          "decision_transitions": {
+            "observed": {
+              "observed": 4,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "abstain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "invalid": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "source_net_correct_count": {
+            "BRV002-B": 0,
+            "LT01-B": 0
+          },
+          "pair_net_correct_count": {
+            "BRV002-B": 0,
+            "LT01-B": 0
+          }
+        },
+        "scope": {
+          "changed_count": 0,
+          "improved_count": 0,
+          "regressed_count": 0,
+          "changed_ids": [],
+          "improved_ids": [],
+          "regressed_ids": [],
+          "decision_transitions": {
+            "observed": {
+              "observed": 4,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "abstain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "invalid": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "source_net_correct_count": {
+            "BRV002-B": 0,
+            "LT01-B": 0
+          },
+          "pair_net_correct_count": {
+            "BRV002-B": 0,
+            "LT01-B": 0
+          }
+        }
+      }
+    },
+    "scope_note": "Caller-fixed anchor conditional development comparison. Prior methods do not emit core/cues/relations; those metrics are unavailable, not zero. Source and pair groups are correlated, not independent. Observed state miss is not service risk recall.",
+    "latency_scope": "All-attempt HTTP latencies include errors; valid combined latency requires both independent component attempts valid. Logical sums are not measured end-to-end latency."
+  }
+}
