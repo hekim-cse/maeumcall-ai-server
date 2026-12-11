@@ -1,0 +1,4187 @@
+{
+  "scope": "offline_strict_coordinate_and_reviewed_semantic_candidate_availability_diagnostic",
+  "input_sha256": {
+    "source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+    "cumulative": "257390f4b35db5a128ff4bb6cfbca4d7f73d304e28e85c99461b0b2fe48abff7",
+    "coordinates": "b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929",
+    "semantic_draft": "9a610124e77ed156893f21bd77140d34fcb5242292042fb4614dc7b9459b1cf3",
+    "semantic_adopted": "31b5e9a945b9fa67fc7f4adfa1bfe9fde29592162cd0640bfc3fc70870abbd46"
+  },
+  "scorer_source_sha256": "7d0d81c51d1a098d366a67b83f38ce979233e2cea1ad207ded1c388e387205a6",
+  "candidate_availability": {
+    "overall": {
+      "baseline_semantic_visible_references": 219,
+      "baseline_strict_visible_references": 219,
+      "baseline_visible_alternative_coordinates": 14,
+      "references": 222,
+      "reviewed_semantic_alternative_coordinates": 14,
+      "utterances": 306,
+      "v2_semantic_visible_references": 221,
+      "v2_strict_visible_references": 221,
+      "v2_visible_alternative_coordinates": 14,
+      "baseline_strict_reference_coverage": {
+        "numerator": 219,
+        "denominator": 222,
+        "ratio": 0.9864864864864865
+      },
+      "baseline_reviewed_semantic_reference_coverage": {
+        "numerator": 219,
+        "denominator": 222,
+        "ratio": 0.9864864864864865
+      },
+      "v2_strict_reference_coverage": {
+        "numerator": 221,
+        "denominator": 222,
+        "ratio": 0.9954954954954955
+      },
+      "v2_reviewed_semantic_reference_coverage": {
+        "numerator": 221,
+        "denominator": 222,
+        "ratio": 0.9954954954954955
+      }
+    },
+    "by_intent_and_hold": {
+      "train_held": {
+        "baseline_semantic_visible_references": 6,
+        "baseline_strict_visible_references": 6,
+        "baseline_visible_alternative_coordinates": 0,
+        "references": 6,
+        "reviewed_semantic_alternative_coordinates": 0,
+        "utterances": 6,
+        "v2_semantic_visible_references": 6,
+        "v2_strict_visible_references": 6,
+        "v2_visible_alternative_coordinates": 0,
+        "baseline_strict_reference_coverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "ratio": 1.0
+        },
+        "baseline_reviewed_semantic_reference_coverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "ratio": 1.0
+        },
+        "v2_strict_reference_coverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "ratio": 1.0
+        },
+        "v2_reviewed_semantic_reference_coverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "ratio": 1.0
+        }
+      },
+      "train_unheld": {
+        "baseline_semantic_visible_references": 157,
+        "baseline_strict_visible_references": 157,
+        "baseline_visible_alternative_coordinates": 8,
+        "references": 159,
+        "reviewed_semantic_alternative_coordinates": 8,
+        "utterances": 222,
+        "v2_semantic_visible_references": 158,
+        "v2_strict_visible_references": 158,
+        "v2_visible_alternative_coordinates": 8,
+        "baseline_strict_reference_coverage": {
+          "numerator": 157,
+          "denominator": 159,
+          "ratio": 0.9874213836477987
+        },
+        "baseline_reviewed_semantic_reference_coverage": {
+          "numerator": 157,
+          "denominator": 159,
+          "ratio": 0.9874213836477987
+        },
+        "v2_strict_reference_coverage": {
+          "numerator": 158,
+          "denominator": 159,
+          "ratio": 0.9937106918238994
+        },
+        "v2_reviewed_semantic_reference_coverage": {
+          "numerator": 158,
+          "denominator": 159,
+          "ratio": 0.9937106918238994
+        }
+      },
+      "validation_held": {
+        "baseline_semantic_visible_references": 9,
+        "baseline_strict_visible_references": 9,
+        "baseline_visible_alternative_coordinates": 0,
+        "references": 9,
+        "reviewed_semantic_alternative_coordinates": 0,
+        "utterances": 10,
+        "v2_semantic_visible_references": 9,
+        "v2_strict_visible_references": 9,
+        "v2_visible_alternative_coordinates": 0,
+        "baseline_strict_reference_coverage": {
+          "numerator": 9,
+          "denominator": 9,
+          "ratio": 1.0
+        },
+        "baseline_reviewed_semantic_reference_coverage": {
+          "numerator": 9,
+          "denominator": 9,
+          "ratio": 1.0
+        },
+        "v2_strict_reference_coverage": {
+          "numerator": 9,
+          "denominator": 9,
+          "ratio": 1.0
+        },
+        "v2_reviewed_semantic_reference_coverage": {
+          "numerator": 9,
+          "denominator": 9,
+          "ratio": 1.0
+        }
+      },
+      "validation_unheld": {
+        "baseline_semantic_visible_references": 47,
+        "baseline_strict_visible_references": 47,
+        "baseline_visible_alternative_coordinates": 6,
+        "references": 48,
+        "reviewed_semantic_alternative_coordinates": 6,
+        "utterances": 68,
+        "v2_semantic_visible_references": 48,
+        "v2_strict_visible_references": 48,
+        "v2_visible_alternative_coordinates": 6,
+        "baseline_strict_reference_coverage": {
+          "numerator": 47,
+          "denominator": 48,
+          "ratio": 0.9791666666666666
+        },
+        "baseline_reviewed_semantic_reference_coverage": {
+          "numerator": 47,
+          "denominator": 48,
+          "ratio": 0.9791666666666666
+        },
+        "v2_strict_reference_coverage": {
+          "numerator": 48,
+          "denominator": 48,
+          "ratio": 1.0
+        },
+        "v2_reviewed_semantic_reference_coverage": {
+          "numerator": 48,
+          "denominator": 48,
+          "ratio": 1.0
+        }
+      }
+    },
+    "reference_details": [
+      {
+        "case_id": "BRT001-A",
+        "reference_id": "BRT001-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT002-A",
+        "reference_id": "BRT002-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT002-B",
+        "reference_id": "BRT002-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT003-A",
+        "reference_id": "BRT003-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT004-A",
+        "reference_id": "BRT004-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT004-B",
+        "reference_id": "BRT004-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": false,
+        "baseline_semantic_visible": false,
+        "v2_strict_visible": false,
+        "v2_semantic_visible": false,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT005-A",
+        "reference_id": "BRT005-A-E01",
+        "partition": "train_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT005-B",
+        "reference_id": "BRT005-B-E01",
+        "partition": "train_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT006-A",
+        "reference_id": "BRT006-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT007-A",
+        "reference_id": "BRT007-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT007-B",
+        "reference_id": "BRT007-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT008-A",
+        "reference_id": "BRT008-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT009-A",
+        "reference_id": "BRT009-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT009-B",
+        "reference_id": "BRT009-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT010-A",
+        "reference_id": "BRT010-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT011-A",
+        "reference_id": "BRT011-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT011-B",
+        "reference_id": "BRT011-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT012-A",
+        "reference_id": "BRT012-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT013-A",
+        "reference_id": "BRT013-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT013-B",
+        "reference_id": "BRT013-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT014-A",
+        "reference_id": "BRT014-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT015-A",
+        "reference_id": "BRT015-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT015-B",
+        "reference_id": "BRT015-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": false,
+        "baseline_semantic_visible": false,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT016-A",
+        "reference_id": "BRT016-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT017-A",
+        "reference_id": "BRT017-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT017-B",
+        "reference_id": "BRT017-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT018-A",
+        "reference_id": "BRT018-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT019-A",
+        "reference_id": "BRT019-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT019-B",
+        "reference_id": "BRT019-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT020-A",
+        "reference_id": "BRT020-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT021-A",
+        "reference_id": "BRT021-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT021-B",
+        "reference_id": "BRT021-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT022-A",
+        "reference_id": "BRT022-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT023-A",
+        "reference_id": "BRT023-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT023-B",
+        "reference_id": "BRT023-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT024-A",
+        "reference_id": "BRT024-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT025-A",
+        "reference_id": "BRT025-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT025-B",
+        "reference_id": "BRT025-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT026-A",
+        "reference_id": "BRT026-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT027-A",
+        "reference_id": "BRT027-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT027-B",
+        "reference_id": "BRT027-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT028-A",
+        "reference_id": "BRT028-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT029-A",
+        "reference_id": "BRT029-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT030-A",
+        "reference_id": "BRT030-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT030-B",
+        "reference_id": "BRT030-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT031-A",
+        "reference_id": "BRT031-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT032-A",
+        "reference_id": "BRT032-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT032-B",
+        "reference_id": "BRT032-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT033-A",
+        "reference_id": "BRT033-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT034-A",
+        "reference_id": "BRT034-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT034-B",
+        "reference_id": "BRT034-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT035-A",
+        "reference_id": "BRT035-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRT036-A",
+        "reference_id": "BRT036-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT036-B",
+        "reference_id": "BRT036-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT037-A",
+        "reference_id": "BRT037-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT038-A",
+        "reference_id": "BRT038-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT038-B",
+        "reference_id": "BRT038-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT039-A",
+        "reference_id": "BRT039-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT040-A",
+        "reference_id": "BRT040-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT040-B",
+        "reference_id": "BRT040-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT041-A",
+        "reference_id": "BRT041-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT042-A",
+        "reference_id": "BRT042-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT042-B",
+        "reference_id": "BRT042-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT043-A",
+        "reference_id": "BRT043-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT044-A",
+        "reference_id": "BRT044-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT044-B",
+        "reference_id": "BRT044-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT045-A",
+        "reference_id": "BRT045-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT046-A",
+        "reference_id": "BRT046-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT046-B",
+        "reference_id": "BRT046-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT047-A",
+        "reference_id": "BRT047-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT048-A",
+        "reference_id": "BRT048-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT048-B",
+        "reference_id": "BRT048-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT049-A",
+        "reference_id": "BRT049-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT050-A",
+        "reference_id": "BRT050-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT050-B",
+        "reference_id": "BRT050-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT051-A",
+        "reference_id": "BRT051-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT052-A",
+        "reference_id": "BRT052-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT052-B",
+        "reference_id": "BRT052-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT053-A",
+        "reference_id": "BRT053-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT054-A",
+        "reference_id": "BRT054-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT055-A",
+        "reference_id": "BRT055-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT055-B",
+        "reference_id": "BRT055-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT056-A",
+        "reference_id": "BRT056-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT057-A",
+        "reference_id": "BRT057-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT057-B",
+        "reference_id": "BRT057-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT058-A",
+        "reference_id": "BRT058-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRT059-A",
+        "reference_id": "BRT059-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT060-A",
+        "reference_id": "BRT060-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT060-B",
+        "reference_id": "BRT060-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT061-A",
+        "reference_id": "BRT061-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT062-A",
+        "reference_id": "BRT062-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT062-B",
+        "reference_id": "BRT062-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT063-A",
+        "reference_id": "BRT063-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT064-A",
+        "reference_id": "BRT064-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT065-A",
+        "reference_id": "BRT065-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT066-A",
+        "reference_id": "BRT066-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT066-B",
+        "reference_id": "BRT066-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT067-A",
+        "reference_id": "BRT067-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT068-A",
+        "reference_id": "BRT068-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT068-B",
+        "reference_id": "BRT068-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT069-A",
+        "reference_id": "BRT069-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT070-A",
+        "reference_id": "BRT070-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT070-B",
+        "reference_id": "BRT070-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT071-A",
+        "reference_id": "BRT071-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT072-A",
+        "reference_id": "BRT072-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT072-B",
+        "reference_id": "BRT072-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRT073-A",
+        "reference_id": "BRT073-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT074-A",
+        "reference_id": "BRT074-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT075-A",
+        "reference_id": "BRT075-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT075-B",
+        "reference_id": "BRT075-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT076-A",
+        "reference_id": "BRT076-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRT077-A",
+        "reference_id": "BRT077-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRT078-A",
+        "reference_id": "BRT078-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT078-B",
+        "reference_id": "BRT078-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT079-A",
+        "reference_id": "BRT079-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT080-A",
+        "reference_id": "BRT080-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT081-A",
+        "reference_id": "BRT081-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT081-B",
+        "reference_id": "BRT081-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT082-A",
+        "reference_id": "BRT082-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT083-A",
+        "reference_id": "BRT083-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT083-B",
+        "reference_id": "BRT083-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT084-A",
+        "reference_id": "BRT084-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT085-A",
+        "reference_id": "BRT085-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT085-B",
+        "reference_id": "BRT085-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT086-A",
+        "reference_id": "BRT086-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT087-A",
+        "reference_id": "BRT087-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT088-A",
+        "reference_id": "BRT088-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT089-A",
+        "reference_id": "BRT089-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT090-A",
+        "reference_id": "BRT090-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT090-B",
+        "reference_id": "BRT090-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT091-A",
+        "reference_id": "BRT091-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT092-A",
+        "reference_id": "BRT092-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT093-A",
+        "reference_id": "BRT093-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT093-B",
+        "reference_id": "BRT093-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT094-A",
+        "reference_id": "BRT094-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT095-A",
+        "reference_id": "BRT095-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT095-B",
+        "reference_id": "BRT095-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT096-A",
+        "reference_id": "BRT096-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT097-A",
+        "reference_id": "BRT097-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT097-B",
+        "reference_id": "BRT097-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT098-A",
+        "reference_id": "BRT098-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT099-A",
+        "reference_id": "BRT099-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT100-A",
+        "reference_id": "BRT100-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRT101-A",
+        "reference_id": "BRT101-A-E01",
+        "partition": "train_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT101-B",
+        "reference_id": "BRT101-B-E01",
+        "partition": "train_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT102-A",
+        "reference_id": "BRT102-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT103-A",
+        "reference_id": "BRT103-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT104-A",
+        "reference_id": "BRT104-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT105-A",
+        "reference_id": "BRT105-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT105-B",
+        "reference_id": "BRT105-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRT106-A",
+        "reference_id": "BRT106-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "LT01-A",
+        "reference_id": "LT01-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT01-B",
+        "reference_id": "LT01-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "LT02-A",
+        "reference_id": "LT02-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT02-B",
+        "reference_id": "LT02-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT03-A",
+        "reference_id": "LT03-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT04-A",
+        "reference_id": "LT04-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT04-B",
+        "reference_id": "LT04-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT05-A",
+        "reference_id": "LT05-A-E01",
+        "partition": "train_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT05-B",
+        "reference_id": "LT05-B-E01",
+        "partition": "train_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT06-A",
+        "reference_id": "LT06-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT06-B",
+        "reference_id": "LT06-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT07-A",
+        "reference_id": "LT07-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT07-B",
+        "reference_id": "LT07-B-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LT08-A",
+        "reference_id": "LT08-A-E01",
+        "partition": "train_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV001-A",
+        "reference_id": "BRV001-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV002-A",
+        "reference_id": "BRV002-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV002-B",
+        "reference_id": "BRV002-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRV003-A",
+        "reference_id": "BRV003-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV003-B",
+        "reference_id": "BRV003-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV004-A",
+        "reference_id": "BRV004-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV005-A",
+        "reference_id": "BRV005-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV006-A",
+        "reference_id": "BRV006-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV006-B",
+        "reference_id": "BRV006-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV007-A",
+        "reference_id": "BRV007-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": false,
+        "baseline_semantic_visible": false,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV008-A",
+        "reference_id": "BRV008-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRV009-A",
+        "reference_id": "BRV009-A-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV009-B",
+        "reference_id": "BRV009-B-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV010-A",
+        "reference_id": "BRV010-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV011-A",
+        "reference_id": "BRV011-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV011-B",
+        "reference_id": "BRV011-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV012-A",
+        "reference_id": "BRV012-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV013-A",
+        "reference_id": "BRV013-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRV014-A",
+        "reference_id": "BRV014-A-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV014-B",
+        "reference_id": "BRV014-B-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV015-A",
+        "reference_id": "BRV015-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV016-A",
+        "reference_id": "BRV016-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV016-B",
+        "reference_id": "BRV016-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV017-A",
+        "reference_id": "BRV017-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV018-A",
+        "reference_id": "BRV018-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV018-B",
+        "reference_id": "BRV018-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV019-A",
+        "reference_id": "BRV019-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV020-A",
+        "reference_id": "BRV020-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV020-B",
+        "reference_id": "BRV020-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV021-A",
+        "reference_id": "BRV021-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV022-A",
+        "reference_id": "BRV022-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV022-B",
+        "reference_id": "BRV022-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRV023-A",
+        "reference_id": "BRV023-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV024-A",
+        "reference_id": "BRV024-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV024-B",
+        "reference_id": "BRV024-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV025-A",
+        "reference_id": "BRV025-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRV026-A",
+        "reference_id": "BRV026-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV027-A",
+        "reference_id": "BRV027-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV027-B",
+        "reference_id": "BRV027-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV028-A",
+        "reference_id": "BRV028-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 1
+      },
+      {
+        "case_id": "BRV028-B",
+        "reference_id": "BRV028-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV029-A",
+        "reference_id": "BRV029-A-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV029-B",
+        "reference_id": "BRV029-B-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV030-A",
+        "reference_id": "BRV030-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV031-A",
+        "reference_id": "BRV031-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV031-B",
+        "reference_id": "BRV031-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV032-A",
+        "reference_id": "BRV032-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV033-A",
+        "reference_id": "BRV033-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV033-B",
+        "reference_id": "BRV033-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV034-A",
+        "reference_id": "BRV034-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "BRV035-A",
+        "reference_id": "BRV035-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LV01-A",
+        "reference_id": "LV01-A-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LV01-B",
+        "reference_id": "LV01-B-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LV02-A",
+        "reference_id": "LV02-A-E01",
+        "partition": "validation_held",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LV03-A",
+        "reference_id": "LV03-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LV03-B",
+        "reference_id": "LV03-B-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      },
+      {
+        "case_id": "LV04-A",
+        "reference_id": "LV04-A-E01",
+        "partition": "validation_unheld",
+        "baseline_strict_visible": true,
+        "baseline_semantic_visible": true,
+        "v2_strict_visible": true,
+        "v2_semantic_visible": true,
+        "reviewed_alternative_count": 0
+      }
+    ]
+  },
+  "fixed_candidate_only_selection_diagnostic": {
+    "overall": {
+      "candidate_only_selections": 24,
+      "insufficient_full_anchor": 7,
+      "reference_bearing_selections": 23,
+      "resolved_semantic_judgments": 21,
+      "reviewed_semantic_matches": 14,
+      "strict_exact_matches": 0,
+      "unresolved_no_reference": 1,
+      "unresolved_reference_bearing": 2,
+      "unresolved_semantic_judgments": 3,
+      "strict_exact_match_among_candidate_only_selections": {
+        "numerator": 0,
+        "denominator": 24,
+        "ratio": 0.0
+      },
+      "strict_exact_reference_match_among_reference_bearing_selections": {
+        "numerator": 0,
+        "denominator": 23,
+        "ratio": 0.0
+      },
+      "semantic_sufficiency_among_resolved_only": {
+        "numerator": 14,
+        "denominator": 21,
+        "ratio": 0.6666666666666666
+      },
+      "semantic_credited_selection_lower_bound": {
+        "numerator": 14,
+        "denominator": 24,
+        "ratio": 0.5833333333333334
+      },
+      "semantic_credited_reference_lower_bound": {
+        "numerator": 14,
+        "denominator": 23,
+        "ratio": 0.6086956521739131
+      },
+      "resolution_coverage": {
+        "numerator": 21,
+        "denominator": 24,
+        "ratio": 0.875
+      }
+    },
+    "by_intent": {
+      "train": {
+        "candidate_only_selections": 14,
+        "insufficient_full_anchor": 4,
+        "reference_bearing_selections": 14,
+        "resolved_semantic_judgments": 12,
+        "reviewed_semantic_matches": 8,
+        "strict_exact_matches": 0,
+        "unresolved_no_reference": 0,
+        "unresolved_reference_bearing": 2,
+        "unresolved_semantic_judgments": 2,
+        "strict_exact_match_among_candidate_only_selections": {
+          "numerator": 0,
+          "denominator": 14,
+          "ratio": 0.0
+        },
+        "strict_exact_reference_match_among_reference_bearing_selections": {
+          "numerator": 0,
+          "denominator": 14,
+          "ratio": 0.0
+        },
+        "semantic_sufficiency_among_resolved_only": {
+          "numerator": 8,
+          "denominator": 12,
+          "ratio": 0.6666666666666666
+        },
+        "semantic_credited_selection_lower_bound": {
+          "numerator": 8,
+          "denominator": 14,
+          "ratio": 0.5714285714285714
+        },
+        "semantic_credited_reference_lower_bound": {
+          "numerator": 8,
+          "denominator": 14,
+          "ratio": 0.5714285714285714
+        },
+        "resolution_coverage": {
+          "numerator": 12,
+          "denominator": 14,
+          "ratio": 0.8571428571428571
+        }
+      },
+      "validation": {
+        "candidate_only_selections": 10,
+        "insufficient_full_anchor": 3,
+        "reference_bearing_selections": 9,
+        "resolved_semantic_judgments": 9,
+        "reviewed_semantic_matches": 6,
+        "strict_exact_matches": 0,
+        "unresolved_no_reference": 1,
+        "unresolved_reference_bearing": 0,
+        "unresolved_semantic_judgments": 1,
+        "strict_exact_match_among_candidate_only_selections": {
+          "numerator": 0,
+          "denominator": 10,
+          "ratio": 0.0
+        },
+        "strict_exact_reference_match_among_reference_bearing_selections": {
+          "numerator": 0,
+          "denominator": 9,
+          "ratio": 0.0
+        },
+        "semantic_sufficiency_among_resolved_only": {
+          "numerator": 6,
+          "denominator": 9,
+          "ratio": 0.6666666666666666
+        },
+        "semantic_credited_selection_lower_bound": {
+          "numerator": 6,
+          "denominator": 10,
+          "ratio": 0.6
+        },
+        "semantic_credited_reference_lower_bound": {
+          "numerator": 6,
+          "denominator": 9,
+          "ratio": 0.6666666666666666
+        },
+        "resolution_coverage": {
+          "numerator": 9,
+          "denominator": 10,
+          "ratio": 0.9
+        }
+      }
+    },
+    "rows": [
+      {
+        "review_id": "SA01",
+        "candidate_id": "BRT035-A-V2-P023",
+        "case_id": "BRT035-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          0,
+          37
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRT035-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRT035-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                0,
+                37
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRT035-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA02",
+        "candidate_id": "BRT106-A-V2-P004",
+        "case_id": "BRT106-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          30,
+          41
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRT106-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRT106-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                30,
+                41
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRT106-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA03",
+        "candidate_id": "BRT090-A-V2-P003",
+        "case_id": "BRT090-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          23,
+          36
+        ],
+        "adopted_semantic_decision": "remain_uncertain",
+        "score": {
+          "case_id": "BRT090-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 1,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 1,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 0,
+            "known_prediction_precision": null,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                23,
+                36
+              ],
+              "outcome": "remain_uncertain",
+              "coordinate_review": "remain_uncertain",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA04",
+        "candidate_id": "BRT077-A-V2-P015",
+        "case_id": "BRT077-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          21,
+          42
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRT077-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRT077-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                21,
+                42
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRT077-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA05",
+        "candidate_id": "BRT053-A-V2-P010",
+        "case_id": "BRT053-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          6,
+          20
+        ],
+        "adopted_semantic_decision": "insufficient_for_full_anchor",
+        "score": {
+          "case_id": "BRT053-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 1,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 0.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                6,
+                20
+              ],
+              "outcome": "insufficient_for_full_anchor",
+              "coordinate_review": "insufficient_for_full_anchor",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA06",
+        "candidate_id": "BRT088-A-V2-P005",
+        "case_id": "BRT088-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          13,
+          26
+        ],
+        "adopted_semantic_decision": "insufficient_for_full_anchor",
+        "score": {
+          "case_id": "BRT088-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 1,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 0.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                13,
+                26
+              ],
+              "outcome": "insufficient_for_full_anchor",
+              "coordinate_review": "insufficient_for_full_anchor",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA07",
+        "candidate_id": "BRT082-A-V2-P005",
+        "case_id": "BRT082-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          19,
+          28
+        ],
+        "adopted_semantic_decision": "insufficient_for_full_anchor",
+        "score": {
+          "case_id": "BRT082-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 1,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 0.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                19,
+                28
+              ],
+              "outcome": "insufficient_for_full_anchor",
+              "coordinate_review": "insufficient_for_full_anchor",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA08",
+        "candidate_id": "BRT058-A-V2-P016",
+        "case_id": "BRT058-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          0,
+          34
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRT058-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRT058-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                0,
+                34
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRT058-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA09",
+        "candidate_id": "BRT100-A-V2-P054",
+        "case_id": "BRT100-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          18,
+          50
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRT100-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRT100-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                18,
+                50
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRT100-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA10",
+        "candidate_id": "BRT076-A-V2-P021",
+        "case_id": "BRT076-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          8,
+          41
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRT076-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRT076-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                8,
+                41
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRT076-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA11",
+        "candidate_id": "BRT084-A-V2-P034",
+        "case_id": "BRT084-A",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          21,
+          55
+        ],
+        "adopted_semantic_decision": "remain_uncertain",
+        "score": {
+          "case_id": "BRT084-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 1,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 1,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 0,
+            "known_prediction_precision": null,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                21,
+                55
+              ],
+              "outcome": "remain_uncertain",
+              "coordinate_review": "remain_uncertain",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA12",
+        "candidate_id": "BRT015-B-V2-P016",
+        "case_id": "BRT015-B",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          2,
+          5,
+          16
+        ],
+        "adopted_semantic_decision": "insufficient_for_full_anchor",
+        "score": {
+          "case_id": "BRT015-B",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 1,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 0.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                2,
+                5,
+                16
+              ],
+              "outcome": "insufficient_for_full_anchor",
+              "coordinate_review": "insufficient_for_full_anchor",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA13",
+        "candidate_id": "BRT072-B-V2-P014",
+        "case_id": "BRT072-B",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          2,
+          0,
+          13
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRT072-B",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRT072-B-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                2,
+                0,
+                13
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRT072-B-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA14",
+        "candidate_id": "LT01-B-V2-P009",
+        "case_id": "LT01-B",
+        "assigned_intent": "train",
+        "selection_coordinate": [
+          1,
+          30,
+          44
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "LT01-B",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "LT01-B-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                30,
+                44
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "LT01-B-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA15",
+        "candidate_id": "BRV028-A-V2-P006",
+        "case_id": "BRV028-A",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          1,
+          18,
+          27
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRV028-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRV028-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                18,
+                27
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRV028-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA16",
+        "candidate_id": "BRV008-A-V2-P017",
+        "case_id": "BRV008-A",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          2,
+          3,
+          19
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRV008-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRV008-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                2,
+                3,
+                19
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRV008-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA17",
+        "candidate_id": "BRV025-A-V2-P008",
+        "case_id": "BRV025-A",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          2,
+          6,
+          39
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRV025-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRV025-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                2,
+                6,
+                39
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRV025-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA18",
+        "candidate_id": "BRV022-B-V2-P009",
+        "case_id": "BRV022-B",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          1,
+          17,
+          29
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRV022-B",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRV022-B-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                17,
+                29
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRV022-B-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA19",
+        "candidate_id": "BRV002-B-V2-P009",
+        "case_id": "BRV002-B",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          1,
+          24,
+          35
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRV002-B",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRV002-B-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                24,
+                35
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRV002-B-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA20",
+        "candidate_id": "BRV016-A-V2-P013",
+        "case_id": "BRV016-A",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          1,
+          10,
+          26
+        ],
+        "adopted_semantic_decision": "insufficient_for_full_anchor",
+        "score": {
+          "case_id": "BRV016-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 1,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 0.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                10,
+                26
+              ],
+              "outcome": "insufficient_for_full_anchor",
+              "coordinate_review": "insufficient_for_full_anchor",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA21",
+        "candidate_id": "BRV024-A-V2-P014",
+        "case_id": "BRV024-A",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          1,
+          10,
+          24
+        ],
+        "adopted_semantic_decision": "insufficient_for_full_anchor",
+        "score": {
+          "case_id": "BRV024-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 1,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 0.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                10,
+                24
+              ],
+              "outcome": "insufficient_for_full_anchor",
+              "coordinate_review": "insufficient_for_full_anchor",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA22",
+        "candidate_id": "LV03-A-V2-P016",
+        "case_id": "LV03-A",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          2,
+          0,
+          15
+        ],
+        "adopted_semantic_decision": "insufficient_for_full_anchor",
+        "score": {
+          "case_id": "LV03-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 1,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 1,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 0.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 0.0,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                2,
+                0,
+                15
+              ],
+              "outcome": "insufficient_for_full_anchor",
+              "coordinate_review": "insufficient_for_full_anchor",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA23",
+        "candidate_id": "BRV013-A-V2-P026",
+        "case_id": "BRV013-A",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          1,
+          0,
+          45
+        ],
+        "adopted_semantic_decision": "semantic_sufficient_alternative",
+        "score": {
+          "case_id": "BRV013-A",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 1,
+            "precision_denominator": 1,
+            "recall_denominator": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_denominator": 2,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 1,
+            "matched_reference_count": 1,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 1,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 0,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 0,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 1,
+            "known_prediction_precision": 1.0,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 1.0,
+            "all_prediction_f1_denominator": 2,
+            "all_prediction_credited_f1_lower_bound": 1.0,
+            "adopted_reference_recall_denominator": 1,
+            "adopted_reference_credited_recall_lower_bound": 1.0,
+            "matches": [
+              {
+                "prediction_index": 0,
+                "reference_id": "BRV013-A-E01"
+              }
+            ]
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                0,
+                45
+              ],
+              "outcome": "semantic_sufficient_alternative",
+              "coordinate_review": "semantic_sufficient_alternative",
+              "matched_reference_id": "BRV013-A-E01"
+            }
+          ]
+        }
+      },
+      {
+        "review_id": "SA24",
+        "candidate_id": "BRV030-B-V2-P031",
+        "case_id": "BRV030-B",
+        "assigned_intent": "validation",
+        "selection_coordinate": [
+          1,
+          8,
+          50
+        ],
+        "adopted_semantic_decision": "remain_uncertain",
+        "score": {
+          "case_id": "BRV030-B",
+          "strict": {
+            "prediction_count": 1,
+            "reference_count": 0,
+            "matched_reference_count": 0,
+            "nonexact_or_duplicate_prediction_count": 1,
+            "missing_adopted_reference_count": 0,
+            "precision_denominator": 1,
+            "recall_denominator": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1_denominator": 1,
+            "f1": 0.0,
+            "matches": []
+          },
+          "semantic": {
+            "prediction_count": 1,
+            "reference_count": 0,
+            "matched_reference_count": 0,
+            "exact_match_count": 0,
+            "approved_alternative_match_count": 0,
+            "insufficient_for_full_anchor_count": 0,
+            "remain_uncertain_count": 1,
+            "unreviewed_count": 0,
+            "duplicate_coordinate_count": 0,
+            "duplicate_unresolved_coordinate_count": 0,
+            "surplus_approved_coordinate_count": 0,
+            "unresolved_prediction_count": 1,
+            "uncredited_adopted_reference_count": 0,
+            "known_prediction_precision_denominator": 0,
+            "known_prediction_precision": null,
+            "all_prediction_precision_denominator": 1,
+            "all_prediction_credited_precision_lower_bound": 0.0,
+            "all_prediction_f1_denominator": 1,
+            "all_prediction_credited_f1_lower_bound": 0.0,
+            "adopted_reference_recall_denominator": 0,
+            "adopted_reference_credited_recall_lower_bound": null,
+            "matches": []
+          },
+          "prediction_outcomes": [
+            {
+              "prediction_index": 0,
+              "coordinate": [
+                1,
+                8,
+                50
+              ],
+              "outcome": "remain_uncertain",
+              "coordinate_review": "remain_uncertain",
+              "matched_reference_id": null
+            }
+          ]
+        }
+      }
+    ],
+    "selected_coordinates_are_model_outputs": false,
+    "purpose_sample_not_performance_estimate": true,
+    "unreviewed_candidates_not_negatives": true
+  },
+  "prior_strict_holds_unchanged": 112,
+  "remaining_semantically_unreviewed_holds": 88,
+  "semantic_insufficiency_is_not_strict_negative_or_no_hazard": true,
+  "semantic_sufficiency_is_not_source_attribution_or_occurrence_accuracy": true,
+  "source_independence_established": false,
+  "training_authorized": false,
+  "model_invoked": false,
+  "sealed_data_used": false,
+  "service_changed": false
+}
