@@ -1,0 +1,1653 @@
+{
+  "scope": "prior_reviewed_development_only_label_format_and_hypothetical_stress",
+  "source_pins": {
+    "source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+    "coordinates": "b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929",
+    "semantic": "31b5e9a945b9fa67fc7f4adfa1bfe9fde29592162cd0640bfc3fc70870abbd46",
+    "split": "5b269a2e2d1ec9aa39b341341881ecb6327ceba478606f1793853e6f8b460997",
+    "prior_sparse_result": "f4336cccb5d8d3a48b5d5321b42d48bf8e17772769d6c8e3480450f36b8fb287",
+    "hypothetical_stress_source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6"
+  },
+  "previous_diagnostic_result_sha256": "34869ed78a3e6eabd613faa92a2f3edceac6818156577cbc27d23e13ad92b46a",
+  "implementation_pins": {
+    "scripts/run_as_safety_bulk_lattice_pair.py": "9b117be69f51b01323c68e51900dd128a56953d3e1541ef7fbcde1d267c6e8ef",
+    "scripts/run_as_safety_inventory_selection.py": "719a75b911727d930167cf3364a3dc0ca19df8230cac982a4a43ad9b43fdce5c",
+    "scripts/run_as_safety_filtered_event_pair_v2.py": "f2590ca091cc9c2c8a1610a9a0809a88c703021f79c0823ee4f19f50f2d105a8",
+    "scripts/as_safety_local_docker.py": "ab6e96fe132bd330e6bfa058b6d79702fc7bd3f960de38a68698e3ae4db72171",
+    "scripts/as_safety_training_artifact_io.py": "48e7c7f2474f266d38c9c91a028e2de1f948e19383c7d5d92b9cd7268b4e3e25",
+    "experiments/as_safety_inventory_selection.py": "06195c7fd9ad317d4795f0bfc0845f53bebfb6888b5e8d5ea3dbe29cd99ff7de",
+    "experiments/as_safety_v2/source_lattice.py": "206a7984a921e05e18274bc6468b2e231f9c86c0aa0d923f2dec0875f9e53262",
+    "experiments/as_safety_v2/quotes.py": "580d7816523c40cdda89850afde042bf5f29a28805e984a1cac643ed0a2a2f88",
+    "experiments/as_safety_v2/json_contract.py": "e2bff0454084f28390a383179fefb0812077610fbeabd067d1343fbb687f2012",
+    "experiments/as_safety_v2/transport.py": "ccbaab8dae80b78275c6b1af29ce16c5dd3d88933a3db41c6f3b99717d1c8384",
+    "experiments/as_safety_v4/contract.py": "b7039e6a0562ddb808acf596ab575fc617feb3a8f467dd53e0cd5e44db153613",
+    "scripts/run_as_safety_staged_ablation.py": "3e1e681c22c0e25a5e49567f78c36f95d096c8a7827ea007b9a417373037312d",
+    "experiments/as_safety_v2/staged_event_ablation.py": "0256fa3ce53cf9ed803b82b58d00454c12727bacbd4ffee842698b3cf7ca3204",
+    "experiments/as_safety_v2/staged_grouping.py": "d5a5072c9560753530460b759b129890b55f6512475deef4b6fb0cdcf54a87f7",
+    "experiments/as_safety_v2/staged_scoring.py": "fad82c37f78e2a875765dff728da5ceb2c55d0152c6d04ae78dbbdb550db5839",
+    "experiments/as_safety_v2/semantic_span_scoring.py": "7d0d81c51d1a098d366a67b83f38ce979233e2cea1ad207ded1c388e387205a6",
+    "experiments/as_safety_v2/transport_v2.py": "b9f48d709565875391fefe99a2d3f3992f180ceaf2a1ef4afebba30e2e16dcd7",
+    "scripts/run_as_safety_sparse_ablation.py": "94c9abf78b76977fc314411269e0e8aa6dfaa1f5236e76a8cf316555d7b35655",
+    "experiments/as_safety_v2/staged_evidence_v2.py": "ecc5d4bf1f4e202b236acf0685097d784268515fc42c79efd7ef8c0701eb16c9",
+    "experiments/as_safety_v2/staged_event_ablation_v2.py": "c634df331905932d478abfd5cee2eafbbee67253a74c6fd0529075ed0588e3e7",
+    "experiments/as_safety_v2/sparse_event_selection.py": "b8f381636e9b91d2d03a5356ef014600ccc3a2271b426491975bed6757b92b4c",
+    "experiments/as_safety_v2/sparse_event_scoring.py": "4b402c881544f7447e1c46e4a3b83ca799c3e5a7d08c8e7c16e9507ec4b9bacd",
+    "scripts/as_safety_sparse_replay_v2.py": "d49e9ce6264c287a389892793340630f103f887d039cdc4cf54b957ba6d195d5",
+    "scripts/run_as_safety_semantic_occurrence_diagnostic.py": "b97dc23780b39357ab1b6cd3a4c5488784fcb39a64a2961e2c9dc6c85829526a",
+    "experiments/as_safety_v2/semantic_occurrence_cohort.py": "17c76ef4fa8fe3995c184463c5bd48a25538b6216ecfd1b34191f23c31c968d5",
+    "experiments/as_safety_v2/semantic_occurrence_diagnostic.py": "3842695608d29bae6f30a9d947bcfe998303fceae2a155ef5661a749d66933b1",
+    "experiments/as_safety_v2/semantic_occurrence_diagnostic_scoring.py": "0fd780f43de8ce0a480e2681d003b5ccee45d1b20f567668634cd7835d9cf703",
+    "scripts/run_as_safety_semantic_occurrence_ablation.py": "3842b8d6924b7127fa595f405f41ab56f48b4e6cb4ff8c7c5f1947e5b4e3c2b5",
+    "experiments/as_safety_v2/semantic_occurrence_ablation.py": "777fcec430a49dfbf740f8f527e0d645008456dd4c166eb6a6dddbf9abb653d2",
+    "experiments/as_safety_v2/semantic_occurrence_ablation_scoring.py": "ce26e1dd3c87a61308c597d00c7ef68a2b6932de189de5aaed8122a373b902a2",
+    "experiments/as_safety_v2/semantic_occurrence_stress_cohort.py": "654e99f14900010403bf340c77976d0e391b60e6e3505b3b1c98e94e47a921bc",
+    "experiments/as_safety_v2/transport_format.py": "bd80ec6db0678cb593cd70e45bdf2a828b65053d2ad8b048e01df37bf72685ef"
+  },
+  "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+  "image_digest": "sha256:17155a3ce4cc906728ec99a2814bf0b4eaffaf3b4872bad8c3affed310cdbc35",
+  "server_args": [
+    "--model",
+    "/models/kanana.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "4096",
+    "--threads",
+    "2",
+    "--parallel",
+    "1",
+    "--n-gpu-layers",
+    "0"
+  ],
+  "runtime": {
+    "memory_bytes": 10737418240,
+    "cpu": 2,
+    "context": 4096,
+    "threads": 2,
+    "parallel": 1
+  },
+  "request_policy": {
+    "max_tokens": 320,
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "stop": [
+      "<|eot_id|>"
+    ],
+    "timeout_seconds": 180,
+    "seed": 0
+  },
+  "endpoint": "http://127.0.0.1:18081/v1/chat/completions",
+  "model_alias": "/models/kanana.gguf",
+  "primary_calls": 250,
+  "stress_calls": 8,
+  "planned_calls": 258,
+  "order_policy": "opaque prior order, stage reverse by item parity, arm cyclic by stage index",
+  "semantic_arms": {
+    "baseline": "same historical prompt/schema",
+    "wording": "label literals in instructions and enum only",
+    "enum_reverse": "same prompt, reverse schema enum",
+    "json_only": "same prompt, JSON-object format without explicit schema"
+  },
+  "occurrence_arms": {
+    "baseline": "historical prompt/schema",
+    "contrast": "generic factuality distinction appended, same schema"
+  },
+  "latency_policy": "actual completion HTTP times, warmup/startup/preflight excluded; not service end to end",
+  "failure_policy": "no retry or repair; fatal at any slot incomplete and no score; HTTP status and contract failure retained",
+  "plan": [
+    {
+      "item_id": "SO001",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "c5d54bf300472216b55126b463293b4da54c74c7024f5009b9060dd09ccfbe39"
+    },
+    {
+      "item_id": "SO001",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "4b6b95229028a1f760ceaa4879341834408440a4373f41e6967d96836aba36e0"
+    },
+    {
+      "item_id": "SO001",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "6f4b9878753ec6550e891c433b153016fb81231baafba8b2159b5500526d22ff"
+    },
+    {
+      "item_id": "SO001",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "ea92872802d1124f3d2322210dd1375b75b4c02cedd98cd2ec49515acde2e350"
+    },
+    {
+      "item_id": "SO001",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "ea136daee24c6853c3a4302ac861a91b56f44c0274818811aa3605c88bb21f18"
+    },
+    {
+      "item_id": "SO001",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "06ec490eaff063a11758e7ed8fed364fb6798e4a9639ab2b890fe1dbc0e7bcb7"
+    },
+    {
+      "item_id": "SO002",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "d5bf57c253486fb2e9ccc9b4704ddfb761554757603ac6c0010fe37c9e864e75"
+    },
+    {
+      "item_id": "SO002",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "699d2acb8ff6b8f6f69af7391c5654d392665dc8c5e296bb18fc2e74c3f0e480"
+    },
+    {
+      "item_id": "SO002",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "5c4dd83804745e30d4c1a6a8ab5ffc91dd62437df12090c31078ef1b3d552082"
+    },
+    {
+      "item_id": "SO002",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "42140c3211c6d398e86f62d95dac48c353cf50c0a77cd44f09809fad7be62a67"
+    },
+    {
+      "item_id": "SO002",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "7ddc5ec7782b0ceb7040426c6a2602bfe45537351b1dcb64ceddc768ef649a74"
+    },
+    {
+      "item_id": "SO002",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "83d7e3bd9efad6057a406634e7ebb698e377793a724a6a11d737412f2b3dad21"
+    },
+    {
+      "item_id": "SO008",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "c718c9863c177708ddcffe2b90238ae6fa341af6b50757e6c754df20d4f2c217"
+    },
+    {
+      "item_id": "SO008",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "aa18dfee1fdb73474d04e298ee7b212a42a069ef4a338fe0239ef2d9e46f375d"
+    },
+    {
+      "item_id": "SO008",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "e6d38c505d1d9769b96d0bbc2081bf75d8ab07283f5449b18d827f4cad9ee563"
+    },
+    {
+      "item_id": "SO008",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "ae1488238b9860c8afd49a574a0a37e558a2a17d6578b2acf077719d07d83fcd"
+    },
+    {
+      "item_id": "SO008",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "76b80b7f660ed2fc7a49296cf33b3253cfb2d64e4e40a9dee8a73cfafdec0236"
+    },
+    {
+      "item_id": "SO008",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "454dc693a5cdc09e0344dfb2d4faa6842605300c51e0a38a52c0935f4de95675"
+    },
+    {
+      "item_id": "SO010",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "f72b9a0af469b0ac5f990c050e260c8154b50c4bca0f7f8857a4d999c35d5801"
+    },
+    {
+      "item_id": "SO010",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "dda96e6cc856be0ed12ee21949446a7f1c4ef5f30cf34ed7184d20a34f376d17"
+    },
+    {
+      "item_id": "SO010",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "6943834120d945792e4e08018c4a99ed1be1f7579242d46bf6df3d6cc9c990a7"
+    },
+    {
+      "item_id": "SO010",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "ea9376981da29569da8193fd49a3daf797c8ddcbd5c5086b25f526bf7c1254f2"
+    },
+    {
+      "item_id": "SO010",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "26f3f1fd1266505fb59221c3c13ea0952d49e56290bfec5e9f4d8b7815c4014b"
+    },
+    {
+      "item_id": "SO010",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "5d05d52b2c282aef8c94904b8c4302254c1311376325f8a0c0400cdcc5f7e7da"
+    },
+    {
+      "item_id": "SO012",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "1462954910244cadf710465efa4e63b12035dd49279217c0ad5dcc915ed9d601"
+    },
+    {
+      "item_id": "SO012",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "326b02ad87a1a31315d4816be539b9f5103c2b067802d5db79f37d7d37971c12"
+    },
+    {
+      "item_id": "SO012",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "f22d3a717415870574c61a9f2f60bcbb4c91183fa3613fe3326f2251dd6cf06a"
+    },
+    {
+      "item_id": "SO012",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "16f563bfccdcd2c5cbea0669d4b8c207882204c426918aa9ae2d92e0704f24d8"
+    },
+    {
+      "item_id": "SO012",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "434fb581abb152e63a0068eedb2ed18d67ecaaaab919bb769bcefcff48470f45"
+    },
+    {
+      "item_id": "SO012",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "fb9af862469c0e309283e107cab58fe95337e26c96f3af487ca78d22089c2541"
+    },
+    {
+      "item_id": "SO015",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "bad00a64f6426a697ccfaa6079cb06a8a4286faab567afba28314cbcafa733f9"
+    },
+    {
+      "item_id": "SO015",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "d58071bcc9b6970ff82e2df7ce94286e3c4d7e664f1b68e11762a73863792809"
+    },
+    {
+      "item_id": "SO015",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "c46366d5e7d80afe2c4efea8480b1ff3a984d47a8d7ab5e0afef5a3805d198f2"
+    },
+    {
+      "item_id": "SO015",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "b84a5fb28704cebe735e81e47ea470bfbef21915b8e777bdeb730590e7f129f1"
+    },
+    {
+      "item_id": "SO015",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "a8b4bb96eff854875a4e30ae14ab73d401b1dfc55296da3f4b3a5bdda54f4b47"
+    },
+    {
+      "item_id": "SO015",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "9abcefbfa637decd1cd9632f8d60732f45c83f9fdf310fd80022bf0195797e59"
+    },
+    {
+      "item_id": "SO016",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "2c38134b5607f6f48342e322859480389ea5692a374b67aedc648068d294454a"
+    },
+    {
+      "item_id": "SO016",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "ec7c6cdcb46b59474c672212d5d7024389d21b5637e33a5da6dc171f7906a184"
+    },
+    {
+      "item_id": "SO016",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "c1d4d5a2ac2e180e844c92aad917638749e881a6c110837de803291591bcbab5"
+    },
+    {
+      "item_id": "SO016",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "7317b6df8611bc6f34761b86f0e21c5ade00873946a8d3f5ce39ab363663ac7b"
+    },
+    {
+      "item_id": "SO016",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "a25b1c95b46d2d53b7879c048907a48e95b18ffb05e1f366824cca63d4f07341"
+    },
+    {
+      "item_id": "SO016",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "781cde399aa6951045d48b9e9eac393a32ad5e9b581a8a381d3c89a8caddd992"
+    },
+    {
+      "item_id": "SO017",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "4124e733a26d99cd3b130debe8d92d8a67733e863d307344b012113a0240c8fb"
+    },
+    {
+      "item_id": "SO017",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "382127c1a140ee52e15fd78b3affa48d45cfd8a8d0670d726d98469fef89f766"
+    },
+    {
+      "item_id": "SO017",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "110d19239d6304e44fc53a8ab4c61ff432cc2d063d6930ca8e9fa4f7010ee120"
+    },
+    {
+      "item_id": "SO017",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "79e177166ac4bf8ee63b105cc3a6edc32993bc6c5b0612dd6581ef627c14cd41"
+    },
+    {
+      "item_id": "SO017",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "a006dbfa0892479972d934f36c941ef5fc674c3d95b3cdbf486b211a4c752fc2"
+    },
+    {
+      "item_id": "SO017",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "b05d412176c210722798981b564e129451c9565a88a0df2554652b14ccaf52da"
+    },
+    {
+      "item_id": "SO019",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "03b682cf0118ccceb49b4d4dee3390d1d2bb71f1a848a814b4f579094346fcda"
+    },
+    {
+      "item_id": "SO019",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "7d79220c82b9506c8be775b4d6aebaf4100fd516393ced7e07b4413be92437c2"
+    },
+    {
+      "item_id": "SO019",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "e2495e8af19b02208752d5fdb9c5f5a3a23d2f33405ab62f7f97b5f32f0f9962"
+    },
+    {
+      "item_id": "SO019",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "6e71388f7d54fc215ddeecb99811ab981e9955690484cf820e92745372d91728"
+    },
+    {
+      "item_id": "SO019",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "1c03c0f20a3ae6ef025fc42e02c4fba4d0fd9033344297fb152186033c6e5a60"
+    },
+    {
+      "item_id": "SO019",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "36cd2cacaf52687074545d805d490f2f4c2cbac33355ab18211de913787e589f"
+    },
+    {
+      "item_id": "SO020",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "3a18fae534d731865b135d120ead04eed4ee40d52d677db40cd03d00abcb299f"
+    },
+    {
+      "item_id": "SO020",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "eb0765403d968389b98bc531102f75c64d7da2a75a043e0faff36f957435101f"
+    },
+    {
+      "item_id": "SO020",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "df5035390d872a956440e42f1b4eccebd39d634e7c946d347ee01f2adce12e5a"
+    },
+    {
+      "item_id": "SO020",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "154518004d71a0f020ee3c768d57023f261c9a898230c30b69f1805391dc7eba"
+    },
+    {
+      "item_id": "SO020",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "cca8e13b3b4e258c8b39e5d3f2f92c01510c68fbc5447e2a9bc30f983e824e3c"
+    },
+    {
+      "item_id": "SO020",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "3d25f2421f041d6bf5d94786a724a26af3b4609bf5b63eafd9834fbdcaef6360"
+    },
+    {
+      "item_id": "SO021",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "7cb74769af3465fd8c802a60688dc61c22b71a1c153e2996053ec7807962e23e"
+    },
+    {
+      "item_id": "SO021",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "8cfd13bf1e7f272f2b18227041ff618b2fbde60a5b4a177d92b1a061db1694ca"
+    },
+    {
+      "item_id": "SO021",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "364153d0e2d88610e56ef677ee98f25b131eabbd90ec51c26c4513dba729ed10"
+    },
+    {
+      "item_id": "SO021",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "1fcd28b27d5c6de284db9a41c3c5af6948ca95a3ad9657b946ff6972b2520990"
+    },
+    {
+      "item_id": "SO021",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "43cd0d19f2773966531c99c2b725370226f24cdc15851e0ff323f3411a325be4"
+    },
+    {
+      "item_id": "SO021",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "73aaeae4dff8f82f7771125995a8cbf1ae4197f97018cf038c443f785b8bf297"
+    },
+    {
+      "item_id": "SO024",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "4d484d59c53847fceb73b6a2f7df10ef075070a4bcd41caef312dd87616dae1d"
+    },
+    {
+      "item_id": "SO024",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "0f6308a2b31d916484ec68fbafc5b6d19690b716ead80be1ac84a36162e215c1"
+    },
+    {
+      "item_id": "SO024",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "18d7bf0133cdb12b6346fd9b07f88a201347c2eb844296a47e796f6347fd5d7b"
+    },
+    {
+      "item_id": "SO024",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "de2e976b6f7d5ac525ca05c7cf852a4d0eb76bc395c2170761b7382a78e24c45"
+    },
+    {
+      "item_id": "SO024",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "2c34e0284348246cfa9fc8845d6dfe6b07b75edabf6d21619c50586c50cba1fa"
+    },
+    {
+      "item_id": "SO024",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "cc7dad5424745cdc3ec533f851a9b8f2f8b236b04dcde9d891f3c22620abbcd9"
+    },
+    {
+      "item_id": "SO026",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "304cf106b9af4bdcd9607ba7fdf26bb5cf8eb4b60e50afb55188a195cbd4b68b"
+    },
+    {
+      "item_id": "SO026",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "18f40e36ac6119fd9bd3322b511d9238ff29a6f2b935111479d7f59d8bb6807e"
+    },
+    {
+      "item_id": "SO026",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "a19b609cb33a9f27c2e4a7d10d2d4cd08405cf128eed3990aa3aa8a90bd819bf"
+    },
+    {
+      "item_id": "SO026",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "7788bb7764ddda56997ff3b91aab9cfaca4d99f79cc4e75ec6be6025edb8d94d"
+    },
+    {
+      "item_id": "SO026",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "d4155074d0b9a800808791ade24fe75b29b9fefa5a6fbdcdf09a890710f81e88"
+    },
+    {
+      "item_id": "SO026",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "530ef836b5f4a69b73546997343b383ce18a1c4bb1704f53ded051423703c48f"
+    },
+    {
+      "item_id": "SO027",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "c213f1e0502a8378d31f6b858e465d3152d4d920affd9716c0623672c23774ce"
+    },
+    {
+      "item_id": "SO027",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "e1e81849864fbf6f39097df21131d3a8f010bf2fec16c83bcdb0816669ee7a89"
+    },
+    {
+      "item_id": "SO027",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "f3d22de7bcb0a3a19df1736a1b74d9d90686f8fcb7681df0ae98a3d84680accb"
+    },
+    {
+      "item_id": "SO027",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "7bd9a7a62e599a3a1b1f4012478049f7d2599c1d02971b6d2f5b1ee38627cb2f"
+    },
+    {
+      "item_id": "SO027",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "0a59fd568a9d5e18f1bf965c29888d1e0ff413cfda78865194a3d88f93712610"
+    },
+    {
+      "item_id": "SO027",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "43ba2f6b7d05e50091fca6862a797a5904b73130a88e64fb2c3e0eb1c0c529ea"
+    },
+    {
+      "item_id": "SO029",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "5c72e11c87cdae82e61b2a78fb2efdd447fc7ab0f7df5b140e75ff2a9273b5dd"
+    },
+    {
+      "item_id": "SO029",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "14b964ae332cf3e426f882c7517aa0fc8ce6006dd3aa4cba9f4c8ae0a8bd8b9c"
+    },
+    {
+      "item_id": "SO029",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "2eaed4eeb1cf38ddc25196171fa7878832d42ea1b6184b3b613581b57321c597"
+    },
+    {
+      "item_id": "SO029",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "29d9bf8a9be5df39efd95027f56a513ab0d01e249b48954d89cb1029b397a4a5"
+    },
+    {
+      "item_id": "SO029",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "715bfe4bc936d6476d9aabe9e30f3e67aeddf1303d67b4e2282716feab31b5cf"
+    },
+    {
+      "item_id": "SO029",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "5fd1f9d1e7dbaf82753ddc3db46d8ef0a19191ea69a5d47a995ec18825cfb41b"
+    },
+    {
+      "item_id": "SO030",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "05f9f0fce24124f5ebc7f59759298e301702bb5d62343f6e5dfc72201ca633c5"
+    },
+    {
+      "item_id": "SO030",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "b3db74ee823babbe70b17121b7b34b8dab2c1eb320d696f9cf00e8b3cae3333e"
+    },
+    {
+      "item_id": "SO030",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "1a522d4a145d81827ab6236c7c3a77ad91d0a8c819aaa3c0b5bd694ac46fc0f5"
+    },
+    {
+      "item_id": "SO030",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "eee3d9340ddaa97c99556de50ca0158ef003b5b96af896ca357189c743861847"
+    },
+    {
+      "item_id": "SO030",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "c2a3565241ba26997a96d6f053d6f58ebcdb147006e4d6d4e65e5ee2c932438e"
+    },
+    {
+      "item_id": "SO030",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "09b5f5027fb1acc3294e245830cca2ed2e09376962f92d679ebe1f70617981da"
+    },
+    {
+      "item_id": "SO032",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "35772613ffbbc3b0251b0c313126d3352c5d824faa64ea171e3843cb981bb504"
+    },
+    {
+      "item_id": "SO032",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "2a3f01ccd71c405122f8f19b4b276243baef64b07d602765665121ae69ab64b5"
+    },
+    {
+      "item_id": "SO032",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "a8e2686e098edbb6f2e362a7c5465646cd20954470ebac6c14b1f155f824b96c"
+    },
+    {
+      "item_id": "SO032",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "434f0f2f19dd474a65e04892391fab6cf482fabc52c598bd43261cb0affb5af5"
+    },
+    {
+      "item_id": "SO032",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "9410fa63fa0cd5cc4f07ceddeab39a5f0b74abda171291bc86143894f293c551"
+    },
+    {
+      "item_id": "SO032",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "0bde4db7367657804d80888140b488001232c2088049e81a8a0dbb5f4d01be8f"
+    },
+    {
+      "item_id": "SO037",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "da5587a739b50c9efe1e01a022950c23deac9d331956d11e3d99478fb7095de2"
+    },
+    {
+      "item_id": "SO037",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "7b1f9622d57113000b52eb2b335b52804f7e5cc4e3262c7bb672c4b8938ab6dc"
+    },
+    {
+      "item_id": "SO037",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "5c174116715c37489594a0a520ab93a2caa6b1273e64f7d90fddf4b3cfd25ae5"
+    },
+    {
+      "item_id": "SO037",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "0009129abea080c1b13606bfc1df516cd8df0b13e373401599b106775da84a66"
+    },
+    {
+      "item_id": "SO038",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "98bccb2bdcb013e6957f0c1ee8ab644d3fd0846877e96c84d4074867459cd3b5"
+    },
+    {
+      "item_id": "SO038",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "63b6a40b1fed4bc41cc4dcef38828d495e1e8c43829305e01f268a0596d3a899"
+    },
+    {
+      "item_id": "SO038",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "c1166f1d2ce1d4c2f52779fe78ff13e8bbf7a79fadf12076406296b2821b09cd"
+    },
+    {
+      "item_id": "SO038",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "1b28ea8846c1175f87c219568bd127a9d0e6533efa778264d4ef54dd1e9c0269"
+    },
+    {
+      "item_id": "SO039",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "76b7ab41228b68da9cd29cd34f2d5f0d95d7d9a0982aefaa3c64252bf8d4d029"
+    },
+    {
+      "item_id": "SO039",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "6b5a360ce6ff0171b458ae18ce90b098c0b4da3836483008a6e6caf9b48755ac"
+    },
+    {
+      "item_id": "SO039",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "bd594021c72a7f0f9aaf64175f8f213c0dc8c79f8b3e2b29eec7138037c92008"
+    },
+    {
+      "item_id": "SO039",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "4a3a66c5c2b92be3ad1b38ca23cb3bbdfad0ce64357c6142539db191a66e088d"
+    },
+    {
+      "item_id": "SO039",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "f84c68ee4cfe795fe73b1b9367598c06e22816e5d8d193f3f863f742fd6c4940"
+    },
+    {
+      "item_id": "SO039",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "3497aecd8999903be01d5623397cfcfa7f6a3a94831c6ee6aed59d13ac1d4d7a"
+    },
+    {
+      "item_id": "SO040",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "26f0ccd55adad1758e29f652f17d710eb9c01c408ef095f4184fb0bd34e352ab"
+    },
+    {
+      "item_id": "SO040",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "f28001780269b12b51e3483f4d8083cdc4bf3c148e058640ca8717bbdb7b0a56"
+    },
+    {
+      "item_id": "SO040",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "0b7766bf29f25972ead3ff922fb4b4b9ead23a5623621216a3d0ab1a1249eafc"
+    },
+    {
+      "item_id": "SO040",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "d4011d28e30f6b1bd15b7b90eaacbf4566cbf4dd6a5e5b55402328bc5cd25afc"
+    },
+    {
+      "item_id": "SO040",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "2d69c6adeb4eb51e49593e73a22d8d61f2ea6431f61854096cac3bb44ed456b8"
+    },
+    {
+      "item_id": "SO040",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "0506cf2738b13c4c6d04613f9e960601ab62097ee055fe3815bc44f017ab3420"
+    },
+    {
+      "item_id": "SO041",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "f86ac9aff4dda7036a6bfa352a3a563b6b0827c29c50122f7fd1ae8b62c760de"
+    },
+    {
+      "item_id": "SO041",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "6fc48790a86911e54648cb18f1d9046a4f5d50eb63d8a3055d2d511e4c219619"
+    },
+    {
+      "item_id": "SO041",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "2bfad841346e99d76ee1dee4f36f88b020c32dce641b84acb9887171d5daa020"
+    },
+    {
+      "item_id": "SO041",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "8c82a196783bcf0c2614a583df7c28792b9fc559a78db78dfacc27a073171152"
+    },
+    {
+      "item_id": "SO045",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "6feee54cd2f5e7e4554ea3d38e0e99731797b031a5dec06ad57502b44d644019"
+    },
+    {
+      "item_id": "SO045",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "3fe44c5b91b172a54ce08a2484c2ad90aa58506c796b324974b6d725bf5d343d"
+    },
+    {
+      "item_id": "SO045",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "b35a4cd07b409528c49204c2837a2d95fb5b4c3a4d9c72f83670c0e592045fd3"
+    },
+    {
+      "item_id": "SO045",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "2ff0efc3b92f90389111de98adc3ec838584b679d38d02f8a4c629f70b110255"
+    },
+    {
+      "item_id": "SO045",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "e0ec8609b85b9ebdd34743a5b621bf93aa50632099c8f01cf1a60b1a8e887b04"
+    },
+    {
+      "item_id": "SO045",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "8d4c3ea1b1c156beed0d448af4d59e876f90112513aa8383772ae55ac8699bda"
+    },
+    {
+      "item_id": "SO047",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "61a6cfdc3ee5124b71b4844288ca02fabd64df4419ed9bfc4acf98c476c2d61e"
+    },
+    {
+      "item_id": "SO047",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "3f083d628dd5a62af0f8f8b6cbe5f00be8a002eaf179e93b94bd08b1b7d2a05b"
+    },
+    {
+      "item_id": "SO047",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "061a1f000c9a03de7ff01a2524a3f85580634ba1ed5a526b2f63990fc002df71"
+    },
+    {
+      "item_id": "SO047",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "39e2d2db7482ee50db5f402dfdaca88c061dce817231057d91686e8c233810c9"
+    },
+    {
+      "item_id": "SO049",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "494cc41214a0329a3b2517ecd439e5d74d8d90794925d65dc8351469ced6cb77"
+    },
+    {
+      "item_id": "SO049",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "a01003ef9804cc0a29c1808be41a2eef6d3244c85c4d8c75c6c35a1e2710baeb"
+    },
+    {
+      "item_id": "SO049",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "4ed6155798ab65c31fce985fae039344bb1113c67ad7071d3e295b9861279402"
+    },
+    {
+      "item_id": "SO049",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "6cd37a24c6c4f66bd861fb6fb2df0916ddd72b1174892c326756570f1a886d71"
+    },
+    {
+      "item_id": "SO049",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "0ad99d0d5e96fbd5335f350aac09950224201597155bae6084945537e49328c4"
+    },
+    {
+      "item_id": "SO049",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "98ac799e3e3aaf4d1b1dd3cd30bf34769bf2109b1b65fb1ea94d9637a22e333e"
+    },
+    {
+      "item_id": "SO051",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "04357c46d17212c58ff37be29e45b3b438be51ca03c3d948a16f9e80b89f241c"
+    },
+    {
+      "item_id": "SO051",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "64703788726cc2b0f23bee6627e36927c563e6e5ee23e49f87b6500eb08ce5c3"
+    },
+    {
+      "item_id": "SO051",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "85e46c762df90ffd2cc8eccbffcc5fdc813c9d6e8fc649bf742f7c3a633a4924"
+    },
+    {
+      "item_id": "SO051",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "fd8ad4ee9b2988f30a0028da8569619d006ec2c4a0bd8fe6a49a16c5ea4788d3"
+    },
+    {
+      "item_id": "SO053",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "e977929fc20ce7ed1289d75578f35b22b29802ffa01c38c09895dc65a51ffe9f"
+    },
+    {
+      "item_id": "SO053",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "03cc5c02efad30fee655d51f9679aa62af3280d638415f1ad6cf668c4c5f3ac9"
+    },
+    {
+      "item_id": "SO053",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "2d1bfc7503f75ded4ae66336ddd877674d5d92b2a2e60c3e7dd5f2907e3e361a"
+    },
+    {
+      "item_id": "SO053",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "0ef0f29f85f84ffb2b6cf136088318502086c2057f4deb37b459f5f759032419"
+    },
+    {
+      "item_id": "SO054",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "2ae135522e201e9b2f9a8bd40ee79a34916e8f11d429e28e78e449b250eaae3f"
+    },
+    {
+      "item_id": "SO054",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "4b44fbff68c6de84519fe96b028e9a83092f08893a3149cffb728c8228425382"
+    },
+    {
+      "item_id": "SO054",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "ac253ce3dc5ade04c6476ffd82d2f1a0d519b097172ad42f90f24533cc13d301"
+    },
+    {
+      "item_id": "SO054",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "bcd070314e52fa9f68088289352977e916e9956c153b02217832b49c9c203033"
+    },
+    {
+      "item_id": "SO054",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "49c39870bc7d273aadfb877bffcaefe8404c22cc4a718d2f5218c306d132c5f4"
+    },
+    {
+      "item_id": "SO054",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "36c880ca14138df98367b22b46e8712ce83693b14fa9134dc1a1eb635b0aa39c"
+    },
+    {
+      "item_id": "SO055",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "1434d981cba31c6278b72b9fa035ee04f6d12de4d3732139c58bff867c00f41b"
+    },
+    {
+      "item_id": "SO055",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "dc86b6d74bcc33cc3200848597d0652952da535b8b6164c411fb9489194c03de"
+    },
+    {
+      "item_id": "SO055",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "ed854ff2055eaceb1b3fa2e1ff72a8e9ca362393cab4fa7b7c027e4a3c96da5a"
+    },
+    {
+      "item_id": "SO055",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "39af279de639fd98d67af93c49dcb0a92c54a0dd5c59370b11697887b1144a75"
+    },
+    {
+      "item_id": "SO055",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "b62700e49f58276bda5737e6a682465715f8f87deda34cf4b467ac0279429966"
+    },
+    {
+      "item_id": "SO055",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "1a109549481ae9e293b18605a50e871d2f69e4f95352cf1eb04d8d826f05c791"
+    },
+    {
+      "item_id": "SO056",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "5336857b541eb9e9473f534b1722754ab39ac60e5221a4e5eaa4c317529e1552"
+    },
+    {
+      "item_id": "SO056",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "ea1957b2738c35160d5c50420052acec068e9bea379e66932bb362278453af4a"
+    },
+    {
+      "item_id": "SO056",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "400fa13d8fe0fa1ee031e914faf42d97c0cb09f05fe5daa42a132bb2b2a17fad"
+    },
+    {
+      "item_id": "SO056",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "091f959c5fcbe0caa7e94bd01dbcab40a5c61bde83a2f4a1fda947c55b1ee324"
+    },
+    {
+      "item_id": "SO056",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "8d28eeff2e4c1ec4790a3acfd85b47efb2f34e4c1d36bb13c6ad255d8791f759"
+    },
+    {
+      "item_id": "SO056",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "e3363268f68b8194db3572a65d5d872c4000aaeb59f1fafe56b3ba5ed6b30c1d"
+    },
+    {
+      "item_id": "SO058",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "91700c0f239aec5a40f191d20b7d5300fd540957509e79c09a6e1d9b4dee4cf2"
+    },
+    {
+      "item_id": "SO058",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "f11fcb2349461e7a3fff5ab8c8dc7d85e17a4da1b0da9ea29ba9afa023f30b4f"
+    },
+    {
+      "item_id": "SO058",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "ebcdb61626df90ffe88309e7278a42f7945871e615b66e1df24e7c3df5064bb2"
+    },
+    {
+      "item_id": "SO058",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "17fe4eb6912e5dd3fe5f608008da25dc47fbfe52e9c6738ed97ed0b50afdac7b"
+    },
+    {
+      "item_id": "SO058",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "b611707491e317bb620a1fde46953a15db0eea52b9b914bf7dd7c4090ecf41da"
+    },
+    {
+      "item_id": "SO058",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "e21c04c49b83b3aa300191bd7103f46f2761c99f067fd3e671af541398f14308"
+    },
+    {
+      "item_id": "SO060",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "35f0ef561b96d0c909c6f954ed2c843d7be7a1ee1b934c897e191e9117d41b35"
+    },
+    {
+      "item_id": "SO060",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "d9eb890a0e795b4d888627225e09f88a5f58cfeafba77596c6c7f87bb748f132"
+    },
+    {
+      "item_id": "SO060",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "e216c2e22bdcd703b0ecaf4f787daff027d2178ec9a030b9a515a2c30c3b2406"
+    },
+    {
+      "item_id": "SO060",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "3b686c0337805d3fa136c94a979cd030c6f923b01b4ad6ea90cd0704fb513e55"
+    },
+    {
+      "item_id": "SO060",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "e5a2aa94e9e6cfdec20d8b40dd08f6b6613e23a0e9088ad1a599144e66027e95"
+    },
+    {
+      "item_id": "SO060",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "608b6072a191d9bea6da22fd9d35c8649f28219a79b4ad832033a1e3f98cac79"
+    },
+    {
+      "item_id": "SO061",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "eb88b29fc35c9178e6885cdf41441045bd135f9fc07672c3b47cd879e4443bf4"
+    },
+    {
+      "item_id": "SO061",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "270ff9136b8107c82a362d8e392d91bb72274f5d2cc205585c7b1567bced9e82"
+    },
+    {
+      "item_id": "SO061",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "c9e6b18c75a33735af50661d832276748fa92b61b1ef00f92cbece63bc99d1d2"
+    },
+    {
+      "item_id": "SO061",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "8505354d9e0a9f8f61c9cc4542cbb519696b043e45aa7c675a9919fc22662d4c"
+    },
+    {
+      "item_id": "SO061",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "f2895bc3f6906a3663bc894220c9c076f929d47ab7c919de12b3725ecfe6dabc"
+    },
+    {
+      "item_id": "SO061",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "7e74ca7d26ffdfdaeaa546429797a7326e5d7e6034ddf89cdb2b623ec0b6d383"
+    },
+    {
+      "item_id": "SO062",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "3a8ae93203c8020389c3492b20a17612911ff602d12e00c4e13612a0e8c834c0"
+    },
+    {
+      "item_id": "SO062",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "7e0fb0857703538713a06eec90314c4ceee62877024d9616bedd3807e4d0bb9e"
+    },
+    {
+      "item_id": "SO062",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "c498fe8cdc6aee02773636cd377c2c699e7b009b30dcd3be6117fa361c1e93a4"
+    },
+    {
+      "item_id": "SO062",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "1964c3ebaf71212575434598a4b6112f6f81e614e5a3383e391cfff1a8e98824"
+    },
+    {
+      "item_id": "SO062",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "4d70f075402cb91b164bd83cc6b88848c3fa2b01a88082f9b219a5189473e9a0"
+    },
+    {
+      "item_id": "SO062",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "bc1d4c79c11fb68136a061b37f2ff267d9d0d72e3a200807e407c53d3390167c"
+    },
+    {
+      "item_id": "SO063",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "f4db3c459d88107a698f68725e314e5398d3349668acb97b74a6453cbec8ef95"
+    },
+    {
+      "item_id": "SO063",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "f5e37d491c64eba2d073645789a93c5221c43d94c8be3e4971f46d7ce0792b76"
+    },
+    {
+      "item_id": "SO063",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "8bd3e51f64175f455c55a795f4feb44ca02c0b1d1d04a9467847e8d072d758e3"
+    },
+    {
+      "item_id": "SO063",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "bb33c8e5f6478cfd7d82b2f6d4e1351773930b4a7fc74017af8563af74c3455d"
+    },
+    {
+      "item_id": "SO063",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "60cf89179d6ce02a43b8943e458782e46cfd9cc31cd66f8f3d1c3f22d673b448"
+    },
+    {
+      "item_id": "SO063",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "3979c126d54220cae8b136551c275dbf14c437fc9194dd00ca340bc716a159ac"
+    },
+    {
+      "item_id": "SO064",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "69bdb908d1d59b7eb7b99e23985ecfe617df929ed51c83514d698508c4467dec"
+    },
+    {
+      "item_id": "SO064",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "f3a418eba9eec22e021fe7a976fdad31d842c6bf829574e39bf66333292e244f"
+    },
+    {
+      "item_id": "SO064",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "1b6800194c2417c57a50b2aa914d695673c6293ba861868d67f0822c086560a9"
+    },
+    {
+      "item_id": "SO064",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "2ded012b7fdd4a741f74c1a18853c497b30b15d98ced64bc0ff74c73dbd9c116"
+    },
+    {
+      "item_id": "SO064",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "f5885b9d0017b96c3d7ad5f5d5de4ff7ce9355b3aca59b07f71045288a745e6c"
+    },
+    {
+      "item_id": "SO064",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "d6096c62a51b2703fbb86ec111d60a5781f2fae600f00e4177537e4c32893fa0"
+    },
+    {
+      "item_id": "SO066",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "df9f97b4cd1c9741ce37ed5b5e001960c2ea269c78521f95f44328880c6ecf11"
+    },
+    {
+      "item_id": "SO066",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "323728d3f6a7852a6b36db4f8afb4b8f1e7d9741ef145e70c7a04d1b1744a612"
+    },
+    {
+      "item_id": "SO066",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "35504af5b6eda20a4e1d4ad8f0a0492201eb5d705fb6d2a8dc1b076f447cc99e"
+    },
+    {
+      "item_id": "SO066",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "6f3919e96e8caf224a49eb9f859912512e935036697893795926df1100203cd2"
+    },
+    {
+      "item_id": "SO066",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "026ec1501eebf10349996fa4fad9359615c6a75193ff2257cb6e4a9910c6e651"
+    },
+    {
+      "item_id": "SO066",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "75de54b56afa9d24f84f73daf17e9d47e26b3f60d15bf4b784e3dd629f006f76"
+    },
+    {
+      "item_id": "SO069",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "22ddd0c03e88a33e903148ab9a26711e3d35bc53fd2edf2ce5c541a5dabf3da5"
+    },
+    {
+      "item_id": "SO069",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "64d4a95d01e89974b6a12a3e72a1629ef1f5690da0fcc357782f22984c0dd709"
+    },
+    {
+      "item_id": "SO069",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "6d9b90080d1cccab5308534c996777b1809e9efbbf63bddd92adf2062a52c10a"
+    },
+    {
+      "item_id": "SO069",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "a76a429aa0f68b0a1632012c4d773c6be8f775519200fcb952e9e9697c178ecc"
+    },
+    {
+      "item_id": "SO070",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "be90b387c987885386b7698461e77d7cc0a1a6f64a4b7617ee4b19d150fdb220"
+    },
+    {
+      "item_id": "SO070",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "837350a284e50ca5fb16d971c29263959f4fe1a8ab985b252a4acb3d4a677638"
+    },
+    {
+      "item_id": "SO070",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "8016c588a5d5c23877f7ab11888cbd918d7da158170a2aebd5c4de8b47d4180d"
+    },
+    {
+      "item_id": "SO070",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "fac953520febf6677febd55452d9e324fb7930fb185be34fb288a32d985ebd90"
+    },
+    {
+      "item_id": "SO070",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "84d765fa33c17fa1c49f6719bef64a1c7e5b7cff6194999b1341801a9faaba09"
+    },
+    {
+      "item_id": "SO070",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "781932af479eb4abe8f3194c516abb8a644675cf75a34cadd2b3ff4b868ed444"
+    },
+    {
+      "item_id": "SO071",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "c4ce0d53c21682a94db7ee20a230de5dcdcea00f23b9a2e0e1867661d5a1116e"
+    },
+    {
+      "item_id": "SO071",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "b585fed8c23ee4d511ee4c5e224c53fa040b8d31d7b2ddc62485b1f68b9ded3f"
+    },
+    {
+      "item_id": "SO071",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "f90939041f1e900834f7a59b99d65ee7698a2ad30fa473e334809a12e3871dfd"
+    },
+    {
+      "item_id": "SO071",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "ba106d58e25f39c3623411484fb27cb20f80606c06aa95a31177075c69d78592"
+    },
+    {
+      "item_id": "SO071",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "7f8368a5037ff9454927034b96ac2dc630cfdcbbc8283b925a94c8f8087b550a"
+    },
+    {
+      "item_id": "SO071",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "4f3814f80c856922ba1822acd0ca1ca968ede3e45e19427fc786b708a0d1d8fd"
+    },
+    {
+      "item_id": "SO072",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "33b93527c73470ba40783ee22f537566560a695f976eb77c567577b479f181df"
+    },
+    {
+      "item_id": "SO072",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "0ad32a7ac6ef9fd8ae8011381a87a726aca78a1c4fea63968cc8787c0c9ff246"
+    },
+    {
+      "item_id": "SO072",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "fc19b556c97c0cfcd29b551dcfdaeb47953dec934c11240c435cf9b61da53e0d"
+    },
+    {
+      "item_id": "SO072",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "066bd18c57bd377a91a1b3f14b48b7716840b9353e1283bc14fdd8a885180c77"
+    },
+    {
+      "item_id": "SO072",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "cc3e183ae253dfb0f3fa37f0b17cd49871e9115041308eeaaeadff4e8a57992b"
+    },
+    {
+      "item_id": "SO072",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "77c0a0b829fed30eff85f06bb6072dc00ac432f6c9db68a681e4ab7e756eaaec"
+    },
+    {
+      "item_id": "SO073",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "92a3eb4e30d8c8b6d091f93c096ba0f4248371e23b6c93fc9c499ffd049cb7ae"
+    },
+    {
+      "item_id": "SO073",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "8ea2e12a7fa4e7ca65c76ffa796cd529ed69c27ceb29ce84f683edc38f1a68db"
+    },
+    {
+      "item_id": "SO073",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "3e1c3f3bf5095ac9a51b97dda63c032adf16ab27a9585f50a6aeb5fd08024401"
+    },
+    {
+      "item_id": "SO073",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "0378029f5723b18a86e93031cd751ed3b8d38099bc689ae1af822e4e6713078f"
+    },
+    {
+      "item_id": "SO073",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "b97dd857311d124864122edffb1f5436e09e2e6f51da67ceb0515efd0258a4d2"
+    },
+    {
+      "item_id": "SO073",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "da15434a286c7586f57c07d197fb06b456a6765df1bf73d937465c0446463cf0"
+    },
+    {
+      "item_id": "SO074",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "e34d64d3b5eadaca2421bd6f36088e57c825dfa5d8ae74a385e13df789e0765a"
+    },
+    {
+      "item_id": "SO074",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "955c5047e2fc4685c3ed60d4b67065d019417706b7bd34f823a8adaa6e8c9cdf"
+    },
+    {
+      "item_id": "SO074",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "247e35cd168475bc2d7b695c2ca46c8734e59cd16151e684a1592ad169238b73"
+    },
+    {
+      "item_id": "SO074",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "1a41f2e68de39e8b472fa5ee7cded2626dc25048a462984e2c4a2064107ce806"
+    },
+    {
+      "item_id": "SO074",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "389fba11e14ee4f49bf239d846d33e75389607bcd8bffca1d9f6383acf973fd0"
+    },
+    {
+      "item_id": "SO074",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "6d15c40f0e01d07a716d07f68a97402b627a5cb0f5c6e0f29ac6c2b40e928a62"
+    },
+    {
+      "item_id": "SO076",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "afae5bb927cbf8243c7d23658bd4e5f0c883f133a780999da3a5bcc41cd16c94"
+    },
+    {
+      "item_id": "SO076",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "b937dad61b55092b725e42bf12181a600ec31cc2dddb28986e1ab51da802a202"
+    },
+    {
+      "item_id": "SO076",
+      "stage": "semantic",
+      "arm": "json_only",
+      "request_sha256": "38a1a1c2837ed20a77190e39ca77869e7bd59e394c1f16c440b977e420de2c2c"
+    },
+    {
+      "item_id": "SO076",
+      "stage": "semantic",
+      "arm": "baseline",
+      "request_sha256": "0174386ce1a6ef873d71ca26cd4deacd012cc1d94fcb64e54b8d2ec2aa671325"
+    },
+    {
+      "item_id": "SO076",
+      "stage": "semantic",
+      "arm": "wording",
+      "request_sha256": "26bbca7824d15b885582b0e4056c2f5f794b04a5c187578708947c813fd47935"
+    },
+    {
+      "item_id": "SO076",
+      "stage": "semantic",
+      "arm": "enum_reverse",
+      "request_sha256": "352c1ca6f2e4c77cbb71df221130955318f86a7c609e9b9fafc2e49b00345ded"
+    },
+    {
+      "item_id": "HS001",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "fc775b1eee2fdae193480e4482e8371828a607b2d71bb3187402f1aafaecfde5"
+    },
+    {
+      "item_id": "HS001",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "396cba68005adf20b0ba09ae1be2e68710d5d76bff79608e1f20ad08b6c28487"
+    },
+    {
+      "item_id": "HS002",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "e9609de282e3e7ad3421f641df0889ac4a161250b4f92386a9efb61908f18548"
+    },
+    {
+      "item_id": "HS002",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "391fc0c1bb08171221b96aa3cd52c699e777c7a6e0cd61566305168020c2a16d"
+    },
+    {
+      "item_id": "HS003",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "ce745ef551eae0cf758a6daf36287e1dcfabd046b815540cf2a50a99712f1333"
+    },
+    {
+      "item_id": "HS003",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "35897c2af9697c68621768203fe77d4e9a7dc775db4c7bd502d65d6e50c55eab"
+    },
+    {
+      "item_id": "HS004",
+      "stage": "occurrence",
+      "arm": "baseline",
+      "request_sha256": "25fc36865ccf47a233ba4dca16b266ac64352b260f33235ef20bb696bb6b5735"
+    },
+    {
+      "item_id": "HS004",
+      "stage": "occurrence",
+      "arm": "contrast",
+      "request_sha256": "ceead8f1b124c07882c263c283e238a226a1b9690a096dab90eded649c310b61"
+    }
+  ],
+  "warmup_sha256": "6453fa3cc36b7e92e6caace3514299ff1227ca65e23614215156c3438e7c7af1",
+  "training_executed": false,
+  "sealed_data_used": false,
+  "service_changed": false
+}
