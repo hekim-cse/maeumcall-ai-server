@@ -102,6 +102,14 @@ def test_gate_rejects_malformed_decision(lattice, raw):
     assert result["gate_decision"] is None
 
 
+def test_whitespace_only_gate_is_invalid_json_not_abstention(lattice):
+    result = decode("gate", " \r\n\t ", MESSAGE, lattice)
+    assert result["status"] == "invalid_json"
+    assert result["gate_decision"] is None
+    assert result["abstained"] is None
+    assert result["predictions"] == []
+
+
 @pytest.mark.parametrize("stage", ["flat", "grouped_multi"])
 def test_legacy_valid_selection_and_raw_overlap_without_approval(lattice, stage):
     valid = decode(stage, _flat("P001", "P004"), MESSAGE, lattice)
@@ -218,6 +226,17 @@ def test_group_key_and_membership_validation(lattice, stage):
     result = decode(stage, json.dumps(payload), MESSAGE, lattice)
     assert result["status"] == "group_fields_invalid"
     assert result["group_choices"] == []
+    assert result["abstained"] is None
+
+
+@pytest.mark.parametrize("stage", ["grouped_single", "explicit"])
+def test_group_map_rejects_unknown_extra_key(lattice, stage):
+    payload = _map(lattice, explicit=stage == "explicit")
+    payload["G999"] = "NO_EVENT" if stage == "explicit" else None
+    result = decode(stage, json.dumps(payload), MESSAGE, lattice)
+    assert result["status"] == "group_fields_invalid"
+    assert result["group_choices"] == []
+    assert result["predictions"] == []
     assert result["abstained"] is None
 
 

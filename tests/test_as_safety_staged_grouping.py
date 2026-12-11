@@ -64,6 +64,18 @@ def test_nested_adjacent_and_cross_clause_boundaries():
     assert _ids(group_candidates(_lattice(*candidates))) == [["A", "B"], ["C"], ["D"], ["E"]]
 
 
+def test_weakest_link_ranks_two_eligible_groups_differently_from_maximum():
+    a, b, c, d = (
+        _candidate("A", 0, 4),
+        _candidate("B", 0, 5),
+        _candidate("C", 0, 9),
+        _candidate("D", 1, 6),
+    )
+    # D's minimum IoU with A/B is 1/2 but C gives 5/9. The maximum with
+    # A/B is 2/3, so a strongest-link ranking would assign D incorrectly.
+    assert _ids(group_candidates(_lattice(a, b, c, d))) == [["A", "B"], ["C", "D"]]
+
+
 def test_only_visible_candidates_are_partitioned_even_if_truncated():
     full = generate_source_lattice("모니터를 접수합니다. 뒷면에서 연기가 났어요.")
     first = full.candidates[:8]

@@ -64,3 +64,12 @@
 - 공개 평가 집계 SHA-256 `cae664bd7d59ab28839056c384ce4fd6f84cffbfffae8a7a3d29ffa1dcb27164`.
 - `python -m scripts.audit_as_safety_staged_ablation --public-result <RESULT>` 공개 좌표 및 채점 합성 재현, `--private-dir <PRIVATE_DIR>` 추가 시 원시 응답·전체 공개 결과 일치 검증. 비공개 증거는 저장소 밖 소유자 전용 보관; 공개 데이터만으로 원시 모델 응답 원본까지 인증할 수 없다.
 - Docker 실험 컨테이너 제거 및 Desktop 종료 완료. AWS/KT Cloud 미사용. 학습, 운영 코드, 봉인 test 변경 없음.
+
+## 리뷰 반영 및 후속 실행 계약
+
+첫 호출 이전에 고정한 실행 코드, 프로토콜과 공개 결과 파일은 그대로 유지한다. 리뷰 지적 중 역사 실험 코드의 예외 경계는 별도 버전으로 보강했다. 실제 180개 응답 및 준비 호출 1개의 원문 전체가 UTF-8 인코딩 가능하고, 발견된 overflow 필드는 모두 불리언이며, 이번 결과는 지적된 예외에 해당하지 않는다. 실제 원시 증거 180건 전체 재생과 원래 공개 결과의 동일성을 다시 검사한다.
+
+- [후속 원시 증거 저장/경로 검증](../../experiments/as_safety_v2/staged_evidence_v2.py): ASCII escape JSON으로 단독 surrogate 포함 원문도 보존하고, 파일 생성 전 직렬화 및 소유자 전용 임시 파일의 원자적 게시. 결과 파일을 증거 폴더 내부(별칭 포함)에 쓰지 않도록 경로 관문 제공.
+- [후속 비유한 숫자 거절 계약](../../experiments/as_safety_v2/staged_event_ablation_v2.py): exponent overflow를 첫 파싱 후 거절하여 원래 계약과 모순되는 원시 좌표 기록을 방지한다. 정상 유한 응답은 과거 검증기로 전달한다.
+- 위 두 모듈은 후속 실험 프로토콜의 입력/출력 계약으로 연결하고 해시를 사전 고정해야 한다. 역사 실행기는 이번 평가의 재생을 위해 보존했으며 새 모델 호출을 위해 그대로 재사용하지 않는다. 이번 PR에서 실제 모형 추론을 다시 실행하거나 기존 결과를 변경하지 않는다.
+- [보충 채점기](../../experiments/as_safety_v2/staged_scoring_v2.py)는 실제 입력 지연의 유한 상한, 공통 유효 분모 0의 건수 키, E의 유효 downstream 응답 별도 보류율을 제공한다. 역사 지표의 기존 값은 보존한다. 이번 E는 유효 선택 호출이 없어 downstream case 보류율 0/0(null). 공개 감사 CLI에 보충 검증을 별도 추가한다.

@@ -4,6 +4,7 @@ from collections import Counter
 import pytest
 
 from experiments.as_safety_v2.staged_grouping import group_candidates
+from experiments.as_safety_v2.transport import TransportError
 from scripts import run_as_safety_bulk_lattice_pair as base
 from scripts import run_as_safety_staged_ablation as runner
 
@@ -105,3 +106,25 @@ def test_transport_blank_and_length_distinction():
         runner.interpret(spec, message, lattice, evidence, "a" * 64)["status"]
         == "finish_reason:length"
     )
+
+
+def test_timeout_is_recorded_once_without_retry(monkeypatch):
+    spec, message, lattice, messages, schema = next(runner.requests())
+    calls = []
+
+    def timeout(*args, **kwargs):
+        calls.append((args, kwargs))
+        raise TransportError("timeout")
+
+    monkeypatch.setattr(runner, "post_json_completion", timeout)
+    evidence = runner.attempt(messages, schema, spec["request_sha256"])
+    assert calls == [((messages, schema), {"policy": base.POLICY})]
+    assert evidence["transport_error"] == "timeout"
+    assert evidence["finish_reason"] == "transport_error"
+    assert evidence["raw"] is None
+    assert evidence["latency_ms"] >= 0
+    assert "timeout" not in runner.CONTINUABLE_TRANSPORT
+    row = runner.interpret(spec, message, lattice, evidence, "a" * 64)
+    assert row["status"] == "transport:timeout"
+    assert row["predictions"] == []
+    assert row["abstained"] is None

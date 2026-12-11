@@ -72,6 +72,8 @@ def evidence(tmp_path_factory):
             event.update(finish_reason="length")
         if index == 15:
             event.update(raw="not json")
+        if index == 20:
+            event.update(raw=" \t\n")
         base._private_write(directory, f"{index:03}.json", event)
     base._private_write(directory, "finish.json", {"attempted_calls": 180, "runtime": state})
     result = runner.replay(directory)
@@ -325,6 +327,16 @@ def test_actual_published_result_recomputed_without_private_model_evidence():
     path = runner.base.BASE / "results/as-safety-staged-ablation-development.v1.json"
     report = audit.audit(path)
     assert report["private_replay_verified"] is False
+    supplement = report["supplemental_review_metrics"]
+    assert supplement["explicit_group_response_case_abstain_rate"] == {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": None,
+    }
+    assert supplement["empty_common_valid_counts"]["flat->gated_grouped_multi"] == {
+        side: {"strict_reference_count": 0, "semantic_prediction_count": 0}
+        for side in ("left", "right")
+    }
     assert (
         report["protocol_sha256"]
         == "a51d8e46cdffe901d09937696df1f275c17850edb6df050f1b189742e35d35c1"
@@ -401,3 +413,36 @@ def test_actual_published_result_recomputed_without_private_model_evidence():
             "abstain": 0,
         },
     }
+
+
+def test_whitespace_completion_is_auditable_failure(evidence, tmp_path):
+    directory, result = evidence
+    row = result["stages"][19]
+    assert row["finish_reason"] == "stop"
+    assert row["status"] == "invalid_json"
+    assert row["predictions"] == [] and row["abstained"] is None
+    assert audit.audit(_save(tmp_path / "whitespace.json", result), private_dir=directory)[
+        "private_replay_verified"
+    ]
+
+
+def test_invalid_id_cannot_have_raw_coordinates(evidence, tmp_path):
+    _, result = evidence
+    result = copy.deepcopy(result)
+    row = next(r for r in result["stages"] if r["stage"] == "flat" and r["status"] == "ok")
+    row.update(status="candidate_id_invalid", predictions=[])
+    _recompute(result)
+    with pytest.raises(ValueError, match="invalid candidate ID contains raw geometry"):
+        audit.audit(_save(tmp_path / "impossible.json", result))
+    row["raw_coordinates"] = []
+    _recompute(result)
+    assert audit.audit(_save(tmp_path / "plausible.json", result))["stage_count"] == 180
+
+
+def test_independent_stage_rejects_unrealistic_finite_latency(evidence, tmp_path):
+    _, result = evidence
+    result = copy.deepcopy(result)
+    row = next(r for r in result["stages"] if r["stage"] == "grouped_multi")
+    row["elapsed_seconds"] = 1e308
+    with pytest.raises(ValueError, match="latency differs"):
+        audit.audit(_save(tmp_path / "huge-latency.json", result))

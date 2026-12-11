@@ -21,6 +21,7 @@ from experiments.as_safety_v2.semantic_span_scoring import score_case
 from experiments.as_safety_v2.staged_event_ablation import GATE_DECISIONS
 from experiments.as_safety_v2.staged_grouping import group_candidates
 from experiments.as_safety_v2.staged_scoring import summarize
+from experiments.as_safety_v2.staged_scoring_v2 import summarize as summarize_review_v2
 from experiments.as_safety_v4.contract import MAX_EVENTS, OCCURRENCES
 from scripts import run_as_safety_staged_ablation as runner
 
@@ -148,8 +149,10 @@ def _verify_stage(row, spec, lattice, *, last):
         or not _same({k: row[k] for k in spec}, spec)
         or not _digest(row["raw_sha256"])
         or type(row["elapsed_seconds"]) not in (int, float)
+        # Defensive validity bound, not a request timeout. A local stage has
+        # a 180s configured timeout; one day allows stalls without overflow.
+        or not 0 <= row["elapsed_seconds"] <= 86_400
         or not math.isfinite(row["elapsed_seconds"])
-        or row["elapsed_seconds"] < 0
     ):
         raise ValueError("public stage row fields, request or latency differs")
     stage = spec["stage"]
@@ -223,6 +226,8 @@ def _verify_stage(row, spec, lattice, *, last):
             raise ValueError("public flat status differs")
         if status in PARSE_FAILURES and raw:
             raise ValueError("public flat parse failure contains raw geometry")
+        if status == "candidate_id_invalid" and raw:
+            raise ValueError("public invalid candidate ID contains raw geometry")
         # An empty raw-coordinate diagnostic can mean some ID was invalid
         # later in the list; then validation may still have failed on an
         # earlier overlap or duplicate. A nonempty diagnostic is stronger.
@@ -459,6 +464,26 @@ def _verify_public(public, protocol_sha, planned, cases, lattices, semantic):
     recomputed = summarize(cases, semantic, logical, allowed_coordinates=allowed)
     if not _same(recomputed, public["summary"]):
         raise ValueError("public recomputed summary differs")
+    # Retain the byte-pinned historic aggregate. The reviewed, versioned
+    # supplement adds only stricter metadata, stable empty counts and an
+    # explicit downstream-only abstention denominator.
+    supplement = summarize_review_v2(cases, semantic, logical, allowed_coordinates=allowed)
+
+    def preserve_original(original, revised):
+        if isinstance(original, dict):
+            return isinstance(revised, dict) and all(
+                k in revised and preserve_original(v, revised[k]) for k, v in original.items()
+            )
+        if isinstance(original, list):
+            return (
+                isinstance(revised, list)
+                and len(original) == len(revised)
+                and all(preserve_original(x, y) for x, y in zip(original, revised, strict=True))
+            )
+        return type(original) is type(revised) and original == revised
+
+    if not preserve_original(recomputed, supplement):
+        raise ValueError("review supplemental scorer changed historic metrics")
     return {
         "case_count": len(cases),
         "reference_count": recomputed["reference_count"],
@@ -472,6 +497,23 @@ def _verify_public(public, protocol_sha, planned, cases, lattices, semantic):
         },
         "summary_sha256": runner.base.sha(runner.base.bytes_json(recomputed)),
         "standalone_stage_diagnostics": _standalone_diagnostics(rows, cases, semantic),
+        "supplemental_review_metrics": {
+            "summary_sha256": runner.base.sha(runner.base.bytes_json(supplement)),
+            "explicit_group_response_case_abstain_rate": supplement["arms"]["gated_explicit"][
+                "abstention"
+            ]["explicit_group_response_case_abstain_rate"],
+            "empty_common_valid_counts": {
+                pair: {
+                    side: {
+                        "strict_reference_count": counts["strict"]["reference_count"],
+                        "semantic_prediction_count": counts["semantic"]["prediction_count"],
+                    }
+                    for side, counts in result["common_valid_metrics"].items()
+                }
+                for pair, result in supplement["paired"].items()
+                if result["common_valid_case_count"] == 0
+            },
+        },
     }
 
 
@@ -502,7 +544,11 @@ def main():
     parser.add_argument("--public-result", "--result", type=Path, required=True)
     parser.add_argument("--private-dir", type=Path)
     args = parser.parse_args()
-    print(json.dumps(audit(args.public_result, private_dir=args.private_dir), indent=2))
+    print(
+        json.dumps(
+            audit(args.public_result, private_dir=args.private_dir), indent=2, allow_nan=False
+        )
+    )
 
 
 if __name__ == "__main__":
