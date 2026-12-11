@@ -168,6 +168,8 @@ def test_occurrence_decision_taxonomy_shared_across_arms(arm):
         ("{}", "decision_fields_invalid"),
         ('{"decision":"bad","extra":true}', "decision_fields_invalid"),
         ('{"decision":"report"}', "decision_value_invalid"),
+        ('{"decision":""}', "decision_value_invalid"),
+        ('{"decision":" "}', "decision_value_invalid"),
         ('{"decision":null}', "decision_value_invalid"),
         ('{"decision":true}', "decision_value_invalid"),
         ('{"decision":" ","decision":"other"}', "duplicate_key"),

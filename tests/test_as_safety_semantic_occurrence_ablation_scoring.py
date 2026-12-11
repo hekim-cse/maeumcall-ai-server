@@ -247,17 +247,26 @@ def test_invalid_rows_rejected(mutate):
 
 
 @pytest.mark.parametrize(
-    "mutate",
+    "mutate,match",
     [
-        lambda item: item.update(scope="wrong_scope"),
-        lambda item: item.update(occurrence_expected="observed"),
-        lambda item: item.update(semantic_expected="sufficient"),
-        lambda item: item.update(selected_in={"flat_capped": "observed"}),
-        lambda item: item.update(quote="not anchored"),
-        lambda item: item.update(id="A"),
+        (lambda item: item.update(scope="wrong_scope"), "unknown ablation cohort scope"),
+        (
+            lambda item: item.update(occurrence_expected="observed"),
+            "invalid occurrence-only stress label or selection metadata",
+        ),
+        (
+            lambda item: item.update(semantic_expected="sufficient"),
+            "invalid occurrence-only stress label or selection metadata",
+        ),
+        (
+            lambda item: item.update(selected_in={"flat_capped": "observed"}),
+            "invalid occurrence-only stress label or selection metadata",
+        ),
+        (lambda item: item.update(quote="not anchored"), "candidate is not anchored"),
+        (lambda item: item.update(id="A"), "invalid or duplicate cohort identity"),
     ],
 )
-def test_invalid_stress_items_rejected(mutate):
+def test_invalid_stress_items_rejected(mutate, match):
     items, rows = _fixture()
     stress = _item(
         "H",
@@ -267,9 +276,13 @@ def test_invalid_stress_items_rejected(mutate):
         "연기가 난다면",
         scope="hypothetical_stress",
     )
-    mutate(stress)
     items.append(stress)
-    with pytest.raises(ValueError):
+    rows.extend(_row("H", "occurrence", arm, "nonoccurring") for arm in STAGE_ARMS["occurrence"])
+    # The full fixture is valid before mutation, so a missing call cannot
+    # accidentally satisfy the assertion that the malformed item is rejected.
+    assert summarize(items, rows)["hypothetical_stress"]["item_count"] == 1
+    mutate(stress)
+    with pytest.raises(ValueError, match=match):
         summarize(items, rows)
 
 

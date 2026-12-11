@@ -1,7 +1,9 @@
 """Offline synthetic gate evidence and frozen-baseline mutation checks."""
 
 import json
+from collections import Counter
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
@@ -24,7 +26,7 @@ def _record(spec, index):
     elif index == 5:
         raw = '{"decision":"unknown"}'
     elif index == 6:
-        raw = '{"extra":true}'
+        raw = '{"decision":"yes","extra":true}'
     elif index == 7:
         raw = '{"decision":"yes","decision":"no"}'
     return {
@@ -86,6 +88,12 @@ def evidence(tmp_path_factory):
         patch.setattr(runner, "check", lambda: protocol_sha)
         result = runner.replay(private)
     assert result["complete"] is True
+    # The unknown enum and extra-field cases must fail at their own slots;
+    # a set-of-status check cannot prove neither weakened decoder passed.
+    assert result["rows"][4]["status"] == "decision_value_invalid"
+    assert result["rows"][5]["status"] == "decision_fields_invalid"
+    assert result["rows"][4]["decision"] is None
+    assert result["rows"][5]["decision"] is None
     assert {row["status"] for row in result["rows"]} >= {
         "ok",
         "invalid_json",
@@ -417,3 +425,63 @@ def test_actual_frozen_gate_artifact_regression():
         "unchanged_correct": 2,
         "unchanged_incorrect": 0,
     }
+
+
+def test_private_gate_replay_reads_and_parses_each_evidence_file_once(
+    synthetic, tmp_path, monkeypatch
+):
+    private, result = synthetic
+    path = _save(tmp_path, result)
+    counts = Counter()
+    read_bytes = Path.read_bytes
+    read_text = Path.read_text
+
+    def counted_bytes(source):
+        if source.parent == private:
+            counts[source.name] += 1
+        return read_bytes(source)
+
+    def counted_text(source, *args, **kwargs):
+        if source.parent == private:
+            pytest.fail("private replay must parse the same bytes used for the record hash")
+        return read_text(source, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_bytes", counted_bytes)
+    monkeypatch.setattr(Path, "read_text", counted_text)
+    assert auditor.audit(path, private_dir=private)["private_replay_verified"]
+    assert counts == dict.fromkeys(
+        ["start.json", "warmup.json", "finish.json", *(f"{i:03}.json" for i in range(1, 42))], 1
+    )
+
+
+@pytest.mark.parametrize(
+    "raw,finish",
+    [
+        ("", "stop"),
+        (" \t\n", "stop"),
+        ('{"ready":true}', "length"),
+        ('{"ready":false}', "stop"),
+        ('{"ready":1}', "stop"),
+        ('{"ready":true,"extra":1}', "stop"),
+        ("{", "stop"),
+    ],
+)
+def test_private_gate_replay_rejects_warmup_without_exact_readiness(
+    synthetic, tmp_path, monkeypatch, raw, finish
+):
+    private, result = synthetic
+    path = _save(tmp_path, result)
+    warmup = private / "warmup.json"
+    tampered = json.loads(warmup.read_bytes())
+    tampered["evidence"].update(raw=raw, finish_reason=finish)
+    read_bytes = Path.read_bytes
+
+    def replacement(source):
+        if source == warmup:
+            return runner.base.bytes_json(tampered)
+        return read_bytes(source)
+
+    monkeypatch.setattr(Path, "read_bytes", replacement)
+    assert not auditor.audit(path)["private_replay_verified"]
+    with pytest.raises(ValueError, match="warmup readiness"):
+        auditor.audit(path, private_dir=private)

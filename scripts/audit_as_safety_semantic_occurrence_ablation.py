@@ -367,6 +367,71 @@ def _verify_public(public, protocol_sha, items, plan):
     }
 
 
+def validate_ready_warmup(warmup) -> None:
+    """Require a successful neutral readiness answer before an assessed run.
+
+    The historical runners are byte-pinned; their transport-only readiness
+    checks are not retroactively rewritten. A future runner must pin and call
+    this stricter check after recording warmup and before assessed requests.
+    """
+    if (
+        type(warmup) is not dict
+        or set(warmup) != {"request_sha256", "evidence"}
+        or warmup["request_sha256"] != runner.base.digest(runner.base._warmup_request())
+    ):
+        raise ValueError("private warmup identity differs")
+    evidence = warmup["evidence"]
+    try:
+        status = runner.sparse.evidence_status(evidence)
+        if status != "ok":
+            raise ValueError("warmup must finish successfully")
+        ready = parse_finite_model_json(evidence["raw"])
+        if type(ready) is not dict or set(ready) != {"ready"} or ready["ready"] is not True:
+            raise ValueError("warmup must return the exact ready acknowledgement")
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("private warmup readiness differs") from exc
+
+
+def verify_complete_private(directory, public, plan, interpret, summarize_rows) -> None:
+    """Reconstruct from one read per evidence file, without historical replay.
+
+    The public result is already structurally validated against ``plan``.
+    Hash and parse each numbered record from the *same* byte buffer, then
+    verify exact rows and summary. This avoids the old read/hash/read/parse
+    race, while preserving the historical record layout and scorer.
+    """
+    directory = Path(directory)
+    count = len(plan)
+    expected = {"start.json", "warmup.json", "finish.json"} | {
+        f"{i:03}.json" for i in range(1, count + 1)
+    }
+    policy.validate_evidence_inventory(directory, expected)
+    start = parse_finite_model_json((directory / "start.json").read_bytes().decode("utf-8"))
+    if (
+        type(start) is not dict
+        or set(start) != {"protocol_sha256", "model_sha256", "runtime"}
+        or start["protocol_sha256"] != public["protocol_sha256"]
+        or start["model_sha256"] != public["model_sha256"]
+        or not runner.sparse._state_valid(start["runtime"])
+    ):
+        raise ValueError("private start attestation differs")
+    warmup = parse_finite_model_json((directory / "warmup.json").read_bytes().decode("utf-8"))
+    validate_ready_warmup(warmup)
+    finish = parse_finite_model_json((directory / "finish.json").read_bytes().decode("utf-8"))
+    runner.validate_finish(finish, count, start["runtime"], count)
+    rows = []
+    for i, (spec, *_) in enumerate(plan, 1):
+        raw = (directory / f"{i:03}.json").read_bytes()
+        record = parse_finite_model_json(raw.decode("utf-8"))
+        rows.append(interpret(spec, record, runner.base.sha(raw)))
+    if (
+        not policy.is_complete(rows, True, planned_slots=count)
+        or not _same(rows, public["rows"])
+        or not _same(summarize_rows(rows), public["summary"])
+    ):
+        raise ValueError("private replay and public result bytes differ")
+
+
 def audit(result_path: Path, *, private_dir: Path | None = None) -> dict:
     """Audit the published bytes and optionally reconstruct from private evidence."""
     result_path = Path(result_path)
@@ -380,8 +445,10 @@ def audit(result_path: Path, *, private_dir: Path | None = None) -> dict:
     findings = _verify_public(public, *context)
     if private_dir is not None:
         guard_result_path(private_dir, result_path)
-        if raw != runner.base.bytes_json(runner.replay(Path(private_dir))):
-            raise ValueError("private replay and public result bytes differ")
+        _, items, plan = context
+        verify_complete_private(
+            private_dir, public, plan, runner.interpret, lambda rows: summarize(items, rows)
+        )
     return {
         "protocol_sha256": context[0],
         "public_result_sha256": runner.base.sha(raw),

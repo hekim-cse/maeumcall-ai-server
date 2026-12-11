@@ -308,8 +308,14 @@ def audit(result_path: Path, *, private_dir: Path | None = None) -> dict:
     findings = _verify_public(public, *context)
     if private_dir is not None:
         guard_result_path(private_dir, result_path)
-        if raw != runner.base.bytes_json(runner.replay(Path(private_dir))):
-            raise ValueError("private replay and public result bytes differ")
+        _, items, baseline_rows, plan = context
+        baseline_auditor.verify_complete_private(
+            private_dir,
+            public,
+            plan,
+            runner.interpret,
+            lambda rows: summarize(items, baseline_rows, rows),
+        )
     return {
         "protocol_sha256": context[0],
         "public_result_sha256": runner.base.sha(raw),
