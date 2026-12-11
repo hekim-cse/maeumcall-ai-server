@@ -1,4 +1,4 @@
-"""Offline bulk model result verification using synthetic response evidence only."""
+"""Offline public-record regression and synthetic private response verification."""
 
 import json
 import sys
@@ -319,3 +319,52 @@ def test_post_hoc_presence_separates_rejected_valid_ids_and_unknown(tmp_path):
         rejected["no_reference_raw_presence_unknown_responses"] == 1
         and rejected["id_valid_list_responses"] == 0
     )
+
+
+def test_checked_in_public_records_reproduce_frozen_scores_without_private_evidence(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("public replay must not touch private evidence or invoke a model")
+
+    monkeypatch.setattr(runner, "replay", forbidden)
+    monkeypatch.setattr(runner, "post_json_completion", forbidden)
+    result_dir = runner.BASE / "results"
+    expected_hashes = {
+        "kanana": "bce44e4804bdde91bb7cfe324c8e11e9f89448e4d106be42ced6e6b45d718edc",
+        "qwen": "c84e0651feeaa0ad074bed585aa0ad1e78aaef5306a84741b1b707b3df54a1e9",
+    }
+    paths = [
+        result_dir / f"as-safety-bulk-lattice-pair-{model}-development.v1.json"
+        for model in expected_hashes
+    ]
+    for path, digest in zip(paths, expected_hashes.values(), strict=True):
+        assert runner.sha(path.read_bytes()) == digest
+
+    frozen_path = result_dir / "as-safety-bulk-lattice-pair-audit-development.v1.json"
+    frozen_raw = frozen_path.read_bytes()
+    assert (
+        runner.sha(frozen_raw) == "46650d1ef8ead10436afd44263aeb786547a060818cf498c8c4d976b152f692b"
+    )
+    frozen = json.loads(frozen_raw)
+    replay = audit.build(paths)
+    assert replay["protocol_sha256"] == frozen["protocol_sha256"]
+    assert replay["planned_calls_per_model"] == frozen["planned_calls_per_model"] == 72
+    assert replay["case_count"] == frozen["case_count"] == 36
+    assert replay["public_only_check_does_not_authenticate_raw_model_output"]
+    assert set(replay["models"]) == set(frozen["models"]) == set(expected_hashes)
+    for model, value in replay["models"].items():
+        original = frozen["models"][model]
+        assert (
+            value["public_result_sha256"]
+            == original["public_result_sha256"]
+            == expected_hashes[model]
+        )
+        assert json.loads(runner.bytes_json(value["scores"])) == original["scores"]
+        assert value["scores"]["actual_attempt_count"] == 72
+        assert value["scores"]["paired_case_count"] == 36
+        assert value["public_protocol_contract_verified"]
+        assert (
+            original["private_raw_replay_verified"]
+            and original["private_raw_geometry_diagnostic"] is not None
+        )
+        assert not value["private_raw_replay_verified"]
+        assert value["private_raw_geometry_diagnostic"] is None
