@@ -436,3 +436,141 @@ def test_live_anchor_run_respects_transport_policy_no_retry(
         auditor._verify_public(result)
     else:
         assert result["summary"] is None
+
+
+def test_immutable_actual_anchor_ablation_result_and_development_metrics():
+    """Public real-model result is mandatory and independently replayable offline."""
+    expected = {
+        runner.PROTOCOL: "bf4277d39c041730ba1cf370e03215cc14639fb5044f88fb7e24c87bb37bee1f",
+        oracle.FIXTURE: "e3a629d79d3fc5e596cf45e86eead2d2f6996e819bb5c12c75c991a371912692",
+        oracle.PROTOCOL: "1192fc37108f2bf4a5f7141bf1b1f526d5072453d68bd643aabb6f158f8ae197",
+        oracle.RESULT: "f04b7df9a048f71ded58e7f4e18263e795de1b1ae6ceaf21378779f77c1f93da",
+        runner.RESULT: "3909e80d4efe6917f8ac584143ec4c1ab35eb26a67ebf66cfa1a2d0e59322a46",
+    }
+    for path, digest in expected.items():
+        assert not path.is_symlink()
+        assert runner.base.sha(path.read_bytes()) == digest
+    report = auditor.audit(runner.RESULT)
+    assert report["protocol_sha256"] == expected[runner.PROTOCOL]
+    assert report["oracle_fixture_sha256"] == expected[oracle.FIXTURE]
+    assert report["oracle_result_sha256"] == expected[oracle.RESULT]
+    assert report["public_result_sha256"] == expected[runner.RESULT]
+    assert (
+        report["summary_sha256"]
+        == "388edd2347b56fd51a02e64ce748bcd736714a7c68121eb5641b395efd60b5b8"
+    )
+    assert report["actual_attempted_calls"] == 44
+    assert report["status_counts"] == {f"{arm}:ok": 22 for arm in runner.ARMS}
+    result = json.loads(runner.RESULT.read_text())
+    assert result["complete"] is result["runtime_final_attested"] is True
+    assert result["planned_calls"] == result["attested_calls"] == result["attempted_calls"] == 44
+    assert result["unattested_attempt"] is None
+    assert all(
+        row["finish_reason"] == "stop" and row["transport_error"] is None for row in result["rows"]
+    )
+    summary = result["summary"]
+    assert summary["cohort"] == {
+        "event_count": 22,
+        "source_count": 18,
+        "contrast_pair_count": 9,
+        "candidate_count": 43,
+        "positive_candidate_count": 20,
+        "negative_candidate_count": 23,
+        "attempted_model_calls": 44,
+    }
+    references = {"negation": 14, "hypothetical": 3, "uncertainty": 2, "resolved": 1}
+    for arm, counts, relation, kinds, events in (
+        ("anchor_present", (7, 9, 13, 14), (7, 0), (3, 2, 2, 0), (8, 6, 2)),
+        ("anchor_absent", (11, 10, 9, 13), (8, 3), (7, 2, 1, 1), (9, 6, 1)),
+    ):
+        tp, fp, fn, tn = counts
+        metrics = summary["arms"][arm]
+        assert metrics["counts"] == {
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+            "tn": tn,
+            "invalid_positive": 0,
+            "invalid_negative": 0,
+        }
+        presence = metrics["presence"]
+        assert presence["accuracy"]["ratio"] == (tp + tn) / 43
+        cue = presence["per_label"]["cue"]
+        assert cue["precision"]["ratio"] == tp / (tp + fp)
+        assert cue["recall"]["ratio"] == tp / 20
+        assert cue["f1"]["ratio"] == 2 * tp / (2 * tp + fp + fn)
+        for key, detected, support in zip(
+            ("applies_to_event", "other_event"), relation, (14, 6), strict=True
+        ):
+            metric = metrics[key]
+            assert metric["detected_count"] == detected and metric["reference"] == support
+            assert metric["miss_rate"]["ratio"] == (support - detected) / support
+        for kind, detected in zip(references, kinds, strict=True):
+            metric = metrics["by_kind"][kind]
+            assert metric["reference"] == references[kind]
+            assert metric["detected_count"] == detected
+        assert metrics["negative_false_approval_rate"]["ratio"] == fp / 23
+        assert metrics["negative_incorrect_rate"]["ratio"] == fp / 23
+        for key, count, support in zip(
+            ("event_exact", "source_exact", "contrast_pair_exact"), events, (22, 18, 9), strict=True
+        ):
+            assert metrics["all_correct"][key]["numerator"] == count
+            assert metrics["all_correct"][key]["denominator"] == support
+        assert metrics["ng14"]["false_approval_candidates"] == [["NG14-E1", "O001"]]
+        assert metrics["ng14"]["negative_false_approval_rate"]["ratio"] == 1 / 2
+    present, absent = (summary["arms"][a] for a in runner.ARMS)
+    assert present["no_cue_controls"]["exact_event_ids"] == ["NG06-E1", "NG10-E1"]
+    assert absent["no_cue_controls"]["exact_event_ids"] == []
+    assert absent["no_cue_controls"]["false_cue_event_ids"] == [
+        "NG06-E1",
+        "NG10-E1",
+        "NG12-E1",
+        "NG14-E1",
+    ]
+    assert absent["other_event"]["detected_candidates"] == [
+        ["NG01-E2", "O002"],
+        ["NG02-E1", "O001"],
+        ["NG16-E1", "O002"],
+    ]
+    for group, counts in (
+        ("all_candidates", (43, 14, 7, 10, 12)),
+        ("positive_candidates", (20, 5, 2, 6, 7)),
+        ("negative_candidates", (23, 9, 5, 4, 5)),
+        ("applies_to_event", (14, 5, 2, 3, 4)),
+        ("other_event", (6, 0, 0, 3, 3)),
+        ("exact_events", (22, 4, 4, 5, 9)),
+    ):
+        paired = summary["paired"][group]
+        assert (
+            tuple(
+                paired[k]
+                for k in (
+                    "denominator",
+                    "both_correct",
+                    "anchor_present_only",
+                    "anchor_absent_only",
+                    "both_incorrect",
+                )
+            )
+            == counts
+        )
+        assert paired["net_correct_change"] == counts[3] - counts[2]
+    old = json.loads(oracle.RESULT.read_text())
+    assert {r["item_id"]: r["labels"] for r in result["rows"] if r["arm"] == "anchor_present"} == {
+        r["item_id"]: r["labels"] for r in old["rows"] if r["arm"] == "presence"
+    }
+    timing = summary["latency"]
+    for arm, p50, p95, tokens in (
+        ("anchor_present", 7.1080905, 7.75243805, (430, 485)),
+        ("anchor_absent", 5.655245, 6.26924075, (362, 404)),
+    ):
+        assert timing[arm]["attempted"] == timing[arm]["all_attempts"]["count"] == 22
+        assert timing[arm]["all_attempts"]["p50_seconds"] == pytest.approx(p50)
+        assert timing[arm]["all_attempts"]["p95_seconds"] == pytest.approx(p95)
+        measured_tokens = [r["input_tokens"] for r in result["rows"] if r["arm"] == arm]
+        assert (min(measured_tokens), max(measured_tokens)) == tokens
+    delta = timing["paired_delta_seconds"]
+    assert delta["all_items"]["count"] == delta["both_valid_items"]["count"] == 22
+    assert delta["all_items"]["p50_seconds"] == pytest.approx(-1.5445165)
+    assert delta["all_items"]["p95_seconds"] == pytest.approx(-0.6989494)
+    assert all(v < 0 for v in delta["per_item"].values())
