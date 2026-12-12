@@ -108,3 +108,12 @@ scripts/run_as_safety_negation_scope_ids.py text eol=lf
 docs/portfolio/nlu_safety_negation_scope_ids_method.md text eol=lf
 evals/structured_nlu/results/as-safety-negation-scope-candidate-coverage-development.v1.json text eol=lf
 evals/structured_nlu/results/as-safety-negation-scope-ids-development.v1.json text eol=lf
+
+# Byte-pinned compact negation scope and group selection comparison.
+scripts/as_safety_fixed_evidence_session.py text eol=lf
+scripts/run_as_safety_negation_scope_pruning.py text eol=lf
+scripts/audit_as_safety_negation_scope_ids.py text eol=lf
+scripts/audit_as_safety_negation_scope.py text eol=lf
+docs/portfolio/nlu_safety_negation_scope_pruning_method.md text eol=lf
+evals/structured_nlu/results/as-safety-negation-scope-pruning-coverage-development.v1.json text eol=lf
+evals/structured_nlu/results/as-safety-negation-scope-pruning-development.v1.json text eol=lf
