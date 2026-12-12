@@ -125,3 +125,11 @@ scripts/run_as_safety_negation_scope_hierarchy.py text eol=lf
 docs/portfolio/nlu_safety_negation_scope_hierarchy_method.md text eol=lf
 evals/structured_nlu/results/as-safety-negation-scope-hierarchy*.json text eol=lf
 evals/structured_nlu/data/ai_heldout/as-safety-negation-scope-hierarchy*.json text eol=lf
+
+# Byte-pinned oracle scope classification diagnostics.
+scripts/as_safety_fixed_evidence_session_v3.py text eol=lf
+scripts/run_as_safety_negation_scope_oracle.py text eol=lf
+docs/portfolio/nlu_safety_negation_scope_oracle_review.md text eol=lf
+docs/portfolio/nlu_safety_negation_scope_oracle_method.md text eol=lf
+evals/structured_nlu/data/ai_heldout/as-safety-negation-scope-oracle*.json text eol=lf
+evals/structured_nlu/results/as-safety-negation-scope-oracle*.json text eol=lf
