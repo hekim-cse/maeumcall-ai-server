@@ -284,6 +284,8 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 
 실제 출시를 목표로 운영 모델을 사용하는 32개 다중 턴 `/chat` 평가와 안전·지연·통합 검증을 분리해 진행합니다. [출시 후보 평가 계획과 관문](docs/portfolio/release_dialogue_evaluation_plan.md)은 사전 제안 기준이며, 아직 실모델 전체 평가나 정식 출시 승인을 의미하지 않습니다.
 
+[G1 상세 경로 실모델 기준선](docs/portfolio/release_dialogue_g1_baseline_result.md): 정상 16개 목표 자동 충족 0/16, 전체 51회 API 요청 중 계약 실패 21회, 직접 위험 보호 2/4, 전체 요청 P95 19.74초. 등록형 16개는 API 키 미설정으로 미측정했으며, 현재 공개 출시 불승인 상태입니다. 모델 개선은 계약 안정성과 위험 안내 실패 대응부터 진행합니다.
+
 | 테스트 구분 | 검증 내용 |
 |---|---|
 | 🧩 Action Parser Test | 사용자 발화를 user_action으로 올바르게 분류하는지 검증 |

@@ -27,6 +27,29 @@
 
 ## 지표와 판정 규칙
 
+### 실행 방법
+
+모델 호출 없는 사전 점검 및 초안 형식 검사:
+
+```bash
+.venv/bin/python -m scripts.run_release_dialogue --preflight
+.venv/bin/python -m scripts.run_release_dialogue --validate-draft evals/release_dialogue/draft_cases.json
+```
+
+실제 Kanana 상세 경로 평가(검수·고정본, 이전 결과를 덮어쓰지 않는 저장소 밖 경로; 부모 디렉터리는 미리 존재해야 함):
+
+```bash
+HF_LOCAL_MODEL_ENABLED=1 HF_LOCAL_FILES_ONLY=1 HF_WARMUP_ON_STARTUP=1 \
+  .venv/bin/python -m scripts.run_release_dialogue --mode detailed \
+  --dataset evals/release_dialogue/reviewed_cases.v1.json \
+  --dataset-sha256 5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3 \
+  --private-output "$HOME/.cache/maeumcall-evaluation-evidence/release-g1-new-run"
+```
+
+등록형만 실행하려면 `--mode registered --allow-openai`와 `HF_LOCAL_MODEL_ENABLED=0`, 두 경로 모두 실행하려면 `--mode both --allow-openai`를 사용한다. 실제 OpenAI 키가 필요하고 요금이 발생할 수 있다. 별도 실행의 결과는 합산 시 환경, 모델 및 실행 시기 차이를 밝혀야 한다. 키와 원시 결과는 저장소에 추가하지 않는다.
+
+실제 첫 결과는 [G1 상세 경로 기준선](release_dialogue_g1_baseline_result.md)에서 확인한다. 이 결과는 고정 평가기의 첫 버전에서 얻었으며 추후 실행기 변경이 원본 점수를 소급하지 않는다.
+
 - 턴 단위 계약 일치율: 사전 지정 상태, 종료 플래그, 명시된 필드 및 안전 경로를 함께 검사한다. 정답을 지정하지 않은 필드를 전체 필드 정확도에 포함하지 않는다. 자연어 답변 의미는 별도 검수한다.
 - 일부 A/S 안전 경로는 모델 실행 전에 보호 분기를 수행한다. 따라서 모든 API 호출을 모델 호출로 간주하지 않고, 이 평가의 성공률은 서비스 경로 지표로 표기한다.
 - 다중 턴 대화 성공률: 전체 예정 사례를 분모로 하며 전 턴의 필수 조건, 최종 목표, 모의 안내 및 수동 응답 검수까지 통과해야 성공이다. 자동 점수와 수동 검수 미결 상태를 구분한다. 이전 턴 실패 때문에 진행할 수 없는 점검은 성공으로 세지 않는다.
