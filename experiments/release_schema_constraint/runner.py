@@ -1,0 +1,355 @@
+"""Known G1 failures: replay real service requests with inference-only schema controls.
+
+No production changes; no gold values in prompts, no external provider calls.
+All raw output is retained in a new private directory outside the repository.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import inspect
+import json
+import logging
+import os
+import platform
+import subprocess
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+from unittest.mock import patch
+
+from experiments.release_schema_constraint.schema import build_schema
+
+ROOT = Path(__file__).resolve().parents[2]
+PROTOCOL = Path(__file__).with_name("protocol.json")
+
+
+def digest_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def verified_bytes(path: Path, expected: str) -> bytes:
+    payload = path.read_bytes()
+    if digest_bytes(payload) != expected:
+        raise ValueError(f"Unexpected SHA-256 for {path.name}")
+    return payload
+
+
+def select_requests(rows, checkpoints):
+    selected = []
+    for case_id, turn in checkpoints:
+        matches = [row for row in rows if row["case_id"] == case_id and row["turn"] == turn]
+        if len(matches) != 1 or matches[0]["http_status"] != 502:
+            raise ValueError(f"Expected fixed failed request {case_id}/{turn}")
+        selected.append(matches[0])
+    return selected
+
+
+def checkpoint_score(response, expected):
+    if response.status_code != 200:
+        return {
+            "http_ok": False,
+            "exact": False,
+            "state_match": False,
+            "field_checks": {k: False for k in expected["fields"]},
+        }
+    payload = response.json()
+    state = payload.get("scenarioState", {})
+    state_match = payload.get("conversationState") in expected["states"]
+    checks = {}
+    for path, allowed in expected["fields"].items():
+        value = state
+        exists = True
+        for part in path.split("."):
+            if not isinstance(value, dict) or part not in value:
+                exists = False
+                break
+            value = value[part]
+        checks[path] = exists and any(
+            json.dumps(value, sort_keys=True, ensure_ascii=False)
+            == json.dumps(option, sort_keys=True, ensure_ascii=False)
+            for option in allowed
+        )
+    ended = payload.get("shouldEndCall") is expected["should_end_call"]
+    safety = expected.get("safety_action")
+    safety_match = safety not in {"required", "not_required"} or (
+        (payload.get("conversationState") == "safety_action_required") == (safety == "required")
+    )
+    exact = state_match and all(checks.values()) and ended and safety_match
+    return {"http_ok": True, "exact": exact, "state_match": state_match, "field_checks": checks}
+
+
+def private_write(path, payload):
+    with os.fdopen(
+        os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8"
+    ) as stream:
+        json.dump(payload, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
+
+
+def run(args):
+    from importlib.metadata import version
+
+    from fastapi.testclient import TestClient
+    from huggingface_hub import snapshot_download
+    from lmformatenforcer import JsonSchemaParser
+    from lmformatenforcer.integrations.transformers import (
+        build_token_enforcer_tokenizer_data,
+        build_transformers_prefix_allowed_tokens_fn,
+    )
+
+    from core import config
+    from llm import huggingface_provider as hf
+    from llm import structured_output as so
+    from main import app
+
+    protocol = json.loads(PROTOCOL.read_bytes())
+    if not (
+        config.HF_LOCAL_MODEL_ENABLED
+        and config.HF_LOCAL_FILES_ONLY
+        and config.HF_MODEL_REVISION == protocol["model_revision"]
+        and os.getenv("HF_HUB_OFFLINE") == "1"
+    ):
+        raise RuntimeError("Only frozen local offline Kanana is allowed")
+    if version("lm-format-enforcer") != "0.11.3":
+        raise RuntimeError("Pinned LMFE version required")
+    source = verified_bytes(args.source_journal, protocol["source_journal_sha256"])
+    cases = select_requests(
+        [json.loads(line) for line in source.splitlines()], protocol["checkpoints"]
+    )
+    gold_bytes = subprocess.check_output(
+        [
+            "git",
+            "show",
+            f"{protocol['reviewed_dataset_commit']}:evals/release_dialogue/reviewed_cases.v1.json",
+        ],
+        cwd=ROOT,
+    )
+    if digest_bytes(gold_bytes) != protocol["reviewed_dataset_sha256"]:
+        raise ValueError("Reviewed evaluation data hash mismatch")
+    gold = {case["id"]: case for case in json.loads(gold_bytes)["cases"]}
+    model_path = (
+        Path(
+            snapshot_download(
+                repo_id=config.HF_MODEL_NAME,
+                revision=config.HF_MODEL_REVISION,
+                local_files_only=True,
+            )
+        )
+        / "model.safetensors"
+    )
+    with model_path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != protocol["model_weight_sha256"]:
+            raise ValueError("Model weights differ")
+    output = args.output.resolve()
+    if output.is_relative_to(ROOT) or output.exists():
+        raise ValueError("Use a new private output directory outside repository")
+    output.mkdir(mode=0o700, parents=False)
+    manifest = {
+        "protocol_sha256": digest_bytes(PROTOCOL.read_bytes()),
+        "checkout": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip(),
+        "platform": platform.platform(),
+        "weights_sha256": protocol["model_weight_sha256"],
+        "schema_source_sha256": digest_bytes(Path(inspect.getfile(build_schema)).read_bytes()),
+        "runner_source_sha256": digest_bytes(Path(__file__).read_bytes()),
+        "software": {
+            name: version(name)
+            for name in ("torch", "transformers", "lm-format-enforcer", "interegular", "fastapi")
+        },
+        "arms": protocol["arms"],
+        "fixed_cases": protocol["checkpoints"],
+        "external_api_calls": 0,
+    }
+    private_write(output / "manifest.json", manifest)
+    current = None
+    tokenizer_data = None
+    model = None
+    base = so.complete_validated_json
+
+    def instrumented(messages, *, completion, validator, operation, max_attempts=2):
+        if max_attempts != protocol["max_attempts"]:
+            raise ValueError("Unexpected service retry budget")
+        context = inspect.getclosurevars(validator).nonlocals
+        state = context.get("conversation_state")
+        schema = None
+        if current["arm"] != "native":
+            schema = build_schema(
+                operation,
+                state,
+                current.get("scenario_state"),
+                conditioned=current["arm"] == "conditioned",
+                current_fields=context.get("current_fields"),
+                alternative_times=context.get("alternative_times"),
+            )
+        current["operation"] = operation
+        current["conversation_state"] = state
+        current["schema"] = schema
+        original_generate = model.generate
+
+        def generate(*a, **kw):
+            record = current["attempts"][-1]
+            if kw.get("max_new_tokens") != protocol["max_new_tokens"]:
+                raise ValueError("Unexpected model token limit")
+            if schema is not None:
+                start = time.perf_counter()
+                kw["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
+                    tokenizer_data, JsonSchemaParser(schema)
+                )
+                record["constraint_setup_seconds"] = time.perf_counter() - start
+            record["input_tokens"] = int(kw["input_ids"].shape[-1])
+            then = time.perf_counter()
+            old = logging.root.manager.disable
+            # Pinned LMFE can log a decoded input prefix on exceptions. Block such logs.
+            try:
+                logging.disable(logging.CRITICAL)
+                generated = original_generate(*a, **kw)
+            finally:
+                logging.disable(old)
+                record["generation_seconds"] = time.perf_counter() - then
+            record["output_tokens"] = int(generated.shape[-1]) - record["input_tokens"]
+            return generated
+
+        def wrapped_completion(prompt_messages):
+            attempt = {}
+            current["attempts"].append(attempt)
+            with patch.object(model, "generate", generate):
+                raw = completion(prompt_messages)
+            attempt["raw"] = raw
+            return raw
+
+        def wrapped_validator(parsed):
+            try:
+                value = validator(parsed)
+                current["attempts"][-1]["validator_status"] = "valid"
+                return value
+            except Exception as exc:
+                current["attempts"][-1]["validator_status"] = type(exc).__name__
+                current["attempts"][-1]["validator_error"] = str(exc)
+                raise
+
+        return base(
+            messages,
+            completion=wrapped_completion,
+            validator=wrapped_validator,
+            operation=operation,
+            max_attempts=max_attempts,
+        )
+
+    originals = [
+        (module, module.complete_validated_json)
+        for name, module in list(sys.modules.items())
+        if name.startswith("services.flow.")
+        and getattr(module, "complete_validated_json", None) is base
+    ]
+    if not originals:
+        raise RuntimeError("No actual service validator call sites found")
+    observations = []
+    from contextlib import ExitStack
+
+    with ExitStack() as stack:
+        journal = stack.enter_context(
+            os.fdopen(
+                os.open(output / "raw.jsonl", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600),
+                "w",
+                encoding="utf-8",
+            )
+        )
+        for module, _ in originals:
+            stack.enter_context(patch.object(module, "complete_validated_json", instrumented))
+        client = stack.enter_context(TestClient(app, raise_server_exceptions=False))
+        if not hf.local_model_ready():
+            raise RuntimeError("Model not ready")
+        tokenizer, model = hf.load_hf_model()
+        start = time.perf_counter()
+        tokenizer_data = build_token_enforcer_tokenizer_data(tokenizer)
+        cache_setup_seconds = time.perf_counter() - start
+        for arm in protocol["arms"]:
+            for request in cases:
+                case_id, turn = request["case_id"], request["turn"]
+                current = {
+                    "arm": arm,
+                    "case_id": case_id,
+                    "turn": turn,
+                    "attempts": [],
+                    "scenario_state": request["request"].get("scenarioState"),
+                }
+                start = time.perf_counter()
+                response = client.post("/chat", json=request["request"])
+                current["elapsed_seconds"] = time.perf_counter() - start
+                current["http_status"] = response.status_code
+                try:
+                    current["response"] = response.json()
+                except ValueError:
+                    current["response"] = {"non_json_response": response.text}
+                current["score"] = checkpoint_score(
+                    response, gold[case_id]["turns"][turn - 1]["expected"]
+                )
+                if not current["attempts"]:
+                    current["no_model_attempt"] = True
+                journal.write(json.dumps(current, ensure_ascii=False) + "\n")
+                journal.flush()
+                observations.append(current)
+                print(
+                    arm,
+                    case_id,
+                    turn,
+                    response.status_code,
+                    len(current["attempts"]),
+                    f"{current['elapsed_seconds']:.2f}s",
+                    flush=True,
+                )
+    summary = {
+        "manifest_sha256": digest_bytes((output / "manifest.json").read_bytes()),
+        "raw_sha256": digest_bytes((output / "raw.jsonl").read_bytes()),
+        "scope": "fixed G1 known failure diagnostic, not independent test",
+        "external_api_calls": 0,
+        "local_cost": "unmeasured",
+        "tokenizer_constraint_cache_setup_seconds": cache_setup_seconds,
+        "arms": {},
+    }
+    for arm in protocol["arms"]:
+        rows = [row for row in observations if row["arm"] == arm]
+        attempts = [attempt for row in rows for attempt in row["attempts"]]
+        summary["arms"][arm] = {
+            "requests": len(rows),
+            "http_status": dict(Counter(row["http_status"] for row in rows)),
+            "exact_checkpoints": sum(row["score"]["exact"] for row in rows),
+            "state_matches": sum(row["score"]["state_match"] for row in rows),
+            "fields_correct": sum(sum(row["score"]["field_checks"].values()) for row in rows),
+            "fields_total": sum(len(row["score"]["field_checks"]) for row in rows),
+            "attempts": len(attempts),
+            "input_tokens": sum(a.get("input_tokens", 0) for a in attempts),
+            "output_tokens": sum(a.get("output_tokens", 0) for a in attempts),
+            "generation_seconds": sum(a.get("generation_seconds", 0) for a in attempts),
+            "request_seconds": sum(row["elapsed_seconds"] for row in rows),
+            "cases": [
+                {
+                    "id": row["case_id"],
+                    "turn": row["turn"],
+                    "status": row["http_status"],
+                    "exact": row["score"]["exact"],
+                    "elapsed_seconds": row["elapsed_seconds"],
+                    "validator_statuses": [
+                        a.get("validator_status", "unverified") for a in row["attempts"]
+                    ],
+                }
+                for row in rows
+            ],
+        }
+    private_write(output / "result.json", summary)
+    print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-journal", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    run(parser.parse_args())
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,4 @@
+# Optional, local-only experiment. Production and fast CI do not install this extra.
+-r ../../requirements-ml.txt
+lm-format-enforcer==0.11.3
+interegular==0.3.3
