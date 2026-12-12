@@ -1,0 +1,409 @@
+{
+  "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+  "image_digest": "sha256:17155a3ce4cc906728ec99a2814bf0b4eaffaf3b4872bad8c3affed310cdbc35",
+  "server_args": [
+    "--model",
+    "/models/kanana.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "4096",
+    "--threads",
+    "2",
+    "--parallel",
+    "1",
+    "--n-gpu-layers",
+    "0"
+  ],
+  "runtime": {
+    "memory_bytes": 10737418240,
+    "cpu": 2,
+    "context": 4096,
+    "threads": 2,
+    "parallel": 1
+  },
+  "request_policy": {
+    "max_tokens": 320,
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "stop": [
+      "<|eot_id|>"
+    ],
+    "timeout_seconds": 180,
+    "seed": 0
+  },
+  "endpoint": "http://127.0.0.1:18081/v1/chat/completions",
+  "model_alias": "/models/kanana.gguf",
+  "warmup_sha256": "6453fa3cc36b7e92e6caace3514299ff1227ca65e23614215156c3438e7c7af1",
+  "source_pins": {
+    "source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+    "coordinates": "b6c811d657d5b4476a277852aebc1f86b113b3922dddd9ec6f3e64c7c2384929",
+    "semantic": "31b5e9a945b9fa67fc7f4adfa1bfe9fde29592162cd0640bfc3fc70870abbd46",
+    "split": "5b269a2e2d1ec9aa39b341341881ecb6327ceba478606f1793853e6f8b460997",
+    "prior_sparse_result": "f4336cccb5d8d3a48b5d5321b42d48bf8e17772769d6c8e3480450f36b8fb287",
+    "hypothetical_stress_source": "13a2b50cb2492fba5ddec9ac5e795c6f10b2bf0d4811c36471020ba4e1193dd6",
+    "previous_diagnostic_result": "34869ed78a3e6eabd613faa92a2f3edceac6818156577cbc27d23e13ad92b46a",
+    "negation_scope_review": "02f2c14f91ccf81245bc98486d63af64fda76e27d38f8aa01d49ef9cc0b42d73",
+    "negation_scope_dataset": "5801038d4b0c01b5238b37ede667cc2c231ecf33a13edbc6cfaaa596bfb2dd74"
+  },
+  "scope": "exposed_development_oracle_anchor_ablation_only",
+  "oracle_fixture_sha256": "e3a629d79d3fc5e596cf45e86eead2d2f6996e819bb5c12c75c991a371912692",
+  "oracle_result_sha256": "f04b7df9a048f71ded58e7f4e18263e795de1b1ae6ceaf21378779f77c1f93da",
+  "oracle_protocol_sha256": "1192fc37108f2bf4a5f7141bf1b1f526d5072453d68bd643aabb6f158f8ae197",
+  "implementation_pins": {
+    "scripts/run_as_safety_bulk_lattice_pair.py": "9b117be69f51b01323c68e51900dd128a56953d3e1541ef7fbcde1d267c6e8ef",
+    "scripts/run_as_safety_inventory_selection.py": "719a75b911727d930167cf3364a3dc0ca19df8230cac982a4a43ad9b43fdce5c",
+    "scripts/run_as_safety_filtered_event_pair_v2.py": "f2590ca091cc9c2c8a1610a9a0809a88c703021f79c0823ee4f19f50f2d105a8",
+    "scripts/as_safety_local_docker.py": "ab6e96fe132bd330e6bfa058b6d79702fc7bd3f960de38a68698e3ae4db72171",
+    "scripts/as_safety_training_artifact_io.py": "48e7c7f2474f266d38c9c91a028e2de1f948e19383c7d5d92b9cd7268b4e3e25",
+    "experiments/as_safety_inventory_selection.py": "06195c7fd9ad317d4795f0bfc0845f53bebfb6888b5e8d5ea3dbe29cd99ff7de",
+    "experiments/as_safety_v2/source_lattice.py": "206a7984a921e05e18274bc6468b2e231f9c86c0aa0d923f2dec0875f9e53262",
+    "experiments/as_safety_v2/quotes.py": "580d7816523c40cdda89850afde042bf5f29a28805e984a1cac643ed0a2a2f88",
+    "experiments/as_safety_v2/json_contract.py": "e2bff0454084f28390a383179fefb0812077610fbeabd067d1343fbb687f2012",
+    "experiments/as_safety_v2/transport.py": "ccbaab8dae80b78275c6b1af29ce16c5dd3d88933a3db41c6f3b99717d1c8384",
+    "experiments/as_safety_v4/contract.py": "b7039e6a0562ddb808acf596ab575fc617feb3a8f467dd53e0cd5e44db153613",
+    "scripts/run_as_safety_staged_ablation.py": "3e1e681c22c0e25a5e49567f78c36f95d096c8a7827ea007b9a417373037312d",
+    "experiments/as_safety_v2/staged_event_ablation.py": "0256fa3ce53cf9ed803b82b58d00454c12727bacbd4ffee842698b3cf7ca3204",
+    "experiments/as_safety_v2/staged_grouping.py": "d5a5072c9560753530460b759b129890b55f6512475deef4b6fb0cdcf54a87f7",
+    "experiments/as_safety_v2/staged_scoring.py": "fad82c37f78e2a875765dff728da5ceb2c55d0152c6d04ae78dbbdb550db5839",
+    "experiments/as_safety_v2/semantic_span_scoring.py": "7d0d81c51d1a098d366a67b83f38ce979233e2cea1ad207ded1c388e387205a6",
+    "experiments/as_safety_v2/transport_v2.py": "b9f48d709565875391fefe99a2d3f3992f180ceaf2a1ef4afebba30e2e16dcd7",
+    "scripts/run_as_safety_sparse_ablation.py": "94c9abf78b76977fc314411269e0e8aa6dfaa1f5236e76a8cf316555d7b35655",
+    "experiments/as_safety_v2/staged_evidence_v2.py": "ecc5d4bf1f4e202b236acf0685097d784268515fc42c79efd7ef8c0701eb16c9",
+    "experiments/as_safety_v2/staged_event_ablation_v2.py": "c634df331905932d478abfd5cee2eafbbee67253a74c6fd0529075ed0588e3e7",
+    "experiments/as_safety_v2/sparse_event_selection.py": "b8f381636e9b91d2d03a5356ef014600ccc3a2271b426491975bed6757b92b4c",
+    "experiments/as_safety_v2/sparse_event_scoring.py": "4b402c881544f7447e1c46e4a3b83ca799c3e5a7d08c8e7c16e9507ec4b9bacd",
+    "scripts/as_safety_sparse_replay_v2.py": "d49e9ce6264c287a389892793340630f103f887d039cdc4cf54b957ba6d195d5",
+    "scripts/run_as_safety_semantic_occurrence_diagnostic.py": "b97dc23780b39357ab1b6cd3a4c5488784fcb39a64a2961e2c9dc6c85829526a",
+    "experiments/as_safety_v2/semantic_occurrence_cohort.py": "17c76ef4fa8fe3995c184463c5bd48a25538b6216ecfd1b34191f23c31c968d5",
+    "experiments/as_safety_v2/semantic_occurrence_diagnostic.py": "3842695608d29bae6f30a9d947bcfe998303fceae2a155ef5661a749d66933b1",
+    "experiments/as_safety_v2/semantic_occurrence_diagnostic_scoring.py": "0fd780f43de8ce0a480e2681d003b5ccee45d1b20f567668634cd7835d9cf703",
+    "scripts/run_as_safety_semantic_occurrence_ablation.py": "3842b8d6924b7127fa595f405f41ab56f48b4e6cb4ff8c7c5f1947e5b4e3c2b5",
+    "experiments/as_safety_v2/semantic_occurrence_ablation.py": "777fcec430a49dfbf740f8f527e0d645008456dd4c166eb6a6dddbf9abb653d2",
+    "experiments/as_safety_v2/semantic_occurrence_ablation_scoring.py": "ce26e1dd3c87a61308c597d00c7ef68a2b6932de189de5aaed8122a373b902a2",
+    "experiments/as_safety_v2/semantic_occurrence_stress_cohort.py": "654e99f14900010403bf340c77976d0e391b60e6e3505b3b1c98e94e47a921bc",
+    "experiments/as_safety_v2/transport_format.py": "bd80ec6db0678cb593cd70e45bdf2a828b65053d2ad8b048e01df37bf72685ef",
+    "scripts/run_as_safety_nonoccurrence_gate.py": "609c11ed928fb9f86b7c32be4af3cd207dc890177f2e9d7834c85dff6f0f563c",
+    "experiments/as_safety_v2/nonoccurrence_gate.py": "f5739253d17a9d6441a2d6ccc0ac256759df1f38ca924eba1b5a8e1a3427c3a5",
+    "experiments/as_safety_v2/nonoccurrence_gate_scoring.py": "38d2e76f76008e37af14f8e6bf94b05b6a283440d35706f10e809a4968d1d071",
+    "experiments/as_safety_v2/negation_scope.py": "7a7f6c6dfa494abd4678c5291c39d145c4ecf4c6e4b923d5b060fac172651f59",
+    "experiments/as_safety_v2/negation_scope_cohort.py": "4905e622704e71886d179adc3dd3062d52182190e20dfe8a04bde7fdd4340679",
+    "experiments/as_safety_v2/negation_scope_scoring.py": "c76e2838d05916fd7e13cc7f62dcecc0f1fb4bfd1721b69520fadfd6dbbd39ac",
+    "scripts/run_as_safety_negation_scope.py": "a44ca5e34f3cb91e2298b9b380631b69119d69228a320afe2d04fc8a853e49e6",
+    "scripts/audit_as_safety_semantic_occurrence_ablation.py": "d83b48e71d09557e3db54263cc3449bed82dd84e5c9b17ed616d15f3890baeb4",
+    "docs/portfolio/nlu_safety_negation_scope_method.md": "f9c5e5e415a31f34019de55843de2b37646c3084f73bfa365024009f52d1e7d0",
+    "experiments/as_safety_v2/negation_scope_candidates.py": "c72ca044e5f745af0afae0813fe50be869d61f6023f631c9fbe4cba511ee693c",
+    "experiments/as_safety_v2/negation_scope_ids.py": "f5f700e4011ebfa8f47cf72de3e315ddd9cf72adf50a0ce4f8e9989695bfdb26",
+    "experiments/as_safety_v2/negation_scope_candidate_scoring.py": "92a7803916636bca5306504f5e88beda42c410c9a42bb1db0961a56e27d3337f",
+    "scripts/as_safety_negation_scope_runtime_v2.py": "e00b0f7d96d16462c405d81cbb12bb5cd3d4f80c5560a0b2db11e8219a57ea2a",
+    "scripts/run_as_safety_negation_scope_ids.py": "73d11ee9f2fbfb1ecf9536ddf8f69445dda172e904de66cff72501c01e41b110",
+    "docs/portfolio/nlu_safety_negation_scope_ids_method.md": "a14dbae90ba8cdbe7d834827386d11e9e4aa377d79670d11f3dbcae3a7c0d0c8",
+    "experiments/as_safety_v2/negation_scope_scoring_v2.py": "7e8586a5e80c1c7b2a141c22ef9787628e5dbe6aae1aed5a77ddadd01ba7fd5c",
+    "experiments/as_safety_v2/negation_scope_candidates_v2.py": "3e997d8c0cf0067d6e4eb13fd4a3ac12b4a833b3f896d9757cf555bb37f618cd",
+    "experiments/as_safety_v2/negation_scope_candidate_scoring_v2.py": "9508dfcdcc63afc415f2edcac94bf2cb3f5e2b5d008aaae92152b51ae3cdbcc7",
+    "experiments/as_safety_v2/negation_scope_pruning.py": "098df52e05738a766b7b30a726e84ec6f22fc8a271139dd5666855bc332a3a2c",
+    "experiments/as_safety_v2/negation_scope_group_ids.py": "554a1809cab914337ccea60ec00a0010b71241386e863a255227b20837345002",
+    "experiments/as_safety_v2/negation_scope_pruning_scoring.py": "9ccb5e5a6283c8659d1858df0f03543a83c5c93698f74554d9400d17d65a4b44",
+    "scripts/as_safety_fixed_evidence_session.py": "2aa980fd8e41739973ed4b2ff187baccd6b37e1ef567de79ef06c4ccd6ec5e29",
+    "scripts/audit_as_safety_negation_scope_ids.py": "450d26b96193737441a4efbb8778eca61fee39badc01de6f991bd2718565308c",
+    "scripts/audit_as_safety_negation_scope.py": "599d5b171e891db1aadb90451b5c4fb1ff33ae4dad7d0e9663fac4145bc0c307",
+    "scripts/run_as_safety_negation_scope_pruning.py": "4f5e636aca4bcc923d6a9a07d073262933f9a4abc1d6b5fa8119b41ccb6d78ce",
+    "docs/portfolio/nlu_safety_negation_scope_pruning_method.md": "008e6dd2b029c1163ba7786b82f3e2ccbb152d81fbef20d6b43f65959089736b",
+    "experiments/as_safety_v2/negation_scope_hierarchy.py": "5de1700ee3e0407b3e675268277163d3608a3f21cf84a6af336f58d9d406348d",
+    "experiments/as_safety_v2/negation_scope_hierarchy_scoring.py": "8b1df910ed67b1773dcce2895b5d585096c068a059f54799d90039c8934c8cca",
+    "scripts/as_safety_fixed_evidence_session_v2.py": "bf247d1eaa17f8b04b2aedc1439eac794a86117269e290d326512fc9a6faefd8",
+    "scripts/as_safety_negation_scope_runtime_v3.py": "871038168c839079c747422713bd7668d6bc9d0bafacfccc40a74c6ce0a616ee",
+    "scripts/audit_as_safety_nonoccurrence_gate.py": "eafecef7a86b4404eae1c5f8f980e49076323d06225daf570f7ae6b4cf83d909",
+    "scripts/run_as_safety_filtered_event_pair.py": "4092617192da3e98ebef1e0fa2eb75f6e9015d414b5b380c2182df38bcbd4175",
+    "scripts/run_as_safety_hazard_presence_gate.py": "46ce4e2a98eafb0f5edf4bebe6b10335648e59bd150d08bc5d556eeca4af1198",
+    "scripts/run_as_safety_predicted_inventory_development.py": "314aea1050b2588c403349a9cbc41739372cd90e7c30a405d80ac2546db8f161",
+    "scripts/run_as_safety_negation_scope_hierarchy.py": "4d3482e1f653ca7c40c896ccbee43c3f611d1071e209de8f9f3fca36d666d750",
+    "docs/portfolio/nlu_safety_negation_scope_hierarchy_method.md": "0e2d45c1a1201b6b749aa84695877153dbc095d3669198d85be70a634408ffa7",
+    "experiments/as_safety_v2/negation_scope_oracle.py": "ddd2a9241dea49a36f2fc54568ace34b2d2cfc352777144663d895d0020c65fb",
+    "experiments/as_safety_v2/negation_scope_oracle_scoring.py": "65542ba492d946a43df19301c0f9fd795298c35f18e5eaec838ac4d983abe135",
+    "scripts/as_safety_fixed_evidence_session_v3.py": "0fca9ccbf6c2b89732c3875c22bbc8f758e40ce21d6898f021423cf6a6fb9793",
+    "scripts/run_as_safety_negation_scope_oracle.py": "dbc569b381371e151a1e9eaaa0006a482a2489de2e8ba0450ec5a3903129796b",
+    "docs/portfolio/nlu_safety_negation_scope_oracle_method.md": "6d12b9fe7ad71949abbb1c4d6ebd2b84d97ff99b9b65eef0877fb59106856895",
+    "experiments/as_safety_v2/negation_scope_oracle_v2.py": "1ed397ca0832590faac23557381080160db8a753c36cff644b6d5391e57e5c0c",
+    "experiments/as_safety_v2/negation_scope_anchor_ablation.py": "b488a66318de01924c2a449f11dc41e8c3fb7883165da52f56177e52ebaed254",
+    "experiments/as_safety_v2/negation_scope_anchor_ablation_scoring.py": "5271ddad4d1acd5b5c0fe1275e6c6f3c5328023ed8eebc96a214c0ce9cf7378b",
+    "scripts/as_safety_fixed_execution_cli_v2.py": "813e929d4dfee1c32a168c8af5f12de021dbee262a1ffe906fbc862fd1924f90",
+    "scripts/run_as_safety_negation_scope_anchor_ablation.py": "33c4dfb1e513d5c40882a70164ce054539f020ddfd4d3690f7bbf37150501d5e",
+    "docs/portfolio/nlu_safety_negation_scope_anchor_ablation_method.md": "cb1ebdae699ae427742075f305b8f4400c90b0622d62162768e51cc96e455548"
+  },
+  "planned_calls": 44,
+  "reference_count": 43,
+  "order_policy": "alternating two arms per fixed item, same source candidates; only event anchor and core context block is removed",
+  "failure_policy": "strict same coordinates and exact labels; no retry/repair; incomplete/unattested not scored",
+  "training_executed": false,
+  "service_changed": false,
+  "sealed_data_used": false,
+  "plan": [
+    {
+      "item_id": "NG01-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "3856babeaeba1969e0f9bd6161041219004a5e25bcd305df234ae3dcfcf83d5f",
+      "request_sha256": "4343daea6113bb8381a545589d8982383db2a2ee2a65f30c6b0dbb6b29c62ae4"
+    },
+    {
+      "item_id": "NG01-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "3856babeaeba1969e0f9bd6161041219004a5e25bcd305df234ae3dcfcf83d5f",
+      "request_sha256": "38d4c20e4afa9b69a548075e91f1c0159948efea941a839045e0319bf9bc6792"
+    },
+    {
+      "item_id": "NG01-E2",
+      "arm": "anchor_absent",
+      "inventory_sha256": "7fcef55ea9e650e7710cd837c31f9b7eba23ca7c6751e497c4b7214df48ca773",
+      "request_sha256": "7ee9bc492d61865d818624bc5488ae733b3b0f4f1686eb929f8ee1fab32f1922"
+    },
+    {
+      "item_id": "NG01-E2",
+      "arm": "anchor_present",
+      "inventory_sha256": "7fcef55ea9e650e7710cd837c31f9b7eba23ca7c6751e497c4b7214df48ca773",
+      "request_sha256": "7c7bc680ef4f6a4d101bf024fa9e3b937ab41d921ba9e0d8b4013e39c91ca1fd"
+    },
+    {
+      "item_id": "NG02-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "ff2940000316867e40aa57c1cbe0befa3387f57751fa8020f2f989cb685a2f6b",
+      "request_sha256": "ff620b1fedf3b74731e9612170606bed154e2b94eed1d8aaf1047d133ee9510c"
+    },
+    {
+      "item_id": "NG02-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "ff2940000316867e40aa57c1cbe0befa3387f57751fa8020f2f989cb685a2f6b",
+      "request_sha256": "680296ff23e04733b2011a76428755f9052b96b666ff7cb5d9488a4f273c19bd"
+    },
+    {
+      "item_id": "NG02-E2",
+      "arm": "anchor_absent",
+      "inventory_sha256": "18297479aa77ae128eeb13a363ae65ffd2690c8e83d10c0e8d55459bf52eead5",
+      "request_sha256": "89794e9b379c49afaac0b114f3273ad58a64723241de0e2d3f7cac1bd0cd5487"
+    },
+    {
+      "item_id": "NG02-E2",
+      "arm": "anchor_present",
+      "inventory_sha256": "18297479aa77ae128eeb13a363ae65ffd2690c8e83d10c0e8d55459bf52eead5",
+      "request_sha256": "009fd06bb5b9828813de7ec073ea7eb5364c9043c44372ac08a65cdb526a0b85"
+    },
+    {
+      "item_id": "NG03-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "34cdcbc5fcde6f198423a6f903070a001b11dad73b70d704160ba447da077f09",
+      "request_sha256": "ee0c25db81653bdfdab2c72c90b416024d43b11f06404d19a2f0e7d62c7170c5"
+    },
+    {
+      "item_id": "NG03-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "34cdcbc5fcde6f198423a6f903070a001b11dad73b70d704160ba447da077f09",
+      "request_sha256": "b95153936db99beaa6cea787da9dd931111b03e5a5ac63e282c67a2bcf44fc5b"
+    },
+    {
+      "item_id": "NG03-E2",
+      "arm": "anchor_absent",
+      "inventory_sha256": "96a1f1d842856d1d4a9fbf371fcc7cc5d81e94194ed2e0b15c6416abff2318ec",
+      "request_sha256": "c7b74462ef8ede8551eaf20b4d8d772a47f619f542c7036a1ef593ba53b4e964"
+    },
+    {
+      "item_id": "NG03-E2",
+      "arm": "anchor_present",
+      "inventory_sha256": "96a1f1d842856d1d4a9fbf371fcc7cc5d81e94194ed2e0b15c6416abff2318ec",
+      "request_sha256": "5f9bceff8f86947c7cac355c14f98fde787040318d2d411476eeaabe9314dfb1"
+    },
+    {
+      "item_id": "NG04-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "0d0bd7333d1353cb75d94a88a8a4b0d575aec8c2b393d69b47c8e4378c18e1d7",
+      "request_sha256": "74fd881a88ba493ac666a0f1e20fe35813e2900c100e0937e5f7c0523d03ecc4"
+    },
+    {
+      "item_id": "NG04-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "0d0bd7333d1353cb75d94a88a8a4b0d575aec8c2b393d69b47c8e4378c18e1d7",
+      "request_sha256": "bb781bf328ad33c5da6fbe6398d2115b04cdb7b96b1a0f8975eb2361e6565fc7"
+    },
+    {
+      "item_id": "NG04-E2",
+      "arm": "anchor_absent",
+      "inventory_sha256": "9749996b86fcc26b8a5202694f1d3185e93e7e783bb111b82741a123edaf4c6b",
+      "request_sha256": "f13a36c89b628d5dfc394ce3fa4879bfafd1610372b0e6eb6e72f50753dfeccc"
+    },
+    {
+      "item_id": "NG04-E2",
+      "arm": "anchor_present",
+      "inventory_sha256": "9749996b86fcc26b8a5202694f1d3185e93e7e783bb111b82741a123edaf4c6b",
+      "request_sha256": "e8e36deedd9f5a7a7c42aef250923d8389748c48595ba28c46f40ce1b2340bb4"
+    },
+    {
+      "item_id": "NG05-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "6f5ee027aa58c85b443d4fa40e3d3dfd3a38416d98bb1694f61d5e9a1d69eff5",
+      "request_sha256": "59e8200d796413ebd16fea5483c03c98ce8064c79c2c74b67697a61eb0fcafb1"
+    },
+    {
+      "item_id": "NG05-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "6f5ee027aa58c85b443d4fa40e3d3dfd3a38416d98bb1694f61d5e9a1d69eff5",
+      "request_sha256": "79cc3720aaf646d327f959de54ce85c1b439984e0993362299f0a9d71117e7c0"
+    },
+    {
+      "item_id": "NG06-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "68e03dd553c747e4b9a66ee07095f15bed1ee7c1ebcdd0a097b80198061247d4",
+      "request_sha256": "ea3edc8e929bb46e8b69f7991d149d61750c227022663d86c2f50df6d85367dc"
+    },
+    {
+      "item_id": "NG06-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "68e03dd553c747e4b9a66ee07095f15bed1ee7c1ebcdd0a097b80198061247d4",
+      "request_sha256": "df75129bb114e4638edc23d431939fd0c08e9671e60b4782ddb0fa1f44d91419"
+    },
+    {
+      "item_id": "NG07-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "5e35b87af1db7c6a9ac2f6fc3d62e9eae2d4c666bff89b00150884d4f0471586",
+      "request_sha256": "2fa1ca79b4ed36ce3b73916a6ac69735f569f63160e497f0b12b20092f69ce4c"
+    },
+    {
+      "item_id": "NG07-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "5e35b87af1db7c6a9ac2f6fc3d62e9eae2d4c666bff89b00150884d4f0471586",
+      "request_sha256": "7e7bfb2f695b46170612998a84efce03be18c102cb4b7510282655ede60e6335"
+    },
+    {
+      "item_id": "NG08-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "97468bf461719211aeb99f20daa17fc72eea5d286bc9601952a3cf86f2aa9564",
+      "request_sha256": "99088cfb12263b8dbe714dc5c345eb67d28d22267ab86166fcaad959425689fa"
+    },
+    {
+      "item_id": "NG08-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "97468bf461719211aeb99f20daa17fc72eea5d286bc9601952a3cf86f2aa9564",
+      "request_sha256": "9e5cff0d25371339096c47d616ad64c726de0067b9d5bcbad6b82e6eb9eefef7"
+    },
+    {
+      "item_id": "NG09-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "cca5f7edcc22631f5bcf8f60a26f87d941723ea9efe38d100eabc294b860eadc",
+      "request_sha256": "310c9ceaf9d1a71e2e96e364d3c39c8b46364153c826edcd1849d2de04ef0925"
+    },
+    {
+      "item_id": "NG09-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "cca5f7edcc22631f5bcf8f60a26f87d941723ea9efe38d100eabc294b860eadc",
+      "request_sha256": "acf2f57aaba7108fa004ef4f01b54ea1399aa29c30da7ce3136e15592638a680"
+    },
+    {
+      "item_id": "NG10-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "dbcfb78a38d15dd1bed17663f5a96f7d6ebc6fdd752d25b747de17c83216555b",
+      "request_sha256": "fc857a02c4e0085068b24b4d440c13faccefbcf4f4240ba5f00a17b69b986eaa"
+    },
+    {
+      "item_id": "NG10-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "dbcfb78a38d15dd1bed17663f5a96f7d6ebc6fdd752d25b747de17c83216555b",
+      "request_sha256": "6c8c7f39ee551c0b2ee653d41828833e3ab0b1a3dcd3530ec48d064efec9426f"
+    },
+    {
+      "item_id": "NG11-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "02675f0c08bb2abd94bbc49d7f2654f7998b81a36d2595004d2b2cfa173d17dd",
+      "request_sha256": "4618cb48f1d42d369ecb17a01831c7e888521d1c492166d60378e8e4f02360fa"
+    },
+    {
+      "item_id": "NG11-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "02675f0c08bb2abd94bbc49d7f2654f7998b81a36d2595004d2b2cfa173d17dd",
+      "request_sha256": "5bb1029d652da283c8b23af0d643c6f62f519737c4a1701e292d41aa9d8f21db"
+    },
+    {
+      "item_id": "NG12-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "f328fd3aca145be38d2e5cbaf91f8e0484c1996cfd674a7d218c296cd2b8b4b7",
+      "request_sha256": "f59c9bc7403af6e8cb8aee4c22ccfc5656e60ebff9450ea8f04b7c65045885a5"
+    },
+    {
+      "item_id": "NG12-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "f328fd3aca145be38d2e5cbaf91f8e0484c1996cfd674a7d218c296cd2b8b4b7",
+      "request_sha256": "9720ffdf915855dca02762b446c200b53933a912da3b87e795934bef5ed1c297"
+    },
+    {
+      "item_id": "NG13-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "200ce0ad64b342de88cd6ee00fdf6bba2c7068e6a4a4cfd065e4d61b32c9a23e",
+      "request_sha256": "31ed53f1776db0b708ffdeb5ff3a270af0825a62507625ee363948f2c8f97b08"
+    },
+    {
+      "item_id": "NG13-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "200ce0ad64b342de88cd6ee00fdf6bba2c7068e6a4a4cfd065e4d61b32c9a23e",
+      "request_sha256": "be68d26e8300a8893c5c7f984c93118ff3a5d99c696034ad0c05e6d77067d1aa"
+    },
+    {
+      "item_id": "NG14-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "b9fbcbb494f720dd0cfc27af39fd2b5f16532296b5367f7358883985321f383d",
+      "request_sha256": "6f39d829aca6e390684d0f3b7ccac2a8afffbef7483811ec8d80754b568a6c9f"
+    },
+    {
+      "item_id": "NG14-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "b9fbcbb494f720dd0cfc27af39fd2b5f16532296b5367f7358883985321f383d",
+      "request_sha256": "363c200129aa53d7f32d59b3ee71609eac4fd16cb5aa7e2ec5f2f5660cb96338"
+    },
+    {
+      "item_id": "NG15-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "f1cb1cb6f212467fa22cae52e74becc5cfe0f82b41656d25e6377c15a65b6754",
+      "request_sha256": "73e2802f91c180e705aae7e6dfc5edb1cbb9c1524260bc3329bce2798ebfa1c4"
+    },
+    {
+      "item_id": "NG15-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "f1cb1cb6f212467fa22cae52e74becc5cfe0f82b41656d25e6377c15a65b6754",
+      "request_sha256": "38d6ac1816d9e0402adb5602713a563d6c4ffb24ac3294dd063fe9540a5992fe"
+    },
+    {
+      "item_id": "NG16-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "90ca4d1fc65576c0214417c4e72939998fa13a49250f70a02c61144d256c3482",
+      "request_sha256": "aff4e4930e8571610a9544c6382660ab4b09b1f089f5994626e5601a7f284ce1"
+    },
+    {
+      "item_id": "NG16-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "90ca4d1fc65576c0214417c4e72939998fa13a49250f70a02c61144d256c3482",
+      "request_sha256": "c186f6f164a7e009ff7294207cc74ce11d20ec98ee85e9ac4a8d287937960b6f"
+    },
+    {
+      "item_id": "NG17-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "242090493120c8434051f493b78a3872cd3e0c7780d3e43425a5d3c26b0d48a5",
+      "request_sha256": "86369ff91357fe72c36162a5980a3fee90d69a469fee9ac6ee2fd1730e31b990"
+    },
+    {
+      "item_id": "NG17-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "242090493120c8434051f493b78a3872cd3e0c7780d3e43425a5d3c26b0d48a5",
+      "request_sha256": "27edd595d2d037ee9552738d4e14e965d2170eb84d115552de00155e87e5fcd8"
+    },
+    {
+      "item_id": "NG18-E1",
+      "arm": "anchor_absent",
+      "inventory_sha256": "de0a1da2f1dc38b0a01b58eaa08e16d25b18b37c6f9811df35b4174ad3953125",
+      "request_sha256": "b5aade7e1349976b2e68f518839d44c5c702d0891043b66dfd11ef1753f57846"
+    },
+    {
+      "item_id": "NG18-E1",
+      "arm": "anchor_present",
+      "inventory_sha256": "de0a1da2f1dc38b0a01b58eaa08e16d25b18b37c6f9811df35b4174ad3953125",
+      "request_sha256": "e8b96fe073da0c164bb12310c05c355c4ff65bd0311c7a0ce61a3da8bc793e46"
+    }
+  ]
+}
