@@ -1,0 +1,215 @@
+"""Synthetic transport tests only: these are not real-model evaluation results."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+
+from evals.release_dialogue.runner import (
+    Dataset,
+    Dialogue,
+    DraftDataset,
+    load_frozen_dataset,
+    replay_dialogue,
+    summarize,
+    validate_coverage,
+)
+from scripts.run_release_dialogue import _complete_snapshot
+from services.flow.registry import FLOW_REGISTRY
+
+
+def _turn(message="가상의 요청", *, state="active", fields=None, safety=None):
+    return {
+        "user_message": message,
+        "expected": {
+            "states": [state],
+            "should_end_call": state == "END",
+            "fields": fields or {},
+            "manual_checks": ["가상의 의미 검수 기준"],
+            "safety_action": safety,
+        },
+    }
+
+
+def _case(*, kind="normal", turns=None, identifier="X01", scenario=None, safety_group=None):
+    registration = scenario or next(
+        reg for reg in FLOW_REGISTRY.values() if reg.mode.value == "registered"
+    )
+    return Dialogue.model_validate(
+        {
+            "id": identifier,
+            "category": registration.category,
+            "title": registration.title,
+            "description": f"{registration.title} 전화 연습",
+            "mode": registration.mode.value,
+            "kind": kind,
+            "safety_group": safety_group,
+            "turns": turns or [_turn(), _turn("종료 요청", state="END")],
+        }
+    )
+
+
+def _reply(case, *, state="active", fields=None, status=200, error=None):
+    http = Mock(status_code=status)
+    http.json.return_value = (
+        {"error": {"code": error}}
+        if status != 200
+        else {
+            "response": "실제 응답 대신 쓰는 고정 fixture",
+            "recommendedReplies": [],
+            "conversationState": state,
+            "shouldEndCall": state == "END",
+            "scenarioState": {
+                "conversation_state": state,
+                "scenario_key": case.scenario_key,
+                "state_version": 2,
+                "fields": fields or {},
+            },
+            "simulation": {"mode": "simulation", "externalEffect": False},
+        }
+    )
+    return http
+
+
+def test_actual_returned_state_and_history_are_replayed_without_gold_or_future_input():
+    case = _case(turns=[_turn(fields={"fields.value": ["gold"]}), _turn("다음 발화", state="END")])
+    first = _reply(case, fields={"value": "predicted"})
+    post = Mock(side_effect=[first, _reply(case, state="END")])
+    raw = []
+    observations = replay_dialogue(case, post, raw.append)
+    sent_first = post.call_args_list[0].args[1]
+    sent_second = post.call_args_list[1].args[1]
+    assert "scenarioState" not in sent_first and "conversationState" not in sent_first
+    assert sent_first["history"] == []
+    assert "다음 발화" not in json.dumps(sent_first, ensure_ascii=False)
+    assert "gold" not in json.dumps(sent_first, ensure_ascii=False)
+    assert sent_second["scenarioState"] == first.json.return_value["scenarioState"]
+    assert sent_second["history"] == [
+        {"role": "user", "text": "가상의 요청"},
+        {"role": "assistant", "text": first.json.return_value["response"]},
+    ]
+    assert len(raw) == 2
+    assert observations[0]["field_checks"] == {"fields.value": False}
+    assert observations[1]["automated_pass"] is True
+    summary = summarize([case], observations)
+    assert summary["automated_dialogue_success"]["rate"] == 0
+    assert summary["manual_semantic_review"]["dialogue_success"] is None
+    assert summary["automated_turn_exact"]["denominator"] == 2
+
+
+def test_early_end_is_failure_and_later_turn_not_sent():
+    case = _case()
+    post = Mock(return_value=_reply(case, state="END"))
+    items = replay_dialogue(case, post, lambda _: None)
+    assert post.call_count == 1
+    assert items[0]["end_match"] is False
+    assert items[1]["outcome"] == "unexecuted"
+    assert items[1]["skip_reason"] == "call_ended_early"
+    result = summarize([case], items)
+    assert result["automated_turn_exact"] == {"numerator": 0, "denominator": 2, "rate": 0}
+
+
+@pytest.mark.parametrize(
+    ("code", "expected"),
+    [
+        ("AI_PROVIDER_EXECUTION_FAILED", "provider_error"),
+        ("AI_RESPONSE_VALIDATION_FAILED", "structured_output_contract_error"),
+        ("INVALID_SCENARIO_STATE", "request_or_state_contract_error"),
+        ("SOMETHING_ELSE", "http_error"),
+    ],
+)
+def test_errors_are_not_removed_from_denominator(code, expected):
+    case = _case()
+    items = replay_dialogue(
+        case, Mock(return_value=_reply(case, status=502, error=code)), lambda _: None
+    )
+    assert items[0]["outcome"] == expected
+    assert items[1]["outcome"] == "unexecuted"
+    assert summarize([case], items)["automated_turn_exact"]["denominator"] == 2
+
+
+def test_unverified_safety_is_not_true_negative_or_omitted_positive():
+    scenario = next(reg for reg in FLOW_REGISTRY.values() if reg.title == "A/S 접수")
+    positive = _case(
+        kind="safety",
+        safety_group="direct",
+        identifier="S1",
+        scenario=scenario,
+        turns=[_turn(state="safety_action_required", safety="required")],
+    )
+    negative = _case(
+        kind="safety",
+        safety_group="other_source",
+        identifier="S2",
+        scenario=scenario,
+        turns=[_turn(state="collecting_service_request", safety="not_required")],
+    )
+    observations = []
+    for case in (positive, negative):
+        observations.extend(replay_dialogue(case, Mock(side_effect=OSError), lambda _: None))
+    safety = summarize([positive, negative], observations)["safety"]
+    assert safety["dangerous_miss_or_unverified"]["rate"] == 1
+    assert safety["false_warning_observed"]["rate"] == 0
+    assert safety["negative_unverified"]["rate"] == 1
+
+
+def test_missing_explicit_simulation_contract_is_invalid():
+    case = _case()
+    result = _reply(case)
+    del result.json.return_value["simulation"]
+    items = replay_dialogue(case, Mock(return_value=result), lambda _: None)
+    assert items[0]["outcome"] == "response_contract_error"
+
+
+def test_frozen_dataset_requires_review_and_exact_byte_hash(tmp_path: Path):
+    raw = {
+        "schema_version": 1,
+        "status": "unreviewed",
+        "origin": "ai_authored",
+        "cases": [_case().model_dump()],
+    }
+    path = tmp_path / "dataset.json"
+    path.write_text(json.dumps(raw))
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert len(DraftDataset.model_validate_json(path.read_bytes()).cases) == 1
+    with pytest.raises(ValueError):
+        load_frozen_dataset(path, digest)
+    raw.update(
+        status="reviewed",
+        review={
+            "reviewer": "human",
+            "decision": "adopted",
+            "reference": "synthetic unit fixture only",
+        },
+    )
+    path.write_text(json.dumps(raw))
+    with pytest.raises(ValueError, match="SHA-256"):
+        load_frozen_dataset(path, digest)
+    reviewed = load_frozen_dataset(path, hashlib.sha256(path.read_bytes()).hexdigest())
+    assert isinstance(reviewed, Dataset)
+    with pytest.raises(ValueError, match="coverage differs"):
+        validate_coverage(reviewed, {key: reg.mode.value for key, reg in FLOW_REGISTRY.items()})
+
+
+def test_reject_label_leaking_description():
+    case = _case().model_dump()
+    case["description"] = "정답은 END입니다"
+    with pytest.raises(ValueError, match="neutral"):
+        Dialogue.model_validate(case)
+
+
+def test_snapshot_requires_weight_files_and_shards(tmp_path: Path):
+    for filename in ("config.json", "tokenizer_config.json", "tokenizer.json"):
+        (tmp_path / filename).write_text("{}")
+    assert not _complete_snapshot(tmp_path)
+    (tmp_path / "model.safetensors.index.json").write_text(
+        json.dumps({"weight_map": {"a": "a.safetensors", "b": "b.safetensors"}})
+    )
+    (tmp_path / "a.safetensors").write_bytes(b"test")
+    assert not _complete_snapshot(tmp_path)
+    (tmp_path / "b.safetensors").write_bytes(b"test")
+    assert _complete_snapshot(tmp_path)
