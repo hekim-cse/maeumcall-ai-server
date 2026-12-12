@@ -375,6 +375,8 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 
 [부정 단서 Oracle 분류 단독 진단](docs/portfolio/nlu_safety_negation_scope_oracle_result.md): 고정 혼합43후보(양성20·검수 음성23), Q5 88회 계약 유효. 독립 결합→Joint exact triple 14/43→27/43, 양성5/20→6/20·음성9/23→21/23, HTTP 논리 합/Joint P50 14.81→7.69초. 다른 사건 recall0/6 및 NG15 잠재 오제거1건으로 운영 미적용. 정답 좌표 제공 개발 진단, 서비스 개선율 아님.
 
+[사건 기준 정보 Anchor Ablation](docs/portfolio/nlu_safety_negation_scope_anchor_ablation_result.md): 동일 고정43후보·Q5 44회, 기준 정보 제거 시 cue F1 38.89→53.66%, 다른 사건 누락6/6→3/6, 음성 오승인9/23→10/23 및 음성 전용 사건 오승인2/4→4/4. HTTP P50 7.11→5.66초, 운영 미적용·독립 안전 평가 아님; 반복 진단보다 릴리스 검증 우선.
+
 ---
 
 ## 9. 프로젝트 구조

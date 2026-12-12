@@ -140,3 +140,9 @@ scripts/run_as_safety_filtered_event_pair.py text eol=lf
 scripts/run_as_safety_hazard_presence_gate.py text eol=lf
 scripts/run_as_safety_predicted_inventory_development.py text eol=lf
 scripts/as_safety_fixed_execution_cli_v2.py text eol=lf
+
+# Byte-pinned anchor ablation diagnostics.
+scripts/run_as_safety_negation_scope_anchor_ablation.py text eol=lf
+docs/portfolio/nlu_safety_negation_scope_anchor_ablation_method.md text eol=lf
+evals/structured_nlu/data/ai_heldout/as-safety-negation-scope-anchor-ablation*.json text eol=lf
+evals/structured_nlu/results/as-safety-negation-scope-anchor-ablation*.json text eol=lf
