@@ -425,3 +425,142 @@ def test_plan_independent_from_reference_labels(synthetic, monkeypatch):
     monkeypatch.setattr(runner, "indexed", lambda: {item["id"]: item for item in changed})
     assert tuple(runner.selection_plan()) == first
     assert tuple(runner.derived_plan(result["selection"])) == second
+
+
+def test_immutable_actual_hierarchy_result_and_development_metrics():
+    # Real run, not the synthetic fixtures above. A missing fixture fails rather
+    # than skipping, and all four public artifacts retain their recorded bytes.
+    expected_hashes = {
+        runner.PROTOCOL: "6210424928c2b0488f0014c2a362dd75bedb991ea497beed52c9d20bf558b265",
+        runner.DERIVED: "70f91b967aa68286da149d88fa816680d954b8e2c323aee2e9adbc29993f24e0",
+        runner.SELECTION: "3e02c20a5359bfa69e74b683cabe18957deb4d765330f76fded97bdcb67dc84b",
+        runner.RESULT: "6dfc5358732fe47508a7a193462a9f88b02a5e22dfaab6661812db65e823d0d8",
+        runner.PREVIOUS_RESULT: "af4713d807dfe134246fdf9725a43a82d065b2c090027aa587ecfa64d7bb9aeb",
+    }
+    for path, digest in expected_hashes.items():
+        assert runner.base.sha(path.read_bytes()) == digest
+    result = json.loads(runner.RESULT.read_text())
+    assert runner.base.bytes_json(result["selection"]) == runner.SELECTION.read_bytes()
+    report = auditor.audit(runner.RESULT)
+    assert report["public_result_sha256"] == expected_hashes[runner.RESULT]
+    assert report["protocol_sha256"] == expected_hashes[runner.PROTOCOL]
+    assert report["derived_protocol_sha256"] == expected_hashes[runner.DERIVED]
+    assert (
+        report["summary_sha256"]
+        == "fb018fcf847f9f3526f3aab4f9ea2706d34cdaeed6e8aebc7010e32ec32afa3e"
+    )
+    assert report["actual_attempted_calls"] == 58
+    assert report["status_counts"] == {
+        "selection:ok": 16,
+        "selection:scope_cue_duplicate": 10,
+        "kind:ok": 16,
+        "relation:ok": 16,
+    }
+    for phase, calls in (("selection", 26), ("labels", 32)):
+        value = result[phase]
+        assert value["complete"] is value["runtime_final_attested"] is True
+        assert (
+            value["attempted_calls"] == value["planned_calls"] == value["attested_calls"] == calls
+        )
+        assert value["unattested_attempt"] is None
+        assert all(
+            row["transport_error"] is None and row["finish_reason"] == "stop"
+            for row in value["rows"]
+        )
+    duplicate_ids = [row["item_id"] for row in result["selection"]["rows"] if row["status"] != "ok"]
+    assert duplicate_ids == [
+        "NG01-E1",
+        "NG02-E2",
+        "NG03-E1",
+        "NG10-E1",
+        "NG11-E1",
+        "NG16-E1",
+        "NG17-E1",
+        "SO010",
+        "SO060",
+        "SO062",
+    ]
+    summary = result["summary"]
+    structure = summary["fresh"]["structural_diagnostics"]
+    selection = structure["selection"]
+    assert selection["reference_status_counts"] == {
+        "core": {"invalid_selection": 7, "not_generated": 2, "not_selected": 12, "truncated": 1},
+        "cue": {"invalid_selection": 7, "not_selected": 12, "selected_exact": 1},
+    }
+    real_cues = selection["cue_exact"]
+    assert (
+        real_cues["true_positive"],
+        real_cues["false_positive"],
+        real_cues["false_negative"],
+    ) == (1, 21, 19)
+    assert selection["core_exact"]["true_positive"] == 0
+    assert selection["presence_positive_prf"]["true_positive"] == 12
+    assert selection["presence_accuracy"]["numerator"] == 12
+    assert selection["no_cue_accuracy"] == {"numerator": 0, "denominator": 4, "ratio": 0.0}
+    assert selection["no_cue_selected_count"] == 4
+    assert selection["invalid_rate"]["numerator"] == 7
+    assert selection["abstain_rate"]["numerator"] == 0
+    conditional = structure["conditional_labels_on_exact_selected_cues"]
+    assert conditional["kind"]["status_counts"] == {"correct": 1, "incorrect": 0, "invalid": 0}
+    assert (
+        conditional["relation"]["status_counts"]
+        == conditional["both"]["status_counts"]
+        == {"correct": 0, "incorrect": 1, "invalid": 0}
+    )
+    assert all(head["accuracy"]["denominator"] == 1 for head in conditional.values())
+    assert structure["per_item"]["NG18-E1"]["matched_labels"] == {
+        "C014": {"kind": "correct", "relation": "incorrect", "both": "incorrect"}
+    }
+    assert structure["per_item"]["NG18-E1"]["core_status"] == "not_selected"
+    assert structure["unreviewed_selected_coordinates"]["count"] == 21
+    ceiling = structure["oracle_label_ceilings_fixed_stage1_selection"]["oracle_both"]
+    assert ceiling["f1"]["ratio"] == pytest.approx(2 / 42)
+    for arm, comparison in structure[
+        "paired_head_comparison_common_exact_gold_coordinates"
+    ].items():
+        assert arm in ("compact", "grouped")
+        assert comparison["common_gold_coordinates"] == 0
+        assert comparison["both"]["hierarchy_correct"]["ratio"] is None
+    # All arms retain the same reference denominator; no conditional survivor
+    # count can make an invalid response look like an accurate structure.
+    comparison = [
+        summary["strict_cascade"],
+        summary["previous"]["compact"],
+        summary["previous"]["grouped"],
+    ]
+    for arm, expected in zip(
+        comparison,
+        (
+            (0, 1, 0, 22, 7, 12, 2, 1, 0),
+            (2, 5, 1, 108, 0, 14, 3, 0, 1),
+            (2, 2, 1, 40, 6, 13, 2, 0, 0),
+        ),
+        strict=True,
+    ):
+        sel = arm["selection_groups"]["selection"]["fresh"]
+        occ = arm["occurrence"]["fresh"]["scope_combined"]
+        hist = arm["occurrence"]["historical_regression"]["scope_combined"]
+        actual = (
+            sel["core"]["unconditional_exact"]["true_positive"],
+            sel["cue_instances"]["unconditional_exact"]["true_positive"],
+            sel["typed_edges"]["unconditional_exact"]["true_positive"],
+            sel["cue_instances"]["unconditional_exact"]["predicted"],
+            sel["invalid_rate"]["numerator"],
+            occ["metrics"]["accuracy_all_inputs"]["numerator"],
+            occ["nonoccurring_recall"]["numerator"],
+            occ["observed_state_miss_rate"]["numerator"],
+            hist["metrics"]["accuracy_all_inputs"]["numerator"],
+        )
+        assert actual == expected
+        assert sel["full_structure_exact_accuracy"]["numerator"] == 0
+    risk = summary["strict_cascade"]["occurrence"]["fresh"]
+    assert risk["paired"]["improved_ids"] == ["NG09-E1"]
+    assert risk["paired"]["regressed_ids"] == ["NG14-E1"]
+    assert risk["scope_combined"]["observed_false_suppression_ids"] == ["NG14-E1"]
+    assert risk["scope_combined"]["current_observed_state_miss_rate"]["ratio"] == 1 / 8
+    assert summary["historical_regression"]["structural_diagnostics"] is None
+    timing = summary["fresh"]["stage_timing"]
+    assert [timing[arm]["attempted"] for arm in runner.STAGES] == [22, 15, 15]
+    assert timing["cascade_logical_sum"]["attempted_model_calls"] == 52
+    assert timing["cascade_logical_sum"]["all_items"]["p50_seconds"] == pytest.approx(24.874831)
+    assert timing["cascade_logical_sum"]["all_items"]["p95_seconds"] == pytest.approx(27.9625788)

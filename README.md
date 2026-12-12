@@ -371,6 +371,8 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](docs/portfolio/nlu_internal
 
 [단서 후보 축소 및 그룹 선택 진단](docs/portfolio/nlu_safety_negation_scope_pruning_result.md): 5개 오프라인 비교에서 E+C 2,443→528개(-78.39%), 전체 필요 후보19/22 유지·C18/20→20/20. 같은 작은 후보로 이번 Q5 Compact/Grouped 각 26회(총 52회), HTTP P50 Compact 21.42초/Grouped 23.27초(별도 세션의 기존 Wide 기록 71.54초), 발생 합성 15/22→14/22·13/22, grouped 계약 오류6건 및 낮은 관계 정확도 때문에 운영 미적용.
 
+[부정 단서 계층적 분류 진단](docs/portfolio/nlu_safety_negation_scope_hierarchy_result.md): 동일 Q5 58회(선택26/종류16/관계16), 개발 C 정확 선택 1/20·종류1/1·관계0/1, 이전 방식과 공통 정확 좌표 없음. 전체 정확 상태 12/22(기존 scalar 동일), 관찰 상태 미발생 오제거1/9, 그룹 중복 오류7/22. 논리 HTTP P50 24.87초(별도 세션 및 무효 포함); 운영 미적용.
+
 ---
 
 ## 9. 프로젝트 구조
