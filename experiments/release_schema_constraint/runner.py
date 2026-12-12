@@ -105,7 +105,10 @@ def run(args):
     from llm import structured_output as so
     from main import app
 
-    protocol = json.loads(PROTOCOL.read_bytes())
+    protocol_path = args.protocol.resolve()
+    if protocol_path not in {PROTOCOL.resolve(), PROTOCOL.with_name("protocol_v2.json").resolve()}:
+        raise ValueError("Only explicitly frozen diagnostic protocols are supported")
+    protocol = json.loads(protocol_path.read_bytes())
     if not (
         config.HF_LOCAL_MODEL_ENABLED
         and config.HF_LOCAL_FILES_ONLY
@@ -148,7 +151,7 @@ def run(args):
         raise ValueError("Use a new private output directory outside repository")
     output.mkdir(mode=0o700, parents=False)
     manifest = {
-        "protocol_sha256": digest_bytes(PROTOCOL.read_bytes()),
+        "protocol_sha256": digest_bytes(protocol_path.read_bytes()),
         "checkout": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
@@ -181,7 +184,7 @@ def run(args):
                 operation,
                 state,
                 current.get("scenario_state"),
-                conditioned=current["arm"] == "conditioned",
+                conditioned=current["arm"] in {"conditioned", "alphabet_conditioned"},
                 current_fields=context.get("current_fields"),
                 alternative_times=context.get("alternative_times"),
             )
@@ -196,8 +199,16 @@ def run(args):
                 raise ValueError("Unexpected model token limit")
             if schema is not None:
                 start = time.perf_counter()
+                if current["arm"].startswith("alphabet_"):
+                    from experiments.release_schema_constraint.alphabet import (
+                        configured_json_parser,
+                    )
+
+                    parser = configured_json_parser(schema, tokenizer_data)
+                else:
+                    parser = JsonSchemaParser(schema)
                 kw["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
-                    tokenizer_data, JsonSchemaParser(schema)
+                    tokenizer_data, parser
                 )
                 record["constraint_setup_seconds"] = time.perf_counter() - start
             record["input_tokens"] = int(kw["input_ids"].shape[-1])
@@ -348,6 +359,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-journal", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--protocol", type=Path, default=PROTOCOL)
     run(parser.parse_args())
 
 
