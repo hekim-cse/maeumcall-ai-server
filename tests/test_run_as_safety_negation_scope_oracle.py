@@ -199,6 +199,8 @@ def test_public_and_private_audit(synthetic, tmp_path):
         ("input_tokens", 4096),
         ("elapsed_seconds", False),
         ("elapsed_seconds", -1),
+        ("elapsed_seconds", 10**309),
+        ("unexpected_field", True),
         ("finish_reason", "length"),
         ("status", "nonexistent"),
         ("request_sha256", "b" * 64),
@@ -486,3 +488,89 @@ def test_immutable_actual_oracle_result_and_development_metrics():
     assert timing["separate_logical_sum"]["all_items"]["count"] == 22
     assert timing["separate_logical_sum"]["all_items"]["p50_seconds"] == pytest.approx(14.8106155)
     assert timing["separate_logical_sum"]["all_items"]["p95_seconds"] == pytest.approx(15.6135053)
+
+
+@pytest.mark.parametrize(
+    "transport,complete,attempted", [("http_error", True, 88), ("timeout", False, 1)]
+)
+def test_live_oracle_run_respects_transport_policy_no_retry(
+    reference_cohort, monkeypatch, tmp_path, transport, complete, attempted
+):
+    """Drive the actual fixed-plan runner and V3 session without transport or runtime IO."""
+    _pin(monkeypatch, reference_cohort)
+    plan = tuple(runner.plan())
+    expected = [spec["request_sha256"] for spec, *_ in plan]
+    indexed = {i["item_id"]: i for i in reference_cohort}
+    specs = {spec["request_sha256"]: spec for spec, *_ in plan}
+    calls, preflights, measured_calls = [], [], []
+    state = {"container_id": "mock", "started_at": "fixed", "restart_count": 0}
+    identity = ("mock-model", 10, 11)
+    session = runner.session
+
+    def attest(*_):
+        return identity, state
+
+    def preflight(messages):
+        preflights.append(messages)
+        return 200
+
+    def attempt(messages, fmt):
+        digest = runner.base.digest([messages, fmt])
+        calls.append(digest)
+        if not preflights:
+            return {
+                "raw": '{"ready":true}',
+                "finish_reason": "stop",
+                "transport_error": None,
+                "elapsed_seconds": 0.5,
+            }
+        measured_calls.append(digest)
+        # The first attempt fails once. Every subsequent attempt returns an
+        # answer for its original fixed-plan row, not a repair or retry.
+        if len(measured_calls) == 1:
+            return {
+                "raw": None,
+                "finish_reason": "transport_error",
+                "transport_error": transport,
+                "elapsed_seconds": 0.5,
+            }
+        spec = specs[digest]
+        item = indexed[spec["item_id"]]
+        labels = {c["id"]: _gold_label(c, spec["arm"]) for c in item["candidates"]}
+        return {
+            "raw": json.dumps({"labels": labels}, ensure_ascii=False),
+            "finish_reason": "stop",
+            "transport_error": None,
+            "elapsed_seconds": 0.5,
+        }
+
+    monkeypatch.setattr(session, "local_docker", lambda: object())
+    monkeypatch.setattr(session.base, "_attest", attest)
+    monkeypatch.setattr(session.base.runtime, "runtime_check", lambda *_: state)
+    monkeypatch.setattr(session.base.prior, "model_identity", lambda *_: identity)
+    monkeypatch.setattr(session.sparse, "preflight", preflight)
+    monkeypatch.setattr(session.previous, "attempt", attempt)
+    directory = tmp_path / "private"
+    result = runner.run(directory, tmp_path / "model", "mock-container")
+    assert measured_calls == expected[:attempted]
+    assert preflights == [messages for _, messages, _ in plan[:attempted]]
+    warmup_messages, warmup_schema = runner.base._warmup_request()
+    assert calls == [
+        runner.base.digest([warmup_messages, {"type": "json_object", "schema": warmup_schema}]),
+        *expected[:attempted],
+    ]
+    assert result["complete"] is complete
+    assert result["runtime_final_attested"] is True
+    assert result["planned_calls"] == 88
+    assert result["attempted_calls"] == result["attested_calls"] == attempted
+    assert result["unattested_attempt"] is None
+    assert result["rows"][0]["status"] == f"transport:{transport}"
+    assert result["rows"][0]["labels"] == {}
+    assert [row["request_sha256"] for row in result["rows"]] == expected[:attempted]
+    assert ((directory / "002.json").exists()) is complete
+    if complete:
+        assert result["rows"][1]["status"] == "ok"
+        assert result["summary"]["cohort"]["attempted_model_calls"] == 88
+        auditor._verify_public(result)
+    else:
+        assert result["summary"] is None

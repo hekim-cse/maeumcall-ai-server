@@ -82,3 +82,7 @@ Joint는 동일 세션에서 독립 3개 호출 합 대비 P50 약 48.08% 감소
 ## 5. 결과 검증
 
 [공개 결과](../../evals/structured_nlu/results/as-safety-negation-scope-oracle-development.v1.json) SHA-256 `f04b7df9a048f71ded58e7f4e18263e795de1b1ae6ceaf21378779f77c1f93da`, 집계 SHA-256 `8d97d9c67c5f3afaf0eecdbd214b85dbc7bd0fb04f3b40acbd54a8e96978b5a0`. `python -m scripts.audit_as_safety_negation_scope_oracle --public-result <RESULT>`로 고정 데이터/계획, 정규화 출력, 집계 재현. `--private-dir <DIR>`를 추가해 비공개 원시 기록과 공개 결과 바이트 일치 재생을 확인할 수 있다. 재토큰화·지연 재측정·외부 런타임 인증이 아닌 원시 증거/메타데이터 일치 확인이다. AWS/KT 미사용; 평가 컨테이너 제거 및 Docker 종료.
+
+### 리뷰 후 재현성 및 실행 경계 보강
+
+기존 사전 고정 프로토콜/요청/원시 결과는 변경하지 않았다. 상속 해시 고정 파일 4개에 LF를 명시하고 `core.autocrlf=true/false` 필터링 바이트가 모두 원본과 동일함을 검증했다. 이전 system 지시의 '고정 후보 하나'는 고정 사건 후보를 지칭할 수 있으나 여러 단서 후보를 함께 분류할 때 표현상 혼동 여지가 있다. 후속 `negation_scope_oracle_v2.py`에서는 고정 사건과 제시된 모든 단서 후보를 명시적으로 구분한다. 이번 88회의 형식 오류는 0건이므로 지시 표현이 의미 정확도에 미친 영향은 미확인; 새 프로토콜에만 V2를 고정한다. 새 `scripts/as_safety_fixed_execution_cli_v2.py`는 불완전한 live 결과를 점수 없이 보존한 뒤 비정상 종료 코드로 알리고 독립 replay는 부분 기록 검토를 허용한다. 공개 감사에서 초대형 지연 정수/추가 필드를 정상적으로 거절하도록 수정했다. 완전한 라벨에만 추가 필드를 넣은 회귀, 실제 v3 실행 경계에서 모의 HTTP 오류 후 다음 슬롯 진행 및 timeout 즉시 중단(재호출 없음) 검증도 추가했다. 보강 모듈은 합성 테스트로만 검증했으며 이번 모델 실험의 결과를 새 프롬프트로 다시 채점하지 않았다.

@@ -220,8 +220,8 @@ def _verify_row(row, spec, item):
     )
     if (
         type(elapsed) not in (int, float)
-        or not math.isfinite(elapsed)
         or not 0 <= elapsed <= sparse.MAX_SECONDS
+        or not math.isfinite(elapsed)
         or type(status) is not str
         or type(row["labels"]) is not dict
     ):

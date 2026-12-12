@@ -7,6 +7,7 @@ from copy import deepcopy
 import pytest
 
 from experiments.as_safety_v2 import negation_scope_oracle as oracle
+from experiments.as_safety_v2 import negation_scope_oracle_v2 as oracle_v2
 from experiments.as_safety_v2.negation_scope import CUE_KINDS, CUE_RELATIONS
 from experiments.as_safety_v2.quotes import split_clauses
 
@@ -343,3 +344,59 @@ def test_unknown_arms_rejected(arm):
         oracle.build_request(arm, *ARGS)
     with pytest.raises(ValueError, match="unknown oracle"):
         oracle.decode(arm, "{}", *ARGS)
+
+
+@pytest.mark.parametrize("arm", oracle.ARMS)
+def test_all_heads_reject_unexpected_top_level_field_with_complete_valid_labels(arm):
+    # The label set is complete and correctly typed; the unexpected outer key
+    # alone must cause the failure, not a missing or invalid candidate label.
+    valid = {"labels": deepcopy(LABELS[arm])}
+    assert oracle.decode(arm, json.dumps(valid), *ARGS) == {
+        "status": "ok",
+        "labels": LABELS[arm],
+    }
+    raw = json.dumps(valid | {"unexpected": True})
+    assert oracle.decode(arm, raw, *ARGS) == {
+        "status": "oracle_labels_fields_invalid",
+        "labels": {},
+    }
+
+
+@pytest.mark.parametrize("arm", oracle.ARMS)
+def test_v2_request_changes_only_system_message_and_preserves_decoder(arm):
+    old_messages, old_schema = oracle.build_request(arm, *ARGS)
+    snapshot_messages, snapshot_schema = deepcopy((old_messages, old_schema))
+    messages, schema = oracle_v2.build_request(arm, *ARGS)
+    expected_system = {
+        "role": "system",
+        "content": (
+            "A/S 원문과 고정된 사건 후보를 읽고 "
+            "제시된 모든 단서 후보 각각에 대해 지정된 진단만 수행하세요."
+        ),
+    }
+    assert old_messages[0] == {
+        "role": "system",
+        "content": "A/S 원문과 고정 후보 하나를 읽고 지정된 진단만 수행하세요.",
+    }
+    assert messages == [expected_system, old_messages[1]]
+    assert schema == old_schema
+    assert (old_messages, old_schema) == (snapshot_messages, snapshot_schema)
+    assert oracle.build_request(arm, *ARGS) == (snapshot_messages, snapshot_schema)
+    assert oracle_v2.decode is oracle.decode
+    assert oracle_v2.decode(arm, json.dumps({"labels": LABELS[arm]}), *ARGS) == {
+        "status": "ok",
+        "labels": LABELS[arm],
+    }
+
+
+def test_v2_rejects_changed_v1_system_message(monkeypatch):
+    original = oracle.build_request
+
+    def changed(*args):
+        messages, fmt = original(*args)
+        messages[0]["content"] = "다른 시스템 메시지"
+        return messages, fmt
+
+    monkeypatch.setattr(oracle, "build_request", changed)
+    with pytest.raises(ValueError, match="oracle v1 system message differs"):
+        oracle_v2.build_request("presence", *ARGS)
