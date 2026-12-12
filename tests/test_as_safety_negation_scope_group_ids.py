@@ -175,7 +175,7 @@ def test_explicit_abstention_requires_empty_cues(arm):
     }
 
 
-@pytest.mark.parametrize("group_id", ["G000", "G002", "C001", None, 1, [], "G01"])
+@pytest.mark.parametrize("group_id", ["G000", "G002", "C001", None, 1, [], "G01", " ", "G001 "])
 def test_unknown_group_ids_are_rejected(group_id):
     result = _decode("grouped", "E001", [{**NEGATION, "group_id": group_id}])
     assert result == {
@@ -196,7 +196,7 @@ def test_mismatched_group_and_cue_id_rejected():
     }
 
 
-@pytest.mark.parametrize("cue_id", ["C005", "E001", "C999", False, {}, None])
+@pytest.mark.parametrize("cue_id", ["C005", "E001", "C999", False, {}, None, " ", "C001 "])
 def test_cue_id_must_be_visible_and_correct_role(cue_id):
     result = _decode("grouped", "E001", [{**NEGATION, "cue_id": cue_id}])
     assert result == {
@@ -228,6 +228,7 @@ def test_duplicate_cue_also_duplicate_group():
     assert result["status"] == "scope_cue_duplicate" and result["group_status"] == "decode_invalid"
 
 
+@pytest.mark.parametrize("arm", grouped.ARMS)
 @pytest.mark.parametrize(
     "field,value,status",
     [
@@ -235,10 +236,15 @@ def test_duplicate_cue_also_duplicate_group():
         ("relation", "invalid", "scope_cue_relation_invalid"),
         ("kind", None, "scope_cue_kind_invalid"),
         ("relation", 0, "scope_cue_relation_invalid"),
+        ("kind", " ", "scope_cue_kind_invalid"),
+        ("relation", " ", "scope_cue_relation_invalid"),
+        ("kind", "negation ", "scope_cue_kind_invalid"),
+        ("relation", "applies_to_event ", "scope_cue_relation_invalid"),
     ],
 )
-def test_grouped_label_validation_uses_historical_contract(field, value, status):
-    assert _decode("grouped", "E001", [{**NEGATION, field: value}]) == {
+def test_grouped_label_validation_uses_historical_contract(arm, field, value, status):
+    cue = NEGATION if arm == "grouped" else _flat(NEGATION)
+    assert _decode(arm, "E001", [{**cue, field: value}]) == {
         "status": status,
         "group_status": "decode_invalid",
         "core": None,
@@ -252,12 +258,15 @@ def test_grouped_label_validation_uses_historical_contract(field, value, status)
     [
         (None, "response_type_invalid"),
         ("", "invalid_json"),
+        (" \t\n ", "invalid_json"),
         ("[]", "scope_ids_fields_invalid"),
         ('{"core_id":null,"cues":[],"extra":true}', "scope_ids_fields_invalid"),
         ('{"core_id":null,"core_id":null,"cues":[]}', "duplicate_key"),
         ('{"core_id":1e400,"cues":[]}', "nonfinite_number"),
         ('{"core_id":null,"cues":null}', "scope_cues_invalid"),
         ('{"core_id":"E999","cues":[]}', "scope_core_id_invalid"),
+        ('{"core_id":" ","cues":[]}', "scope_core_id_invalid"),
+        ('{"core_id":"E001 ","cues":[]}', "scope_core_id_invalid"),
     ],
 )
 def test_strict_parser_and_core_shape_errors_identical(arm, raw, status):
@@ -301,3 +310,16 @@ def test_inventory_provenance_still_checked_by_flat_contract():
         grouped.build_request("grouped", MESSAGE, COORDINATE, inv, GROUPS)
     with pytest.raises(ValueError, match="source or anchor identity"):
         grouped.decode("compact", "{}", MESSAGE, COORDINATE, inv, GROUPS)
+
+
+@pytest.mark.parametrize("arm", grouped.ARMS)
+def test_json_outer_whitespace_is_distinct_from_empty_response(arm):
+    # Surrounding JSON whitespace is legal; an explicit null/empty payload
+    # still communicates abstention, unlike a whitespace-only response.
+    raw = ' \n{"core_id":null,"cues":[]}\t '
+    assert grouped.decode(arm, raw, MESSAGE, COORDINATE, INVENTORY, GROUPS) == {
+        "status": "ok",
+        "group_status": "ok",
+        "core": None,
+        "cues": [],
+    }

@@ -172,6 +172,43 @@ def test_coverage_selects_max_coverage_then_smallest_list_count():
     assert set(artifact["inventory_sha256"][runner.SELECTED]) == {i["id"] for i in runner.items()}
 
 
+def test_group_feasibility_wins_conflict_with_complete_retained_coverage(monkeypatch):
+    # The actual cohort happens to tie these criteria for its winner; this
+    # controlled comparison expressly puts them in opposition.
+    preferred = "cue_aware_grouping_e8_c16"
+    competitor = "original_rank_e8_c16"
+    monkeypatch.setattr(
+        runner, "CONFIGS", {name: runner.CONFIGS[name] for name in ("wide", preferred, competitor)}
+    )
+
+    def controlled_fresh(group_feasible, complete_retained):
+        return {
+            "group_feasibility": {
+                "joint_retained_all_required_group_feasible": {"numerator": group_feasible}
+            },
+            "all_required": {"event": {"retained_all_required": {"numerator": complete_retained}}},
+            "candidate_counts": {
+                "per_event_request": {
+                    "core": {"retained": {"total": 176}},
+                    "cues": {"retained": {"total": 352}},
+                }
+            },
+        }
+
+    controlled = {
+        "modes": {
+            "wide": {},
+            preferred: {"fresh": controlled_fresh(19, 19)},
+            competitor: {"fresh": controlled_fresh(18, 20)},
+        }
+    }
+    monkeypatch.setattr(runner, "summarize_pruning", lambda items, inventories: controlled)
+    assert runner.coverage_result()["selected_config"] == preferred
+    monkeypatch.setattr(runner, "SELECTED", competitor)
+    with pytest.raises(ValueError, match="configuration selection differs"):
+        runner.coverage_result()
+
+
 def test_scalar_baselines_reused_without_completing_again(plan, monkeypatch):
     cohort = runner.items()
     prior = runner.wide.old_result()

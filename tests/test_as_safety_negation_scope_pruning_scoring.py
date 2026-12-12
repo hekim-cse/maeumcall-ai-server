@@ -252,3 +252,32 @@ def test_actual_ng_source_only_pruning_and_historical_scope():
     assert selection["fresh"]["normalized_no_cue_control_counts"]["count"] == 4
     assert selection["selection"]["fresh"]["full_structure_exact_accuracy"]["numerator"] == 0
     assert selection["historical_regression"]["other_event"] is None
+
+
+@pytest.mark.parametrize(
+    "field,value", [("id", " "), ("id", "G001 "), ("signals", (" ",)), ("signals", ("\t\n",))]
+)
+def test_whitespace_group_metadata_rejected(collision, field, value):
+    item, inv, plan, _ = collision
+    # The unmodified fixture is valid; changing just one metadata value must
+    # be rejected for its own contract failure, not by a later score check.
+    assert (
+        summarize_pruning([item], {"wide": {"test": inv}, "compact": {"test": plan}})["wide_config"]
+        == "wide"
+    )
+    plan = replace(plan, group_metadata=(replace(plan.group_metadata[0], **{field: value}),))
+    with pytest.raises(ValueError, match="metadata identity differs"):
+        summarize_pruning([item], {"wide": {"test": inv}, "compact": {"test": plan}})
+
+
+@pytest.mark.parametrize("group_status", [" ", "\t\n", "duplicate_group "])
+def test_whitespace_group_outcome_status_rejected(collision, group_status):
+    item, _, plan, row = collision
+    assert (
+        summarize_selection_groups([item], {"test": plan}, [row])["fresh"][
+            "duplicate_group_attempt_rows"
+        ]
+        == 1
+    )
+    with pytest.raises(ValueError, match="invalid group outcome status"):
+        summarize_selection_groups([item], {"test": plan}, [dict(row, group_status=group_status)])

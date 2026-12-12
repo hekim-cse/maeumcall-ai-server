@@ -179,6 +179,8 @@ def test_unmarked_source_remains_fully_grouped_and_ranked(kiwi):
     "kwargs",
     [
         {"strategy": "invalid"},
+        {"strategy": " \t"},
+        {"strategy": "cue_aware_grouping "},
         {"max_core_candidates": 32},
         {"max_core_candidates": True},
         {"max_cue_candidates": 80},
@@ -188,3 +190,9 @@ def test_unmarked_source_remains_fully_grouped_and_ranked(kiwi):
 def test_reject_undeclared_pruning_parameters(kiwi, kwargs):
     with pytest.raises(ValueError):
         prune_scope_candidates("화면이 나옵니다.", (1, 0, 3), kiwi=kiwi, **kwargs)
+
+
+@pytest.mark.parametrize("message", ["", " ", " \t\n "])
+def test_blank_source_utterance_rejected_before_pruning(kiwi, message):
+    with pytest.raises(ValueError, match="source_text_invalid"):
+        prune_scope_candidates(message, (1, 0, 1), kiwi=kiwi)
