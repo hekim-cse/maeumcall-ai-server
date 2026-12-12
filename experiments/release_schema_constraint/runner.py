@@ -106,7 +106,11 @@ def run(args):
     from main import app
 
     protocol_path = args.protocol.resolve()
-    if protocol_path not in {PROTOCOL.resolve(), PROTOCOL.with_name("protocol_v2.json").resolve()}:
+    if protocol_path not in {
+        PROTOCOL.resolve(),
+        PROTOCOL.with_name("protocol_v2.json").resolve(),
+        PROTOCOL.with_name("protocol_v3.json").resolve(),
+    }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
     if not (
@@ -158,6 +162,9 @@ def run(args):
         "platform": platform.platform(),
         "weights_sha256": protocol["model_weight_sha256"],
         "schema_source_sha256": digest_bytes(Path(inspect.getfile(build_schema)).read_bytes()),
+        "alphabet_source_sha256": digest_bytes(Path(__file__).with_name("alphabet.py").read_bytes())
+        if Path(__file__).with_name("alphabet.py").exists()
+        else None,
         "runner_source_sha256": digest_bytes(Path(__file__).read_bytes()),
         "software": {
             name: version(name)
@@ -184,7 +191,8 @@ def run(args):
                 operation,
                 state,
                 current.get("scenario_state"),
-                conditioned=current["arm"] in {"conditioned", "alphabet_conditioned"},
+                conditioned=current["arm"]
+                in {"conditioned", "alphabet_conditioned", "hangul_conditioned"},
                 current_fields=context.get("current_fields"),
                 alternative_times=context.get("alternative_times"),
             )
@@ -199,17 +207,28 @@ def run(args):
                 raise ValueError("Unexpected model token limit")
             if schema is not None:
                 start = time.perf_counter()
-                if current["arm"].startswith("alphabet_"):
+                if current["arm"].startswith("hangul_"):
+                    from experiments.release_schema_constraint.alphabet import (
+                        build_hangul_complete_prefix_fn,
+                    )
+
+                    kw["prefix_allowed_tokens_fn"] = build_hangul_complete_prefix_fn(
+                        schema, tokenizer_data
+                    )
+                elif current["arm"].startswith("alphabet_"):
                     from experiments.release_schema_constraint.alphabet import (
                         configured_json_parser,
                     )
 
                     parser = configured_json_parser(schema, tokenizer_data)
+                    kw["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
+                        tokenizer_data, parser
+                    )
                 else:
                     parser = JsonSchemaParser(schema)
-                kw["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
-                    tokenizer_data, parser
-                )
+                    kw["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
+                        tokenizer_data, parser
+                    )
                 record["constraint_setup_seconds"] = time.perf_counter() - start
             record["input_tokens"] = int(kw["input_ids"].shape[-1])
             then = time.perf_counter()

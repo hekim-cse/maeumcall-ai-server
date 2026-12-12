@@ -95,3 +95,51 @@ def test_kanana_partial_korean_text_cannot_end_early(kanana_tokenizer_data, valu
         outcomes.append((parser.can_end(), tokenizer.eos_token_id in allowed))
     # Same pinned tokenizer and schema; only the initial alphabet differs.
     assert outcomes == [(True, True), (False, False)]
+
+
+def test_hangul_alphabet_extension_is_deterministic_and_does_not_modify_original():
+    from experiments.release_schema_constraint.alphabet import hangul_complete_tokenizer_data
+
+    original = SimpleNamespace(tokenizer_alphabet="가a", tokenizer_tree=object())
+    extended = hangul_complete_tokenizer_data(original)
+    assert original.tokenizer_alphabet == "가a"
+    assert extended.tokenizer_tree is original.tokenizer_tree
+    assert "눌" in extended.tokenizer_alphabet and "꽃" in extended.tokenizer_alphabet
+    assert len(set(extended.tokenizer_alphabet)) == len(extended.tokenizer_alphabet)
+    assert (
+        hangul_complete_tokenizer_data(extended).tokenizer_alphabet == extended.tokenizer_alphabet
+    )
+
+
+@pytest.mark.parametrize("value", ["눌", "꽃", "덟"])
+def test_kanana_split_byte_korean_prefix_and_completion(kanana_tokenizer_data, value):
+    from experiments.release_schema_constraint.alphabet import build_hangul_complete_prefix_fn
+
+    tokenizer, data = kanana_tokenizer_data
+    assert value not in data.tokenizer_alphabet
+    incomplete = '{"fields":{"value":"' + value
+    prefix_ids = tokenizer.encode(incomplete, add_special_tokens=False)
+    suffix_ids = tokenizer.encode('"}}', add_special_tokens=False)
+    prompt_token = tokenizer.bos_token_id
+    if prompt_token is None:
+        prompt_token = tokenizer.eos_token_id
+    old = build_alphabet_prefix_fn(SCHEMA, data).token_enforcer
+    new = build_hangul_complete_prefix_fn(SCHEMA, data).token_enforcer
+    outcomes = []
+    for enforcer in (old, new):
+        sequence = [prompt_token]
+        for token in prefix_ids:
+            assert token in enforcer.get_allowed_tokens(sequence).allowed_tokens
+            sequence.append(token)
+        allowed = enforcer.get_allowed_tokens(sequence).allowed_tokens
+        parser = enforcer.prefix_states[tuple(sequence)].parser
+        outcomes.append((parser.can_end(), tokenizer.eos_token_id in allowed))
+        if enforcer is new:
+            for token in suffix_ids:
+                assert token in enforcer.get_allowed_tokens(sequence).allowed_tokens
+                sequence.append(token)
+            allowed = enforcer.get_allowed_tokens(sequence).allowed_tokens
+            assert tokenizer.eos_token_id in allowed
+            assert enforcer.prefix_states[tuple(sequence)].parser.can_end()
+            assert tokenizer.decode(sequence[1:], skip_special_tokens=True) == incomplete + '"}}'
+    assert outcomes == [(True, True), (False, False)]
