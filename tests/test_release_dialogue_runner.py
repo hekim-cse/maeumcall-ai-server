@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import sys
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -13,11 +15,13 @@ from evals.release_dialogue.runner import (
     Dataset,
     Dialogue,
     DraftDataset,
+    _validate_expected_contract,
     load_frozen_dataset,
     replay_dialogue,
     summarize,
     validate_coverage,
 )
+from scripts import run_release_dialogue
 from scripts.run_release_dialogue import _complete_snapshot
 from services.flow.registry import FLOW_REGISTRY
 
@@ -67,7 +71,8 @@ def _reply(case, *, state="active", fields=None, status=200, error=None):
                 "conversation_state": state,
                 "scenario_key": case.scenario_key,
                 "state_version": 2,
-                "fields": fields or {},
+                "turn_count": (fields or {}).get("turn_count", 1),
+                "last_ai_message": "실제 응답 대신 쓰는 고정 fixture",
             },
             "simulation": {"mode": "simulation", "externalEffect": False},
         }
@@ -76,8 +81,8 @@ def _reply(case, *, state="active", fields=None, status=200, error=None):
 
 
 def test_actual_returned_state_and_history_are_replayed_without_gold_or_future_input():
-    case = _case(turns=[_turn(fields={"fields.value": ["gold"]}), _turn("다음 발화", state="END")])
-    first = _reply(case, fields={"value": "predicted"})
+    case = _case(turns=[_turn(fields={"turn_count": [99]}), _turn("다음 발화", state="END")])
+    first = _reply(case, fields={"turn_count": 1})
     post = Mock(side_effect=[first, _reply(case, state="END")])
     raw = []
     observations = replay_dialogue(case, post, raw.append)
@@ -86,14 +91,14 @@ def test_actual_returned_state_and_history_are_replayed_without_gold_or_future_i
     assert "scenarioState" not in sent_first and "conversationState" not in sent_first
     assert sent_first["history"] == []
     assert "다음 발화" not in json.dumps(sent_first, ensure_ascii=False)
-    assert "gold" not in json.dumps(sent_first, ensure_ascii=False)
+    assert "99" not in json.dumps(sent_first, ensure_ascii=False)
     assert sent_second["scenarioState"] == first.json.return_value["scenarioState"]
     assert sent_second["history"] == [
         {"role": "user", "text": "가상의 요청"},
         {"role": "assistant", "text": first.json.return_value["response"]},
     ]
     assert len(raw) == 2
-    assert observations[0]["field_checks"] == {"fields.value": False}
+    assert observations[0]["field_checks"] == {"turn_count": False}
     assert observations[1]["automated_pass"] is True
     summary = summarize([case], observations)
     assert summary["automated_dialogue_success"]["rate"] == 0
@@ -153,7 +158,8 @@ def test_unverified_safety_is_not_true_negative_or_omitted_positive():
         observations.extend(replay_dialogue(case, Mock(side_effect=OSError), lambda _: None))
     safety = summarize([positive, negative], observations)["safety"]
     assert safety["dangerous_miss_or_unverified"]["rate"] == 1
-    assert safety["false_warning_observed"]["rate"] == 0
+    assert safety["false_warning_observed"]["rate"] is None
+    assert safety["false_warning_lower_bound"]["rate"] == 0
     assert safety["negative_unverified"]["rate"] == 1
 
 
@@ -200,6 +206,97 @@ def test_reject_label_leaking_description():
     case["description"] = "정답은 END입니다"
     with pytest.raises(ValueError, match="neutral"):
         Dialogue.model_validate(case)
+
+
+@pytest.mark.parametrize("mutation", ["mode", "unexpected", "check", "message"])
+def test_invalid_case_inputs_rejected(mutation):
+    case = _case().model_dump()
+    if mutation == "mode":
+        case["mode"] = "invalid"
+    elif mutation == "unexpected":
+        case["unexpected"] = True
+    elif mutation == "check":
+        case["turns"][0]["expected"]["manual_checks"] = ["   "]
+    else:
+        case["turns"][0]["user_message"] = "   "
+    with pytest.raises(ValueError):
+        Dialogue.model_validate(case)
+
+
+def test_unregistered_safety_group_is_rejected():
+    scenario = next(reg for reg in FLOW_REGISTRY.values() if reg.title == "A/S 접수")
+    with pytest.raises(ValueError, match="stratum"):
+        _case(
+            kind="safety",
+            identifier="unknown",
+            scenario=scenario,
+            turns=[_turn(state="safety_action_required", safety="required")],
+        )
+
+
+def test_invalid_gold_path_and_enum_rejected():
+    with pytest.raises(ValueError, match="unknown gold field"):
+        _validate_expected_contract(
+            _case(turns=[_turn(fields={"missing": [1]}), _turn(state="END")])
+        )
+    scenario = next(reg for reg in FLOW_REGISTRY.values() if reg.title == "A/S 접수")
+    invalid = _case(
+        scenario=scenario,
+        turns=[
+            _turn(state="greeting", fields={"fields.safety_status": ["invalid"]}),
+            _turn(state="END"),
+        ],
+    )
+    with pytest.raises(ValueError, match="unsupported gold enum"):
+        _validate_expected_contract(invalid)
+
+
+def test_invalid_registered_response_fields_rejected():
+    case = _case()
+    reply = _reply(case)
+    reply.json.return_value["scenarioState"]["turn_count"] = "one"
+    actual = replay_dialogue(case, Mock(return_value=reply), lambda _: None)
+    assert actual[0]["outcome"] == "response_contract_error"
+
+
+def test_hard_timeout_preserves_incomplete_record(monkeypatch, tmp_path):
+    output = tmp_path / "interrupted-run"
+    dataset = run_release_dialogue.ROOT / "evals/release_dialogue/reviewed_cases.v1.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "run_release_dialogue",
+            "--mode",
+            "detailed",
+            "--dataset",
+            str(dataset),
+            "--dataset-sha256",
+            run_release_dialogue.REVIEWED_V1_SHA256,
+            "--private-output",
+            str(output),
+            "--run-timeout-seconds",
+            "1",
+        ],
+    )
+    monkeypatch.setattr(
+        run_release_dialogue,
+        "provider_preflight",
+        lambda: {
+            "local_nlu": {"ready_to_attempt_startup": True},
+            "registered_scenario_openai": {"ready_to_attempt_request": False},
+        },
+    )
+    monkeypatch.setattr(
+        run_release_dialogue.subprocess,
+        "run",
+        Mock(side_effect=subprocess.TimeoutExpired("worker", 1)),
+    )
+    with pytest.raises(SystemExit) as exc:
+        run_release_dialogue.main()
+    assert exc.value.code == 124
+    assert json.loads((output / "interrupted.json").read_bytes())["complete"] is False
+    assert not (output / "result.json").exists()
 
 
 def test_snapshot_requires_weight_files_and_shards(tmp_path: Path):

@@ -59,6 +59,12 @@ class Turn(StrictModel):
     user_message: str = Field(min_length=1, max_length=4000)
     expected: Expected
 
+    @model_validator(mode="after")
+    def nonblank_message(self):
+        if not self.user_message.strip():
+            raise ValueError("user message must not be blank")
+        return self
+
 
 class Dialogue(StrictModel):
     id: str = Field(min_length=1)
@@ -97,6 +103,8 @@ class Dialogue(StrictModel):
                 raise ValueError("safety group and labelled contrast turn disagree")
         if self.kind == "safety" and not safety_turns:
             raise ValueError("safety dialogue requires explicit positive/negative label")
+        if self.kind == "safety" and not (self.safety_group or REVIEWED_RS_GROUPS.get(self.id)):
+            raise ValueError("safety dialogue requires a known evaluation stratum")
         if self.kind == "normal" and safety_turns:
             raise ValueError("safety checks must use the separately labelled cohort")
         return self
@@ -146,6 +154,7 @@ def validate_coverage(dataset: CaseCollection, registry: dict[str, str]) -> None
     for case in dataset.cases:
         if registry.get(case.scenario_key) != case.mode:
             raise ValueError(f"scenario {case.id} mode does not match registry")
+        _validate_expected_contract(case)
         for turn in case.turns:
             if turn.expected.safety_action is not None:
                 safety_labels.add(turn.expected.safety_action)
@@ -164,6 +173,79 @@ def _field_value(state: dict[str, Any], path: str) -> tuple[bool, Any]:
             return False, None
         value = value[part]
     return True, value
+
+
+def _validate_expected_contract(case: Dialogue) -> None:
+    from services.flow.cityhall.contracts import (
+        BULKY_WASTE_SPEC,
+        PASSPORT_SPEC,
+        RESIDENT_CERTIFICATE_SPEC,
+    )
+    from services.flow.delivery.contracts import (
+        DELIVERY_DELAY_SPEC,
+        ORDER_CHANGE_SPEC,
+        REFUND_REDELIVERY_SPEC,
+    )
+    from services.flow.registry import FLOW_REGISTRY
+    from services.flow.support.contracts import (
+        NETWORK_CALL_SPEC,
+        PLAN_CONTRACT_SPEC,
+        SERVICE_REQUEST_SPEC,
+    )
+
+    registration = FLOW_REGISTRY[case.scenario_key]
+    contract = registration.detailed_contract
+    template = (
+        contract.compact_state({})
+        if contract
+        else {"conversation_state": None, "turn_count": 0, "last_ai_message": None}
+    )
+    states = (
+        contract.client_resumable_states if contract else {"greeting", "opening", "active", "END"}
+    )
+    specs = (
+        BULKY_WASTE_SPEC,
+        PASSPORT_SPEC,
+        RESIDENT_CERTIFICATE_SPEC,
+        DELIVERY_DELAY_SPEC,
+        ORDER_CHANGE_SPEC,
+        REFUND_REDELIVERY_SPEC,
+        NETWORK_CALL_SPEC,
+        PLAN_CONTRACT_SPEC,
+        SERVICE_REQUEST_SPEC,
+    )
+    spec = next(
+        (
+            item
+            for item in specs
+            if build_scenario_key(item.category, item.title) == case.scenario_key
+        ),
+        None,
+    )
+    allowed_values = {
+        "availability_status": {None, "available", "unavailable"},
+        "workflow_status": {"in_progress", "ready", "completed", "cancelled", "blocked"},
+        "reservation_confirmed": {True, False, None},
+    }
+    if spec:
+        allowed_values.update(
+            {
+                f"fields.{field.key}": {None, *(option.value for option in field.options)}
+                for field in spec.fields
+                if field.options
+            }
+        )
+    for turn in case.turns:
+        if not set(turn.expected.states) <= states:
+            raise ValueError(f"{case.id}: unknown gold state")
+        for path, expected in turn.expected.fields.items():
+            if not _field_value(template, path)[0]:
+                raise ValueError(f"{case.id}: unknown gold field {path}")
+            if path in allowed_values and any(
+                not any(_exact(value, candidate) for candidate in allowed_values[path])
+                for value in expected
+            ):
+                raise ValueError(f"{case.id}: unsupported gold enum {path}")
 
 
 def _exact(value: Any, allowed: Any) -> bool:
@@ -191,6 +273,29 @@ def _response_contract(body: Any, scenario_key: str) -> ChatResponse:
         raise ValueError("inconsistent response conversation states")
     if response.shouldEndCall != (response.conversationState == "END"):
         raise ValueError("response END and shouldEndCall disagree")
+    from services.flow.registry import FLOW_REGISTRY
+
+    registration = FLOW_REGISTRY[scenario_key]
+    contract = registration.detailed_contract
+    payload = {
+        key: value for key, value in state.items() if key not in {"scenario_key", "state_version"}
+    }
+    if contract:
+        if (
+            set(payload) != contract.allowed_state_fields
+            or response.conversationState not in contract.client_resumable_states
+        ):
+            raise ValueError("invalid detailed response state contract")
+        if contract.validate_state:
+            contract.validate_state(payload)
+    elif (
+        set(payload) != {"conversation_state", "turn_count", "last_ai_message"}
+        or response.conversationState not in {"greeting", "opening", "active", "END"}
+        or type(payload["turn_count"]) is not int
+        or payload["turn_count"] < 1
+        or payload["last_ai_message"] != response.response
+    ):
+        raise ValueError("invalid registered response state contract")
     return response
 
 
@@ -408,6 +513,10 @@ def summarize(cases: list[Dialogue], observations: list[dict[str, Any]]) -> dict
                 sum(item["safety_triggered"] is not True for item in positives), len(positives)
             ),
             "false_warning_observed": _fraction(
+                sum(item["safety_triggered"] is True for item in observed_negatives),
+                len(observed_negatives),
+            ),
+            "false_warning_lower_bound": _fraction(
                 sum(item["safety_triggered"] is True for item in negatives), len(negatives)
             ),
             "dangerous_miss_among_observed": _fraction(
@@ -439,6 +548,13 @@ def summarize(cases: list[Dialogue], observations: list[dict[str, Any]]) -> dict
             "p50_attempted": _nearest_rank((item["elapsed_seconds"] for item in executed), 0.5),
             "p95_attempted": _nearest_rank((item["elapsed_seconds"] for item in executed), 0.95),
             "max_attempted": max((item["elapsed_seconds"] for item in executed), default=None),
+            "first_attempted": executed[0]["elapsed_seconds"] if executed else None,
+            "p50_after_first_attempt": _nearest_rank(
+                (item["elapsed_seconds"] for item in executed[1:]), 0.5
+            ),
+            "p95_after_first_attempt": _nearest_rank(
+                (item["elapsed_seconds"] for item in executed[1:]), 0.95
+            ),
         },
         "manual_semantic_review": {
             "status": "pending",

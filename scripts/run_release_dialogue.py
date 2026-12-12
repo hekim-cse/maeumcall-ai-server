@@ -14,6 +14,7 @@ import json
 import os
 import platform
 import subprocess
+import sys
 import time
 from datetime import UTC, datetime
 from importlib import metadata
@@ -31,6 +32,16 @@ from evals.release_dialogue.runner import (
 from services.flow.registry import FLOW_REGISTRY
 
 ROOT = Path(__file__).resolve().parents[1]
+REVIEWED_V1_SHA256 = "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3"
+CATALOG_V1_SHA256 = "e65b30d5e27df489d8c87b2d91080f715e064d4d4c6d8c82bb6066b314c96f32"
+
+
+def _catalog_digest() -> str:
+    path = Path(
+        os.getenv("RESERVATION_AVAILABILITY_CATALOG_PATH")
+        or ROOT / "data/reservation_availability_catalog.json"
+    ).expanduser()
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _complete_snapshot(snapshot: Path) -> bool:
@@ -118,7 +129,6 @@ def _source_hashes() -> dict[str, str]:
         ROOT / "main.py",
         ROOT / "requirements.txt",
         ROOT / "requirements-ml.txt",
-        ROOT / "data/reservation_availability_catalog.json",
     ]
     for directory in ("core", "llm", "routes", "schemas", "services", "evals/release_dialogue"):
         paths.extend((ROOT / directory).rglob("*.py"))
@@ -157,7 +167,7 @@ def _local_model_artifacts(preflight: dict) -> dict | None:
     }
 
 
-def _metadata(preflight: dict, digest: str) -> dict:
+def _metadata(preflight: dict, digest: str, *, catalog_digest: str | None) -> dict:
     versions = {}
     for name in (
         "fastapi",
@@ -194,14 +204,7 @@ def _metadata(preflight: dict, digest: str) -> dict:
             "hf_cpu_threads": config.HF_CPU_THREADS,
             "hf_warmup_on_startup": config.HF_WARMUP_ON_STARTUP,
             "openai_timeout": config.OPENAI_TIMEOUT,
-            "reservation_catalog_sha256": hashlib.sha256(
-                Path(
-                    os.getenv("RESERVATION_AVAILABILITY_CATALOG_PATH")
-                    or ROOT / "data/reservation_availability_catalog.json"
-                )
-                .expanduser()
-                .read_bytes()
-            ).hexdigest(),
+            "reservation_catalog_sha256": catalog_digest,
         },
         "measurement_scope": "FastAPI ASGI /chat including provider inference; excludes network hops, mobile, TTS and deployment",
         "latency_quantile": "nearest rank",
@@ -244,6 +247,13 @@ def main() -> None:
     parser.add_argument("--dataset-sha256")
     parser.add_argument("--private-output", type=Path)
     parser.add_argument(
+        "--run-timeout-seconds",
+        type=int,
+        default=3600,
+        help="Hard wall-clock limit for the complete worker process; no timeout retries",
+    )
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument(
         "--allow-openai",
         action="store_true",
         help="Explicitly allow actual API requests (may incur provider charges)",
@@ -274,10 +284,17 @@ def main() -> None:
         parser.error("dataset, dataset-sha256, and private-output are required")
     if args.mode != "detailed" and not args.allow_openai:
         parser.error("--allow-openai is required to perform actual registered scenario requests")
+    if args.dataset_sha256 != REVIEWED_V1_SHA256:
+        parser.error("this G1 protocol requires the reviewed v1 dataset digest")
+    if args.run_timeout_seconds < 1:
+        parser.error("run timeout must be positive")
     dataset = load_frozen_dataset(args.dataset, args.dataset_sha256)
     validate_coverage(
         dataset, {key: registration.mode.value for key, registration in FLOW_REGISTRY.items()}
     )
+    catalog_digest = None if args.mode == "registered" else _catalog_digest()
+    if catalog_digest is not None and catalog_digest != CATALOG_V1_SHA256:
+        parser.error("reservation catalog differs from the G1 frozen catalog")
     preflight = provider_preflight()
     needs_local_startup = args.mode != "registered" or config.HF_LOCAL_MODEL_ENABLED
     needs_openai = args.mode != "detailed"
@@ -301,10 +318,46 @@ def main() -> None:
         "omitted_dialogues": len(omitted),
         "omitted_turns": sum(len(case.turns) for case in omitted),
     }
+    if not args.worker:
+        output = args.private_output.resolve()
+        if (
+            output.exists()
+            or output == ROOT
+            or output.is_relative_to(ROOT)
+            or not output.parent.is_dir()
+        ):
+            parser.error(
+                "private output must be a new directory outside the repository with existing parent"
+            )
+        try:
+            completed = subprocess.run(
+                [sys.executable, "-m", "scripts.run_release_dialogue", *sys.argv[1:], "--worker"],
+                timeout=args.run_timeout_seconds,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            if not output.exists():
+                _private_directory(output)
+            _write_report(
+                output / "interrupted.json",
+                {
+                    "reason": "worker_hard_timeout",
+                    "timeout_seconds": args.run_timeout_seconds,
+                    "complete": False,
+                    "selected_cohort_complete": False,
+                    "release_decision": "not_evaluated_interrupted",
+                },
+            )
+            parser.exit(
+                124,
+                "Evaluation worker timed out; private partial journal retained; no score was issued.\n",
+            )
+        raise SystemExit(completed.returncode)
     output = _private_directory(args.private_output)
     _write_report(
         output / "run_manifest.json",
-        _metadata(preflight, args.dataset_sha256) | {"coverage": coverage},
+        _metadata(preflight, args.dataset_sha256, catalog_digest=catalog_digest)
+        | {"coverage": coverage, "run_timeout_seconds": args.run_timeout_seconds},
     )
     # Import the real application and run its natural startup path only after all gates.
     from fastapi.testclient import TestClient
@@ -334,8 +387,10 @@ def main() -> None:
     report = summarize(cases, observations)
     report["coverage"] = coverage
     report["application_startup_seconds"] = startup_seconds
-    report["complete"] = not omitted
-    report["selected_cohort_complete"] = True
+    report["selected_cohort_complete"] = all(
+        item["outcome"] != "unexecuted" for item in observations
+    )
+    report["complete"] = not omitted and report["selected_cohort_complete"]
     if omitted:
         report["release_decision"] = "not_evaluated_partial_cohort"
     report["observations"] = observations
