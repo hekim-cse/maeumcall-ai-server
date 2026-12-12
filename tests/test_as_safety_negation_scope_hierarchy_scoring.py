@@ -260,3 +260,30 @@ def test_scoring_rejects_inconsistent_stage_evidence(data, mutation):
         prior[0]["arm"] = "wide"
     with pytest.raises(ValueError):
         summarize_hierarchy(items, plans, selection, kind, relation, baseline, prior)
+
+
+@pytest.mark.parametrize(
+    ("stage", "labels"),
+    [
+        ("kind", {"C001": "invalid"}),
+        ("kind", {"C001": " "}),
+        ("kind", {"C001": "negation "}),
+        ("kind", {"C999": "negation"}),
+        ("kind", {"C001": "negation", "C999": "uncertainty"}),
+        ("kind", {"C001": "negation", "C002": "negation"}),
+        ("relation", {"C001": "invalid"}),
+        ("relation", {"C001": " "}),
+        ("relation", {"C001": "applies_to_event "}),
+        ("relation", {"C999": "applies_to_event"}),
+        ("relation", {"C001": "applies_to_event", "C999": "other_event"}),
+        ("relation", {"C001": "applies_to_event", "C002": "other_event"}),
+    ],
+)
+def test_scoring_rejects_invalid_label_maps_even_when_status_ok(data, stage, labels):
+    """A claimed successful head cannot bypass enum or exact-ID-set admission."""
+    items, plans, selection, kind, relation, baseline, prior = copy.deepcopy(data)
+    head = kind if stage == "kind" else relation
+    assert head[0]["status"] == "ok"
+    head[0]["labels"] = labels
+    with pytest.raises(ValueError):
+        summarize_hierarchy(items, plans, selection, kind, relation, baseline, prior)

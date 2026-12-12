@@ -65,3 +65,7 @@
 ## 5. 검증
 
 [공개 결과](../../evals/structured_nlu/results/as-safety-negation-scope-hierarchy-development.v1.json) SHA-256 `6dfc5358732fe47508a7a193462a9f88b02a5e22dfaab6661812db65e823d0d8`, 집계 SHA-256 `fb018fcf847f9f3526f3aab4f9ea2706d34cdaeed6e8aebc7010e32ec32afa3e`. `python -m scripts.audit_as_safety_negation_scope_hierarchy --public-result <RESULT>`로 고정 계획, 선택·후속 자격, 정규화 결과 및 집계를 검증한다. 원시 기록은 저장소 밖에 보관하며 `--selection-dir <DIR1> --label-dir <DIR2>`로 실행자 재생 및 두 phase 기록 런타임 일치를 검증할 수 있다. 이는 원시 기록·메타데이터 일치 검증, 토큰/지연 재측정이나 외부 런타임 인증이 아니다. AWS/KT 미사용; 실험 컨테이너 제거/Docker 종료.
+
+### 리뷰 후 실행 경계 보강
+
+사전 고정된 기존 실행 소스와 58회 결과는 변경하지 않았다. 후속 프로토콜용 `scripts/as_safety_fixed_evidence_session_v3.py`는 선택 단계에서 기록된 런타임을 인자로 받고 자체 attestation으로 캡처한 기준과 **증거 디렉터리 생성·준비 호출 전에** 비교한다. 기록 재생에서도 같은 start 읽기에서 기대 상태와 비교한다. 원자적 런타임 거래를 보장하는 것은 아니다. `scripts/as_safety_hierarchy_execution_v2.py`는 두 비공개 증거 루트의 동등·중첩을 거절하고 결과 경로를 양쪽과 비교(호출 전·게시 전), 검증된 선택의 양쪽 head 요청만 허용한다. 다음 신규 프로토콜에서 두 모듈을 함께 고정해서 사용한다. 기존 평가의 비공개 감사에서는 양쪽 시작 런타임 일치와 기록 그대로의 재생을 확인했다. 새 실행 경계는 합성 테스트로 검증했다. 정규화 스코어러 진입점의 잘못된 enum·공백 라벨·미등록/미선택 ID 회귀도 추가했다.
