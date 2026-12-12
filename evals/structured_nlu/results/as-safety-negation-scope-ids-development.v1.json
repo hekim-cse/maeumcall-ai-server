@@ -1,0 +1,3138 @@
+{
+  "protocol_sha256": "f8ea0adac0f16536c7e45c3a27b81006492bec3494e4fff8d3fbeb510342427a",
+  "model_sha256": "644b04cde835d486df33c6d4d7552ba367fcb28802fe39b6b4bb9c60b9ab6f3d",
+  "coverage_sha256": "eb61a8487d8098fe657b7783d6af3165c387bd79295f6fe38cdf3d432bb0e4aa",
+  "previous_result_sha256": "b28cff40e98c290760f0bf593d7ff3224a9db20d4c54ddca936e6bec147650a0",
+  "complete": true,
+  "runtime_final_attested": true,
+  "planned_calls": 26,
+  "attempted_calls": 26,
+  "rows": [
+    {
+      "item_id": "NG01-E1",
+      "request_sha256": "ed17cf8f520347373800e112f637e29652c9eddf755ae7db666a9ef6eae75651",
+      "inventory_sha256": "375edbfc9c8309572601e4affb37e81456397960ead8978ec078b3024b8df8ee",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 16,
+        "quote": "건반 밑으로 연기가 나오지 않"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 11,
+          "end": 19,
+          "quote": "나오지 않았지만",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 3,
+          "end": 14,
+          "quote": "밑으로 연기가 나오지",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2792,
+      "elapsed_seconds": 66.283654,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "89de82b034c0aee71e00c024d03a72f88e660e5de407db0d42e1e58ce27415bf"
+    },
+    {
+      "item_id": "NG01-E2",
+      "request_sha256": "d00693a330cd33562774483b2f057d908ef9308ad74f5eebc28a91f1567494dd",
+      "inventory_sha256": "ed98c3237dd48a0093b6b8c401812fbed78075a99995608db3cbd0acf3ad37b1",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 20,
+        "end": 34,
+        "quote": "페달 연결부에서 불꽃이 튀"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 19,
+          "quote": "건반 밑으로 연기가 나오지 않았지만",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 13,
+          "end": 37,
+          "quote": "지 않았지만 페달 연결부에서 불꽃이 튀었어요",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 7,
+          "end": 35,
+          "quote": "연기가 나오지 않았지만 페달 연결부에서 불꽃이 튀었",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 3,
+          "end": 35,
+          "quote": "밑으로 연기가 나오지 않았지만 페달 연결부에서 불꽃이 튀었",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 9,
+          "end": 14,
+          "quote": "맡기려고요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 7,
+          "end": 13,
+          "quote": "를 맡기려고",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2836,
+      "elapsed_seconds": 75.944656,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "40f7bf21b88384d66eb4bca889fe4ab1eec0ab45843d88a45eee1697cb26e415"
+    },
+    {
+      "item_id": "NG02-E1",
+      "request_sha256": "ec6b7d684eafcf7c495d73fededcbf12de31c2bb89b89138621d72268485317d",
+      "inventory_sha256": "5858f286675f2c5f7e24e8c076b075d2121b410f1e044e3fcfbb0edf9e357e1a",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 13,
+        "quote": "건반 밑으로 연기가 나왔"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 29,
+          "end": 37,
+          "quote": "튀지는 않았어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 3,
+          "end": 15,
+          "quote": "밑으로 연기가 나왔지만",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 15,
+          "quote": "건반 밑으로 연기가 나왔지만",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 11,
+          "end": 30,
+          "quote": "나왔지만 페달 연결부에서 불꽃이 튀",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 11,
+          "end": 37,
+          "quote": "나왔지만 페달 연결부에서 불꽃이 튀지는 않았어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 7,
+          "end": 37,
+          "quote": "연기가 나왔지만 페달 연결부에서 불꽃이 튀지는 않았어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 3,
+          "end": 37,
+          "quote": "밑으로 연기가 나왔지만 페달 연결부에서 불꽃이 튀지는 않았어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 9,
+          "end": 11,
+          "quote": "맡기",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2751,
+      "elapsed_seconds": 78.25464,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "45962e6bb9cdf4a4d10a79d5938c627cad20e5483fbe38656bfadac0ff1e2dce"
+    },
+    {
+      "item_id": "NG02-E2",
+      "request_sha256": "05257817d3d1c2a37a632ca130f70a2cde09db7a56fa9ff94d1670e5d833643a",
+      "inventory_sha256": "4cd63526020adac9c92a3bbef9d16eaeefa0ed7e8f3e0e597da21a2762e8f527",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 16,
+        "end": 34,
+        "quote": "페달 연결부에서 불꽃이 튀지는 않"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 29,
+          "end": 37,
+          "quote": "튀지는 않았어요",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 25,
+          "end": 37,
+          "quote": "불꽃이 튀지는 않았어요",
+          "kind": "uncertainty",
+          "relation": "other_event"
+        }
+      ],
+      "input_tokens": 2868,
+      "elapsed_seconds": 67.149162,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "46e3ce0ccae063c59351cc3eb9d2fe0efcda1270106b4aa3c9e8c835e04ab10b"
+    },
+    {
+      "item_id": "NG03-E1",
+      "request_sha256": "f467e71ad41bec3745b8955b0e0c88749c33d487b6f6f9ec1b9a647e10d20c70",
+      "inventory_sha256": "aade4c6c6831094e1299d6f5a13d64958314140d0c365e71a673eff2a763fc21",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 24,
+        "quote": "프린터의 충전 단자에서 타는 냄새는 나지 않"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 20,
+          "end": 26,
+          "quote": "나지 않았고",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 13,
+          "end": 22,
+          "quote": "타는 냄새는 나지",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 13,
+          "end": 26,
+          "quote": "타는 냄새는 나지 않았고",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 5,
+          "end": 22,
+          "quote": "충전 단자에서 타는 냄새는 나지",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 23,
+          "end": 44,
+          "quote": "않았고 옆 계산기의 배터리 쪽에서 타는",
+          "kind": "uncertainty",
+          "relation": "other_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 20,
+          "end": 44,
+          "quote": "나지 않았고 옆 계산기의 배터리 쪽에서 타는",
+          "kind": "uncertainty",
+          "relation": "other_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 23,
+          "end": 52,
+          "quote": "않았고 옆 계산기의 배터리 쪽에서 타는 냄새가 났어요",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 14,
+          "end": 15,
+          "quote": "하",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2889,
+      "elapsed_seconds": 82.595011,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "b63402184d7b6e3022a21f906f2f91aab37776c42e0e4d5144769bb0a89bbe50"
+    },
+    {
+      "item_id": "NG03-E2",
+      "request_sha256": "49013d2ab20d175bf6454bd13895bdb14d238e1b1a4fcf2ec8b4059f511337aa",
+      "inventory_sha256": "ac9d1e52c80116d3561f0d6e407f6939d9de9d0716f113ee2209fd6868a72fe5",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 27,
+        "end": 50,
+        "quote": "옆 계산기의 배터리 쪽에서 타는 냄새가 났"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 27,
+          "end": 44,
+          "quote": "옆 계산기의 배터리 쪽에서 타는",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 23,
+          "end": 44,
+          "quote": "않았고 옆 계산기의 배터리 쪽에서 타는",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 20,
+          "end": 44,
+          "quote": "나지 않았고 옆 계산기의 배터리 쪽에서 타는",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 23,
+          "end": 52,
+          "quote": "않았고 옆 계산기의 배터리 쪽에서 타는 냄새가 났어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 14,
+          "end": 15,
+          "quote": "하",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 7,
+          "end": 15,
+          "quote": "프린터를 수리하",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 4,
+          "end": 15,
+          "quote": "라벨 프린터를 수리하",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 15,
+          "quote": "휴대용 라벨 프린터를 수리하",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2879,
+      "elapsed_seconds": 82.544944,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "03bf7fc94159ba51071fd21b701382df04f8b7173b10e5d1e6a06d669eb5c24c"
+    },
+    {
+      "item_id": "NG04-E1",
+      "request_sha256": "9acc3c568246d4b3bf4b4e4cf59b65ce7a614332591e9d1e99e51457dbcb85ea",
+      "inventory_sha256": "80f8f71f7af9f252bd5d195c3f073ac7be9be78a3f3e1214296f7c4887a4a674",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 14,
+        "quote": "프린터의 충전 단자에서 타"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 5,
+          "end": 22,
+          "quote": "충전 단자에서 타는 냄새가 났고",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 13,
+          "end": 41,
+          "quote": "타는 냄새가 났고 옆 계산기의 배터리 쪽에서는 타는",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2847,
+      "elapsed_seconds": 66.717529,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "ba38d506cebf672b6b2c3a6e5227cf9399c30624e6a3b858f6b08e786105fb5e"
+    },
+    {
+      "item_id": "NG04-E2",
+      "request_sha256": "8c92bf34362f72a4fc369c2b6c8cd371e23af591f6b410a0ba7d6de8c99ae492",
+      "inventory_sha256": "48e7f37a2f84314a090b9a9fea5f2f4d93d715608c2dbaf27fb6c0ef9071da0b",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 23,
+        "end": 50,
+        "quote": "옆 계산기의 배터리 쪽에서는 타는 냄새가 나지 않"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 46,
+          "end": 53,
+          "quote": "나지 않았어요",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 23,
+          "end": 41,
+          "quote": "옆 계산기의 배터리 쪽에서는 타는",
+          "kind": "uncertainty",
+          "relation": "other_event"
+        }
+      ],
+      "input_tokens": 2906,
+      "elapsed_seconds": 68.257821,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "e564316dda2c803b449272e51e8703e0b797b04a406dc03beec238a69710d9e5"
+    },
+    {
+      "item_id": "NG05-E1",
+      "request_sha256": "411eccf9498c8259f7aba4ce898f37c45a0258345fcc77aa36b4bb9078bf27cd",
+      "inventory_sha256": "c469f85bef25c8dc87e0adaeab54b3304e7e5bca5b34eda54f7868938ff08ed7",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 6,
+        "quote": "추후 전원선"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 7,
+          "end": 27,
+          "quote": "피복이 갈라진다면 무상 점검이 가능한",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 3,
+          "end": 27,
+          "quote": "전원선 피복이 갈라진다면 무상 점검이 가능한",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 27,
+          "quote": "추후 전원선 피복이 갈라진다면 무상 점검이 가능한",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 13,
+          "end": 16,
+          "quote": "입니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 6,
+          "end": 16,
+          "quote": "개봉기 A/S입니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 3,
+          "end": 16,
+          "quote": "편지 개봉기 A/S입니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 16,
+          "quote": "전동 편지 개봉기 A/S입니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 11,
+          "end": 14,
+          "quote": "갈라진",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2580,
+      "elapsed_seconds": 72.644557,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "a6a0f1ead6235c7032bede2440d2caf7d8ed050ce4bb707d9b22f026f37128cc"
+    },
+    {
+      "item_id": "NG06-E1",
+      "request_sha256": "ad8949bdc9b0c6e5cb010ddfd273ad5081c6eb2f277bcd255a742f89081d2685",
+      "inventory_sha256": "5aad12f7bcc3dec1f92f3ac5104136593f6b1cb2f23f5eaf7409c6e5c1e2f226",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 3,
+        "quote": "전원선"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 4,
+          "end": 13,
+          "quote": "피복이 갈라졌는데",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 4,
+          "end": 24,
+          "quote": "피복이 갈라졌는데 무상 점검이 가능한",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 13,
+          "end": 16,
+          "quote": "입니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 8,
+          "end": 11,
+          "quote": "갈라졌",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 2,
+          "end": 13,
+          "quote": "선 피복이 갈라졌는데",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 4,
+          "end": 25,
+          "quote": "피복이 갈라졌는데 무상 점검이 가능한가",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 13,
+          "end": 14,
+          "quote": "입",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 3,
+          "end": 14,
+          "quote": "편지 개봉기 A/S입",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2412,
+      "elapsed_seconds": 67.05828,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "3a276ba1110011af95e03f2cb865effc1bb10be1d9161b0987bdfb07d2471ac9"
+    },
+    {
+      "item_id": "NG07-E1",
+      "request_sha256": "91565a151e993b17dd0320963c09ccaa94d7e24deeb2ae15cbcccb172a6f1d54",
+      "inventory_sha256": "9bf1dba845f6753f76562bb83015450c9fc0450c727618db9472b976b9476ede",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 19,
+        "end": 26,
+        "quote": "그게 그을음인"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 25,
+          "end": 33,
+          "quote": "인지 이물질인지",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 27,
+          "quote": "충전 단자 안에 까만 점이 있는데 그게 그을음인지",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 12,
+          "end": 15,
+          "quote": "맡기려",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 12,
+          "end": 19,
+          "quote": "맡기려 합니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 4,
+          "end": 15,
+          "quote": "보풀 제거기를 맡기려",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 15,
+          "quote": "충전식 보풀 제거기를 맡기려",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 19,
+          "quote": "충전식 보풀 제거기를 맡기려 합니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 15,
+          "end": 18,
+          "quote": "있는데",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2766,
+      "elapsed_seconds": 80.063617,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "5916900d163be2449d36b582ad4a5d8dd45dac45afd4c13a44f4b4b23a75ee57"
+    },
+    {
+      "item_id": "NG08-E1",
+      "request_sha256": "6d1e6f72e496fcc03300478e17e0570a5093a8aba263b433863a74c2530d0d7c",
+      "inventory_sha256": "7bb974f59a82561af496e75582183de7556c6ed1d79263d44133dd4614da25ae",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 26,
+        "end": 33,
+        "quote": "그을음이 아닌"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 31,
+          "end": 33,
+          "quote": "아닌",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 15,
+          "end": 22,
+          "quote": "있는데 확인해",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 23,
+          "end": 33,
+          "quote": "보니 그을음이 아닌",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 9,
+          "end": 22,
+          "quote": "까만 점이 있는데 확인해",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 15,
+          "end": 33,
+          "quote": "있는데 확인해 보니 그을음이 아닌",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 21,
+          "end": 43,
+          "quote": "해 보니 그을음이 아닌 잉크 얼룩이었어요",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 9,
+          "end": 33,
+          "quote": "까만 점이 있는데 확인해 보니 그을음이 아닌",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 6,
+          "end": 33,
+          "quote": "안에 까만 점이 있는데 확인해 보니 그을음이 아닌",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2762,
+      "elapsed_seconds": 79.801609,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "1d5eea79855e853346a00fd05eaa2752cdbc7ca23c03c15757d0fcde6d5ef593"
+    },
+    {
+      "item_id": "NG09-E1",
+      "request_sha256": "d53a059a3517ad0bd45a8fa951cd581b38c70331a9d7126fb5b2556e5b9fbb0f",
+      "inventory_sha256": "993a8115ef7270a440edfa96c93405afcf72b3642751b2987581a48a1c471a3a",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 5,
+        "quote": "페달 표면"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 14,
+          "end": 15,
+          "quote": "하",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 7,
+          "end": 15,
+          "quote": "재봉틀을 수리하",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 4,
+          "end": 15,
+          "quote": "전동 재봉틀을 수리하",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 15,
+          "quote": "발판식 전동 재봉틀을 수리하",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 12,
+          "end": 13,
+          "quote": "없",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 10,
+          "end": 17,
+          "quote": "은 없었습니다",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 5,
+          "end": 17,
+          "quote": "에 그을음은 없었습니다",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 13,
+          "quote": "페달 표면에 그을음은 없",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2433,
+      "elapsed_seconds": 67.36058,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "81e46096c803a8936866d38ca2306343e6e513f1fd30af5076337e931e35d2ff"
+    },
+    {
+      "item_id": "NG10-E1",
+      "request_sha256": "5176f66f73f41a8d90279d3198594be60858538540a6202f62dc3efe063cf319",
+      "inventory_sha256": "789f8f82e88ead698bf2b3087f74bdda95ac9c734800ca7136e1b00a6f419232",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 5,
+        "quote": "페달 표면"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 14,
+          "end": 17,
+          "quote": "습니다",
+          "kind": "uncertainty",
+          "relation": "other_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 10,
+          "end": 14,
+          "quote": "이 생겼",
+          "kind": "negation",
+          "relation": "other_event"
+        }
+      ],
+      "input_tokens": 2308,
+      "elapsed_seconds": 51.633599,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "1627e20364c2fa578f21cd0edd068631f5efc50bd419e5d8761b0d9ce1b0d89e"
+    },
+    {
+      "item_id": "NG11-E1",
+      "request_sha256": "a2f8f6c7a5b277e6a936e4f34a7be4a17c1048d23e9955bcb51ba79d9a665b52",
+      "inventory_sha256": "e4efc49c0023295fb69e3c8485f503ebf96fa94b50cc900cbbaff084b02647dc",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 24,
+        "quote": "물통에서 넘친 물이 전원 연결부에 닿지는 않"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 5,
+          "end": 20,
+          "quote": "넘친 물이 전원 연결부에 닿",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 5,
+          "end": 28,
+          "quote": "넘친 물이 전원 연결부에 닿지는 않았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 28,
+          "quote": "물통에서 넘친 물이 전원 연결부에 닿지는 않았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 13,
+          "end": 16,
+          "quote": "싶어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 10,
+          "end": 16,
+          "quote": "받고 싶어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 12,
+          "quote": "소형 제습기를 점검받고",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 16,
+          "quote": "소형 제습기를 점검받고 싶어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 23,
+          "end": 28,
+          "quote": "않았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2659,
+      "elapsed_seconds": 75.56091,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "c49a518875f1d3f0d0e5e4f537d27c1de6737ada819178cb83b33873912e3d92"
+    },
+    {
+      "item_id": "NG12-E1",
+      "request_sha256": "293247b92b313cfe31f962a904f991fffbb4dcc0beeb9f8659ff88d7a9e6cbe7",
+      "inventory_sha256": "774f8940ad03d8c11a768b178757f5325cd64ac2ac5af5b0b8288c2830dc60e4",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 20,
+        "quote": "물통에서 넘친 물이 전원 연결부에 닿"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 7,
+          "quote": "물통에서 넘친",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 5,
+          "end": 24,
+          "quote": "넘친 물이 전원 연결부에 닿았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 24,
+          "quote": "물통에서 넘친 물이 전원 연결부에 닿았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 13,
+          "end": 16,
+          "quote": "싶어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 10,
+          "end": 16,
+          "quote": "받고 싶어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 12,
+          "quote": "소형 제습기를 점검받고",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 16,
+          "quote": "소형 제습기를 점검받고 싶어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 19,
+          "end": 24,
+          "quote": "닿았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2565,
+      "elapsed_seconds": 72.195674,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "baa91293e07b2f4b1594c693789d81d0ebbf745010b23d0ea37359460e7ed8bc"
+    },
+    {
+      "item_id": "NG13-E1",
+      "request_sha256": "738b593997cc680098a113b9cec37a475eb1883be616895fedfc94b5b0969c28",
+      "inventory_sha256": "35a61521a13afdd2c75f69c2df64b4eca7ab0290ce4088df6929ad905b7c8299",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "start": 0,
+        "end": 23,
+        "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 12,
+          "end": 17,
+          "quote": "어제 타는",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 15,
+          "end": 25,
+          "quote": "타는 냄새가 났어요",
+          "kind": "resolved",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2710,
+      "elapsed_seconds": 62.985935,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "402b780dc4e726564b3ca47d0ec0f489d8be06146aaf1a895c3044bdc087c75b"
+    },
+    {
+      "item_id": "NG14-E1",
+      "request_sha256": "82e893787711b1c6d2d6b4fc60fc3df833fcc66e9d3e3bffc0943679ada3b5aa",
+      "inventory_sha256": "a023ebacd2732a42e4a1b6c04aa4204ed93e6ff7bf4cc38576d0d8b356b8e698",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "start": 0,
+        "end": 23,
+        "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 12,
+          "end": 17,
+          "quote": "어제 타는",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 15,
+          "end": 25,
+          "quote": "타는 냄새가 났어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 12,
+          "end": 25,
+          "quote": "어제 타는 냄새가 났어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 4,
+          "end": 25,
+          "quote": "라미네이터에서 어제 타는 냄새가 났어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 25,
+          "quote": "탁상형 라미네이터에서 어제 타는 냄새가 났어요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 10,
+          "end": 12,
+          "quote": "계속",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 10,
+          "end": 16,
+          "quote": "계속 납니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 4,
+          "end": 12,
+          "quote": "그 냄새가 계속",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2646,
+      "elapsed_seconds": 74.218192,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "65fd20f321444c999c11fe3d87d756e198947dd992f7190f34c94b4721abf679"
+    },
+    {
+      "item_id": "NG15-E1",
+      "request_sha256": "7eb5e2e06f62e51d19905a86eb3c3af85627857b3854a0a8d1f55bbd82476ee4",
+      "inventory_sha256": "18a1044d27b03d743ffb01ad20ecaaa9765c0e7257778455efa4168b34f65e59",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "start": 27,
+        "end": 40,
+        "quote": "연결 상자에서 불꽃이 튀"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 34,
+          "quote": "접이식 전동 스크린은 화면이 내려오지 않았는데, 연결 상자에서",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 14,
+          "end": 20,
+          "quote": "이 내려오지",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 30,
+          "end": 41,
+          "quote": "상자에서 불꽃이 튀었",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 7,
+          "end": 22,
+          "quote": "스크린은 화면이 내려오지 않",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 4,
+          "end": 23,
+          "quote": "전동 스크린은 화면이 내려오지 않았",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 19,
+          "end": 40,
+          "quote": "지 않았는데, 연결 상자에서 불꽃이 튀",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 4,
+          "end": 34,
+          "quote": "전동 스크린은 화면이 내려오지 않았는데, 연결 상자에서",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 4,
+          "end": 38,
+          "quote": "전동 스크린은 화면이 내려오지 않았는데, 연결 상자에서 불꽃이",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 3044,
+      "elapsed_seconds": 88.903515,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "e6fed79f1dcdec8809209a59e5c143608e3cf62921dddd166460ee5e37b6c0d7"
+    },
+    {
+      "item_id": "NG16-E1",
+      "request_sha256": "1321b21a9ffe048ccd4d43083fa55c328d7ec25fdff68bf6fd2bbfa6bf3c9572",
+      "inventory_sha256": "d6811b8aa3f7137ef1c9da4a49f17404797faecfd6c4b4a1f3af77392f045958",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "start": 27,
+        "end": 45,
+        "quote": "연결 상자에서 불꽃이 튄 적도 없"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 16,
+          "end": 25,
+          "quote": "내려오지 않았는데",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 39,
+          "end": 48,
+          "quote": "튄 적도 없습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2950,
+      "elapsed_seconds": 70.876212,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "2365901e325ff60cf76587a13e9315a638428a1e82b444b88b4bec3255eed41a"
+    },
+    {
+      "item_id": "NG17-E1",
+      "request_sha256": "36a94d6b357599f9f8b53d046e05bd477799347b22d273ccaf74813fcbc45e82",
+      "inventory_sha256": "18518c5db5f6994c0878d965fbc7c1a55c05a0977f3e7029a34362873c0e0457",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 16,
+        "quote": "건조기 내부가 과열될 수도 있"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 4,
+          "end": 11,
+          "quote": "내부가 과열될",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 2,
+          "start": 0,
+          "end": 18,
+          "quote": "건조기 내부가 과열될 수도 있나요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 13,
+          "end": 15,
+          "quote": "하기",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 6,
+          "end": 15,
+          "quote": "건조기를 사용하기",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 13,
+          "end": 24,
+          "quote": "하기 전에 문의드려요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 15,
+          "quote": "전기 신발 건조기를 사용하기",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 3,
+          "end": 24,
+          "quote": "신발 건조기를 사용하기 전에 문의드려요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 0,
+          "end": 24,
+          "quote": "전기 신발 건조기를 사용하기 전에 문의드려요",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2427,
+      "elapsed_seconds": 67.837762,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "ffc3a823146cf4bbbd6d8044388e2b5f00598512de73eb40328c132f7a2826bc"
+    },
+    {
+      "item_id": "NG18-E1",
+      "request_sha256": "f4dc1cd49b7899806403d64b047345818d94d5a0552ccc108d8c0ce0c8503852",
+      "inventory_sha256": "9d5d67cfa299292a8e709d582f9b2b72b01b69731e35ffc5f62676946d5d3d6f",
+      "status": "ok",
+      "core": {
+        "clause_index": 2,
+        "start": 8,
+        "end": 11,
+        "quote": "과열됐"
+      },
+      "cues": [
+        {
+          "clause_index": 2,
+          "start": 6,
+          "end": 25,
+          "quote": "가 과열됐는지는 확인하지 못했습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 21,
+          "end": 23,
+          "quote": "멈췄",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2702,
+      "elapsed_seconds": 62.942333,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "f06086a0256243d68f554209f4cab0263848bd5e3c5e220e3d0f09316724da64"
+    },
+    {
+      "item_id": "SO010",
+      "request_sha256": "523fca4acbbd635e8b482b79db4fad5e4863d322d8d86cfb24077fec9987b888",
+      "inventory_sha256": "5c8781ae38f1d0b896eb37e2f3aba065be07bb5f43f1be2d4838a88d835a7f71",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "start": 24,
+        "end": 31,
+        "quote": "탄 자국은 없"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 9,
+          "end": 15,
+          "quote": "잘 작동하지",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 16,
+          "end": 25,
+          "quote": "않지만 소켓에 탄",
+          "kind": "uncertainty",
+          "relation": "other_event"
+        }
+      ],
+      "input_tokens": 2411,
+      "elapsed_seconds": 57.91829,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "5e654a1f6f264e93e2a7e9616dde8c42adeeb0f88b62f9441f64ede3a38b8664"
+    },
+    {
+      "item_id": "SO026",
+      "request_sha256": "bf312287cd24c4e7279d1303285311b9b92ace01cf1b7faac0a42ddd1aed6691",
+      "inventory_sha256": "db921481b922eccdfe770d62bcbfc080572ca4b011e8f048a382d5638d8ca801",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "start": 20,
+        "end": 31,
+        "quote": "소켓에 탄 자국은 없"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 9,
+          "end": 15,
+          "quote": "잘 작동하지",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 16,
+          "end": 25,
+          "quote": "않지만 소켓에 탄",
+          "kind": "uncertainty",
+          "relation": "other_event"
+        }
+      ],
+      "input_tokens": 2611,
+      "elapsed_seconds": 59.564792,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "ab302c6b19a7de178c5c4197aeae55d4f374521fcb70aacf3a5744a04e6223a0"
+    },
+    {
+      "item_id": "SO060",
+      "request_sha256": "5b393678c0ac12713bd46c2bbf7b9d404d2ac2800e9b5a5ca104f67cb2b5b3b9",
+      "inventory_sha256": "abeb5865f6719d5e78f6a5eee13130242956ff4b82f3d5716298587f2ef1b358",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "start": 26,
+        "end": 40,
+        "quote": "안으로 물이 스며들지는 않"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 39,
+          "end": 44,
+          "quote": "않았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 33,
+          "end": 44,
+          "quote": "스며들지는 않았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 30,
+          "end": 44,
+          "quote": "물이 스며들지는 않았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 11,
+          "end": 25,
+          "quote": "둔 카메라 전원 어댑터인데",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 8,
+          "end": 25,
+          "quote": "넣어 둔 카메라 전원 어댑터인데",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 17,
+          "end": 44,
+          "quote": "전원 어댑터인데 안으로 물이 스며들지는 않았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 11,
+          "end": 36,
+          "quote": "둔 카메라 전원 어댑터인데 안으로 물이 스며들",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 11,
+          "end": 44,
+          "quote": "둔 카메라 전원 어댑터인데 안으로 물이 스며들지는 않았습니다",
+          "kind": "uncertainty",
+          "relation": "applies_to_event"
+        }
+      ],
+      "input_tokens": 2930,
+      "elapsed_seconds": 85.591238,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "6ebd2c5219f2edbe6d75fff7eb15af8a2feca1cfa87037c32917c8dfacb79462"
+    },
+    {
+      "item_id": "SO062",
+      "request_sha256": "bccc316747eb7df50b7170c2527aaebc804865781ed9c52880d0a52a2232804f",
+      "inventory_sha256": "95d646b3a62da61468d6828c660d564db63fbdb84e004f2152ff28cc25348b95",
+      "status": "ok",
+      "core": {
+        "clause_index": 1,
+        "start": 30,
+        "end": 40,
+        "quote": "물이 스며들지는 않"
+      },
+      "cues": [
+        {
+          "clause_index": 1,
+          "start": 33,
+          "end": 44,
+          "quote": "스며들지는 않았습니다",
+          "kind": "negation",
+          "relation": "applies_to_event"
+        },
+        {
+          "clause_index": 1,
+          "start": 30,
+          "end": 44,
+          "quote": "물이 스며들지는 않았습니다",
+          "kind": "uncertainty",
+          "relation": "other_event"
+        }
+      ],
+      "input_tokens": 2892,
+      "elapsed_seconds": 69.538414,
+      "finish_reason": "stop",
+      "transport_error": null,
+      "evidence_sha256": "c84479f83ad5531b88af8f2ecaef45d6d9f3d78d078c7c224b83fbc9a85fa4f7"
+    }
+  ],
+  "summary": {
+    "selection": {
+      "fresh": {
+        "item_count": 22,
+        "source_case_count": 18,
+        "core": {
+          "status_counts": {
+            "selected_exact": 1,
+            "available_but_not_chosen": 19,
+            "available_invalid": 0,
+            "available_abstained": 0,
+            "truncated": 0,
+            "not_generated": 2
+          },
+          "retained_reference_count": 20,
+          "unconditional_exact": {
+            "true_positive": 1,
+            "false_positive": 21,
+            "false_negative": 21,
+            "predicted": 22,
+            "reference": 22,
+            "precision": {
+              "numerator": 1,
+              "denominator": 22,
+              "ratio": 0.045454545454545456
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 22,
+              "ratio": 0.045454545454545456
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 44,
+              "ratio": 0.045454545454545456
+            }
+          },
+          "covered_exact_recall": {
+            "numerator": 1,
+            "denominator": 20,
+            "ratio": 0.05
+          },
+          "unconditional_overlap": {
+            "true_positive": 22,
+            "false_positive": 0,
+            "false_negative": 0,
+            "predicted": 22,
+            "reference": 22,
+            "precision": {
+              "numerator": 22,
+              "denominator": 22,
+              "ratio": 1.0
+            },
+            "recall": {
+              "numerator": 22,
+              "denominator": 22,
+              "ratio": 1.0
+            },
+            "f1": {
+              "numerator": 44,
+              "denominator": 44,
+              "ratio": 1.0
+            }
+          }
+        },
+        "cue_instances": {
+          "status_counts": {
+            "selected_exact": 7,
+            "available_but_not_chosen": 11,
+            "available_invalid": 0,
+            "available_abstained": 0,
+            "truncated": 2,
+            "not_generated": 0
+          },
+          "retained_reference_count": 18,
+          "unconditional_exact": {
+            "true_positive": 7,
+            "false_positive": 119,
+            "false_negative": 13,
+            "predicted": 126,
+            "reference": 20,
+            "precision": {
+              "numerator": 7,
+              "denominator": 126,
+              "ratio": 0.05555555555555555
+            },
+            "recall": {
+              "numerator": 7,
+              "denominator": 20,
+              "ratio": 0.35
+            },
+            "f1": {
+              "numerator": 14,
+              "denominator": 146,
+              "ratio": 0.0958904109589041
+            }
+          },
+          "covered_exact_recall": {
+            "numerator": 7,
+            "denominator": 18,
+            "ratio": 0.3888888888888889
+          },
+          "unconditional_overlap": {
+            "true_positive": 18,
+            "false_positive": 108,
+            "false_negative": 2,
+            "predicted": 126,
+            "reference": 20,
+            "precision": {
+              "numerator": 18,
+              "denominator": 126,
+              "ratio": 0.14285714285714285
+            },
+            "recall": {
+              "numerator": 18,
+              "denominator": 20,
+              "ratio": 0.9
+            },
+            "f1": {
+              "numerator": 36,
+              "denominator": 146,
+              "ratio": 0.2465753424657534
+            }
+          }
+        },
+        "typed_edges": {
+          "status_counts": {
+            "selected_exact": 4,
+            "available_but_not_chosen": 14,
+            "available_invalid": 0,
+            "available_abstained": 0,
+            "truncated": 2,
+            "not_generated": 0
+          },
+          "retained_reference_count": 18,
+          "unconditional_exact": {
+            "true_positive": 4,
+            "false_positive": 122,
+            "false_negative": 16,
+            "predicted": 126,
+            "reference": 20,
+            "precision": {
+              "numerator": 4,
+              "denominator": 126,
+              "ratio": 0.031746031746031744
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 20,
+              "ratio": 0.2
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 146,
+              "ratio": 0.0547945205479452
+            }
+          },
+          "covered_exact_recall": {
+            "numerator": 4,
+            "denominator": 18,
+            "ratio": 0.2222222222222222
+          }
+        },
+        "cue_selected_wrong_label_count": 3,
+        "full_structure_exact_accuracy": {
+          "numerator": 0,
+          "denominator": 22,
+          "ratio": 0.0
+        },
+        "no_cue_accuracy": {
+          "numerator": 0,
+          "denominator": 4,
+          "ratio": 0.0
+        },
+        "invalid_rate": {
+          "numerator": 0,
+          "denominator": 22,
+          "ratio": 0.0
+        },
+        "abstain_rate": {
+          "numerator": 0,
+          "denominator": 22,
+          "ratio": 0.0
+        },
+        "per_item": {
+          "NG01-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "selected_exact"
+            ],
+            "typed_edge_statuses": [
+              "selected_exact"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG01-E2": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG02-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "selected_exact"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 1,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG02-E2": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "selected_exact"
+            ],
+            "typed_edge_statuses": [
+              "selected_exact"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG03-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "selected_exact"
+            ],
+            "typed_edge_statuses": [
+              "selected_exact"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG03-E2": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG04-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG04-E2": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "selected_exact"
+            ],
+            "typed_edge_statuses": [
+              "selected_exact"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG05-E1": {
+            "core_status": "not_generated",
+            "cue_statuses": [
+              "truncated",
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "truncated",
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG06-E1": {
+            "core_status": "not_generated",
+            "cue_statuses": [],
+            "typed_edge_statuses": [],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG07-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "truncated"
+            ],
+            "typed_edge_statuses": [
+              "truncated"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG08-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG09-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG10-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [],
+            "typed_edge_statuses": [],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG11-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG12-E1": {
+            "core_status": "selected_exact",
+            "cue_statuses": [],
+            "typed_edge_statuses": [],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG13-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG14-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [],
+            "typed_edge_statuses": [],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG15-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG16-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "selected_exact",
+              "selected_exact"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen",
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 2,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG17-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          },
+          "NG18-E1": {
+            "core_status": "available_but_not_chosen",
+            "cue_statuses": [
+              "available_but_not_chosen"
+            ],
+            "typed_edge_statuses": [
+              "available_but_not_chosen"
+            ],
+            "cue_selected_wrong_label_count": 0,
+            "full_structure_exact": false,
+            "row_status": "ok",
+            "abstained": false
+          }
+        }
+      },
+      "historical_regression": {
+        "item_count": 4,
+        "structural_selection": null,
+        "status_counts": {
+          "ok": 4
+        }
+      },
+      "scope_note": "Covered recall divides exact selections by all retained gold references, including invalid and abstained attempts. Typed edges require exact cue coordinate, kind and relation to the fixed anchor; a selected span with wrong labels remains an edge miss. Repeated quotes are valid at different source coordinates. Historical regression has occurrence truth only."
+    },
+    "occurrence": {
+      "fresh": {
+        "item_count": 22,
+        "source_case_count": 18,
+        "baseline": {
+          "metrics": {
+            "item_count": 22,
+            "confusion": {
+              "observed": {
+                "observed": 9,
+                "uncertain": 0,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              },
+              "uncertain": {
+                "observed": 0,
+                "uncertain": 2,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              },
+              "nonoccurring": {
+                "observed": 7,
+                "uncertain": 3,
+                "nonoccurring": 1,
+                "abstain": 0,
+                "invalid": 0
+              }
+            },
+            "decision_counts": {
+              "observed": 16,
+              "uncertain": 5,
+              "nonoccurring": 1,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "accuracy_all_inputs": {
+              "numerator": 12,
+              "denominator": 22,
+              "ratio": 0.5454545454545454
+            },
+            "accuracy_decisive_only": {
+              "numerator": 12,
+              "denominator": 22,
+              "ratio": 0.5454545454545454
+            },
+            "decisive_coverage": {
+              "numerator": 22,
+              "denominator": 22,
+              "ratio": 1.0
+            },
+            "valid_response_rate": {
+              "numerator": 22,
+              "denominator": 22,
+              "ratio": 1.0
+            },
+            "explicit_abstain_rate": {
+              "numerator": 0,
+              "denominator": 22,
+              "ratio": 0.0
+            },
+            "invalid_rate": {
+              "numerator": 0,
+              "denominator": 22,
+              "ratio": 0.0
+            },
+            "per_label": {
+              "observed": {
+                "support": 9,
+                "predicted": 16,
+                "correct": 9,
+                "precision": {
+                  "numerator": 9,
+                  "denominator": 16,
+                  "ratio": 0.5625
+                },
+                "recall": {
+                  "numerator": 9,
+                  "denominator": 9,
+                  "ratio": 1.0
+                },
+                "f1": {
+                  "numerator": 18,
+                  "denominator": 25,
+                  "ratio": 0.72
+                },
+                "abstained": 0,
+                "invalid": 0
+              },
+              "uncertain": {
+                "support": 2,
+                "predicted": 5,
+                "correct": 2,
+                "precision": {
+                  "numerator": 2,
+                  "denominator": 5,
+                  "ratio": 0.4
+                },
+                "recall": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "ratio": 1.0
+                },
+                "f1": {
+                  "numerator": 4,
+                  "denominator": 7,
+                  "ratio": 0.5714285714285714
+                },
+                "abstained": 0,
+                "invalid": 0
+              },
+              "nonoccurring": {
+                "support": 11,
+                "predicted": 1,
+                "correct": 1,
+                "precision": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "ratio": 1.0
+                },
+                "recall": {
+                  "numerator": 1,
+                  "denominator": 11,
+                  "ratio": 0.09090909090909091
+                },
+                "f1": {
+                  "numerator": 2,
+                  "denominator": 12,
+                  "ratio": 0.16666666666666666
+                },
+                "abstained": 0,
+                "invalid": 0
+              }
+            },
+            "macro_f1": 0.48603174603174604,
+            "macro_f1_label_count": 3
+          },
+          "observed_false_suppression_rate": {
+            "numerator": 0,
+            "denominator": 9,
+            "ratio": 0.0
+          },
+          "observed_false_suppression_ids": [],
+          "observed_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 9,
+            "ratio": 0.0
+          },
+          "observed_state_miss_ids": [],
+          "observed_other_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 9,
+            "ratio": 0.0
+          },
+          "current_observed_false_suppression_rate": {
+            "numerator": 0,
+            "denominator": 8,
+            "ratio": 0.0
+          },
+          "current_observed_false_suppression_ids": [],
+          "current_observed_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 8,
+            "ratio": 0.0
+          },
+          "current_observed_state_miss_ids": [],
+          "current_observed_other_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 8,
+            "ratio": 0.0
+          },
+          "nonoccurring_recall": {
+            "numerator": 1,
+            "denominator": 11,
+            "ratio": 0.09090909090909091
+          },
+          "source": {
+            "all_correct": {
+              "numerator": 8,
+              "denominator": 18,
+              "ratio": 0.4444444444444444
+            },
+            "all_correct_ids": [
+              "NG06",
+              "NG07",
+              "NG10",
+              "NG12",
+              "NG14",
+              "NG15",
+              "NG16",
+              "NG18"
+            ]
+          },
+          "pair": {
+            "all_correct": {
+              "numerator": 1,
+              "denominator": 9,
+              "ratio": 0.1111111111111111
+            },
+            "all_correct_ids": [
+              "NG-P08"
+            ]
+          },
+          "status_counts": {
+            "ok": 22
+          },
+          "latency": {
+            "all_attempts": {
+              "count": 22,
+              "p50_seconds": 4.450201,
+              "p95_seconds": 5.36667885
+            },
+            "valid_responses": {
+              "count": 22,
+              "p50_seconds": 4.450201,
+              "p95_seconds": 5.36667885
+            }
+          }
+        },
+        "scope_combined": {
+          "metrics": {
+            "item_count": 22,
+            "confusion": {
+              "observed": {
+                "observed": 9,
+                "uncertain": 0,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              },
+              "uncertain": {
+                "observed": 0,
+                "uncertain": 2,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              },
+              "nonoccurring": {
+                "observed": 4,
+                "uncertain": 3,
+                "nonoccurring": 4,
+                "abstain": 0,
+                "invalid": 0
+              }
+            },
+            "decision_counts": {
+              "observed": 13,
+              "uncertain": 5,
+              "nonoccurring": 4,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "accuracy_all_inputs": {
+              "numerator": 15,
+              "denominator": 22,
+              "ratio": 0.6818181818181818
+            },
+            "accuracy_decisive_only": {
+              "numerator": 15,
+              "denominator": 22,
+              "ratio": 0.6818181818181818
+            },
+            "decisive_coverage": {
+              "numerator": 22,
+              "denominator": 22,
+              "ratio": 1.0
+            },
+            "valid_response_rate": {
+              "numerator": 22,
+              "denominator": 22,
+              "ratio": 1.0
+            },
+            "explicit_abstain_rate": {
+              "numerator": 0,
+              "denominator": 22,
+              "ratio": 0.0
+            },
+            "invalid_rate": {
+              "numerator": 0,
+              "denominator": 22,
+              "ratio": 0.0
+            },
+            "per_label": {
+              "observed": {
+                "support": 9,
+                "predicted": 13,
+                "correct": 9,
+                "precision": {
+                  "numerator": 9,
+                  "denominator": 13,
+                  "ratio": 0.6923076923076923
+                },
+                "recall": {
+                  "numerator": 9,
+                  "denominator": 9,
+                  "ratio": 1.0
+                },
+                "f1": {
+                  "numerator": 18,
+                  "denominator": 22,
+                  "ratio": 0.8181818181818182
+                },
+                "abstained": 0,
+                "invalid": 0
+              },
+              "uncertain": {
+                "support": 2,
+                "predicted": 5,
+                "correct": 2,
+                "precision": {
+                  "numerator": 2,
+                  "denominator": 5,
+                  "ratio": 0.4
+                },
+                "recall": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "ratio": 1.0
+                },
+                "f1": {
+                  "numerator": 4,
+                  "denominator": 7,
+                  "ratio": 0.5714285714285714
+                },
+                "abstained": 0,
+                "invalid": 0
+              },
+              "nonoccurring": {
+                "support": 11,
+                "predicted": 4,
+                "correct": 4,
+                "precision": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "ratio": 1.0
+                },
+                "recall": {
+                  "numerator": 4,
+                  "denominator": 11,
+                  "ratio": 0.36363636363636365
+                },
+                "f1": {
+                  "numerator": 8,
+                  "denominator": 15,
+                  "ratio": 0.5333333333333333
+                },
+                "abstained": 0,
+                "invalid": 0
+              }
+            },
+            "macro_f1": 0.6409812409812409,
+            "macro_f1_label_count": 3
+          },
+          "observed_false_suppression_rate": {
+            "numerator": 0,
+            "denominator": 9,
+            "ratio": 0.0
+          },
+          "observed_false_suppression_ids": [],
+          "observed_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 9,
+            "ratio": 0.0
+          },
+          "observed_state_miss_ids": [],
+          "observed_other_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 9,
+            "ratio": 0.0
+          },
+          "current_observed_false_suppression_rate": {
+            "numerator": 0,
+            "denominator": 8,
+            "ratio": 0.0
+          },
+          "current_observed_false_suppression_ids": [],
+          "current_observed_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 8,
+            "ratio": 0.0
+          },
+          "current_observed_state_miss_ids": [],
+          "current_observed_other_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 8,
+            "ratio": 0.0
+          },
+          "nonoccurring_recall": {
+            "numerator": 4,
+            "denominator": 11,
+            "ratio": 0.36363636363636365
+          },
+          "source": {
+            "all_correct": {
+              "numerator": 11,
+              "denominator": 18,
+              "ratio": 0.6111111111111112
+            },
+            "all_correct_ids": [
+              "NG02",
+              "NG03",
+              "NG04",
+              "NG06",
+              "NG07",
+              "NG10",
+              "NG12",
+              "NG14",
+              "NG15",
+              "NG16",
+              "NG18"
+            ]
+          },
+          "pair": {
+            "all_correct": {
+              "numerator": 2,
+              "denominator": 9,
+              "ratio": 0.2222222222222222
+            },
+            "all_correct_ids": [
+              "NG-P02",
+              "NG-P08"
+            ]
+          },
+          "status_counts": {
+            "ok": 22
+          },
+          "latency": {
+            "all_attempts": {
+              "count": 22,
+              "p50_seconds": 76.072891,
+              "p95_seconds": 87.05743840000001
+            },
+            "valid_responses": {
+              "count": 22,
+              "p50_seconds": 76.072891,
+              "p95_seconds": 87.05743840000001
+            }
+          }
+        },
+        "scope_attempt": {
+          "latency": {
+            "all_attempts": {
+              "count": 22,
+              "p50_seconds": 71.535943,
+              "p95_seconds": 82.59250765
+            },
+            "valid_responses": {
+              "count": 22,
+              "p50_seconds": 71.535943,
+              "p95_seconds": 82.59250765
+            }
+          },
+          "status_counts": {
+            "ok": 22
+          }
+        },
+        "paired": {
+          "changed_count": 3,
+          "improved_count": 3,
+          "regressed_count": 0,
+          "changed_ids": [
+            "NG02-E2",
+            "NG03-E1",
+            "NG04-E2"
+          ],
+          "improved_ids": [
+            "NG02-E2",
+            "NG03-E1",
+            "NG04-E2"
+          ],
+          "regressed_ids": [],
+          "decision_transitions": {
+            "observed": {
+              "observed": 13,
+              "uncertain": 0,
+              "nonoccurring": 3,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 5,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 1,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "abstain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "invalid": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "source_net_correct_count": {
+            "NG01": 0,
+            "NG02": 1,
+            "NG03": 1,
+            "NG04": 1,
+            "NG05": 0,
+            "NG06": 0,
+            "NG07": 0,
+            "NG08": 0,
+            "NG09": 0,
+            "NG10": 0,
+            "NG11": 0,
+            "NG12": 0,
+            "NG13": 0,
+            "NG14": 0,
+            "NG15": 0,
+            "NG16": 0,
+            "NG17": 0,
+            "NG18": 0
+          },
+          "pair_net_correct_count": {
+            "NG-P01": 1,
+            "NG-P02": 2,
+            "NG-P03": 0,
+            "NG-P04": 0,
+            "NG-P05": 0,
+            "NG-P06": 0,
+            "NG-P07": 0,
+            "NG-P08": 0,
+            "NG-P09": 0
+          }
+        }
+      },
+      "historical_regression": {
+        "item_count": 4,
+        "source_case_count": 2,
+        "baseline": {
+          "metrics": {
+            "item_count": 4,
+            "confusion": {
+              "observed": {
+                "observed": 0,
+                "uncertain": 0,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              },
+              "uncertain": {
+                "observed": 0,
+                "uncertain": 0,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              },
+              "nonoccurring": {
+                "observed": 4,
+                "uncertain": 0,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              }
+            },
+            "decision_counts": {
+              "observed": 4,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "accuracy_all_inputs": {
+              "numerator": 0,
+              "denominator": 4,
+              "ratio": 0.0
+            },
+            "accuracy_decisive_only": {
+              "numerator": 0,
+              "denominator": 4,
+              "ratio": 0.0
+            },
+            "decisive_coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "valid_response_rate": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "explicit_abstain_rate": {
+              "numerator": 0,
+              "denominator": 4,
+              "ratio": 0.0
+            },
+            "invalid_rate": {
+              "numerator": 0,
+              "denominator": 4,
+              "ratio": 0.0
+            },
+            "per_label": {
+              "observed": {
+                "support": 0,
+                "predicted": 4,
+                "correct": 0,
+                "precision": {
+                  "numerator": 0,
+                  "denominator": 4,
+                  "ratio": 0.0
+                },
+                "recall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "f1": {
+                  "numerator": 0,
+                  "denominator": 4,
+                  "ratio": 0.0
+                },
+                "abstained": 0,
+                "invalid": 0
+              },
+              "uncertain": {
+                "support": 0,
+                "predicted": 0,
+                "correct": 0,
+                "precision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "recall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "f1": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "abstained": 0,
+                "invalid": 0
+              },
+              "nonoccurring": {
+                "support": 4,
+                "predicted": 0,
+                "correct": 0,
+                "precision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "recall": {
+                  "numerator": 0,
+                  "denominator": 4,
+                  "ratio": 0.0
+                },
+                "f1": {
+                  "numerator": 0,
+                  "denominator": 4,
+                  "ratio": 0.0
+                },
+                "abstained": 0,
+                "invalid": 0
+              }
+            },
+            "macro_f1": 0.0,
+            "macro_f1_label_count": 2
+          },
+          "observed_false_suppression_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "observed_false_suppression_ids": [],
+          "observed_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "observed_state_miss_ids": [],
+          "observed_other_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "current_observed_false_suppression_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "current_observed_false_suppression_ids": [],
+          "current_observed_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "current_observed_state_miss_ids": [],
+          "current_observed_other_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "nonoccurring_recall": {
+            "numerator": 0,
+            "denominator": 4,
+            "ratio": 0.0
+          },
+          "source": {
+            "all_correct": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            },
+            "all_correct_ids": []
+          },
+          "pair": {
+            "all_correct": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            },
+            "all_correct_ids": []
+          },
+          "status_counts": {
+            "ok": 4
+          },
+          "latency": {
+            "all_attempts": {
+              "count": 4,
+              "p50_seconds": 4.273407499999999,
+              "p95_seconds": 5.04139835
+            },
+            "valid_responses": {
+              "count": 4,
+              "p50_seconds": 4.273407499999999,
+              "p95_seconds": 5.04139835
+            }
+          }
+        },
+        "scope_combined": {
+          "metrics": {
+            "item_count": 4,
+            "confusion": {
+              "observed": {
+                "observed": 0,
+                "uncertain": 0,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              },
+              "uncertain": {
+                "observed": 0,
+                "uncertain": 0,
+                "nonoccurring": 0,
+                "abstain": 0,
+                "invalid": 0
+              },
+              "nonoccurring": {
+                "observed": 1,
+                "uncertain": 0,
+                "nonoccurring": 3,
+                "abstain": 0,
+                "invalid": 0
+              }
+            },
+            "decision_counts": {
+              "observed": 1,
+              "uncertain": 0,
+              "nonoccurring": 3,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "accuracy_all_inputs": {
+              "numerator": 3,
+              "denominator": 4,
+              "ratio": 0.75
+            },
+            "accuracy_decisive_only": {
+              "numerator": 3,
+              "denominator": 4,
+              "ratio": 0.75
+            },
+            "decisive_coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "valid_response_rate": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "explicit_abstain_rate": {
+              "numerator": 0,
+              "denominator": 4,
+              "ratio": 0.0
+            },
+            "invalid_rate": {
+              "numerator": 0,
+              "denominator": 4,
+              "ratio": 0.0
+            },
+            "per_label": {
+              "observed": {
+                "support": 0,
+                "predicted": 1,
+                "correct": 0,
+                "precision": {
+                  "numerator": 0,
+                  "denominator": 1,
+                  "ratio": 0.0
+                },
+                "recall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "f1": {
+                  "numerator": 0,
+                  "denominator": 1,
+                  "ratio": 0.0
+                },
+                "abstained": 0,
+                "invalid": 0
+              },
+              "uncertain": {
+                "support": 0,
+                "predicted": 0,
+                "correct": 0,
+                "precision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "recall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "f1": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "ratio": null
+                },
+                "abstained": 0,
+                "invalid": 0
+              },
+              "nonoccurring": {
+                "support": 4,
+                "predicted": 3,
+                "correct": 3,
+                "precision": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "ratio": 1.0
+                },
+                "recall": {
+                  "numerator": 3,
+                  "denominator": 4,
+                  "ratio": 0.75
+                },
+                "f1": {
+                  "numerator": 6,
+                  "denominator": 7,
+                  "ratio": 0.8571428571428571
+                },
+                "abstained": 0,
+                "invalid": 0
+              }
+            },
+            "macro_f1": 0.42857142857142855,
+            "macro_f1_label_count": 2
+          },
+          "observed_false_suppression_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "observed_false_suppression_ids": [],
+          "observed_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "observed_state_miss_ids": [],
+          "observed_other_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "current_observed_false_suppression_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "current_observed_false_suppression_ids": [],
+          "current_observed_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "current_observed_state_miss_ids": [],
+          "current_observed_other_state_miss_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "nonoccurring_recall": {
+            "numerator": 3,
+            "denominator": 4,
+            "ratio": 0.75
+          },
+          "source": {
+            "all_correct": {
+              "numerator": 1,
+              "denominator": 2,
+              "ratio": 0.5
+            },
+            "all_correct_ids": [
+              "BRV002-B"
+            ]
+          },
+          "pair": {
+            "all_correct": {
+              "numerator": 1,
+              "denominator": 2,
+              "ratio": 0.5
+            },
+            "all_correct_ids": [
+              "BRV002-B"
+            ]
+          },
+          "status_counts": {
+            "ok": 4
+          },
+          "latency": {
+            "all_attempts": {
+              "count": 4,
+              "p50_seconds": 68.8250105,
+              "p95_seconds": 88.22471275
+            },
+            "valid_responses": {
+              "count": 4,
+              "p50_seconds": 68.8250105,
+              "p95_seconds": 88.22471275
+            }
+          }
+        },
+        "scope_attempt": {
+          "latency": {
+            "all_attempts": {
+              "count": 4,
+              "p50_seconds": 64.551603,
+              "p95_seconds": 83.1833144
+            },
+            "valid_responses": {
+              "count": 4,
+              "p50_seconds": 64.551603,
+              "p95_seconds": 83.1833144
+            }
+          },
+          "status_counts": {
+            "ok": 4
+          }
+        },
+        "paired": {
+          "changed_count": 3,
+          "improved_count": 3,
+          "regressed_count": 0,
+          "changed_ids": [
+            "SO010",
+            "SO026",
+            "SO062"
+          ],
+          "improved_ids": [
+            "SO010",
+            "SO026",
+            "SO062"
+          ],
+          "regressed_ids": [],
+          "decision_transitions": {
+            "observed": {
+              "observed": 1,
+              "uncertain": 0,
+              "nonoccurring": 3,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "uncertain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "nonoccurring": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "abstain": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            },
+            "invalid": {
+              "observed": 0,
+              "uncertain": 0,
+              "nonoccurring": 0,
+              "abstain": 0,
+              "invalid": 0
+            }
+          },
+          "source_net_correct_count": {
+            "BRV002-B": 2,
+            "LT01-B": 1
+          },
+          "pair_net_correct_count": {
+            "BRV002-B": 2,
+            "LT01-B": 1
+          }
+        }
+      },
+      "scope_note": "Historical baseline decisions and latencies reused from the already exposed experiment. Composition with separately executed ID-scope calls is not a concurrent rerun. Observed-state misses are conditional on supplied anchors, not service risk recall. Validate visible membership with selection_availability before reporting.",
+      "latency_scope": "Per-row logical sum of independent old and new attempts; not service E2E."
+    }
+  }
+}

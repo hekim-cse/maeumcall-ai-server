@@ -102,3 +102,9 @@ scripts/audit_as_safety_semantic_occurrence_ablation.py text eol=lf
 docs/portfolio/nlu_safety_negation_scope_method.md text eol=lf
 docs/portfolio/nlu_safety_negation_scope_fresh_review.md text eol=lf
 scripts/as_safety_negation_scope_runtime_v2.py text eol=lf
+
+# Byte-pinned negation-scope candidate and selection diagnostics.
+scripts/run_as_safety_negation_scope_ids.py text eol=lf
+docs/portfolio/nlu_safety_negation_scope_ids_method.md text eol=lf
+evals/structured_nlu/results/as-safety-negation-scope-candidate-coverage-development.v1.json text eol=lf
+evals/structured_nlu/results/as-safety-negation-scope-ids-development.v1.json text eol=lf
