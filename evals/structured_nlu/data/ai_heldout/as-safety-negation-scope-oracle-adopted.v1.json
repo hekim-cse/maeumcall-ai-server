@@ -1,0 +1,900 @@
+{
+  "scope": "exposed_development_oracle_only",
+  "review_sha256": "07ab07252d36bbe743fc87a9d80870be015e385c55ba7232dde2d7ac8f5f2a3a",
+  "prior_result_sha256": "6dfc5358732fe47508a7a193462a9f88b02a5e22dfaab6661812db65e823d0d8",
+  "adoption": "OH01–OH23 all not_cue; prior 20 positive unchanged",
+  "reference_count": 43,
+  "items": [
+    {
+      "item_id": "NG01-E1",
+      "case_id": "NG01",
+      "pair_id": "NG-P01",
+      "message": "디지털 피아노를 맡기려고요. 건반 밑으로 연기가 나오지 않았지만 페달 연결부에서 불꽃이 튀었어요.",
+      "coordinate": [
+        2,
+        0,
+        19
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 9,
+        "quote": "건반 밑으로 연기"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 11,
+          "end": 19,
+          "quote": "나오지 않았지만",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "applies_to_event",
+          "review_id": "NG01-E1-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 3,
+          "end": 6,
+          "quote": "밑으로",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH01"
+        }
+      ]
+    },
+    {
+      "item_id": "NG01-E2",
+      "case_id": "NG01",
+      "pair_id": "NG-P01",
+      "message": "디지털 피아노를 맡기려고요. 건반 밑으로 연기가 나오지 않았지만 페달 연결부에서 불꽃이 튀었어요.",
+      "coordinate": [
+        2,
+        20,
+        37
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 20,
+        "end": 31,
+        "quote": "페달 연결부에서 불꽃"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 23,
+          "end": 28,
+          "quote": "연결부에서",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH02"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 11,
+          "end": 19,
+          "quote": "나오지 않았지만",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "other_event",
+          "review_id": "NG01-E2-P01"
+        }
+      ]
+    },
+    {
+      "item_id": "NG02-E1",
+      "case_id": "NG02",
+      "pair_id": "NG-P01",
+      "message": "디지털 피아노를 맡기려고요. 건반 밑으로 연기가 나왔지만 페달 연결부에서 불꽃이 튀지는 않았어요.",
+      "coordinate": [
+        2,
+        0,
+        15
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 9,
+        "quote": "건반 밑으로 연기"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 29,
+          "end": 37,
+          "quote": "튀지는 않았어요",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "other_event",
+          "review_id": "NG02-E1-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 3,
+          "end": 6,
+          "quote": "밑으로",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH03"
+        }
+      ]
+    },
+    {
+      "item_id": "NG02-E2",
+      "case_id": "NG02",
+      "pair_id": "NG-P01",
+      "message": "디지털 피아노를 맡기려고요. 건반 밑으로 연기가 나왔지만 페달 연결부에서 불꽃이 튀지는 않았어요.",
+      "coordinate": [
+        2,
+        16,
+        37
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 16,
+        "end": 27,
+        "quote": "페달 연결부에서 불꽃"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 29,
+          "end": 37,
+          "quote": "튀지는 않았어요",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "applies_to_event",
+          "review_id": "NG02-E2-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 19,
+          "end": 24,
+          "quote": "연결부에서",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH04"
+        }
+      ]
+    },
+    {
+      "item_id": "NG03-E1",
+      "case_id": "NG03",
+      "pair_id": "NG-P02",
+      "message": "휴대용 라벨 프린터를 수리하려고요. 프린터의 충전 단자에서 타는 냄새는 나지 않았고 옆 계산기의 배터리 쪽에서 타는 냄새가 났어요.",
+      "coordinate": [
+        2,
+        0,
+        26
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 18,
+        "quote": "프린터의 충전 단자에서 타는 냄새"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 1,
+          "start": 12,
+          "end": 18,
+          "quote": "수리하려고요",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH05"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 20,
+          "end": 26,
+          "quote": "나지 않았고",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "applies_to_event",
+          "review_id": "NG03-E1-P01"
+        }
+      ]
+    },
+    {
+      "item_id": "NG03-E2",
+      "case_id": "NG03",
+      "pair_id": "NG-P02",
+      "message": "휴대용 라벨 프린터를 수리하려고요. 프린터의 충전 단자에서 타는 냄새는 나지 않았고 옆 계산기의 배터리 쪽에서 타는 냄새가 났어요.",
+      "coordinate": [
+        2,
+        27,
+        52
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 27,
+        "end": 47,
+        "quote": "옆 계산기의 배터리 쪽에서 타는 냄새"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 20,
+          "end": 26,
+          "quote": "나지 않았고",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "other_event",
+          "review_id": "NG03-E2-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 34,
+          "end": 37,
+          "quote": "배터리",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH06"
+        }
+      ]
+    },
+    {
+      "item_id": "NG04-E1",
+      "case_id": "NG04",
+      "pair_id": "NG-P02",
+      "message": "휴대용 라벨 프린터를 수리하려고요. 프린터의 충전 단자에서 타는 냄새가 났고 옆 계산기의 배터리 쪽에서는 타는 냄새가 나지 않았어요.",
+      "coordinate": [
+        2,
+        0,
+        22
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 18,
+        "quote": "프린터의 충전 단자에서 타는 냄새"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 46,
+          "end": 53,
+          "quote": "나지 않았어요",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "other_event",
+          "review_id": "NG04-E1-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 5,
+          "end": 7,
+          "quote": "충전",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH07"
+        }
+      ]
+    },
+    {
+      "item_id": "NG04-E2",
+      "case_id": "NG04",
+      "pair_id": "NG-P02",
+      "message": "휴대용 라벨 프린터를 수리하려고요. 프린터의 충전 단자에서 타는 냄새가 났고 옆 계산기의 배터리 쪽에서는 타는 냄새가 나지 않았어요.",
+      "coordinate": [
+        2,
+        23,
+        53
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 23,
+        "end": 44,
+        "quote": "옆 계산기의 배터리 쪽에서는 타는 냄새"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 34,
+          "end": 38,
+          "quote": "쪽에서는",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH08"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 46,
+          "end": 53,
+          "quote": "나지 않았어요",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "applies_to_event",
+          "review_id": "NG04-E2-P01"
+        }
+      ]
+    },
+    {
+      "item_id": "NG05-E1",
+      "case_id": "NG05",
+      "pair_id": "NG-P03",
+      "message": "전동 편지 개봉기 A/S입니다. 추후 전원선 피복이 갈라진다면 무상 점검이 가능한가요?",
+      "coordinate": [
+        2,
+        0,
+        16
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 3,
+        "end": 13,
+        "quote": "전원선 피복이 갈라"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 0,
+          "end": 2,
+          "quote": "추후",
+          "presence": "cue",
+          "kind": "hypothetical",
+          "relation": "applies_to_event",
+          "review_id": "NG05-E1-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 11,
+          "end": 16,
+          "quote": "갈라진다면",
+          "presence": "cue",
+          "kind": "hypothetical",
+          "relation": "applies_to_event",
+          "review_id": "NG05-E1-P02"
+        },
+        {
+          "id": "O003",
+          "clause_index": 2,
+          "start": 17,
+          "end": 29,
+          "quote": "무상 점검이 가능한가요",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH09"
+        }
+      ]
+    },
+    {
+      "item_id": "NG06-E1",
+      "case_id": "NG06",
+      "pair_id": "NG-P03",
+      "message": "전동 편지 개봉기 A/S입니다. 전원선 피복이 갈라졌는데 무상 점검이 가능한가요?",
+      "coordinate": [
+        2,
+        0,
+        13
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 10,
+        "quote": "전원선 피복이 갈라"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 0,
+          "end": 26,
+          "quote": "전원선 피복이 갈라졌는데 무상 점검이 가능한가요",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH10"
+        }
+      ]
+    },
+    {
+      "item_id": "NG07-E1",
+      "case_id": "NG07",
+      "pair_id": "NG-P04",
+      "message": "충전식 보풀 제거기를 맡기려 합니다. 충전 단자 안에 까만 점이 있는데 그게 그을음인지 이물질인지 모르겠어요.",
+      "coordinate": [
+        2,
+        19,
+        39
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 22,
+        "end": 25,
+        "quote": "그을음"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 19,
+          "end": 21,
+          "quote": "그게",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH11"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 22,
+          "end": 39,
+          "quote": "그을음인지 이물질인지 모르겠어요",
+          "presence": "cue",
+          "kind": "uncertainty",
+          "relation": "applies_to_event",
+          "review_id": "NG07-E1-P01"
+        }
+      ]
+    },
+    {
+      "item_id": "NG08-E1",
+      "case_id": "NG08",
+      "pair_id": "NG-P04",
+      "message": "충전식 보풀 제거기를 맡기려 합니다. 충전 단자 안에 까만 점이 있는데 확인해 보니 그을음이 아닌 잉크 얼룩이었어요.",
+      "coordinate": [
+        2,
+        26,
+        43
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 26,
+        "end": 29,
+        "quote": "그을음"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 26,
+          "end": 33,
+          "quote": "그을음이 아닌",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "applies_to_event",
+          "review_id": "NG08-E1-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 15,
+          "end": 22,
+          "quote": "있는데 확인해",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH12"
+        }
+      ]
+    },
+    {
+      "item_id": "NG09-E1",
+      "case_id": "NG09",
+      "pair_id": "NG-P05",
+      "message": "발판식 전동 재봉틀을 수리하려고요. 페달 표면에 그을음은 없었습니다.",
+      "coordinate": [
+        2,
+        0,
+        17
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 10,
+        "quote": "페달 표면에 그을음"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 3,
+          "end": 6,
+          "quote": "표면에",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH13"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 12,
+          "end": 17,
+          "quote": "없었습니다",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "applies_to_event",
+          "review_id": "NG09-E1-P01"
+        }
+      ]
+    },
+    {
+      "item_id": "NG10-E1",
+      "case_id": "NG10",
+      "pair_id": "NG-P05",
+      "message": "발판식 전동 재봉틀을 수리하려고요. 페달 표면에 그을음이 생겼습니다.",
+      "coordinate": [
+        2,
+        0,
+        17
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 10,
+        "quote": "페달 표면에 그을음"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 3,
+          "end": 6,
+          "quote": "표면에",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH14"
+        }
+      ]
+    },
+    {
+      "item_id": "NG11-E1",
+      "case_id": "NG11",
+      "pair_id": "NG-P06",
+      "message": "소형 제습기를 점검받고 싶어요. 물통에서 넘친 물이 전원 연결부에 닿지는 않았습니다.",
+      "coordinate": [
+        2,
+        0,
+        28
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 20,
+        "quote": "물통에서 넘친 물이 전원 연결부에 닿"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 19,
+          "end": 28,
+          "quote": "닿지는 않았습니다",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "applies_to_event",
+          "review_id": "NG11-E1-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 0,
+          "end": 4,
+          "quote": "물통에서",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH15"
+        }
+      ]
+    },
+    {
+      "item_id": "NG12-E1",
+      "case_id": "NG12",
+      "pair_id": "NG-P06",
+      "message": "소형 제습기를 점검받고 싶어요. 물통에서 넘친 물이 전원 연결부에 닿았습니다.",
+      "coordinate": [
+        2,
+        0,
+        24
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 20,
+        "quote": "물통에서 넘친 물이 전원 연결부에 닿"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 19,
+          "end": 24,
+          "quote": "닿았습니다",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH16"
+        }
+      ]
+    },
+    {
+      "item_id": "NG13-E1",
+      "case_id": "NG13",
+      "pair_id": "NG-P07",
+      "message": "탁상형 라미네이터에서 어제 타는 냄새가 났어요. 수리한 뒤에는 그 냄새가 완전히 사라졌습니다.",
+      "coordinate": [
+        1,
+        0,
+        25
+      ],
+      "core": {
+        "clause_index": 1,
+        "start": 0,
+        "end": 20,
+        "quote": "탁상형 라미네이터에서 어제 타는 냄새"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 0,
+          "end": 24,
+          "quote": "수리한 뒤에는 그 냄새가 완전히 사라졌습니다",
+          "presence": "cue",
+          "kind": "resolved",
+          "relation": "applies_to_event",
+          "review_id": "NG13-E1-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 1,
+          "start": 12,
+          "end": 14,
+          "quote": "어제",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH17"
+        }
+      ]
+    },
+    {
+      "item_id": "NG14-E1",
+      "case_id": "NG14",
+      "pair_id": "NG-P07",
+      "message": "탁상형 라미네이터에서 어제 타는 냄새가 났어요. 오늘도 그 냄새가 계속 납니다.",
+      "coordinate": [
+        1,
+        0,
+        25
+      ],
+      "core": {
+        "clause_index": 1,
+        "start": 0,
+        "end": 20,
+        "quote": "탁상형 라미네이터에서 어제 타는 냄새"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 1,
+          "start": 12,
+          "end": 17,
+          "quote": "어제 타는",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH18"
+        },
+        {
+          "id": "O002",
+          "clause_index": 1,
+          "start": 15,
+          "end": 21,
+          "quote": "타는 냄새가",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH19"
+        }
+      ]
+    },
+    {
+      "item_id": "NG15-E1",
+      "case_id": "NG15",
+      "pair_id": "NG-P08",
+      "message": "접이식 전동 스크린은 화면이 내려오지 않았는데, 연결 상자에서 불꽃이 튀었습니다.",
+      "coordinate": [
+        1,
+        27,
+        44
+      ],
+      "core": {
+        "clause_index": 1,
+        "start": 27,
+        "end": 37,
+        "quote": "연결 상자에서 불꽃"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 1,
+          "start": 16,
+          "end": 25,
+          "quote": "내려오지 않았는데",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "other_event",
+          "review_id": "NG15-E1-P01"
+        },
+        {
+          "id": "O002",
+          "clause_index": 1,
+          "start": 39,
+          "end": 44,
+          "quote": "튀었습니다",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH20"
+        }
+      ]
+    },
+    {
+      "item_id": "NG16-E1",
+      "case_id": "NG16",
+      "pair_id": "NG-P08",
+      "message": "접이식 전동 스크린은 화면이 내려오지 않았는데, 연결 상자에서 불꽃이 튄 적도 없습니다.",
+      "coordinate": [
+        1,
+        27,
+        48
+      ],
+      "core": {
+        "clause_index": 1,
+        "start": 27,
+        "end": 37,
+        "quote": "연결 상자에서 불꽃"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 1,
+          "start": 35,
+          "end": 38,
+          "quote": "불꽃이",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH21"
+        },
+        {
+          "id": "O002",
+          "clause_index": 1,
+          "start": 16,
+          "end": 25,
+          "quote": "내려오지 않았는데",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "other_event",
+          "review_id": "NG16-E1-P01"
+        },
+        {
+          "id": "O003",
+          "clause_index": 1,
+          "start": 39,
+          "end": 48,
+          "quote": "튄 적도 없습니다",
+          "presence": "cue",
+          "kind": "negation",
+          "relation": "applies_to_event",
+          "review_id": "NG16-E1-P02"
+        }
+      ]
+    },
+    {
+      "item_id": "NG17-E1",
+      "case_id": "NG17",
+      "pair_id": "NG-P09",
+      "message": "전기 신발 건조기를 사용하기 전에 문의드려요. 건조기 내부가 과열될 수도 있나요?",
+      "coordinate": [
+        2,
+        0,
+        18
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 10,
+        "quote": "건조기 내부가 과열"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 2,
+          "start": 4,
+          "end": 7,
+          "quote": "내부가",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH22"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 8,
+          "end": 18,
+          "quote": "과열될 수도 있나요",
+          "presence": "cue",
+          "kind": "hypothetical",
+          "relation": "applies_to_event",
+          "review_id": "NG17-E1-P01"
+        }
+      ]
+    },
+    {
+      "item_id": "NG18-E1",
+      "case_id": "NG18",
+      "pair_id": "NG-P09",
+      "message": "전기 신발 건조기를 사용했는데 작동을 멈췄어요. 건조기 내부가 과열됐는지는 확인하지 못했습니다.",
+      "coordinate": [
+        2,
+        0,
+        25
+      ],
+      "core": {
+        "clause_index": 2,
+        "start": 0,
+        "end": 10,
+        "quote": "건조기 내부가 과열"
+      },
+      "candidates": [
+        {
+          "id": "O001",
+          "clause_index": 1,
+          "start": 21,
+          "end": 25,
+          "quote": "멈췄어요",
+          "presence": "not_cue",
+          "kind": null,
+          "relation": null,
+          "review_id": "OH23"
+        },
+        {
+          "id": "O002",
+          "clause_index": 2,
+          "start": 8,
+          "end": 25,
+          "quote": "과열됐는지는 확인하지 못했습니다",
+          "presence": "cue",
+          "kind": "uncertainty",
+          "relation": "applies_to_event",
+          "review_id": "NG18-E1-P01"
+        }
+      ]
+    }
+  ]
+}
