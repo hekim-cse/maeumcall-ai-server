@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import subprocess
 from collections import Counter
 from dataclasses import asdict
 from itertools import product
@@ -33,6 +34,13 @@ from scripts import run_as_safety_negation_scope_ids as runner
 
 PLANNED = 26
 SELECTED = "morphology_w8"
+# Not present in the committed v1 manifest's implementation_pins despite a
+# transitive import from its scorer. This separate retrospective audit does
+# not modify the protocol or convert the omission into a pre-run pin.
+SUPPLEMENTAL_DEPENDENCY = "experiments/as_safety_v2/negation_scope_scoring_v2.py"
+SUPPLEMENTAL_SHA = "7e8586a5e80c1c7b2a141c22ef9787628e5dbe6aae1aed5a77ddadd01ba7fd5c"
+PREREG_COMMIT = "c963267e50bd99d855be1652845fc5428fd4291e"
+REQUIRED_FUTURE_DEPENDENCIES = (SUPPLEMENTAL_DEPENDENCY,)
 PREVIOUS_SHA = "b28cff40e98c290760f0bf593d7ff3224a9db20d4c54ddca936e6bec147650a0"
 PREVIOUS_PROTOCOL_SHA = "ec3bae3a6049843ed91a04420ee118eabec57f4f6122960b44e0698fea886224"
 CONFIGS = {
@@ -97,6 +105,58 @@ def _canonical_file(path):
     if raw != runner.base.bytes_json(value):
         raise ValueError("public artifact serialization differs")
     return value, runner.base.sha(raw)
+
+
+def _dependency_bytes(root, relative):
+    path = Path(root) / relative
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("supplemental scorer dependency must be a regular non-symlink file")
+    return path.read_bytes()
+
+
+def supplemental_dependency_audit():
+    """Compare the omitted dependency to its actual preregistration Git blob."""
+    current = _dependency_bytes(runner.base.ROOT, SUPPLEMENTAL_DEPENDENCY)
+    if runner.base.sha(current) != SUPPLEMENTAL_SHA:
+        raise ValueError("supplemental scorer dependency checkout SHA differs")
+    try:
+        prereg = subprocess.check_output(
+            ("git", "show", f"{PREREG_COMMIT}:{SUPPLEMENTAL_DEPENDENCY}"),
+            cwd=runner.base.ROOT,
+            stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        # A full history is required to establish preregistration blob identity;
+        # do not silently claim a Git verification from a shallow checkout.
+        raise ValueError("supplemental scorer dependency preregistration blob unavailable") from exc
+    if runner.base.sha(prereg) != SUPPLEMENTAL_SHA or prereg != current:
+        raise ValueError("supplemental scorer dependency preregistration blob differs")
+    protocol, _ = _canonical_file(runner.PROTOCOL)
+    if SUPPLEMENTAL_DEPENDENCY in protocol["implementation_pins"]:
+        raise ValueError("historical v1 dependency pin claim differs")
+    return {
+        "path": SUPPLEMENTAL_DEPENDENCY,
+        "sha256": SUPPLEMENTAL_SHA,
+        "preregistration_commit": PREREG_COMMIT,
+        "checkout_matches_preregistration_git_blob": True,
+        "included_in_v1_implementation_pins": False,
+        "scope": "retrospective dependency audit, not a v1 pre-run protocol pin",
+    }
+
+
+def require_future_dependency_pins(implementation_pins, *, root=None):
+    """Require this explicit transitive dependency in a *new* protocol.
+
+    A future runner may change dependency bytes, but must commit its new
+    digest before invoking any model. Historical v1 keeps its original bytes.
+    """
+    root = runner.base.ROOT if root is None else root
+    if type(implementation_pins) is not dict:
+        raise ValueError("future implementation pins must be an object")
+    for relative in REQUIRED_FUTURE_DEPENDENCIES:
+        current = runner.base.sha(_dependency_bytes(root, relative))
+        if implementation_pins.get(relative) != current:
+            raise ValueError("future protocol lacks current scorer dependency pin")
 
 
 def _wire_request(item, inv):
@@ -438,6 +498,7 @@ def _interpret_private(spec, record, digest, indexed, inventories):
 def audit(result_path: Path, *, private_dir: Path | None = None) -> dict:
     result_path = Path(result_path)
     public, digest = _canonical_file(result_path)
+    supplemental = supplemental_dependency_audit()
     context = _context()
     details = _verify_public(public, *context)
     if private_dir is not None:
@@ -455,6 +516,7 @@ def audit(result_path: Path, *, private_dir: Path | None = None) -> dict:
         "protocol_sha256": context[0],
         "public_result_sha256": digest,
         "private_replay_verified": private_dir is not None,
+        "supplemental_dependency_audit": supplemental,
         **details,
     }
 

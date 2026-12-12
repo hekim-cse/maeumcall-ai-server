@@ -190,7 +190,9 @@ def test_invalid_candidate_inventory(items, fixture, mutation, error):
         wrong = replace(inv.core[0], id="C001")
         inventories[cid] = replace(inv, core=(wrong,), generated_core=(wrong,))
     elif mutation == "role_outside_anchor":
-        wrong = _candidate("E001", items[0]["message"], (1, 0, 4))
+        source = next(item["message"] for item in items if item["id"] == cid)
+        wrong = _candidate("E001", source, (1, 0, len("디지털")))
+        assert wrong.quote == "디지털"
         inventories[cid] = replace(inv, core=(wrong,), generated_core=(wrong,))
     with pytest.raises(ValueError, match=error):
         summarize_coverage(items, {"synthetic": inventories})

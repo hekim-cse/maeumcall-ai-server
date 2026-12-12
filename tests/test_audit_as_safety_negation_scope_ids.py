@@ -399,6 +399,7 @@ def test_actual_frozen_id_scope_artifact_regression():
     assert report["private_replay_verified"] is False
     assert report["cohort_count"] == report["planned_calls"] == report["attempted_calls"] == 26
     assert report["status_counts"] == {"ok": 26}
+    assert report["supplemental_dependency_audit"] == audit.supplemental_dependency_audit()
     coverage = json.loads(runner.COVERAGE.read_bytes())["summary"]["modes"]
     for config, core, cues, joint in (
         ("surface_w5", (13, 0, 9), (19, 0, 1), 12),
@@ -511,3 +512,74 @@ def test_actual_frozen_id_scope_artifact_regression():
         assert paired["regressed_count"] == 0
         assert paired["changed_ids"] == paired["improved_ids"] == improved
         assert paired["regressed_ids"] == []
+
+
+def test_supplemental_dependency_matches_preregistration_not_v1_pin():
+    report = audit.supplemental_dependency_audit()
+    assert report == {
+        "path": "experiments/as_safety_v2/negation_scope_scoring_v2.py",
+        "sha256": "7e8586a5e80c1c7b2a141c22ef9787628e5dbe6aae1aed5a77ddadd01ba7fd5c",
+        "preregistration_commit": "c963267e50bd99d855be1652845fc5428fd4291e",
+        "checkout_matches_preregistration_git_blob": True,
+        "included_in_v1_implementation_pins": False,
+        "scope": "retrospective dependency audit, not a v1 pre-run protocol pin",
+    }
+
+
+def test_tampered_checkout_dependency_rejected_even_if_imported_code_is_unchanged(
+    synthetic, tmp_path, monkeypatch
+):
+    _, result, _ = synthetic
+    public = _save(tmp_path, result)
+    dependency = runner.base.ROOT / audit.SUPPLEMENTAL_DEPENDENCY
+    original = Path.read_bytes
+
+    def changed(path):
+        raw = original(path)
+        if path == dependency:
+            return raw + b"\n# changed bytes\n"
+        return raw
+
+    monkeypatch.setattr(Path, "read_bytes", changed)
+    with pytest.raises(ValueError, match="supplemental scorer dependency checkout SHA differs"):
+        audit.audit(public)
+
+
+def test_preregistration_blob_mismatch_is_not_reported_as_verified(monkeypatch):
+    original = audit.subprocess.check_output
+
+    def changed(command, *args, **kwargs):
+        if command == ("git", "show", f"{audit.PREREG_COMMIT}:{audit.SUPPLEMENTAL_DEPENDENCY}"):
+            return b"changed historical blob"
+        return original(command, *args, **kwargs)
+
+    monkeypatch.setattr(audit.subprocess, "check_output", changed)
+    with pytest.raises(ValueError, match="preregistration blob differs"):
+        audit.supplemental_dependency_audit()
+
+
+def test_missing_preregistration_commit_fails_closed(monkeypatch):
+    original = audit.subprocess.check_output
+
+    def missing(command, *args, **kwargs):
+        if command == ("git", "show", f"{audit.PREREG_COMMIT}:{audit.SUPPLEMENTAL_DEPENDENCY}"):
+            raise audit.subprocess.CalledProcessError(128, command)
+        return original(command, *args, **kwargs)
+
+    monkeypatch.setattr(audit.subprocess, "check_output", missing)
+    with pytest.raises(ValueError, match="preregistration blob unavailable"):
+        audit.supplemental_dependency_audit()
+
+
+def test_future_protocol_requires_current_transitive_dependency_pin(tmp_path):
+    dependency = tmp_path / audit.SUPPLEMENTAL_DEPENDENCY
+    dependency.parent.mkdir(parents=True)
+    dependency.write_bytes(b"future revision\n")
+    future_sha = runner.base.sha(dependency.read_bytes())
+    pins = {audit.SUPPLEMENTAL_DEPENDENCY: future_sha}
+    audit.require_future_dependency_pins(pins, root=tmp_path)
+    with pytest.raises(ValueError, match="lacks current scorer dependency pin"):
+        audit.require_future_dependency_pins({}, root=tmp_path)
+    dependency.write_bytes(b"another future revision\n")
+    with pytest.raises(ValueError, match="lacks current scorer dependency pin"):
+        audit.require_future_dependency_pins(pins, root=tmp_path)

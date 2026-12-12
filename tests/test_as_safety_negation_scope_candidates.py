@@ -174,3 +174,14 @@ def test_kiwi_worker_constraint_and_coverage_role(kiwi):
         candidate_status(inventory, "Z", clause_index=1, start=0, end=1)
     with pytest.raises(ValueError, match="coordinate"):
         candidate_status(inventory, "E", clause_index=True, start=0, end=1)
+
+
+def test_reject_unknown_coordinate_key(kiwi):
+    coordinate = {"clause_index": 1, "start": 0, "end": 3, "unexpected": True}
+    with pytest.raises(ValueError, match="coordinate fields differ"):
+        generate_scope_candidates("화면이 안 나옵니다.", coordinate, kiwi=kiwi)
+
+
+def test_reject_nonempty_whitespace_only_anchor(kiwi):
+    with pytest.raises(ValueError, match="outside nonblank source"):
+        generate_scope_candidates("화면이  안 나옵니다.", [1, 3, 5], kiwi=kiwi)
