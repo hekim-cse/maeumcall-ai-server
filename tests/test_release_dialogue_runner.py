@@ -160,6 +160,7 @@ def test_unverified_safety_is_not_true_negative_or_omitted_positive():
     assert safety["dangerous_miss_or_unverified"]["rate"] == 1
     assert safety["false_warning_observed"]["rate"] is None
     assert safety["false_warning_lower_bound"]["rate"] == 0
+    assert safety["false_warning_or_unverified"]["rate"] == 1
     assert safety["negative_unverified"]["rate"] == 1
 
 
@@ -297,6 +298,18 @@ def test_hard_timeout_preserves_incomplete_record(monkeypatch, tmp_path):
     assert exc.value.code == 124
     assert json.loads((output / "interrupted.json").read_bytes())["complete"] is False
     assert not (output / "result.json").exists()
+
+
+def test_attempt_marker_is_not_emitted_for_unexecuted_turn():
+    case = _case()
+    marks = []
+    replay_dialogue(
+        case,
+        Mock(return_value=_reply(case, status=502)),
+        lambda _: None,
+        lambda case_id, turn: marks.append((case_id, turn)),
+    )
+    assert marks == [(case.id, 1)]
 
 
 def test_snapshot_requires_weight_files_and_shards(tmp_path: Path):

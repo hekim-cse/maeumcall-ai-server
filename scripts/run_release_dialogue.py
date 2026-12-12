@@ -292,7 +292,10 @@ def main() -> None:
     validate_coverage(
         dataset, {key: registration.mode.value for key, registration in FLOW_REGISTRY.items()}
     )
-    catalog_digest = None if args.mode == "registered" else _catalog_digest()
+    try:
+        catalog_digest = None if args.mode == "registered" else _catalog_digest()
+    except OSError:
+        parser.error("required reservation catalog is unavailable")
     if catalog_digest is not None and catalog_digest != CATALOG_V1_SHA256:
         parser.error("reservation catalog differs from the G1 frozen catalog")
     preflight = provider_preflight()
@@ -338,11 +341,21 @@ def main() -> None:
         except subprocess.TimeoutExpired:
             if not output.exists():
                 _private_directory(output)
+            marker = output / "attempt_status.json"
+            pending = None
+            if marker.exists():
+                try:
+                    status = json.loads(marker.read_bytes())
+                    if status.get("status") == "running":
+                        pending = status
+                except (OSError, ValueError):
+                    pass
             _write_report(
                 output / "interrupted.json",
                 {
                     "reason": "worker_hard_timeout",
                     "timeout_seconds": args.run_timeout_seconds,
+                    "timed_out_attempt": pending,
                     "complete": False,
                     "selected_cohort_complete": False,
                     "release_decision": "not_evaluated_interrupted",
@@ -381,10 +394,49 @@ def main() -> None:
         def record(item):
             journal.write(json.dumps(item, ensure_ascii=False) + "\n")
             journal.flush()
+            mark(item["case_id"], item["turn"], "completed")
+
+        def mark(case_id, turn, status):
+            # Atomically replace the marker so the watchdog can identify an in-flight request.
+            data = {"case_id": case_id, "turn": turn, "status": status}
+            temporary = output / "attempt_status.tmp"
+            with open(temporary, "w", encoding="utf-8") as stream:
+                json.dump(data, stream, ensure_ascii=False)
+            temporary.replace(output / "attempt_status.json")
 
         for case in cases:
-            observations.extend(replay_dialogue(case, post, record))
+            observations.extend(
+                replay_dialogue(
+                    case, post, record, lambda case_id, turn: mark(case_id, turn, "running")
+                )
+            )
     report = summarize(cases, observations)
+    latency_by_mode = {}
+    for mode in ("detailed", "registered"):
+        ids = {case.id for case in cases if case.mode == mode}
+        latencies = [
+            item["elapsed_seconds"]
+            for item in observations
+            if item["case_id"] in ids and item["elapsed_seconds"] is not None
+        ]
+        if not latencies:
+            continue
+        from evals.release_dialogue.runner import _nearest_rank
+
+        eligible = mode == "detailed" and config.HF_WARMUP_ON_STARTUP
+        warm = latencies[1:] if eligible else []
+        latency_by_mode[mode] = {
+            "first_request_seconds": latencies[0],
+            "observed_count": len(latencies),
+            "after_first_count": len(latencies) - 1,
+            "after_first_p50": _nearest_rank(latencies[1:], 0.5),
+            "after_first_p95": _nearest_rank(latencies[1:], 0.95),
+            "warm_sample_count": len(warm),
+            "warm_p50": _nearest_rank(warm, 0.5),
+            "warm_p95": _nearest_rank(warm, 0.95),
+            "warm_gate_evaluated": bool(warm),
+        }
+    report["latency_seconds"]["by_mode"] = latency_by_mode
     report["coverage"] = coverage
     report["application_startup_seconds"] = startup_seconds
     report["selected_cohort_complete"] = all(

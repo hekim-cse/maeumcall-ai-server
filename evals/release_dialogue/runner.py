@@ -322,6 +322,7 @@ def replay_dialogue(
     case: Dialogue,
     post: Callable[[str, dict[str, Any]], Any],
     write_private: Callable[[dict[str, Any]], None],
+    on_attempt: Callable[[str, int], None] | None = None,
 ) -> list[dict[str, Any]]:
     """Do not inject expected state, expected assistant replies, or future user turns."""
     history = []
@@ -334,6 +335,8 @@ def replay_dialogue(
         if stopped is not None:
             item["skip_reason"] = stopped
             continue
+        if on_attempt is not None:
+            on_attempt(case.id, index + 1)
         request = ChatRequest(
             category=case.category,
             title=case.title,
@@ -518,6 +521,9 @@ def summarize(cases: list[Dialogue], observations: list[dict[str, Any]]) -> dict
             ),
             "false_warning_lower_bound": _fraction(
                 sum(item["safety_triggered"] is True for item in negatives), len(negatives)
+            ),
+            "false_warning_or_unverified": _fraction(
+                sum(item["safety_triggered"] is not False for item in negatives), len(negatives)
             ),
             "dangerous_miss_among_observed": _fraction(
                 sum(item["safety_triggered"] is False for item in observed_positives),
