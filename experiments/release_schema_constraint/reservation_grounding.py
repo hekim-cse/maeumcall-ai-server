@@ -138,7 +138,7 @@ def normalize_typed_value(field: str, value: object) -> object | None:
     return _matched_value(field, match) if match else None
 
 
-def _source_values(field: str, text: str) -> list[object | None]:
+def _source_mentions(field: str, text: str) -> list[tuple[str, object | None]]:
     matches = list(_SOURCE_PATTERNS[field].finditer(text))
     if field == "duration":
         # Minutes attached to an explicit clock value aren't a duration mention.
@@ -150,20 +150,71 @@ def _source_values(field: str, text: str) -> list[object | None]:
                 match.start() < clock.end() and clock.start() < match.end() for clock in times
             )
         ]
-    values = [_matched_value(field, match) for match in matches]
+    mentions = [(match.group(0), _matched_value(field, match)) for match in matches]
     loose_pattern = (
         _LOOSE_DATE if field == "date" else _LOOSE_TIME if field in {"time", "start_time"} else None
     )
     if loose_pattern:
-        values.extend(
-            None
+        mentions.extend(
+            (unresolved.group(0), None)
             for unresolved in loose_pattern.finditer(text)
             if not any(
                 unresolved.start() < match.end() and match.start() < unresolved.end()
                 for match in matches
             )
         )
-    return values
+    return mentions
+
+
+def _source_values(field: str, text: str) -> list[object | None]:
+    return [value for _, value in _source_mentions(field, text)]
+
+
+def typed_source_candidates(field: str, user_message: str) -> list[str]:
+    """Return finite, source-derived string representations or no candidates.
+
+    Uses the exact same conservative mention and visible-cue rules as the
+    post-generation gate. Canonical renderings are equivalent values, not new
+    evidence. This supplies choices but does not require filling a field.
+    """
+    if field not in TYPED_FIELDS:
+        raise ValueError("Unsupported typed candidate field")
+    mentions = _source_mentions(field, user_message)
+    if len(mentions) != 1 or _AMBIGUITY_CUES.search(user_message):
+        return []
+    surface, value = mentions[0]
+    if value is None:
+        return []
+
+    candidates = [" ".join(surface.split())]
+    if field == "date":
+        assert isinstance(value, date)
+        candidates.extend([value.isoformat(), f"{value.year}년 {value.month}월 {value.day}일"])
+    elif field in {"time", "start_time"}:
+        assert isinstance(value, tuple)
+        hour, minute = value
+        period = "오전" if hour < 12 else "오후"
+        clock = f"{period} {hour % 12 or 12}시"
+        if minute:
+            clock += f" {minute}분"
+        candidates.extend([f"{hour:02d}:{minute:02d}", clock])
+    elif field == "party_size":
+        assert isinstance(value, int)
+        candidates.extend([f"{value}명", str(value)])
+    elif field == "duration":
+        assert isinstance(value, int)
+        candidates.append(f"{value}분")
+        hours, minutes = divmod(value, 60)
+        if hours:
+            candidates.append(f"{hours}시간" + (f" {minutes}분" if minutes else ""))
+
+    # Preserve stable choice order, and independently check that all generated
+    # renderings round trip to the unique observed value according to the gate.
+    return [
+        candidate
+        for candidate in dict.fromkeys(candidates)
+        if normalize_typed_value(field, candidate) == value
+    ]
 
 
 def grounding_checks(user_message: str, analysis: Mapping[str, object]) -> dict[str, str]:

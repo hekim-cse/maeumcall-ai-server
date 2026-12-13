@@ -136,6 +136,7 @@ def run(args):
         PROTOCOL.with_name("protocol_v3.json").resolve(),
         PROTOCOL.with_name("protocol_hospital_lookup_v1.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_grounding_v1.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_grounding_v2.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -148,7 +149,10 @@ def run(args):
         raise RuntimeError("Only frozen local offline Kanana is allowed")
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
-    reservation_grounding = protocol_path.name == "protocol_reservation_grounding_v1.json"
+    reservation_grounding = protocol_path.name in {
+        "protocol_reservation_grounding_v1.json",
+        "protocol_reservation_grounding_v2.json",
+    }
     source = verified_bytes(args.source_journal, protocol["source_journal_sha256"])
     cases = select_requests(
         [json.loads(line) for line in source.splitlines()],
@@ -236,14 +240,21 @@ def run(args):
                     "hangul_conditioned",
                     "hangul_context",
                     "hangul_context_guarded",
+                    "hangul_context_masked",
                 },
                 current_fields=context.get("current_fields"),
                 alternative_times=context.get("alternative_times"),
             )
+        if current["arm"] == "hangul_context_masked":
+            from experiments.release_schema_constraint.reservation_candidate_schema import (
+                mask_collection_schema,
+            )
+
+            schema = mask_collection_schema(schema, current["user_message"])
         current["operation"] = operation
         current["conversation_state"] = state
         current["schema"] = schema
-        if current["arm"] in {"hangul_context", "hangul_context_guarded"}:
+        if current["arm"] in {"hangul_context", "hangul_context_guarded", "hangul_context_masked"}:
             messages = reservation_context(messages, operation, current.get("scenario_state"))
         original_generate = model.generate
 
@@ -303,7 +314,7 @@ def run(args):
                 if reservation_grounding:
                     checks = grounding.grounding_checks(current["user_message"], value)
                     current["attempts"][-1]["grounding_checks"] = checks
-                    if current["arm"] == "hangul_context_guarded":
+                    if current["arm"] in {"hangul_context_guarded", "hangul_context_masked"}:
                         grounding.validate_grounded_delta(current["user_message"], value)
                 current["attempts"][-1]["validator_status"] = "valid"
                 return value
@@ -452,6 +463,14 @@ def run(args):
             summary["arms"][arm]["collection"] = summarize_collection(
                 [row for row in observations if row["arm"] == arm], gold
             )
+            if arm == "hangul_context_masked":
+                from experiments.release_schema_constraint.reservation_state_metrics import (
+                    summarize_candidate_recall,
+                )
+
+                summary["arms"][arm]["candidate_recall"] = summarize_candidate_recall(
+                    [row for row in observations if row["arm"] == arm], gold
+                )
     private_write(output / "result.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
 

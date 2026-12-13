@@ -80,3 +80,36 @@ def test_explicit_correction_prior_preservation_and_unsupported_overwrite_are_se
     failure = score_collection({**row, "http_status": 502, "response": {}}, gold)
     assert failure["prior_observed"] == 0 and failure["prior_planned"] == 2
     assert failure["state_not_returned"] == 1 and failure["explicit_equivalent"] == 0
+
+
+def test_candidate_recall_is_post_score_and_counts_expected_delta_denominator():
+    from experiments.release_schema_constraint.reservation_state_metrics import (
+        summarize_candidate_recall,
+    )
+
+    gold = {
+        "R": {
+            "turns": [
+                {
+                    "expected": {
+                        "fields": {"date": ["2028-04-11"], "time": [None], "party_size": [None]}
+                    }
+                },
+                {
+                    "expected": {
+                        "fields": {
+                            "date": ["2028-04-11"],
+                            "time": ["오후 2시"],
+                            "party_size": ["5명"],
+                        }
+                    }
+                },
+            ]
+        }
+    }
+    row = {"case_id": "R", "turn": 2, "user_message": "오후 2시 다섯 명입니다."}
+    assert summarize_candidate_recall([row], gold) == {
+        "typed_gold_deltas_planned": 2,
+        "typed_gold_deltas_included": 2,
+        "offered_without_expected_delta": 0,
+    }

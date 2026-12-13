@@ -101,3 +101,31 @@ def summarize_collection(rows, gold):
             for row, score in zip(rows, scored, strict=True)
         ],
     }
+
+
+def summarize_candidate_recall(rows, gold):
+    """Gold-only scoring after inference; source candidates are not supplied by this function."""
+    from experiments.release_schema_constraint.reservation_candidate_schema import (
+        typed_source_candidates,
+    )
+    from experiments.release_schema_constraint.reservation_grounding import TYPED_FIELDS
+
+    planned = included = offered_without_expected_delta = 0
+    for row in rows:
+        case = gold[row["case_id"]]
+        turn = row["turn"]
+        expected = case["turns"][turn - 1]["expected"]["fields"]
+        prior = case["turns"][turn - 2]["expected"]["fields"] if turn > 1 else {}
+        for field in TYPED_FIELDS & expected.keys():
+            candidates = typed_source_candidates(field, row["user_message"])
+            new = expected[field] != [None] and expected[field] != prior.get(field, [None])
+            if new:
+                planned += 1
+                included += any(_matches(field, value, expected[field]) for value in candidates)
+            elif candidates:
+                offered_without_expected_delta += 1
+    return {
+        "typed_gold_deltas_planned": planned,
+        "typed_gold_deltas_included": included,
+        "offered_without_expected_delta": offered_without_expected_delta,
+    }
