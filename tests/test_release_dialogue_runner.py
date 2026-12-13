@@ -312,6 +312,51 @@ def test_attempt_marker_is_not_emitted_for_unexecuted_turn():
     assert marks == [(case.id, 1)]
 
 
+@pytest.mark.parametrize(
+    ("mode", "exit_code", "worker_called"), [("registered", 0, True), ("detailed", 2, False)]
+)
+def test_reservation_catalog_required_only_for_detailed_mode(
+    monkeypatch, tmp_path, mode, exit_code, worker_called
+):
+    output = tmp_path / "catalog-mode-run"
+    dataset = run_release_dialogue.ROOT / "evals/release_dialogue/reviewed_cases.v1.json"
+    monkeypatch.setenv(
+        "RESERVATION_AVAILABILITY_CATALOG_PATH", str(tmp_path / "missing-catalog.json")
+    )
+    monkeypatch.setattr(run_release_dialogue.config, "HF_LOCAL_MODEL_ENABLED", False)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "run_release_dialogue",
+            "--mode",
+            mode,
+            "--dataset",
+            str(dataset),
+            "--dataset-sha256",
+            run_release_dialogue.REVIEWED_V1_SHA256,
+            "--private-output",
+            str(output),
+            "--allow-openai",
+        ],
+    )
+    monkeypatch.setattr(
+        run_release_dialogue,
+        "provider_preflight",
+        lambda: {
+            "local_nlu": {"ready_to_attempt_startup": False},
+            "registered_scenario_openai": {"ready_to_attempt_request": True},
+        },
+    )
+    worker = Mock(return_value=Mock(returncode=0))
+    monkeypatch.setattr(run_release_dialogue.subprocess, "run", worker)
+    with pytest.raises(SystemExit) as exc:
+        run_release_dialogue.main()
+    assert exc.value.code == exit_code
+    assert worker.called is worker_called
+    assert not output.exists()
+
+
 def test_snapshot_requires_weight_files_and_shards(tmp_path: Path):
     for filename in ("config.json", "tokenizer_config.json", "tokenizer.json"):
         (tmp_path / filename).write_text("{}")
