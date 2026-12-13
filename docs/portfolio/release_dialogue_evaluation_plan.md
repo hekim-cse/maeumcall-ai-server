@@ -40,11 +40,15 @@
 
 ```bash
 HF_LOCAL_MODEL_ENABLED=1 HF_LOCAL_FILES_ONLY=1 HF_WARMUP_ON_STARTUP=1 \
+  HF_MODEL_NAME=kakaocorp/kanana-1.5-2.1b-instruct-2505 \
+  HF_MODEL_REVISION=7df4bc35ccd610e451809d7106e1c3cf82bfd44c \
   .venv/bin/python -m scripts.run_release_dialogue --mode detailed \
   --dataset evals/release_dialogue/reviewed_cases.v1.json \
   --dataset-sha256 5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3 \
   --private-output "$HOME/.cache/maeumcall-evaluation-evidence/release-g1-new-run"
 ```
+
+실행 전 사전 점검과 실행 후 `run_manifest.json`의 `preflight.local_nlu.model`·`revision`, `local_model_artifacts.files`의 가중치 해시를 기준선과 대조한다. `HF_MODEL_NAME`에 기존 로컬 디렉터리를 지정할 수도 있으나 revision 설정만으로 그 디렉터리의 모델 출처가 보증되지는 않으므로 동일 가중치와 토크나이저 파일 해시를 반드시 확인한다.
 
 등록형만 실행하려면 `--mode registered --allow-openai`와 `HF_LOCAL_MODEL_ENABLED=0`, 두 경로 모두 실행하려면 `--mode both --allow-openai`를 사용한다. 실제 OpenAI 키가 필요하고 요금이 발생할 수 있다. 별도 실행의 결과는 합산 시 환경, 모델 및 실행 시기 차이를 밝혀야 한다. 키와 원시 결과는 저장소에 추가하지 않는다.
 
