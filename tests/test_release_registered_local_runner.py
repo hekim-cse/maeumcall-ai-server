@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from types import SimpleNamespace
@@ -85,7 +86,10 @@ def test_hash_pins_local_weights():
         runner._verify_kanana_artifacts({"files": {"model.safetensors": {"sha256": "changed"}}})
 
 
-def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(monkeypatch, tmp_path):
+@pytest.mark.parametrize("decoding", ["native", "hangul_json_v3"])
+def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(
+    monkeypatch, tmp_path, decoding
+):
     import main
     from llm import client as openai_client
     from llm import huggingface_provider as hf
@@ -93,7 +97,44 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(monkeyp
     from services.flow.scenario import graph as registered_graph
 
     _ready(monkeypatch)
-    monkeypatch.setattr(sys, "argv", _argv(tmp_path, "--worker"))
+    extra = ["--worker", "--registered-decoding", decoding]
+    prefix_objects = []
+
+    if decoding == "hangul_json_v3":
+        extra += ["--registered-native-result-dir", str(tmp_path / "native")]
+        monkeypatch.setattr(
+            runner,
+            "_registered_comparison",
+            lambda _: {
+                "protocol_sha256": "synthetic",
+                "native_runtime": {
+                    "device": "synthetic",
+                    "dtype": "synthetic",
+                    "torch_cpu_threads": 2,
+                },
+                "native_warmup": runner.config.HF_WARMUP_ON_STARTUP,
+            },
+        )
+        from experiments.release_schema_constraint import alphabet
+
+        token_data = object()
+        build_tokenizer_data = Mock(return_value=token_data)
+        monkeypatch.setitem(
+            sys.modules,
+            "lmformatenforcer.integrations.transformers",
+            SimpleNamespace(build_token_enforcer_tokenizer_data=build_tokenizer_data),
+        )
+
+        def prefix(schema, data):
+            assert data is token_data
+            assert set(schema["required"]) == {"action", "response", "etiquette_tip"}
+            assert schema["properties"]["action"]["enum"] == ["continue", "end"]
+            value = object()
+            prefix_objects.append(value)
+            return value
+
+        monkeypatch.setattr(alphabet, "build_hangul_complete_prefix_fn", prefix)
+    monkeypatch.setattr(sys, "argv", _argv(tmp_path, *extra))
     monkeypatch.setattr(main, "HF_LOCAL_MODEL_ENABLED", False)
     monkeypatch.setattr(hf, "local_model_ready", lambda: True)
     monkeypatch.setattr(
@@ -121,7 +162,12 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(monkeyp
 
     def complete(messages):
         completions.append([dict(message) for message in messages])
-        model.generate(input_ids=SimpleNamespace(shape=(1, 10)))
+        model.generate(
+            input_ids=SimpleNamespace(shape=(1, 10)),
+            max_new_tokens=180,
+            do_sample=False,
+            repetition_penalty=1.05,
+        )
         if len(completions) == 1:
             # The graph still owns JSON validation/retry, and original client aliases
             # cannot bypass the evaluation-only OpenAI guard.
@@ -142,6 +188,30 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(monkeyp
     ]
     assert manifest["registered_completion"]["evaluation_only"] is True
     assert report["coverage"]["registered_provider"] == "kanana"
+    assert report["coverage"]["registered_decoding"] == decoding
+    assert runtime["registered_decoding"] == decoding
+    if decoding == "hangul_json_v3":
+        assert manifest["registered_comparison"]["protocol_sha256"] == "synthetic"
+        build_tokenizer_data.assert_called_once()
+        assert len(prefix_objects) == 49
+        assert len(set(prefix_objects)) == 49
+        assert all(
+            call.kwargs["prefix_allowed_tokens_fn"] is prefix
+            for call, prefix in zip(original_generate.call_args_list, prefix_objects, strict=True)
+        )
+        assert report["local_generation_accounting"]["constraint_setup_counts_missing"] == 0
+    else:
+        assert not prefix_objects
+        assert all(
+            "prefix_allowed_tokens_fn" not in call.kwargs
+            for call in original_generate.call_args_list
+        )
+    assert all(
+        call.kwargs["max_new_tokens"] == 180
+        and call.kwargs["do_sample"] is False
+        and call.kwargs["repetition_penalty"] == 1.05
+        for call in original_generate.call_args_list
+    )
     assert report["coverage"]["evaluated_normal_scenarios"] == 16
     assert report["release_decision"] == "not_evaluated_partial_cohort"
     assert runtime["torch_cpu_threads"] == 2
@@ -168,3 +238,83 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(monkeyp
     assert registered_graph.complete_json_messages is original_completion
     assert openai_client._call_openai_sync is external
     external.assert_not_called()
+
+
+def test_constrained_flag_requires_registered_kanana_and_native_evidence(monkeypatch, tmp_path):
+    _ready(monkeypatch)
+    worker = Mock()
+    monkeypatch.setattr(runner.subprocess, "run", worker)
+    for extra in (
+        ["--registered-decoding", "hangul_json_v3", "--mode", "both"],
+        ["--registered-decoding", "hangul_json_v3", "--registered-provider", "openai"],
+        ["--registered-decoding", "hangul_json_v3"],
+    ):
+        monkeypatch.setattr(sys, "argv", _argv(tmp_path, *extra))
+        with pytest.raises(SystemExit) as exc:
+            runner.main()
+        assert exc.value.code == 2
+    worker.assert_not_called()
+
+
+def test_native_comparison_hash_and_unchanged_service_binding(monkeypatch, tmp_path):
+    native = tmp_path / "native"
+    native.mkdir()
+    mutable_runner = str(runner.Path(runner.__file__).relative_to(runner.ROOT))
+    source = {"services/fixture.py": "unchanged", mutable_runner: "new-runner"}
+    monkeypatch.setattr(runner, "_source_hashes", lambda: source.copy())
+    manifest = {
+        "dataset_sha256": runner.REVIEWED_V1_SHA256,
+        "coverage": {
+            "mode": "registered",
+            "registered_provider": "kanana",
+            "registered_evaluation_only_substitution": True,
+            "evaluated_normal_scenarios": 16,
+        },
+        "service_and_runner_source_sha256": {**source, mutable_runner: "native-runner"},
+    }
+    files = {
+        "run_manifest.json": manifest,
+        "result.json": {
+            "planned_dialogues": 16,
+            "planned_turns": 48,
+            "observations": [
+                {"case_id": f"RD{index:02d}", "turn": turn}
+                for index in range(17, 33)
+                for turn in range(1, 4)
+            ],
+        },
+    }
+    for name in runner.REGISTERED_NATIVE_ARTIFACTS:
+        (native / name).write_text(json.dumps(files.get(name, {})))
+    protocol = {
+        "dataset_sha256": runner.REVIEWED_V1_SHA256,
+        "model_revision": runner.KANANA_REVISION,
+        "model_weight_sha256": runner.KANANA_WEIGHT_SHA256,
+        "max_new_tokens": 180,
+        "max_attempts": 2,
+        "lmfe_version": runner.REGISTERED_LMFE_VERSION,
+        "native_artifact_sha256": {
+            name: hashlib.sha256((native / name).read_bytes()).hexdigest()
+            for name in runner.REGISTERED_NATIVE_ARTIFACTS
+        },
+        "constraint_source_sha256": {
+            name: hashlib.sha256(
+                (runner.ROOT / "experiments/release_schema_constraint" / name).read_bytes()
+            ).hexdigest()
+            for name in ("schema.py", "alphabet.py")
+        },
+    }
+    protocol_path = tmp_path / "protocol.json"
+    protocol_path.write_text(json.dumps(protocol))
+    monkeypatch.setattr(runner, "REGISTERED_CONSTRAINED_PROTOCOL", protocol_path)
+    monkeypatch.setattr(runner.metadata, "version", lambda _: runner.REGISTERED_LMFE_VERSION)
+    comparison = runner._registered_comparison(native)
+    assert comparison["native_artifact_sha256"] == protocol["native_artifact_sha256"]
+    assert len(comparison["protocol_sha256"]) == 64
+    source["services/fixture.py"] = "different"
+    with pytest.raises(ValueError, match="service or frozen replay source changed"):
+        runner._registered_comparison(native)
+    source["services/fixture.py"] = "unchanged"
+    (native / "raw_dialogue.jsonl").write_text("changed")
+    with pytest.raises(ValueError, match="artifact SHA-256 differs"):
+        runner._registered_comparison(native)

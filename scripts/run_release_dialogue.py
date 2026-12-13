@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import logging
 import os
 import platform
 import subprocess
@@ -40,6 +41,18 @@ CATALOG_V1_SHA256 = "e65b30d5e27df489d8c87b2d91080f715e064d4d4c6d8c82bb6066b314c
 KANANA_MODEL = "kakaocorp/kanana-1.5-2.1b-instruct-2505"
 KANANA_REVISION = "7df4bc35ccd610e451809d7106e1c3cf82bfd44c"
 KANANA_WEIGHT_SHA256 = "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f"
+REGISTERED_CONSTRAINED_PROTOCOL = (
+    ROOT / "evals/release_dialogue/registered_kanana_constrained_protocol.v1.json"
+)
+REGISTERED_LMFE_VERSION = "0.11.3"
+REGISTERED_NATIVE_ARTIFACTS = (
+    "run_manifest.json",
+    "raw_dialogue.jsonl",
+    "result.json",
+    "registered_completions.jsonl",
+    "local_generations.jsonl",
+    "local_runtime.json",
+)
 
 
 def _catalog_digest() -> str:
@@ -239,6 +252,78 @@ def _verify_kanana_artifacts(local_artifacts: dict | None) -> None:
         raise ValueError("cached Kanana model weight SHA-256 differs from frozen revision")
 
 
+def _registered_comparison(native_result_dir: Path) -> dict:
+    """Verify the frozen native run and unchanged service paths before requests."""
+    native_result_dir = native_result_dir.resolve()
+    if native_result_dir == ROOT or native_result_dir.is_relative_to(ROOT):
+        raise ValueError("native comparison result must be private and outside the repository")
+    raw_protocol = REGISTERED_CONSTRAINED_PROTOCOL.read_bytes()
+    protocol = json.loads(raw_protocol)
+    if (
+        protocol["dataset_sha256"] != REVIEWED_V1_SHA256
+        or protocol["model_revision"] != KANANA_REVISION
+        or protocol["model_weight_sha256"] != KANANA_WEIGHT_SHA256
+        or protocol["max_new_tokens"] != 180
+        or protocol["max_attempts"] != 2
+        or protocol["lmfe_version"] != REGISTERED_LMFE_VERSION
+    ):
+        raise ValueError("registered constrained protocol configuration differs")
+    hashes = protocol["native_artifact_sha256"]
+    if set(hashes) != set(REGISTERED_NATIVE_ARTIFACTS):
+        raise ValueError("registered native hash set differs")
+    for name in REGISTERED_NATIVE_ARTIFACTS:
+        path = native_result_dir / name
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != hashes[name]:
+                raise ValueError(f"native comparison artifact SHA-256 differs: {name}")
+    manifest = json.loads((native_result_dir / "run_manifest.json").read_bytes())
+    result = json.loads((native_result_dir / "result.json").read_bytes())
+    coverage = manifest.get("coverage", {})
+    expected_turns = {(f"RD{index:02d}", turn) for index in range(17, 33) for turn in range(1, 4)}
+    observed_turns = {(row["case_id"], row["turn"]) for row in result.get("observations", [])}
+    if (
+        observed_turns != expected_turns
+        or manifest.get("dataset_sha256") != REVIEWED_V1_SHA256
+        or coverage.get("mode") != "registered"
+        or coverage.get("registered_provider") != "kanana"
+        or coverage.get("registered_decoding", "native") != "native"
+        or not coverage.get("registered_evaluation_only_substitution")
+        or coverage.get("evaluated_normal_scenarios") != 16
+        or result.get("planned_dialogues") != 16
+        or result.get("planned_turns") != 48
+        or len(result.get("observations", [])) != 48
+    ):
+        raise ValueError("native comparison is not the frozen full registered cohort")
+    current_hashes = _source_hashes()
+    previous_hashes = manifest["service_and_runner_source_sha256"]
+    mutable_runner = str(Path(__file__).relative_to(ROOT))
+    actual_service = {key: value for key, value in current_hashes.items() if key != mutable_runner}
+    expected_service = {
+        key: value for key, value in previous_hashes.items() if key != mutable_runner
+    }
+    if actual_service != expected_service:
+        raise ValueError("service or frozen replay source changed since the native run")
+    schema_hashes = {
+        name: hashlib.sha256(
+            (ROOT / "experiments/release_schema_constraint" / name).read_bytes()
+        ).hexdigest()
+        for name in ("schema.py", "alphabet.py")
+    }
+    if protocol["constraint_source_sha256"] != schema_hashes:
+        raise ValueError("registered constraint source differs from the frozen protocol")
+    if metadata.version("lm-format-enforcer") != REGISTERED_LMFE_VERSION:
+        raise ValueError("registered constraint requires pinned LMFE 0.11.3")
+    return {
+        "protocol_sha256": hashlib.sha256(raw_protocol).hexdigest(),
+        "native_artifact_sha256": hashes,
+        "constraint_source_sha256": schema_hashes,
+        "lmfe_version": REGISTERED_LMFE_VERSION,
+        "native_runtime": json.loads((native_result_dir / "local_runtime.json").read_bytes()),
+        "native_warmup": manifest.get("inference_configuration", {}).get("hf_warmup_on_startup"),
+        "pairing_unit": "dialogue; actual returned history may differ after the first turn",
+    }
+
+
 def _runtime_metadata(tokenizer, model) -> dict:
     import torch
 
@@ -291,6 +376,17 @@ def main() -> None:
         default="openai",
         help="Registered scenario completion provider; Kanana is evaluation-only",
     )
+    parser.add_argument(
+        "--registered-decoding",
+        choices=("native", "hangul_json_v3"),
+        default="native",
+        help="Kanana registered evaluation-only decoding arm; native is the baseline",
+    )
+    parser.add_argument(
+        "--registered-native-result-dir",
+        type=Path,
+        help="Private frozen native result required by the constrained comparison arm",
+    )
     parser.add_argument("--dataset", type=Path)
     parser.add_argument("--dataset-sha256")
     parser.add_argument("--private-output", type=Path)
@@ -309,10 +405,16 @@ def main() -> None:
     args = parser.parse_args()
     if args.registered_provider == "kanana" and args.allow_openai:
         parser.error("--allow-openai cannot be used with --registered-provider kanana")
+    constrained = args.registered_decoding == "hangul_json_v3"
+    if constrained and (args.registered_provider != "kanana" or args.mode != "registered"):
+        parser.error("hangul_json_v3 requires registered-only Kanana evaluation")
+    if not constrained and args.registered_native_result_dir is not None:
+        parser.error("native comparison result is only accepted in the constrained arm")
     if args.preflight:
         providers = provider_preflight()
         providers["registered_scenario_kanana"] = _kanana_preflight(providers)
         providers["selected_registered_provider"] = args.registered_provider
+        providers["selected_registered_decoding"] = args.registered_decoding
         print(json.dumps(providers, ensure_ascii=False, indent=2))
         return
     if args.validate_draft:
@@ -341,6 +443,16 @@ def main() -> None:
         parser.error("--allow-openai is required to perform actual registered scenario requests")
     if args.dataset_sha256 != REVIEWED_V1_SHA256:
         parser.error("this G1 protocol requires the reviewed v1 dataset digest")
+    if constrained and args.registered_native_result_dir is None:
+        parser.error("the constrained arm requires --registered-native-result-dir")
+    comparison = None
+    if constrained:
+        try:
+            comparison = _registered_comparison(args.registered_native_result_dir)
+            if comparison["native_warmup"] != config.HF_WARMUP_ON_STARTUP:
+                raise ValueError("local warmup setting differs from native registered arm")
+        except (OSError, ValueError, KeyError, TypeError, metadata.PackageNotFoundError) as exc:
+            parser.error(str(exc))
     if args.run_timeout_seconds < 1:
         parser.error("run timeout must be positive")
     dataset = load_frozen_dataset(args.dataset, args.dataset_sha256)
@@ -379,6 +491,7 @@ def main() -> None:
     coverage = {
         "mode": args.mode,
         "registered_provider": args.registered_provider if uses_registered else None,
+        "registered_decoding": args.registered_decoding if uses_registered else None,
         "registered_evaluation_only_substitution": kanana_registered,
         "full_dataset": not omitted,
         "evaluated_normal_scenarios": len(
@@ -443,10 +556,13 @@ def main() -> None:
         manifest["registered_completion"] = {
             "provider": "kanana",
             "evaluation_only": True,
+            "decoding": args.registered_decoding,
             "runtime_record": "local_runtime.json",
             "generation_accounting": "local_generations.jsonl",
             "registered_completion_journal": "registered_completions.jsonl",
         }
+        if constrained:
+            manifest["registered_comparison"] = comparison
     output = _private_directory(args.private_output)
     _write_report(
         output / "run_manifest.json",
@@ -463,6 +579,7 @@ def main() -> None:
 
     observations = []
     generation_counts = []
+    constraint_cache_setup_seconds = None
     current_attempt = {"case_id": None, "turn": None}
     blocked_openai_calls = 0
 
@@ -482,18 +599,70 @@ def main() -> None:
             raise RuntimeError("local model did not load the configured revision")
         if kanana_registered:
             tokenizer, model = load_hf_model()
-            _write_report(output / "local_runtime.json", _runtime_metadata(tokenizer, model))
+            runtime = _runtime_metadata(tokenizer, model)
+            runtime["registered_decoding"] = args.registered_decoding
+            if constrained:
+                native_runtime = comparison["native_runtime"]
+                if any(runtime.get(key) != value for key, value in native_runtime.items()):
+                    raise ValueError(
+                        "runtime device/dtype/threads/tokenizer or generation settings differ"
+                    )
+                from lmformatenforcer.integrations.transformers import (
+                    build_token_enforcer_tokenizer_data,
+                )
+
+                from experiments.release_schema_constraint.alphabet import (
+                    build_hangul_complete_prefix_fn,
+                )
+                from experiments.release_schema_constraint.schema import build_schema
+
+                # One cache per run; one independent parser per generation/retry.
+                started = time.perf_counter()
+                tokenizer_data = build_token_enforcer_tokenizer_data(tokenizer)
+                schema = build_schema("registered_scenario_turn", None, conditioned=True)
+                constraint_cache_setup_seconds = time.perf_counter() - started
+                runtime["constraint_cache_setup_seconds"] = constraint_cache_setup_seconds
+                runtime["schema_sha256"] = hashlib.sha256(
+                    json.dumps(schema, ensure_ascii=False, sort_keys=True).encode()
+                ).hexdigest()
+                runtime["lmfe_version"] = REGISTERED_LMFE_VERSION
+            _write_report(output / "local_runtime.json", runtime)
             generations = stack.enter_context(_private_file(output / "local_generations.jsonl"))
             original_generate = model.generate
 
             def measured_generate(*args, **kwargs):
-                item = current_attempt.copy() | {"status": "failed", "output_tokens": None}
+                item = current_attempt.copy() | {
+                    "status": "failed",
+                    "output_tokens": None,
+                    "constraint_setup_seconds": None,
+                }
                 input_ids = kwargs.get("input_ids")
                 input_count = int(input_ids.shape[-1]) if input_ids is not None else None
                 item["input_tokens"] = input_count
                 started = time.perf_counter()
                 try:
-                    result = original_generate(*args, **kwargs)
+                    if constrained:
+                        if (
+                            kwargs.get("max_new_tokens") != 180
+                            or kwargs.get("do_sample") is not False
+                            or kwargs.get("repetition_penalty") != 1.05
+                            or kwargs.get("prefix_allowed_tokens_fn") is not None
+                        ):
+                            raise ValueError("native Kanana generation configuration changed")
+                        # LMFE may log raw prompt prefixes on internal errors; never emit them.
+                        old_logging_disable = logging.root.manager.disable
+                        try:
+                            logging.disable(logging.CRITICAL)
+                            setup = time.perf_counter()
+                            kwargs["prefix_allowed_tokens_fn"] = build_hangul_complete_prefix_fn(
+                                schema, tokenizer_data
+                            )
+                            item["constraint_setup_seconds"] = time.perf_counter() - setup
+                            result = original_generate(*args, **kwargs)
+                        finally:
+                            logging.disable(old_logging_disable)
+                    else:
+                        result = original_generate(*args, **kwargs)
                     if input_count is not None:
                         item["output_tokens"] = int(result.shape[-1]) - input_count
                     item["status"] = "completed"
@@ -580,6 +749,17 @@ def main() -> None:
     report["coverage"] = coverage
     if kanana_registered:
         report["local_generation_accounting"] = {
+            "constraint_cache_setup_seconds": constraint_cache_setup_seconds,
+            "constraint_setup_seconds_observed": sum(
+                item["constraint_setup_seconds"] or 0 for item in generation_counts
+            )
+            if constrained
+            else None,
+            "constraint_setup_counts_missing": sum(
+                item["constraint_setup_seconds"] is None for item in generation_counts
+            )
+            if constrained
+            else None,
             "scope": "actual model.generate invocations after startup; warmup excluded",
             "generation_attempts": len(generation_counts),
             "completed_generations": sum(
