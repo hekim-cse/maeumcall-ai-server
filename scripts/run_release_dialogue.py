@@ -318,8 +318,39 @@ def _registered_comparison(native_result_dir: Path) -> dict:
         "constraint_source_sha256": schema_hashes,
         "lmfe_version": REGISTERED_LMFE_VERSION,
         "native_runtime": json.loads((native_result_dir / "local_runtime.json").read_bytes()),
+        "native_packages": manifest["runtime"]["packages"],
+        "native_local_model_artifacts": manifest["local_model_artifacts"],
         "native_warmup": manifest.get("inference_configuration", {}).get("hf_warmup_on_startup"),
         "pairing_unit": "dialogue; actual returned history may differ after the first turn",
+    }
+
+
+def _verify_registered_comparison_environment(manifest: dict, comparison: dict) -> None:
+    """Fail before startup or chat if the pinned native environment differs."""
+    if manifest["runtime"]["packages"] != comparison["native_packages"]:
+        raise ValueError("runtime package versions differ from native registered arm")
+    if manifest["local_model_artifacts"] != comparison["native_local_model_artifacts"]:
+        raise ValueError("local model snapshot artifacts differ from native registered arm")
+
+
+def _generation_summary(rows: list[dict], *, constrained: bool) -> dict:
+    """Count model entries, not failed pre-generation parser preparations."""
+    entered = [row for row in rows if row["model_generate_entered"]]
+    return {
+        "generation_wrapper_calls": len(rows),
+        "pre_generation_failures": len(rows) - len(entered),
+        "generation_attempts": len(entered),
+        "completed_generations": sum(row["status"] == "completed" for row in entered),
+        "input_tokens_observed": sum(row["input_tokens"] or 0 for row in entered),
+        "output_tokens_observed": sum(row["output_tokens"] or 0 for row in entered),
+        "input_token_counts_missing": sum(row["input_tokens"] is None for row in entered),
+        "output_token_counts_missing": sum(row["output_tokens"] is None for row in entered),
+        "constraint_setup_seconds_observed": (
+            sum(row["constraint_setup_seconds"] or 0 for row in rows) if constrained else None
+        ),
+        "constraint_setup_counts_missing": (
+            sum(row["constraint_setup_seconds"] is None for row in rows) if constrained else None
+        ),
     }
 
 
@@ -557,10 +588,17 @@ def main() -> None:
             "evaluation_only": True,
             "decoding": args.registered_decoding,
             "runtime_record": "local_runtime.json",
-            "generation_accounting": "local_generations.jsonl",
             "registered_completion_journal": "registered_completions.jsonl",
         }
+        manifest["local_generation_accounting"] = {
+            "journal": "local_generations.jsonl",
+            "scope": args.mode,
+            "row_mode_field": "mode",
+        }
+        if args.mode == "registered":
+            manifest["registered_completion"]["generation_accounting"] = "local_generations.jsonl"
         if constrained:
+            _verify_registered_comparison_environment(manifest, comparison)
             manifest["registered_comparison"] = comparison
     output = _private_directory(args.private_output)
     _write_report(
@@ -579,7 +617,8 @@ def main() -> None:
     observations = []
     generation_counts = []
     constraint_cache_setup_seconds = None
-    current_attempt = {"case_id": None, "turn": None}
+    current_attempt = {"case_id": None, "turn": None, "mode": None}
+    case_modes = {case.id: case.mode for case in cases}
     blocked_openai_calls = 0
 
     def deny_openai(*args, **kwargs):
@@ -632,6 +671,7 @@ def main() -> None:
             def measured_generate(*args, **kwargs):
                 item = current_attempt.copy() | {
                     "status": "failed",
+                    "model_generate_entered": False,
                     "output_tokens": None,
                     "constraint_setup_seconds": None,
                 }
@@ -657,10 +697,12 @@ def main() -> None:
                                 schema, tokenizer_data
                             )
                             item["constraint_setup_seconds"] = time.perf_counter() - setup
+                            item["model_generate_entered"] = True
                             result = original_generate(*args, **kwargs)
                         finally:
                             logging.disable(old_logging_disable)
                     else:
+                        item["model_generate_entered"] = True
                         result = original_generate(*args, **kwargs)
                     if input_count is not None:
                         item["output_tokens"] = int(result.shape[-1]) - input_count
@@ -704,7 +746,7 @@ def main() -> None:
 
         def mark(case_id, turn, status):
             if status == "running":
-                current_attempt.update(case_id=case_id, turn=turn)
+                current_attempt.update(case_id=case_id, turn=turn, mode=case_modes[case_id])
             # Atomically replace the marker so the watchdog can identify an in-flight request.
             data = {"case_id": case_id, "turn": turn, "status": status}
             temporary = output / "attempt_status.tmp"
@@ -749,29 +791,16 @@ def main() -> None:
     if kanana_registered:
         report["local_generation_accounting"] = {
             "constraint_cache_setup_seconds": constraint_cache_setup_seconds,
-            "constraint_setup_seconds_observed": sum(
-                item["constraint_setup_seconds"] or 0 for item in generation_counts
-            )
-            if constrained
-            else None,
-            "constraint_setup_counts_missing": sum(
-                item["constraint_setup_seconds"] is None for item in generation_counts
-            )
-            if constrained
-            else None,
-            "scope": "actual model.generate invocations after startup; warmup excluded",
-            "generation_attempts": len(generation_counts),
-            "completed_generations": sum(
-                item["status"] == "completed" for item in generation_counts
-            ),
-            "input_tokens_observed": sum(item["input_tokens"] or 0 for item in generation_counts),
-            "output_tokens_observed": sum(item["output_tokens"] or 0 for item in generation_counts),
-            "input_token_counts_missing": sum(
-                item["input_tokens"] is None for item in generation_counts
-            ),
-            "output_token_counts_missing": sum(
-                item["output_tokens"] is None for item in generation_counts
-            ),
+            "scope": "actual model.generate entries after startup; warmup and pre-generation failures excluded from attempts and token counts",
+            "evaluated_modes": sorted(set(case_modes.values())),
+            **_generation_summary(generation_counts, constrained=constrained),
+            "by_mode": {
+                mode: _generation_summary(
+                    [row for row in generation_counts if row["mode"] == mode],
+                    constrained=constrained and mode == "registered",
+                )
+                for mode in sorted(set(case_modes.values()))
+            },
             "openai_attempts_blocked": blocked_openai_calls,
             "external_provider_calls": 0,
         }

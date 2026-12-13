@@ -64,7 +64,7 @@ AI 서브에이전트가 기존에 검수된 각 턴의 자연어 기준을 원�
 ## 검증·증거
 
 - 실행 전 [native protocol](../../evals/release_dialogue/registered_kanana_protocol.v1.json) (SHA-256 `2b10076dea82aea5cdf35828ebeef6dec6cae3d701db61e51a6aaecf840039c6`), [제약 protocol](../../evals/release_dialogue/registered_kanana_constrained_protocol.v1.json) (`308e4c29cb6eb4056ec990d8573e83077cb4c1c18daf479b40fdac6de1acab98`) 고정. 제약 manifest에 protocol 해시가 기록됨. Native는 commit 및 protocol 해시를 별도 기록했다.
-- 실행기 집중 테스트 53개와 기존 V3 스키마·파서·토크나이저 회귀 39개 통과, Ruff 검사 및 형식 검사 통과. 독립 코드 검수에서 원본 6개 해시와 실제 모델 파일/패키지/설정 일치, 기존 validator 및 재시도 정책 유지와 원시 비공개 보관을 확인했다. 현재 runtime gate가 전체 패키지/토크나이저 파일 해시 변경까지 자동으로 차단하지는 않으므로 후속 실행에서 보강할 수 있다.
+- 실행기 집중 테스트 53개와 기존 V3 스키마·파서·토크나이저 회귀 39개 통과, Ruff 검사 및 형식 검사 통과. 독립 코드 검수에서 원본 6개 해시와 실제 모델 파일/패키지/설정 일치, 기존 validator 및 재시도 정책 유지와 원시 비공개 보관을 확인했다. 당시 runtime gate는 전체 패키지/토크나이저 파일 해시 변경까지 자동 차단하지 않았다. 실제 두 manifest를 대조해 동일함을 확인했다. 후속 리뷰에서 전체 파일 해시 및 패키지 버전 비교를 실행 전 검사로 추가하고, 모드별 생성 통계 및 모델 실행 전 파서 실패 건수를 구분하도록 보강했다. 이 변경은 기존 원본 평가 수치와 해시를 소급 수정하지 않는다.
 - 원시 기록은 사용자 로컬 `~/.cache/maeumcall-evaluation-evidence/release-registered-kanana-v1-20261214/` 및 `release-registered-kanana-hangul-v1-20261214/`에 보존했다. Git에는 집계 및 재현 코드만 기록했다.
 
 | SHA-256 | Native | 제약 |
