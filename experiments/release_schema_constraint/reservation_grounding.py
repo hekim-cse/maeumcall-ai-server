@@ -39,7 +39,7 @@ _DATE_BODY = (
     r"|(?P<iso_year>[0-9]{4})-(?P<iso_month>[0-9]{2})-(?P<iso_day>[0-9]{2}))"
 )
 _TIME_BODY = (
-    r"(?:(?P<period>오전|오후|저녁)\s*(?P<hour>[0-9]{1,2})\s*시"
+    r"(?:(?P<period>오전|오후|저녁)\s*(?P<hour>[0-9]{1,2})\s*시(?!간)"
     r"(?:\s*(?P<minute>[0-9]{1,2})\s*분)?"
     r"|(?P<clock_hour>[0-9]{1,2}):(?P<clock_minute>[0-9]{2}))"
 )
@@ -68,7 +68,8 @@ _SOURCE_PATTERNS = {
 _LOOSE_DATE = re.compile(
     _LEFT + r"(?:[0-9]{1,2}월\s*[0-9]{1,2}일|오늘|내일|모레|이번 주말|다음 주)"
 )
-_LOOSE_TIME = re.compile(_LEFT + r"[0-9]{1,2}\s*시(?:\s*반|\s*[0-9]{1,2}\s*분)?")
+# The clock unit 시 must not match the prefix of the duration unit 시간.
+_LOOSE_TIME = re.compile(_LEFT + r"[0-9]{1,2}\s*시(?!간)(?:\s*반|\s*[0-9]{1,2}\s*분)?")
 # This is deliberately a visible-cue abstention rule, not negation-scope NLU.
 _AMBIGUITY_CUES = re.compile(
     r"말고|아니(?:라|고|요|면)|아닌|아닙|않|못\s*(?:하|가|되)|안\s+(?:되|가|할|하)"

@@ -50,6 +50,30 @@ def reservation_context(messages, operation, prior):
     return copied
 
 
+def recorded_validator(validator, current, *, reservation_grounding: bool):
+    """Wrap the native validator inside its existing retry budget and record attempts."""
+
+    def wrapped_validator(parsed):
+        record = current["attempts"][-1]
+        try:
+            value = validator(parsed)
+            if reservation_grounding:
+                from experiments.release_schema_constraint import reservation_grounding as grounding
+
+                checks = grounding.grounding_checks(current["user_message"], value)
+                record["grounding_checks"] = checks
+                if current["arm"] in {"hangul_context_guarded", "hangul_context_masked"}:
+                    grounding.validate_grounded_delta(current["user_message"], value)
+            record["validator_status"] = "valid"
+            return value
+        except Exception as exc:
+            record["validator_status"] = type(exc).__name__
+            record["validator_error"] = str(exc)
+            raise
+
+    return wrapped_validator
+
+
 def digest_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -308,25 +332,12 @@ def run(args):
             attempt["raw"] = raw
             return raw
 
-        def wrapped_validator(parsed):
-            try:
-                value = validator(parsed)
-                if reservation_grounding:
-                    checks = grounding.grounding_checks(current["user_message"], value)
-                    current["attempts"][-1]["grounding_checks"] = checks
-                    if current["arm"] in {"hangul_context_guarded", "hangul_context_masked"}:
-                        grounding.validate_grounded_delta(current["user_message"], value)
-                current["attempts"][-1]["validator_status"] = "valid"
-                return value
-            except Exception as exc:
-                current["attempts"][-1]["validator_status"] = type(exc).__name__
-                current["attempts"][-1]["validator_error"] = str(exc)
-                raise
-
         return base(
             messages,
             completion=wrapped_completion,
-            validator=wrapped_validator,
+            validator=recorded_validator(
+                validator, current, reservation_grounding=reservation_grounding
+            ),
             operation=operation,
             max_attempts=max_attempts,
         )

@@ -10,6 +10,7 @@ import pytest
 from experiments.release_schema_constraint.reservation_grounding import (
     grounding_checks,
     normalize_typed_value,
+    typed_source_candidates,
     validate_grounded_delta,
 )
 
@@ -149,6 +150,39 @@ def test_conservative_typed_status(field, message, value, status):
             validate_grounded_delta(message, analysis)
     else:
         assert validate_grounded_delta(message, analysis) == {field: status}
+
+
+@pytest.mark.parametrize(
+    ("message", "fields", "expected_candidates"),
+    [
+        ("1시간 이용할게요.", {"duration": "60분"}, {"duration": "1시간"}),
+        ("2시간 30분 이용할게요.", {"duration": "150분"}, {"duration": "2시간 30분"}),
+        (
+            "오후 2시에 1시간 이용할게요.",
+            {"start_time": "14:00", "duration": "60분"},
+            {"start_time": "오후 2시", "duration": "1시간"},
+        ),
+        (
+            "오후 2시부터 2시간 30분 이용할게요.",
+            {"start_time": "14:00", "duration": "150분"},
+            {"start_time": "오후 2시", "duration": "2시간 30분"},
+        ),
+    ],
+)
+def test_clock_unit_does_not_match_numeric_duration(message, fields, expected_candidates):
+    assert validate_grounded_delta(message, _collection(**fields)) == dict.fromkeys(
+        fields, "supported"
+    )
+    for field, candidate in expected_candidates.items():
+        assert candidate in typed_source_candidates(field, message)
+    if "start_time" not in fields:
+        assert typed_source_candidates("start_time", message) == []
+
+
+def test_unresolved_bare_clock_minutes_are_not_duration_candidates():
+    message = "4시 30분에 예약하려고요."
+    assert grounding_checks(message, _collection(duration="30분")) == {"duration": "unsupported"}
+    assert typed_source_candidates("duration", message) == []
 
 
 @pytest.mark.parametrize(
