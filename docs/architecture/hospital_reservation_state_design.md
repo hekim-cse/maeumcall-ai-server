@@ -294,9 +294,13 @@ confirming_info
 #### 다음 상태 규칙
 
 ```text
-사용자가 확인하면 → checking_availability
+사용자가 확인하고 정보가 모두 수집되면 → reservation_lookup (서버 내부) → reservation_available / reservation_unavailable
 사용자가 수정 요청하면 → 해당 정보 상태로 이동
 ```
+
+정보 확인 뒤 서버 소유 훈련 일정표 조회를 같은 `/chat` 요청에서 실행한다. `reservation_lookup`는 내부 상태이며 클라이언트에 반환하지 않고, 예약 가능 또는 불가 안내와 추천 답변을 반환한다. 조회만으로 예약을 확정하지 않으며 가능 시간 또는 대안 시간을 사용자가 명시적으로 선택한 뒤에만 `reservation_confirmed`로 이동한다. 외부 예약 효과는 없는 통화 훈련 시뮬레이션이다.
+
+기존 앱이 저장한 `checking_availability` 상태는 계속 재개할 수 있다. 이 상태의 `lookup_availability` 행동만 내부 조회를 실행하며 `unknown`은 대기 안내를 유지한다. 신규 확인 뒤에는 이 대기 상태를 반환하지 않는다.
 
 예시:
 
@@ -315,7 +319,7 @@ confirming_info
 #### recommended_replies 예시
 
 ```python
-["네, 맞습니다.", "시간을 다시 확인하고 싶습니다.", "연락처를 다시 말씀드릴게요."]
+["네, 맞습니다.", "시간을 다시 확인하고 싶습니다.", "날짜를 다시 확인하고 싶습니다."]
 ```
 
 ---

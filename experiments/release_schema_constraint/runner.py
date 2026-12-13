@@ -110,6 +110,7 @@ def run(args):
         PROTOCOL.resolve(),
         PROTOCOL.with_name("protocol_v2.json").resolve(),
         PROTOCOL.with_name("protocol_v3.json").resolve(),
+        PROTOCOL.with_name("protocol_hospital_lookup_v1.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())

@@ -41,6 +41,8 @@ collecting_reservation_info
 
 병원 그래프는 누락 필드에 따라 `asking_department`, `asking_date`, `asking_time`, `asking_user_name`을 별도로 사용합니다. 다른 예약 그래프와 동일하게 실제 예약을 식별할 예약자 이름은 수집하지만, 현재 처리에 필요하지 않은 전화번호는 수집하지 않습니다.
 
+병원 예약도 필수 정보 확인이 검증되면 같은 요청 안에서 서버 내부 `reservation_lookup`을 수행하고 예약 가능/불가를 안내합니다. 예약 자체는 가능 시간 또는 대안 시간에 대한 별도 사용자 확인 이후에만 확정합니다. 이전 앱의 `checking_availability` 상태는 호환 입력으로 유지하며 `lookup_availability` 행동일 때만 조회합니다.
+
 ## 책임 경계
 
 - LLM: 사용자 발화를 명시된 JSON 스키마로 변환
