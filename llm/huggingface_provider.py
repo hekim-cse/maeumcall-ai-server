@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import threading
 import time
+from pathlib import Path
 
 from core.config import (
     HF_CPU_THREADS,
@@ -58,6 +59,19 @@ def _get_device_dtype():
     return torch.float32
 
 
+def _pretrained_source(model_name: str, revision: str) -> tuple[str, dict[str, str]]:
+    """Resolve cached repo IDs before Transformers can make hub metadata calls."""
+    if not HF_LOCAL_FILES_ONLY:
+        return model_name, {"revision": revision}
+    if Path(model_name).is_dir():
+        return str(Path(model_name).resolve()), {}
+
+    from huggingface_hub import snapshot_download
+
+    snapshot = snapshot_download(repo_id=model_name, revision=revision, local_files_only=True)
+    return snapshot, {}
+
+
 def load_hf_model(
     model_name: str = HF_MODEL_NAME,
     revision: str = HF_MODEL_REVISION,
@@ -90,14 +104,15 @@ def load_hf_model(
 
         load_started_at = time.perf_counter()
         logger.info("Loading Hugging Face model: %s", model_name)
+        source, revision_kwargs = _pretrained_source(model_name, revision)
         tokenizer = AutoTokenizer.from_pretrained(
-            model_name,
-            revision=revision,
+            source,
+            **revision_kwargs,
             local_files_only=HF_LOCAL_FILES_ONLY,
         )
         model = AutoModelForCausalLM.from_pretrained(
-            model_name,
-            revision=revision,
+            source,
+            **revision_kwargs,
             dtype=_get_device_dtype(),
             device_map="auto",
             local_files_only=HF_LOCAL_FILES_ONLY,
