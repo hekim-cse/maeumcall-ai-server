@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "scope": "known G1 failed checkpoints; full Hangul alphabet coverage ablation only",
+  "service_parent": "921a34f8362a4bbbad63cea06f82b8cf9b28fa44",
+  "reviewed_dataset_commit": "2555b4b931fb",
+  "reviewed_dataset_sha256": "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3",
+  "source_journal_sha256": "5c72538d7e7a3fdf06d5a4e05ec22001f9f8b7d3a621d3c7ef6508cd2191aa28",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "RD01",
+      3
+    ],
+    [
+      "RD07",
+      4
+    ],
+    [
+      "RD08",
+      1
+    ],
+    [
+      "RD16",
+      2
+    ],
+    [
+      "RS02",
+      2
+    ]
+  ],
+  "arms": [
+    "hangul_shape",
+    "hangul_conditioned"
+  ],
+  "max_attempts": 2,
+  "max_new_tokens": 180,
+  "retry_policy": "unchanged actual service validator; no external retries",
+  "acceptance": "Report format, strict service contract and exact expected checkpoint independently. No operational promotion without independent data and safety checks. Measure latency and input/output tokens including retries.",
+  "comparison_v1_raw_sha256": "44277e8fe71fc416c4eb917d62dd82d486e03903cafc621be98eeb4bcb15d05d",
+  "changed_factor": "V2 tokenizer-aware parser plus complete Hangul syllable and Jamo blocks in copied tokenizer data; same schemas and generation budget",
+  "comparison_v2_raw_sha256": "e650947441d8d5d8c8eb910889b802126f5bdf25b96cba1a4c4e6eff2c95e91b"
+}
