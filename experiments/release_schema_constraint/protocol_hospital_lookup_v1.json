@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "scope": "RD01 turn 3 pre-exposed fixed validation of same-request hospital availability lookup, same V3 conditioned generation",
+  "service_parent": "23b5235f46e27ed52c3d7cb5df4e45180a4519bc",
+  "reviewed_dataset_commit": "2555b4b931fb",
+  "reviewed_dataset_sha256": "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3",
+  "source_journal_sha256": "5c72538d7e7a3fdf06d5a4e05ec22001f9f8b7d3a621d3c7ef6508cd2191aa28",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "RD01",
+      3
+    ]
+  ],
+  "arms": [
+    "hangul_conditioned"
+  ],
+  "max_attempts": 2,
+  "max_new_tokens": 180,
+  "retry_policy": "unchanged actual service validator; no external retries",
+  "acceptance": "Compare fixed input, raw model decision, state and field exact match to V3 RD01 T3. No full-dialogue success or independent accuracy claim. Direct lookup only after validated complete confirmation; no reservation confirmation until a separate user action. Preserve contract failures and simulation boundary.",
+  "changed_factor": "after validated confirm_reservation_info with complete required fields, resolve existing server-owned simulation catalog immediately instead of returning legacy checking_availability; no change to model/prompt/schema or auto booking",
+  "comparison_v3_raw_sha256": "2e5fd35e07b14610ac9a77464fbb4395081ffa0fed5b9592c93f68f18731f240"
+}
