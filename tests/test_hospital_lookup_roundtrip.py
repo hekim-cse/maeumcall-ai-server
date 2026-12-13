@@ -288,3 +288,21 @@ def test_incomplete_resumed_state_cannot_lookup(harness, current, action):
     assert response.status_code == 200
     assert response.json()["conversationState"] == "asking_department"
     assert lookup_calls == []
+
+
+@pytest.mark.parametrize("legacy_state", ["confirming_info", "checking_availability"])
+def test_incomplete_versioned_snapshot_is_rejected_before_model_or_lookup(harness, legacy_state):
+    client, _, model_calls, lookup_calls = harness
+    prior = _start(harness)
+    payload = _request("네, 맞습니다.", prior=prior)
+    payload["conversationState"] = legacy_state
+    payload["scenarioState"]["conversation_state"] = legacy_state
+    payload["scenarioState"]["user_name"] = None
+    calls_before = len(model_calls)
+
+    response = client.post("/chat", json=payload)
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "SCENARIO_STATE_INVALID"
+    assert len(model_calls) == calls_before
+    assert lookup_calls == []
