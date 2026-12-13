@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "scope": "G1 RD01-RD04 first two actual successful HTTP requests; fixed prior state; collection development diagnostic",
+  "service_parent": "74e43346136e5e1a465a730427ccb2fb840ddc53",
+  "reviewed_dataset_commit": "2555b4b931fb",
+  "reviewed_dataset_sha256": "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3",
+  "source_journal_sha256": "5c72538d7e7a3fdf06d5a4e05ec22001f9f8b7d3a621d3c7ef6508cd2191aa28",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "RD01",
+      1
+    ],
+    [
+      "RD01",
+      2
+    ],
+    [
+      "RD02",
+      1
+    ],
+    [
+      "RD02",
+      2
+    ],
+    [
+      "RD03",
+      1
+    ],
+    [
+      "RD03",
+      2
+    ],
+    [
+      "RD04",
+      1
+    ],
+    [
+      "RD04",
+      2
+    ]
+  ],
+  "arms": [
+    "hangul_conditioned",
+    "hangul_context",
+    "hangul_context_guarded"
+  ],
+  "max_attempts": 2,
+  "max_new_tokens": 180,
+  "retry_policy": "unchanged actual service validator; no external retries",
+  "acceptance": "Compare original frozen checkpoint strict match, typed grounding and unsupported overwrite counts, explicit grounded correction / new field recall, rejection and latency; prior erroneous state not repaired with gold; no production promotion or independent score.",
+  "changed_factor": "same V3 conditioned generation; context shows actual prior values and current-turn-only rule; guarded additionally validates uniquely supported typed current-utterance values before native graph merge; no service change"
+}

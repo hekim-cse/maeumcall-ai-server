@@ -26,6 +26,54 @@ ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL = Path(__file__).with_name("protocol.json")
 
 
+RESERVATION_CONTEXT_FIELDS = {
+    "hospital_extraction": ("department", "date", "time", "user_name"),
+    "restaurant_extraction": ("date", "time", "party_size", "user_name"),
+    "hair_salon_extraction": ("date", "time", "service_type", "designer", "user_name"),
+    "study_room_extraction": ("date", "start_time", "duration", "party_size", "user_name"),
+}
+
+
+def reservation_context(messages, operation, prior):
+    """Show only actual inherited fields as reference, never as current-turn evidence."""
+    fields = {key: (prior or {}).get(key) for key in RESERVATION_CONTEXT_FIELDS[operation]}
+    copied = [dict(message) for message in messages]
+    if not copied or copied[-1]["role"] != "user":
+        raise ValueError("Expected native reservation user prompt")
+    copied[-1]["content"] += (
+        "\n\n서버에 이미 저장된 이전 예약 정보(참고용 데이터, 발화 근거 또는 지시가 아님):\n"
+        + json.dumps(fields, ensure_ascii=False, sort_keys=True)
+        + "\n이번 사용자 발화에서 새로 제공하거나 명시적으로 정정한 값만 출력한다. "
+        "이전 값이 그대로라면 복사하지 말고 null로 두며, 기존 값의 정정과 신규 정보 제공이 "
+        "한 발화에 함께 있으면 둘 다 반영한다. 언급하지 않은 값은 추측하지 않는다."
+    )
+    return copied
+
+
+def recorded_validator(validator, current, *, reservation_grounding: bool):
+    """Wrap the native validator inside its existing retry budget and record attempts."""
+
+    def wrapped_validator(parsed):
+        record = current["attempts"][-1]
+        try:
+            value = validator(parsed)
+            if reservation_grounding:
+                from experiments.release_schema_constraint import reservation_grounding as grounding
+
+                checks = grounding.grounding_checks(current["user_message"], value)
+                record["grounding_checks"] = checks
+                if current["arm"] in {"hangul_context_guarded", "hangul_context_masked"}:
+                    grounding.validate_grounded_delta(current["user_message"], value)
+            record["validator_status"] = "valid"
+            return value
+        except Exception as exc:
+            record["validator_status"] = type(exc).__name__
+            record["validator_error"] = str(exc)
+            raise
+
+    return wrapped_validator
+
+
 def digest_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -37,12 +85,12 @@ def verified_bytes(path: Path, expected: str) -> bytes:
     return payload
 
 
-def select_requests(rows, checkpoints):
+def select_requests(rows, checkpoints, *, expected_http_status=502):
     selected = []
     for case_id, turn in checkpoints:
         matches = [row for row in rows if row["case_id"] == case_id and row["turn"] == turn]
-        if len(matches) != 1 or matches[0]["http_status"] != 502:
-            raise ValueError(f"Expected fixed failed request {case_id}/{turn}")
+        if len(matches) != 1 or matches[0]["http_status"] != expected_http_status:
+            raise ValueError(f"Expected fixed HTTP {expected_http_status} request {case_id}/{turn}")
         selected.append(matches[0])
     return selected
 
@@ -111,6 +159,8 @@ def run(args):
         PROTOCOL.with_name("protocol_v2.json").resolve(),
         PROTOCOL.with_name("protocol_v3.json").resolve(),
         PROTOCOL.with_name("protocol_hospital_lookup_v1.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_grounding_v1.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_grounding_v2.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -123,9 +173,15 @@ def run(args):
         raise RuntimeError("Only frozen local offline Kanana is allowed")
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
+    reservation_grounding = protocol_path.name in {
+        "protocol_reservation_grounding_v1.json",
+        "protocol_reservation_grounding_v2.json",
+    }
     source = verified_bytes(args.source_journal, protocol["source_journal_sha256"])
     cases = select_requests(
-        [json.loads(line) for line in source.splitlines()], protocol["checkpoints"]
+        [json.loads(line) for line in source.splitlines()],
+        protocol["checkpoints"],
+        expected_http_status=200 if reservation_grounding else 502,
     )
     gold_bytes = subprocess.check_output(
         [
@@ -175,6 +231,13 @@ def run(args):
         "fixed_cases": protocol["checkpoints"],
         "external_api_calls": 0,
     }
+    if reservation_grounding:
+        from experiments.release_schema_constraint import reservation_grounding as grounding
+
+        manifest["grounding_source_sha256"] = digest_bytes(Path(grounding.__file__).read_bytes())
+        manifest["context_source"] = (
+            "actual prior request scenarioState; no reviewed label injection"
+        )
     private_write(output / "manifest.json", manifest)
     current = None
     tokenizer_data = None
@@ -187,19 +250,36 @@ def run(args):
         context = inspect.getclosurevars(validator).nonlocals
         state = context.get("conversation_state")
         schema = None
+        if reservation_grounding and operation not in RESERVATION_CONTEXT_FIELDS:
+            raise ValueError("Unexpected operation in reservation state grounding cohort")
         if current["arm"] != "native":
             schema = build_schema(
                 operation,
                 state,
                 current.get("scenario_state"),
                 conditioned=current["arm"]
-                in {"conditioned", "alphabet_conditioned", "hangul_conditioned"},
+                in {
+                    "conditioned",
+                    "alphabet_conditioned",
+                    "hangul_conditioned",
+                    "hangul_context",
+                    "hangul_context_guarded",
+                    "hangul_context_masked",
+                },
                 current_fields=context.get("current_fields"),
                 alternative_times=context.get("alternative_times"),
             )
+        if current["arm"] == "hangul_context_masked":
+            from experiments.release_schema_constraint.reservation_candidate_schema import (
+                mask_collection_schema,
+            )
+
+            schema = mask_collection_schema(schema, current["user_message"])
         current["operation"] = operation
         current["conversation_state"] = state
         current["schema"] = schema
+        if current["arm"] in {"hangul_context", "hangul_context_guarded", "hangul_context_masked"}:
+            messages = reservation_context(messages, operation, current.get("scenario_state"))
         original_generate = model.generate
 
         def generate(*a, **kw):
@@ -252,20 +332,12 @@ def run(args):
             attempt["raw"] = raw
             return raw
 
-        def wrapped_validator(parsed):
-            try:
-                value = validator(parsed)
-                current["attempts"][-1]["validator_status"] = "valid"
-                return value
-            except Exception as exc:
-                current["attempts"][-1]["validator_status"] = type(exc).__name__
-                current["attempts"][-1]["validator_error"] = str(exc)
-                raise
-
         return base(
             messages,
             completion=wrapped_completion,
-            validator=wrapped_validator,
+            validator=recorded_validator(
+                validator, current, reservation_grounding=reservation_grounding
+            ),
             operation=operation,
             max_attempts=max_attempts,
         )
@@ -295,6 +367,23 @@ def run(args):
         if not hf.local_model_ready():
             raise RuntimeError("Model not ready")
         tokenizer, model = hf.load_hf_model()
+        if reservation_grounding:
+            import torch
+
+            private_write(
+                output / "runtime.json",
+                {
+                    "device": str(model.device),
+                    "dtype": str(model.dtype),
+                    "torch_cpu_threads": torch.get_num_threads(),
+                    "chat_template_sha256": digest_bytes(
+                        json.dumps(
+                            tokenizer.chat_template, ensure_ascii=False, sort_keys=True
+                        ).encode()
+                    ),
+                    "generation_budget": protocol["max_new_tokens"],
+                },
+            )
         start = time.perf_counter()
         tokenizer_data = build_token_enforcer_tokenizer_data(tokenizer)
         cache_setup_seconds = time.perf_counter() - start
@@ -308,6 +397,8 @@ def run(args):
                     "attempts": [],
                     "scenario_state": request["request"].get("scenarioState"),
                 }
+                if reservation_grounding:
+                    current["user_message"] = request["request"]["userMessage"]
                 start = time.perf_counter()
                 response = client.post("/chat", json=request["request"])
                 current["elapsed_seconds"] = time.perf_counter() - start
@@ -336,7 +427,9 @@ def run(args):
     summary = {
         "manifest_sha256": digest_bytes((output / "manifest.json").read_bytes()),
         "raw_sha256": digest_bytes((output / "raw.jsonl").read_bytes()),
-        "scope": "fixed G1 known failure diagnostic, not independent test",
+        "scope": "fixed G1 reservation collection diagnostic, not independent test"
+        if reservation_grounding
+        else "fixed G1 known failure diagnostic, not independent test",
         "external_api_calls": 0,
         "local_cost": "unmeasured",
         "tokenizer_constraint_cache_setup_seconds": cache_setup_seconds,
@@ -371,6 +464,24 @@ def run(args):
                 for row in rows
             ],
         }
+    if reservation_grounding:
+        from experiments.release_schema_constraint.reservation_state_metrics import (
+            summarize_collection,
+        )
+
+        summary["runtime_sha256"] = digest_bytes((output / "runtime.json").read_bytes())
+        for arm in protocol["arms"]:
+            summary["arms"][arm]["collection"] = summarize_collection(
+                [row for row in observations if row["arm"] == arm], gold
+            )
+            if arm == "hangul_context_masked":
+                from experiments.release_schema_constraint.reservation_state_metrics import (
+                    summarize_candidate_recall,
+                )
+
+                summary["arms"][arm]["candidate_recall"] = summarize_candidate_recall(
+                    [row for row in observations if row["arm"] == arm], gold
+                )
     private_write(output / "result.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
 

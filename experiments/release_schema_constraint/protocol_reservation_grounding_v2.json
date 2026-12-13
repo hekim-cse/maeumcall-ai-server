@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "scope": "Same 8 previously exposed G1 reservation collection checkpoints; candidate mask follow-up development only",
+  "service_parent": "74e43346136e5e1a465a730427ccb2fb840ddc53",
+  "reviewed_dataset_commit": "2555b4b931fb",
+  "reviewed_dataset_sha256": "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3",
+  "source_journal_sha256": "5c72538d7e7a3fdf06d5a4e05ec22001f9f8b7d3a621d3c7ef6508cd2191aa28",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "RD01",
+      1
+    ],
+    [
+      "RD01",
+      2
+    ],
+    [
+      "RD02",
+      1
+    ],
+    [
+      "RD02",
+      2
+    ],
+    [
+      "RD03",
+      1
+    ],
+    [
+      "RD03",
+      2
+    ],
+    [
+      "RD04",
+      1
+    ],
+    [
+      "RD04",
+      2
+    ]
+  ],
+  "arms": [
+    "hangul_context_masked"
+  ],
+  "max_attempts": 2,
+  "max_new_tokens": 180,
+  "retry_policy": "unchanged actual service validator; no external retries",
+  "acceptance": "Compare previous context-only and guarded output to source-presence-mask arm; report actual responses, typed mentions and explicit field recall/omissions, unsupported mutations and unchanged prior fields with failed requests separate; source-candidate inclusion scored after inference; no deployment or independent score.",
+  "changed_factor": "Same context prompt, V3 conditioned schema and post-validation guard as V1 guarded arm; add current-turn typed source presence mask. When a unique recognized typed source is absent/ambiguous, narrow native nullable field to null; otherwise retain original native string/null (no finite enum or forced filling). Exact value verified after generation. No gold or service change.",
+  "comparison_v1_raw_sha256": "4cb06efad7f581bcdb87291789860f01dbe3c60c816843c657f5fbe1a93a7722",
+  "comparison_v1_result_sha256": "08480cd2b7257083802f993ae9878a905dc6773f4b2ddcac4048fae332d89fc6"
+}
