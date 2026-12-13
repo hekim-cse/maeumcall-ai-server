@@ -614,6 +614,7 @@ Docker Compose 실행 주소는 `http://127.0.0.1:8001`, API 문서는 `http://1
 | 🎚️ [AI Hub 다화자 음향 기준](docs/architecture/tts_voice_reference_data.md) | 50·60대 여성 55명의 익명 집계, 균형 표본, 개인정보·라이선스 경계와 엄마 음성 선정 기준 |
 | [Kanana 구조화 생성 제약 비교](docs/portfolio/release_kanana_schema_constraint_comparison.md) | 출시 전 기노출 실패 요청에서 생성 제약, 행동·필드 연계, 한글 토크나이저 초기화 비교. 운영 후보 미승인, 동일 데이터 전체 모델 구성 비교 보류 |
 | [Kanana 행동 우선 원문 근거 추출 진단](docs/portfolio/release_kanana_action_first_diagnostic.md) | 기존 12개 요청에서 행동 및 필드 추출 분리, 의미 회귀와 안전 대응 실패 검증. 운영 후보 불승인 |
+| [Kanana A/S 안전 판단 분리 진단](docs/portfolio/release_kanana_safety_isolation_diagnostic.md) | 기노출 안전 8턴 비교: 문장 번호로 계약 통과 2/8→8/8, 직접 위험 보호 2/4→4/4, 다른 제품·가정·불확실 오경로 잔존. 운영 미적용 |
 
 ---
 
