@@ -50,7 +50,9 @@ def reservation_context(messages, operation, prior):
     return copied
 
 
-def recorded_validator(validator, current, *, reservation_grounding: bool):
+def recorded_validator(
+    validator, current, *, reservation_grounding: bool, record_native_delta: bool = False
+):
     """Wrap the native validator inside its existing retry budget and record attempts."""
 
     def wrapped_validator(parsed):
@@ -64,6 +66,8 @@ def recorded_validator(validator, current, *, reservation_grounding: bool):
                 record["grounding_checks"] = checks
                 if current["arm"] in {"hangul_context_guarded", "hangul_context_masked"}:
                     grounding.validate_grounded_delta(current["user_message"], value)
+            if record_native_delta:
+                record["native_delta"] = value
             record["validator_status"] = "valid"
             return value
         except Exception as exc:
@@ -161,6 +165,7 @@ def run(args):
         PROTOCOL.with_name("protocol_hospital_lookup_v1.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_grounding_v1.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_grounding_v2.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_candidate_ids_v1.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -173,27 +178,73 @@ def run(args):
         raise RuntimeError("Only frozen local offline Kanana is allowed")
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
+    candidate_trial = protocol_path.name == "protocol_reservation_candidate_ids_v1.json"
     reservation_grounding = protocol_path.name in {
         "protocol_reservation_grounding_v1.json",
         "protocol_reservation_grounding_v2.json",
     }
     source = verified_bytes(args.source_journal, protocol["source_journal_sha256"])
-    cases = select_requests(
-        [json.loads(line) for line in source.splitlines()],
-        protocol["checkpoints"],
-        expected_http_status=200 if reservation_grounding else 502,
-    )
-    gold_bytes = subprocess.check_output(
-        [
-            "git",
-            "show",
-            f"{protocol['reviewed_dataset_commit']}:evals/release_dialogue/reviewed_cases.v1.json",
-        ],
-        cwd=ROOT,
-    )
+    if candidate_trial:
+        seed = json.loads(source)
+        if seed["dataset_sha256"] != protocol["reviewed_dataset_sha256"]:
+            raise ValueError("Seed dataset hash mismatch")
+        cases = seed["requests"]
+        if [[row["case_id"], row["turn"]] for row in cases] != protocol["checkpoints"] or any(
+            row["seed"]["http_status"] != 200 for row in cases
+        ):
+            raise ValueError("Expected exact synthetic prior seed requests")
+        gold_bytes = (
+            ROOT / "evals/release_dialogue/reservation_candidate_id_reviewed.v1.json"
+        ).read_bytes()
+    else:
+        cases = select_requests(
+            [json.loads(line) for line in source.splitlines()],
+            protocol["checkpoints"],
+            expected_http_status=200 if reservation_grounding else 502,
+        )
+        gold_bytes = subprocess.check_output(
+            [
+                "git",
+                "show",
+                f"{protocol['reviewed_dataset_commit']}:evals/release_dialogue/reviewed_cases.v1.json",
+            ],
+            cwd=ROOT,
+        )
     if digest_bytes(gold_bytes) != protocol["reviewed_dataset_sha256"]:
         raise ValueError("Reviewed evaluation data hash mismatch")
     gold = {case["id"]: case for case in json.loads(gold_bytes)["cases"]}
+    if candidate_trial:
+        if len(cases) != len(gold):
+            raise ValueError("Expected all pinned synthetic requests")
+        for row in cases:
+            case = gold[row["case_id"]]
+            request = row["request"]
+            if request["userMessage"] != case["user_message"]:
+                raise ValueError("Target request differs from reviewed utterance")
+            if request["conversationState"] != case["prior"]["conversation_state"]:
+                raise ValueError("Seed state differs from approved prior")
+            provenance = row["seed"]
+            seed_response = provenance["response"]
+            prior = request["scenarioState"]
+            if (
+                provenance["completion_calls"] != 1
+                or provenance["availability_lookup_calls"] != 0
+                or seed_response["simulation"]["externalEffect"] is not False
+                or seed_response["shouldEndCall"] is not False
+                or seed_response["scenarioState"] != prior
+                or seed_response["conversationState"] != request["conversationState"]
+                or request["history"]
+                != [
+                    {"role": "user", "text": provenance["request"]["userMessage"]},
+                    {"role": "assistant", "text": seed_response["response"]},
+                ]
+            ):
+                raise ValueError("Seed provenance mismatch")
+            if any(
+                field not in prior or prior[field] != value
+                for field, value in case["prior"]["fields"].items()
+            ):
+                raise ValueError("Seed field differs from approved prior")
     model_path = (
         Path(
             snapshot_download(
@@ -238,6 +289,15 @@ def run(args):
         manifest["context_source"] = (
             "actual prior request scenarioState; no reviewed label injection"
         )
+    if candidate_trial:
+        for name in (
+            "candidate_ids.py",
+            "candidate_metrics.py",
+            "reservation_grounding.py",
+            "reservation_candidate_schema.py",
+        ):
+            manifest[name + "_sha256"] = digest_bytes(Path(__file__).with_name(name).read_bytes())
+        manifest["scope"] = protocol["scope"]
     private_write(output / "manifest.json", manifest)
     current = None
     tokenizer_data = None
@@ -250,7 +310,9 @@ def run(args):
         context = inspect.getclosurevars(validator).nonlocals
         state = context.get("conversation_state")
         schema = None
-        if reservation_grounding and operation not in RESERVATION_CONTEXT_FIELDS:
+        if (
+            reservation_grounding or candidate_trial
+        ) and operation not in RESERVATION_CONTEXT_FIELDS:
             raise ValueError("Unexpected operation in reservation state grounding cohort")
         if current["arm"] != "native":
             schema = build_schema(
@@ -265,6 +327,8 @@ def run(args):
                     "hangul_context",
                     "hangul_context_guarded",
                     "hangul_context_masked",
+                    "hangul_candidate_ids",
+                    "hangul_candidate_ids_remap",
                 },
                 current_fields=context.get("current_fields"),
                 alternative_times=context.get("alternative_times"),
@@ -275,11 +339,41 @@ def run(args):
             )
 
             schema = mask_collection_schema(schema, current["user_message"])
+        plan = None
+        if current["arm"] in {"hangul_candidate_ids", "hangul_candidate_ids_remap"}:
+            from experiments.release_schema_constraint.candidate_ids import build_candidate_id_plan
+
+            reverse = (
+                protocol["remap_fields"].get(current["case_id"], [])
+                if current["arm"].endswith("_remap")
+                else []
+            )
+            plan = build_candidate_id_plan(
+                schema, current["user_message"], current["scenario_state"], reverse_fields=reverse
+            )
+            current["candidate_rows"] = plan.prompt_rows()
+            schema = plan.schema
         current["operation"] = operation
         current["conversation_state"] = state
         current["schema"] = schema
-        if current["arm"] in {"hangul_context", "hangul_context_guarded", "hangul_context_masked"}:
+        if current["arm"] in {
+            "hangul_context",
+            "hangul_context_guarded",
+            "hangul_context_masked",
+            "hangul_candidate_ids",
+            "hangul_candidate_ids_remap",
+        }:
             messages = reservation_context(messages, operation, current.get("scenario_state"))
+        if plan is not None:
+            messages[-1]["content"] += (
+                "\n\n현재 발화에서 찾은 필드별 원문 후보(데이터):\n"
+                + json.dumps(plan.prompt_rows(), ensure_ascii=False)
+                + "\n번호형 필드는 원문 값을 직접 쓰지 말고 각 필드의 selection_id를 고른다. "
+                "N은 비어 있던 값의 신규 입력, C는 이전 값의 명시적 정정이다. "
+                "K는 기존값 또는 공란 유지, U는 후보가 있지만 적용 여부가 불확실해 보류다. "
+                "selection_id가 null인 후보는 선택할 수 없다. 기존값 언급, 부정, 미확정, 다른 업무의 후보는 반영하지 않는다. "
+                "unknown이면 모든 필드는 null. 번호형 이외의 필드는 기존 추출 계약을 따른다."
+            )
         original_generate = model.generate
 
         def generate(*a, **kw):
@@ -332,11 +426,27 @@ def run(args):
             attempt["raw"] = raw
             return raw
 
+        native = validator
+        if plan is not None:
+            from experiments.release_schema_constraint.candidate_ids import (
+                decode_candidate_analysis,
+            )
+
+            def decode_then_validate(parsed):
+                current["attempts"][-1]["candidate_selection"] = parsed
+                decoded = decode_candidate_analysis(plan, parsed, current["user_message"])
+                current["attempts"][-1]["decoded_delta"] = decoded
+                return native(decoded)
+
+            validator = decode_then_validate
         return base(
             messages,
             completion=wrapped_completion,
             validator=recorded_validator(
-                validator, current, reservation_grounding=reservation_grounding
+                validator,
+                current,
+                reservation_grounding=reservation_grounding or (candidate_trial and plan is None),
+                record_native_delta=candidate_trial,
             ),
             operation=operation,
             max_attempts=max_attempts,
@@ -354,6 +464,27 @@ def run(args):
     from contextlib import ExitStack
 
     with ExitStack() as stack:
+        if candidate_trial:
+            import importlib
+
+            import llm.client as openai_provider
+
+            def forbidden(*args, **kwargs):
+                raise RuntimeError("Unexpected external provider or availability lookup")
+
+            external_guard = stack.enter_context(
+                patch.object(openai_provider, "_call_openai_sync", side_effect=forbidden)
+            )
+            lookup_guards = [
+                stack.enter_context(
+                    patch.object(
+                        importlib.import_module(f"services.flow.reservation.{scenario}.nodes"),
+                        f"resolve_{scenario}_availability",
+                        side_effect=forbidden,
+                    )
+                )
+                for scenario in ("hospital", "restaurant", "hair_salon", "study_room")
+            ]
         journal = stack.enter_context(
             os.fdopen(
                 os.open(output / "raw.jsonl", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600),
@@ -367,7 +498,7 @@ def run(args):
         if not hf.local_model_ready():
             raise RuntimeError("Model not ready")
         tokenizer, model = hf.load_hf_model()
-        if reservation_grounding:
+        if reservation_grounding or candidate_trial:
             import torch
 
             private_write(
@@ -390,6 +521,12 @@ def run(args):
         for arm in protocol["arms"]:
             for request in cases:
                 case_id, turn = request["case_id"], request["turn"]
+                if (
+                    candidate_trial
+                    and arm == "hangul_candidate_ids_remap"
+                    and case_id not in protocol["remap_fields"]
+                ):
+                    continue
                 current = {
                     "arm": arm,
                     "case_id": case_id,
@@ -397,7 +534,7 @@ def run(args):
                     "attempts": [],
                     "scenario_state": request["request"].get("scenarioState"),
                 }
-                if reservation_grounding:
+                if reservation_grounding or candidate_trial:
                     current["user_message"] = request["request"]["userMessage"]
                 start = time.perf_counter()
                 response = client.post("/chat", json=request["request"])
@@ -407,9 +544,25 @@ def run(args):
                     current["response"] = response.json()
                 except ValueError:
                     current["response"] = {"non_json_response": response.text}
-                current["score"] = checkpoint_score(
-                    response, gold[case_id]["turns"][turn - 1]["expected"]
-                )
+                if candidate_trial:
+                    from experiments.release_schema_constraint.candidate_metrics import score
+
+                    try:
+                        if (
+                            arm.startswith("hangul_candidate_ids")
+                            and "candidate_rows" not in current
+                        ):
+                            raise ValueError("No candidate plan was built")
+                        current["score"] = score(current, gold[case_id])
+                    except Exception as exc:
+                        current["score_error"] = str(exc)
+                        journal.write(json.dumps(current, ensure_ascii=False) + "\n")
+                        journal.flush()
+                        raise
+                else:
+                    current["score"] = checkpoint_score(
+                        response, gold[case_id]["turns"][turn - 1]["expected"]
+                    )
                 if not current["attempts"]:
                     current["no_model_attempt"] = True
                 journal.write(json.dumps(current, ensure_ascii=False) + "\n")
@@ -424,6 +577,10 @@ def run(args):
                     f"{current['elapsed_seconds']:.2f}s",
                     flush=True,
                 )
+        if candidate_trial and (
+            external_guard.call_count or any(guard.call_count for guard in lookup_guards)
+        ):
+            raise RuntimeError("Unexpected external or lookup attempt; raw journal retained")
     summary = {
         "manifest_sha256": digest_bytes((output / "manifest.json").read_bytes()),
         "raw_sha256": digest_bytes((output / "raw.jsonl").read_bytes()),
@@ -482,6 +639,24 @@ def run(args):
                 summary["arms"][arm]["candidate_recall"] = summarize_candidate_recall(
                     [row for row in observations if row["arm"] == arm], gold
                 )
+    if candidate_trial:
+        from experiments.release_schema_constraint.candidate_metrics import summarize
+
+        summary["scope"] = protocol["scope"]
+        summary["runtime_sha256"] = digest_bytes((output / "runtime.json").read_bytes())
+        for arm in protocol["arms"]:
+            summary["arms"][arm]["candidate_metrics"] = summarize(
+                [row for row in observations if row["arm"] == arm], gold
+            )
+        remap = set(protocol["remap_fields"])
+        summary["paired_remap_original"] = summarize(
+            [
+                row
+                for row in observations
+                if row["arm"] == "hangul_candidate_ids" and row["case_id"] in remap
+            ],
+            gold,
+        )
     private_write(output / "result.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
 

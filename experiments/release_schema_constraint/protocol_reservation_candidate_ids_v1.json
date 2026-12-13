@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "scope": "RG01–RG16 AI-authored, user-reviewed development contrast; synthetic prior seeded by native route with mocked first completion; not full service or independent release test",
+  "reviewed_dataset_sha256": "60574b0d020c16fc33d890c55dea86d75bc5d67d65e048217d611d7b1a1eb270",
+  "source_journal_sha256": "6f2ac92f594622ef8b339d897abb2c6956ed8bc94966984631e4d1bfe03697ea",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "RG01",
+      2
+    ],
+    [
+      "RG02",
+      2
+    ],
+    [
+      "RG03",
+      2
+    ],
+    [
+      "RG04",
+      2
+    ],
+    [
+      "RG05",
+      2
+    ],
+    [
+      "RG06",
+      2
+    ],
+    [
+      "RG07",
+      2
+    ],
+    [
+      "RG08",
+      2
+    ],
+    [
+      "RG09",
+      2
+    ],
+    [
+      "RG10",
+      2
+    ],
+    [
+      "RG11",
+      2
+    ],
+    [
+      "RG12",
+      2
+    ],
+    [
+      "RG13",
+      2
+    ],
+    [
+      "RG14",
+      2
+    ],
+    [
+      "RG15",
+      2
+    ],
+    [
+      "RG16",
+      2
+    ]
+  ],
+  "arms": [
+    "hangul_context_masked",
+    "hangul_candidate_ids",
+    "hangul_candidate_ids_remap"
+  ],
+  "remap_fields": {
+    "RG02": [
+      "date"
+    ],
+    "RG06": [
+      "party_size"
+    ],
+    "RG08": [
+      "party_size"
+    ],
+    "RG10": [
+      "date"
+    ],
+    "RG14": [
+      "start_time"
+    ]
+  },
+  "max_attempts": 2,
+  "max_new_tokens": 180,
+  "retry_policy": "same native validated completion; no external retry or fallback",
+  "changed_factor": "V2 context/presence-mask+ambiguity guard vs finite typed source ID schema + source prompt + exact source decoder; unchanged native validator; remap changes ID assignment, preserves displayed source order",
+  "order": "fixed arm order after model warmup; descriptive latency only",
+  "acceptance": "Report candidate exact-span inclusion and eligibility before model output, first/accepted/delivered exact ID selections, N/C/K semantic state fidelity, false updates, HTTP failures and latency separately. Remap compares only matching five requests; no production promotion or broad service claim."
+}
