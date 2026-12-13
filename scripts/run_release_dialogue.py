@@ -90,6 +90,20 @@ def _complete_snapshot(snapshot: Path) -> bool:
     return False
 
 
+def _local_model_snapshot() -> Path:
+    """Resolve the same local directory or cached Hub ID as the runtime loader."""
+    local = Path(config.HF_MODEL_NAME)
+    if local.is_dir():
+        return local.resolve()
+    from huggingface_hub import snapshot_download
+
+    return Path(
+        snapshot_download(
+            repo_id=config.HF_MODEL_NAME, revision=config.HF_MODEL_REVISION, local_files_only=True
+        )
+    )
+
+
 def provider_preflight() -> dict[str, Any]:
     missing = [
         name
@@ -98,19 +112,9 @@ def provider_preflight() -> dict[str, Any]:
     ]
     cached = False
     if not missing:
-        from huggingface_hub import snapshot_download
-
         try:
             # A local-only lookup never downloads model weights.
-            cached = _complete_snapshot(
-                Path(
-                    snapshot_download(
-                        repo_id=config.HF_MODEL_NAME,
-                        revision=config.HF_MODEL_REVISION,
-                        local_files_only=True,
-                    )
-                )
-            )
+            cached = _complete_snapshot(_local_model_snapshot())
         except (OSError, ValueError):
             cached = False
     alternate_openai = bool(os.environ.get("OPENAI_BASE_URL"))
@@ -178,13 +182,8 @@ def _local_model_artifacts(preflight: dict) -> dict | None:
     if not preflight["local_nlu"]["ready_to_attempt_startup"]:
         return None
     import torch
-    from huggingface_hub import snapshot_download
 
-    snapshot = Path(
-        snapshot_download(
-            repo_id=config.HF_MODEL_NAME, revision=config.HF_MODEL_REVISION, local_files_only=True
-        )
-    )
+    snapshot = _local_model_snapshot()
     files = {}
     for path in sorted(snapshot.rglob("*")):
         if path.is_file():

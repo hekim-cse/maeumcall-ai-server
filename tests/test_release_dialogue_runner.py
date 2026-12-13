@@ -368,3 +368,51 @@ def test_snapshot_requires_weight_files_and_shards(tmp_path: Path):
     assert not _complete_snapshot(tmp_path)
     (tmp_path / "b.safetensors").write_bytes(b"test")
     assert _complete_snapshot(tmp_path)
+
+
+def test_local_model_directory_preflight_and_artifacts(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    model_dir = tmp_path / "local-model"
+    model_dir.mkdir()
+    for filename in ("config.json", "tokenizer_config.json", "tokenizer.json"):
+        (model_dir / filename).write_text("{}")
+    weight = model_dir / "model.safetensors"
+    weight.write_bytes(b"local-model-test")
+    monkeypatch.setattr(run_release_dialogue.config, "HF_MODEL_NAME", str(model_dir))
+    monkeypatch.setattr(run_release_dialogue.config, "HF_LOCAL_MODEL_ENABLED", True)
+    monkeypatch.setattr(run_release_dialogue.config, "HF_LOCAL_FILES_ONLY", True)
+    monkeypatch.setattr(run_release_dialogue.importlib.util, "find_spec", lambda name: object())
+    hub = Mock(side_effect=AssertionError("local directory must not invoke Hub"))
+    monkeypatch.setitem(sys.modules, "huggingface_hub", SimpleNamespace(snapshot_download=hub))
+    monkeypatch.setitem(
+        sys.modules,
+        "torch",
+        SimpleNamespace(
+            backends=SimpleNamespace(mps=SimpleNamespace(is_available=lambda: False)),
+            cuda=SimpleNamespace(is_available=lambda: False),
+        ),
+    )
+
+    preflight = run_release_dialogue.provider_preflight()
+    assert preflight["local_nlu"]["ready_to_attempt_startup"] is True
+    artifacts = run_release_dialogue._local_model_artifacts(preflight)
+    assert (
+        artifacts["files"]["model.safetensors"]["sha256"]
+        == hashlib.sha256(weight.read_bytes()).hexdigest()
+    )
+    hub.assert_not_called()
+
+
+def test_hub_model_snapshot_remains_local_only(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    hub = Mock(return_value=str(tmp_path))
+    monkeypatch.setitem(sys.modules, "huggingface_hub", SimpleNamespace(snapshot_download=hub))
+    monkeypatch.setattr(run_release_dialogue.config, "HF_MODEL_NAME", "owner/model")
+    monkeypatch.setattr(run_release_dialogue.config, "HF_MODEL_REVISION", "fixed-revision")
+
+    assert run_release_dialogue._local_model_snapshot() == tmp_path
+    hub.assert_called_once_with(
+        repo_id="owner/model", revision="fixed-revision", local_files_only=True
+    )
