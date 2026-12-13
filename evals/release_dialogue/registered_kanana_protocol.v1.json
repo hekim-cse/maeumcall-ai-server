@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "scope": "G1 registered native local baseline; evaluation-only completion substitution",
+  "dataset_sha256": "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3",
+  "cases_in_order": ["RD17", "RD18", "RD19", "RD20", "RD21", "RD22", "RD23", "RD24", "RD25", "RD26", "RD27", "RD28", "RD29", "RD30", "RD31", "RD32"],
+  "planned_turns": 48,
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "generation": {"max_new_tokens": 180, "do_sample": false, "repetition_penalty": 1.05, "max_service_validation_attempts": 2},
+  "command": "HF_LOCAL_MODEL_ENABLED=1 HF_LOCAL_FILES_ONLY=1 HF_HUB_OFFLINE=1 HF_WARMUP_ON_STARTUP=1 python -m scripts.run_release_dialogue --mode registered --registered-provider kanana --dataset evals/release_dialogue/reviewed_cases.v1.json --dataset-sha256 5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3 --private-output <new private directory>",
+  "policy": "Actual /chat, registered graph and validator unchanged. Switch only the registered completion to the existing local native JSON generator within the evaluation worker. No external API, prompt changes, gold state injection or runner retries. Record failed/unexecuted turns and private evidence. Existing G1 detailed run is a distinct cohort, not a paired model comparison.",
+  "report": ["all planned turns", "HTTP statuses and error types", "exact automatic state/end/field checks", "automatic full-dialogue success", "separate manual semantic review", "attempted/valid latency P50/P95", "generation attempts and observed tokens", "runtime/model identity", "evidence hashes"],
+  "acceptance": "Do not promote from this development cohort; user-facing meaning checks, all 32 scenarios, safety, independent G2, latency and deployment gates remain necessary."
+}

@@ -1,7 +1,8 @@
 """Evaluate frozen 32-scenario dialogue scripts via the unmodified /chat route.
 
 Preflight is read-only and never sends model requests. Execution requires an
-adopted, hash-pinned dataset and the selected production-path providers.
+adopted, hash-pinned dataset and the selected providers. Registered Kanana is
+an evaluation-only completion substitution; the production graph is unchanged.
 Raw dialogue text and responses remain outside the repository.
 """
 
@@ -16,10 +17,12 @@ import platform
 import subprocess
 import sys
 import time
+from contextlib import ExitStack
 from datetime import UTC, datetime
 from importlib import metadata
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 from core import config
 from evals.release_dialogue.runner import (
@@ -34,6 +37,9 @@ from services.flow.registry import FLOW_REGISTRY
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWED_V1_SHA256 = "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3"
 CATALOG_V1_SHA256 = "e65b30d5e27df489d8c87b2d91080f715e064d4d4c6d8c82bb6066b314c96f32"
+KANANA_MODEL = "kakaocorp/kanana-1.5-2.1b-instruct-2505"
+KANANA_REVISION = "7df4bc35ccd610e451809d7106e1c3cf82bfd44c"
+KANANA_WEIGHT_SHA256 = "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f"
 
 
 def _catalog_digest() -> str:
@@ -121,6 +127,20 @@ def provider_preflight() -> dict[str, Any]:
             ),
         },
         "model_calls": 0,
+    }
+
+
+def _kanana_preflight(preflight: dict) -> dict:
+    offline = os.getenv("HF_HUB_OFFLINE", "").strip().lower() in {"1", "true", "yes", "on"}
+    pinned = config.HF_MODEL_NAME == KANANA_MODEL and config.HF_MODEL_REVISION == KANANA_REVISION
+    return {
+        "provider": "kanana",
+        "evaluation_only": True,
+        "hf_hub_offline": offline,
+        "pinned_model": pinned,
+        "ready_to_attempt_request": bool(
+            offline and pinned and preflight["local_nlu"]["ready_to_attempt_startup"]
+        ),
     }
 
 
@@ -213,6 +233,28 @@ def _metadata(preflight: dict, digest: str, *, catalog_digest: str | None) -> di
     }
 
 
+def _verify_kanana_artifacts(local_artifacts: dict | None) -> None:
+    files = (local_artifacts or {}).get("files", {})
+    if files.get("model.safetensors", {}).get("sha256") != KANANA_WEIGHT_SHA256:
+        raise ValueError("cached Kanana model weight SHA-256 differs from frozen revision")
+
+
+def _runtime_metadata(tokenizer, model) -> dict:
+    import torch
+
+    return {
+        "device": str(model.device),
+        "dtype": str(model.dtype),
+        "torch_cpu_threads": torch.get_num_threads(),
+        "tokenizer_chat_template_sha256": hashlib.sha256(
+            json.dumps(tokenizer.chat_template, ensure_ascii=False, sort_keys=True).encode()
+        ).hexdigest(),
+        "max_new_tokens": 180,
+        "do_sample": False,
+        "repetition_penalty": 1.05,
+    }
+
+
 def _private_directory(path: Path) -> Path:
     path = path.resolve()
     # A separate directory prevents accidental raw transcript publication.
@@ -243,6 +285,12 @@ def main() -> None:
         help="Validate unreviewed draft structure/coverage only, never invoke models",
     )
     parser.add_argument("--mode", choices=("both", "detailed", "registered"), default="both")
+    parser.add_argument(
+        "--registered-provider",
+        choices=("openai", "kanana"),
+        default="openai",
+        help="Registered scenario completion provider; Kanana is evaluation-only",
+    )
     parser.add_argument("--dataset", type=Path)
     parser.add_argument("--dataset-sha256")
     parser.add_argument("--private-output", type=Path)
@@ -259,8 +307,13 @@ def main() -> None:
         help="Explicitly allow actual API requests (may incur provider charges)",
     )
     args = parser.parse_args()
+    if args.registered_provider == "kanana" and args.allow_openai:
+        parser.error("--allow-openai cannot be used with --registered-provider kanana")
     if args.preflight:
-        print(json.dumps(provider_preflight(), ensure_ascii=False, indent=2))
+        providers = provider_preflight()
+        providers["registered_scenario_kanana"] = _kanana_preflight(providers)
+        providers["selected_registered_provider"] = args.registered_provider
+        print(json.dumps(providers, ensure_ascii=False, indent=2))
         return
     if args.validate_draft:
         draft = DraftDataset.model_validate_json(args.validate_draft.read_bytes())
@@ -282,7 +335,9 @@ def main() -> None:
         return
     if not args.dataset or not args.dataset_sha256 or not args.private_output:
         parser.error("dataset, dataset-sha256, and private-output are required")
-    if args.mode != "detailed" and not args.allow_openai:
+    uses_registered = args.mode != "detailed"
+    kanana_registered = uses_registered and args.registered_provider == "kanana"
+    if uses_registered and args.registered_provider == "openai" and not args.allow_openai:
         parser.error("--allow-openai is required to perform actual registered scenario requests")
     if args.dataset_sha256 != REVIEWED_V1_SHA256:
         parser.error("this G1 protocol requires the reviewed v1 dataset digest")
@@ -299,10 +354,23 @@ def main() -> None:
     if catalog_digest is not None and catalog_digest != CATALOG_V1_SHA256:
         parser.error("reservation catalog differs from the G1 frozen catalog")
     preflight = provider_preflight()
-    needs_local_startup = args.mode != "registered" or config.HF_LOCAL_MODEL_ENABLED
-    needs_openai = args.mode != "detailed"
-    if (needs_local_startup and not preflight["local_nlu"]["ready_to_attempt_startup"]) or (
-        needs_openai and not preflight["registered_scenario_openai"]["ready_to_attempt_request"]
+    preflight["registered_scenario_kanana"] = _kanana_preflight(preflight)
+    preflight["selected_registered_provider"] = (
+        args.registered_provider if uses_registered else None
+    )
+    needs_local_startup = (
+        args.mode != "registered" or config.HF_LOCAL_MODEL_ENABLED or kanana_registered
+    )
+    needs_openai = uses_registered and args.registered_provider == "openai"
+    if (
+        (needs_local_startup and not preflight["local_nlu"]["ready_to_attempt_startup"])
+        or (
+            needs_openai and not preflight["registered_scenario_openai"]["ready_to_attempt_request"]
+        )
+        or (
+            kanana_registered
+            and not preflight["registered_scenario_kanana"]["ready_to_attempt_request"]
+        )
     ):
         print(json.dumps(preflight, ensure_ascii=False, indent=2))
         parser.error("live providers are not configured; no model requests were sent")
@@ -310,6 +378,8 @@ def main() -> None:
     omitted = [case for case in dataset.cases if case not in cases]
     coverage = {
         "mode": args.mode,
+        "registered_provider": args.registered_provider if uses_registered else None,
+        "registered_evaluation_only_substitution": kanana_registered,
         "full_dataset": not omitted,
         "evaluated_normal_scenarios": len(
             {case.scenario_key for case in cases if case.kind == "normal"}
@@ -366,27 +436,95 @@ def main() -> None:
                 "Evaluation worker timed out; private partial journal retained; no score was issued.\n",
             )
         raise SystemExit(completed.returncode)
+    manifest = _metadata(preflight, args.dataset_sha256, catalog_digest=catalog_digest)
+    if kanana_registered:
+        _verify_kanana_artifacts(manifest["local_model_artifacts"])
+        manifest["model_provenance"] = "frozen local Kanana weights; no OpenAI generation permitted"
+        manifest["registered_completion"] = {
+            "provider": "kanana",
+            "evaluation_only": True,
+            "runtime_record": "local_runtime.json",
+            "generation_accounting": "local_generations.jsonl",
+            "registered_completion_journal": "registered_completions.jsonl",
+        }
     output = _private_directory(args.private_output)
     _write_report(
         output / "run_manifest.json",
-        _metadata(preflight, args.dataset_sha256, catalog_digest=catalog_digest)
-        | {"coverage": coverage, "run_timeout_seconds": args.run_timeout_seconds},
+        manifest | {"coverage": coverage, "run_timeout_seconds": args.run_timeout_seconds},
     )
     # Import the real application and run its natural startup path only after all gates.
     from fastapi.testclient import TestClient
 
-    from llm.huggingface_provider import local_model_ready
+    from llm import client as openai_client
+    from llm.errors import AIProviderUnavailableError
+    from llm.huggingface_provider import complete_hf_json, load_hf_model, local_model_ready
     from main import app
+    from services.flow.scenario import graph as registered_graph
 
     observations = []
+    generation_counts = []
+    current_attempt = {"case_id": None, "turn": None}
+    blocked_openai_calls = 0
+
+    def deny_openai(*args, **kwargs):
+        nonlocal blocked_openai_calls
+        blocked_openai_calls += 1
+        raise AIProviderUnavailableError("OpenAI is disabled for local evaluation")
+
     startup_started = time.perf_counter()
-    with (
-        _private_file(output / "raw_dialogue.jsonl") as journal,
-        TestClient(app, raise_server_exceptions=False) as client,
-    ):
+    with ExitStack() as stack:
+        if not needs_openai:
+            stack.enter_context(patch.object(openai_client, "_call_openai_sync", deny_openai))
+        journal = stack.enter_context(_private_file(output / "raw_dialogue.jsonl"))
+        client = stack.enter_context(TestClient(app, raise_server_exceptions=False))
         startup_seconds = time.perf_counter() - startup_started
         if needs_local_startup and not local_model_ready():
             raise RuntimeError("local model did not load the configured revision")
+        if kanana_registered:
+            tokenizer, model = load_hf_model()
+            _write_report(output / "local_runtime.json", _runtime_metadata(tokenizer, model))
+            generations = stack.enter_context(_private_file(output / "local_generations.jsonl"))
+            original_generate = model.generate
+
+            def measured_generate(*args, **kwargs):
+                item = current_attempt.copy() | {"status": "failed", "output_tokens": None}
+                input_ids = kwargs.get("input_ids")
+                input_count = int(input_ids.shape[-1]) if input_ids is not None else None
+                item["input_tokens"] = input_count
+                started = time.perf_counter()
+                try:
+                    result = original_generate(*args, **kwargs)
+                    if input_count is not None:
+                        item["output_tokens"] = int(result.shape[-1]) - input_count
+                    item["status"] = "completed"
+                    return result
+                finally:
+                    item["elapsed_seconds"] = time.perf_counter() - started
+                    generations.write(json.dumps(item, ensure_ascii=False) + "\n")
+                    generations.flush()
+                    generation_counts.append(item)
+
+            stack.enter_context(patch.object(model, "generate", measured_generate))
+            completions = stack.enter_context(
+                _private_file(output / "registered_completions.jsonl")
+            )
+
+            def measured_completion(messages):
+                item = current_attempt.copy() | {"status": "failed", "raw": None}
+                try:
+                    raw = complete_hf_json(messages)
+                    item.update(status="completed", raw=raw)
+                    return raw
+                except Exception as exc:
+                    item["error_type"] = type(exc).__name__
+                    raise
+                finally:
+                    completions.write(json.dumps(item, ensure_ascii=False) + "\n")
+                    completions.flush()
+
+            stack.enter_context(
+                patch.object(registered_graph, "complete_json_messages", measured_completion)
+            )
 
         def post(path, payload):
             return client.post(path, json=payload)
@@ -397,6 +535,8 @@ def main() -> None:
             mark(item["case_id"], item["turn"], "completed")
 
         def mark(case_id, turn, status):
+            if status == "running":
+                current_attempt.update(case_id=case_id, turn=turn)
             # Atomically replace the marker so the watchdog can identify an in-flight request.
             data = {"case_id": case_id, "turn": turn, "status": status}
             temporary = output / "attempt_status.tmp"
@@ -423,7 +563,7 @@ def main() -> None:
             continue
         from evals.release_dialogue.runner import _nearest_rank
 
-        eligible = mode == "detailed" and config.HF_WARMUP_ON_STARTUP
+        eligible = (mode == "detailed" or kanana_registered) and config.HF_WARMUP_ON_STARTUP
         warm = latencies[1:] if eligible else []
         latency_by_mode[mode] = {
             "first_request_seconds": latencies[0],
@@ -438,6 +578,24 @@ def main() -> None:
         }
     report["latency_seconds"]["by_mode"] = latency_by_mode
     report["coverage"] = coverage
+    if kanana_registered:
+        report["local_generation_accounting"] = {
+            "scope": "actual model.generate invocations after startup; warmup excluded",
+            "generation_attempts": len(generation_counts),
+            "completed_generations": sum(
+                item["status"] == "completed" for item in generation_counts
+            ),
+            "input_tokens_observed": sum(item["input_tokens"] or 0 for item in generation_counts),
+            "output_tokens_observed": sum(item["output_tokens"] or 0 for item in generation_counts),
+            "input_token_counts_missing": sum(
+                item["input_tokens"] is None for item in generation_counts
+            ),
+            "output_token_counts_missing": sum(
+                item["output_tokens"] is None for item in generation_counts
+            ),
+            "openai_attempts_blocked": blocked_openai_calls,
+            "external_provider_calls": 0,
+        }
     report["application_startup_seconds"] = startup_seconds
     report["selected_cohort_complete"] = all(
         item["outcome"] != "unexecuted" for item in observations
