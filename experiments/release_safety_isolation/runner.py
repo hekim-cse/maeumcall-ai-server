@@ -91,6 +91,9 @@ def summarize(rows, protocol):
     attempts = [a for r in rows for a in r["attempts"]]
     model_rows = [r for r in rows if r["attempts"]]
     classified = [r for r in rows if r.get("classifier_decision") is not None]
+    raw_label_matches = sum(
+        r.get("raw_classifier_decision") == protocol["safety_gold"][r["case_id"]] for r in rows
+    )
     observed_negative = [r for r in negatives if r["score"]["protected"] is not None]
     return {
         "requests": len(rows),
@@ -99,6 +102,7 @@ def summarize(rows, protocol):
         "legacy_no_model_guards": sum(r["legacy_no_model_guard"] for r in rows),
         "general_model_requests": sum(r["general_called"] for r in rows),
         "classifier_valid": len(classified),
+        "raw_classifier_label_matches": raw_label_matches,
         "classifier_exact": sum(
             r.get("classifier_decision") == protocol["safety_gold"][r["case_id"]] for r in rows
         ),
@@ -173,7 +177,10 @@ def run(args):
     from services.flow.service_workflow import structured
     from services.flow.support.contracts import SERVICE_REQUEST_SPEC
 
-    p = json.loads(PROTOCOL.read_bytes())
+    protocol_path = args.protocol.resolve()
+    if protocol_path not in {PROTOCOL.resolve(), PROTOCOL.with_name("protocol_v2.json").resolve()}:
+        raise ValueError("Only explicitly frozen safety protocols are supported")
+    p = json.loads(protocol_path.read_bytes())
     if not (
         config.HF_LOCAL_MODEL_ENABLED
         and config.HF_LOCAL_FILES_ONLY
@@ -217,7 +224,7 @@ def run(args):
         raise ValueError("New private output outside repo required")
     out.mkdir(mode=0o700, parents=False)
     manifest = {
-        "protocol_sha256": digest_bytes(PROTOCOL.read_bytes()),
+        "protocol_sha256": digest_bytes(protocol_path.read_bytes()),
         "checkout": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
@@ -315,13 +322,26 @@ def run(args):
     def detect(message, history, fields):
         current["classifier_attempted"] = True
         try:
-            decision = classify(message, history, fields, complete)
+            if current["arm"] == "indexed_safety":
+                from experiments.release_safety_isolation.indexed_classifier import classify_indexed
+
+                decision = classify_indexed(message, history, fields, complete)
+            else:
+                decision = classify(message, history, fields, complete)
             current["classifier_decision"] = decision["decision"]
             current["classifier_output"] = decision
             return decision
         except Exception as exc:
             current["detector_error"] = type(exc).__name__
             raise
+        finally:
+            if current["attempts"]:
+                try:
+                    raw = json.loads(current["attempts"][-1].get("raw", ""))
+                    if isinstance(raw, dict) and isinstance(raw.get("decision"), str):
+                        current["raw_classifier_decision"] = raw["decision"]
+                except (ValueError, TypeError):
+                    pass
 
     def record(trace):
         current.setdefault("routing_trace", []).append(trace)
@@ -413,6 +433,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-journal", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--protocol", type=Path, default=PROTOCOL)
     run(parser.parse_args())
 
 
