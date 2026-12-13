@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -48,6 +49,10 @@ def _plan(case, record, *, reverse_fields=()):
     )
     assert req["scenarioState"] == saved["scenarioState"]
     assert record["seed"]["http_status"] == 200
+    for field, value in case["prior"]["fields"].items():
+        assert field in req["scenarioState"] and req["scenarioState"][field] == value, (
+            f"Seed field differs from approved prior: {field}"
+        )
     schema = build_schema(
         case["scenario"] + "_extraction",
         req["conversationState"],
@@ -99,6 +104,15 @@ def test_frozen_seed_source_span_and_selectable_recall(frozen):
     assert planned == included == eligible == 19
 
 
+def test_matching_but_incorrect_seed_and_target_prior_rejected(frozen):
+    cases, requests, _ = frozen
+    record = deepcopy(requests["RG01"])
+    record["request"]["scenarioState"]["department"] = "내과"
+    record["seed"]["response"]["scenarioState"]["department"] = "내과"
+    with pytest.raises(AssertionError, match="Seed field differs from approved prior: department"):
+        _plan(cases["RG01"], record)
+
+
 def test_frozen_remap_controls_preserve_candidate_geometry_and_change_wire_ids(frozen):
     cases, requests, protocol = frozen
     controls = protocol["remap_fields"]
@@ -118,6 +132,7 @@ def test_frozen_remap_controls_preserve_candidate_geometry_and_change_wire_ids(f
         before = _collection_fields(ordinary)
         after = _collection_fields(remapped)
         changed = 0
+        remap_by_field = {field: {"K": "K", "U": "U"} for field in fields}
         for a, b in zip(ordinary.candidates, remapped.candidates, strict=True):
             assert (a.field, a.start, a.end, a.surface, a.canonical) == (
                 b.field,
@@ -137,10 +152,14 @@ def test_frozen_remap_controls_preserve_candidate_geometry_and_change_wire_ids(f
                 assert a.selection_id != b.selection_id
                 assert a.selection_id in before[a.field]["enum"]
                 assert b.selection_id in after[b.field]["enum"]
+                remap_by_field[a.field][a.selection_id] = b.selection_id
                 changed += 1
         assert changed >= 1, case_id
         assert ordinary.fields == remapped.fields
         assert all(before[field] == after[field] for field in before if field not in fields)
-        # Source eligibility stays constant even if the user did not request an update (RG08).
+        # Full allowed sets retain K/U and contain only the active candidate IDs,
+        # even when the user did not request an update (RG08).
         for field in fields:
-            assert len(before[field]["enum"]) == len(after[field]["enum"])
+            remapping = remap_by_field[field]
+            assert before[field]["enum"] == sorted(remapping)
+            assert after[field]["enum"] == sorted(remapping.values())

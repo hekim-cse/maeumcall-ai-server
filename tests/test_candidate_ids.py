@@ -94,6 +94,10 @@ def test_unknown_keeps_native_null_and_rejects_candidate():
         decode_candidate_analysis(p, response(date="N01"), text)
     with pytest.raises(ValueError):
         decode_candidate_analysis(p, response(party_size=None), text)
+    with pytest.raises(ValueError, match="Candidate label not permitted"):
+        decode_candidate_analysis(p, response(party_size=" "), text)
+    with pytest.raises(ValueError, match="Candidate response does not match native keys"):
+        decode_candidate_analysis(p, {**raw, "unexpected": None}, text)
 
 
 def test_fails_closed_on_stale_text_invalid_span_or_unparseable_prior():

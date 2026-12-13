@@ -12,6 +12,7 @@ import hashlib
 import importlib
 import json
 import os
+import tempfile
 from contextlib import ExitStack
 from copy import deepcopy
 from pathlib import Path
@@ -36,6 +37,12 @@ SEED_SCENARIOS = {
         "2028년 12월 4일 오후 2시부터 스터디룸을 예약하고 싶습니다.",
     ),
 }
+NATIVE_SEED_CONFIRMATION = {
+    "hospital": None,
+    "restaurant": False,
+    "hair_salon": None,
+    "study_room": False,
+}
 
 
 def require(condition: bool, detail: str) -> None:
@@ -58,7 +65,9 @@ def seed_request(scenario: str) -> dict[str, Any]:
     }
 
 
-def validate_seed_response(body: dict[str, Any], prior: dict[str, Any], case_id: str) -> None:
+def validate_seed_response(
+    body: dict[str, Any], prior: dict[str, Any], case_id: str, *, scenario: str
+) -> None:
     state = body["scenarioState"]
     for key in ("conversation_state", "intent", "user_action"):
         require(key in state and state[key] == prior[key], f"{case_id}: seed {key} mismatch")
@@ -70,10 +79,14 @@ def validate_seed_response(body: dict[str, Any], prior: dict[str, Any], case_id:
         require(key in state and state[key] == expected, f"{case_id}: seed field {key} mismatch")
     for key, expected in prior["availability_fields"].items():
         require(key in state, f"{case_id}: seed availability field {key} missing")
-        if key == "reservation_confirmed" and expected is None:
-            # Hospital and hair salon retain null; restaurant and study room initialize false.
-            # Both are unconfirmed, and actual native output is retained verbatim.
-            require(state[key] is None or state[key] is False, f"{case_id}: confirmed during seed")
+        if key == "reservation_confirmed":
+            # The review marks unconfirmed without encoding each native default.
+            # Freeze that scenario's exact emitted value, not mere falseyness.
+            require(expected is None, f"{case_id}: reviewed seed confirmation must be null")
+            require(
+                state[key] is NATIVE_SEED_CONFIRMATION[scenario],
+                f"{case_id}: native seed reservation_confirmed mismatch",
+            )
         else:
             require(state[key] == expected, f"{case_id}: seed availability field {key} changed")
     require(state["selected_time"] is None, f"{case_id}: selected time during seed")
@@ -162,7 +175,7 @@ def build_requests(dataset: dict[str, Any]) -> list[dict[str, Any]]:
                     require(http.status_code == 200, f"{case_id}: seed HTTP {http.status_code}")
                     body = http.json()
                     ChatResponse.model_validate(body)
-                    validate_seed_response(body, prior, case_id)
+                    validate_seed_response(body, prior, case_id, scenario=scenario)
                     require(
                         completion.call_count == 1, f"{case_id}: unexpected seed completion count"
                     )
@@ -213,6 +226,25 @@ def build_requests(dataset: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+def publish_seed(output: Path, encoded: bytes) -> None:
+    """Publish complete bytes atomically without replacing an existing output."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="wb", dir=output.parent, prefix=f".{output.name}.", suffix=".writing", delete=False
+        ) as stream:
+            temporary = Path(stream.name)
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+        # A hard link on the same filesystem publishes only the complete file.
+        # It also fails if another process creates output after the CLI check.
+        os.link(temporary, output)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main_cli() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
@@ -229,8 +261,7 @@ def main_cli() -> None:
         "requests": requests,
     }
     encoded = (json.dumps(output, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
-    with args.output.open("xb") as file:
-        file.write(encoded)
+    publish_seed(args.output, encoded)
     print(f"seeded {len(requests)} target requests; sha256={hashlib.sha256(encoded).hexdigest()}")
 
 

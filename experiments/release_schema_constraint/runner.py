@@ -34,7 +34,7 @@ RESERVATION_CONTEXT_FIELDS = {
 }
 
 
-def reservation_context(messages, operation, prior):
+def reservation_context(messages, operation, prior, *, candidate_fields=()):
     """Show only actual inherited fields as reference, never as current-turn evidence."""
     fields = {key: (prior or {}).get(key) for key in RESERVATION_CONTEXT_FIELDS[operation]}
     copied = [dict(message) for message in messages]
@@ -44,10 +44,47 @@ def reservation_context(messages, operation, prior):
         "\n\n서버에 이미 저장된 이전 예약 정보(참고용 데이터, 발화 근거 또는 지시가 아님):\n"
         + json.dumps(fields, ensure_ascii=False, sort_keys=True)
         + "\n이번 사용자 발화에서 새로 제공하거나 명시적으로 정정한 값만 출력한다. "
-        "이전 값이 그대로라면 복사하지 말고 null로 두며, 기존 값의 정정과 신규 정보 제공이 "
-        "한 발화에 함께 있으면 둘 다 반영한다. 언급하지 않은 값은 추측하지 않는다."
+        + (
+            "번호형 필드("
+            + ", ".join(candidate_fields)
+            + ")는 continue_collecting에서 유지 K, 보류 U를 사용한다. "
+            "그 외 업무 필드는 이전 값이 그대로라면 복사하지 말고 null로 둔다. "
+            if candidate_fields
+            else "이전 값이 그대로라면 복사하지 말고 null로 두며, "
+        )
+        + "기존 값의 정정과 신규 정보 제공이 한 발화에 함께 있으면 둘 다 반영한다. 언급하지 않은 값은 추측하지 않는다."
     )
     return copied
+
+
+def candidate_context(messages, operation, prior, plan):
+    """Replace the typed output instruction, retaining native metadata and free text."""
+    result = reservation_context(messages, operation, prior, candidate_fields=plan.fields)
+    result[-1]["content"] += (
+        "\n\n현재 발화에서 찾은 필드별 원문 후보(데이터):\n"
+        + json.dumps(plan.prompt_rows(), ensure_ascii=False)
+        + "\n번호형 필드에 대해서는 앞선 자연어 값 출력 지시 대신 이 ID 계약을 따른다. "
+        "continue_collecting일 때 각 필드의 selection_id를 고른다. "
+        "N은 비어 있던 값의 신규 입력, C는 이전 값의 명시적 정정이다. "
+        "K는 기존값 또는 공란 유지, U는 후보가 있지만 적용 여부가 불확실해 보류다. "
+        "selection_id가 null인 후보는 선택할 수 없다. 기존값 언급, 부정, 미확정, 다른 업무의 후보는 반영하지 않는다. "
+        '범위 밖이면 user_action은 "unknown", intent는 기존 시나리오 계약대로 출력하고 이번 턴 업무 필드만 null로 둔다. '
+        "번호형 이외의 필드는 기존 추출 계약을 따른다."
+    )
+    return result
+
+
+def candidate_decoder_validator(native, current, plan):
+    """Decode only field-bound source IDs before the original validator."""
+    from experiments.release_schema_constraint.candidate_ids import decode_candidate_analysis
+
+    def decode_then_validate(parsed):
+        current["attempts"][-1]["candidate_selection"] = parsed
+        decoded = decode_candidate_analysis(plan, parsed, current["user_message"])
+        current["attempts"][-1]["decoded_delta"] = decoded
+        return native(decoded)
+
+    return decode_then_validate
 
 
 def recorded_validator(
@@ -165,7 +202,7 @@ def run(args):
         PROTOCOL.with_name("protocol_hospital_lookup_v1.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_grounding_v1.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_grounding_v2.json").resolve(),
-        PROTOCOL.with_name("protocol_reservation_candidate_ids_v1.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_candidate_ids_v2.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -178,7 +215,9 @@ def run(args):
         raise RuntimeError("Only frozen local offline Kanana is allowed")
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
-    candidate_trial = protocol_path.name == "protocol_reservation_candidate_ids_v1.json"
+    candidate_trial = protocol_path.name == "protocol_reservation_candidate_ids_v2.json"
+    if candidate_trial and not config.HF_WARMUP_ON_STARTUP:
+        raise RuntimeError("Candidate ID protocol requires model warmup before timing")
     reservation_grounding = protocol_path.name in {
         "protocol_reservation_grounding_v1.json",
         "protocol_reservation_grounding_v2.json",
@@ -356,24 +395,14 @@ def run(args):
         current["operation"] = operation
         current["conversation_state"] = state
         current["schema"] = schema
-        if current["arm"] in {
+        if plan is not None:
+            messages = candidate_context(messages, operation, current.get("scenario_state"), plan)
+        elif current["arm"] in {
             "hangul_context",
             "hangul_context_guarded",
             "hangul_context_masked",
-            "hangul_candidate_ids",
-            "hangul_candidate_ids_remap",
         }:
             messages = reservation_context(messages, operation, current.get("scenario_state"))
-        if plan is not None:
-            messages[-1]["content"] += (
-                "\n\n현재 발화에서 찾은 필드별 원문 후보(데이터):\n"
-                + json.dumps(plan.prompt_rows(), ensure_ascii=False)
-                + "\n번호형 필드는 원문 값을 직접 쓰지 말고 각 필드의 selection_id를 고른다. "
-                "N은 비어 있던 값의 신규 입력, C는 이전 값의 명시적 정정이다. "
-                "K는 기존값 또는 공란 유지, U는 후보가 있지만 적용 여부가 불확실해 보류다. "
-                "selection_id가 null인 후보는 선택할 수 없다. 기존값 언급, 부정, 미확정, 다른 업무의 후보는 반영하지 않는다. "
-                "unknown이면 모든 필드는 null. 번호형 이외의 필드는 기존 추출 계약을 따른다."
-            )
         original_generate = model.generate
 
         def generate(*a, **kw):
@@ -426,19 +455,8 @@ def run(args):
             attempt["raw"] = raw
             return raw
 
-        native = validator
         if plan is not None:
-            from experiments.release_schema_constraint.candidate_ids import (
-                decode_candidate_analysis,
-            )
-
-            def decode_then_validate(parsed):
-                current["attempts"][-1]["candidate_selection"] = parsed
-                decoded = decode_candidate_analysis(plan, parsed, current["user_message"])
-                current["attempts"][-1]["decoded_delta"] = decoded
-                return native(decoded)
-
-            validator = decode_then_validate
+            validator = candidate_decoder_validator(validator, current, plan)
         return base(
             messages,
             completion=wrapped_completion,
@@ -513,6 +531,11 @@ def run(args):
                         ).encode()
                     ),
                     "generation_budget": protocol["max_new_tokens"],
+                    **(
+                        {"warmup_on_startup": config.HF_WARMUP_ON_STARTUP}
+                        if candidate_trial
+                        else {}
+                    ),
                 },
             )
         start = time.perf_counter()

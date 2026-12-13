@@ -130,10 +130,16 @@ def test_502_not_counted_as_preservation_or_delivery_even_when_raw_choice_right(
     row, gold = example
     row.update(http_status=502, response={})
     row["attempts"][0]["validator_status"] = "ValidationError"
+    second = deepcopy(row["attempts"][0])
+    second["candidate_selection"]["party_size"] = "C99"
+    row["attempts"].append(second)
     result = score(row, gold)
     assert not result["http_ok"] and not result["exact"]
     assert not any(result["field_checks"].values())
     assert result["breakdown"]["http_502"] == 1
+    assert result["breakdown"]["attempts"] == 2
+    assert result["breakdown"]["validator_rejected"] == 2
+    assert result["breakdown"]["validator_accepted"] == 0
     assert result["breakdown"]["K_observed"] == 0
     assert result["breakdown"]["K_false_updates"] == 0
     assert result["breakdown"]["K_semantic_correct"] == 0
@@ -188,3 +194,26 @@ def test_rejects_bad_seed_and_literal_null_not_unparseable(example):
     row["scenario_state"] = {**row["scenario_state"], "time": "오후"}
     with pytest.raises(ValueError, match="Frozen prior"):
         score(row, gold)
+
+
+def test_missing_prior_availability_rejected_even_if_response_also_lacks_key(example):
+    row, gold = example
+    gold["prior"]["availability_fields"]["availability_status"] = None
+    with pytest.raises(
+        ValueError, match="Missing frozen prior availability field: availability_status"
+    ):
+        score(row, gold)
+
+
+@pytest.mark.parametrize("seed_value", [None, False])
+def test_availability_compared_to_actual_seed_not_declared_placeholder(example, seed_value):
+    row, gold = example
+    gold["prior"]["availability_fields"]["reservation_confirmed"] = None
+    row["scenario_state"]["reservation_confirmed"] = seed_value
+    response_state = row["response"]["scenarioState"]
+    response_state["reservation_confirmed"] = seed_value
+    assert score(row, gold)["exact"]
+    response_state["reservation_confirmed"] = False if seed_value is None else None
+    assert not score(row, gold)["field_checks"]["reservation_confirmed"]
+    del response_state["reservation_confirmed"]
+    assert not score(row, gold)["field_checks"]["reservation_confirmed"]

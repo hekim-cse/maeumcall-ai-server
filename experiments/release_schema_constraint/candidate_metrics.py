@@ -196,6 +196,10 @@ def score(row: Mapping, gold_case: Mapping) -> dict[str, Any]:
     for field, value in gold_case["prior"]["fields"].items():
         if field not in typed and (field not in prior or prior[field] != value):
             raise ValueError(f"Frozen prior field mismatch: {field}")
+    availability_fields = gold_case["prior"].get("availability_fields", {})
+    for field in availability_fields:
+        if field not in prior:
+            raise ValueError(f"Missing frozen prior availability field: {field}")
     http_ok = row["http_status"] == 200
     payload = _dict(row.get("response")) if http_ok else {}
     state = _dict(payload.get("scenarioState"))
@@ -303,9 +307,8 @@ def score(row: Mapping, gold_case: Mapping) -> dict[str, Any]:
     }.items():
         checks[field] = http_ok and field in state and state[field] == value
     counts["native_action_matches"] = int(checks["user_action"])
-    for field in gold_case["prior"].get("availability_fields", {}):
-        if field in prior:
-            checks[field] = http_ok and field in state and state[field] == prior[field]
+    for field in availability_fields:
+        checks[field] = http_ok and field in state and state[field] == prior[field]
     checks["shouldEndCall"] = http_ok and payload.get("shouldEndCall") is False
     exact = bool(state_match and all(checks.values()))
     counts["exact"] = int(exact)
