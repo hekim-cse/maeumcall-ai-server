@@ -304,23 +304,12 @@ def test_available_reservation_full_flow(monkeypatch):
         monkeypatch,
     )
 
-    assert state["conversation_state"] == "checking_availability"
-    assert state["user_action"] == "confirm_reservation_info"
-
-    state = _invoke(
-        {
-            **state,
-            "user_message": "네, 기다리겠습니다.",
-            "history": [
-                {"role": "assistant", "content": state["ai_message"]},
-            ],
-        },
-        monkeypatch,
-    )
-
     assert state["conversation_state"] == "reservation_available"
+    assert state["user_action"] == "confirm_reservation_info"
     assert state["availability_status"] == "available"
     assert state["available_time"] == "오후 3시"
+    assert state.get("reservation_confirmed") is not True
+    assert state.get("selected_time") is None
 
     state = _invoke(
         {
@@ -775,10 +764,10 @@ def test_asking_date_after_change_date_moves_to_asking_time(monkeypatch):
     assert result.get("should_end_call") is False
 
 
-def test_checking_availability_uses_domain_response_policy(monkeypatch):
+def test_confirming_info_immediately_uses_availability_domain_response_policy(monkeypatch):
     """
-    checking_availability 상태는 정형 안내 문장으로 충분하므로
-    검증된 상태를 도메인 응답 정책으로 표현해야 한다.
+    사용자가 정보 확인에 동의하면 같은 요청에서 예약 가능 여부를 조회하고
+    검증된 결과를 도메인 응답 정책으로 안내해야 한다.
     """
     from services.flow.reservation.hospital import graph as graph_module
 
@@ -796,9 +785,12 @@ def test_checking_availability_uses_domain_response_policy(monkeypatch):
         }
     )
 
-    assert result["conversation_state"] == "checking_availability"
-    assert "확인" in result["ai_message"]
+    assert result["conversation_state"] == "reservation_available"
+    assert result["available_time"] == "오후 3시"
+    assert "오후 3시" in result["ai_message"]
+    assert "가능" in result["ai_message"]
     assert result["should_end_call"] is False
+    assert result.get("reservation_confirmed") is not True
 
 
 def test_closing_uses_domain_response_policy(monkeypatch):

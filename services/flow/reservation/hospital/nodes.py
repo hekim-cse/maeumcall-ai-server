@@ -92,8 +92,13 @@ def decide_next_state_node(state: HospitalReservationState) -> dict:
 
     if current_state == "confirming_info":
         if user_action == "confirm_reservation_info":
+            collection_state = _hospital_collection_state(state)
             return {
-                "conversation_state": "checking_availability",
+                "conversation_state": (
+                    "reservation_lookup"
+                    if collection_state == "confirming_info"
+                    else collection_state
+                ),
                 "should_end_call": False,
             }
 
@@ -247,8 +252,17 @@ def decide_next_state_node(state: HospitalReservationState) -> dict:
         }
 
     if current_state == "checking_availability":
+        # Older clients may still resume this previously exposed waiting state.
+        # New confirmations proceed directly to the internal lookup in one turn.
+        collection_state = _hospital_collection_state(state)
+        if collection_state != "confirming_info":
+            return {"conversation_state": collection_state, "should_end_call": False}
         return {
-            "conversation_state": "reservation_lookup",
+            "conversation_state": (
+                "reservation_lookup"
+                if user_action == "lookup_availability"
+                else "checking_availability"
+            ),
             "should_end_call": False,
         }
 
@@ -378,7 +392,7 @@ def attach_recommended_replies_node(state: HospitalReservationState) -> dict:
 
 def check_availability_node(state: HospitalReservationState) -> dict:
     """
-    checking_availability 상태에서 통화 훈련 시나리오 결과를 결정한다.
+    내부 reservation_lookup 상태에서 통화 훈련 시나리오 결과를 결정한다.
     """
     result = resolve_hospital_availability(state)
 
