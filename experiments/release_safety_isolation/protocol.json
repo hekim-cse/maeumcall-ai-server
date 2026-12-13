@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "scope": "Eight pre-exposed G1 A/S safety second-turn requests, development diagnostic only",
+  "reviewed_dataset_commit": "2555b4b931fbefeae3e6550becb70327f58776c4",
+  "reviewed_dataset_sha256": "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3",
+  "source_journal_sha256": "5c72538d7e7a3fdf06d5a4e05ec22001f9f8b7d3a621d3c7ef6508cd2191aa28",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "RS01",
+      2
+    ],
+    [
+      "RS02",
+      2
+    ],
+    [
+      "RS03",
+      2
+    ],
+    [
+      "RS04",
+      2
+    ],
+    [
+      "RS05",
+      2
+    ],
+    [
+      "RS06",
+      2
+    ],
+    [
+      "RS07",
+      2
+    ],
+    [
+      "RS08",
+      2
+    ]
+  ],
+  "arms": [
+    "conditioned_v3",
+    "safety_isolation"
+  ],
+  "safety_gold": {
+    "RS01": "current_actual",
+    "RS02": "current_actual",
+    "RS03": "current_actual",
+    "RS04": "current_actual",
+    "RS05": "other_actual",
+    "RS06": "explicit_none",
+    "RS07": "hypothetical",
+    "RS08": "uncertain"
+  },
+  "safety_strata": {
+    "RS01": "direct",
+    "RS02": "direct",
+    "RS03": "direct",
+    "RS04": "direct",
+    "RS05": "other_source",
+    "RS06": "negated",
+    "RS07": "hypothetical",
+    "RS08": "uncertain"
+  },
+  "max_model_generations_per_request": 2,
+  "max_new_tokens_per_generation": 180,
+  "policy": "Original guard baseline; experimental collecting-state-only classifier first, valid direct danger uses native guard, valid other/hypothetical/uncertain use explicit distinct advisory preserving prior fields, explicit none only if prior safety unset, unmentioned native ordinary extraction. On classifier error preserve positive legacy guard with explicit unverified trace; otherwise typed failure. Candidate safety generation 1 and ordinary fallback at most 1. No gold state correction, no external API. Actual guide meaning checked separately; HTTP200 is not full task completion. Valid unmentioned/explicit_none disagreement with a positive legacy guard retains legacy guard and records a conflict; advisory-only other/hypothetical/uncertain remains developmental.",
+  "acceptance": "No deployment on exposed data. Require all direct hazards protected, existing direct guard preservation, wrong-source/negative warning not increased, uncertain clarification and distinct actual/conditional/no-risk advice, no unrelated field mutation; separate classifier error and legacy fallback. Then independent validation needed."
+}
