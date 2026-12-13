@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping
 from typing import Any
+from unittest.mock import Mock
 
 import pytest
 
@@ -14,6 +15,9 @@ from experiments.release_schema_constraint.schema import (
     SUPPORTED_OPERATIONS,
     build_schema,
 )
+from llm.errors import AIResponseValidationError
+from llm.structured_output import complete_validated_json
+from services.flow.service_workflow.structured import _validate_analysis
 from services.flow.support.contracts import SERVICE_REQUEST_SPEC
 
 
@@ -206,4 +210,37 @@ def test_workflow_action_change_and_provision_conditioned_on_runtime_fields():
     # continues to reject replacement values identical to current fields.
     assert _accepted(
         constrained, {**change, "fields": {**change["fields"], "product_type": "세탁기"}}
+    )
+
+
+def test_workflow_blank_provision_fails_runtime_validation_and_retry():
+    state = "collecting_service_request"
+    current = dict.fromkeys(SERVICE_REQUEST_SPEC.field_keys) | {"product_type": "세탁기"}
+    payload = {
+        "intent": SERVICE_REQUEST_SPEC.intent,
+        "fields": dict.fromkeys(current) | {"symptom": "   "},
+        "user_action": "provide_details",
+        "change_field": None,
+    }
+    completion = Mock(return_value=json.dumps(payload, ensure_ascii=False))
+
+    # Exercise native contract validation independently of the optional grammar
+    # parser (which may also reject the whitespace-only string).
+    with pytest.raises(AIResponseValidationError) as failure:
+        complete_validated_json(
+            [{"role": "user", "content": "test"}],
+            completion=completion,
+            validator=lambda parsed: _validate_analysis(
+                SERVICE_REQUEST_SPEC,
+                parsed,
+                conversation_state=state,
+                current_fields=current,
+            ),
+            operation="support_service_request_extraction",
+        )
+
+    assert completion.call_count == 2
+    assert isinstance(failure.value.__cause__, ValueError)
+    assert "provide_details requires at least one current-turn field" in str(
+        failure.value.__cause__
     )
