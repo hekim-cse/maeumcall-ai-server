@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "scope": "G1 registered cases RD17-RD32, all 48 planned turns; dialogue-level paired evaluation, development-only",
+  "native_case_ids": [
+    "RD17",
+    "RD18",
+    "RD19",
+    "RD20",
+    "RD21",
+    "RD22",
+    "RD23",
+    "RD24",
+    "RD25",
+    "RD26",
+    "RD27",
+    "RD28",
+    "RD29",
+    "RD30",
+    "RD31",
+    "RD32"
+  ],
+  "native_artifact_sha256": {
+    "run_manifest.json": "1842976265841ca382bc34334817b1ba1da96d703866d9151d51562e4e40889d",
+    "raw_dialogue.jsonl": "8a425bc19a70721af33cee37500da63b3ed87a3bf5a3493ca82f08444e47798f",
+    "result.json": "76a5060b05f64481753e34b250bb82862f56095ce30fc35270c57898493139fc",
+    "registered_completions.jsonl": "b295469ac7e37594f8c02117d5d8c2bb514c9d6ad888b19688325bca8370d839",
+    "local_generations.jsonl": "2b76d4560933ee8c11c55241a1843af7ae3d5ec3a1f9562b545fabce4cb0e26a",
+    "local_runtime.json": "4e7657dd36f87db399ed3bbaded310381b3c97ea8eb09e5bfa0f4b32ae6752bb"
+  },
+  "dataset_sha256": "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "max_new_tokens": 180,
+  "max_attempts": 2,
+  "lmfe_version": "0.11.3",
+  "constraint_source_sha256": {
+    "schema.py": "af7ac790b77d845976879c18edcc7cfbfdf4115bfe7b1621979431a677c7dcc0",
+    "alphabet.py": "d2ecb279e1906c16db5def3937ad68ddd7cecfe0a6e4478dd92a1642f2d0ac99"
+  },
+  "changed_factor": "fresh LMFE V3 Hangul-complete token restriction for the existing registered JSON schema; same registered graph, validator, retry, native complete_hf_json and planned user scripts",
+  "history": "Each arm replays actual assistant replies and state; after turn one inputs may differ. No gold injection or native response replay into candidate.",
+  "reporting": "Retain all planned turns including unexecuted turns; report valid response, format and contract failures, automatic turn/dialogue completion, raw semantic review status, tokens and latency, no production promotion."
+}
