@@ -622,6 +622,7 @@ Docker Compose 실행 주소는 `http://127.0.0.1:8001`, API 문서는 `http://1
 | [Kanana 행동 우선 원문 근거 추출 진단](docs/portfolio/release_kanana_action_first_diagnostic.md) | 기존 12개 요청에서 행동 및 필드 추출 분리, 의미 회귀와 안전 대응 실패 검증. 운영 후보 불승인 |
 | [Kanana A/S 안전 판단 분리 진단](docs/portfolio/release_kanana_safety_isolation_diagnostic.md) | 기노출 안전 8턴 비교: 문장 번호로 계약 통과 2/8→8/8, 직접 위험 보호 2/4→4/4, 다른 제품·가정·불확실 오경로 잔존. 운영 미적용 |
 | [병원 예약 조회 상태 전이 개선](docs/portfolio/release_hospital_lookup_turn_result.md) | 필수 정보 확인과 훈련 일정 조회를 같은 요청에서 처리. 동일 원시 모델 출력 RD01 T3의 필드 일치 5/7→7/7, 추가 사용자 대기 턴 1→0. 예약 별도 확정 및 오류 계약 유지 |
+| [예약 정보 근거 기반 상태 갱신 진단](docs/portfolio/release_reservation_evidence_grounded_state_result.md) | 기노출 예약 8턴: 문맥/사후 검사/사전 근거 존재 관문 비교. raw 기존값 보존 7/9→9/9, 근거 불일치 승인 4→0이나 신규·정정 정보 동등 일치 14/18→11/18, 운영 미승인 |
 
 ---
 
