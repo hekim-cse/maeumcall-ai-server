@@ -7,6 +7,8 @@ import hashlib
 import json
 import math
 from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 from experiments.release_schema_constraint.candidate_metrics import score, summarize
@@ -40,6 +42,44 @@ SCORER_MODULES = (
     "semantic_gate_metrics.py",
     "free_text_metrics.py",
 )
+
+
+@dataclass(frozen=True)
+class BlockCohort:
+    """Pinned inputs and scorer set for a sequential isolated-block experiment."""
+
+    protocol: Path
+    review: Path
+    seed: Path
+    version: int
+    arms: tuple[str, ...]
+    checkpoints: list[list]
+    block_count: int
+    block_size: int
+    approval_status: str
+    source_modules: tuple[str, ...]
+    scorer_modules: tuple[str, ...]
+    arm_summary: Callable
+    extra_manifest_hashes: tuple[str, ...] = ()
+    model_artifact_hashes: bool = False
+
+
+def _ft_cohort():
+    # Read constants at call time so fixture tests can substitute private paths.
+    return BlockCohort(
+        PROTOCOL,
+        REVIEW,
+        SEED,
+        2,
+        FREE_TEXT_ARMS,
+        CHECKPOINTS,
+        BLOCK_COUNT,
+        BLOCK_SIZE,
+        "user_adopted_all_20",
+        SOURCE_MODULES,
+        SCORER_MODULES,
+        _arm_summary,
+    )
 
 
 def _sha(data):
@@ -117,18 +157,19 @@ def _arm_summary(rows, gold):
     }
 
 
-def _arm_summaries(rows, arms, gold):
-    return {arm: _arm_summary([row for row in rows if row["arm"] == arm], gold) for arm in arms}
+def _arm_summaries(rows, arms, gold, *, arm_summary=_arm_summary):
+    return {arm: arm_summary([row for row in rows if row["arm"] == arm], gold) for arm in arms}
 
 
-def _manifest_identity(manifest, protocol, protocol_sha, block, schedule):
+def _manifest_identity(manifest, protocol, protocol_sha, block, schedule, cohort):
     _require(
         type(manifest["case_block"]) is int and manifest["case_block"] == block,
         "Wrong case_block manifest ID",
     )
     _require(manifest["protocol_sha256"] == protocol_sha, "Protocol hash mismatch")
     _require(
-        manifest["fixed_cases"] == CHECKPOINTS[block * BLOCK_SIZE : (block + 1) * BLOCK_SIZE],
+        manifest["fixed_cases"]
+        == cohort.checkpoints[block * cohort.block_size : (block + 1) * cohort.block_size],
         "Pinned case block mismatch",
     )
     _require(manifest["request_schedule"] == schedule, "Manifest block schedule mismatch")
@@ -152,10 +193,27 @@ def _manifest_identity(manifest, protocol, protocol_sha, block, schedule):
         "schema_source_sha256",
         "alphabet_source_sha256",
         "runner_source_sha256",
-        *(name + "_sha256" for name in SOURCE_MODULES),
+        *(name + "_sha256" for name in cohort.source_modules),
+        *cohort.extra_manifest_hashes,
     ):
         _require(_is_sha(manifest[key]), f"Missing or malformed manifest hash: {key}")
-    for name in SCORER_MODULES:
+    if cohort.model_artifact_hashes:
+        artifacts = manifest["model_artifact_sha256"]
+        _require(
+            isinstance(artifacts, dict)
+            and set(artifacts)
+            == {
+                "config.json",
+                "generation_config.json",
+                "special_tokens_map.json",
+                "tokenizer_config.json",
+                "tokenizer.json",
+            }
+            and all(_is_sha(value) for value in artifacts.values())
+            and artifacts == protocol["model_artifact_sha256"],
+            "Missing, malformed or mismatched pinned model artifact hashes",
+        )
+    for name in cohort.scorer_modules:
         _require(
             manifest[name + "_sha256"] == _sha(Path(__file__).with_name(name).read_bytes()),
             f"Current scorer source differs: {name}",
@@ -208,32 +266,35 @@ def _runtime_identity(runtime, protocol):
     return {key: value for key, value in runtime.items() if key != "kiwi_warmup_seconds"}
 
 
-def aggregate(blocks_root: Path):
-    """Return a new summary only after all frozen inputs and four full blocks verify."""
-    protocol_bytes, review_bytes, seed_bytes = (p.read_bytes() for p in (PROTOCOL, REVIEW, SEED))
+def aggregate(blocks_root: Path, *, cohort: BlockCohort | None = None):
+    """Return a new summary only after all frozen inputs and full blocks verify."""
+    cohort = cohort if cohort is not None else _ft_cohort()
+    protocol_bytes, review_bytes, seed_bytes = (
+        p.read_bytes() for p in (cohort.protocol, cohort.review, cohort.seed)
+    )
     protocol = _load(protocol_bytes)
     protocol_sha = _sha(protocol_bytes)
     _require(
-        protocol["version"] == 2
-        and protocol["arms"] == list(FREE_TEXT_ARMS)
-        and protocol["checkpoints"] == CHECKPOINTS
-        and protocol["block_count"] == BLOCK_COUNT
-        and protocol["block_size"] == BLOCK_SIZE,
-        "Unexpected FT V2 protocol",
+        protocol["version"] == cohort.version
+        and protocol["arms"] == list(cohort.arms)
+        and protocol["checkpoints"] == cohort.checkpoints
+        and protocol["block_count"] == cohort.block_count
+        and protocol["block_size"] == cohort.block_size,
+        "Unexpected frozen block protocol",
     )
     _require(_sha(review_bytes) == protocol["reviewed_dataset_sha256"], "Reviewed hash mismatch")
     _require(_sha(seed_bytes) == protocol["source_journal_sha256"], "Seed hash mismatch")
     reviewed, seed = _load(review_bytes), _load(seed_bytes)
     _require(seed["dataset_sha256"] == _sha(review_bytes), "Seed review hash mismatch")
     _require(
-        reviewed["approval"]["status"] == "user_adopted_all_20"
+        reviewed["approval"]["status"] == cohort.approval_status
         and all(row["approval_status"] == "user_adopted" for row in reviewed["cases"])
-        and [row["id"] for row in reviewed["cases"]] == [row[0] for row in CHECKPOINTS],
+        and [row["id"] for row in reviewed["cases"]] == [row[0] for row in cohort.checkpoints],
         "Cohort approval or identity mismatch",
     )
     frozen = seed["requests"]
     _require(
-        [[row["case_id"], row["turn"]] for row in frozen] == CHECKPOINTS
+        [[row["case_id"], row["turn"]] for row in frozen] == cohort.checkpoints
         and all(row["seed"]["http_status"] == 200 for row in frozen),
         "Seed schedule mismatch",
     )
@@ -245,13 +306,13 @@ def aggregate(blocks_root: Path):
     ]
     _require(
         {entry.name for entry in blocks_root.glob("block-*") if entry.is_dir()}
-        == {f"block-{i}" for i in range(BLOCK_COUNT)},
+        == {f"block-{i}" for i in range(cohort.block_count)},
         "Missing or extra block directories",
     )
     observations, blocks = [], []
     common_manifest = common_runtime = None
     combined_raw = hashlib.sha256()
-    for block in range(BLOCK_COUNT):
+    for block in range(cohort.block_count):
         directory = blocks_root / f"block-{block}"
         manifest_bytes, raw_bytes, result_bytes, runtime_bytes = (
             (directory / name).read_bytes()
@@ -279,9 +340,11 @@ def aggregate(blocks_root: Path):
             _duration(result["tokenizer_constraint_cache_setup_seconds"]),
             f"Block {block}: invalid cache setup duration",
         )
-        width = BLOCK_SIZE * len(FREE_TEXT_ARMS)
+        width = cohort.block_size * len(cohort.arms)
         expected = schedule[block * width : (block + 1) * width]
-        manifest_identity = _manifest_identity(manifest, protocol, protocol_sha, block, expected)
+        manifest_identity = _manifest_identity(
+            manifest, protocol, protocol_sha, block, expected, cohort
+        )
         runtime_identity = _runtime_identity(runtime, protocol)
         if block == 0:
             common_manifest, common_runtime = manifest_identity, runtime_identity
@@ -316,7 +379,10 @@ def aggregate(blocks_root: Path):
                 f"Block {block}: raw score differs from recomputation",
             )
         _require(
-            _same(result["arms"], _arm_summaries(rows, protocol["arms"], gold)),
+            _same(
+                result["arms"],
+                _arm_summaries(rows, protocol["arms"], gold, arm_summary=cohort.arm_summary),
+            ),
             f"Block {block}: result arms differ from recomputation",
         )
         observations.extend(rows)
@@ -345,7 +411,9 @@ def aggregate(blocks_root: Path):
         "common_manifest": common_manifest,
         "common_runtime": common_runtime,
         "blocks": blocks,
-        "arms": _arm_summaries(observations, protocol["arms"], gold),
+        "arms": _arm_summaries(
+            observations, protocol["arms"], gold, arm_summary=cohort.arm_summary
+        ),
     }
 
 

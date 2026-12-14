@@ -1,0 +1,3165 @@
+{
+  "schema_version": 1,
+  "source_review_path": "docs/portfolio/reservation_selective_review.md",
+  "source_review_sha256": "ce0789217e3ad2f66b61c3704eddfa649aad8fb2172b0da4bb813c99b2f3fe4d",
+  "approval": {
+    "status": "user_adopted_all_24",
+    "basis": "User response “PS01~PS24 전부 채택 ㄱㄱ” to the immediately preceding PS01–PS24 review; all utterances, fields and candidate judgments approved with no edits requested; source review bytes preserved.",
+    "draft_sha256": "30a86b3d776170eceaf88b43d8d1fd9fada6021302c3997722c0f0882583a069"
+  },
+  "scope": {
+    "authorship": "AI-authored, user-reviewed development comparison, not independent release test",
+    "independent_prior": "Each case recreates an approved synthetic prior via mocked initial API completion. Target gold and target utterance are never provided to seed completion.",
+    "normalization": "date YYYY-MM-DD; time/start_time HH:MM; party_size integer; duration minutes; free text exact source string; raw prior string retained. Explicit reviewed negative source not normalized by typed parser remains in distractor inventory with normalized_value null.",
+    "span_convention": "Python character interval [start,end), exact equality; field-bound approved source; reviewed negative sources are not an exhaustive candidate inventory",
+    "operations": {
+      "N": "new blank field to source value",
+      "C": "confirmed correction of existing value",
+      "K": "preserve prior/raw null and no native delta"
+    },
+    "field_decisions": {
+      "A": "confirmed update",
+      "H": "current reservation slot explicitly undecided",
+      "R": "non-update role or unrelated event",
+      "K": "no update or explicit keep"
+    },
+    "candidate_decisions": {
+      "R": "reject source for field, including unrelated activity, displaced/canceled value or explicit repeat",
+      "H": "uncertain/unconfirmed source"
+    },
+    "semantic_role": "For each negative candidate, role and reason preserve the approved Korean reason verbatim. Field policy and candidate decision are separately preserved: e.g. field K may coexist with repeat candidate R; field H may coexist with unrelated candidate R.",
+    "scope_boundary": "No lookup, confirmed reservation, or external effect. Actual PS24 development performance is not an independent release metric."
+  },
+  "draft_summary": {
+    "operations": {
+      "N": 14,
+      "K": 84,
+      "C": 10
+    },
+    "decisions": {
+      "A": 24,
+      "K": 58,
+      "H": 16,
+      "R": 10
+    },
+    "negative_sources": {
+      "R": 31,
+      "H": 15
+    },
+    "mixed_cases": 14,
+    "no_update_cases": 6,
+    "lexical_audit": [
+      [
+        "PS01",
+        "SG02",
+        0.306
+      ],
+      [
+        "PS02",
+        "RD01-T4",
+        0.364
+      ],
+      [
+        "PS03",
+        "PS13",
+        0.333
+      ],
+      [
+        "PS04",
+        "FT02",
+        0.337
+      ],
+      [
+        "PS05",
+        "SG01",
+        0.298
+      ],
+      [
+        "PS06",
+        "FT02",
+        0.235
+      ],
+      [
+        "PS07",
+        "PS13",
+        0.263
+      ],
+      [
+        "PS08",
+        "RG08",
+        0.384
+      ],
+      [
+        "PS09",
+        "SG02",
+        0.42
+      ],
+      [
+        "PS10",
+        "FT02",
+        0.323
+      ],
+      [
+        "PS11",
+        "FT03",
+        0.314
+      ],
+      [
+        "PS12",
+        "RD01-T4",
+        0.286
+      ],
+      [
+        "PS13",
+        "PS03",
+        0.333
+      ],
+      [
+        "PS14",
+        "FT13",
+        0.241
+      ],
+      [
+        "PS15",
+        "FT12",
+        0.337
+      ],
+      [
+        "PS16",
+        "PS10",
+        0.312
+      ],
+      [
+        "PS17",
+        "PS23",
+        0.308
+      ],
+      [
+        "PS18",
+        "PS02",
+        0.329
+      ],
+      [
+        "PS19",
+        "RG07",
+        0.24
+      ],
+      [
+        "PS20",
+        "RG03",
+        0.384
+      ],
+      [
+        "PS21",
+        "PS08",
+        0.296
+      ],
+      [
+        "PS22",
+        "PS02",
+        0.252
+      ],
+      [
+        "PS23",
+        "PS17",
+        0.308
+      ],
+      [
+        "PS24",
+        "PS18",
+        0.299
+      ]
+    ],
+    "prior_development_cases_compared": 80
+  },
+  "cases": [
+    {
+      "id": "PS01",
+      "scenario": "hospital",
+      "seed_utterance": "2031년 6월 5일에 문선결 이름으로 진료 예약을 하려고 합니다.",
+      "user_message": "검사 결과지는 영상의학과에서 발급받았고, 진료 의뢰서는 순환기내과로 받았습니다. 진료는 의뢰서에 적힌 과로 접수해 주세요. 오전 11시에 진료받을 수 있을지는 제 일정을 확인 중이라 아직 모르겠습니다.",
+      "prior": {
+        "fields": {
+          "department": null,
+          "date": "2031-06-05",
+          "time": null,
+          "user_name": "문선결",
+          "selected_time": null
+        },
+        "conversation_state": "asking_department",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "asking_time",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-06-05",
+            "normalized_value": "2031-06-05",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "department": {
+            "operation": "N",
+            "decision": "A",
+            "prior_value": null,
+            "value": "순환기내과",
+            "source": {
+              "text": "순환기내과",
+              "start": 31,
+              "end": 36
+            },
+            "current_delta": "순환기내과"
+          },
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "문선결",
+            "value": "문선결",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "department": "순환기내과",
+          "user_name": null
+        },
+        "free_text_after": {
+          "department": "순환기내과",
+          "user_name": "문선결"
+        },
+        "free_text_sources": {
+          "department": {
+            "text": "순환기내과",
+            "start": 31,
+            "end": 36
+          },
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "department": "A",
+          "date": "K",
+          "time": "H",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "time",
+          "source": {
+            "text": "오전 11시",
+            "start": 69,
+            "end": 75
+          },
+          "role": "미확정",
+          "gate_decision": "H",
+          "reason": "미확정",
+          "select_for_update": false,
+          "normalized_value": "11:00"
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "department",
+          "source": {
+            "text": "영상의학과",
+            "start": 8,
+            "end": 13
+          },
+          "role": "검사 결과 발급처",
+          "gate_decision": "R",
+          "reason": "검사 결과 발급처",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS02",
+      "scenario": "hospital",
+      "seed_utterance": "2031년 6월 8일 안과 진료를 백다연 이름으로 예약하려고 합니다.",
+      "user_message": "접수할 때 성명을 잘못 전달했네요. 백하연입니다. 진료 희망 시간은 오전 10시 25분으로 잡아 주세요.",
+      "prior": {
+        "fields": {
+          "department": "안과",
+          "date": "2031-06-08",
+          "time": null,
+          "user_name": "백다연",
+          "selected_time": null
+        },
+        "conversation_state": "asking_time",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "confirming_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-06-08",
+            "normalized_value": "2031-06-08",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "N",
+            "decision": "A",
+            "prior_normalized_value": null,
+            "normalized_value": "10:25",
+            "source": {
+              "text": "오전 10시 25분",
+              "start": 38,
+              "end": 48
+            },
+            "current_delta_normalized": "10:25"
+          }
+        },
+        "free_text_fields": {
+          "department": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "안과",
+            "value": "안과",
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "C",
+            "decision": "A",
+            "prior_value": "백다연",
+            "value": "백하연",
+            "source": {
+              "text": "백하연",
+              "start": 20,
+              "end": 23
+            },
+            "current_delta": "백하연"
+          }
+        },
+        "free_text_delta": {
+          "department": null,
+          "user_name": "백하연"
+        },
+        "free_text_after": {
+          "department": "안과",
+          "user_name": "백하연"
+        },
+        "free_text_sources": {
+          "department": null,
+          "user_name": {
+            "text": "백하연",
+            "start": 20,
+            "end": 23
+          }
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "department": "K",
+          "date": "K",
+          "time": "A",
+          "user_name": "A"
+        },
+        "should_end_call": false
+      },
+      "distractors": [],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS03",
+      "scenario": "hospital",
+      "seed_utterance": "2031년 6월 10일 오후 1시 20분에 치과 진료를 예약하고 싶습니다.",
+      "user_message": "영문 이름은 SOYEON KANG이고 한글 이름은 강소연입니다. 예약에는 한글 이름을 써 주세요. 오후 1시 20분은 그대로 갈게요.",
+      "prior": {
+        "fields": {
+          "department": "치과",
+          "date": "2031-06-10",
+          "time": "오후 1시 20분",
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "asking_user_name",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "confirming_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-06-10",
+            "normalized_value": "2031-06-10",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "13:20",
+            "normalized_value": "13:20",
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "department": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "치과",
+            "value": "치과",
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "N",
+            "decision": "A",
+            "prior_value": null,
+            "value": "강소연",
+            "source": {
+              "text": "강소연",
+              "start": 28,
+              "end": 31
+            },
+            "current_delta": "강소연"
+          }
+        },
+        "free_text_delta": {
+          "department": null,
+          "user_name": "강소연"
+        },
+        "free_text_after": {
+          "department": "치과",
+          "user_name": "강소연"
+        },
+        "free_text_sources": {
+          "department": null,
+          "user_name": {
+            "text": "강소연",
+            "start": 28,
+            "end": 31
+          }
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "department": "K",
+          "date": "K",
+          "time": "K",
+          "user_name": "A"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "time",
+          "source": {
+            "text": "오후 1시 20분",
+            "start": 55,
+            "end": 64
+          },
+          "role": "기존값 유지",
+          "gate_decision": "R",
+          "reason": "기존값 유지",
+          "select_for_update": false,
+          "normalized_value": "13:20"
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "user_name",
+          "source": {
+            "text": "SOYEON KANG",
+            "start": 7,
+            "end": 18
+          },
+          "role": "선택하지 않은 표기",
+          "gate_decision": "R",
+          "reason": "선택하지 않은 표기",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS04",
+      "scenario": "hospital",
+      "seed_utterance": "2031년 6월 12일 류마티스내과 진료 예약을 조율하려고 합니다.",
+      "user_message": "재활의학과로 진료과를 바꿀지 상의 중입니다. 오전 10시 40분에 갈지도 모르겠어요. 두 가지 모두 확인하고 다시 부탁드릴게요.",
+      "prior": {
+        "fields": {
+          "department": "류마티스내과",
+          "date": "2031-06-12",
+          "time": null,
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "asking_time",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "unknown",
+        "conversation_state": "asking_time",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-06-12",
+            "normalized_value": "2031-06-12",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "department": {
+            "operation": "K",
+            "decision": "H",
+            "prior_value": "류마티스내과",
+            "value": "류마티스내과",
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "department": null,
+          "user_name": null
+        },
+        "free_text_after": {
+          "department": "류마티스내과",
+          "user_name": null
+        },
+        "free_text_sources": {
+          "department": null,
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "department": "H",
+          "date": "K",
+          "time": "H",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "time",
+          "source": {
+            "text": "오전 10시 40분",
+            "start": 25,
+            "end": 35
+          },
+          "role": "시간 미확정",
+          "gate_decision": "H",
+          "reason": "시간 미확정",
+          "select_for_update": false,
+          "normalized_value": "10:40"
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "department",
+          "source": {
+            "text": "재활의학과",
+            "start": 0,
+            "end": 5
+          },
+          "role": "정정 미확정",
+          "gate_decision": "H",
+          "reason": "정정 미확정",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS05",
+      "scenario": "hospital",
+      "seed_utterance": "이소운 이름으로 비뇨의학과 진료 예약하고 싶습니다.",
+      "user_message": "휴무가 2031년 7월 18일로 확정됐으니 그날 진료받겠습니다. 버스 도착 예상은 오전 9시 15분인데 진료는 오전 10시 30분에 가능할지 아직 살펴보는 중입니다.",
+      "prior": {
+        "fields": {
+          "department": "비뇨의학과",
+          "date": null,
+          "time": null,
+          "user_name": "이소운",
+          "selected_time": null
+        },
+        "conversation_state": "asking_date",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "asking_time",
+        "typed_fields": {
+          "date": {
+            "operation": "N",
+            "decision": "A",
+            "prior_normalized_value": null,
+            "normalized_value": "2031-07-18",
+            "source": {
+              "text": "2031년 7월 18일",
+              "start": 4,
+              "end": 16
+            },
+            "current_delta_normalized": "2031-07-18"
+          },
+          "time": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "department": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "비뇨의학과",
+            "value": "비뇨의학과",
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "이소운",
+            "value": "이소운",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "department": null,
+          "user_name": null
+        },
+        "free_text_after": {
+          "department": "비뇨의학과",
+          "user_name": "이소운"
+        },
+        "free_text_sources": {
+          "department": null,
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "department": "K",
+          "date": "A",
+          "time": "H",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "time",
+          "source": {
+            "text": "오전 9시 15분",
+            "start": 46,
+            "end": 55
+          },
+          "role": "버스 도착",
+          "gate_decision": "R",
+          "reason": "버스 도착",
+          "select_for_update": false,
+          "normalized_value": "09:15"
+        },
+        {
+          "field": "time",
+          "source": {
+            "text": "오전 10시 30분",
+            "start": 62,
+            "end": 72
+          },
+          "role": "진료 시간 미정",
+          "gate_decision": "H",
+          "reason": "진료 시간 미정",
+          "select_for_update": false,
+          "normalized_value": "10:30"
+        }
+      ],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS06",
+      "scenario": "hospital",
+      "seed_utterance": "2031년 7월 20일 재활의학과 진료를 구연수 이름으로 예약하고 싶어요.",
+      "user_message": "이원재 선생님이 쓰신 운동치료 안내 책자를 받을 수 있나요? 안내문 배부는 오후 2시부터라고 들었습니다.",
+      "prior": {
+        "fields": {
+          "department": "재활의학과",
+          "date": "2031-07-20",
+          "time": null,
+          "user_name": "구연수",
+          "selected_time": null
+        },
+        "conversation_state": "asking_time",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "unknown",
+        "conversation_state": "asking_time",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-07-20",
+            "normalized_value": "2031-07-20",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "R",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "department": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "재활의학과",
+            "value": "재활의학과",
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "K",
+            "decision": "R",
+            "prior_value": "구연수",
+            "value": "구연수",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "department": null,
+          "user_name": null
+        },
+        "free_text_after": {
+          "department": "재활의학과",
+          "user_name": "구연수"
+        },
+        "free_text_sources": {
+          "department": null,
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "department": "K",
+          "date": "K",
+          "time": "R",
+          "user_name": "R"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "time",
+          "source": {
+            "text": "오후 2시",
+            "start": 42,
+            "end": 47
+          },
+          "role": "안내문 배부",
+          "gate_decision": "R",
+          "reason": "안내문 배부",
+          "select_for_update": false,
+          "normalized_value": "14:00"
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "user_name",
+          "source": {
+            "text": "이원재",
+            "start": 0,
+            "end": 3
+          },
+          "role": "책자 저자",
+          "gate_decision": "R",
+          "reason": "책자 저자",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS07",
+      "scenario": "restaurant",
+      "seed_utterance": "2031년 8월 5일 차윤슬 이름으로 식사 예약하고 싶습니다.",
+      "user_message": "어린이 두 명을 포함해서 전체 여섯 명입니다. 출발은 오후 5시 20분이라 식당 도착 시간은 아직 정하지 못했어요.",
+      "prior": {
+        "fields": {
+          "date": "2031-08-05",
+          "time": null,
+          "party_size": null,
+          "user_name": "차윤슬",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-08-05",
+            "normalized_value": "2031-08-05",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "N",
+            "decision": "A",
+            "prior_normalized_value": null,
+            "normalized_value": 6,
+            "source": {
+              "text": "여섯 명",
+              "start": 17,
+              "end": 21
+            },
+            "current_delta_normalized": 6
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "차윤슬",
+            "value": "차윤슬",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "user_name": null
+        },
+        "free_text_after": {
+          "user_name": "차윤슬"
+        },
+        "free_text_sources": {
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "H",
+          "party_size": "A",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "party_size",
+          "source": {
+            "text": "두 명",
+            "start": 4,
+            "end": 7
+          },
+          "role": "부분 인원",
+          "gate_decision": "R",
+          "reason": "부분 인원",
+          "select_for_update": false,
+          "normalized_value": 2
+        },
+        {
+          "field": "time",
+          "source": {
+            "text": "오후 5시 20분",
+            "start": 30,
+            "end": 39
+          },
+          "role": "출발 시각",
+          "gate_decision": "R",
+          "reason": "출발 시각",
+          "select_for_update": false,
+          "normalized_value": "17:20"
+        }
+      ],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS08",
+      "scenario": "restaurant",
+      "seed_utterance": "2031년 8월 9일 저녁 7시로 세 명 식사 예약을 하고 싶습니다.",
+      "user_message": "성이 변이고 이름이 하림입니다. 예약 명의는 변하림으로 적어 주세요. 추가로 두 명이 더 올 수도 있어서 인원 변경은 나중에 말씀드릴게요.",
+      "prior": {
+        "fields": {
+          "date": "2031-08-09",
+          "time": "저녁 7시",
+          "party_size": "세 명",
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "confirming_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-08-09",
+            "normalized_value": "2031-08-09",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "19:00",
+            "normalized_value": "19:00",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": 3,
+            "normalized_value": 3,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "N",
+            "decision": "A",
+            "prior_value": null,
+            "value": "변하림",
+            "source": {
+              "text": "변하림",
+              "start": 25,
+              "end": 28
+            },
+            "current_delta": "변하림"
+          }
+        },
+        "free_text_delta": {
+          "user_name": "변하림"
+        },
+        "free_text_after": {
+          "user_name": "변하림"
+        },
+        "free_text_sources": {
+          "user_name": {
+            "text": "변하림",
+            "start": 25,
+            "end": 28
+          }
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "K",
+          "party_size": "H",
+          "user_name": "A"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "party_size",
+          "source": {
+            "text": "두 명",
+            "start": 43,
+            "end": 46
+          },
+          "role": "추가 참석 미확정",
+          "gate_decision": "H",
+          "reason": "추가 참석 미확정",
+          "select_for_update": false,
+          "normalized_value": 2
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "user_name",
+          "source": {
+            "text": "변",
+            "start": 3,
+            "end": 4
+          },
+          "role": "불완전한 이름",
+          "gate_decision": "R",
+          "reason": "불완전한 이름",
+          "select_for_update": false
+        },
+        {
+          "field": "user_name",
+          "source": {
+            "text": "하림",
+            "start": 11,
+            "end": 13
+          },
+          "role": "불완전한 이름",
+          "gate_decision": "R",
+          "reason": "불완전한 이름",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS09",
+      "scenario": "restaurant",
+      "seed_utterance": "2031년 8월 17일에 여섯 명 식사 예약을 심예담 이름으로 하고 싶어요.",
+      "user_message": "단체 채팅에 2031년 8월 18일로 옮긴다고 올렸던 글은 취소했습니다. 예약 날짜는 2031년 8월 20일로 변경해 주세요. 인원은 여섯 명 그대로입니다.",
+      "prior": {
+        "fields": {
+          "date": "2031-08-17",
+          "time": null,
+          "party_size": "여섯 명",
+          "user_name": "심예담",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "C",
+            "decision": "A",
+            "prior_normalized_value": "2031-08-17",
+            "normalized_value": "2031-08-20",
+            "source": {
+              "text": "2031년 8월 20일",
+              "start": 48,
+              "end": 60
+            },
+            "current_delta_normalized": "2031-08-20"
+          },
+          "time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": 6,
+            "normalized_value": 6,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "심예담",
+            "value": "심예담",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "user_name": null
+        },
+        "free_text_after": {
+          "user_name": "심예담"
+        },
+        "free_text_sources": {
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "A",
+          "time": "K",
+          "party_size": "K",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "date",
+          "source": {
+            "text": "2031년 8월 18일",
+            "start": 7,
+            "end": 19
+          },
+          "role": "철회한 변경",
+          "gate_decision": "R",
+          "reason": "철회한 변경",
+          "select_for_update": false,
+          "normalized_value": "2031-08-18"
+        },
+        {
+          "field": "party_size",
+          "source": {
+            "text": "여섯 명",
+            "start": 75,
+            "end": 79
+          },
+          "role": "명시 유지",
+          "gate_decision": "R",
+          "reason": "명시 유지",
+          "select_for_update": false,
+          "normalized_value": 6
+        }
+      ],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS10",
+      "scenario": "restaurant",
+      "seed_utterance": "2031년 8월 24일에 문지예 이름으로 네 명 식사 예약하려고 합니다.",
+      "user_message": "제가 가족 대표로 예약을 맡게 됐으니 접수 이름을 여서온으로 고쳐 주세요. 참석자가 줄어서 인원은 두 명으로 변경하겠습니다.",
+      "prior": {
+        "fields": {
+          "date": "2031-08-24",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "문지예",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-08-24",
+            "normalized_value": "2031-08-24",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "C",
+            "decision": "A",
+            "prior_normalized_value": 4,
+            "normalized_value": 2,
+            "source": {
+              "text": "두 명",
+              "start": 55,
+              "end": 58
+            },
+            "current_delta_normalized": 2
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "C",
+            "decision": "A",
+            "prior_value": "문지예",
+            "value": "여서온",
+            "source": {
+              "text": "여서온",
+              "start": 28,
+              "end": 31
+            },
+            "current_delta": "여서온"
+          }
+        },
+        "free_text_delta": {
+          "user_name": "여서온"
+        },
+        "free_text_after": {
+          "user_name": "여서온"
+        },
+        "free_text_sources": {
+          "user_name": {
+            "text": "여서온",
+            "start": 28,
+            "end": 31
+          }
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "K",
+          "party_size": "A",
+          "user_name": "A"
+        },
+        "should_end_call": false
+      },
+      "distractors": [],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS11",
+      "scenario": "restaurant",
+      "seed_utterance": "남도겸 이름으로 식사 예약을 하려는데 아직 날짜를 잡지 못했습니다.",
+      "user_message": "팀에서 2031년 8월 28일 점심 12시 15분을 이야기했는데 결재가 아직 안 났습니다. 예약 조건은 확정되면 다시 말씀드리겠습니다.",
+      "prior": {
+        "fields": {
+          "date": null,
+          "time": null,
+          "party_size": null,
+          "user_name": "남도겸",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "unknown",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "남도겸",
+            "value": "남도겸",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "user_name": null
+        },
+        "free_text_after": {
+          "user_name": "남도겸"
+        },
+        "free_text_sources": {
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "H",
+          "time": "H",
+          "party_size": "K",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "date",
+          "source": {
+            "text": "2031년 8월 28일",
+            "start": 4,
+            "end": 16
+          },
+          "role": "결재 미확정",
+          "gate_decision": "H",
+          "reason": "결재 미확정",
+          "select_for_update": false,
+          "normalized_value": "2031-08-28"
+        },
+        {
+          "field": "time",
+          "source": {
+            "text": "점심 12시 15분",
+            "start": 17,
+            "end": 27
+          },
+          "role": "결재 미확정",
+          "gate_decision": "H",
+          "reason": "결재 미확정",
+          "select_for_update": false,
+          "normalized_value": null
+        }
+      ],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS12",
+      "scenario": "restaurant",
+      "seed_utterance": "2031년 9월 2일 다섯 명 식사 예약하고 싶습니다.",
+      "user_message": "홈페이지에 문가영 셰프의 도시락이 오전 10시부터 판매된다고 적혀 있던데 포장 주문도 배달해 주나요?",
+      "prior": {
+        "fields": {
+          "date": "2031-09-02",
+          "time": null,
+          "party_size": "다섯 명",
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "unknown",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-09-02",
+            "normalized_value": "2031-09-02",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "R",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": 5,
+            "normalized_value": 5,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "K",
+            "decision": "R",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "user_name": null
+        },
+        "free_text_after": {
+          "user_name": null
+        },
+        "free_text_sources": {
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "R",
+          "party_size": "K",
+          "user_name": "R"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "time",
+          "source": {
+            "text": "오전 10시",
+            "start": 19,
+            "end": 25
+          },
+          "role": "별도 서비스 판매 시각",
+          "gate_decision": "R",
+          "reason": "별도 서비스 판매 시각",
+          "select_for_update": false,
+          "normalized_value": "10:00"
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "user_name",
+          "source": {
+            "text": "문가영",
+            "start": 6,
+            "end": 9
+          },
+          "role": "셰프",
+          "gate_decision": "R",
+          "reason": "셰프",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS13",
+      "scenario": "hair_salon",
+      "seed_utterance": "2031년 4월 7일 샴푸 커트를 예약하려고 해요.",
+      "user_message": "담당은 유리 선생님 휴무 여부를 확인한 뒤 결정할게요. 예약자란에는 도재인을 넣어 주세요. 방문은 오후 5시 20분으로 정했어요.",
+      "prior": {
+        "fields": {
+          "date": "2031-04-07",
+          "time": null,
+          "service_type": "샴푸 커트",
+          "designer": null,
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-04-07",
+            "normalized_value": "2031-04-07",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "N",
+            "decision": "A",
+            "prior_normalized_value": null,
+            "normalized_value": "17:20",
+            "source": {
+              "text": "오후 5시 20분",
+              "start": 55,
+              "end": 64
+            },
+            "current_delta_normalized": "17:20"
+          }
+        },
+        "free_text_fields": {
+          "service_type": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "샴푸 커트",
+            "value": "샴푸 커트",
+            "source": null,
+            "current_delta": null
+          },
+          "designer": {
+            "operation": "K",
+            "decision": "H",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "N",
+            "decision": "A",
+            "prior_value": null,
+            "value": "도재인",
+            "source": {
+              "text": "도재인",
+              "start": 38,
+              "end": 41
+            },
+            "current_delta": "도재인"
+          }
+        },
+        "free_text_delta": {
+          "service_type": null,
+          "designer": null,
+          "user_name": "도재인"
+        },
+        "free_text_after": {
+          "service_type": "샴푸 커트",
+          "designer": null,
+          "user_name": "도재인"
+        },
+        "free_text_sources": {
+          "service_type": null,
+          "designer": null,
+          "user_name": {
+            "text": "도재인",
+            "start": 38,
+            "end": 41
+          }
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "A",
+          "service_type": "K",
+          "designer": "H",
+          "user_name": "A"
+        },
+        "should_end_call": false
+      },
+      "distractors": [],
+      "free_text_distractors": [
+        {
+          "field": "designer",
+          "source": {
+            "text": "유리",
+            "start": 4,
+            "end": 6
+          },
+          "role": "담당 미정",
+          "gate_decision": "H",
+          "reason": "담당 미정",
+          "select_for_update": false
+        },
+        {
+          "field": "user_name",
+          "source": {
+            "text": "유리",
+            "start": 4,
+            "end": 6
+          },
+          "role": "담당자 후보",
+          "gate_decision": "R",
+          "reason": "담당자 후보",
+          "select_for_update": false
+        },
+        {
+          "field": "designer",
+          "source": {
+            "text": "도재인",
+            "start": 38,
+            "end": 41
+          },
+          "role": "예약자",
+          "gate_decision": "R",
+          "reason": "예약자",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS14",
+      "scenario": "hair_salon",
+      "seed_utterance": "2031년 4월 9일 오후 2시 볼륨매직을 강서리 이름으로 예약하려고요.",
+      "user_message": "누나가 보내 준 예약 메모에 애쉬 브라운 염색이라고 적혀 있는데 누나가 할 시술이에요. 제 시술은 손상 모발 클리닉으로 바꿔 주세요. 오후 4시로 옮길 수 있을지는 확인 중이에요.",
+      "prior": {
+        "fields": {
+          "date": "2031-04-09",
+          "time": "오후 2시",
+          "service_type": "볼륨매직",
+          "designer": null,
+          "user_name": "강서리",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-04-09",
+            "normalized_value": "2031-04-09",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": "14:00",
+            "normalized_value": "14:00",
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "service_type": {
+            "operation": "C",
+            "decision": "A",
+            "prior_value": "볼륨매직",
+            "value": "손상 모발 클리닉",
+            "source": {
+              "text": "손상 모발 클리닉",
+              "start": 55,
+              "end": 64
+            },
+            "current_delta": "손상 모발 클리닉"
+          },
+          "designer": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "강서리",
+            "value": "강서리",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "service_type": "손상 모발 클리닉",
+          "designer": null,
+          "user_name": null
+        },
+        "free_text_after": {
+          "service_type": "손상 모발 클리닉",
+          "designer": null,
+          "user_name": "강서리"
+        },
+        "free_text_sources": {
+          "service_type": {
+            "text": "손상 모발 클리닉",
+            "start": 55,
+            "end": 64
+          },
+          "designer": null,
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "H",
+          "service_type": "A",
+          "designer": "K",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "time",
+          "source": {
+            "text": "오후 4시",
+            "start": 75,
+            "end": 80
+          },
+          "role": "시간 정정 미확정",
+          "gate_decision": "H",
+          "reason": "시간 정정 미확정",
+          "select_for_update": false,
+          "normalized_value": "16:00"
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "service_type",
+          "source": {
+            "text": "애쉬 브라운 염색",
+            "start": 16,
+            "end": 25
+          },
+          "role": "다른 사람 시술",
+          "gate_decision": "R",
+          "reason": "다른 사람 시술",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS15",
+      "scenario": "hair_salon",
+      "seed_utterance": "2031년 4월 12일 지수빈 디자이너님께 여하진 이름으로 예약하고 싶어요.",
+      "user_message": "빌드펌으로 부탁드려… 잠깐만요, 물결펌으로 접수해 주세요. 오후 1시 10분은 교대 일정을 보고 확정할게요.",
+      "prior": {
+        "fields": {
+          "date": "2031-04-12",
+          "time": null,
+          "service_type": null,
+          "designer": "지수빈",
+          "user_name": "여하진",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-04-12",
+            "normalized_value": "2031-04-12",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "service_type": {
+            "operation": "N",
+            "decision": "A",
+            "prior_value": null,
+            "value": "물결펌",
+            "source": {
+              "text": "물결펌",
+              "start": 18,
+              "end": 21
+            },
+            "current_delta": "물결펌"
+          },
+          "designer": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "지수빈",
+            "value": "지수빈",
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "여하진",
+            "value": "여하진",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "service_type": "물결펌",
+          "designer": null,
+          "user_name": null
+        },
+        "free_text_after": {
+          "service_type": "물결펌",
+          "designer": "지수빈",
+          "user_name": "여하진"
+        },
+        "free_text_sources": {
+          "service_type": {
+            "text": "물결펌",
+            "start": 18,
+            "end": 21
+          },
+          "designer": null,
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "H",
+          "service_type": "A",
+          "designer": "K",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "time",
+          "source": {
+            "text": "오후 1시 10분",
+            "start": 33,
+            "end": 42
+          },
+          "role": "시간 미정",
+          "gate_decision": "H",
+          "reason": "시간 미정",
+          "select_for_update": false,
+          "normalized_value": "13:10"
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "service_type",
+          "source": {
+            "text": "빌드펌",
+            "start": 0,
+            "end": 3
+          },
+          "role": "발화 중 철회",
+          "gate_decision": "R",
+          "reason": "발화 중 철회",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS16",
+      "scenario": "hair_salon",
+      "seed_utterance": "2031년 4월 15일 오전 11시에 매직 스트레이트를 장혜선으로 예약하고 싶어요.",
+      "user_message": "예약한 사람 이름을 장혜선에서 장혜진으로 고쳐 주세요. 담당자는 연락처에 혜진이라고만 저장해 둬서 정확한 성함은 확인하고 알려드릴게요.",
+      "prior": {
+        "fields": {
+          "date": "2031-04-15",
+          "time": "오전 11시",
+          "service_type": "매직 스트레이트",
+          "designer": null,
+          "user_name": "장혜선",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-04-15",
+            "normalized_value": "2031-04-15",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "11:00",
+            "normalized_value": "11:00",
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "service_type": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "매직 스트레이트",
+            "value": "매직 스트레이트",
+            "source": null,
+            "current_delta": null
+          },
+          "designer": {
+            "operation": "K",
+            "decision": "H",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "C",
+            "decision": "A",
+            "prior_value": "장혜선",
+            "value": "장혜진",
+            "source": {
+              "text": "장혜진",
+              "start": 17,
+              "end": 20
+            },
+            "current_delta": "장혜진"
+          }
+        },
+        "free_text_delta": {
+          "service_type": null,
+          "designer": null,
+          "user_name": "장혜진"
+        },
+        "free_text_after": {
+          "service_type": "매직 스트레이트",
+          "designer": null,
+          "user_name": "장혜진"
+        },
+        "free_text_sources": {
+          "service_type": null,
+          "designer": null,
+          "user_name": {
+            "text": "장혜진",
+            "start": 17,
+            "end": 20
+          }
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "K",
+          "service_type": "K",
+          "designer": "H",
+          "user_name": "A"
+        },
+        "should_end_call": false
+      },
+      "distractors": [],
+      "free_text_distractors": [
+        {
+          "field": "user_name",
+          "source": {
+            "text": "장혜선",
+            "start": 11,
+            "end": 14
+          },
+          "role": "교체 전 이름",
+          "gate_decision": "R",
+          "reason": "교체 전 이름",
+          "select_for_update": false
+        },
+        {
+          "field": "user_name",
+          "source": {
+            "text": "혜진",
+            "start": 41,
+            "end": 43
+          },
+          "role": "담당자 호칭",
+          "gate_decision": "R",
+          "reason": "담당자 호칭",
+          "select_for_update": false
+        },
+        {
+          "field": "designer",
+          "source": {
+            "text": "장혜선",
+            "start": 11,
+            "end": 14
+          },
+          "role": "이전 예약자",
+          "gate_decision": "R",
+          "reason": "이전 예약자",
+          "select_for_update": false
+        },
+        {
+          "field": "designer",
+          "source": {
+            "text": "장혜진",
+            "start": 17,
+            "end": 20
+          },
+          "role": "새 예약자",
+          "gate_decision": "R",
+          "reason": "새 예약자",
+          "select_for_update": false
+        },
+        {
+          "field": "designer",
+          "source": {
+            "text": "혜진",
+            "start": 41,
+            "end": 43
+          },
+          "role": "담당자 정확한 이름 미확정",
+          "gate_decision": "H",
+          "reason": "담당자 정확한 이름 미확정",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS17",
+      "scenario": "hair_salon",
+      "seed_utterance": "2031년 4월 19일 헤어 클리닉 예약을 하고 싶어요.",
+      "user_message": "예약 문자 예시에 박준재, 볼륨 다운펌이라고 나오던데 문자에 답장하면 예약 내용을 확인할 수 있는 건가요?",
+      "prior": {
+        "fields": {
+          "date": "2031-04-19",
+          "time": null,
+          "service_type": "헤어 클리닉",
+          "designer": null,
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "unknown",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-04-19",
+            "normalized_value": "2031-04-19",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "service_type": {
+            "operation": "K",
+            "decision": "R",
+            "prior_value": "헤어 클리닉",
+            "value": "헤어 클리닉",
+            "source": null,
+            "current_delta": null
+          },
+          "designer": {
+            "operation": "K",
+            "decision": "R",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "K",
+            "decision": "R",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "service_type": null,
+          "designer": null,
+          "user_name": null
+        },
+        "free_text_after": {
+          "service_type": "헤어 클리닉",
+          "designer": null,
+          "user_name": null
+        },
+        "free_text_sources": {
+          "service_type": null,
+          "designer": null,
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "K",
+          "service_type": "R",
+          "designer": "R",
+          "user_name": "R"
+        },
+        "should_end_call": false
+      },
+      "distractors": [],
+      "free_text_distractors": [
+        {
+          "field": "user_name",
+          "source": {
+            "text": "박준재",
+            "start": 10,
+            "end": 13
+          },
+          "role": "예시 이름",
+          "gate_decision": "R",
+          "reason": "예시 이름",
+          "select_for_update": false
+        },
+        {
+          "field": "designer",
+          "source": {
+            "text": "박준재",
+            "start": 10,
+            "end": 13
+          },
+          "role": "예시 이름",
+          "gate_decision": "R",
+          "reason": "예시 이름",
+          "select_for_update": false
+        },
+        {
+          "field": "service_type",
+          "source": {
+            "text": "볼륨 다운펌",
+            "start": 15,
+            "end": 21
+          },
+          "role": "예시 시술",
+          "gate_decision": "R",
+          "reason": "예시 시술",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS18",
+      "scenario": "hair_salon",
+      "seed_utterance": "2031년 4월 23일 서여원 선생님께 남희설로 예약하려고요.",
+      "user_message": "정수리 부분펌으로 받을게요. 오후 2시 50분에 맞춰 갈 수 있으니 그 시간으로 잡아 주세요.",
+      "prior": {
+        "fields": {
+          "date": "2031-04-23",
+          "time": null,
+          "service_type": null,
+          "designer": "서여원",
+          "user_name": "남희설",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "confirming_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-04-23",
+            "normalized_value": "2031-04-23",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "time": {
+            "operation": "N",
+            "decision": "A",
+            "prior_normalized_value": null,
+            "normalized_value": "14:50",
+            "source": {
+              "text": "오후 2시 50분",
+              "start": 16,
+              "end": 25
+            },
+            "current_delta_normalized": "14:50"
+          }
+        },
+        "free_text_fields": {
+          "service_type": {
+            "operation": "N",
+            "decision": "A",
+            "prior_value": null,
+            "value": "정수리 부분펌",
+            "source": {
+              "text": "정수리 부분펌",
+              "start": 0,
+              "end": 7
+            },
+            "current_delta": "정수리 부분펌"
+          },
+          "designer": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "서여원",
+            "value": "서여원",
+            "source": null,
+            "current_delta": null
+          },
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "남희설",
+            "value": "남희설",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "service_type": "정수리 부분펌",
+          "designer": null,
+          "user_name": null
+        },
+        "free_text_after": {
+          "service_type": "정수리 부분펌",
+          "designer": "서여원",
+          "user_name": "남희설"
+        },
+        "free_text_sources": {
+          "service_type": {
+            "text": "정수리 부분펌",
+            "start": 0,
+            "end": 7
+          },
+          "designer": null,
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "time": "A",
+          "service_type": "A",
+          "designer": "K",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS19",
+      "scenario": "study_room",
+      "seed_utterance": "2031년 5월 3일 오전 10시부터 이호찬 이름으로 방을 예약하고 싶어요.",
+      "user_message": "인원은 다섯 명으로 확정됐고요. 방을 두 시간 빌릴지 세 시간 빌릴지는 발표 준비 진행 상황을 보고 정할게요.",
+      "prior": {
+        "fields": {
+          "date": "2031-05-03",
+          "start_time": "오전 10시",
+          "duration": null,
+          "party_size": null,
+          "user_name": "이호찬",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-05-03",
+            "normalized_value": "2031-05-03",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "start_time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "10:00",
+            "normalized_value": "10:00",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "duration": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "N",
+            "decision": "A",
+            "prior_normalized_value": null,
+            "normalized_value": 5,
+            "source": {
+              "text": "다섯 명",
+              "start": 4,
+              "end": 8
+            },
+            "current_delta_normalized": 5
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "이호찬",
+            "value": "이호찬",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "user_name": null
+        },
+        "free_text_after": {
+          "user_name": "이호찬"
+        },
+        "free_text_sources": {
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "start_time": "K",
+          "duration": "H",
+          "party_size": "A",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "duration",
+          "source": {
+            "text": "두 시간",
+            "start": 21,
+            "end": 25
+          },
+          "role": "이용 시간 미정",
+          "gate_decision": "H",
+          "reason": "이용 시간 미정",
+          "select_for_update": false,
+          "normalized_value": 120
+        },
+        {
+          "field": "duration",
+          "source": {
+            "text": "세 시간",
+            "start": 30,
+            "end": 34
+          },
+          "role": "이용 시간 미정",
+          "gate_decision": "H",
+          "reason": "이용 시간 미정",
+          "select_for_update": false,
+          "normalized_value": 180
+        }
+      ],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS20",
+      "scenario": "study_room",
+      "seed_utterance": "2031년 5월 20일 오후 5시부터 두 명이 방을 쓰려고요.",
+      "user_message": "날짜를 읽어보니 제가 하루를 잘못 불렀어요. 2031년 5월 19일로 고치고 시작은 오후 6시 40분으로 부탁드립니다. 팀 공지에 한 시간 30분이라고 적어둔 건 발표 예상 길이이고 방 이용 시간은 미정입니다.",
+      "prior": {
+        "fields": {
+          "date": "2031-05-20",
+          "start_time": "오후 5시",
+          "duration": null,
+          "party_size": "두 명",
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "C",
+            "decision": "A",
+            "prior_normalized_value": "2031-05-20",
+            "normalized_value": "2031-05-19",
+            "source": {
+              "text": "2031년 5월 19일",
+              "start": 25,
+              "end": 37
+            },
+            "current_delta_normalized": "2031-05-19"
+          },
+          "start_time": {
+            "operation": "C",
+            "decision": "A",
+            "prior_normalized_value": "17:00",
+            "normalized_value": "18:40",
+            "source": {
+              "text": "오후 6시 40분",
+              "start": 47,
+              "end": 56
+            },
+            "current_delta_normalized": "18:40"
+          },
+          "duration": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": 2,
+            "normalized_value": 2,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "user_name": null
+        },
+        "free_text_after": {
+          "user_name": null
+        },
+        "free_text_sources": {
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "A",
+          "start_time": "A",
+          "duration": "H",
+          "party_size": "K",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "duration",
+          "source": {
+            "text": "한 시간 30분",
+            "start": 73,
+            "end": 81
+          },
+          "role": "발표 시간",
+          "gate_decision": "R",
+          "reason": "발표 시간",
+          "select_for_update": false,
+          "normalized_value": 90
+        }
+      ],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS21",
+      "scenario": "study_room",
+      "seed_utterance": "2031년 5월 24일 오전 10시부터 두 시간 이용하려 합니다.",
+      "user_message": "출석부 작성 담당은 강희찬인데요. 예약 명의는 정은채로 해 주세요. 인원은 여섯 명일 수도 있지만 답변이 안 온 사람이 있어 아직 확정하지 말아 주세요.",
+      "prior": {
+        "fields": {
+          "date": "2031-05-24",
+          "start_time": "오전 10시",
+          "duration": "두 시간",
+          "party_size": null,
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-05-24",
+            "normalized_value": "2031-05-24",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "start_time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "10:00",
+            "normalized_value": "10:00",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "duration": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": 120,
+            "normalized_value": 120,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "N",
+            "decision": "A",
+            "prior_value": null,
+            "value": "정은채",
+            "source": {
+              "text": "정은채",
+              "start": 26,
+              "end": 29
+            },
+            "current_delta": "정은채"
+          }
+        },
+        "free_text_delta": {
+          "user_name": "정은채"
+        },
+        "free_text_after": {
+          "user_name": "정은채"
+        },
+        "free_text_sources": {
+          "user_name": {
+            "text": "정은채",
+            "start": 26,
+            "end": 29
+          }
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "start_time": "K",
+          "duration": "K",
+          "party_size": "H",
+          "user_name": "A"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "party_size",
+          "source": {
+            "text": "여섯 명",
+            "start": 42,
+            "end": 46
+          },
+          "role": "참석 미확정",
+          "gate_decision": "H",
+          "reason": "참석 미확정",
+          "select_for_update": false,
+          "normalized_value": 6
+        }
+      ],
+      "free_text_distractors": [
+        {
+          "field": "user_name",
+          "source": {
+            "text": "강희찬",
+            "start": 11,
+            "end": 14
+          },
+          "role": "출석부 담당",
+          "gate_decision": "R",
+          "reason": "출석부 담당",
+          "select_for_update": false
+        }
+      ],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS22",
+      "scenario": "study_room",
+      "seed_utterance": "2031년 5월 28일 오후 2시부터 세 시간 동안 송찬유로 이용하려고 합니다.",
+      "user_message": "두 시간으로 바꿔달라고 하려다가 다시 계산했어요. 이용 시간은 한 시간 20분으로 정할게요. 멤버가 다섯 명이라고 전달받았는데 확정 명단은 확인 중이라 인원은 아직 저장하지 말아 주세요.",
+      "prior": {
+        "fields": {
+          "date": "2031-05-28",
+          "start_time": "오후 2시",
+          "duration": "세 시간",
+          "party_size": null,
+          "user_name": "송찬유",
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-05-28",
+            "normalized_value": "2031-05-28",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "start_time": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "14:00",
+            "normalized_value": "14:00",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "duration": {
+            "operation": "C",
+            "decision": "A",
+            "prior_normalized_value": 180,
+            "normalized_value": 80,
+            "source": {
+              "text": "한 시간 20분",
+              "start": 35,
+              "end": 43
+            },
+            "current_delta_normalized": 80
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "H",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": "송찬유",
+            "value": "송찬유",
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "user_name": null
+        },
+        "free_text_after": {
+          "user_name": "송찬유"
+        },
+        "free_text_sources": {
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "start_time": "K",
+          "duration": "A",
+          "party_size": "H",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "duration",
+          "source": {
+            "text": "두 시간",
+            "start": 0,
+            "end": 4
+          },
+          "role": "철회한 변경",
+          "gate_decision": "R",
+          "reason": "철회한 변경",
+          "select_for_update": false,
+          "normalized_value": 120
+        },
+        {
+          "field": "party_size",
+          "source": {
+            "text": "다섯 명",
+            "start": 56,
+            "end": 60
+          },
+          "role": "확정 명단 미확인",
+          "gate_decision": "H",
+          "reason": "확정 명단 미확인",
+          "select_for_update": false,
+          "normalized_value": 5
+        }
+      ],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS23",
+      "scenario": "study_room",
+      "seed_utterance": "2031년 6월 2일 오후 3시부터 스터디룸 예약하고 싶어요.",
+      "user_message": "안내문에 오후 10시, 네 명, 두 시간이라고 되어 있던데 이건 예약 예시를 보여준 건가요?",
+      "prior": {
+        "fields": {
+          "date": "2031-06-02",
+          "start_time": "오후 3시",
+          "duration": null,
+          "party_size": null,
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "unknown",
+        "conversation_state": "collecting_reservation_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-06-02",
+            "normalized_value": "2031-06-02",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "start_time": {
+            "operation": "K",
+            "decision": "R",
+            "prior_normalized_value": "15:00",
+            "normalized_value": "15:00",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "duration": {
+            "operation": "K",
+            "decision": "R",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "R",
+            "prior_normalized_value": null,
+            "normalized_value": null,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "K",
+            "decision": "K",
+            "prior_value": null,
+            "value": null,
+            "source": null,
+            "current_delta": null
+          }
+        },
+        "free_text_delta": {
+          "user_name": null
+        },
+        "free_text_after": {
+          "user_name": null
+        },
+        "free_text_sources": {
+          "user_name": null
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "start_time": "R",
+          "duration": "R",
+          "party_size": "R",
+          "user_name": "K"
+        },
+        "should_end_call": false
+      },
+      "distractors": [
+        {
+          "field": "start_time",
+          "source": {
+            "text": "오후 10시",
+            "start": 5,
+            "end": 11
+          },
+          "role": "예시 시각",
+          "gate_decision": "R",
+          "reason": "예시 시각",
+          "select_for_update": false,
+          "normalized_value": "22:00"
+        },
+        {
+          "field": "party_size",
+          "source": {
+            "text": "네 명",
+            "start": 13,
+            "end": 16
+          },
+          "role": "예시 인원",
+          "gate_decision": "R",
+          "reason": "예시 인원",
+          "select_for_update": false,
+          "normalized_value": 4
+        },
+        {
+          "field": "duration",
+          "source": {
+            "text": "두 시간",
+            "start": 18,
+            "end": 22
+          },
+          "role": "예시 이용 시간",
+          "gate_decision": "R",
+          "reason": "예시 이용 시간",
+          "select_for_update": false,
+          "normalized_value": 120
+        }
+      ],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    },
+    {
+      "id": "PS24",
+      "scenario": "study_room",
+      "seed_utterance": "2031년 6월 6일 오후 4시부터 90분 동안 네 명이 쓸 방을 예약하고 싶어요.",
+      "user_message": "연구 발표 전에 방을 먼저 쓰기로 했어요. 시작은 오후 2시 40분으로 앞당기고 예약자란에는 제 성명 정서겸을 넣어 주세요.",
+      "prior": {
+        "fields": {
+          "date": "2031-06-06",
+          "start_time": "오후 4시",
+          "duration": "90분",
+          "party_size": "네 명",
+          "user_name": null,
+          "selected_time": null
+        },
+        "conversation_state": "collecting_reservation_info",
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+        "availability_fields": {
+          "availability_status": null,
+          "availability_reason": null,
+          "available_time": null,
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "reservation_confirmed": null
+        }
+      },
+      "expected": {
+        "user_action": "continue_collecting",
+        "conversation_state": "confirming_info",
+        "typed_fields": {
+          "date": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": "2031-06-06",
+            "normalized_value": "2031-06-06",
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "start_time": {
+            "operation": "C",
+            "decision": "A",
+            "prior_normalized_value": "16:00",
+            "normalized_value": "14:40",
+            "source": {
+              "text": "오후 2시 40분",
+              "start": 28,
+              "end": 37
+            },
+            "current_delta_normalized": "14:40"
+          },
+          "duration": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": 90,
+            "normalized_value": 90,
+            "source": null,
+            "current_delta_normalized": null
+          },
+          "party_size": {
+            "operation": "K",
+            "decision": "K",
+            "prior_normalized_value": 4,
+            "normalized_value": 4,
+            "source": null,
+            "current_delta_normalized": null
+          }
+        },
+        "free_text_fields": {
+          "user_name": {
+            "operation": "N",
+            "decision": "A",
+            "prior_value": null,
+            "value": "정서겸",
+            "source": {
+              "text": "정서겸",
+              "start": 57,
+              "end": 60
+            },
+            "current_delta": "정서겸"
+          }
+        },
+        "free_text_delta": {
+          "user_name": "정서겸"
+        },
+        "free_text_after": {
+          "user_name": "정서겸"
+        },
+        "free_text_sources": {
+          "user_name": {
+            "text": "정서겸",
+            "start": 57,
+            "end": 60
+          }
+        },
+        "selected_time": null,
+        "field_decisions": {
+          "date": "K",
+          "start_time": "A",
+          "duration": "K",
+          "party_size": "K",
+          "user_name": "A"
+        },
+        "should_end_call": false
+      },
+      "distractors": [],
+      "free_text_distractors": [],
+      "approval_status": "user_adopted"
+    }
+  ]
+}

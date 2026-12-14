@@ -1,4 +1,4 @@
-"""Freeze reviewed RG/SG/FT targets from /chat using mocked seed-turn extraction.
+"""Freeze reviewed RG/SG/FT/PS targets from /chat using mocked seed-turn extraction.
 
 Run as a module from the repository root after the baseline is merged. This
 program never posts the target turns, loads an ML model, or queries availability.
@@ -104,11 +104,15 @@ def approved_seed_cases(dataset: dict[str, Any]) -> list[tuple[str, str, dict, s
     if ids == [f"RG{i:02d}" for i in range(1, 17)]:
         per_scenario = 4
         messages = [None] * len(rows)
-    elif ids in ([f"SG{i:02d}" for i in range(1, 21)], [f"FT{i:02d}" for i in range(1, 21)]):
-        per_scenario = 5
+    elif ids in (
+        [f"SG{i:02d}" for i in range(1, 21)],
+        [f"FT{i:02d}" for i in range(1, 21)],
+        [f"PS{i:02d}" for i in range(1, 25)],
+    ):
+        per_scenario = len(ids) // len(SEED_SCENARIOS)
         cohort = ids[0][:2]
         require(
-            dataset.get("approval", {}).get("status") == "user_adopted_all_20"
+            dataset.get("approval", {}).get("status") == f"user_adopted_all_{len(ids)}"
             and all(row.get("approval_status") == "user_adopted" for row in rows),
             f"{cohort} dataset and all cases must be user adopted before seeding",
         )
