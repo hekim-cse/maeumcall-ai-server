@@ -11,7 +11,28 @@ import re
 import subprocess
 from pathlib import Path
 
-DOCUMENT_PATHS = frozenset({"README.md", "CHANGELOG.md", ".github/PULL_REQUEST_TEMPLATE.md"})
+# Explicitly audited reader-facing documentation only. Generated review sheets,
+# evaluation methods/labels and result artifacts are not documentation-only inputs.
+DOCUMENT_PATHS = frozenset(
+    {
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        "CHANGELOG.md",
+        "README.md",
+        "deploy/kind/README.md",
+        "docs/portfolio/evaluation_history.md",
+        "evals/structured_nlu/README.md",
+        "evals/structured_nlu/results/README.md",
+        "experiments/hf_model_eval/baseline_prompt/README.md",
+        "experiments/hf_model_eval/improved_prompt/README.md",
+        "experiments/internal_test_pair_v1/README.md",
+        "experiments/internal_validation_pair_v1/README.md",
+        "experiments/internal_validation_pf_sentinel_v1/README.md",
+        "experiments/tts_model_eval/README.md",
+        "services/flow/README.md",
+        "services/flow/professor/README.md",
+        "services/flow/reservation/README.md",
+    }
+)
 TEMPLATE_PATH = ".github/PULL_REQUEST_TEMPLATE.md"
 TEMPLATE_HEADINGS = (
     "## 작업 내용",

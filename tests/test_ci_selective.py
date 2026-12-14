@@ -42,14 +42,48 @@ def changed(repo: Path, base: str, head: str, event: str = "pull_request"):
 
 
 def test_exact_allowlist_modified_and_added(repo: Path):
+    expected = {
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        "CHANGELOG.md",
+        "README.md",
+        "deploy/kind/README.md",
+        "docs/portfolio/evaluation_history.md",
+        "evals/structured_nlu/README.md",
+        "evals/structured_nlu/results/README.md",
+        "experiments/hf_model_eval/baseline_prompt/README.md",
+        "experiments/hf_model_eval/improved_prompt/README.md",
+        "experiments/internal_test_pair_v1/README.md",
+        "experiments/internal_validation_pair_v1/README.md",
+        "experiments/internal_validation_pf_sentinel_v1/README.md",
+        "experiments/tts_model_eval/README.md",
+        "services/flow/README.md",
+        "services/flow/professor/README.md",
+        "services/flow/reservation/README.md",
+    }
+    assert ci_selective.DOCUMENT_PATHS == expected
     base = git(repo, "rev-parse", "HEAD")
     write(repo, "README.md", b"# Revision  \nLine break preserved.\n")
-    write(repo, "CHANGELOG.md")
-    write(repo, ".github/PULL_REQUEST_TEMPLATE.md")
+    for path in expected - {"README.md"}:
+        write(repo, path)
     head = commit(repo)
-    assert set(changed(repo, base, head)) == ci_selective.DOCUMENT_PATHS
+    assert set(changed(repo, base, head)) == expected
     assert changed(repo, base, head, "push") is None
     assert changed(repo, base, head, "workflow_dispatch") is None
+
+
+def test_nested_reader_docs_alone_use_lightweight_checks(repo: Path):
+    base = git(repo, "rev-parse", "HEAD")
+    paths = {
+        "docs/portfolio/evaluation_history.md",
+        "evals/structured_nlu/README.md",
+        "evals/structured_nlu/results/README.md",
+    }
+    for path in paths:
+        write(repo, path, b"# Updated\n")
+        ci_selective.validate_document(path, (repo / path).read_bytes())
+    assert set(changed(repo, base, commit(repo))) == paths
+    write(repo, "module.py", b"value = 2\n")
+    assert changed(repo, base, commit(repo)) is None
 
 
 @pytest.mark.parametrize(
@@ -57,6 +91,13 @@ def test_exact_allowlist_modified_and_added(repo: Path):
     [
         "docs/README.md",
         "docs/portfolio/example.md",
+        "docs/portfolio/as_safety_span_training_review/README.md",
+        "docs/portfolio/as_safety_span_training_review/review.md",
+        "docs/portfolio/nlu_safety_event_source_v4_method.md",
+        "docs/portfolio/nlu_safety_event_source_v4_field_review.md",
+        "docs/portfolio/evaluation_history.md.extra",
+        "evals/structured_nlu/results/unknown.json",
+        "experiments/unknown/README.md",
         "README.md.extra",
         "README.md\nunknown",
         "module.py",
