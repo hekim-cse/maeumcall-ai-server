@@ -168,6 +168,8 @@ def _replay_call(call, stage, proposals, budget, *, provenance_version=1):
         _require("generator_entries" in call, "Missing explicit generator entry count")
     entries = generator_entry_count(call)
     _require(entries is None or entries <= 1, "Unexpected repeated generator entry")
+    if provenance_version == 2 and entries == 1:
+        _require("generation_seconds" in call, "Generator entry is missing measured time")
     if "generation_seconds" in call or "output_tokens" in call:
         _require(entries == 1, "Generated timing or tokens without generator entry")
     for name in ("input_tokens", "output_tokens"):

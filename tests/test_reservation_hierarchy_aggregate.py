@@ -232,11 +232,21 @@ def test_v2_receipt_distinguishes_generator_entry_and_stage_attempt(blocks):
     assert result["generator_entries"] == 99
     assert result["generator_count_unknown_stage_attempts"] == 0
     assert result["arms"]["flat_batch"]["classification"]["unobserved"] == 1
-    # Re-linking the invalid timing/count field cannot bypass validation.
+    # Re-linking contradictory generation evidence cannot bypass validation.
     directory = blocks / "block-0"
-    rows = _rows(directory / "raw.jsonl")
+    raw_path = directory / "raw.jsonl"
+    result_path = directory / "result.json"
+    rows = _rows(raw_path)
+    rows[0]["calls"][0]["generator_entries"] = 1
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    result["generator_entries"] += 1
+    _write(result_path, result)
+    _write_rows(raw_path, rows)
+    _relink(directory, "raw.jsonl")
+    with pytest.raises(ValueError, match="Generator entry is missing measured time"):
+        aggregate_module.aggregate(blocks)
     rows[0]["calls"][0]["generator_entries"] = 2
-    _write_rows(directory / "raw.jsonl", rows)
+    _write_rows(raw_path, rows)
     _relink(directory, "raw.jsonl")
     with pytest.raises(ValueError, match="repeated generator entry"):
         aggregate_module.aggregate(blocks)
