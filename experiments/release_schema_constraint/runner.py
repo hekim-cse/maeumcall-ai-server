@@ -24,6 +24,11 @@ from experiments.release_schema_constraint.schema import build_schema
 
 ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL = Path(__file__).with_name("protocol.json")
+SEMANTIC_ARMS = {
+    "hangul_candidate_ids_scope": (True, False),
+    "hangul_candidate_ids_field": (False, True),
+    "hangul_candidate_ids_combined": (True, True),
+}
 
 
 RESERVATION_CONTEXT_FIELDS = {
@@ -85,6 +90,79 @@ def candidate_decoder_validator(native, current, plan):
         return native(decoded)
 
     return decode_then_validate
+
+
+def run_semantic_stages(current, operation, state, plan, completion):
+    """Run independent gate stages without mixing them into final native attempts."""
+    from experiments.release_schema_constraint.semantic_gates import (
+        apply_gates,
+        field_gate_keys,
+        field_gate_messages,
+        field_gate_schema,
+        parse_field_gate,
+        parse_scope_gate,
+        scope_gate_messages,
+        scope_gate_schema,
+    )
+    from llm.errors import AIResponseValidationError
+
+    scope_enabled, field_enabled = SEMANTIC_ARMS[current["arm"]]
+    current["gate_attempts"] = []
+    prior = current["scenario_state"]
+
+    def unique_object(pairs):
+        data = {}
+        for key, value in pairs:
+            if key in data:
+                raise ValueError("Duplicate gate response key")
+            data[key] = value
+        return data
+
+    def run_stage(name, stage_messages, stage_schema, parse):
+        attempt = {"stage": name, "schema": stage_schema}
+        current["gate_attempts"].append(attempt)
+        try:
+            raw = completion(stage_messages, stage_schema, attempt)
+            attempt["raw"] = raw
+        except Exception as exc:
+            attempt["validator_status"] = type(exc).__name__
+            attempt["validator_error"] = str(exc)
+            raise
+        try:
+            parsed = parse(json.loads(raw, object_pairs_hook=unique_object))
+        except (TypeError, ValueError) as exc:
+            attempt["validator_status"] = type(exc).__name__
+            attempt["validator_error"] = str(exc)
+            raise AIResponseValidationError("Semantic gate experiment failed") from exc
+        attempt["decision"] = parsed
+        attempt["validator_status"] = "valid"
+        return parsed
+
+    action = None
+    decisions = None
+    if scope_enabled:
+        action = run_stage(
+            "scope",
+            scope_gate_messages(operation, state, prior, current["user_message"]),
+            scope_gate_schema(),
+            parse_scope_gate,
+        )
+        current["scope_gate_action"] = action
+    if field_enabled:
+        decisions = (
+            run_stage(
+                "field",
+                field_gate_messages(operation, state, prior, plan),
+                field_gate_schema(plan),
+                lambda payload: parse_field_gate(plan, payload),
+            )
+            if field_gate_keys(plan)
+            else {}
+        )
+        current["field_gate_decisions"] = decisions
+    narrowed = apply_gates(plan, action=action, decisions=decisions)
+    current["post_gate_rows"] = narrowed.prompt_rows()
+    return narrowed
 
 
 def recorded_validator(
@@ -178,6 +256,19 @@ def private_write(path, payload):
         stream.write("\n")
 
 
+def scheduled_requests(arms, cases, *, counterbalanced=False):
+    """Interleave SG arms by a fixed cyclic Latin-square schedule."""
+    if not counterbalanced:
+        return [(arm, case) for arm in arms for case in cases]
+    if list(arms) != ["hangul_candidate_ids", *SEMANTIC_ARMS]:
+        raise ValueError("Semantic experiment requires its four frozen arms")
+    return [
+        (arms[(position + index) % len(arms)], case)
+        for index, case in enumerate(cases)
+        for position in range(len(arms))
+    ]
+
+
 def run(args):
     from importlib.metadata import version
 
@@ -203,6 +294,7 @@ def run(args):
         PROTOCOL.with_name("protocol_reservation_grounding_v1.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_grounding_v2.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_candidate_ids_v2.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_semantic_gates_v2.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -215,7 +307,10 @@ def run(args):
         raise RuntimeError("Only frozen local offline Kanana is allowed")
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
-    candidate_trial = protocol_path.name == "protocol_reservation_candidate_ids_v2.json"
+    semantic_trial = protocol_path.name == "protocol_reservation_semantic_gates_v2.json"
+    candidate_trial = (
+        semantic_trial or protocol_path.name == "protocol_reservation_candidate_ids_v2.json"
+    )
     if candidate_trial and not config.HF_WARMUP_ON_STARTUP:
         raise RuntimeError("Candidate ID protocol requires model warmup before timing")
     reservation_grounding = protocol_path.name in {
@@ -232,9 +327,12 @@ def run(args):
             row["seed"]["http_status"] != 200 for row in cases
         ):
             raise ValueError("Expected exact synthetic prior seed requests")
-        gold_bytes = (
-            ROOT / "evals/release_dialogue/reservation_candidate_id_reviewed.v1.json"
-        ).read_bytes()
+        dataset_name = (
+            "reservation_semantic_gate_reviewed.v1.json"
+            if semantic_trial
+            else "reservation_candidate_id_reviewed.v1.json"
+        )
+        gold_bytes = (ROOT / "evals/release_dialogue" / dataset_name).read_bytes()
     else:
         cases = select_requests(
             [json.loads(line) for line in source.splitlines()],
@@ -251,7 +349,14 @@ def run(args):
         )
     if digest_bytes(gold_bytes) != protocol["reviewed_dataset_sha256"]:
         raise ValueError("Reviewed evaluation data hash mismatch")
-    gold = {case["id"]: case for case in json.loads(gold_bytes)["cases"]}
+    reviewed = json.loads(gold_bytes)
+    if semantic_trial and (
+        reviewed.get("approval", {}).get("status") != "user_adopted_all_20"
+        or [case["id"] for case in reviewed["cases"]] != [f"SG{i:02d}" for i in range(1, 21)]
+        or any(case.get("approval_status") != "user_adopted" for case in reviewed["cases"])
+    ):
+        raise ValueError("Semantic experiment requires the adopted SG20 cohort")
+    gold = {case["id"]: case for case in reviewed["cases"]}
     if candidate_trial:
         if len(cases) != len(gold):
             raise ValueError("Expected all pinned synthetic requests")
@@ -337,6 +442,11 @@ def run(args):
         ):
             manifest[name + "_sha256"] = digest_bytes(Path(__file__).with_name(name).read_bytes())
         manifest["scope"] = protocol["scope"]
+    schedule = scheduled_requests(protocol["arms"], cases, counterbalanced=semantic_trial)
+    if semantic_trial:
+        manifest["request_schedule"] = [[arm, row["case_id"], row["turn"]] for arm, row in schedule]
+        for name in ("semantic_gates.py", "semantic_gate_metrics.py"):
+            manifest[name + "_sha256"] = digest_bytes(Path(__file__).with_name(name).read_bytes())
     private_write(output / "manifest.json", manifest)
     current = None
     tokenizer_data = None
@@ -368,6 +478,7 @@ def run(args):
                     "hangul_context_masked",
                     "hangul_candidate_ids",
                     "hangul_candidate_ids_remap",
+                    *SEMANTIC_ARMS,
                 },
                 current_fields=context.get("current_fields"),
                 alternative_times=context.get("alternative_times"),
@@ -379,7 +490,7 @@ def run(args):
 
             schema = mask_collection_schema(schema, current["user_message"])
         plan = None
-        if current["arm"] in {"hangul_candidate_ids", "hangul_candidate_ids_remap"}:
+        if current["arm"] in {"hangul_candidate_ids", "hangul_candidate_ids_remap", *SEMANTIC_ARMS}:
             from experiments.release_schema_constraint.candidate_ids import build_candidate_id_plan
 
             reverse = (
@@ -395,21 +506,12 @@ def run(args):
         current["operation"] = operation
         current["conversation_state"] = state
         current["schema"] = schema
-        if plan is not None:
-            messages = candidate_context(messages, operation, current.get("scenario_state"), plan)
-        elif current["arm"] in {
-            "hangul_context",
-            "hangul_context_guarded",
-            "hangul_context_masked",
-        }:
-            messages = reservation_context(messages, operation, current.get("scenario_state"))
         original_generate = model.generate
 
-        def generate(*a, **kw):
-            record = current["attempts"][-1]
+        def generate(active_schema, record, *a, **kw):
             if kw.get("max_new_tokens") != protocol["max_new_tokens"]:
                 raise ValueError("Unexpected model token limit")
-            if schema is not None:
+            if active_schema is not None:
                 start = time.perf_counter()
                 if current["arm"].startswith("hangul_"):
                     from experiments.release_schema_constraint.alphabet import (
@@ -417,19 +519,19 @@ def run(args):
                     )
 
                     kw["prefix_allowed_tokens_fn"] = build_hangul_complete_prefix_fn(
-                        schema, tokenizer_data
+                        active_schema, tokenizer_data
                     )
                 elif current["arm"].startswith("alphabet_"):
                     from experiments.release_schema_constraint.alphabet import (
                         configured_json_parser,
                     )
 
-                    parser = configured_json_parser(schema, tokenizer_data)
+                    parser = configured_json_parser(active_schema, tokenizer_data)
                     kw["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
                         tokenizer_data, parser
                     )
                 else:
-                    parser = JsonSchemaParser(schema)
+                    parser = JsonSchemaParser(active_schema)
                     kw["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
                         tokenizer_data, parser
                     )
@@ -447,13 +549,39 @@ def run(args):
             record["output_tokens"] = int(generated.shape[-1]) - record["input_tokens"]
             return generated
 
+        def recorded_completion(prompt_messages, active_schema, record):
+            from functools import partial
+
+            with patch.object(model, "generate", partial(generate, active_schema, record)):
+                raw = completion(prompt_messages)
+            record["raw"] = raw
+            return raw
+
+        if semantic_trial and current["arm"] in SEMANTIC_ARMS:
+            if plan is None:
+                raise ValueError("Semantic gate requires original candidate plan")
+            plan = run_semantic_stages(current, operation, state, plan, recorded_completion)
+            schema = plan.schema
+            current["schema"] = schema
+        if plan is not None:
+            messages = candidate_context(messages, operation, current.get("scenario_state"), plan)
+            if "scope_gate_action" in current:
+                messages[-1]["content"] += (
+                    "\n앞 단계에서 판별한 현재 업무 행동: "
+                    + current["scope_gate_action"]
+                    + ". 이 행동 이외의 값은 출력하지 않는다."
+                )
+        elif current["arm"] in {
+            "hangul_context",
+            "hangul_context_guarded",
+            "hangul_context_masked",
+        }:
+            messages = reservation_context(messages, operation, current.get("scenario_state"))
+
         def wrapped_completion(prompt_messages):
             attempt = {}
             current["attempts"].append(attempt)
-            with patch.object(model, "generate", generate):
-                raw = completion(prompt_messages)
-            attempt["raw"] = raw
-            return raw
+            return recorded_completion(prompt_messages, schema, attempt)
 
         if plan is not None:
             validator = candidate_decoder_validator(validator, current, plan)
@@ -541,65 +669,61 @@ def run(args):
         start = time.perf_counter()
         tokenizer_data = build_token_enforcer_tokenizer_data(tokenizer)
         cache_setup_seconds = time.perf_counter() - start
-        for arm in protocol["arms"]:
-            for request in cases:
-                case_id, turn = request["case_id"], request["turn"]
-                if (
-                    candidate_trial
-                    and arm == "hangul_candidate_ids_remap"
-                    and case_id not in protocol["remap_fields"]
-                ):
-                    continue
-                current = {
-                    "arm": arm,
-                    "case_id": case_id,
-                    "turn": turn,
-                    "attempts": [],
-                    "scenario_state": request["request"].get("scenarioState"),
-                }
-                if reservation_grounding or candidate_trial:
-                    current["user_message"] = request["request"]["userMessage"]
-                start = time.perf_counter()
-                response = client.post("/chat", json=request["request"])
-                current["elapsed_seconds"] = time.perf_counter() - start
-                current["http_status"] = response.status_code
-                try:
-                    current["response"] = response.json()
-                except ValueError:
-                    current["response"] = {"non_json_response": response.text}
-                if candidate_trial:
-                    from experiments.release_schema_constraint.candidate_metrics import score
+        for arm, request in schedule:
+            case_id, turn = request["case_id"], request["turn"]
+            if (
+                candidate_trial
+                and arm == "hangul_candidate_ids_remap"
+                and case_id not in protocol["remap_fields"]
+            ):
+                continue
+            current = {
+                "arm": arm,
+                "case_id": case_id,
+                "turn": turn,
+                "attempts": [],
+                "scenario_state": request["request"].get("scenarioState"),
+            }
+            if reservation_grounding or candidate_trial:
+                current["user_message"] = request["request"]["userMessage"]
+            start = time.perf_counter()
+            response = client.post("/chat", json=request["request"])
+            current["elapsed_seconds"] = time.perf_counter() - start
+            current["http_status"] = response.status_code
+            try:
+                current["response"] = response.json()
+            except ValueError:
+                current["response"] = {"non_json_response": response.text}
+            if candidate_trial:
+                from experiments.release_schema_constraint.candidate_metrics import score
 
-                    try:
-                        if (
-                            arm.startswith("hangul_candidate_ids")
-                            and "candidate_rows" not in current
-                        ):
-                            raise ValueError("No candidate plan was built")
-                        current["score"] = score(current, gold[case_id])
-                    except Exception as exc:
-                        current["score_error"] = str(exc)
-                        journal.write(json.dumps(current, ensure_ascii=False) + "\n")
-                        journal.flush()
-                        raise
-                else:
-                    current["score"] = checkpoint_score(
-                        response, gold[case_id]["turns"][turn - 1]["expected"]
-                    )
-                if not current["attempts"]:
-                    current["no_model_attempt"] = True
-                journal.write(json.dumps(current, ensure_ascii=False) + "\n")
-                journal.flush()
-                observations.append(current)
-                print(
-                    arm,
-                    case_id,
-                    turn,
-                    response.status_code,
-                    len(current["attempts"]),
-                    f"{current['elapsed_seconds']:.2f}s",
-                    flush=True,
+                try:
+                    if arm.startswith("hangul_candidate_ids") and "candidate_rows" not in current:
+                        raise ValueError("No candidate plan was built")
+                    current["score"] = score(current, gold[case_id])
+                except Exception as exc:
+                    current["score_error"] = str(exc)
+                    journal.write(json.dumps(current, ensure_ascii=False) + "\n")
+                    journal.flush()
+                    raise
+            else:
+                current["score"] = checkpoint_score(
+                    response, gold[case_id]["turns"][turn - 1]["expected"]
                 )
+            if not current["attempts"] and not current.get("gate_attempts"):
+                current["no_model_attempt"] = True
+            journal.write(json.dumps(current, ensure_ascii=False) + "\n")
+            journal.flush()
+            observations.append(current)
+            print(
+                arm,
+                case_id,
+                turn,
+                response.status_code,
+                len(current["attempts"]),
+                f"{current['elapsed_seconds']:.2f}s",
+                flush=True,
+            )
         if candidate_trial and (
             external_guard.call_count or any(guard.call_count for guard in lookup_guards)
         ):
@@ -671,15 +795,23 @@ def run(args):
             summary["arms"][arm]["candidate_metrics"] = summarize(
                 [row for row in observations if row["arm"] == arm], gold
             )
-        remap = set(protocol["remap_fields"])
-        summary["paired_remap_original"] = summarize(
-            [
-                row
-                for row in observations
-                if row["arm"] == "hangul_candidate_ids" and row["case_id"] in remap
-            ],
-            gold,
-        )
+        if semantic_trial:
+            from experiments.release_schema_constraint.semantic_gate_metrics import summarize_gates
+
+            for arm in protocol["arms"]:
+                summary["arms"][arm]["semantic_gates"] = summarize_gates(
+                    [row for row in observations if row["arm"] == arm], gold
+                )
+        else:
+            remap = set(protocol["remap_fields"])
+            summary["paired_remap_original"] = summarize(
+                [
+                    row
+                    for row in observations
+                    if row["arm"] == "hangul_candidate_ids" and row["case_id"] in remap
+                ],
+                gold,
+            )
     private_write(output / "result.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
 

@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from copy import deepcopy
 from pathlib import Path
 
@@ -8,6 +10,61 @@ from scripts import seed_reservation_rg as seed
 
 ROOT = Path(__file__).resolve().parents[1]
 EVAL_DIR = ROOT / "evals" / "release_dialogue"
+
+
+@pytest.fixture
+def sg_reviewed():
+    return json.loads((EVAL_DIR / "reservation_semantic_gate_reviewed.v1.json").read_bytes())
+
+
+def test_pending_sg_rejected_before_app_import(sg_reviewed):
+    sg_reviewed["approval"]["status"] = "pending"
+    with pytest.raises(ValueError, match="user adopted"):
+        seed.build_requests(sg_reviewed)
+
+
+def test_partial_sg_approval_and_blank_seed_rejected(sg_reviewed):
+    altered = deepcopy(sg_reviewed)
+    altered["cases"][0]["approval_status"] = "pending"
+    with pytest.raises(ValueError, match="all cases must be user adopted"):
+        seed.approved_seed_cases(altered)
+    altered = deepcopy(sg_reviewed)
+    altered["cases"][0]["seed_utterance"] = " "
+    with pytest.raises(ValueError, match="nonblank"):
+        seed.approved_seed_cases(altered)
+
+
+def test_sg_seed_inputs_ignore_target_gold(sg_reviewed):
+    original = seed.approved_seed_cases(sg_reviewed)
+    for case in sg_reviewed["cases"]:
+        case["expected"] = {"deliberately_invalid_target_gold": True}
+        case["distractors"] = []
+    assert seed.approved_seed_cases(sg_reviewed) == original
+
+
+@pytest.mark.parametrize("stem", ["reservation_candidate_id", "reservation_semantic_gate"])
+def test_regenerated_seed_bytes_match_reviewed_fixture(tmp_path, stem):
+    reviewed = EVAL_DIR / f"{stem}_reviewed.v1.json"
+    frozen = EVAL_DIR / f"{stem}_seed.v1.json"
+    output = tmp_path / "seed.json"
+    # Run in a fresh process so app/provider import order cannot be influenced
+    # by another test. The CLI mocks all extraction and external calls.
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "scripts.seed_reservation_rg",
+            "--dataset",
+            str(reviewed),
+            "--output",
+            str(output),
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        timeout=30,
+    )
+    assert output.read_bytes() == frozen.read_bytes()
 
 
 @pytest.fixture

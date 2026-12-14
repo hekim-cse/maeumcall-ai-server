@@ -1,4 +1,4 @@
-"""Freeze RG target requests from real /chat, using only mocked seed-turn extraction.
+"""Freeze reviewed RG/SG targets from /chat using mocked seed-turn extraction.
 
 Run as a module from the repository root after the baseline is merged. This
 program never posts the target turns, loads an ML model, or queries availability.
@@ -54,13 +54,13 @@ def no_external_call(*args: Any, **kwargs: Any) -> Any:
     raise AssertionError("unexpected inference/availability call during mocked seeding")
 
 
-def seed_request(scenario: str) -> dict[str, Any]:
-    title, message = SEED_SCENARIOS[scenario]
+def seed_request(scenario: str, message: str | None = None) -> dict[str, Any]:
+    title, legacy_message = SEED_SCENARIOS[scenario]
     return {
         "category": "예약",
         "title": title,
         "description": f"{title} 통화 훈련",
-        "userMessage": message,
+        "userMessage": legacy_message if message is None else message,
         "history": [],
     }
 
@@ -97,7 +97,44 @@ def validate_seed_response(
     )
 
 
+def approved_seed_cases(dataset: dict[str, Any]) -> list[tuple[str, str, dict, str, str | None]]:
+    """Check the reviewed cohort before touching the app or its providers."""
+    rows = dataset["cases"]
+    ids = [row["id"] for row in rows]
+    if ids == [f"RG{i:02d}" for i in range(1, 17)]:
+        per_scenario = 4
+        messages = [None] * len(rows)
+    elif ids == [f"SG{i:02d}" for i in range(1, 21)]:
+        per_scenario = 5
+        require(
+            dataset.get("approval", {}).get("status") == "user_adopted_all_20"
+            and all(row.get("approval_status") == "user_adopted" for row in rows),
+            "SG dataset and all cases must be user adopted before seeding",
+        )
+        messages = [row.get("seed_utterance") for row in rows]
+        require(
+            all(isinstance(message, str) and message.strip() for message in messages),
+            "SG seed utterances must be nonblank strings",
+        )
+    else:
+        raise ValueError("Unsupported reservation cohort or changed case order/IDs")
+    require(
+        all(
+            sum(row["scenario"] == scenario for row in rows) == per_scenario
+            for scenario in SEED_SCENARIOS
+        ),
+        "Reservation scenario allocation changed",
+    )
+    # Only declared prior fields, seed utterance and target request text leave
+    # the dataset reader. In particular, the expected target delta is not read.
+    return [
+        (row["id"], row["scenario"], deepcopy(row["prior"]), row["user_message"], message)
+        for row, message in zip(rows, messages, strict=True)
+    ]
+
+
 def build_requests(dataset: dict[str, Any]) -> list[dict[str, Any]]:
+    cases = approved_seed_cases(dataset)
     # Environment settings precede app imports, and the would-be providers are
     # additionally replaced by fail-fast mocks. No app startup/lifespan is run.
     os.environ.update(
@@ -116,20 +153,6 @@ def build_requests(dataset: dict[str, Any]) -> list[dict[str, Any]]:
     from services.flow.common.state_contract import validate_client_state
     from services.flow.registry import get_flow_registration
 
-    # Only approved seed inputs and target utterances leave the dataset reader.
-    # The model output/gold labels for the current target turn are not read.
-    cases = [
-        (row["id"], row["scenario"], deepcopy(row["prior"]), row["user_message"])
-        for row in dataset["cases"]
-    ]
-    require(
-        [row[0] for row in cases] == [f"RG{i:02d}" for i in range(1, 17)],
-        "RG case order/IDs changed",
-    )
-    require(
-        all(sum(row[1] == scenario for row in cases) == 4 for scenario in SEED_SCENARIOS),
-        "RG scenario allocation changed",
-    )
     rows = []
     client = TestClient(main.app)
     try:
@@ -141,8 +164,8 @@ def build_requests(dataset: dict[str, Any]) -> list[dict[str, Any]]:
                 (openai_provider, "_call_openai_sync"),
             ):
                 guards.enter_context(patch.object(module, name, side_effect=no_external_call))
-            for case_id, scenario, prior, target_message in cases:
-                seed = seed_request(scenario)
+            for case_id, scenario, prior, target_message, seed_message in cases:
+                seed = seed_request(scenario, seed_message)
                 llm_module = importlib.import_module(
                     f"services.flow.reservation.{scenario}.llm_structured"
                 )
