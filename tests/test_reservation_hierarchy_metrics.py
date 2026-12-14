@@ -4,13 +4,16 @@ import json
 
 import pytest
 
-from experiments.release_schema_constraint.hierarchy_metrics import summarize_hierarchy
+from experiments.release_schema_constraint.hierarchy_metrics import (
+    generator_entry_count,
+    summarize_hierarchy,
+)
 from experiments.release_schema_constraint.hierarchy_runner import REVIEWED
 
 
 @pytest.fixture
 def reviewed():
-    return json.loads(REVIEWED.read_text())
+    return json.loads(REVIEWED.read_text(encoding="utf-8"))
 
 
 def perfect_rows(reviewed, arm):
@@ -93,3 +96,16 @@ def test_false_approval_and_explicit_hold_denominators(reviewed):
     assert result["rates"]["wrong_approval_rate_negative"]["denominator"] == 16
     assert result["rates"]["selective_risk"]["denominator"] == 10
     assert result["rates"]["approval_coverage"]["denominator"] == 24
+
+
+def test_legacy_generator_count_does_not_invent_zero_for_failed_stage():
+    assert generator_entry_count({"validator_status": "provider_error"}) is None
+    assert (
+        generator_entry_count({"validator_status": "provider_error", "generation_seconds": 1.5})
+        == 1
+    )
+    assert (
+        generator_entry_count({"validator_status": "provider_error", "generator_entries": 0}) == 0
+    )
+    with pytest.raises(ValueError):
+        generator_entry_count({"generator_entries": True})

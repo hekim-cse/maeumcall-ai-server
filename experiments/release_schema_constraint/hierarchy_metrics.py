@@ -155,6 +155,18 @@ def _latency(values):
     }
 
 
+def generator_entry_count(call):
+    """New receipts count actual model.generate entries; legacy timing is evidence of entry.
+
+    Legacy failures without generation timing are not evidence of a zero count.
+    """
+    if "generator_entries" in call:
+        return _tokens(call["generator_entries"])
+    if "generation_seconds" in call:
+        return 1
+    return None
+
+
 def _call_summary(rows):
     groups = defaultdict(list)
     for row in rows:
@@ -170,8 +182,14 @@ def _call_summary(rows):
     def summarize(calls):
         valid = sum(c["validator_status"] == "valid" for c in calls)
         times = [_duration(c["elapsed_seconds"]) for c in calls]
+        generator_counts = [generator_entry_count(call) for call in calls]
+        known = [value for value in generator_counts if value is not None]
         result = {
-            "calls": len(calls),
+            "calls": len(calls),  # Historical alias: stage attempts, not generation count.
+            "stage_attempts": len(calls),
+            "generator_entries_known": sum(known),
+            "generator_entries": sum(known) if len(known) == len(calls) else None,
+            "generator_count_unknown_stage_attempts": len(calls) - len(known),
             "valid_calls": valid,
             "error_calls": len(calls) - valid,
             "status_counts": dict(Counter(c["validator_status"] for c in calls)),

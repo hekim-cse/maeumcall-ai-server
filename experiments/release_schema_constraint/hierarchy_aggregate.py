@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from experiments.release_schema_constraint.hierarchy_fields import (
 from experiments.release_schema_constraint.hierarchy_metrics import (
     ARMS,
     _gold_proposals,
+    generator_entry_count,
     summarize_hierarchy,
 )
 from experiments.release_schema_constraint.hierarchy_runner import (
@@ -45,11 +47,50 @@ SOURCE_FILES = {
 _RUNTIME_TIMING = {"ready_seconds", "tokenizer_constraint_setup_seconds"}
 
 
-def _source_hashes():
-    return {key: _sha((ROOT / path).read_bytes()) for key, path in SOURCE_FILES.items()}
+def _source_hashes(checkout):
+    """Hash committed blobs at the recorded checkout, never a moving worktree."""
+    try:
+        return {
+            key: _sha(
+                subprocess.check_output(
+                    ["git", "show", f"{checkout}:{path}"], cwd=ROOT, stderr=subprocess.PIPE
+                )
+            )
+            for key, path in SOURCE_FILES.items()
+        }
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("Frozen source checkout or blob unavailable") from exc
 
 
 def _manifest_identity(manifest, protocol, protocol_sha, block, expected):
+    checkout = manifest.get("checkout")
+    _require(
+        isinstance(checkout, str)
+        and len(checkout) == 40
+        and all(c in "0123456789abcdef" for c in checkout),
+        "Invalid checkout ID",
+    )
+    provenance_version = manifest.get("source_provenance_version", 1)
+    _require(
+        type(provenance_version) is int and provenance_version in (1, 2),
+        "Unknown provenance version",
+    )
+    if provenance_version == 2:
+        _require(manifest.get("source_worktree_clean") is True, "Missing clean-worktree provenance")
+        _require(
+            manifest.get("local_verified_snapshot") is True
+            and isinstance(manifest.get("model_snapshot_path"), str)
+            and Path(manifest["model_snapshot_path"]).is_absolute(),
+            "Missing locally verified model snapshot provenance",
+        )
+    sources = _source_hashes(checkout)
+    # Replaying historical JSON with a different parser/field projection would
+    # silently change its contract. The runner itself is not executed here.
+    _require(
+        _sha((ROOT / SOURCE_FILES["hierarchy_fields.py_sha256"]).read_bytes())
+        == sources["hierarchy_fields.py_sha256"],
+        "Current parser/projection differs from frozen source checkout",
+    )
     frozen = {
         "protocol_sha256": protocol_sha,
         "reviewed_dataset_sha256": protocol["reviewed_dataset_sha256"],
@@ -65,17 +106,10 @@ def _manifest_identity(manifest, protocol, protocol_sha, block, expected):
         "case_block": block,
         "fixed_cases": list(CHECKPOINTS[block * 4 : (block + 1) * 4]),
         "request_schedule": expected,
-        **_source_hashes(),
+        **sources,
     }
     for key, value in frozen.items():
         _require(_same(manifest.get(key), value), f"Manifest differs from frozen input: {key}")
-    checkout = manifest.get("checkout")
-    _require(
-        isinstance(checkout, str)
-        and len(checkout) == 40
-        and all(c in "0123456789abcdef" for c in checkout),
-        "Invalid checkout ID",
-    )
     _require(
         isinstance(manifest.get("platform"), str) and bool(manifest["platform"]),
         "Missing manifest platform",
@@ -116,7 +150,7 @@ def _runtime_identity(runtime, protocol):
     return {key: value for key, value in runtime.items() if key not in _RUNTIME_TIMING}
 
 
-def _replay_call(call, stage, proposals, budget):
+def _replay_call(call, stage, proposals, budget, *, provenance_version=1):
     _require(
         call.get("stage") == stage and call.get("fields") == sorted(proposals),
         "Raw stage or subset violates request schedule",
@@ -125,6 +159,17 @@ def _replay_call(call, stage, proposals, budget):
     for name in ("generation_seconds", "constraint_setup_seconds"):
         if name in call:
             _require(_duration(call[name]), f"Invalid raw stage {name}")
+    _require(
+        sum(call.get(name, 0) for name in ("generation_seconds", "constraint_setup_seconds"))
+        <= call["elapsed_seconds"],
+        "Measured generation and constraint setup exceed raw stage time",
+    )
+    if provenance_version == 2:
+        _require("generator_entries" in call, "Missing explicit generator entry count")
+    entries = generator_entry_count(call)
+    _require(entries is None or entries <= 1, "Unexpected repeated generator entry")
+    if "generation_seconds" in call or "output_tokens" in call:
+        _require(entries == 1, "Generated timing or tokens without generator entry")
     for name in ("input_tokens", "output_tokens"):
         if name in call:
             _require(type(call[name]) is int and call[name] >= 0, f"Invalid raw stage {name}")
@@ -158,7 +203,7 @@ def _replay_call(call, stage, proposals, budget):
     return parsed
 
 
-def _replay_row(row, case, block, budget):
+def _replay_row(row, case, block, budget, *, provenance_version=1):
     proposals = fixed_proposals(case)
     expected = {
         "case_id": case["id"],
@@ -180,7 +225,9 @@ def _replay_row(row, case, block, budget):
     def stage(name, subset):
         nonlocal call_index
         _require(call_index < len(calls), "Missing scheduled raw call")
-        outcome = _replay_call(calls[call_index], name, subset, budget)
+        outcome = _replay_call(
+            calls[call_index], name, subset, budget, provenance_version=provenance_version
+        )
         call_index += 1
         return outcome
 
@@ -276,8 +323,11 @@ def aggregate(blocks_root):
         _require(
             [[row["arm"], row["case_id"]] for row in rows] == expected, "Raw schedule mismatch"
         )
+        provenance_version = manifest.get("source_provenance_version", 1)
         for row, (_, case) in zip(rows, expected_pairs, strict=True):
-            _replay_row(row, case, block, protocol["max_new_tokens"])
+            _replay_row(
+                row, case, block, protocol["max_new_tokens"], provenance_version=provenance_version
+            )
         _require(
             result.get("completed") is True
             and _same(result.get("requests"), len(rows))
@@ -285,6 +335,15 @@ def aggregate(blocks_root):
             and _same(result.get("external_api_calls"), 0),
             "Invalid block completion receipt",
         )
+        if provenance_version == 2:
+            _require(
+                _same(result.get("stage_attempts"), sum(len(r["calls"]) for r in rows))
+                and _same(
+                    result.get("generator_entries"),
+                    sum(c["generator_entries"] for r in rows for c in r["calls"]),
+                ),
+                "Invalid stage/generator completion receipt",
+            )
         raw_combined.update(raw_bytes)
         all_rows.extend(rows)
         schedule.extend(expected)
@@ -298,6 +357,8 @@ def aggregate(blocks_root):
             }
         )
     _require(len(all_rows) == 64, "Incomplete HB16 full experiment")
+    generator_counts = [generator_entry_count(c) for row in all_rows for c in row["calls"]]
+    known_generators = [count for count in generator_counts if count is not None]
     return {
         "scope": protocol["scope"],
         "protocol_sha256": protocol_sha,
@@ -311,7 +372,13 @@ def aggregate(blocks_root):
         "blocks": blocks,
         "request_schedule": schedule,
         "requests": len(all_rows),
-        "calls": sum(len(row["calls"]) for row in all_rows),
+        "calls": len(generator_counts),  # Historical alias for stage attempts.
+        "stage_attempts": len(generator_counts),
+        "generator_entries_known": sum(known_generators),
+        "generator_entries": sum(known_generators)
+        if len(known_generators) == len(generator_counts)
+        else None,
+        "generator_count_unknown_stage_attempts": len(generator_counts) - len(known_generators),
         "external_api_calls": 0,
         "arms": {
             arm: summarize_hierarchy([row for row in all_rows if row["arm"] == arm], review)

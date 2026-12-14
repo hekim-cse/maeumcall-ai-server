@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 from collections import Counter
+from types import SimpleNamespace
 
 import pytest
 
@@ -12,8 +13,8 @@ from experiments.release_schema_constraint import hierarchy_runner as runner
 
 @pytest.fixture
 def cohort():
-    protocol = json.loads(runner.PROTOCOL.read_text())
-    reviewed = json.loads(runner.REVIEWED.read_text())
+    protocol = json.loads(runner.PROTOCOL.read_text(encoding="utf-8"))
+    reviewed = json.loads(runner.REVIEWED.read_text(encoding="utf-8"))
     return protocol, runner._validate_reviewed(reviewed, protocol)
 
 
@@ -25,10 +26,18 @@ def test_schedule_rotates_globally_and_runs_every_arm_once_per_case(cohort):
     assert Counter((arm, case["id"]) for arm, case in combined) == {
         (arm, case["id"]): 1 for arm in runner.HIERARCHY_ARMS for case in cases
     }
-    for index, case in enumerate(cases):
-        assert [arm for arm, scheduled in combined if scheduled == case][0] == (
-            runner.HIERARCHY_ARMS[index % 4]
-        )
+    cycles = [
+        ["flat_batch", "flat_single", "binary_independent", "binary_cascade"],
+        ["flat_single", "binary_independent", "binary_cascade", "flat_batch"],
+        ["binary_independent", "binary_cascade", "flat_batch", "flat_single"],
+        ["binary_cascade", "flat_batch", "flat_single", "binary_independent"],
+    ]
+    for block, schedule in enumerate(schedules):
+        assert [(arm, case["id"]) for arm, case in schedule] == [
+            (arm, f"HB{4 * block + offset + 1:02d}")
+            for offset, cycle in enumerate(cycles)
+            for arm in cycle
+        ]
     with pytest.raises(ValueError):
         runner.fixed_schedule(cases, protocol, 4)
     with pytest.raises(ValueError):
@@ -164,3 +173,97 @@ def test_model_artifact_hash_pins(tmp_path):
     (tmp_path / "model.safetensors").write_bytes(b"changed")
     with pytest.raises(ValueError, match="weights"):
         runner._model_artifacts(tmp_path, protocol)
+
+
+@pytest.mark.parametrize("status", [b" M runner.py\0", b"?? other.py\0", b"A  index.py\0"])
+def test_rejects_dirty_tracked_staged_and_untracked_checkout(monkeypatch, status):
+    results = iter(["commit", status, "commit"])
+
+    def check(command, **kwargs):
+        if "status" in command:
+            assert "--untracked-files=all" in command and "core.fsmonitor=false" in command
+        return next(results)
+
+    monkeypatch.setattr(runner.subprocess, "check_output", check)
+    with pytest.raises(RuntimeError, match="clean"):
+        runner._clean_checkout()
+
+
+def test_clean_checkout_accepted_but_head_change_rejected(monkeypatch):
+    results = iter(["commit", b"", "commit", "commit", b"", "different"])
+    monkeypatch.setattr(runner.subprocess, "check_output", lambda *args, **kw: next(results))
+    assert runner._clean_checkout() == "commit"
+    with pytest.raises(RuntimeError, match="unchanged"):
+        runner._clean_checkout()
+
+
+def test_snapshot_load_and_every_provider_call_are_pinned(tmp_path):
+    revision = "frozen-revision"
+    name = "repo/model"
+    model, tokenizer = object(), object()
+    loads = []
+    hf = SimpleNamespace(HF_MODEL_NAME=name)
+
+    def load(model_name=name, revision=revision):
+        loads.append((model_name, revision))
+        return tokenizer, model
+
+    def ready():
+        return loads[-1] == (hf.HF_MODEL_NAME, revision)
+
+    def complete(messages):
+        # Mimic defaults captured at import; changing the module constant is
+        # insufficient unless the loader itself is constrained to the snapshot.
+        assert hf.load_hf_model(name, revision) == (tokenizer, model)
+        assert hf.local_model_ready()
+        return messages[0]["content"]
+
+    hf.load_hf_model = load
+    hf.local_model_ready = ready
+    hf.complete_hf_json = complete
+    actual_tokenizer, actual_model, provider = runner._load_verified_snapshot(
+        hf, tmp_path, revision
+    )
+    assert (actual_tokenizer, actual_model) == (tokenizer, model)
+    assert hf.HF_MODEL_NAME == name
+    assert provider([{"content": "첫 요청"}]) == "첫 요청"
+    assert provider([{"content": "두 번째 요청"}]) == "두 번째 요청"
+    assert loads == [(str(tmp_path.resolve()), revision)] * 3
+    assert hf.load_hf_model is load and hf.HF_MODEL_NAME == name
+
+
+@pytest.mark.parametrize("failure", [None, "provider", "constraint", "generation"])
+def test_actual_generator_entry_distinguishes_pre_generation_errors(monkeypatch, cohort, failure):
+    from experiments.release_schema_constraint import alphabet
+
+    def constraint(*args):
+        if failure == "constraint":
+            raise ValueError("constraint setup failed")
+        return lambda *args: []
+
+    monkeypatch.setattr(alphabet, "build_hangul_complete_prefix_fn", constraint)
+    actual_calls = []
+
+    def generate(**kwargs):
+        actual_calls.append(kwargs)
+        if failure == "generation":
+            raise RuntimeError("model failed")
+        return SimpleNamespace(shape=(1, 5))
+
+    model = SimpleNamespace(generate=generate)
+
+    def provider(messages):
+        if failure == "provider":
+            raise RuntimeError("pre generation failure")
+        model.generate(max_new_tokens=180, do_sample=False, input_ids=SimpleNamespace(shape=(1, 4)))
+        return '{"department":"A"}'
+
+    _, cases = cohort
+    completion = runner._completion_factory(model, object(), provider, 180)
+    row = runner.run_case(cases[0], "flat_batch", 0, completion)
+    call = row["calls"][0]
+    expected = int(failure in {None, "generation"})
+    assert len(actual_calls) == call["generator_entries"] == expected
+    assert ("generation_seconds" in call) == bool(expected)
+    assert row["complete"] is (failure is None)
+    assert model.generate is generate

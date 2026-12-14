@@ -66,6 +66,28 @@ def fixed_schedule(
     return schedule[case_block * 16 : (case_block + 1) * 16]
 
 
+def _clean_checkout() -> str:
+    """Bind a run to a clean checkout, including all untracked paths."""
+    head_command = ["git", "rev-parse", "HEAD"]
+    before = subprocess.check_output(head_command, cwd=ROOT, text=True).strip()
+    changes = subprocess.check_output(
+        [
+            "git",
+            "-c",
+            "core.fsmonitor=false",
+            "status",
+            "--porcelain=v1",
+            "-z",
+            "--untracked-files=all",
+        ],
+        cwd=ROOT,
+    )
+    after = subprocess.check_output(head_command, cwd=ROOT, text=True).strip()
+    if changes or before != after:
+        raise RuntimeError("HB16 requires a clean, unchanged tracked and untracked checkout")
+    return before
+
+
 def _call_stage(
     *,
     stage: str,
@@ -85,7 +107,7 @@ def _call_stage(
 
     if not proposals:
         raise ValueError("Do not call an empty stage")
-    record: dict[str, Any] = {"stage": stage, "fields": sorted(proposals)}
+    record: dict[str, Any] = {"stage": stage, "fields": sorted(proposals), "generator_entries": 0}
     # Input/contract construction errors are experiment errors, not model outcomes.
     start = time.perf_counter()
     messages = hierarchy_messages(operation, state, prior_fields, user_message, proposals, stage)
@@ -306,6 +328,7 @@ def _completion_factory(model, tokenizer_data, provider, budget: int) -> Complet
             record["constraint_setup_seconds"] = time.perf_counter() - start
             record["input_tokens"] = int(kwargs["input_ids"].shape[-1])
             start = time.perf_counter()
+            record["generator_entries"] += 1
             try:
                 generated = original_generate(*args, **kwargs)
             finally:
@@ -326,8 +349,48 @@ def _completion_factory(model, tokenizer_data, provider, budget: int) -> Complet
     return complete
 
 
+def _load_verified_snapshot(hf, model_dir: Path, revision: str):
+    """Keep provider's normal completion path bound to the verified local cache.
+
+    Its model-name defaults were captured when the module was imported, so
+    merely changing HF_MODEL_NAME would not pin every subsequent loader call.
+    Rebind the loader within completion to the exact path and check readiness
+    and object identity for each invocation.
+    """
+    snapshot = str(model_dir.resolve())
+    configured_name = hf.HF_MODEL_NAME
+    original_load = hf.load_hf_model
+    with patch.object(hf, "HF_MODEL_NAME", snapshot):
+        tokenizer, model = original_load(model_name=snapshot, revision=revision)
+        if not hf.local_model_ready():
+            raise RuntimeError("Frozen model and tokenizer are not ready")
+
+    def load_pinned(model_name=configured_name, revision_requested=revision, **kwargs):
+        requested = kwargs.pop("revision", revision_requested)
+        if kwargs or model_name not in {configured_name, snapshot} or requested != revision:
+            raise RuntimeError("Unexpected model requested in frozen snapshot completion")
+        current_tokenizer, current_model = original_load(model_name=snapshot, revision=revision)
+        if (
+            current_tokenizer is not tokenizer
+            or current_model is not model
+            or not hf.local_model_ready()
+        ):
+            raise RuntimeError("Frozen model/tokenizer cache changed")
+        return tokenizer, model
+
+    def provider(messages):
+        with (
+            patch.object(hf, "HF_MODEL_NAME", snapshot),
+            patch.object(hf, "load_hf_model", load_pinned),
+        ):
+            return hf.complete_hf_json(messages)
+
+    return tokenizer, model, provider
+
+
 def run(args: argparse.Namespace) -> None:
     """Run exactly one fixed block against the pinned local model."""
+    checkout = _clean_checkout()
     from huggingface_hub import snapshot_download
     from lmformatenforcer.integrations.transformers import build_token_enforcer_tokenizer_data
 
@@ -370,7 +433,7 @@ def run(args: argparse.Namespace) -> None:
             revision=config.HF_MODEL_REVISION,
             local_files_only=True,
         )
-    )
+    ).resolve()
     artifacts = _model_artifacts(model_dir, protocol)
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or output.exists():
@@ -380,9 +443,11 @@ def run(args: argparse.Namespace) -> None:
         "protocol_sha256": digest_bytes(protocol_bytes),
         "reviewed_dataset_sha256": digest_bytes(reviewed_bytes),
         "source_journal_sha256": digest_bytes(seed_bytes),
-        "checkout": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-        ).strip(),
+        "checkout": checkout,
+        "source_provenance_version": 2,
+        "source_worktree_clean": True,
+        "local_verified_snapshot": True,
+        "model_snapshot_path": str(model_dir),
         "platform": platform.platform(),
         "model_name": protocol["model_name"],
         "model_revision": protocol["model_revision"],
@@ -405,10 +470,8 @@ def run(args: argparse.Namespace) -> None:
     }
     # Checkpoint inputs are validated before loading the model or creating outputs.
     start = time.perf_counter()
-    tokenizer, model = hf.load_hf_model()
+    tokenizer, model, provider = _load_verified_snapshot(hf, model_dir, protocol["model_revision"])
     ready_seconds = time.perf_counter() - start
-    if not hf.local_model_ready():
-        raise RuntimeError("Frozen model and tokenizer are not ready")
     start = time.perf_counter()
     tokenizer_data = build_token_enforcer_tokenizer_data(tokenizer)
     setup_seconds = time.perf_counter() - start
@@ -429,12 +492,12 @@ def run(args: argparse.Namespace) -> None:
     }
     if any(runtime.get(key) != value for key, value in protocol.get("runtime", {}).items()):
         raise RuntimeError("Frozen runtime configuration differs")
+    if checkout != _clean_checkout():
+        raise RuntimeError("Frozen checkout changed after setup")
     output.mkdir(mode=0o700, parents=False)
     private_write(output / "manifest.json", manifest)
     private_write(output / "runtime.json", runtime)
-    completion = _completion_factory(
-        model, tokenizer_data, hf.complete_hf_json, protocol["max_new_tokens"]
-    )
+    completion = _completion_factory(model, tokenizer_data, provider, protocol["max_new_tokens"])
     all_rows = []
     with os.fdopen(
         os.open(output / "raw.jsonl", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600),
@@ -447,6 +510,9 @@ def run(args: argparse.Namespace) -> None:
             raw.flush()
             all_rows.append(row)
             print(arm, case["id"], len(row["calls"]), row["complete"], flush=True)
+    if checkout != _clean_checkout():
+        raise RuntimeError("Frozen checkout changed during execution; receipt withheld")
+    stage_attempts = sum(len(row["calls"]) for row in all_rows)
     private_write(
         output / "result.json",
         {
@@ -454,7 +520,11 @@ def run(args: argparse.Namespace) -> None:
             "runtime_sha256": digest_bytes((output / "runtime.json").read_bytes()),
             "raw_sha256": digest_bytes((output / "raw.jsonl").read_bytes()),
             "requests": len(all_rows),
-            "calls": sum(len(row["calls"]) for row in all_rows),
+            "calls": stage_attempts,
+            "stage_attempts": stage_attempts,
+            "generator_entries": sum(
+                call["generator_entries"] for row in all_rows for call in row["calls"]
+            ),
             "completed": True,
             "external_api_calls": 0,
         },
