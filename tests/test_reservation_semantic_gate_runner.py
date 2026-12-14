@@ -106,6 +106,9 @@ def test_field_gate_reports_false_accept_and_reject_even_if_downstream_holds():
         "scope_duplicate",
         "scope_unavailable",
         "field_unavailable",
+        "final_rejected",
+        "final_held",
+        "final_accepted",
     ],
 )
 def test_gate_then_native_chat_validator_never_invents_a_success(monkeypatch, failure):
@@ -137,7 +140,30 @@ def test_gate_then_native_chat_validator_never_invents_a_success(monkeypatch, fa
     }
     field = {f"{c.field}__{c.selection_id}": "R" for c in plan.candidates if c.selection_id}
     outputs = [json.dumps({"user_action": "unknown"}), json.dumps(field), json.dumps(native)]
-    if failure:
+    final_decision = {
+        "final_rejected": "R",
+        "final_held": "H",
+        "final_accepted": "A",
+    }.get(failure)
+    if final_decision is not None:
+        # Use an actually selectable DATE candidate that the successful field
+        # gate may remove. Both extraction attempts deliberately emit it.
+        candidate = next(c for c in plan.candidates if c.field == "date" and c.selection_id)
+        field[f"{candidate.field}__{candidate.selection_id}"] = final_decision
+        final_output = {
+            **native,
+            "user_action": "continue_collecting",
+            "date": candidate.selection_id,
+            "time": "K",
+        }
+        outputs = [
+            json.dumps({"user_action": "continue_collecting"}),
+            json.dumps(field),
+            json.dumps(final_output),
+        ]
+        if final_decision != "A":
+            outputs.append(json.dumps(final_output))
+    elif failure:
         index = 1 if failure.startswith("field") else 0
         outputs[index] = (
             AIProviderUnavailableError("mock provider unavailable")
@@ -176,7 +202,32 @@ def test_gate_then_native_chat_validator_never_invents_a_success(monkeypatch, fa
     monkeypatch.setattr(llm_structured, "complete_validated_json", instrumented)
     result = TestClient(app).post("/chat", json=request)
     assert request == snapshot
-    if failure:
+    assert row["scenario_state"] == snapshot["scenarioState"]
+    if final_decision is not None:
+        assert [a["validator_status"] for a in row["gate_attempts"]] == ["valid", "valid"]
+        assert row["scope_gate_action"] == "continue_collecting"
+        date_row = next(c for c in row["post_gate_rows"] if c["field"] == "date")
+        if final_decision == "A":
+            assert date_row["selection_id"] == candidate.selection_id
+            assert result.status_code == 200
+            assert mock.call_count == 3
+            assert len(row["attempts"]) == 1
+            assert row["attempts"][0]["validator_status"] == "valid"
+            assert result.json()["scenarioState"]["date"] == candidate.surface
+            assert result.json()["scenarioState"]["time"] is None
+        else:
+            assert date_row["selection_id"] is None
+            assert result.status_code == 502
+            assert "scenarioState" not in result.json()
+            assert mock.call_count == 4
+            assert len(row["attempts"]) == 2
+            for attempt in row["attempts"]:
+                assert attempt["candidate_selection"] == final_output
+                assert attempt["validator_status"] == "ValueError"
+                assert "Candidate label not permitted" in attempt["validator_error"]
+                assert "decoded_delta" not in attempt
+                assert "native_delta" not in attempt
+    elif failure:
         assert result.status_code == (503 if failure.endswith("unavailable") else 502)
         assert "scenarioState" not in result.json()
         assert mock.call_count == (2 if failure.startswith("field") else 1)

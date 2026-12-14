@@ -239,3 +239,18 @@ def test_combined_continue_keeps_only_accepted_candidate_with_same_id():
     # A scoped plan cannot be silently widened by a later action selection.
     with pytest.raises(ValueError, match="not uniquely allowed"):
         apply_gates(gated, action="unknown")
+
+
+def test_reviewed_gate_prompt_prioritizes_confirmed_updates_and_holds_inquiries():
+    # Test the written contract only, not a predicted model behavior.
+    scope = scope_gate_messages(OPERATION, STATE, PRIOR, TEXT)
+    scope_text = "\n".join(message["content"] for message in scope)
+    assert "확정된 신규 정보나 명시적 정정이 하나라도 있으면 continue_collecting" in scope_text
+    assert "명백한 신규 정보나 정정이 우선" in scope_text
+    assert "확정된 신규 정보나 정정 없이 가능 여부만 묻는 경우" in scope_text
+    assert "가능한 예약 시간을 묻는 요청이면 continue_collecting" not in scope_text
+    field = field_gate_messages(OPERATION, STATE, PRIOR, _plan())
+    field_text = "\n".join(message["content"] for message in field)
+    assert "A: 이번 예약의 실제로 확정한 신규 값 또는 이전값의 명시적 정정" in field_text
+    assert "H: 가정·미확정·선택 미결정 또는 확정 없이 가능 여부만 묻는 값" in field_text
+    assert "각 후보의 의미를 독립 판단" in field_text

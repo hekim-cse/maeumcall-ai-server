@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "scope": "Same adopted SG20 development contrast, after semantic-gate prompt consistency correction; not independent release test",
+  "reviewed_dataset_sha256": "25f5e1fc79e07447e59863909690285d38a00a9474f842245151b710d63182aa",
+  "source_journal_sha256": "d6264eb67a12333e6a3805818a2103f37032eb85dbfd0992a352fe395c6d524a",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "SG01",
+      2
+    ],
+    [
+      "SG02",
+      2
+    ],
+    [
+      "SG03",
+      2
+    ],
+    [
+      "SG04",
+      2
+    ],
+    [
+      "SG05",
+      2
+    ],
+    [
+      "SG06",
+      2
+    ],
+    [
+      "SG07",
+      2
+    ],
+    [
+      "SG08",
+      2
+    ],
+    [
+      "SG09",
+      2
+    ],
+    [
+      "SG10",
+      2
+    ],
+    [
+      "SG11",
+      2
+    ],
+    [
+      "SG12",
+      2
+    ],
+    [
+      "SG13",
+      2
+    ],
+    [
+      "SG14",
+      2
+    ],
+    [
+      "SG15",
+      2
+    ],
+    [
+      "SG16",
+      2
+    ],
+    [
+      "SG17",
+      2
+    ],
+    [
+      "SG18",
+      2
+    ],
+    [
+      "SG19",
+      2
+    ],
+    [
+      "SG20",
+      2
+    ]
+  ],
+  "arms": [
+    "hangul_candidate_ids",
+    "hangul_candidate_ids_scope",
+    "hangul_candidate_ids_field",
+    "hangul_candidate_ids_combined"
+  ],
+  "max_attempts": 2,
+  "max_new_tokens": 180,
+  "gate_attempts": 1,
+  "warmup_required": true,
+  "retry_policy": "Native extraction max 2. Independent scope and field stages max 1 each, no fallback; field stage runs even when scope unknown, skip only when no selectable candidates. Failure preserves original provider or validation failure.",
+  "order": "Per-case deterministic four-arm cyclic Latin square, 5 requests/arm at each of 4 positions, after model warmup; descriptive ASGI latency (not controlled production throughput)",
+  "changed_factor": "2×2 ablation: V2 native candidate ID baseline, scope-only fixed native action branch, field-only A/R/H semantic pre-gate, both. Same input and original candidate plan; original native validation and state update. Gold used only for evaluation and preflight fixture checks, no gold in prompts.; V2 scope and field prompts explicitly distinguish confirmed new/correction from inquiry only, and allow positive updates in mixed statements. Same 80 request schedule, unchanged labels.",
+  "acceptance": "Compare exact checkpoint, action precision/recall, typed N/C/K, source inclusion before gate vs retained and selected after, A/R/H false admits and omissions, free text, HTTP errors, stage calls/tokens and ASGI P50/P95; no promotion based on this development cohort. Keep earlier RG results unchanged.",
+  "prior_development_v2_raw_sha256": "05809532189433e446795d4cd2816661d15d8c85b5212f0d60c4977d474f98c4",
+  "prior_development_v2_result_sha256": "abfd336eef0a9a7ff0a025e7010e33635bf36fa54a673fab87e1d17c58064254",
+  "comparison_v1_raw_sha256": "8661db0a76fc2417f8f7c3cf0f0f80da195593a8462a8e192748b455ef97b631",
+  "comparison_v1_result_sha256": "4f927606339490dec4e85f595dde931f28ddc17a6f2dd61595395dc8520eda33"
+}

@@ -294,7 +294,7 @@ def run(args):
         PROTOCOL.with_name("protocol_reservation_grounding_v1.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_grounding_v2.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_candidate_ids_v2.json").resolve(),
-        PROTOCOL.with_name("protocol_reservation_semantic_gates_v1.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_semantic_gates_v2.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -307,7 +307,7 @@ def run(args):
         raise RuntimeError("Only frozen local offline Kanana is allowed")
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
-    semantic_trial = protocol_path.name == "protocol_reservation_semantic_gates_v1.json"
+    semantic_trial = protocol_path.name == "protocol_reservation_semantic_gates_v2.json"
     candidate_trial = (
         semantic_trial or protocol_path.name == "protocol_reservation_candidate_ids_v2.json"
     )

@@ -113,6 +113,12 @@ def test_counterbalanced_schedule_covers_every_arm_at_every_position():
     cases = list(range(20))
     schedule = scheduled_requests(arms, cases, counterbalanced=True)
     assert len(schedule) == len(set(schedule)) == 80
+    for index, case in enumerate(cases):
+        # All four arms for a case run together. Global position counts alone
+        # would also accept different case orderings or a nonrotating block.
+        assert schedule[index * len(arms) : (index + 1) * len(arms)] == [
+            (arms[(position + index) % len(arms)], case) for position in range(len(arms))
+        ]
     assert Counter((index % 4, arm) for index, (arm, _) in enumerate(schedule)) == {
         (position, arm): 5 for position in range(4) for arm in arms
     }
