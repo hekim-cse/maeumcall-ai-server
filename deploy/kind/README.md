@@ -1,13 +1,22 @@
 # 로컬 Kubernetes 실습
 
-이 디렉터리는 `kind` 클러스터에서 PostgreSQL → Alembic Job → 실모델 API 순서로 실행하는 로컬 실습용이다. `hostPath`, 로컬 이미지와 더미 외부 자격 증명에 의존하므로 AWS나 운영 클러스터에 그대로 적용하지 않는다.
+## 목적과 적용 범위
 
-## 준비
+이 구성은 Docker 기반 `kind` 클러스터에서 PostgreSQL, Alembic 마이그레이션 Job, 로컬 NLU 모델을 사용하는 API를 순서대로 실행하는 실습용입니다. `hostPath` 모델 캐시와 로컬 이미지, 더미 자격 증명을 사용하므로 AWS·운영 클러스터에 그대로 적용하지 않습니다. TTS는 비활성화합니다.
 
-- Docker Engine, `kubectl`, `kind`가 필요하다.
-- `maeum-call-ai-server:2.2.0-core`와 `maeum-call-ai-server:2.2.0-ml` 이미지를 현재 코드에서 빌드한다.
-- `scripts.prepare_hf_model_cache`로 고정된 모델 리비전을 호스트 캐시에 내려받는다. 캐시는 약 4.3GB이고 절대 경로로 지정한다.
-- 기존 Kubernetes 컨텍스트를 오용하지 않도록 전용 kubeconfig를 모든 명령에 명시한다.
+| 매니페스트 | 역할 |
+| --- | --- |
+| [postgres.yaml](postgres.yaml) | PostgreSQL Deployment, Service 및 테스트 데이터를 저장할 PVC |
+| [migrate.yaml](migrate.yaml) | Alembic `upgrade head` 실행 Job |
+| [api.yaml](api.yaml) | 모델 캐시 읽기 전용 마운트, API Deployment·Service, 헬스체크 |
+
+## 준비 및 실행
+
+### 1. 이미지와 로컬 모델 캐시
+
+Docker Engine, `kubectl`, `kind`가 필요합니다. API 매니페스트의 메모리 요청량은 5Gi, 한도는 7Gi이며 PostgreSQL과 클러스터 실행에 추가 여유가 필요합니다. 다음 명령은 저장소 루트에서 실행합니다.
+
+고정 NLU 모델 캐시는 약 4.3GB이며, [모델 캐시 준비 스크립트](../../scripts/prepare_hf_model_cache.py)로 다운로드합니다. 아래 호스트 캐시 경로는 실제 절대 경로로 바꿉니다. 로컬 실습 전용 kubeconfig를 사용해 기존 클러스터를 잘못 변경하지 않도록 합니다.
 
 ```bash
 export HF_MODEL_CACHE_DIR=/absolute/path/to/huggingface/cache
@@ -21,7 +30,7 @@ docker run --rm --user 0:0 \
   --entrypoint python maeum-call-ai-server:2.2.0-ml \
   -m scripts.prepare_hf_model_cache
 
-cat > /tmp/maeumcall-kind-config.yaml <<EOF
+cat > /tmp/maeumcall-kind-config.yaml <<EOF_KIND
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
@@ -30,7 +39,7 @@ nodes:
       - hostPath: $HF_MODEL_CACHE_DIR
         containerPath: /models
         readOnly: true
-EOF
+EOF_KIND
 
 kind create cluster --name maeumcall-lab \
   --config /tmp/maeumcall-kind-config.yaml \
@@ -39,7 +48,9 @@ kind load docker-image maeum-call-ai-server:2.2.0-core \
   maeum-call-ai-server:2.2.0-ml --name maeumcall-lab
 ```
 
-다음 Secret은 **로컬 기능 확인 전용 더미값**이다. 실제 OpenAI·Firebase·Kakao 호출에 사용하지 않는다. 값이 존재한다는 readiness 항목은 외부 서비스 인증 성공을 뜻하지 않는다. 실자격 증명은 저장소에 넣지 않는다.
+### 2. 실습용 Secret 및 데이터베이스
+
+다음 Secret은 **로컬 확인 전용 더미값**입니다. 실제 OpenAI·Firebase·Kakao 호출에 사용하지 않으며, 외부 인증 성공을 입증하지 않습니다. 실자격 증명은 저장소에 넣지 않습니다.
 
 ```bash
 kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
@@ -59,6 +70,11 @@ kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
   apply -f deploy/kind/postgres.yaml
 kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
   -n maeumcall-lab rollout status deployment/postgres --timeout=180s
+```
+
+### 3. 마이그레이션 및 API 실행
+
+```bash
 kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
   -n maeumcall-lab delete job maeumcall-migrate --ignore-not-found
 kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
@@ -71,14 +87,54 @@ kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
   -n maeumcall-lab rollout status deployment/maeumcall-api --timeout=300s
 ```
 
-확인할 때는 `kubectl ... port-forward -n maeumcall-lab service/maeumcall-api 18001:8001`을 별도 터미널에서 실행하고, `http://127.0.0.1:18001/health/ready`를 조회한다. 모델·DB 준비 상태는 HTTP 200이어야 한다. `POST /chat`의 응답 내용과 상태 전이도 별도로 확인한다. `ready`의 OpenAI·인증 항목은 여기서는 더미 구성 검사만 통과한다.
+## 검증과 상태
 
-2026-10-09 Apple Silicon Docker 환경에서 kind v0.33.0 / Kubernetes v1.37.0으로 확인했다. PostgreSQL Pod와 API Pod가 `1/1 Running`, 마이그레이션 Job은 `Complete`였다. `/health/ready`는 200, 병원 예약 요청 한 턴은 200으로 `asking_time` 상태가 되었고 약 36.9초 걸렸다. 이 한 번의 CPU 실행은 성능 벤치마크가 아니다.
+별도 터미널에서 로컬 포트 포워딩을 실행합니다.
 
-확인 후 노트북 메모리를 돌려주기 위해 API Deployment를 `replicas=0`으로 낮췄다. 다시 실습할 때는 `kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab -n maeumcall-lab scale deployment/maeumcall-api --replicas=1`로 시작하고 rollout을 기다린다.
+```bash
+kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
+  -n maeumcall-lab port-forward service/maeumcall-api 18001:8001
+```
 
-실습을 끝내고 **이 클러스터의 테스트 DB까지 삭제해도 될 때만** 다음 명령으로 전용 클러스터를 지운다.
+다른 터미널에서 서비스 준비 상태 및 병원 예약 한 턴을 확인합니다. OpenAI가 필요한 등록형 시나리오나 외부 인증 기능은 이 더미 자격 증명 환경의 검증 대상이 아닙니다.
+
+```bash
+curl --fail-with-body http://127.0.0.1:18001/health/ready
+curl --fail-with-body -H 'Content-Type: application/json' \
+  -d '{"category":"예약","title":"병원 예약","description":"훈련 예약","userMessage":"안과 진료 예약을 하고 싶습니다.","history":[]}' \
+  http://127.0.0.1:18001/chat
+```
+
+`/health/ready`의 OpenAI·인증 항목은 이 환경에서 더미 설정의 존재나 구성 상태만 확인하며 실제 외부 API 인증을 뜻하지 않습니다. 첫 통화 응답의 `conversationState`, `scenarioState`, `simulation.externalEffect`도 별도로 확인합니다.
+
+2026-10-09 Apple Silicon Docker 환경에서 kind v0.33.0/Kubernetes v1.37.0으로 실습한 기록이 있습니다. 당시 PostgreSQL과 API Pod가 `1/1 Running`, 마이그레이션 Job은 `Complete`, `/health/ready`와 병원 예약 한 턴은 HTTP 200으로 응답했습니다. 병원 예약은 `asking_time`으로 전이되었으며 약 36.9초가 걸렸습니다. 이는 당시 CPU 단일 실습 기록으로 최신 성능 벤치마크·운영 배포·현재 실행 중임을 의미하지 않습니다.
+
+## 중지·재개 및 정리
+
+포트 포워딩을 중단한 다음 API만 중지하면 모델이 점유한 메모리를 반환할 수 있습니다. PostgreSQL과 클러스터는 이 방법으로 종료되지 않습니다.
+
+```bash
+kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
+  -n maeumcall-lab scale deployment/maeumcall-api --replicas=0
+```
+
+재개할 때는 API replica를 1로 되돌리고 rollout을 확인합니다.
+
+```bash
+kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
+  -n maeumcall-lab scale deployment/maeumcall-api --replicas=1
+kubectl --kubeconfig "$LAB_KUBECONFIG" --context kind-maeumcall-lab \
+  -n maeumcall-lab rollout status deployment/maeumcall-api --timeout=300s
+```
+
+실습이 끝나고 **전용 클러스터의 테스트 DB까지 삭제해도 될 때만** 다음 명령으로 정리합니다. 로컬 Docker 이미지와 호스트 모델 캐시의 삭제는 별도 작업입니다.
 
 ```bash
 kind delete cluster --name maeumcall-lab --kubeconfig "$LAB_KUBECONFIG"
 ```
+
+## 관련 문서
+
+- [컨테이너 실행 환경](../../docs/architecture/container_runtime.md)
+- [AWS 비공개 소형 실습 기록](../../docs/architecture/aws_small_lab.md)
+- [프로젝트 README](../../README.md)
