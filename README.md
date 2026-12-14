@@ -625,6 +625,7 @@ Docker Compose 실행 주소는 `http://127.0.0.1:8001`, API 문서는 `http://1
 | [예약 정보 근거 기반 상태 갱신 진단](docs/portfolio/release_reservation_evidence_grounded_state_result.md) | 기노출 예약 8턴: 문맥/사후 검사/사전 근거 존재 관문 비교. raw 기존값 보존 7/9→9/9, 근거 불일치 승인 4→0이나 신규·정정 정보 동등 일치 14/18→11/18, 운영 미승인 |
 | [예약 원문 후보 ID 기반 신규·정정·유지 진단](docs/portfolio/release_reservation_candidate_id_result.md) | 사용자 검수 RG16 실제 Kanana: 정답 후보 포함 19/19, 선택·상태 반영 V1 15/19·V2 14/19, 명시 정정 0/4→3/4, 전체 체크포인트 7/16→10/16. V2는 리뷰 지시 충돌 수정 후 재현, 유지 오갱신 3→5 및 행동·자유 텍스트 회귀로 운영 미승인 |
 | [예약 행동·필드 의미 관문 2×2 비교](docs/portfolio/release_reservation_semantic_gate_result.md) | 사용자 검수 SG20, V1/V2 실제 160요청. V2 기존/행동/필드/결합 전체 일치 8/13/7/13건, 신규·정정 15/15/13/15개, 유지 오갱신 8/3/3/2건. 결합 P95 7.99→12.33초 및 정답 후보 거절·행동/자유 텍스트 오류로 운영 미승인 |
+| [예약 자유 텍스트 원문 근거 비교](docs/portfolio/release_reservation_free_text_result.md) | 사용자 검수 FT20 V1/V2 실제 160요청(승인 전 검토표는 원본 보존본, 현재 상태는 결과 문서 참조). V2 기존/인용/검증/ID 전체 일치 9/13/9/6건, 원문 미존재 승인 delta 14→7(인용), ID 포함 13/16·정확 선택 1/16. 검증 HTTP502 9/20, 기존 모델 유지 및 운영 미승인 |
 
 ---
 

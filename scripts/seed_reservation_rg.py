@@ -1,4 +1,4 @@
-"""Freeze reviewed RG/SG targets from /chat using mocked seed-turn extraction.
+"""Freeze reviewed RG/SG/FT targets from /chat using mocked seed-turn extraction.
 
 Run as a module from the repository root after the baseline is merged. This
 program never posts the target turns, loads an ML model, or queries availability.
@@ -104,17 +104,18 @@ def approved_seed_cases(dataset: dict[str, Any]) -> list[tuple[str, str, dict, s
     if ids == [f"RG{i:02d}" for i in range(1, 17)]:
         per_scenario = 4
         messages = [None] * len(rows)
-    elif ids == [f"SG{i:02d}" for i in range(1, 21)]:
+    elif ids in ([f"SG{i:02d}" for i in range(1, 21)], [f"FT{i:02d}" for i in range(1, 21)]):
         per_scenario = 5
+        cohort = ids[0][:2]
         require(
             dataset.get("approval", {}).get("status") == "user_adopted_all_20"
             and all(row.get("approval_status") == "user_adopted" for row in rows),
-            "SG dataset and all cases must be user adopted before seeding",
+            f"{cohort} dataset and all cases must be user adopted before seeding",
         )
         messages = [row.get("seed_utterance") for row in rows]
         require(
             all(isinstance(message, str) and message.strip() for message in messages),
-            "SG seed utterances must be nonblank strings",
+            f"{cohort} seed utterances must be nonblank strings",
         )
     else:
         raise ValueError("Unsupported reservation cohort or changed case order/IDs")

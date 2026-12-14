@@ -29,6 +29,13 @@ SEMANTIC_ARMS = {
     "hangul_candidate_ids_field": (False, True),
     "hangul_candidate_ids_combined": (True, True),
 }
+FREE_TEXT_ARMS = (
+    "hangul_candidate_ids_scope",
+    "hangul_candidate_ids_scope_free_quote",
+    "hangul_candidate_ids_scope_free_guard",
+    "hangul_candidate_ids_scope_free_ids",
+)
+GATED_ARMS = {**SEMANTIC_ARMS, **dict.fromkeys(FREE_TEXT_ARMS, (True, False))}
 
 
 RESERVATION_CONTEXT_FIELDS = {
@@ -39,7 +46,7 @@ RESERVATION_CONTEXT_FIELDS = {
 }
 
 
-def reservation_context(messages, operation, prior, *, candidate_fields=()):
+def reservation_context(messages, operation, prior, *, candidate_fields=(), mixed_ids=False):
     """Show only actual inherited fields as reference, never as current-turn evidence."""
     fields = {key: (prior or {}).get(key) for key in RESERVATION_CONTEXT_FIELDS[operation]}
     copied = [dict(message) for message in messages]
@@ -50,7 +57,7 @@ def reservation_context(messages, operation, prior, *, candidate_fields=()):
         + json.dumps(fields, ensure_ascii=False, sort_keys=True)
         + "\n이번 사용자 발화에서 새로 제공하거나 명시적으로 정정한 값만 출력한다. "
         + (
-            "번호형 필드("
+            ("ID 사용 필드(" if mixed_ids else "번호형 필드(")
             + ", ".join(candidate_fields)
             + ")는 continue_collecting에서 유지 K, 보류 U를 사용한다. "
             "그 외 업무 필드는 이전 값이 그대로라면 복사하지 말고 null로 둔다. "
@@ -62,19 +69,35 @@ def reservation_context(messages, operation, prior, *, candidate_fields=()):
     return copied
 
 
-def candidate_context(messages, operation, prior, plan):
+def candidate_context(messages, operation, prior, plan, *, additional_id_fields=()):
     """Replace the typed output instruction, retaining native metadata and free text."""
-    result = reservation_context(messages, operation, prior, candidate_fields=plan.fields)
+    result = reservation_context(
+        messages,
+        operation,
+        prior,
+        candidate_fields=(*plan.fields, *additional_id_fields),
+        mixed_ids=bool(additional_id_fields),
+    )
     result[-1]["content"] += (
         "\n\n현재 발화에서 찾은 필드별 원문 후보(데이터):\n"
         + json.dumps(plan.prompt_rows(), ensure_ascii=False)
-        + "\n번호형 필드에 대해서는 앞선 자연어 값 출력 지시 대신 이 ID 계약을 따른다. "
-        "continue_collecting일 때 각 필드의 selection_id를 고른다. "
+        + (
+            "\n번호형 필드("
+            + ", ".join(plan.fields)
+            + ")에 대해서만 앞선 자연어 값 출력 지시 대신 이 ID 계약을 따른다. "
+            if additional_id_fields
+            else "\n번호형 필드에 대해서는 앞선 자연어 값 출력 지시 대신 이 ID 계약을 따른다. "
+        )
+        + "continue_collecting일 때 각 필드의 selection_id를 고른다. "
         "N은 비어 있던 값의 신규 입력, C는 이전 값의 명시적 정정이다. "
         "K는 기존값 또는 공란 유지, U는 후보가 있지만 적용 여부가 불확실해 보류다. "
         "selection_id가 null인 후보는 선택할 수 없다. 기존값 언급, 부정, 미확정, 다른 업무의 후보는 반영하지 않는다. "
         '범위 밖이면 user_action은 "unknown", intent는 기존 시나리오 계약대로 출력하고 이번 턴 업무 필드만 null로 둔다. '
-        "번호형 이외의 필드는 기존 추출 계약을 따른다."
+        + (
+            "자유 텍스트 ID 필드는 이어지는 별도 원문 후보 선택 지시를 따른다."
+            if additional_id_fields
+            else "번호형 이외의 필드는 기존 추출 계약을 따른다."
+        )
     )
     return result
 
@@ -92,6 +115,38 @@ def candidate_decoder_validator(native, current, plan):
     return decode_then_validate
 
 
+def free_text_quote_validator(native, current, fields):
+    """Exact quote guard inside the unchanged native retry boundary."""
+    from experiments.release_schema_constraint.free_text_grounding import validate_free_text_quotes
+
+    def checked_native(decoded):
+        record = current["attempts"][-1]
+        try:
+            checked = validate_free_text_quotes(
+                decoded, current["user_message"], current["scenario_state"], fields
+            )
+        except ValueError:
+            record["free_quote_guard_status"] = "rejected"
+            raise
+        record["free_quote_guard_status"] = "valid"
+        return native(checked)
+
+    return checked_native
+
+
+def free_text_decoder_validator(typed_decoder, current, free_plan):
+    """Decode free fields first while keeping independently observed typed IDs."""
+    from experiments.release_schema_constraint.free_text_grounding import decode_free_text_analysis
+
+    def decode_free(parsed):
+        current["attempts"][-1]["free_text_selection"] = parsed
+        current["attempts"][-1]["candidate_selection"] = parsed
+        decoded = decode_free_text_analysis(free_plan, parsed, current["user_message"])
+        return typed_decoder(decoded)
+
+    return decode_free
+
+
 def run_semantic_stages(current, operation, state, plan, completion):
     """Run independent gate stages without mixing them into final native attempts."""
     from experiments.release_schema_constraint.semantic_gates import (
@@ -106,7 +161,7 @@ def run_semantic_stages(current, operation, state, plan, completion):
     )
     from llm.errors import AIResponseValidationError
 
-    scope_enabled, field_enabled = SEMANTIC_ARMS[current["arm"]]
+    scope_enabled, field_enabled = GATED_ARMS[current["arm"]]
     current["gate_attempts"] = []
     prior = current["scenario_state"]
 
@@ -260,13 +315,49 @@ def scheduled_requests(arms, cases, *, counterbalanced=False):
     """Interleave SG arms by a fixed cyclic Latin-square schedule."""
     if not counterbalanced:
         return [(arm, case) for arm in arms for case in cases]
-    if list(arms) != ["hangul_candidate_ids", *SEMANTIC_ARMS]:
-        raise ValueError("Semantic experiment requires its four frozen arms")
+    if tuple(arms) not in {
+        ("hangul_candidate_ids", *SEMANTIC_ARMS),
+        FREE_TEXT_ARMS,
+    }:
+        raise ValueError("Counterbalanced experiment requires its four frozen arms")
     return [
         (arms[(position + index) % len(arms)], case)
         for index, case in enumerate(cases)
         for position in range(len(arms))
     ]
+
+
+def isolate_free_text_schedule(schedule, protocol, block):
+    """Keep the original global arm order; never select cases by observed results."""
+    size = protocol["block_size"]
+    count = protocol["block_count"]
+    if type(block) is not int or not 0 <= block < count:
+        raise ValueError("Exactly one frozen case block is required")
+    if len(protocol["checkpoints"]) != size * count:
+        raise ValueError("Block coverage must equal the original cohort")
+    checkpoints = protocol["checkpoints"][block * size : (block + 1) * size]
+    selected = {tuple(pair) for pair in checkpoints}
+    rows = [(arm, row) for arm, row in schedule if (row["case_id"], row["turn"]) in selected]
+    if len(rows) != size * len(protocol["arms"]):
+        raise ValueError("Incomplete fixed block schedule")
+    return checkpoints, rows
+
+
+def provider_error_metadata(exc):
+    """Record bounded diagnostic metadata, never exception text or input tokens."""
+    cause = exc.__cause__
+    message = str(cause or exc).lower()
+    if "out of memory" in message:
+        kind = "mps_oom" if "mps" in message else "memory_allocation"
+    elif "mps" in message or "metal" in message:
+        kind = "mps_backend"
+    else:
+        kind = "other"
+    return {
+        "provider_error_type": type(exc).__name__,
+        "provider_cause_type": type(cause).__name__ if cause is not None else None,
+        "provider_error_kind": kind,
+    }
 
 
 def run(args):
@@ -295,6 +386,8 @@ def run(args):
         PROTOCOL.with_name("protocol_reservation_grounding_v2.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_candidate_ids_v2.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_semantic_gates_v2.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_free_text_v1.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_free_text_v2.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -308,9 +401,24 @@ def run(args):
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
     semantic_trial = protocol_path.name == "protocol_reservation_semantic_gates_v2.json"
+    block_trial = protocol_path.name == "protocol_reservation_free_text_v2.json"
+    case_block = getattr(args, "case_block", None)
+    if block_trial:
+        if case_block is None or not 0 <= case_block < protocol["block_count"]:
+            raise ValueError("V2 requires one fixed --case-block")
+    elif case_block is not None:
+        raise ValueError("--case-block is only valid for free-text V2")
+    free_text_trial = block_trial or protocol_path.name == "protocol_reservation_free_text_v1.json"
     candidate_trial = (
-        semantic_trial or protocol_path.name == "protocol_reservation_candidate_ids_v2.json"
+        semantic_trial
+        or free_text_trial
+        or protocol_path.name == "protocol_reservation_candidate_ids_v2.json"
     )
+    if free_text_trial and (
+        version("kiwipiepy") != protocol["kiwi_version"]
+        or version("kiwipiepy_model") != protocol["kiwi_model_version"]
+    ):
+        raise RuntimeError("Pinned Kiwi and model versions required")
     if candidate_trial and not config.HF_WARMUP_ON_STARTUP:
         raise RuntimeError("Candidate ID protocol requires model warmup before timing")
     reservation_grounding = protocol_path.name in {
@@ -328,7 +436,9 @@ def run(args):
         ):
             raise ValueError("Expected exact synthetic prior seed requests")
         dataset_name = (
-            "reservation_semantic_gate_reviewed.v1.json"
+            "reservation_free_text_reviewed.v1.json"
+            if free_text_trial
+            else "reservation_semantic_gate_reviewed.v1.json"
             if semantic_trial
             else "reservation_candidate_id_reviewed.v1.json"
         )
@@ -350,12 +460,14 @@ def run(args):
     if digest_bytes(gold_bytes) != protocol["reviewed_dataset_sha256"]:
         raise ValueError("Reviewed evaluation data hash mismatch")
     reviewed = json.loads(gold_bytes)
-    if semantic_trial and (
+    cohort_prefix = "FT" if free_text_trial else "SG"
+    if (semantic_trial or free_text_trial) and (
         reviewed.get("approval", {}).get("status") != "user_adopted_all_20"
-        or [case["id"] for case in reviewed["cases"]] != [f"SG{i:02d}" for i in range(1, 21)]
+        or [case["id"] for case in reviewed["cases"]]
+        != [f"{cohort_prefix}{i:02d}" for i in range(1, 21)]
         or any(case.get("approval_status") != "user_adopted" for case in reviewed["cases"])
     ):
-        raise ValueError("Semantic experiment requires the adopted SG20 cohort")
+        raise ValueError("Experiment requires the adopted 20-case cohort")
     gold = {case["id"]: case for case in reviewed["cases"]}
     if candidate_trial:
         if len(cases) != len(gold):
@@ -442,11 +554,24 @@ def run(args):
         ):
             manifest[name + "_sha256"] = digest_bytes(Path(__file__).with_name(name).read_bytes())
         manifest["scope"] = protocol["scope"]
-    schedule = scheduled_requests(protocol["arms"], cases, counterbalanced=semantic_trial)
-    if semantic_trial:
+    schedule = scheduled_requests(
+        protocol["arms"], cases, counterbalanced=semantic_trial or free_text_trial
+    )
+    if block_trial:
+        manifest["case_block"] = case_block
+        manifest["model_revision"] = protocol["model_revision"]
+        manifest["fixed_cases"], schedule = isolate_free_text_schedule(
+            schedule, protocol, case_block
+        )
+    if semantic_trial or free_text_trial:
         manifest["request_schedule"] = [[arm, row["case_id"], row["turn"]] for arm, row in schedule]
         for name in ("semantic_gates.py", "semantic_gate_metrics.py"):
             manifest[name + "_sha256"] = digest_bytes(Path(__file__).with_name(name).read_bytes())
+    if free_text_trial:
+        for name in ("free_text_grounding.py", "free_text_metrics.py"):
+            manifest[name + "_sha256"] = digest_bytes(Path(__file__).with_name(name).read_bytes())
+        manifest["software"]["kiwipiepy"] = version("kiwipiepy")
+        manifest["software"]["kiwipiepy_model"] = version("kiwipiepy_model")
     private_write(output / "manifest.json", manifest)
     current = None
     tokenizer_data = None
@@ -478,7 +603,7 @@ def run(args):
                     "hangul_context_masked",
                     "hangul_candidate_ids",
                     "hangul_candidate_ids_remap",
-                    *SEMANTIC_ARMS,
+                    *GATED_ARMS,
                 },
                 current_fields=context.get("current_fields"),
                 alternative_times=context.get("alternative_times"),
@@ -490,7 +615,7 @@ def run(args):
 
             schema = mask_collection_schema(schema, current["user_message"])
         plan = None
-        if current["arm"] in {"hangul_candidate_ids", "hangul_candidate_ids_remap", *SEMANTIC_ARMS}:
+        if current["arm"] in {"hangul_candidate_ids", "hangul_candidate_ids_remap", *GATED_ARMS}:
             from experiments.release_schema_constraint.candidate_ids import build_candidate_id_plan
 
             reverse = (
@@ -552,19 +677,60 @@ def run(args):
         def recorded_completion(prompt_messages, active_schema, record):
             from functools import partial
 
-            with patch.object(model, "generate", partial(generate, active_schema, record)):
-                raw = completion(prompt_messages)
+            try:
+                with patch.object(model, "generate", partial(generate, active_schema, record)):
+                    raw = completion(prompt_messages)
+            except Exception as exc:
+                if block_trial:
+                    record.update(provider_error_metadata(exc))
+                raise
             record["raw"] = raw
             return raw
 
-        if semantic_trial and current["arm"] in SEMANTIC_ARMS:
+        if (semantic_trial or free_text_trial) and current["arm"] in GATED_ARMS:
             if plan is None:
                 raise ValueError("Semantic gate requires original candidate plan")
             plan = run_semantic_stages(current, operation, state, plan, recorded_completion)
             schema = plan.schema
             current["schema"] = schema
+        free_plan = None
+        free_fields = ()
+        if free_text_trial:
+            from experiments.release_schema_constraint.free_text_grounding import (
+                build_free_text_plan,
+                free_text_fields,
+                free_text_id_instruction,
+                free_text_quote_instruction,
+            )
+
+            free_fields = free_text_fields(plan.schema)
+            if current["arm"].endswith("_free_ids"):
+                from dataclasses import asdict
+
+                free_plan = build_free_text_plan(
+                    plan,
+                    current["scenario_state"],
+                    max_candidates=protocol["free_text_max_candidates"],
+                    max_window_tokens=protocol["free_text_max_window_tokens"],
+                )
+                current["free_source_generated"] = [asdict(c) for c in free_plan.generated]
+                current["free_source_rows"] = free_plan.prompt_rows()
+                current["free_field_choices"] = free_plan.field_choices
+                schema = free_plan.schema
+                current["schema"] = schema
         if plan is not None:
-            messages = candidate_context(messages, operation, current.get("scenario_state"), plan)
+            messages = candidate_context(
+                messages,
+                operation,
+                current.get("scenario_state"),
+                plan,
+                additional_id_fields=free_fields if free_plan is not None else (),
+            )
+            if free_text_trial:
+                if free_plan is not None:
+                    messages[-1]["content"] += free_text_id_instruction(free_plan)
+                elif current["arm"].endswith(("_free_quote", "_free_guard")):
+                    messages[-1]["content"] += free_text_quote_instruction(free_fields)
             if "scope_gate_action" in current:
                 messages[-1]["content"] += (
                     "\n앞 단계에서 판별한 현재 업무 행동: "
@@ -584,7 +750,11 @@ def run(args):
             return recorded_completion(prompt_messages, schema, attempt)
 
         if plan is not None:
+            if free_text_trial and current["arm"].endswith("_free_guard"):
+                validator = free_text_quote_validator(validator, current, free_fields)
             validator = candidate_decoder_validator(validator, current, plan)
+            if free_plan is not None:
+                validator = free_text_decoder_validator(validator, current, free_plan)
         return base(
             messages,
             completion=wrapped_completion,
@@ -644,6 +814,15 @@ def run(args):
         if not hf.local_model_ready():
             raise RuntimeError("Model not ready")
         tokenizer, model = hf.load_hf_model()
+        kiwi_warmup_seconds = None
+        if free_text_trial:
+            from experiments.release_schema_constraint.free_text_grounding import (
+                generate_free_text_spans,
+            )
+
+            start_kiwi = time.perf_counter()
+            generate_free_text_spans("준비 상태 확인")
+            kiwi_warmup_seconds = time.perf_counter() - start_kiwi
         if reservation_grounding or candidate_trial:
             import torch
 
@@ -664,6 +843,7 @@ def run(args):
                         if candidate_trial
                         else {}
                     ),
+                    **({"kiwi_warmup_seconds": kiwi_warmup_seconds} if free_text_trial else {}),
                 },
             )
         start = time.perf_counter()
@@ -795,7 +975,7 @@ def run(args):
             summary["arms"][arm]["candidate_metrics"] = summarize(
                 [row for row in observations if row["arm"] == arm], gold
             )
-        if semantic_trial:
+        if semantic_trial or free_text_trial:
             from experiments.release_schema_constraint.semantic_gate_metrics import summarize_gates
 
             for arm in protocol["arms"]:
@@ -812,6 +992,13 @@ def run(args):
                 ],
                 gold,
             )
+    if free_text_trial:
+        from experiments.release_schema_constraint.free_text_metrics import summarize_free_text
+
+        for arm in protocol["arms"]:
+            summary["arms"][arm]["free_text"] = summarize_free_text(
+                [row for row in observations if row["arm"] == arm], gold
+            )
     private_write(output / "result.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
 
@@ -821,6 +1008,7 @@ def main():
     parser.add_argument("--source-journal", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--protocol", type=Path, default=PROTOCOL)
+    parser.add_argument("--case-block", type=int)
     run(parser.parse_args())
 
 
