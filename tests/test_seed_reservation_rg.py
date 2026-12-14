@@ -139,3 +139,14 @@ def test_publish_seed_preserves_competing_writer(tmp_path, monkeypatch):
             seed.publish_seed(output, b"complete data")
     assert output.read_bytes() == b"competing writer"
     assert list(tmp_path.iterdir()) == [output]
+
+
+def test_pending_ft_cohort_rejected_before_seed_calls():
+    # Clone existing shape only for a negative unit test; not an approved FT dataset.
+    draft = json.loads((EVAL_DIR / "reservation_semantic_gate_reviewed.v1.json").read_bytes())
+    draft["approval"]["status"] = "pending"
+    for index, row in enumerate(draft["cases"], 1):
+        row["id"] = f"FT{index:02d}"
+        row["approval_status"] = "pending"
+    with pytest.raises(ValueError, match="FT dataset and all cases must be user adopted"):
+        seed.approved_seed_cases(draft)
