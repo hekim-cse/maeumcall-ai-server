@@ -1,4 +1,4 @@
-"""Offline block-integrity tests with deliberately synthetic failed /chat rows."""
+"""Offline block-integrity tests with synthetic mixed-result /chat rows."""
 
 import copy
 import json
@@ -35,6 +35,115 @@ def _rewrite_linked(directory, name, key, update):
     result = _read(directory / "result.json")
     result[key] = agg._sha(path.read_bytes())
     _dump(directory / "result.json", result)
+
+
+def _synthetic_span(message, surface, candidate_id):
+    start = message.index(surface)
+    return {
+        "id": candidate_id,
+        "start": start,
+        "end": start + len(surface),
+        "surface": surface,
+    }
+
+
+def _add_success_rows(row):
+    """FT01 exact; FT17 correct state and typed quantity, wrong free-text role.
+
+    These are literal, invented test observations, not model runs or generated
+    labels. Placing them in different shards exercises non-zero aggregation.
+    """
+    case_id, message = row["case_id"], row["user_message"]
+    if case_id == "FT01":
+        native_delta = {
+            "user_action": "continue_collecting",
+            "intent": "reservation",
+            "date": None,
+            "time": None,
+            "department": "이비인후과",
+            "user_name": "남궁서림",
+        }
+        updates = {"department": "이비인후과", "user_name": "남궁서림"}
+        typed_choices = {"date": "K", "time": "K"}
+        free_choices = dict.fromkeys(("department", "user_name"), ("K", "NF001", "NF002", "U"))
+        free_selected = {"department": "NF001", "user_name": "NF002"}
+        free_spans = [
+            _synthetic_span(message, "이비인후과", "F001"),
+            _synthetic_span(message, "남궁서림", "F002"),
+        ]
+    elif case_id == "FT17":
+        native_delta = {
+            "user_action": "continue_collecting",
+            "intent": "reservation",
+            "date": None,
+            "start_time": None,
+            "duration": None,
+            "party_size": "세 명",
+            "user_name": "팀장",
+        }
+        updates = {"party_size": "세 명", "user_name": "팀장"}
+        typed_choices = {"date": "K", "start_time": "K", "duration": "K", "party_size": "N01"}
+        row["candidate_rows"] = [
+            {
+                "field": "party_size",
+                "start": 36,
+                "end": 39,
+                "surface": "세 명",
+                "canonical": 3,
+                "candidate_id": "01",
+                "selection_id": "N01",
+            }
+        ]
+        free_choices = {"user_name": ("CF001", "CF002", "K", "U")}
+        free_selected = {"user_name": "CF001"}  # Deliberately wrong role.
+        free_spans = [
+            _synthetic_span(message, "팀장", "F001"),
+            _synthetic_span(message, "선우지호", "F002"),
+        ]
+    else:
+        return
+
+    row.update(
+        http_status=200,
+        response={
+            "conversationState": "confirming_info",
+            "shouldEndCall": False,
+            "scenarioState": {
+                **row["scenario_state"],
+                **updates,
+                "conversation_state": "confirming_info",
+                "user_action": "continue_collecting",
+            },
+        },
+        scope_gate_action="continue_collecting",
+        post_gate_rows=copy.deepcopy(row["candidate_rows"]),
+        gate_attempts=[{"stage": "scope", "validator_status": "valid"}],
+        attempts=[
+            {
+                "validator_status": "valid",
+                "native_delta": native_delta,
+                "decoded_delta": native_delta,
+                "candidate_selection": {**native_delta, **typed_choices},
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "generation_seconds": 0.25,
+            }
+        ],
+    )
+    if row["arm"].endswith("_free_ids"):
+        row.update(
+            free_source_generated=[
+                {**{k: v for k, v in span.items() if k != "id"}, "candidate_id": span["id"]}
+                for span in free_spans
+            ],
+            free_source_rows=free_spans,
+            free_field_choices=free_choices,
+        )
+        row["attempts"][0]["free_text_selection"] = {
+            **native_delta,
+            **typed_choices,
+            **free_selected,
+        }
 
 
 @pytest.fixture
@@ -107,6 +216,7 @@ def fixture(tmp_path, monkeypatch):
                 "attempts": [],
                 "candidate_rows": [],
             }
+            _add_success_rows(row)
             row["score"] = score(row, gold[row["case_id"]])
             rows.append(row)
         _dump(directory / "manifest.json", manifest)
@@ -141,13 +251,43 @@ def test_full_archive_recomputed_and_preserved(fixture):
     )
     assert "kiwi_warmup_seconds" not in result["common_runtime"]
     for arm in result["arms"].values():
-        assert arm["http_status"] == {"502": 20}
-        assert arm["exact_checkpoints"] == 0
+        # FT01 has 14 correct checks; FT17 has 14 of 15 (wrong name).
+        assert arm["http_status"] == {"502": 18, "200": 2}
+        assert arm["exact_checkpoints"] == 1
+        assert arm["state_matches"] == 2
+        assert arm["fields_correct"] == 28
+        assert arm["fields_total"] == 290
+        assert arm["attempts"] == 2
+        assert arm["input_tokens"] == 200
+        assert arm["output_tokens"] == 20
+        assert arm["generation_seconds"] == 0.5
+        assert arm["candidate_metrics"]["validator_accepted"] == 2
+        assert arm["candidate_metrics"]["native_delta_recorded"] == 2
+        assert arm["candidate_metrics"]["candidate"]["source_included"] == 1
+        assert arm["candidate_metrics"]["candidate"]["accepted_exact_selected"] == 1
+        assert arm["candidate_metrics"]["candidate"]["delivered_exact_selected"] == 1
+        assert arm["semantic_gates"]["scope_correct"] == 2
+        assert arm["free_text"]["accepted_delta_observed"] == 3
+        assert arm["free_text"]["accepted_delta_correct"] == 2
+        assert arm["free_text"]["accepted_delta_other_source_value"] == 1
+        assert arm["free_text"]["free_state_correct"] == 2
+        assert arm["free_text"]["free_fields_observed"] == 3
         assert arm["requests"] == 20
         assert arm["request_seconds"] == 40.0
         assert arm["semantic_gates"]["request_p50_seconds"] == 2.0
         assert arm["semantic_gates"]["request_p95_nearest_rank_seconds"] == 3.5
         assert arm["free_text"]["free_fields_planned"] == 35
+    free_ids = result["arms"][agg.FREE_TEXT_ARMS[-1]]["free_text"]
+    assert free_ids["source_planned"] == 16
+    assert free_ids["source_generated"] == 3
+    assert free_ids["source_retained"] == 3
+    assert free_ids["source_selectable"] == 3
+    assert free_ids["source_exact_first"] == 2
+    assert free_ids["source_exact_accepted"] == 2
+    assert free_ids["source_exact_delivered"] == 2
+    assert free_ids["source_wrong_first"] == 1
+    assert free_ids["source_wrong_accepted"] == 1
+    assert free_ids["source_unobserved_accepted"] == 13
     assert {p: p.read_bytes() for p in fixture.rglob("*") if p.is_file()} == before
 
 
@@ -168,7 +308,7 @@ def test_relinked_invalid_rows_rejected(fixture, mutation):
     elif mutation == "prior":
         rows[0]["scenario_state"]["test_field"] = "unexpected"
     else:
-        rows[0]["score"]["exact"] = True
+        rows[0]["score"]["exact"] = not rows[0]["score"]["exact"]
     _rewrite_raw(directory, rows)
     with pytest.raises(ValueError, match="schedule mismatch|prior or utterance mismatch|raw score"):
         agg.aggregate(fixture)
