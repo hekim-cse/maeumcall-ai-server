@@ -327,6 +327,39 @@ def scheduled_requests(arms, cases, *, counterbalanced=False):
     ]
 
 
+def isolate_free_text_schedule(schedule, protocol, block):
+    """Keep the original global arm order; never select cases by observed results."""
+    size = protocol["block_size"]
+    count = protocol["block_count"]
+    if type(block) is not int or not 0 <= block < count:
+        raise ValueError("Exactly one frozen case block is required")
+    if len(protocol["checkpoints"]) != size * count:
+        raise ValueError("Block coverage must equal the original cohort")
+    checkpoints = protocol["checkpoints"][block * size : (block + 1) * size]
+    selected = {tuple(pair) for pair in checkpoints}
+    rows = [(arm, row) for arm, row in schedule if (row["case_id"], row["turn"]) in selected]
+    if len(rows) != size * len(protocol["arms"]):
+        raise ValueError("Incomplete fixed block schedule")
+    return checkpoints, rows
+
+
+def provider_error_metadata(exc):
+    """Record bounded diagnostic metadata, never exception text or input tokens."""
+    cause = exc.__cause__
+    message = str(cause or exc).lower()
+    if "out of memory" in message:
+        kind = "mps_oom" if "mps" in message else "memory_allocation"
+    elif "mps" in message or "metal" in message:
+        kind = "mps_backend"
+    else:
+        kind = "other"
+    return {
+        "provider_error_type": type(exc).__name__,
+        "provider_cause_type": type(cause).__name__ if cause is not None else None,
+        "provider_error_kind": kind,
+    }
+
+
 def run(args):
     from importlib.metadata import version
 
@@ -354,6 +387,7 @@ def run(args):
         PROTOCOL.with_name("protocol_reservation_candidate_ids_v2.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_semantic_gates_v2.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_free_text_v1.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_free_text_v2.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -367,7 +401,14 @@ def run(args):
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
     semantic_trial = protocol_path.name == "protocol_reservation_semantic_gates_v2.json"
-    free_text_trial = protocol_path.name == "protocol_reservation_free_text_v1.json"
+    block_trial = protocol_path.name == "protocol_reservation_free_text_v2.json"
+    case_block = getattr(args, "case_block", None)
+    if block_trial:
+        if case_block is None or not 0 <= case_block < protocol["block_count"]:
+            raise ValueError("V2 requires one fixed --case-block")
+    elif case_block is not None:
+        raise ValueError("--case-block is only valid for free-text V2")
+    free_text_trial = block_trial or protocol_path.name == "protocol_reservation_free_text_v1.json"
     candidate_trial = (
         semantic_trial
         or free_text_trial
@@ -516,6 +557,12 @@ def run(args):
     schedule = scheduled_requests(
         protocol["arms"], cases, counterbalanced=semantic_trial or free_text_trial
     )
+    if block_trial:
+        manifest["case_block"] = case_block
+        manifest["model_revision"] = protocol["model_revision"]
+        manifest["fixed_cases"], schedule = isolate_free_text_schedule(
+            schedule, protocol, case_block
+        )
     if semantic_trial or free_text_trial:
         manifest["request_schedule"] = [[arm, row["case_id"], row["turn"]] for arm, row in schedule]
         for name in ("semantic_gates.py", "semantic_gate_metrics.py"):
@@ -630,8 +677,13 @@ def run(args):
         def recorded_completion(prompt_messages, active_schema, record):
             from functools import partial
 
-            with patch.object(model, "generate", partial(generate, active_schema, record)):
-                raw = completion(prompt_messages)
+            try:
+                with patch.object(model, "generate", partial(generate, active_schema, record)):
+                    raw = completion(prompt_messages)
+            except Exception as exc:
+                if block_trial:
+                    record.update(provider_error_metadata(exc))
+                raise
             record["raw"] = raw
             return raw
 
@@ -956,6 +1008,7 @@ def main():
     parser.add_argument("--source-journal", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--protocol", type=Path, default=PROTOCOL)
+    parser.add_argument("--case-block", type=int)
     run(parser.parse_args())
 
 

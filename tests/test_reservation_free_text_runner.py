@@ -209,3 +209,43 @@ def test_unobserved_candidate_pool_is_not_classified_as_a_model_choice():
     assert summary["source_unobserved_first"] == summary["source_unobserved_accepted"] == 1
     assert summary["source_not_selected_first"] == summary["source_not_selected_accepted"] == 0
     assert summary["source_generated"] == 0
+
+
+def test_isolated_blocks_preserve_global_schedule():
+    from experiments.release_schema_constraint.runner import isolate_free_text_schedule
+
+    protocol = json.loads(
+        (
+            ROOT / "experiments/release_schema_constraint/protocol_reservation_free_text_v2.json"
+        ).read_text()
+    )
+    cases = [{"case_id": case_id, "turn": turn} for case_id, turn in protocol["checkpoints"]]
+    schedule = scheduled_requests(protocol["arms"], cases, counterbalanced=True)
+    combined = []
+    for block in range(4):
+        checkpoints, rows = isolate_free_text_schedule(schedule, protocol, block)
+        assert checkpoints == protocol["checkpoints"][block * 5 : (block + 1) * 5]
+        assert len(rows) == 20
+        combined.extend(rows)
+    assert combined == schedule
+    for invalid in (-1, 4, None, True):
+        with pytest.raises(ValueError):
+            isolate_free_text_schedule(schedule, protocol, invalid)
+    with pytest.raises(ValueError):
+        isolate_free_text_schedule(schedule[:-1], protocol, 3)
+
+
+def test_provider_error_diagnostic_does_not_record_message():
+    from experiments.release_schema_constraint.runner import provider_error_metadata
+
+    try:
+        try:
+            raise RuntimeError("MPS backend out of memory: private content")
+        except RuntimeError as cause:
+            raise ValueError("provider failed: private content") from cause
+    except ValueError as error:
+        assert provider_error_metadata(error) == {
+            "provider_error_type": "ValueError",
+            "provider_cause_type": "RuntimeError",
+            "provider_error_kind": "mps_oom",
+        }

@@ -1,0 +1,115 @@
+{
+  "version": 2,
+  "scope": "FT01–FT20 AI-authored, user-reviewed development contrast; fixed sequential fresh-process blocks to isolate runtime failures; not independent release test or deployment approval",
+  "reviewed_dataset_sha256": "c3b590c84fd01b2498a8accf8b551e7efce4b8b2fdea1997352b79257906cdd3",
+  "source_journal_sha256": "b6f103178d0aa5be150b1bd60f7f8dc17e71e5bc69a448a8a711e47291ac0af1",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "FT01",
+      2
+    ],
+    [
+      "FT02",
+      2
+    ],
+    [
+      "FT03",
+      2
+    ],
+    [
+      "FT04",
+      2
+    ],
+    [
+      "FT05",
+      2
+    ],
+    [
+      "FT06",
+      2
+    ],
+    [
+      "FT07",
+      2
+    ],
+    [
+      "FT08",
+      2
+    ],
+    [
+      "FT09",
+      2
+    ],
+    [
+      "FT10",
+      2
+    ],
+    [
+      "FT11",
+      2
+    ],
+    [
+      "FT12",
+      2
+    ],
+    [
+      "FT13",
+      2
+    ],
+    [
+      "FT14",
+      2
+    ],
+    [
+      "FT15",
+      2
+    ],
+    [
+      "FT16",
+      2
+    ],
+    [
+      "FT17",
+      2
+    ],
+    [
+      "FT18",
+      2
+    ],
+    [
+      "FT19",
+      2
+    ],
+    [
+      "FT20",
+      2
+    ]
+  ],
+  "arms": [
+    "hangul_candidate_ids_scope",
+    "hangul_candidate_ids_scope_free_quote",
+    "hangul_candidate_ids_scope_free_guard",
+    "hangul_candidate_ids_scope_free_ids"
+  ],
+  "max_attempts": 2,
+  "max_new_tokens": 180,
+  "scope_gate_attempts": 1,
+  "warmup_required": true,
+  "kiwi_version": "0.23.2",
+  "kiwi_model_version": "0.23.0",
+  "free_text_max_candidates": 96,
+  "free_text_max_window_tokens": 5,
+  "order": "Per-case deterministic four-arm cyclic Latin square, each arm at each position five times; warm Kanana and Kiwi, ASGI request wall time (not production throughput)",
+  "retry_policy": "same scope single call and final native max 2; no fallback or synthetic success; all provider/validation failures recorded",
+  "changed_factor": "A unchanged SG V2 B scope gate and typed IDs, B adds exact free-text quote instruction, C same B prompt and strict source/preserved-prior validator inside native retries, D original typed IDs plus shared Kiwi nominal/eojeol-prefix source-ID lattice for free-text; all other service native validator and state update kept",
+  "acceptance": "Report free-text N/C/K, state and accepted delta, unsupported/partial/prior-copy/explicit reviewed distractor, model failures, first/accepted exact candidate source, original generation, retention cap, post-scope selectability and unobserved separately. Exercise same inputs. Keep existing service model. No release claim; staged experiment only.",
+  "previous_sg_v2_raw_sha256": "cb939982b699e06e0a77922761a2d222d1f74561253b881ee7d8f55ddc6d8a01",
+  "previous_sg_v2_result_sha256": "8523328e765d9e47d2c0b1a1273efeae20e25518502ba355bca8fc28a77c29d2",
+  "block_size": 5,
+  "block_count": 4,
+  "runtime_isolation": "Exactly four fresh processes, 5 consecutive cases each; preserve global cyclic ordering and 1 request per arm/case; no rerun of individual failures; same pinned weights, requests and prompts; warm model and Kiwi per block. Aggregate all 80 rows. Provider errors record only bounded type and cause category.",
+  "previous_ft_v1_raw_sha256": "56e4b08c4a6d97b963d93c7a357ea0a2b88d5cf1f2b78e528744cab83a3d1897",
+  "previous_ft_v1_result_sha256": "9456a1010f2fe7da125fd2e469e670839774c46313d3324e97d4b9fb5cfdb331"
+}
