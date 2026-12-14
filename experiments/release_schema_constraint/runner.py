@@ -35,7 +35,16 @@ FREE_TEXT_ARMS = (
     "hangul_candidate_ids_scope_free_guard",
     "hangul_candidate_ids_scope_free_ids",
 )
-GATED_ARMS = {**SEMANTIC_ARMS, **dict.fromkeys(FREE_TEXT_ARMS, (True, False))}
+SELECTIVE_ARMS = (
+    "hangul_candidate_ids_scope_free_quote",
+    "hangul_candidate_ids_scope_free_guard",
+    "hangul_candidate_ids_scope_free_selective",
+    "hangul_candidate_ids_scope_free_semantic",
+)
+GATED_ARMS = {
+    **SEMANTIC_ARMS,
+    **dict.fromkeys((*FREE_TEXT_ARMS, *SELECTIVE_ARMS), (True, False)),
+}
 
 
 RESERVATION_CONTEXT_FIELDS = {
@@ -132,6 +141,90 @@ def free_text_quote_validator(native, current, fields):
         return native(checked)
 
     return checked_native
+
+
+def selective_field_validator(
+    native, current, plan, operation, state, free_fields, completion, *, semantic
+):
+    """Validate original contract, mask unsafe proposals, revalidate delivered delta."""
+    from experiments.release_schema_constraint.selective_fields import (
+        apply_selective_decisions,
+        build_selective_proposals,
+        finish_selective_delta,
+        mask_free_text_fields,
+        parse_selective_decisions,
+        selective_messages,
+        selective_schema,
+    )
+    from llm.errors import AIResponseValidationError
+
+    def validate(decoded):
+        # Reject malformed native contracts before a field is nulled. Native
+        # validators are pure normalization/validation functions.
+        native(decoded)
+        record = current["attempts"][-1]
+        prior = current["scenario_state"]
+        utterance = current["user_message"]
+        masked, rejected = mask_free_text_fields(decoded, utterance, prior, free_fields)
+        record["selective_quote_rejects"] = sorted(rejected)
+        record["selective_quote_rejections"] = rejected
+        proposals = build_selective_proposals(
+            operation, state, prior, plan, record["candidate_selection"], masked
+        )
+        record["selective_proposals"] = proposals
+        decisions = {}
+        if semantic and proposals:
+            stage = {"stage": "selective", "schema": selective_schema(proposals)}
+            current["gate_attempts"].append(stage)
+            try:
+                raw = completion(
+                    selective_messages(operation, state, prior, utterance, proposals),
+                    stage["schema"],
+                    stage,
+                )
+                decisions = parse_selective_decisions(raw, proposals)
+            except (TypeError, ValueError) as exc:
+                stage["validator_status"] = type(exc).__name__
+                record["validation_failure_stage"] = "semantic"
+                raise AIResponseValidationError("Selective field gate experiment failed") from exc
+            except Exception as exc:
+                stage["validator_status"] = type(exc).__name__
+                record["validation_failure_stage"] = "semantic"
+                raise
+            stage["decision"] = decisions
+            stage["validator_status"] = "valid"
+            masked = apply_selective_decisions(masked, proposals, decisions)
+        record["selective_decisions"] = decisions
+        record["selective_masked"] = sorted(
+            set(rejected) | {field for field, decision in decisions.items() if decision != "A"}
+        )
+        final = finish_selective_delta(operation, state, decoded, masked)
+        record["selective_action_downgraded"] = final["user_action"] != decoded["user_action"]
+        record["selective_after_delta"] = final
+        return native(final)
+
+    return validate
+
+
+def configure_selective_validator(native, current, plan, operation, state, free_fields, completion):
+    """One arm mapping for both real runner and mock-route contract tests."""
+    arm = current["arm"]
+    if arm not in SELECTIVE_ARMS:
+        raise ValueError("Unknown selective experiment arm")
+    if arm == SELECTIVE_ARMS[1]:
+        native = free_text_quote_validator(native, current, free_fields)
+    elif arm in SELECTIVE_ARMS[2:]:
+        native = selective_field_validator(
+            native,
+            current,
+            plan,
+            operation,
+            state,
+            free_fields,
+            completion,
+            semantic=arm == SELECTIVE_ARMS[3],
+        )
+    return candidate_decoder_validator(native, current, plan)
 
 
 def free_text_decoder_validator(typed_decoder, current, free_plan):
@@ -318,6 +411,7 @@ def scheduled_requests(arms, cases, *, counterbalanced=False):
     if tuple(arms) not in {
         ("hangul_candidate_ids", *SEMANTIC_ARMS),
         FREE_TEXT_ARMS,
+        SELECTIVE_ARMS,
     }:
         raise ValueError("Counterbalanced experiment requires its four frozen arms")
     return [
@@ -388,6 +482,7 @@ def run(args):
         PROTOCOL.with_name("protocol_reservation_semantic_gates_v2.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_free_text_v1.json").resolve(),
         PROTOCOL.with_name("protocol_reservation_free_text_v2.json").resolve(),
+        PROTOCOL.with_name("protocol_reservation_selective_v1.json").resolve(),
     }:
         raise ValueError("Only explicitly frozen diagnostic protocols are supported")
     protocol = json.loads(protocol_path.read_bytes())
@@ -401,13 +496,14 @@ def run(args):
     if version("lm-format-enforcer") != "0.11.3":
         raise RuntimeError("Pinned LMFE version required")
     semantic_trial = protocol_path.name == "protocol_reservation_semantic_gates_v2.json"
-    block_trial = protocol_path.name == "protocol_reservation_free_text_v2.json"
+    selective_trial = protocol_path.name == "protocol_reservation_selective_v1.json"
+    block_trial = selective_trial or protocol_path.name == "protocol_reservation_free_text_v2.json"
     case_block = getattr(args, "case_block", None)
     if block_trial:
         if case_block is None or not 0 <= case_block < protocol["block_count"]:
-            raise ValueError("V2 requires one fixed --case-block")
+            raise ValueError("Isolated protocol requires one fixed --case-block")
     elif case_block is not None:
-        raise ValueError("--case-block is only valid for free-text V2")
+        raise ValueError("--case-block is only valid for isolated protocols")
     free_text_trial = block_trial or protocol_path.name == "protocol_reservation_free_text_v1.json"
     candidate_trial = (
         semantic_trial
@@ -436,7 +532,9 @@ def run(args):
         ):
             raise ValueError("Expected exact synthetic prior seed requests")
         dataset_name = (
-            "reservation_free_text_reviewed.v1.json"
+            "reservation_selective_reviewed.v1.json"
+            if selective_trial
+            else "reservation_free_text_reviewed.v1.json"
             if free_text_trial
             else "reservation_semantic_gate_reviewed.v1.json"
             if semantic_trial
@@ -460,14 +558,15 @@ def run(args):
     if digest_bytes(gold_bytes) != protocol["reviewed_dataset_sha256"]:
         raise ValueError("Reviewed evaluation data hash mismatch")
     reviewed = json.loads(gold_bytes)
-    cohort_prefix = "FT" if free_text_trial else "SG"
+    cohort_prefix = "PS" if selective_trial else "FT" if free_text_trial else "SG"
+    cohort_size = 24 if selective_trial else 20
     if (semantic_trial or free_text_trial) and (
-        reviewed.get("approval", {}).get("status") != "user_adopted_all_20"
+        reviewed.get("approval", {}).get("status") != f"user_adopted_all_{cohort_size}"
         or [case["id"] for case in reviewed["cases"]]
-        != [f"{cohort_prefix}{i:02d}" for i in range(1, 21)]
+        != [f"{cohort_prefix}{i:02d}" for i in range(1, cohort_size + 1)]
         or any(case.get("approval_status") != "user_adopted" for case in reviewed["cases"])
     ):
-        raise ValueError("Experiment requires the adopted 20-case cohort")
+        raise ValueError("Experiment requires its exact adopted cohort")
     gold = {case["id"]: case for case in reviewed["cases"]}
     if candidate_trial:
         if len(cases) != len(gold):
@@ -517,7 +616,6 @@ def run(args):
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or output.exists():
         raise ValueError("Use a new private output directory outside repository")
-    output.mkdir(mode=0o700, parents=False)
     manifest = {
         "protocol_sha256": digest_bytes(protocol_path.read_bytes()),
         "checkout": subprocess.check_output(
@@ -572,6 +670,23 @@ def run(args):
             manifest[name + "_sha256"] = digest_bytes(Path(__file__).with_name(name).read_bytes())
         manifest["software"]["kiwipiepy"] = version("kiwipiepy")
         manifest["software"]["kiwipiepy_model"] = version("kiwipiepy_model")
+    if selective_trial:
+        for name in ("selective_fields.py", "selective_metrics.py"):
+            manifest[name + "_sha256"] = digest_bytes(Path(__file__).with_name(name).read_bytes())
+        manifest["config_source_sha256"] = digest_bytes(Path(config.__file__).read_bytes())
+        manifest["model_artifact_sha256"] = {
+            name: digest_bytes((model_path.parent / name).read_bytes())
+            for name in (
+                "config.json",
+                "generation_config.json",
+                "special_tokens_map.json",
+                "tokenizer_config.json",
+                "tokenizer.json",
+            )
+        }
+        if manifest["model_artifact_sha256"] != protocol["model_artifact_sha256"]:
+            raise ValueError("Frozen model/tokenizer artifact hashes differ")
+    output.mkdir(mode=0o700, parents=False)
     private_write(output / "manifest.json", manifest)
     current = None
     tokenizer_data = None
@@ -729,7 +844,7 @@ def run(args):
             if free_text_trial:
                 if free_plan is not None:
                     messages[-1]["content"] += free_text_id_instruction(free_plan)
-                elif current["arm"].endswith(("_free_quote", "_free_guard")):
+                elif selective_trial or current["arm"].endswith(("_free_quote", "_free_guard")):
                     messages[-1]["content"] += free_text_quote_instruction(free_fields)
             if "scope_gate_action" in current:
                 messages[-1]["content"] += (
@@ -750,11 +865,16 @@ def run(args):
             return recorded_completion(prompt_messages, schema, attempt)
 
         if plan is not None:
-            if free_text_trial and current["arm"].endswith("_free_guard"):
-                validator = free_text_quote_validator(validator, current, free_fields)
-            validator = candidate_decoder_validator(validator, current, plan)
-            if free_plan is not None:
-                validator = free_text_decoder_validator(validator, current, free_plan)
+            if selective_trial:
+                validator = configure_selective_validator(
+                    validator, current, plan, operation, state, free_fields, recorded_completion
+                )
+            else:
+                if free_text_trial and current["arm"].endswith("_free_guard"):
+                    validator = free_text_quote_validator(validator, current, free_fields)
+                validator = candidate_decoder_validator(validator, current, plan)
+                if free_plan is not None:
+                    validator = free_text_decoder_validator(validator, current, free_plan)
         return base(
             messages,
             completion=wrapped_completion,
@@ -997,6 +1117,13 @@ def run(args):
 
         for arm in protocol["arms"]:
             summary["arms"][arm]["free_text"] = summarize_free_text(
+                [row for row in observations if row["arm"] == arm], gold
+            )
+    if selective_trial:
+        from experiments.release_schema_constraint.selective_metrics import summarize_selective
+
+        for arm in protocol["arms"]:
+            summary["arms"][arm]["selective"] = summarize_selective(
                 [row for row in observations if row["arm"] == arm], gold
             )
     private_write(output / "result.json", summary)

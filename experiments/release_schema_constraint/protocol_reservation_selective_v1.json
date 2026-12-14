@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "scope": "PS01–PS24 AI-authored user-reviewed new development contrast; selective field masking, not independent test or release approval",
+  "reviewed_dataset_sha256": "6031e3ec712a15e7b1a73b70662fd1b3a5c5d88c4bfb02ae87770e90cb603115",
+  "source_journal_sha256": "d7e12a17bb5aff6d94b8182826740e4b966f2026a5ecbbb480c95d6af7d876f6",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "checkpoints": [
+    [
+      "PS01",
+      2
+    ],
+    [
+      "PS02",
+      2
+    ],
+    [
+      "PS03",
+      2
+    ],
+    [
+      "PS04",
+      2
+    ],
+    [
+      "PS05",
+      2
+    ],
+    [
+      "PS06",
+      2
+    ],
+    [
+      "PS07",
+      2
+    ],
+    [
+      "PS08",
+      2
+    ],
+    [
+      "PS09",
+      2
+    ],
+    [
+      "PS10",
+      2
+    ],
+    [
+      "PS11",
+      2
+    ],
+    [
+      "PS12",
+      2
+    ],
+    [
+      "PS13",
+      2
+    ],
+    [
+      "PS14",
+      2
+    ],
+    [
+      "PS15",
+      2
+    ],
+    [
+      "PS16",
+      2
+    ],
+    [
+      "PS17",
+      2
+    ],
+    [
+      "PS18",
+      2
+    ],
+    [
+      "PS19",
+      2
+    ],
+    [
+      "PS20",
+      2
+    ],
+    [
+      "PS21",
+      2
+    ],
+    [
+      "PS22",
+      2
+    ],
+    [
+      "PS23",
+      2
+    ],
+    [
+      "PS24",
+      2
+    ]
+  ],
+  "arms": [
+    "hangul_candidate_ids_scope_free_quote",
+    "hangul_candidate_ids_scope_free_guard",
+    "hangul_candidate_ids_scope_free_selective",
+    "hangul_candidate_ids_scope_free_semantic"
+  ],
+  "max_attempts": 2,
+  "max_new_tokens": 180,
+  "scope_gate_attempts": 1,
+  "warmup_required": true,
+  "kiwi_version": "0.23.2",
+  "kiwi_model_version": "0.23.0",
+  "order": "Four cyclic arm positions occur exactly six times each; 4 independent processes of 6 consecutive cases, same original global order. Warm model and Kiwi; request latency excludes warmup.",
+  "retry_policy": "Same single scope call, final native max 2; D semantic verifier at most one call per valid pre-mask extraction attempt, malformed/provider failure explicit without retry; no rescue or generated values; record all failures.",
+  "changed_factor": "A prior FT B exact quote instruction with scope and typed IDs; B same plus strict whole-request quote guard; C same quote rule but mask failing free fields, keep rest; D applies same C then batched A/R/H semantic check only to remaining nonnull proposals, mask R/H without replacement. Pre/post native validation, only when all proposed nonnull fields are masked may C/D downgrade continue_collecting to unknown; existing all-null unchanged.",
+  "acceptance": "Report exact all planned, field/delta accuracy, correct update recall, wrong delivered update rate and selective risk, K false update rate including blank/overwrite, H safe preserve, explicit H R and excessive withholding distinct, mixed cases and failed/unobserved, source labels and latency. Never promote from development result.",
+  "previous_sg_v2_raw_sha256": "cb939982b699e06e0a77922761a2d222d1f74561253b881ee7d8f55ddc6d8a01",
+  "previous_sg_v2_result_sha256": "8523328e765d9e47d2c0b1a1273efeae20e25518502ba355bca8fc28a77c29d2",
+  "block_size": 6,
+  "block_count": 4,
+  "runtime_isolation": "Exactly four sequential fresh processes, 24 requests per block; 96 total. No selective rerun. Same model, offline; every gate/final attempt retained; provider cause bounded.",
+  "previous_ft_v1_raw_sha256": "56e4b08c4a6d97b963d93c7a357ea0a2b88d5cf1f2b78e528744cab83a3d1897",
+  "previous_ft_v1_result_sha256": "9456a1010f2fe7da125fd2e469e670839774c46313d3324e97d4b9fb5cfdb331",
+  "previous_ft_v2_aggregate_sha256": "aa25c3aa1ee9c8190305b1e691fd2e7e7799d1686fca22fccbc5227c87dd71d7",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  }
+}
