@@ -299,7 +299,9 @@ def summarize_selective(rows, gold):
         totals["provider_errors"] += provider_errors
         totals["requests_with_provider_error"] += bool(provider_errors)
         totals["final_validator_errors"] += sum(
-            a.get("validator_status") not in {None, "valid"} and "provider_error_type" not in a
+            a.get("validator_status") not in {None, "valid"}
+            and "provider_error_type" not in a
+            and a.get("validation_failure_stage") != "semantic"
             for a in attempts
         )
         totals["gate_calls"] += len(gates)

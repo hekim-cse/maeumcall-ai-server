@@ -12,12 +12,10 @@ from experiments.release_schema_constraint.candidate_ids import build_candidate_
 from experiments.release_schema_constraint.free_text_grounding import free_text_fields
 from experiments.release_schema_constraint.runner import (
     SELECTIVE_ARMS,
-    candidate_decoder_validator,
-    free_text_quote_validator,
+    configure_selective_validator,
     isolate_free_text_schedule,
     recorded_validator,
     scheduled_requests,
-    selective_field_validator,
 )
 from experiments.release_schema_constraint.schema import build_schema
 from experiments.release_schema_constraint.semantic_gates import apply_gates
@@ -104,20 +102,9 @@ def test_selective_pipeline_partial_and_provider_boundary(monkeypatch, arm_index
     def instrumented(messages, *, completion, validator, operation, max_attempts=2):
         del completion
         fields = free_text_fields(plan.schema)
-        if arm_index == 1:
-            validator = free_text_quote_validator(validator, row, fields)
-        elif arm_index >= 2:
-            validator = selective_field_validator(
-                validator,
-                row,
-                plan,
-                operation,
-                state,
-                fields,
-                verification,
-                semantic=arm_index == 3,
-            )
-        validator = candidate_decoder_validator(validator, row, plan)
+        validator = configure_selective_validator(
+            validator, row, plan, operation, state, fields, verification
+        )
 
         def logged(messages):
             raw_text = extractor(messages)
@@ -144,6 +131,7 @@ def test_selective_pipeline_partial_and_provider_boundary(monkeypatch, arm_index
         if arm_index == 3:
             assert verification.call_count == 1
             assert row["gate_attempts"][-1]["validator_status"] != "valid"
+            assert row["attempts"][-1]["validation_failure_stage"] == "semantic"
         return
     assert result.status_code == 200
     delivered = result.json()["scenarioState"]

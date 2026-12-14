@@ -229,6 +229,44 @@ def test_ps24_seed_reader_rejects_partial_approval_and_ignores_target_gold():
         approved_seed_cases(review)
 
 
+@pytest.mark.parametrize("blank", ["", "  "])
+def test_ps24_blank_seed_utterance_rejected_before_building_requests(blank):
+    review, _ = _load()
+    review["cases"][0]["seed_utterance"] = blank
+    with pytest.raises(ValueError, match="PS seed utterances must be nonblank strings"):
+        approved_seed_cases(review)
+
+
+def test_ps24_unknown_prior_field_fails_without_publishing_seed(tmp_path):
+    review, _ = _load()
+    # A prior field outside the live native extraction contract must fail even
+    # if the source document claims approval; it must never publish a seed.
+    review["cases"][0]["prior"]["fields"]["unexpected_prior_field"] = None
+    dataset = tmp_path / "invalid_review.json"
+    dataset.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+    output = tmp_path / "invalid_seed.json"
+    failed = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "scripts.seed_reservation_rg",
+            "--dataset",
+            str(dataset),
+            "--output",
+            str(output),
+        ],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert failed.returncode != 0
+    assert "PS01: seed completion fields do not match service contract" in failed.stderr
+    assert not output.exists()
+    assert list(tmp_path.iterdir()) == [dataset]
+
+
 def test_ps24_seed_regenerates_byte_identically(tmp_path):
     output = tmp_path / "ps_seed.json"
     subprocess.run(

@@ -185,9 +185,11 @@ def selective_field_validator(
                 decisions = parse_selective_decisions(raw, proposals)
             except (TypeError, ValueError) as exc:
                 stage["validator_status"] = type(exc).__name__
+                record["validation_failure_stage"] = "semantic"
                 raise AIResponseValidationError("Selective field gate experiment failed") from exc
             except Exception as exc:
                 stage["validator_status"] = type(exc).__name__
+                record["validation_failure_stage"] = "semantic"
                 raise
             stage["decision"] = decisions
             stage["validator_status"] = "valid"
@@ -202,6 +204,27 @@ def selective_field_validator(
         return native(final)
 
     return validate
+
+
+def configure_selective_validator(native, current, plan, operation, state, free_fields, completion):
+    """One arm mapping for both real runner and mock-route contract tests."""
+    arm = current["arm"]
+    if arm not in SELECTIVE_ARMS:
+        raise ValueError("Unknown selective experiment arm")
+    if arm == SELECTIVE_ARMS[1]:
+        native = free_text_quote_validator(native, current, free_fields)
+    elif arm in SELECTIVE_ARMS[2:]:
+        native = selective_field_validator(
+            native,
+            current,
+            plan,
+            operation,
+            state,
+            free_fields,
+            completion,
+            semantic=arm == SELECTIVE_ARMS[3],
+        )
+    return candidate_decoder_validator(native, current, plan)
 
 
 def free_text_decoder_validator(typed_decoder, current, free_plan):
@@ -593,7 +616,6 @@ def run(args):
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or output.exists():
         raise ValueError("Use a new private output directory outside repository")
-    output.mkdir(mode=0o700, parents=False)
     manifest = {
         "protocol_sha256": digest_bytes(protocol_path.read_bytes()),
         "checkout": subprocess.check_output(
@@ -664,6 +686,7 @@ def run(args):
         }
         if manifest["model_artifact_sha256"] != protocol["model_artifact_sha256"]:
             raise ValueError("Frozen model/tokenizer artifact hashes differ")
+    output.mkdir(mode=0o700, parents=False)
     private_write(output / "manifest.json", manifest)
     current = None
     tokenizer_data = None
@@ -842,22 +865,16 @@ def run(args):
             return recorded_completion(prompt_messages, schema, attempt)
 
         if plan is not None:
-            if free_text_trial and current["arm"].endswith("_free_guard"):
-                validator = free_text_quote_validator(validator, current, free_fields)
-            if selective_trial and current["arm"] in SELECTIVE_ARMS[2:]:
-                validator = selective_field_validator(
-                    validator,
-                    current,
-                    plan,
-                    operation,
-                    state,
-                    free_fields,
-                    recorded_completion,
-                    semantic=current["arm"] == SELECTIVE_ARMS[3],
+            if selective_trial:
+                validator = configure_selective_validator(
+                    validator, current, plan, operation, state, free_fields, recorded_completion
                 )
-            validator = candidate_decoder_validator(validator, current, plan)
-            if free_plan is not None:
-                validator = free_text_decoder_validator(validator, current, free_plan)
+            else:
+                if free_text_trial and current["arm"].endswith("_free_guard"):
+                    validator = free_text_quote_validator(validator, current, free_fields)
+                validator = candidate_decoder_validator(validator, current, plan)
+                if free_plan is not None:
+                    validator = free_text_decoder_validator(validator, current, free_plan)
         return base(
             messages,
             completion=wrapped_completion,

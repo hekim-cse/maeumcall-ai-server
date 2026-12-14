@@ -185,3 +185,36 @@ def test_labels_only_exact_source_and_invalid_duplicate_rows(gold):
     assert summary["attempt_verifier_labeled"] == 0
     with pytest.raises(ValueError, match="Duplicate case"):
         summarize_selective([row, row], gold)
+
+
+@pytest.mark.parametrize("provider_failure", [False, True])
+def test_semantic_gate_failure_is_not_an_extra_final_validator_error(gold, provider_failure):
+    row = _row(gold["PS01"], status=502)
+    # The enclosing final validator sees the semantic exception, but there is
+    # only one semantic gate failure, with optional provider attribution.
+    gate = {"stage": "selective", "validator_status": "ValueError"}
+    if provider_failure:
+        gate.update(
+            validator_status="AIProviderExecutionError",
+            provider_error_type="AIProviderExecutionError",
+        )
+    row["gate_attempts"] = [
+        {"stage": "scope", "validator_status": "valid"},
+        gate,
+    ]
+    row["attempts"] = [
+        {
+            "validator_status": "AIResponseValidationError",
+            "validation_failure_stage": "semantic",
+        }
+    ]
+    result = summarize_selective([row], gold)
+    assert result["semantic_errors"] == 1
+    assert result["final_validator_errors"] == 0
+    assert result["scope_errors"] == 0
+    assert result["provider_errors"] == int(provider_failure)
+    assert result["requests_with_provider_error"] == int(provider_failure)
+    # A distinct extraction-contract failure remains countable.
+    row["attempts"].insert(0, {"validator_status": "ValueError"})
+    result = summarize_selective([row], gold)
+    assert result["semantic_errors"] == result["final_validator_errors"] == 1

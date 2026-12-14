@@ -128,6 +128,7 @@ def test_partial_quote_mask_then_semantics_removes_only_rejected_field():
     "value,reason",
     [
         ("", "blank_or_nonliteral_boundary"),
+        (" ", "blank_or_nonliteral_boundary"),
         (" 김채온", "blank_or_nonliteral_boundary"),
         ("김채온", "absent_current_source"),
     ],
