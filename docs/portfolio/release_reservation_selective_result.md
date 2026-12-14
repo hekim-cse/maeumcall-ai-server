@@ -136,3 +136,21 @@ A/B/C/D 네 조건 모두 기존 로컬 Kanana FP16 모델, 현재 예약의 sco
 
 - 모델·토크나이저 검증보다 먼저 빈 출력 디렉터리를 생성하던 순서를 변경했다. 공통 검증기 연결 함수로 실행기와 native mock 테스트를 통일하고, 의미 검증 실패에 명시 단계를 기록하여 추출 검증 실패의 중복 집계를 제거했다. 공백 이름, 잘못된 초기 발화 및 알 수 없는 prior key, 의미 검증 실패의 단독 집계를 회귀 검증한다.
 - 추론 프롬프트·임계값·모델·정답·seed는 변경하지 않는다. 실제 96행에는 의미/실행 오류가 없었으므로 수정된 scorer로 별도 재계산한 네 조건의 selective 집계가 기존 aggregate-v1.json의 selective 지표와 모두 일치했다. 원시 파일과 고정 실행 commit의 aggregate는 그대로 보존했다. 원래 집계 파일의 엄격한 source hash 검증을 재현할 때는 원래 실행 커밋 6b9464c를 사용한다(실제 실행 경로/프로토콜 변경 없이 오류 메타데이터 및 검증 연결 구조만 보완했으므로 재추론을 하지 않았다).
+
+리뷰 보완 소스 커밋 `92c45d65133e85e7a69fd30ac767298dc4d4f628`에서 아래 명령을 실행했다. pytest 수집·통과 281/281, 실패 0, 기존 Starlette 경고 1, Ruff 전체 통과 및 1558개 형식 확인. 비공개 실제 실행 로그 `review-validation-92c45d6.log` SHA-256 `6a3e74680489a34d0367a55be0e77f4354dc973f610d7271c1c602ac80b34641`. 위의 275개는 리뷰 이전 동일 명령의 작성자 실행 보고이고, 아래는 리뷰 후 커밋과 로그를 고정한 기록이다.
+
+```bash
+.venv/bin/python -m pytest -q \
+  tests/test_reservation_selective_fixture.py tests/test_reservation_selective_runner.py \
+  tests/test_selective_fields.py tests/test_reservation_selective_metrics.py \
+  tests/test_aggregate_selective_blocks.py tests/test_aggregate_free_text_blocks.py \
+  tests/test_reservation_free_text_runner.py tests/test_reservation_free_text_fixture.py \
+  tests/test_reservation_free_text_grounding.py tests/test_reservation_semantic_gates.py \
+  tests/test_reservation_semantic_gate_runner.py tests/test_reservation_semantic_gate_fixture.py \
+  tests/test_candidate_ids.py tests/test_candidate_metrics.py tests/test_seed_reservation_rg.py \
+  tests/test_candidate_id_fixture.py tests/test_release_reservation_candidate_retry.py \
+  tests/test_release_reservation_grounding_retry.py tests/test_reservation_candidate_schema.py \
+  tests/test_reservation_grounding.py tests/test_reservation_state_metrics.py
+.venv/bin/python -m ruff check .
+.venv/bin/python -m ruff format --check .
+```
