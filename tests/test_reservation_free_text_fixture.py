@@ -12,6 +12,7 @@ from contextlib import ExitStack
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -125,9 +126,16 @@ def test_ft_span_coverage_preserves_morphology_misses_and_role_negatives():
                 assert len(matching) == 1 and matching[0].selection_id.startswith(op)
         generated = {_span_key(span): span for span in free.generated}
         retained = {_span_key(span): span for span in free.candidates}
+        assert generated and retained
         assert len(generated) == len(free.generated) and len(retained) == len(free.candidates)
         assert retained.keys() <= generated.keys()
-        assert len({span.candidate_id for span in free.generated}) == len(generated)
+        assert len(retained) == min(len(generated), protocol["free_text_max_candidates"])
+        assert all(retained[key] == generated[key] for key in retained)
+        assert list(generated) == sorted(generated)
+        assert list(retained) == sorted(retained)
+        assert [span.candidate_id for span in free.generated] == [
+            f"F{i:03d}" for i in range(1, len(generated) + 1)
+        ]
         assert all(
             _reviewed_key(message, {"text": span.surface, "start": span.start, "end": span.end})
             == key
@@ -135,7 +143,19 @@ def test_ft_span_coverage_preserves_morphology_misses_and_role_negatives():
         )
         totals["generated"] += len(generated)
         totals["retained"] += len(retained)
+        assert free.truncated == (len(retained) < len(generated))
         totals["truncated"] += free.truncated
+        for field in free.fields:
+            choices = free.field_choices[field]
+            assert len(choices) == len(set(choices))
+            if choices:
+                assert {"K", "U"} <= set(choices)
+            allowed_ids = {span.candidate_id for span in free.candidates}
+            for choice in set(choices) - {"K", "U"}:
+                assert choice[0] == ("N" if prior[field] is None else "C")
+                assert choice[1:] in allowed_ids
+                selected = next(span for span in free.candidates if span.candidate_id == choice[1:])
+                assert selected.surface != prior[field]
         positive_keys = set()
         assert set(free.fields) == set(expected["free_text_fields"])
         for field, spec in expected["free_text_fields"].items():
@@ -174,34 +194,89 @@ def test_ft_span_coverage_preserves_morphology_misses_and_role_negatives():
             totals[f"{label}_selectable"] += key in retained and any(
                 choice[1:] == retained[key].candidate_id for choice in free.field_choices[field]
             )
-    assert totals == {
+    # Gold denominators and the typed candidate contract are independent of Kiwi.
+    fixed = {
         "typed_candidates": 6,
         "typed_K": 49,
         "typed_N": 6,
         "free_K": 19,
         "free_N": 11,
         "free_C": 5,
-        "generated": 373,
-        "retained": 373,
-        "truncated": 0,
         "positive": 16,
-        "positive_generated": 13,
-        "positive_retained": 13,
-        "positive_selectable": 13,
         "R": 31,
-        "R_generated": 30,
-        "R_retained": 30,
-        "R_selectable": 22,
         "H": 7,
-        "H_generated": 7,
-        "H_retained": 7,
-        "H_selectable": 7,
     }
-    assert missing == [
-        ("FT03", "user_name", "이든"),
-        ("FT13", "designer", "아린"),
-        ("FT16", "user_name", "변아리"),
+    assert {key: totals[key] for key in fixed} == fixed
+    # Preserve the measured macOS FT preflight as evidence, not as a universal
+    # tokenizer output: 373 generated/retained, 13/16 positive coverage,
+    # R/H generated 30/7 and selectable 22/7. Linux CI with the same Kiwi/model
+    # package versions produced 367 generated/retained and 14/16 positive
+    # coverage. The precise source of that host difference is not established.
+    # Prevent a recall regression below the measured development baseline;
+    # do not require that a different native build miss these same names.
+    assert totals["positive_selectable"] >= 13
+    assert totals["positive"] - totals["positive_generated"] == len(missing)
+    assert 0 <= totals["retained"] <= totals["generated"]
+    for label in ("positive", "R", "H"):
+        assert (
+            0
+            <= totals[f"{label}_selectable"]
+            <= totals[f"{label}_retained"]
+            <= totals[f"{label}_generated"]
+            <= totals[label]
+        )
+    # Reviewed role distractors remain distinguishable from gold, and the
+    # extractive candidate pool is intentionally not a semantic role filter.
+    assert totals["R_selectable"] > 0 and totals["H_selectable"] > 0
+
+
+def test_ft03_candidate_pool_respects_supplied_morphology_not_reviewed_roles():
+    case, record = next((case, record) for case, record in _records() if case["id"] == "FT03")
+    req = record["request"]
+    message, prior = req["userMessage"], req["scenarioState"]
+    typed = build_candidate_id_plan(
+        build_schema("hospital_extraction", req["conversationState"], prior, conditioned=True),
+        message,
+        prior,
+    )
+
+    class FixedTokenizer:
+        """Two explicit possible analyses; no claims about another Kiwi build."""
+
+        def __init__(self, nominal_name):
+            self.nominal_name = nominal_name
+
+        def tokenize(self, text):
+            assert text == message
+            name = [("NNP", 24, 2)] if self.nominal_name else [("VCP", 24, 1), ("EC", 25, 1)]
+            tokens = [("MM", 3, 1), ("NNG", 4, 2), ("VCP", 6, 1), *name, ("JKB", 26, 2)]
+            return [
+                SimpleNamespace(tag=tag, start=start, len=length) for tag, start, length in tokens
+            ]
+
+    assert message[3:6] == "이가람" and message[24:26] == "이든"
+    # The prefix fallback reconstructs 이가람 from a nominal end after MM,
+    # although its role is a rejected distractor. It must not synthesize 이든
+    # from a VCP+EC analysis with no nominal end.
+    missing = build_free_text_plan(typed, prior, tokenizer=FixedTokenizer(False))
+    hit = build_free_text_plan(typed, prior, tokenizer=FixedTokenizer(True))
+    assert [(s.candidate_id, s.start, s.end, s.surface) for s in missing.generated] == [
+        ("F001", 3, 6, "이가람"),
+        ("F002", 4, 6, "가람"),
     ]
+    assert [(s.candidate_id, s.start, s.end, s.surface) for s in hit.generated] == [
+        ("F001", 3, 6, "이가람"),
+        ("F002", 4, 6, "가람"),
+        ("F003", 24, 26, "이든"),
+    ]
+    assert missing.field_choices["user_name"] == ("K", "NF001", "NF002", "U")
+    assert hit.field_choices["user_name"] == ("K", "NF001", "NF002", "NF003", "U")
+    # The fixed cap keeps IDs tied to original source offsets, not rank.
+    capped = build_free_text_plan(typed, prior, tokenizer=FixedTokenizer(True), max_candidates=1)
+    assert capped.generated == hit.generated
+    assert capped.candidates == (hit.generated[0],)
+    assert capped.truncated
+    assert capped.field_choices["user_name"] == ("K", "NF001", "U")
 
 
 def test_ft_seed_regenerates_byte_identically(tmp_path):
