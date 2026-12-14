@@ -299,7 +299,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | postgres-integration | 통과 |
 | Ruff | 검사 및 형식 검사 통과 |
 
-[PR #204의 2026-12-15 GitHub CI 실행](https://github.com/hekim-cse/maeumcall-ai-server/actions/runs/49369518498) 기준입니다. 위 수치는 당시 검증 기록이며 현재 테스트 총수 또는 실모델 정확도가 아닙니다. 루트 README·CHANGELOG·PR 템플릿만 수정한 PR은 문서 검증으로 분리하며, 그 외 변경과 push는 전체 오프라인 테스트와 Ruff를 실행합니다.
+[PR #204의 2026-12-15 GitHub CI 실행](https://github.com/hekim-cse/maeumcall-ai-server/actions/runs/49369518498) 기준입니다. 위 수치는 당시 검증 기록이며 현재 테스트 총수 또는 실모델 정확도가 아닙니다. [명시적으로 허용한 일반 README·CHANGELOG·PR 템플릿·평가 이력 안내 문서](scripts/ci_selective.py)만 수정한 PR은 가벼운 문서 검증으로 분리합니다. 평가 정답·방법·생성 문서·코드 등 그 밖의 변경과 push는 전체 오프라인 테스트와 Ruff를 실행합니다. 문서 PR에도 필수 CI 상태는 유지합니다.
 
 ### 실모델 평가 및 출시 상태
 
