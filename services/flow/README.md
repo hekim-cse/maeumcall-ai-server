@@ -1,38 +1,28 @@
-# LangGraph flow architecture
+# LangGraph 대화 흐름
 
-`services/flow`는 MaeumCall의 32개 통화 시나리오를 라우팅하고 대화 상태를 전이하는 애플리케이션 계층입니다.
+## 목적과 적용 범위
 
-## 설계 원칙
+`services/flow`는 등록된 32개 통화 시나리오의 실행 경로를 선택하고, 사용자 발화에 따른 대화 상태와 다음 응답을 구성하는 애플리케이션 계층입니다.
 
-1. `category`와 `title`의 정확한 등록 키로 그래프를 선택합니다.
-2. 16개 상세 시나리오의 상태 전이 데이터는 검증된 LLM JSON만 사용합니다.
-3. 중앙 실행 레지스트리는 각 시나리오를 상세 또는 등록형 중 하나의 실행 유형에만 연결합니다.
-4. 모델 출력이 계약을 위반하면 오류 원인을 포함해 한 번 재시도합니다.
-5. 재시도 실패나 모델 미설정은 `AIServiceError`로 전달하며 추정값을 만들지 않습니다.
-6. 예약 결과처럼 서버가 이미 확정한 사실은 도메인 응답 정책이 문장으로 표현합니다.
-7. 등록되지 않은 시나리오는 일반 모델로 우회하지 않고 `422 UNSUPPORTED_SCENARIO`를 반환합니다.
+| 실행 유형 | 시나리오 | 실행 모델 |
+| --- | --- | --- |
+| 상세형(detailed), 16개 | 예약 4개, 교수님 3개, 배달 3개, 시청 3개, 고객센터 3개 | 로컬 Kanana의 구조화된 정보 추출과 업무별 상태 그래프 |
+| 등록형(registered), 16개 | 가족, 친구, 연인, 회사 | OpenAI의 구조화된 다음 발화 생성과 공통 상태 그래프 |
 
-## 요청 흐름
+[중앙 레지스트리](registry.py)는 `category`와 `title`의 정규화된 키를 기준으로 실행 유형을 결정합니다. 표시용 선행 이모지와 공백, 유니코드 표기를 정규화하되, 키워드 추론으로 다른 시나리오에 연결하지 않습니다. 등록되지 않은 요청은 `422 UNSUPPORTED_SCENARIO`를 반환합니다.
+
+## 처리 구조
 
 ```text
 POST /chat
-  └─ central flow registry
-       ├─ detailed ─ 예약 4개·교수님 3개·배달 3개·시청 3개·고객센터 3개
-       └─ registered ─ 가족·친구·연인·회사 16개 등록 시나리오 공통 그래프
+  → 중앙 레지스트리
+  → 클라이언트 상태 계약 검증
+  ├─ 상세형: 정보 추출 → JSON/행동/필드 검증 → 상태 전이 → 응답 정책
+  └─ 등록형: 다음 발화 생성 → 행동/응답 검증 → 상태 전이
+  → ChatResponse 구성
 ```
 
-상세 그래프의 처리 경계는 다음과 같습니다.
-
-```text
-사용자 발화
-  → strict JSON 생성
-  → 스키마·허용 action 검증
-  → LangGraph 상태 전이
-  → 도메인 응답 정책
-  → recommendedReplies와 scenarioState 반환
-```
-
-등록형 16개 시나리오 그래프는 OpenAI 응답을 다음 계약으로 생성합니다.
+상세형 그래프는 검증된 이번 턴 필드와 행동만 상태 전이에 사용합니다. 예약 가능 여부처럼 서버가 결정해야 하는 사실은 별도 도메인 정책에 맡깁니다. 등록형 그래프는 다음 객체의 행동과 응답을 함께 검증하고, `action=end`일 때 종료 상태와 `shouldEndCall`을 설정합니다.
 
 ```json
 {
@@ -42,85 +32,61 @@ POST /chat
 }
 ```
 
-`action`, `response`, `etiquette_tip`을 한 객체로 검증하므로 응답 문장과 종료 상태가 서로 어긋나지 않습니다.
+## 디렉터리 역할
 
-## 디렉터리 책임
+| 경로 | 책임 |
+| --- | --- |
+| [registry.py](registry.py) | 시나리오 등록 및 실행 유형 선택 |
+| [common/](common/) | 시나리오 키, 버전 지정 상태, 도메인 상태 검증 및 공통 응답 조립 |
+| [scenario/](scenario/) | 등록형 시나리오 설정과 공통 실행 그래프 |
+| [service_workflow/](service_workflow/) | 배달·시청·고객센터 9개 시나리오의 공통 실행 코드 |
+| [delivery/](delivery/), [cityhall/](cityhall/), [support/](support/) | 각 업무의 필드·상태·응답 정책 계약 |
+| [reservation/](reservation/README.md) | 병원·식당·미용실·스터디룸 예약 |
+| [professor/](professor/README.md) | 면담 예약·과제 문의·결석 사유 전달 |
 
-```text
-services/flow/
-├── registry.py
-├── common/
-│   ├── scenario_keys.py
-│   └── state_contract.py
-├── scenario/
-│   ├── registry.py
-│   ├── state.py
-│   ├── graph.py
-│   └── response.py
-├── service_workflow/
-│   ├── contracts.py
-│   ├── structured.py
-│   ├── nodes.py
-│   └── graph.py
-├── delivery/
-│   └── contracts.py
-├── cityhall/
-│   └── contracts.py
-├── support/
-│   └── contracts.py
-├── reservation/
-│   ├── hospital/
-│   ├── restaurant/
-│   ├── hair_salon/
-│   ├── study_room/
-│   └── common/
-└── professor/
-    ├── appointment/
-    ├── assignment/
-    └── absence/
-```
+배달·시청·고객센터는 공통 실행 코드를 사용하면서도 시나리오별 계약에 따라 독립 그래프를 컴파일합니다. A/S 접수에서 안전 이상으로 검증된 값은 `safety_action_required` 보호 상태로 전환되어 일반 진단과 접수를 중단합니다.
 
-`service_workflow`은 배달·시청·고객센터의 상태 실행 코드를 공유한다. 필드, 코드형 업무 분기, 상태 이름, 확인 문장, 외부 처리 경계는 각 카테고리의 `contracts.py`에 명시하므로 9개 시나리오는 서로 다른 독립 그래프로 컴파일된다. A/S 안전 이상은 `safety_action_required` 보호 상태로 먼저 전환되어 일반 진단과 접수를 중단한다.
+교수님 시나리오는 네 단계의 그래프 조립 구조를 공유합니다. 식당·미용실·스터디룸 예약은 가용성 조회를 포함한 공통 그래프 조립 구조를 사용하고, 병원 예약은 별도의 상태 분기와 그래프를 유지합니다.
 
-교수님 3개 시나리오는 `professor/common/graph.py`에서 같은 4단계 그래프 조립 순서만 공유한다. 식당·미용실·스터디룸 예약은 `reservation/common/graph_builder.py`에서 가용성 확인을 포함한 그래프 조립과 분기만 공유한다. 병원 예약은 상태와 분기가 달라 독립 그래프를 유지한다. 각 시나리오의 필드 계약, 상태 판단, 응답 정책은 해당 업무 디렉터리에 둔다.
-
-상세 시나리오에서 자주 사용하는 파일의 책임은 다음과 같습니다.
+상세 시나리오의 주요 파일 책임은 다음과 같습니다.
 
 | 파일 | 책임 |
-|---|---|
-| `registry.py` | 32개 시나리오 키와 상세·등록형 실행 계약의 단일 진입점 |
-| `state.py` | 그래프 공유 상태 타입 |
-| `llm_structured.py` | 엄격한 JSON 계약과 시나리오별 필드 검증 |
-| `nodes.py` | 정보 병합, 필수 필드 계산, 상태 전이 |
-| `graph.py` | 노드와 조건부 edge 구성 |
-| `response_policy.py` | 검증된 서버 상태를 제품 문장으로 표현 |
-| `replies.py` | 상태별 승인된 사용자 답변 후보 |
-| `response.py` | `ChatRequest`와 `ChatResponse` 경계 변환 |
-| `common/state_contract.py` | 시나리오 키·상태 버전·허용 필드 검증과 공통 응답 조립 |
+| --- | --- |
+| `state.py` | 그래프 내 공유 상태 타입 |
+| `llm_structured.py` | JSON 키, 현재 상태의 허용 행동 및 이번 턴 필드 계약 검증 |
+| `nodes.py`, `policy.py` | 정보 병합, 필수 정보 확인 및 다음 상태 결정 |
+| `graph.py` | 노드와 조건부 분기 구성 |
+| `response_policy.py`, `generation.py` | 검증된 서버 상태에 기반한 응답 문장 생성 |
+| `replies.py` 또는 노드의 답변 정책 | 상태별 추천 답변 구성 |
+| `response.py` | 요청·상태·응답 변환 및 시나리오 실행 계약 |
 
-## 오류 정책
+## 상태 및 오류 계약
+
+모바일 클라이언트는 서버가 반환한 `scenarioState`를 후속 요청에 전달합니다. 현재 `state_version`은 2이며 서버는 시나리오 키, 상태 버전, 허용 상태와 필드 및 `conversationState` 일치 여부를 검사합니다. 서버 영속 체크포인터를 동시에 사용하지 않는 이유는 [상태 책임 ADR](../../docs/architecture/langgraph_call_flow_design.md)에 기록합니다.
 
 | 상황 | 처리 |
-|---|---|
-| 모델/키 미설정 | HTTP 503, `AI_PROVIDER_UNAVAILABLE` |
+| --- | --- |
+| 모델/필수 키 미설정 | HTTP 503, `AI_PROVIDER_UNAVAILABLE` |
 | 모델 호출 실패 | HTTP 502, `AI_PROVIDER_EXECUTION_FAILED` |
-| JSON 또는 필드 계약 위반 | 오류 내용을 포함해 1회 재시도 |
-| 재시도 후에도 계약 위반 | HTTP 502, `AI_RESPONSE_VALIDATION_FAILED` |
-| 미등록 시나리오 | HTTP 422, `UNSUPPORTED_SCENARIO` |
+| JSON 또는 필드 계약 위반 | 오류 원인을 포함해 한 번 재요청, 총 최대 2회 생성 |
+| 재요청 후에도 계약 위반 | HTTP 502, `AI_RESPONSE_VALIDATION_FAILED` |
+| 미등록 시나리오 또는 유효하지 않은 클라이언트 상태 | HTTP 422, 사유별 오류 코드 |
+| 이미 종료된 통화에 새 메시지 요청 | HTTP 409, `CONVERSATION_ALREADY_ENDED` |
 
-## 테스트 경계
+## 검증과 관측
 
-기본 테스트는 모델 호출 경계를 test double로 대체해 상태 전이를 재현 가능하게 검증합니다. 실제 Kanana 호출은 `integration` marker에서만 실행합니다.
+기본 테스트는 모델 호출 경계를 모의 객체로 대체해 라우팅, 상태 전이, 필드 병합·재수집 및 API 오류 계약을 검증합니다. 실제 모델이 필요한 통합 테스트는 기본 실행에서 제외됩니다.
 
-- 정상 JSON의 필드 병합
-- markdown이나 설명이 섞인 출력의 재시도
-- 허용되지 않은 action의 명시적 실패
-- 필수 정보 재수집과 단일 필드 변경
-- 업무 취소와 분기별 처리 준비 상태
-- 중첩 `fields`의 키·타입·누락 목록·상태 일관성 검증
-- 외부 조회 결과를 만들지 않는 처리 경계
-- 예약 가능/불가/대안/확정/종료 전이
-- 모바일 이모지 제목의 등록 키 정규화
-- 모델 장애의 API 오류 계약
+저장소 루트에서 공통 흐름 관련 테스트를 실행할 수 있습니다.
 
-현재 상태 원본은 모바일이 보관하는 버전 지정 `scenarioState` 하나로 유지합니다. 서버 checkpointer를 동시에 두지 않는 근거와 서버 소유 영속 상태로 전환할 조건은 [상태 책임 ADR](../../docs/architecture/langgraph_call_flow_design.md)에 기록합니다. 노드별 latency/error 지표는 현재 `/metrics`로 노출합니다. 구조화 NLU의 AI 작성·사용자 검수 내부 비교와 남은 정확도·안전 한계는 [실모델 평가 기록](../../docs/portfolio/nlu_internal_test80_verified_result.md)에 분리해 기록합니다.
+```bash
+python -m pytest tests/test_flow_registry.py \
+  tests/test_scenario_state_contract.py tests/test_scenario_conversation_graph.py
+python -m pytest tests -m graph_flow
+```
+
+- 노드 단위 지연·오류 등 실행 지표: [관측 설계](../../docs/architecture/langgraph_observability.md)
+- 기본 실행 환경 및 전체 테스트: [프로젝트 README](../../README.md)
+- 실모델 개발 진단, 내부 평가 및 남은 안전·정확도 한계: [평가 이력](../../docs/portfolio/evaluation_history.md)
+
+모의 상태 전이 테스트의 통과는 실제 모델의 발화 이해 정확도나 서비스 출시 승인과 별개의 근거입니다.

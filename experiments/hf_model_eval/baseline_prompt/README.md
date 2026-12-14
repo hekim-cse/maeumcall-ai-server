@@ -1,13 +1,31 @@
 # 병원 예약 1차 기준 프롬프트
 
-1차 Hugging Face 모델 비교에서 사용한 병원 예약 전화 프롬프트를 보존한다.
-현재 `experiments/hf_model_eval/test_hf_model.py`는 이후 **4차 `ai_message` 전용**
-실험 프롬프트를 담고 있으므로, 이 문서의 JSON 프롬프트를 그대로 실행하지 않는다.
-모델별 1차 관찰은 이 폴더의 개별 보고서에서 확인한다.
+## 목적과 평가 범위
 
-## 목적
+1차 Hugging Face 모델 비교에서 동일한 병원 예약 전화 상황을 입력해 한국어 전화 응대 품질,
+JSON 출력 안정성, 응답 속도를 관찰했다. 아래는 당시 고정 프롬프트의 보존본이다.
+현재 서비스 전체 정확도나 운영 프롬프트를 뜻하지 않는다.
 
-모델별 한국어 전화 응대 품질, JSON 출력 안정성, 응답 속도를 동일 조건에서 비교하기 위함이다.
+## 평가 기록
+
+| 모델 | 1차 관찰 기록 |
+| --- | --- |
+| EXAONE-4.0-1.2B | [보고서](exaone_4_0_1_2b.md) |
+| Gemma-ko-2B | [보고서](gemma_ko_2b.md) |
+| HyperCLOVAX-SEED 0.5B | [보고서](hyperclovax_seed_0_5b.md) |
+| HyperCLOVAX-SEED 1.5B | [보고서](hyperclovax_seed_1_5b.md) |
+| Kanana 1.5 2.1B | [보고서](kanana_1_5_2_1b.md) |
+| Kanana Nano 2.1B | [보고서](kanana_nano_2_1b.md) |
+
+## 재현 및 후속 비교
+
+현재 [실험 코드](../test_hf_model.py)는 이후 **4차 `ai_message` 전용** 프롬프트를
+담고 있어 1차 JSON 프롬프트를 그대로 재실행하는 도구가 아니다.
+1차 관찰의 입력·설정·결과는 보존된 개별 보고서를 먼저 확인한다.
+
+다음 실험은 [2차 역할 분리 프롬프트](../improved_prompt/README.md),
+[3차 JSON 출력 제약](../strict_json_prompt/strict_json_prompt_comparison.md)으로 이어졌다.
+당시 고정 문자열을 수정하지 않는다.
 
 ## 당시 고정 프롬프트
 

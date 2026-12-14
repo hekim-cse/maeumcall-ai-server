@@ -1,6 +1,6 @@
 # 한국어 TTS 공급자 비교
 
-## 목적
+## 목적과 평가 범위
 
 운영 TTS 공급자를 이름이나 공개 지표만으로 교체하지 않고, 동일한 한국어 문장과 고정된 모델 리비전으로 직접 청취한다. 생성 WAV는 Git에 올리지 않으며, 모델·실행 경로·문장·생성 설정·파일 SHA-256을 manifest로 남겨 비교 계약만 버전 관리한다.
 
@@ -8,11 +8,34 @@
 
 > 안녕하세요. 마음콜 통화 연습을 시작하겠습니다. 천천히 말씀해 주세요.
 
+## 결과와 현재 상태
+
+청취 평가로 선정한 배역 버전 2는 현재 서버의 [배역 계약](../../services/tts/casting.py) 및
+[TTS 런타임](../../services/tts/service.py)에 연결되어 있다. 배역 버전 1의 매핑도 호환을 위해
+보존한다. 기존 평가에서 선택한 다른 모델·음색을 사용하려면 별도 승인 및 런타임 계약이 필요하다.
+선정과 서버 코드 연결은 확인했지만, 현재 운영 배포·실기기 청취·지연 검증 완료를 뜻하지 않는다.
+운영 경계와 실제 배역 버전 2의 전체 매핑은
+[공급자 및 배역 계약](../../docs/architecture/tts_provider_boundary.md#배역-버전-2),
+[API 계약](../../docs/api-contract.md#tts-합성-계약)을 확인한다.
+
+| 선정된 배역 | 버전 2 음색 | 선정·연결 경계 |
+| --- | --- | --- |
+| 예약·시청·고객센터 공유 상담원 | Qwen3-TTS Ryan | 사용자 승인 및 서버 매핑 |
+| 배달 상담원 | Qwen3-TTS Vivian | 사용자 승인 및 서버 매핑 |
+| 가족 아빠 | Qwen3-TTS Aiden | 사용자 승인 및 명시적 `personaId=father` |
+| 가족 엄마 | 승인 ICL Voice Clone | VoiceDesign 후보 선정 및 Base Voice Clone 검증, 명시적 `personaId=mother` |
+| 회사 상사 | Bark Small `v2/ko_speaker_5` | 사용자 승인 및 서버 매핑 |
+
+[배역 선정 기록](../../artifacts/tts-casting/cast-v2-selection.json)은 승인·거절 사유,
+모델 리비전과 생성 파일 해시를 보존한다. [역할별 Qwen 청취 manifest](../../artifacts/tts-role-auditions/cast-v2/qwen3-tts/manifest.json)
+및 [승인된 엄마 음성 Voice Clone manifest](../../artifacts/tts-clone-prompts/cast-v2/family-mother-qwen3-1.7b-base-high-prosody-smooth-phrasing-icl/manifest.json)에 따른 기록이며
+WAV나 운영 음성 자산 자체는 저장소에 포함하지 않는다.
+
 ## 비교 경계
 
 | 공급자 | 실행 경계 | 비교 목적 |
 |---|---|---|
-| Qwen3-TTS 0.6B CustomVoice | Apple MPS 로컬 실행 | 현재 운영 후보 9개 음색의 기준선 |
+| Qwen3-TTS 0.6B CustomVoice | Apple MPS 로컬 실행 | 고정 9개 음색 비교의 기준선 |
 | NVIDIA MagpieTTS v2607 | NVIDIA 공식 Hugging Face Space | 한국어를 지원하는 5개 고정 음성 비교 |
 | MeloTTS Korean | 격리된 Python 3.11 CPU 환경 | 단일 한국어 경량 모델의 속도·품질 기준선 |
 | Chatterbox Multilingual V3 | 격리된 Python 3.11 Apple MPS 환경 | 호출 한도 없는 한국어 로컬 생성과 음성 복제 후보 |
@@ -23,15 +46,19 @@ Magpie 공식 Space 호출은 평가 전용이다. 입력 문장이 외부 NVIDI
 
 로컬에서 실행하는 Qwen과 MeloTTS는 Python·NumPy·PyTorch 난수 시드를 42로 고정하고 manifest에 기록한다. Magpie 공식 데모 API는 시드 입력을 제공하지 않으므로 모델·Space 리비전과 생성 파일 해시는 기록하되, 동일 WAV 바이트의 재생성을 보장하는 후보로 취급하지 않는다.
 
+### 격리 환경과 재현성
+
 MeloTTS는 `transformers==4.27.4`와 `librosa==0.9.1`을 요구한다. 현재 서버와 Qwen TTS의 의존성을 낮추지 않도록 반드시 별도 Linux 컨테이너에서만 실행한다. Librosa 0.9.1이 사용하는 `pkg_resources`를 제공하기 위해 평가 환경의 `setuptools`도 80.9.0으로 고정한다. 직접 관리하는 요구사항과 실제 합성에 성공한 전체 전이 의존성 잠금 파일을 분리해, 후보 갱신 의도와 재현 가능한 설치 결과를 함께 관리한다. 한국어 텍스트 처리에 내부적으로 사용하는 `kykim/bert-kor-base`는 현재 Hub SHA를 검증한 뒤 그 SHA 자체로 내려받고 manifest에 함께 기록한다.
 
 Chatterbox는 `torch==2.6.0`과 `transformers==5.2.0`을 사용하므로 Qwen 운영 환경과 분리한다. PyPI 0.1.7 배포본에는 V3 모델 선택 API가 없어서, V3 API가 포함된 공식 소스 커밋을 고정했다. Perth 워터마킹 패키지가 선언하지 않은 `pkg_resources` 런타임 요구사항은 `setuptools==80.9.0`으로 명시한다. 워터마크를 비활성화하거나 V2를 V3로 기록하는 우회는 허용하지 않는다.
 
-## 호출 한도 없는 로컬 후보 결정
+## 로컬 후보 비교와 채택 판단
 
-Hugging Face는 모델 파일을 배포하는 저장소와 연산을 대신 수행하는 Space·Inference 서비스를 함께 제공한다. 모델 가중치를 한 번 내려받아 로컬에서 실행하면 요청 횟수 한도는 없지만, 공개 Space를 호출하면 서비스의 GPU 사용 한도를 적용받는다.
+Hugging Face는 모델 파일을 배포하는 저장소와 연산을 대신 수행하는 Space·Inference 서비스를 함께 제공한다. 모델 가중치를 고정해 로컬에서 실행하면 외부 Space의 요청 횟수 한도는 적용받지 않지만 로컬 장치와 자원을 사용한다. 공개 Space 호출에는 서비스의 GPU 사용 한도가 적용된다.
 
-| 후보 | 라이선스·한국어 | 역할 음성 구성 | 현재 결정 |
+다음 라이선스·한국어 지원 표는 당시 비교 기록의 판단이며 최신 약관 확인을 대신하지 않는다.
+
+| 후보 | 라이선스·한국어 | 역할 음성 구성 | 평가 당시 결정 |
 |---|---|---|---|
 | Chatterbox Multilingual V3 | MIT·한국어 공식 지원 | 내장 기준 음성 1개, 권리 확보된 기준 음성으로 복제 | Apple MPS 합성은 성공했으나 사용자 청취 평가에서 탈락 |
 | Bark Small | MIT·한국어 공식 지원 | 한국어 V2 프리셋 10개 | 회사 역할에 `ko_speaker_5` 승인, 나머지 프리셋은 배역 후보에서 제외 |
@@ -46,25 +73,30 @@ Chatterbox·OpenVoice·CosyVoice로 여러 배역을 만들 때는 본인 녹음
 
 Bark는 전통적인 음소 기반 TTS가 아니라 생성형 text-to-audio 모델이다. 한국어 프리셋이 다양하다는 장점이 있지만 대본을 벗어난 발화나 비언어 소리를 만들 수 있으므로, 음색뿐 아니라 대본 충실도 검증을 반드시 함께 통과해야 한다.
 
-사용자 청취 결과 `castVersion: 2`에서 회사는 Bark `v2/ko_speaker_5`, 예약·시청·고객센터 공유 상담원은 Qwen `Ryan`, 배달 상담원은 Qwen `Vivian`, 가족의 아빠는 Qwen `Aiden`으로 승인했다. 가족은 엄마와 아빠를 하나의 음성으로 묶지 않으며, 엄마는 Qwen VoiceDesign의 `reference_warm_everyday_mature_age_restrained_prosody`로 확정했다. 이로써 배역 선정은 완료됐지만 운영 중인 `castVersion: 1`은 Voice Clone과 통합 검증 전까지 덮어쓰지 않는다. 승인 음성과 탈락·대체된 평가 산출물은 `artifacts/tts-casting/cast-v2-selection.json`에서 분리해 추적한다.
+### 가족 음색 선정과 검증
 
-가족의 엄마·아빠 선택은 대화 문장이나 시나리오 제목으로 추정하지 않는다. 모바일이 통화 상대를 명시적으로 선택하고 서버가 허용된 `personaId` 계약을 검증해야 한다. VoiceDesign은 음색을 선정하는 오프라인 도구로 사용하고, 승인된 음색은 공식 Voice Design → Voice Clone 절차로 고정해 통화마다 음색이 달라지지 않도록 한다.
+가족 엄마와 아빠는 하나의 음성으로 묶지 않는다. 모바일이 `personaId`로 통화 상대를
+명시하고 서버가 배역 계약을 검증한다. VoiceDesign은 오프라인 후보 설계에만 사용하며,
+승인된 음색은 Voice Clone의 고정 ICL 프롬프트로 재현한다.
 
-엄마 역할은 1.7B Base의 ICL Voice Clone 프롬프트까지 생성했다. 최초 결과는 어절 끝 억양이
-부자연스러워 거절했고, 동일 프롬프트에서 전체 문장 처리 모드만 변경한 후보도 단어 경계가
-딱딱하게 끊긴다는 청취 평가로 거절했다. 세 번째 후보는 음색·프롬프트·시드·전체 문장 처리 모드를
-유지한 채 문장부호를 모두 제거해 연결감은 개선됐지만 억양이 부족해 거절했다. 네 번째 후보는 두
-의미 절 사이에만 쉼표 하나를 복원해 연결감을 유지했지만 억양 강도가 부족해 거절했다. 다섯 번째
-후보는 중간 마침표 없이 도입부·공감부에 쉼표를 두고 문장 끝 마침표만 복원했지만 억양 강도가
-부족해 거절했다. 여섯 번째 후보는 동일 문장·프롬프트·시드에서 Qwen 공식 주 화자 생성 온도만
-`0.9`에서 `1.05`로 높였지만 억양 추가와 음절 경계 재조정이 더 필요해 거절했다. 일곱 번째
-후보는 주 화자 온도를 `1.15`로 높이고 짧은 도입부 뒤 쉼표를 제거하되, 공감부 뒤 쉼표와 마지막
-마침표는 유지했다. 보조 화자 온도는 `0.9`로 유지했으며 사용자 청취에서 최종 승인됐다. 승인
-manifest는 운영 캐스팅 통합의 입력 계약으로 사용하되, 모바일 재생 경로 활성화와 배포는 별도
-통합 검증 뒤에 진행한다. 화자 임베딩만 사용하는 `x-vector only` 모드는 품질 저하 가능성이 있어
-평가 대상에서 제외했다.
+엄마 배역은 VoiceDesign의 `reference_warm_everyday_mature_age_restrained_prosody`를
+선정하고 1.7B Base Voice Clone ICL 프롬프트의 일곱 번째 후보를 최종 승인했다.
+최초 억양, 전체 문장 처리 방식, 문장부호 제거·복원, 주 화자 온도 `0.9` → `1.05`
+→ `1.15` 순서로 비교했고 보조 화자 온도는 `0.9`로 유지했다.
+음색·프롬프트·시드·청취 거절 사유와 문장부호 변화는
+[가족 통화 상대와 Voice Clone 검증 기록](../../docs/architecture/tts_provider_boundary.md#가족-통화-상대-계약),
+[다화자 음향 기준 및 참조 데이터](../../docs/architecture/tts_voice_reference_data.md)에
+보존되어 있다. `x-vector only` 모드는 품질 저하 가능성 때문에 제외했다.
+승인된 운영 자산은 로컬 절대 경로로 설정해야 하며 저장소에 없는 자산을 승인되지 않은 음성으로
+자동 대체하지 않는다.
 
 ## 생성 명령
+
+저장소 루트에서 Python 3.11 환경으로 실행한다. Qwen/Bark 등 로컬 후보에 필요한
+선택 의존성은 [requirements-tts.txt](../../requirements-tts.txt)를 확인한다.
+Chatterbox와 MeloTTS는 아래처럼 격리한다. 출력 명령은 비교 자료 생성용이며
+`--allow-network`가 있는 생성은 외부 통신 및 다운로드를 명시적으로 허용하므로
+실제 사용자 발화와 개인정보를 입력하지 않는다. 기존 manifest 및 결과 파일은 덮어쓰지 않는다.
 
 ```bash
 python -m scripts.generate_tts_auditions \
@@ -147,7 +179,9 @@ Dockerfile 전용 ignore 규칙은 빌드 컨텍스트에 평가 요구사항 �
 
 ## 시나리오 배역 청취
 
-사용자가 직접 청취해 선택한 `castVersion: 1` 배역은 다음과 같다.
+아래는 초기 사용자 청취에 따른 **배역 버전 1의 과거 배역표**다. 현재 버전 2는 문서 상단에
+연결한 배역 계약을 확인한다. Magpie의 공식 데모는 여기서 평가한 경로이며 운영 API 공급자
+가용성을 보장하지 않는다.
 
 | 카테고리 | 공급자 | 음색 | 시나리오 수 |
 |---|---|---|---:|
@@ -161,7 +195,7 @@ Dockerfile 전용 ignore 규칙은 빌드 컨텍스트에 평가 요구사항 �
 | 연인 | Qwen3-TTS | Uncle Fu | 4 |
 | 회사 | NVIDIA Magpie | Leo | 4 |
 
-`services.tts.casting`은 현재 32개 시나리오 키를 모두 명시한다. 카테고리만 보고 새 시나리오에 음색을 자동 상속하지 않으며, 중앙 LangGraph 레지스트리와 배역 키가 달라지면 테스트가 실패한다.
+버전 1의 배역표는 32개 시나리오 키를 명시한다. 현재 버전 2는 중앙 LangGraph 레지스트리에서 시나리오별 배역을 구성하고 가족 시나리오의 두 역할을 구분한다.
 
 시나리오별 대사는 해당 상세 그래프의 첫 업무 질문 또는 등록형 역할의 대표 응답으로 작성한다. 공급자 제한이 한쪽 결과를 지우지 않도록 로컬 Qwen 12개와 공식 Space 기반 Magpie 20개를 별도 산출물로 생성한다.
 

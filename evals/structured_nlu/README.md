@@ -6,73 +6,22 @@
 [전용 실행 도구](../../experiments/internal_test_pair_v1/README.md)에 기록한다.
 두 경로의 출처·coverage·점수 발행 조건은 서로 대체하지 않는다.
 
-2026-12-08 [A/S 원문 후보 선택 개발 평가](../../docs/portfolio/nlu_safety_inventory_selection_development_result.md)는
-기노출 ES에서 후보 포함률(제품 20/20, 사건 22/22)과 모델 선택(제품 17/20, 그룹 사건 1/22)을 분리했다.
-사건 의미 판별 실패로 서비스 통합과 신규 내부 96건 평가를 보류했다.
+## 문서 구성
 
-[위험 언급 문장 관문 개발 결과](../../docs/portfolio/nlu_safety_hazard_presence_gate_development_result.md)는
-어휘 단서와 실모델 언급·불확실을 합집합으로 보존해 ES 사건 후보 22/22와
-RE/V 지정 위험 문장 32/32를 유지했다. 이전 선택의 오프라인 투영은 새 사건 선택 실험이 아니다.
+- [평가 범위](#평가-범위)와 [평가 단위](#평가-단위)
+- [골든 데이터 계약](#골든-데이터-계약) · [정답 작성 및 검수](#정답-작성-지침과-검수-원장)
+- [동결 기록](#versioned-freeze-record) · [작성 원본과 compiler](#작성-원본과-compiler) · [데이터 분할](#데이터-분할)
+- [수치 지표](#수치-지표) · [비교 조건](#비교-조건) · [공식 결과 조건](#마음콜-프로젝트-내부-공식-결과-조건)
 
-[실모델 후보 짝 비교](../../docs/portfolio/nlu_safety_filtered_event_pair_development_result.md)는
-별도 고정 V2 40회에서 정확 사건 선택 1/22 유지, 구간 불일치 105→54를 확인했다.
-관문 비용을 합한 종단 간 성능은 실측하지 않았고 서비스 통합은 보류한다.
+## 개발 평가 결과 안내
 
-[사건 의미 판별 실패 진단 및 명시적 보류 비교](../../docs/portfolio/nlu_safety_event_semantic_error_diagnosis.md)는
-비정답 끝 그룹 선택 33/33과 정답 시작 경계 실패 21/22를 분리했고,
-보류 표현만 바꾼 실모델 40회에서도 정확 사건 1/22 및 중첩 충돌 52건을 개선하지 못했다.
+실모델 후보 선택·안전 경로·부정 범위 등 개발 실험 및 당시 관측 수치는
+[공통 평가 이력](../../docs/portfolio/evaluation_history.md)에 모았습니다.
+개별 실험에서 정답 후보 포함률, 모델 선택 품질, 안전 경로 및 지연을 구분하며
+기노출 개발 결과를 독립 출시 평가나 전체 서비스 정확도로 해석하지 않습니다.
 
-[단계적 사건 추론 실모델 비교](../../docs/portfolio/nlu_safety_staged_event_pair_development_result.md)는
-기존 20회·개선 80회에서 중첩 충돌 52→6, 구간 불일치 54→24를 확인했으나
-구간+발생 상태 1/22 유지, 의미 판별 후보 4개 소실 및 지연 증가로 개발 관문을 통과하지 못했다.
-
-[후보 순위화 및 구간 경계 실모델 비교](../../docs/portfolio/nlu_safety_span_ranking_boundary_development_result.md)는
-기존 S1/S2로 후보 293개, 정답 18/22를 동일하게 유지한 80회 비교에서 직접 2/22, 순위화 Top1 3/22, 경계 분리 1/22를 얻었다.
-Top3 포함 5/18은 진단 지표이며 발생 상태·서비스 정확도는 평가하지 않았다.
-
-[후보 표시 순서 통제 비교](../../docs/portfolio/nlu_safety_span_order_bias_development_result.md)는
-같은 스키마·후보·S1/S2 상태를 유지한 60회에서 역순·무작위가 기존 대비 22/26·20/26 선택을 바꿨으나
-정확 구간은 2/22·0/22·1/22였다. 프롬프트 표시 순서 효과만 검증했고 서비스 적용은 보류한다.
-[enum 순서 및 후보 ID 통제 비교](../../docs/portfolio/nlu_safety_span_enum_id_development_result.md)는 같은 S1/S2 및 후보를 사용한 80회에서 enum 단독 변경을 통제했다. enum 역순·무작위는 정규화 선택 불변, ID 재부여는 10/26 변경, 정확 구간 2/22→3/22였으며 서비스 적용은 보류한다.
-[시작 경계·구문 후보 축소·선택 보류 비교](../../docs/portfolio/nlu_safety_span_refinement_development_result.md)는 이전 실모델 끝 선택을 고정한 80회 비교다. 구문 축소 242→213개, 포함 정답 16→15, 정확 구간 1/22→4/22이나 동일 요청 변동이 관찰되어 적용 보류했다. 순서 합의는 정확 구간 0/22였다.
-[구문 후보 순위화와 반복 요청 비교](../../docs/portfolio/nlu_safety_span_syntax_rank_development_result.md)는 고정 끝 후보 242개·정답 16/22를 보존한다. 기존·반복·순위·반복 정확 1/22·1/22·2/22·1/22, 동일 요청 반복 선택 변동 1/26 및 2/26; 실제 순위 변경 사례 정확 0/7 유지. 서비스 미적용.
-[후보별 의미 적합성 판별 비교](../../docs/portfolio/nlu_safety_span_pointwise_development_result.md)는 20회 직접 선택 및 242회 개별 판별에서 모든 후보 exact, 비정답 226개 모두 통과, 26개 묶음 동률로 보류했다. 정확 1/22→0/22 및 누락 21/22→22/22. 서비스 미적용.
-[후보 분류 붕괴 원인 진단](../../docs/portfolio/nlu_safety_pointwise_collapse_development_result.md)은 고정 대조쌍 8개·64회 비교로 enum 역순/이진에서도 exact만, 두 후보 대조에서도 both만 출력됨을 확인했다. 모든 조건 균형 정확도 50%, 원인 미확정.
-[추론 환경 및 교차 모델 비교](../../docs/portfolio/nlu_safety_inference_runtime_development_result.md)는 같은 16개 후보·64 생성 요청에서 Kanana 50%/0%, Qwen 56.25%/43.75%를 측정했다. 형식 오류 13건, 템플릿 32/32 반영, 토큰 API 64/64 및 별도 분석 51/51 유효 라벨 정렬을 확인했다. 서비스 미적용.
-[한국어 Cross-Encoder 비교](../../docs/portfolio/nlu_safety_cross_encoder_development_result.md)는 KURE에서 독립 16/16 출력 유효, 정확도 50%, 정밀도 50%, 재현율 100%, 음성 배제 0%, 순위 2/8을 확인했다. CPU 로컬 지연과 #167 HTTP 지연 분리, 서비스 미적용.
-[전용 구간 학습 준비도](../../docs/portfolio/nlu_safety_span_training_readiness.md)는 ES 원시 후보 689개/정답 22개/동일 끝 대조 기회 173개 및 고정 범위 242/16/136을 재산출하고, 추가 재검수 원문 244개를 학습 라벨과 분리했다. 학습·새 테스트 호출 없음.
-[구간 학습 검수 채택 및 개발 분할](../../docs/portfolio/nlu_safety_span_training_adoption_split.md): 기존 초안 244개, 250 exact·474 not_exact·1 보류로 채택 원장 고정, 정규화 중복 0·유사 링크 116·할당 블록 9, 그룹 비교차 195/49 분할. 전체 사건 목록 미확정, 신규 모델 호출·학습·독립 test 없음.
-[사건 목록 추가 검수와 의미 계열 감사 v2](../../docs/portfolio/nlu_safety_span_inventory_adoption_v2.md): 사용자 채택 54개, 양성 279·음성 473·보류 1·격리 1, 새 양성 가시 후보 29/29. 의미 대비 계열 추가 그룹화로 182/62 발화, 3/1 할당 블록의 개발 분할을 기록했다. 학습 준비도·독립성 미입증, 실제 모델 학습·서비스 변경 없음.
-[ND32 채택과 후보 검수·의미 계열 분할 v3](../../docs/portfolio/nlu_safety_span_nd_training_provisional_v3.md): 27개 채택 경계 중 가시 후보 26/27, 신규 미검수 후보 127개(승인 음성 0), 보수적 계열 6개와 잠정 261/15 분할. 독립 학습·검증 부적합, 모델 학습·서비스 적용 없음.
-[ND 음성 채택 및 개발 분할 v4](../../docs/portfolio/nlu_safety_span_nd_negative_adoption_v4.md): 98 not_exact·29 보류 승인, 총 가시 양성 305·음성 571, 잠정 261/15 발화와 1/5 그룹 유지. ND17-E01 미생성 및 대체 후보 보류 보존. 학습·독립 검증 부적합.
-[계보 분리 파일럿 채택·후보 검수](../../docs/portfolio/nlu_safety_span_acq_adoption_split.md): 24개 가상 원본 16/8, 실제 AI 작성 맥락 2/1, 채택 정답 가시 포함 16/20, 신규 95개 미검수(59 not_exact·36 보류 제안). 계보 교차 0, 공통 AI 민감도에서 그룹 1개, 독립성·학습 준비도 미충족.
-[ACQ24 음성 채택과 계보 분할 v2](../../docs/portfolio/nlu_safety_span_acq_negative_adoption.md): 신규 59 not_exact 승인, 36 보류, 전체 양성 20 중 가시 16, 후보 선택 승인 75개. 실제 작성 계보 2/1, 잠정 16/8 발화 분할 유지. 독립 학습·검증 관문 미충족.
-[한국어 종결 경계 확장 후보 생성기 v2](../../docs/portfolio/nlu_safety_span_candidate_recall_extension_development_result.md): 기노출 300발화에서 가시 정답 포함 321/326→326/326, 생성 후보 6,570→6,879(+4.70%), 기존 승인 음성 630·보류 66·격리 1 좌표 보존. 8개 조건의 좌표 감사이며 추가 미검수 좌표 304개, 모델 선택·학습·서비스 적용 없음.
-[v2 신규 후보 채택 및 개발 분할 갱신](../../docs/portfolio/nlu_safety_span_lattice_v2_candidate_adoption.md): 추가 음성 235개·보류 69개 채택, 기존 양성 326개 유지(가시 321→326), 승인 음성 630→865. 후보 좌표 기준 중복·충돌·계보 감사, 독립 학습 관문 미충족(모델 실행 없음).
-[공개 리콜 원천 파일럿 채택](../../docs/portfolio/nlu_safety_span_public_recall_pilot_adoption.md): 서로 다른 공고 12개에서 파생한 가상 발화 24개·사건 18개 사용자 채택, 의미 유사 원천 2개·발화 4개 분할 보류. 잠정 공고 원천 7/3, 실제 고객 및 독립 인간 작성 데이터 아님, 학습 관문 미충족.
-[공개 리콜 원천 수집 및 계보 후보 배정](../../docs/portfolio/nlu_safety_public_recall_source_intake.md): 공식 CSV 10,157행, 범위 후보 622공고, 잠정 적격 350그룹 중 학습 의도 140·검증 의도 45(187공고). 출처/의미 검수 전 후보이며 독립 학습 관문 미충족.
-[공개 리콜 대규모 발화 채택 및 계보 검증](../../docs/portfolio/nlu_safety_public_recall_bulk_adoption.md): 153개 원천 가상 발화 306개 사용자 채택, 추가 8개 원천 분할 보류. 잠정 111/34개 원천 및 222/68개 발화, 스트레스 계열 102/32개. 공통 AI 작성 계보 및 미검수 음성 후보로 학습/운영 적용 미승인.
-[공개 리콜 대조 구간 채택 및 학습 준비도](../../docs/portfolio/nlu_safety_public_recall_bulk_negative_adoption.md): 신규 정확 경계 음성 21개와 보류 55개 사용자 채택; 잠정 학습/검증 음성 15/6개, 가시 정확 참조 158/48개. 독립성 및 유형별 균형 관문 미충족, 학습/운영 미승인.
-[유형별 대조 구간 추가 채택 및 의미 계약 검토](../../docs/portfolio/nlu_safety_public_recall_bulk_targeted_adoption.md): 추가 음성 32개·보류 57개 채택, 누적 53/112개. 무사건 음성 수량 목표만 충족, 의미 대체/정확 경계 분리 검토 및 독립성 관문 미충족. 학습/운영 미승인.
-[의미 대체 구간 채택 및 정확·의미 이중 평가](../../docs/portfolio/nlu_safety_public_recall_bulk_semantic_adoption.md): 기존 정확 판단을 보존하며 별도 의미 충분 14개, 불충분 7개, 추가 보류 3개 채택. 일대일 매칭, 미판정·중복 분리. 개발 평가 전용, 학습 및 서비스 미승인.
-[고정 후보 격자 실모델 이중 평가](../../docs/portfolio/nlu_safety_bulk_lattice_pair_result.md): 36발화·2모델·2조건 총 144회. Kanana/Qwen 모두 엄격 F1 0, 승인된 의미 적중 0/23; Qwen 계약 통과 14/36→18/36, 원시 겹침과 빈 선택 부재가 병목. 기노출 개발 진단, 서비스 변경 없음.
-[사건 존재·후보 그룹화·단일 선택·보류 단계 비교](../../docs/portfolio/nlu_safety_staged_ablation_result.md): 같은 Kanana Q5 36발화·180회. 존재 판별 29/36(언급 분류), 무사건 원시 비어 있지 않은 선택 13/13→3/13, 미발생 참조 4건 누락. 그룹 맵은 과잉 선택을 악화시키며 전 조건 승인 정확 F1 0. 개발 진단, 서비스 모델 유지.
-[전체 사건 수 제한과 그룹별 음성 판별 2×2 비교](../../docs/portfolio/nlu_safety_sparse_ablation_result.md): 같은 Kanana Q5 36발화·180회. 제한 적용 시 동일 승인(36/36)과 3개 초과 원시 선택 3→0건(필터 없음), 겹침 99→16쌍. 그룹 필터 후보 904→581·F1 3.64→7.55%, 미발생 경계 누락 4/5→5/5 및 관찰 후보 1개 제외. 기노출 개발 진단, 운영 적용 없음.
-[사건 의미 충분성과 발생 상태 분리 진단](../../docs/portfolio/nlu_safety_semantic_occurrence_diagnostic_result.md): 같은 Kanana Q5 76개 고유 구간, 113회. 의미 검수44개 정확도 22.73%, 충분 재현 4/37. 발생 상태 조건부 32/37(86.49%), 기존 실제 선택의 검수 구간 3/5→5/5 및 3/6→6/6, 의미 gate는 해당 정답 전부 거절. 기노출 개발 진단, 운영 미적용.
-
-[의미 과거절과 미발생 사건 분류 절제 비교](../../docs/portfolio/nlu_safety_semantic_occurrence_ablation_result.md): 동일 Kanana Q5 299회 개발 진단. 의미 10/44 기준·enum 역순·JSON-only 동일, 한국어 라벨 9/44. 발생 32/37 유지, 독립 미발생 교정 합성 33/37(+2.70%p), 미발생 4/9→5/9, 별도 가정 대조 2/4→4/4. 관찰 오판 4건 유지·높은 보류·추가 지연으로 운영 미적용.
-
-[사건 핵심·부정 단서·수식 관계 분리 진단](../../docs/portfolio/nlu_safety_negation_scope_result.md): 동일 Kanana Q5 78회(새 22개/별도 기존 4개 후보×3). 발생 12/22→17/22, 미발생 1/11→6/11, 관찰 상태 누락 0/9 유지(기존 이진 교정과 동일). core 정확 0/22, 관계 F1 4.76%, 역사 회귀 0/4, 추가 지연으로 운영 미적용.
-
-[부정 범위 후보 생성·ID 선택 진단](../../docs/portfolio/nlu_safety_negation_scope_ids_result.md): 어절/형태소/합집합×5·8 오프라인 비교, E 정확 후보 13/22→20/22·전체 구조 포함 12/22→19/22. 동일 Q5 추가 26회, E 정확 선택 1/22·단서 정확 F1 9.59%·관계 정확 F1 5.48%, 기존 발생 12/22→15/22(이진/자유 인용 17/22보다 낮음), 별도 역사 회귀 0/4→3/4. 과잉 단서·추론 지연으로 운영 미적용.
-
-[단서 후보 축소 및 그룹 선택 진단](../../docs/portfolio/nlu_safety_negation_scope_pruning_result.md): 5개 오프라인 비교에서 E+C 2,443→528개(-78.39%), 전체 필요 후보19/22 유지·C18/20→20/20. 같은 작은 후보로 이번 Q5 Compact/Grouped 각 26회(총 52회), HTTP P50 Compact 21.42초/Grouped 23.27초(별도 세션의 기존 Wide 기록 71.54초), 발생 합성 15/22→14/22·13/22, grouped 계약 오류6건 및 낮은 관계 정확도 때문에 운영 미적용.
-
-[부정 단서 계층적 분류 진단](../../docs/portfolio/nlu_safety_negation_scope_hierarchy_result.md): 동일 Q5 58회(선택26/종류16/관계16), 개발 C 정확 선택 1/20·종류1/1·관계0/1, 이전 방식과 공통 정확 좌표 없음. 전체 정확 상태 12/22(기존 scalar 동일), 관찰 상태 미발생 오제거1/9, 그룹 중복 오류7/22. 논리 HTTP P50 24.87초(별도 세션 및 무효 포함); 운영 미적용.
-
-[부정 단서 Oracle 분류 단독 진단](../../docs/portfolio/nlu_safety_negation_scope_oracle_result.md): 고정 혼합43후보(양성20·검수 음성23), Q5 88회 계약 유효. 독립 결합→Joint exact triple 14/43→27/43, 양성5/20→6/20·음성9/23→21/23, HTTP 논리 합/Joint P50 14.81→7.69초. 다른 사건 recall0/6 및 NG15 잠재 오제거1건으로 운영 미적용. 정답 좌표 제공 개발 진단, 서비스 개선율 아님.
-
-[사건 기준 정보 Anchor Ablation](../../docs/portfolio/nlu_safety_negation_scope_anchor_ablation_result.md): 동일 고정43후보·Q5 44회, 기준 정보 제거 시 cue F1 38.89→53.66%, 다른 사건 누락6/6→3/6, 음성 오승인9/23→10/23 및 음성 전용 사건 오승인2/4→4/4. HTTP P50 7.11→5.66초, 운영 미적용·독립 안전 평가 아님; 반복 진단보다 릴리스 검증 우선.
+이 문서는 평가 범위·정답 작성·검수·분할·실행·점수 발행의 기술 계약을 안내합니다.
+기존 탐색 실행의 상세 기록은 [실행 결과 원장](results/README.md)을 참조하세요.
 
 ## 평가 범위
 
