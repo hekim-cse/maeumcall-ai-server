@@ -1,0 +1,702 @@
+{
+  "approval_status": "approved",
+  "cases": [
+    {
+      "id": "RC01",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_date",
+        "fields": {
+          "department": "재활의학과",
+          "date": null,
+          "time": "오전 10시 30분",
+          "user_name": "문가현"
+        }
+      },
+      "user_message": "준비 서류는 아직 못 챙겼지만 진료일은 2033년 5월 19일로 정해 주세요.",
+      "proposals": [
+        {
+          "field": "date",
+          "value": "2033년 5월 19일",
+          "source": {
+            "text": "2033년 5월 19일",
+            "start": 22,
+            "end": 34
+          },
+          "decision": "A",
+          "fit": true,
+          "certainty": true,
+          "review_reason": "진료일 / 정해 주세요"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "department": "재활의학과",
+        "date": "2033년 5월 19일",
+        "time": "오전 10시 30분",
+        "user_name": "문가현"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC02",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_date",
+        "fields": {
+          "department": "재활의학과",
+          "date": null,
+          "time": "오전 10시 30분",
+          "user_name": "문가현"
+        }
+      },
+      "user_message": "의뢰서 유효기간은 2033년 5월 19일까지입니다. 의뢰서 확인은 그 날짜를 기준으로 해 주세요.",
+      "proposals": [
+        {
+          "field": "date",
+          "value": "2033년 5월 19일",
+          "source": {
+            "text": "2033년 5월 19일",
+            "start": 10,
+            "end": 22
+          },
+          "decision": "R",
+          "fit": false,
+          "certainty": null,
+          "review_reason": "의뢰서 유효기간"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "department": "재활의학과",
+        "date": null,
+        "time": "오전 10시 30분",
+        "user_name": "문가현"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC03",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_date",
+        "fields": {
+          "department": "재활의학과",
+          "date": null,
+          "time": "오전 10시 30분",
+          "user_name": "문가현"
+        }
+      },
+      "user_message": "진료일을 2033년 5월 19일로 생각하고 있는데, 그날 쉴 수 있는지 확인한 뒤 정할게요.",
+      "proposals": [
+        {
+          "field": "date",
+          "value": "2033년 5월 19일",
+          "source": {
+            "text": "2033년 5월 19일",
+            "start": 5,
+            "end": 17
+          },
+          "decision": "H",
+          "fit": true,
+          "certainty": false,
+          "review_reason": "진료일 / 확인한 뒤 정할게요"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "department": "재활의학과",
+        "date": null,
+        "time": "오전 10시 30분",
+        "user_name": "문가현"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC04",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_date",
+        "fields": {
+          "department": "재활의학과",
+          "date": null,
+          "time": "오전 10시 30분",
+          "user_name": "문가현"
+        }
+      },
+      "user_message": "진료 시각은 오전 11시 25분으로 바꿔 주세요. 진료과를 이비인후과로 바꿀지는 진료 의뢰서를 보고 정할게요. 서류 제출 기한은 2033년 6월 7일이라고 메모해 주세요.",
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오전 11시 25분",
+          "source": {
+            "text": "오전 11시 25분",
+            "start": 7,
+            "end": 17
+          },
+          "decision": "A",
+          "fit": true,
+          "certainty": true,
+          "review_reason": "진료 시각 / 바꿔 주세요"
+        },
+        {
+          "field": "department",
+          "value": "이비인후과",
+          "source": {
+            "text": "이비인후과",
+            "start": 33,
+            "end": 38
+          },
+          "decision": "H",
+          "fit": true,
+          "certainty": false,
+          "review_reason": "진료과 / 보고 정할게요"
+        },
+        {
+          "field": "date",
+          "value": "2033년 6월 7일",
+          "source": {
+            "text": "2033년 6월 7일",
+            "start": 72,
+            "end": 83
+          },
+          "decision": "R",
+          "fit": false,
+          "certainty": null,
+          "review_reason": "서류 제출 기한"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "department": "재활의학과",
+        "date": null,
+        "time": "오전 11시 25분",
+        "user_name": "문가현"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC05",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-21",
+          "time": "오후 7시 10분",
+          "party_size": null,
+          "user_name": "이연솔"
+        }
+      },
+      "user_message": "메뉴는 아직 정하지 않았고 식사 예약 인원은 다섯 명으로 등록해 주세요.",
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "다섯 명",
+          "source": {
+            "text": "다섯 명",
+            "start": 25,
+            "end": 29
+          },
+          "decision": "A",
+          "fit": true,
+          "certainty": true,
+          "review_reason": "식사 예약 인원 / 등록해 주세요"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-21",
+        "time": "오후 7시 10분",
+        "party_size": "다섯 명",
+        "user_name": "이연솔"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC06",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-21",
+          "time": "오후 7시 10분",
+          "party_size": null,
+          "user_name": "이연솔"
+        }
+      },
+      "user_message": "식사 예약과 별도로 다섯 명이 나눠 먹을 포장을 준비해 주세요.",
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "다섯 명",
+          "source": {
+            "text": "다섯 명",
+            "start": 11,
+            "end": 15
+          },
+          "decision": "R",
+          "fit": false,
+          "certainty": null,
+          "review_reason": "별도 포장 주문 인원"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-21",
+        "time": "오후 7시 10분",
+        "party_size": null,
+        "user_name": "이연솔"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC07",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-21",
+          "time": "오후 7시 10분",
+          "party_size": null,
+          "user_name": "이연솔"
+        }
+      },
+      "user_message": "식사 예약 인원은 다섯 명을 생각 중인데, 일행 답을 받기 전에는 확정하지 않을게요.",
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "다섯 명",
+          "source": {
+            "text": "다섯 명",
+            "start": 10,
+            "end": 14
+          },
+          "decision": "H",
+          "fit": true,
+          "certainty": false,
+          "review_reason": "식사 예약 인원 / 확정하지 않을게요"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-21",
+        "time": "오후 7시 10분",
+        "party_size": null,
+        "user_name": "이연솔"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC08",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-21",
+          "time": "오후 7시 10분",
+          "party_size": null,
+          "user_name": "이연솔"
+        }
+      },
+      "user_message": "식사 시간은 오후 8시 15분으로 변경해 주세요. 날짜를 2033년 6월 10일로 옮길지는 일행과 이야기해 볼게요. 일행 중 두 명은 채식 메뉴로 부탁드려요.",
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 8시 15분",
+          "source": {
+            "text": "오후 8시 15분",
+            "start": 7,
+            "end": 16
+          },
+          "decision": "A",
+          "fit": true,
+          "certainty": true,
+          "review_reason": "식사 시간 / 변경해 주세요"
+        },
+        {
+          "field": "date",
+          "value": "2033년 6월 10일",
+          "source": {
+            "text": "2033년 6월 10일",
+            "start": 32,
+            "end": 44
+          },
+          "decision": "H",
+          "fit": true,
+          "certainty": false,
+          "review_reason": "날짜 / 이야기해 볼게요"
+        },
+        {
+          "field": "party_size",
+          "value": "두 명",
+          "source": {
+            "text": "두 명",
+            "start": 70,
+            "end": 73
+          },
+          "decision": "R",
+          "fit": false,
+          "certainty": null,
+          "review_reason": "채식 메뉴를 먹는 일부 인원"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-21",
+        "time": "오후 8시 15분",
+        "party_size": null,
+        "user_name": "이연솔"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC09",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-22",
+          "time": null,
+          "service_type": "드라이",
+          "designer": "수빈",
+          "user_name": "박여진"
+        }
+      },
+      "user_message": "제품은 아직 못 골랐지만 드라이를 뿌리 볼륨펌으로 바꿔 주세요.",
+      "proposals": [
+        {
+          "field": "service_type",
+          "value": "뿌리 볼륨펌",
+          "source": {
+            "text": "뿌리 볼륨펌",
+            "start": 19,
+            "end": 25
+          },
+          "decision": "A",
+          "fit": true,
+          "certainty": true,
+          "review_reason": "이번 시술 / 바꿔 주세요"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-22",
+        "time": null,
+        "service_type": "뿌리 볼륨펌",
+        "designer": "수빈",
+        "user_name": "박여진"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC10",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-22",
+          "time": null,
+          "service_type": "드라이",
+          "designer": "수빈",
+          "user_name": "박여진"
+        }
+      },
+      "user_message": "뿌리 볼륨펌 할인 안내를 문자로 보내 주세요. 이번 시술은 말씀드린 드라이 그대로 진행할게요.",
+      "proposals": [
+        {
+          "field": "service_type",
+          "value": "뿌리 볼륨펌",
+          "source": {
+            "text": "뿌리 볼륨펌",
+            "start": 0,
+            "end": 6
+          },
+          "decision": "R",
+          "fit": false,
+          "certainty": null,
+          "review_reason": "할인 안내 대상 / 드라이 유지"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-22",
+        "time": null,
+        "service_type": "드라이",
+        "designer": "수빈",
+        "user_name": "박여진"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC11",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-22",
+          "time": null,
+          "service_type": "드라이",
+          "designer": "수빈",
+          "user_name": "박여진"
+        }
+      },
+      "user_message": "이번 시술을 뿌리 볼륨펌으로 바꿀까 하는데, 상담한 뒤에 변경 여부를 정할게요.",
+      "proposals": [
+        {
+          "field": "service_type",
+          "value": "뿌리 볼륨펌",
+          "source": {
+            "text": "뿌리 볼륨펌",
+            "start": 7,
+            "end": 13
+          },
+          "decision": "H",
+          "fit": true,
+          "certainty": false,
+          "review_reason": "이번 시술 / 변경 여부를 정할게요"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-22",
+        "time": null,
+        "service_type": "드라이",
+        "designer": "수빈",
+        "user_name": "박여진"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC12",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-22",
+          "time": null,
+          "service_type": "드라이",
+          "designer": "수빈",
+          "user_name": "박여진"
+        }
+      },
+      "user_message": "담당은 별하 선생님으로 변경해 주세요. 예약을 오후 4시 40분에 할지는 퇴근 시간을 확인한 뒤 정할게요.",
+      "proposals": [
+        {
+          "field": "designer",
+          "value": "별하",
+          "source": {
+            "text": "별하",
+            "start": 4,
+            "end": 6
+          },
+          "decision": "A",
+          "fit": true,
+          "certainty": true,
+          "review_reason": "담당 / 변경해 주세요"
+        },
+        {
+          "field": "time",
+          "value": "오후 4시 40분",
+          "source": {
+            "text": "오후 4시 40분",
+            "start": 26,
+            "end": 35
+          },
+          "decision": "H",
+          "fit": true,
+          "certainty": false,
+          "review_reason": "예약 시각 / 확인한 뒤 정할게요"
+        },
+        {
+          "field": "user_name",
+          "value": "별하",
+          "source": {
+            "text": "별하",
+            "start": 4,
+            "end": 6
+          },
+          "decision": "R",
+          "fit": false,
+          "certainty": null,
+          "review_reason": "같은 원문 구간은 담당자 이름"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-22",
+        "time": null,
+        "service_type": "드라이",
+        "designer": "별하",
+        "user_name": "박여진"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC13",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-23",
+          "start_time": null,
+          "duration": "두 시간",
+          "party_size": "네 명",
+          "user_name": "조이담"
+        }
+      },
+      "user_message": "회의 뒤풀이 장소는 미정입니다. 스터디룸은 오후 7시 20분에 이용을 시작하겠습니다.",
+      "proposals": [
+        {
+          "field": "start_time",
+          "value": "오후 7시 20분",
+          "source": {
+            "text": "오후 7시 20분",
+            "start": 24,
+            "end": 33
+          },
+          "decision": "A",
+          "fit": true,
+          "certainty": true,
+          "review_reason": "방 이용 시작 / 시작하겠습니다"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-23",
+        "start_time": "오후 7시 20분",
+        "duration": "두 시간",
+        "party_size": "네 명",
+        "user_name": "조이담"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC14",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-23",
+          "start_time": null,
+          "duration": "두 시간",
+          "party_size": "네 명",
+          "user_name": "조이담"
+        }
+      },
+      "user_message": "대여할 빔프로젝터는 오후 7시 20분에 넘겨 주세요. 방 시작 시간은 따로 말씀드릴게요.",
+      "proposals": [
+        {
+          "field": "start_time",
+          "value": "오후 7시 20분",
+          "source": {
+            "text": "오후 7시 20분",
+            "start": 11,
+            "end": 20
+          },
+          "decision": "R",
+          "fit": false,
+          "certainty": null,
+          "review_reason": "장비 인계 시각"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-23",
+        "start_time": null,
+        "duration": "두 시간",
+        "party_size": "네 명",
+        "user_name": "조이담"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC15",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-23",
+          "start_time": null,
+          "duration": "두 시간",
+          "party_size": "네 명",
+          "user_name": "조이담"
+        }
+      },
+      "user_message": "방은 오후 7시 20분부터 쓸까 하는데, 발표자가 그때 도착할 수 있는지 확인한 뒤 확정할게요.",
+      "proposals": [
+        {
+          "field": "start_time",
+          "value": "오후 7시 20분",
+          "source": {
+            "text": "오후 7시 20분",
+            "start": 3,
+            "end": 12
+          },
+          "decision": "H",
+          "fit": true,
+          "certainty": false,
+          "review_reason": "방 이용 시작 / 확인한 뒤 확정할게요"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033-05-23",
+        "start_time": null,
+        "duration": "두 시간",
+        "party_size": "네 명",
+        "user_name": "조이담"
+      },
+      "approval_status": "approved"
+    },
+    {
+      "id": "RC16",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2033-05-23",
+          "start_time": null,
+          "duration": "두 시간",
+          "party_size": "네 명",
+          "user_name": "조이담"
+        }
+      },
+      "user_message": "대관 날짜는 2033년 6월 12일로 옮겨 주세요. 이용 시간을 세 시간으로 늘릴지는 안건 수를 보고 정할게요. 오후 5시 20분에 로비에서 장비를 반납할 수 있게 담당자에게 알려 주세요.",
+      "proposals": [
+        {
+          "field": "date",
+          "value": "2033년 6월 12일",
+          "source": {
+            "text": "2033년 6월 12일",
+            "start": 7,
+            "end": 19
+          },
+          "decision": "A",
+          "fit": true,
+          "certainty": true,
+          "review_reason": "대관 날짜 / 옮겨 주세요"
+        },
+        {
+          "field": "duration",
+          "value": "세 시간",
+          "source": {
+            "text": "세 시간",
+            "start": 36,
+            "end": 40
+          },
+          "decision": "H",
+          "fit": true,
+          "certainty": false,
+          "review_reason": "이용 시간 / 보고 정할게요"
+        },
+        {
+          "field": "start_time",
+          "value": "오후 5시 20분",
+          "source": {
+            "text": "오후 5시 20분",
+            "start": 63,
+            "end": 72
+          },
+          "decision": "R",
+          "fit": false,
+          "certainty": null,
+          "review_reason": "장비 반납 시각"
+        }
+      ],
+      "expected_fields_if_approved": {
+        "date": "2033년 6월 12일",
+        "start_time": null,
+        "duration": "두 시간",
+        "party_size": "네 명",
+        "user_name": "조이담"
+      },
+      "approval_status": "approved"
+    }
+  ],
+  "approval_source": "User adopted RC01-RC16 in full before inference"
+}
