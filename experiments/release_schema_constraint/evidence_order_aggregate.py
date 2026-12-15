@@ -99,6 +99,12 @@ def _manifest_identity(manifest, protocol, protocol_sha, block, schedule):
         "Incomplete ON16 runtime provenance",
     )
     sources = _committed_sources(checkout)
+    # ARM_OPTIONS from the runner determines the displayed first ID at replay.
+    runner_key = "runner_source_sha256"
+    _require(
+        _sha((ROOT / SOURCE_FILES[runner_key]).read_bytes()) == sources[runner_key],
+        "Current ON16 runner differs from the frozen checkout",
+    )
     for key, path in SOURCE_FILES.items():
         if Path(path).name in {
             "candidate_evidence_fields.py",

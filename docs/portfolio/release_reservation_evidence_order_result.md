@@ -55,6 +55,9 @@
 | 실행 프로토콜 | `84e64bda24e815a6d06caaaacaccc87663416e9e37d3f5e3f7cf890fc3887f4b` |
 | 원시 기록 연결 | `7b2fdda6e67456aaba59bf08e3bcaf84b27b366bd2c5aedf8548de8494d4fdf5` |
 | 재생 집계 | `3d066fc782717ec290761d088d4c3d4784b48bf0d183a9b4e996185a5455e08a` |
+| 리뷰 보강 후 재생 집계 | `6a728c826803b5bdb67e81ba8912c8897b8f268d05a39a904e288bf86bd420b0` |
+
+리뷰에서 재생에 사용하는 실행기 설정까지 동결 Git 소스와 대조하도록 보강했습니다. 원시 기록 재생은 집계 코드 해시를 제외한 모든 값을 재현했습니다.
 
 ```bash
 python -m experiments.release_schema_constraint.evidence_order_aggregate \

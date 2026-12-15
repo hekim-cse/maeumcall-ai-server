@@ -255,7 +255,16 @@ def test_paired_positions_distinguish_stable_id_and_following_first():
     assert order["certainty"]["only_after_opportunities"] == 1
 
 
-def test_manifest_replays_real_git_and_rejects_missing_or_changed_sources(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    ("source_key", "error"),
+    [
+        ("evidence_order_fields.py_sha256", "Current ON16 parser/projection differs"),
+        ("runner_source_sha256", "Current ON16 runner differs"),
+    ],
+)
+def test_manifest_replays_real_git_and_rejects_missing_or_changed_sources(
+    tmp_path, monkeypatch, source_key, error
+):
     def git(*args):
         return subprocess.check_output(
             [
@@ -297,13 +306,10 @@ def test_manifest_replays_real_git_and_rejects_missing_or_changed_sources(tmp_pa
             candidate, protocol, manifest["protocol_sha256"], 0, schedule
         )
 
-    assert (
-        identity(manifest)["evidence_order_fields.py_sha256"]
-        == sources["evidence_order_fields.py_sha256"]
-    )
+    assert identity(manifest)[source_key] == sources[source_key]
     with pytest.raises(ValueError, match="Frozen ON16 source checkout or blob unavailable"):
         identity({**manifest, "checkout": "0" * 40})
-    parser = tmp_path / runner.SOURCE_FILES["evidence_order_fields.py_sha256"]
-    parser.write_bytes(parser.read_bytes() + b"\n# parser changed after freezing\n")
-    with pytest.raises(ValueError, match="Current ON16 parser/projection differs"):
+    source = tmp_path / runner.SOURCE_FILES[source_key]
+    source.write_bytes(source.read_bytes() + b"\n# source changed after freezing\n")
+    with pytest.raises(ValueError, match=error):
         identity(manifest)
