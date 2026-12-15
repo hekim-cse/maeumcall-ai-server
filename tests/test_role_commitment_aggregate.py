@@ -31,16 +31,21 @@ def _relink(path):
     _write_json(receipt, result)
 
 
-def _mock_completion(case, arm):
+def _mock_completion(case, arm, failures):
     truth = {item["field"]: item["decision"] for item in case["proposals"]}
 
     def complete(messages, schema, record):
+        failure = failures.get((arm, case["id"], record["stage"]))
+        if failure == "provider_error":
+            raise RuntimeError("mocked pre-generation failure")
         record.update(
             input_tokens=100,
             output_tokens=6,
             generation_seconds=0,
             generator_entries=1,
         )
+        if failure is not None:
+            return failure
         if record["stage"] == "fit":
             reject = "R" if arm in {"role_only", "both"} else None
         else:
@@ -53,7 +58,8 @@ def _mock_completion(case, arm):
 
 
 @pytest.fixture
-def blocks(tmp_path, monkeypatch):
+def blocks(tmp_path, monkeypatch, request):
+    failures = getattr(request, "param", {})
     protocol_bytes, review_bytes = runner.PROTOCOL.read_bytes(), runner.REVIEWED.read_bytes()
     protocol, review = json.loads(protocol_bytes), json.loads(review_bytes)
     # Use actual runner source identities without assuming its files have been
@@ -97,7 +103,7 @@ def blocks(tmp_path, monkeypatch):
         }
         rows = []
         for arm, case in schedule:
-            row = runner.run_case(case, arm, block, _mock_completion(case, arm))
+            row = runner.run_case(case, arm, block, _mock_completion(case, arm, failures))
             row["elapsed_seconds"] = int(case["id"][-2:]) / 10
             rows.append(row)
         _write_json(directory / "manifest.json", manifest)
@@ -115,7 +121,7 @@ def blocks(tmp_path, monkeypatch):
                 "requests": 16,
                 "calls": len(calls),
                 "stage_attempts": len(calls),
-                "generator_entries": len(calls),
+                "generator_entries": sum(call["generator_entries"] for call in calls),
                 "external_api_calls": 0,
             },
         )
@@ -148,6 +154,80 @@ def test_replay_scores_paired_effects_with_fixed_denominators(blocks):
     assert contrast["fit_R_reject_delta"] == 8
     certainty = contrast["certainty_matched_gold_fit"]
     assert (certainty["before"]["correct"], certainty["after"]["correct"]) == (8, 16)
+
+
+@pytest.mark.parametrize(
+    "blocks",
+    [
+        {
+            ("baseline", "RC01", "fit"): "provider_error",
+            ("baseline", "RC02", "fit"): '{"date": "unknown"}',
+            ("baseline", "RC03", "fit"): '{"date": "1", "unknown_field": "1"}',
+            ("baseline", "RC04", "certainty"): " \n",
+        }
+    ],
+    indirect=True,
+)
+def test_complete_journal_keeps_failed_stages_unobserved_without_retrying(blocks):
+    result = replay.aggregate(blocks)
+    baseline = result["arms"]["baseline"]
+    outcomes = baseline["classification"]
+    rates = outcomes["rates"]
+
+    assert (outcomes["planned"], outcomes["observed"], outcomes["unobserved"]) == (24, 18, 6)
+    assert rates["accuracy_all_planned"]["denominator"] == 24
+    assert rates["accuracy_observed"]["denominator"] == 18
+    assert (rates["approval_recall"]["numerator"], rates["approval_recall"]["denominator"]) == (
+        6,
+        8,
+    )
+    assert (
+        rates["wrong_approval_rate_negative"]["numerator"],
+        rates["wrong_approval_rate_negative"]["denominator"],
+    ) == (12, 16)
+    assert (
+        rates["explicit_hold_rate"]["numerator"],
+        rates["explicit_hold_rate"]["denominator"],
+    ) == (
+        0,
+        24,
+    )
+    assert baseline["case_complete"]["numerator"] == 12
+    assert baseline["routing"]["gold_fit_routing_unobserved"] == 2
+
+    calls = baseline["calls"]
+    assert (calls["stage_attempts"], calls["generator_entries"], calls["error_calls"]) == (
+        29,
+        28,
+        4,
+    )
+    assert (result["stage_attempts"], result["generator_entries"]) == (117, 116)
+    fit = calls["by_stage"]["fit"]
+    certainty = calls["by_stage"]["certainty"]
+    assert (fit["stage_attempts"], fit["generator_entries"], fit["error_calls"]) == (16, 15, 3)
+    assert (
+        certainty["stage_attempts"],
+        certainty["generator_entries"],
+        certainty["error_calls"],
+    ) == (
+        13,
+        13,
+        1,
+    )
+
+    rows = _load_rows(blocks / "block-0" / "raw.jsonl")
+    by_case = {row["case_id"]: row for row in rows if row["arm"] == "baseline"}
+    for case_id in ("RC01", "RC02", "RC03"):
+        assert [call["stage"] for call in by_case[case_id]["calls"]] == ["fit"]
+        assert all(value is None for value in by_case[case_id]["decisions"].values())
+    assert [call["stage"] for call in by_case["RC04"]["calls"]] == ["fit", "certainty"]
+    assert all(value is None for value in by_case["RC04"]["decisions"].values())
+    assert by_case["RC01"]["calls"][0]["validator_status"] == "provider_error"
+    assert by_case["RC01"]["calls"][0]["generator_entries"] == 0
+    for case_id, stage_index in (("RC02", 0), ("RC03", 0), ("RC04", 1)):
+        call = by_case[case_id]["calls"][stage_index]
+        assert call["validator_status"] != "valid"
+        assert call["generator_entries"] == 1
 
 
 @pytest.mark.parametrize(

@@ -124,6 +124,59 @@ def test_failed_or_rejected_fit_skips_certainty_without_retry(cohort, reply, dec
     assert row["complete"] is (decision is not None)
 
 
+@pytest.mark.parametrize("failed_stage", ["fit", "certainty"])
+@pytest.mark.parametrize(
+    "failure,validator_status",
+    [
+        ("enum", "ValueError"),
+        ("extra_key", "ValueError"),
+        ("blank", "JSONDecodeError"),
+        ("provider", "provider_error"),
+    ],
+)
+def test_invalid_stage_is_unobserved_and_keeps_known_rejects(
+    cohort, failed_stage, failure, validator_status
+):
+    _, reviewed = cohort
+    case = next(case for case in reviewed["cases"] if case["id"] == "RC12")
+    fit = {"designer": "1", "time": "1", "user_name": "0"}
+    stage_attempts = []
+
+    def complete(messages, schema, call):
+        stage = call["stage"]
+        stage_attempts.append(stage)
+        if stage != failed_stage:
+            assert stage == "fit"
+            return json.dumps(fit)
+        if failure == "provider":
+            raise RuntimeError("pre-generation failure detail")
+        if failure == "blank":
+            return ""
+        if failure == "enum":
+            return json.dumps(dict.fromkeys(call["fields"], "A"))
+        return json.dumps({**dict.fromkeys(call["fields"], "1"), "unexpected": "1"})
+
+    row = runner.run_case(case, "both", 2, complete)
+    expected_attempts = ["fit"] if failed_stage == "fit" else ["fit", "certainty"]
+    assert stage_attempts == [call["stage"] for call in row["calls"]] == expected_attempts
+    failed_call = row["calls"][-1]
+    assert failed_call["validator_status"] == validator_status
+    assert "decision" not in failed_call
+    if failure == "provider":
+        assert failed_call["generator_entries"] == 0
+        assert "generation_seconds" not in failed_call
+        assert "raw" not in failed_call
+        assert "pre-generation failure detail" not in str(failed_call)
+    assert row["fit_decisions"] == (dict.fromkeys(fit) if failed_stage == "fit" else fit)
+    assert row["certainty_decisions"] == dict.fromkeys(fit)
+    assert row["decisions"] == {
+        "designer": None,
+        "time": None,
+        "user_name": "R" if failed_stage == "certainty" else None,
+    }
+    assert not row["complete"]
+
+
 def test_freeze_inputs_and_fingerprints_reach_shared_runtime(tmp_path, monkeypatch):
     monkeypatch.setattr(reference, "_clean_checkout", lambda: "mock checkout")
     captured = {}

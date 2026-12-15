@@ -6,7 +6,6 @@ from collections.abc import Mapping
 from typing import Any
 
 from experiments.release_schema_constraint.hierarchy_fields import (
-    _CRITERIA,
     _STAGE_INSTRUCTIONS,
     hierarchy_messages,
 )
@@ -44,13 +43,13 @@ def role_commitment_messages(
     *,
     focused: bool,
 ) -> list[dict[str, str]]:
-    """Reuse the validated input payload and vary only the current stage's rubric."""
+    """Keep the input and shared criteria, changing only the current stage's instructions."""
     if stage not in _FOCUSED_INSTRUCTIONS:
         raise ValueError("Expected fit or certainty stage")
     messages = hierarchy_messages(operation, state, prior_fields, user_message, proposals, stage)
     if focused:
-        baseline_rubric = f"{_CRITERIA}\n{_STAGE_INSTRUCTIONS[stage]}"
+        baseline_instructions = f"\n{_STAGE_INSTRUCTIONS[stage]}"
         # Split from the right so text inside the input payload stays untouched.
-        context, output_contract = messages[1]["content"].rsplit(baseline_rubric, 1)
-        messages[1]["content"] = context + _FOCUSED_INSTRUCTIONS[stage] + output_contract
+        context, output_contract = messages[1]["content"].rsplit(baseline_instructions, 1)
+        messages[1]["content"] = f"{context}\n{_FOCUSED_INSTRUCTIONS[stage]}{output_contract}"
     return messages
