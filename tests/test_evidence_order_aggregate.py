@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -252,3 +253,57 @@ def test_paired_positions_distinguish_stable_id_and_following_first():
     assert order["fit"]["none_to_number"] == 1
     assert order["certainty"]["matched_observed"] == 2
     assert order["certainty"]["only_after_opportunities"] == 1
+
+
+def test_manifest_replays_real_git_and_rejects_missing_or_changed_sources(tmp_path, monkeypatch):
+    def git(*args):
+        return subprocess.check_output(
+            [
+                "git",
+                "-c",
+                "user.name=ON16 Test",
+                "-c",
+                "user.email=on16@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "-c",
+                "core.autocrlf=false",
+                *args,
+            ],
+            cwd=tmp_path,
+        )
+
+    git("init", "-q", "--object-format=sha1")
+    sources = {}
+    for key, relative_path in runner.SOURCE_FILES.items():
+        content = (runner.ROOT / relative_path).read_bytes()
+        destination = tmp_path / relative_path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(content)
+        sources[key] = hashlib.sha256(content).hexdigest()
+    git("add", ".")
+    git("commit", "-qm", "Freeze ON16 sources")
+    checkout = git("rev-parse", "HEAD").decode("ascii").strip()
+    monkeypatch.setattr(replay, "ROOT", tmp_path)
+    protocol_bytes = runner.PROTOCOL.read_bytes()
+    protocol = json.loads(protocol_bytes)
+    schedule = replay._block_schedule(0)
+    manifest = _manifest(protocol_bytes, sources, checkout, 0, schedule)
+
+    def identity(candidate):
+        return replay._manifest_identity(
+            candidate, protocol, manifest["protocol_sha256"], 0, schedule
+        )
+
+    assert (
+        identity(manifest)["evidence_order_fields.py_sha256"]
+        == sources["evidence_order_fields.py_sha256"]
+    )
+    with pytest.raises(ValueError, match="Frozen ON16 source checkout or blob unavailable"):
+        identity({**manifest, "checkout": "0" * 40})
+    parser = tmp_path / runner.SOURCE_FILES["evidence_order_fields.py_sha256"]
+    parser.write_bytes(parser.read_bytes() + b"\n# parser changed after freezing\n")
+    with pytest.raises(ValueError, match="Current ON16 parser/projection differs"):
+        identity(manifest)
