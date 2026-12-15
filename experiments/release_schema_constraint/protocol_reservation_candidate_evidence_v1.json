@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "scope": "EV01–EV16 user-reviewed synthetic fixed reservation proposals; candidate-specific evidence selection factorial diagnostic",
+  "reviewed_dataset_sha256": "491d1295a8ceec65800815b5e52609b0a9523f5b16e89b4bf9362b4df0cbc0e3",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    "EV01",
+    "EV02",
+    "EV03",
+    "EV04",
+    "EV05",
+    "EV06",
+    "EV07",
+    "EV08",
+    "EV09",
+    "EV10",
+    "EV11",
+    "EV12",
+    "EV13",
+    "EV14",
+    "EV15",
+    "EV16"
+  ],
+  "block_size": 4,
+  "block_count": 4,
+  "arms": [
+    "baseline",
+    "role_only",
+    "certainty_only",
+    "both"
+  ],
+  "order": "Global cyclic by case, each arm occupies each position four times; four sequential fresh processes of four cases and 16 requests per block.",
+  "retry_policy": "One model attempt per scheduled stage; certainty only for predicted role-positive proposals. Keep errors and unobserved labels; no retries.",
+  "design": "All arms receive the same source-unit inventory, exact occurrence, prior and utterance; use the RC16 stage-focused semantic criteria. Baseline emits binary at both stages. role_only selects a source unit ID or null at fit, certainty_only at certainty, both at both. Valid ID maps to 1 and explicit null to 0. Certainty receives only predicted fit-positive candidates. Enumerated IDs enforce membership. Semantic correctness is scored against frozen labels.",
+  "acceptance": "Score final A/R/H for all 24 proposals per arm and stratify single (12) and mixed (12) proposals. Wrong approvals /16 R/H, correct approvals /8 A, holds /24, correct H /8, errors/unobserved and request wall-clock P50/P95. Measure role selection exact ID or correct null over all 24, positive role /16; commitment over planned 16 A/H and routed A/H, with positive /8 A and correct explicit null /8 H, missing routing separate. Non-selecting stages have no evidence accuracy. Report counts and call timing. For comparison use prior diagnostics reference: correct A >=7/8, wrong approvals <=2/16, correct H >=6/8 and no unobserved or errors. This fixed proposal test is not a deployment decision.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}

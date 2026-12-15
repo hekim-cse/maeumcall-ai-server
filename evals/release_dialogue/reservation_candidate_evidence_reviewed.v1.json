@@ -1,0 +1,864 @@
+{
+  "approval_status": "approved",
+  "cases": [
+    {
+      "id": "EV01",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_user_name",
+        "fields": {
+          "department": "안과",
+          "date": "2034-02-07",
+          "time": "오후 2시",
+          "user_name": null
+        }
+      },
+      "user_message": "환자 성명은 강하진입니다. 그 이름으로 진료 예약을 등록해 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "환자 성명은 강하진입니다.",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "id": 2,
+          "text": "그 이름으로 진료 예약을 등록해 주세요.",
+          "start": 15,
+          "end": 37
+        }
+      ],
+      "proposals": [
+        {
+          "field": "user_name",
+          "value": "강하진",
+          "source": {
+            "text": "강하진",
+            "start": 7,
+            "end": 10
+          },
+          "source_unit": 1,
+          "decision": "A",
+          "role_unit": 1,
+          "commitment_unit": 2
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV02",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_user_name",
+        "fields": {
+          "department": "안과",
+          "date": "2034-02-07",
+          "time": "오후 2시",
+          "user_name": null
+        }
+      },
+      "user_message": "강하진은 결과를 대신 받는 보호자입니다. 문자 수신자는 그분으로 기록해 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "강하진은 결과를 대신 받는 보호자입니다.",
+          "start": 0,
+          "end": 22
+        },
+        {
+          "id": 2,
+          "text": "문자 수신자는 그분으로 기록해 주세요.",
+          "start": 23,
+          "end": 44
+        }
+      ],
+      "proposals": [
+        {
+          "field": "user_name",
+          "value": "강하진",
+          "source": {
+            "text": "강하진",
+            "start": 0,
+            "end": 3
+          },
+          "source_unit": 1,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV03",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_user_name",
+        "fields": {
+          "department": "안과",
+          "date": "2034-02-07",
+          "time": "오후 2시",
+          "user_name": null
+        }
+      },
+      "user_message": "진료 예약은 강하진 이름으로 넣을 수도 있어요. 어느 가족이 진료받을지는 오늘 저녁에 정할게요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "진료 예약은 강하진 이름으로 넣을 수도 있어요.",
+          "start": 0,
+          "end": 26
+        },
+        {
+          "id": 2,
+          "text": "어느 가족이 진료받을지는 오늘 저녁에 정할게요.",
+          "start": 27,
+          "end": 53
+        }
+      ],
+      "proposals": [
+        {
+          "field": "user_name",
+          "value": "강하진",
+          "source": {
+            "text": "강하진",
+            "start": 7,
+            "end": 10
+          },
+          "source_unit": 1,
+          "decision": "H",
+          "role_unit": 1,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV04",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_user_name",
+        "fields": {
+          "department": "안과",
+          "date": "2034-02-07",
+          "time": "오후 2시",
+          "user_name": null
+        }
+      },
+      "user_message": "오후 3시 50분은 약국 상담 시간이었어요. 진료 시각도 오후 3시 50분으로 변경해 주세요. 소아청소년과로 진료과를 옮길지는 의사 안내를 받은 뒤 정할게요. 2034년 2월 9일은 보험 서류 회신 예정일이에요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "오후 3시 50분은 약국 상담 시간이었어요.",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "id": 2,
+          "text": "진료 시각도 오후 3시 50분으로 변경해 주세요.",
+          "start": 25,
+          "end": 52
+        },
+        {
+          "id": 3,
+          "text": "소아청소년과로 진료과를 옮길지는 의사 안내를 받은 뒤 정할게요.",
+          "start": 53,
+          "end": 88
+        },
+        {
+          "id": 4,
+          "text": "2034년 2월 9일은 보험 서류 회신 예정일이에요.",
+          "start": 89,
+          "end": 118
+        }
+      ],
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 3시 50분",
+          "source": {
+            "text": "오후 3시 50분",
+            "start": 32,
+            "end": 41
+          },
+          "source_unit": 2,
+          "decision": "A",
+          "role_unit": 2,
+          "commitment_unit": 2
+        },
+        {
+          "field": "department",
+          "value": "소아청소년과",
+          "source": {
+            "text": "소아청소년과",
+            "start": 53,
+            "end": 59
+          },
+          "source_unit": 3,
+          "decision": "H",
+          "role_unit": 3,
+          "commitment_unit": null
+        },
+        {
+          "field": "date",
+          "value": "2034년 2월 9일",
+          "source": {
+            "text": "2034년 2월 9일",
+            "start": 89,
+            "end": 100
+          },
+          "source_unit": 4,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV05",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-03-11",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "정해원"
+        }
+      },
+      "user_message": "식사 시작 시각으로 오후 7시 40분 자리를 보고 있어요. 그 시각으로 좌석을 잡아 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "식사 시작 시각으로 오후 7시 40분 자리를 보고 있어요.",
+          "start": 0,
+          "end": 32
+        },
+        {
+          "id": 2,
+          "text": "그 시각으로 좌석을 잡아 주세요.",
+          "start": 33,
+          "end": 51
+        }
+      ],
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 7시 40분",
+          "source": {
+            "text": "오후 7시 40분",
+            "start": 11,
+            "end": 20
+          },
+          "source_unit": 1,
+          "decision": "A",
+          "role_unit": 1,
+          "commitment_unit": 2
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV06",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-03-11",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "정해원"
+        }
+      },
+      "user_message": "예약금 이체 마감이 오후 7시 40분이라고 들었어요. 송금 안내에도 그 시간을 적어 주실래요?",
+      "units": [
+        {
+          "id": 1,
+          "text": "예약금 이체 마감이 오후 7시 40분이라고 들었어요.",
+          "start": 0,
+          "end": 29
+        },
+        {
+          "id": 2,
+          "text": "송금 안내에도 그 시간을 적어 주실래요?",
+          "start": 30,
+          "end": 52
+        }
+      ],
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 7시 40분",
+          "source": {
+            "text": "오후 7시 40분",
+            "start": 11,
+            "end": 20
+          },
+          "source_unit": 1,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV07",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-03-11",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "정해원"
+        }
+      },
+      "user_message": "식사 시작은 오후 7시 40분을 생각해 뒀어요. 공연이 제때 끝나는지 보고 시작 시각을 정할게요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "식사 시작은 오후 7시 40분을 생각해 뒀어요.",
+          "start": 0,
+          "end": 26
+        },
+        {
+          "id": 2,
+          "text": "공연이 제때 끝나는지 보고 시작 시각을 정할게요.",
+          "start": 27,
+          "end": 54
+        }
+      ],
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 7시 40분",
+          "source": {
+            "text": "오후 7시 40분",
+            "start": 7,
+            "end": 16
+          },
+          "source_unit": 1,
+          "decision": "H",
+          "role_unit": 1,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV08",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-03-11",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "정해원"
+        }
+      },
+      "user_message": "자리 예약은 여섯 명으로 변경해 주세요. 2034년 3월 13일에 식사할지는 대관 일정을 보고 결정할게요. 배송 기사 문자가 왔는데 수령인 이름은 민서후로 입력해 달래요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "자리 예약은 여섯 명으로 변경해 주세요.",
+          "start": 0,
+          "end": 22
+        },
+        {
+          "id": 2,
+          "text": "2034년 3월 13일에 식사할지는 대관 일정을 보고 결정할게요.",
+          "start": 23,
+          "end": 59
+        },
+        {
+          "id": 3,
+          "text": "배송 기사 문자가 왔는데 수령인 이름은 민서후로 입력해 달래요.",
+          "start": 60,
+          "end": 95
+        }
+      ],
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "여섯 명",
+          "source": {
+            "text": "여섯 명",
+            "start": 7,
+            "end": 11
+          },
+          "source_unit": 1,
+          "decision": "A",
+          "role_unit": 1,
+          "commitment_unit": 1
+        },
+        {
+          "field": "date",
+          "value": "2034년 3월 13일",
+          "source": {
+            "text": "2034년 3월 13일",
+            "start": 23,
+            "end": 35
+          },
+          "source_unit": 2,
+          "decision": "H",
+          "role_unit": 2,
+          "commitment_unit": null
+        },
+        {
+          "field": "user_name",
+          "value": "민서후",
+          "source": {
+            "text": "민서후",
+            "start": 82,
+            "end": 85
+          },
+          "source_unit": 3,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV09",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-04-08",
+          "time": null,
+          "service_type": "커트",
+          "designer": "라희",
+          "user_name": "도지안"
+        }
+      },
+      "user_message": "이번 시술 담당은 예담 선생님으로 할게요. 연락처는 전에 말씀드린 번호 그대로예요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "이번 시술 담당은 예담 선생님으로 할게요.",
+          "start": 0,
+          "end": 23
+        },
+        {
+          "id": 2,
+          "text": "연락처는 전에 말씀드린 번호 그대로예요.",
+          "start": 24,
+          "end": 46
+        }
+      ],
+      "proposals": [
+        {
+          "field": "designer",
+          "value": "예담",
+          "source": {
+            "text": "예담",
+            "start": 10,
+            "end": 12
+          },
+          "source_unit": 1,
+          "decision": "A",
+          "role_unit": 1,
+          "commitment_unit": 1
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV10",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-04-08",
+          "time": null,
+          "service_type": "커트",
+          "designer": "라희",
+          "user_name": "도지안"
+        }
+      },
+      "user_message": "예담 선생님은 결제만 도와주신다고 했어요. 제 시술은 기존 담당 선생님으로 진행해 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "예담 선생님은 결제만 도와주신다고 했어요.",
+          "start": 0,
+          "end": 23
+        },
+        {
+          "id": 2,
+          "text": "제 시술은 기존 담당 선생님으로 진행해 주세요.",
+          "start": 24,
+          "end": 50
+        }
+      ],
+      "proposals": [
+        {
+          "field": "designer",
+          "value": "예담",
+          "source": {
+            "text": "예담",
+            "start": 0,
+            "end": 2
+          },
+          "source_unit": 1,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV11",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-04-08",
+          "time": null,
+          "service_type": "커트",
+          "designer": "라희",
+          "user_name": "도지안"
+        }
+      },
+      "user_message": "이번 담당으로 예담 선생님을 생각하고 있어요. 근무 일정을 듣고 담당자를 결정하겠습니다.",
+      "units": [
+        {
+          "id": 1,
+          "text": "이번 담당으로 예담 선생님을 생각하고 있어요.",
+          "start": 0,
+          "end": 25
+        },
+        {
+          "id": 2,
+          "text": "근무 일정을 듣고 담당자를 결정하겠습니다.",
+          "start": 26,
+          "end": 49
+        }
+      ],
+      "proposals": [
+        {
+          "field": "designer",
+          "value": "예담",
+          "source": {
+            "text": "예담",
+            "start": 8,
+            "end": 10
+          },
+          "source_unit": 1,
+          "decision": "H",
+          "role_unit": 1,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV12",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-04-08",
+          "time": null,
+          "service_type": "커트",
+          "designer": "라희",
+          "user_name": "도지안"
+        }
+      },
+      "user_message": "오후 1시 25분으로 시술 시간을 등록해 주세요. 모발 클리닉을 받을지는 상담해 보고 고르겠습니다. 예약 알림을 받는 사람은 송하율로 적어 주세요. 예약자 이름은 기존대로 두고 싶어요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "오후 1시 25분으로 시술 시간을 등록해 주세요.",
+          "start": 0,
+          "end": 27
+        },
+        {
+          "id": 2,
+          "text": "모발 클리닉을 받을지는 상담해 보고 고르겠습니다.",
+          "start": 28,
+          "end": 55
+        },
+        {
+          "id": 3,
+          "text": "예약 알림을 받는 사람은 송하율로 적어 주세요.",
+          "start": 56,
+          "end": 82
+        },
+        {
+          "id": 4,
+          "text": "예약자 이름은 기존대로 두고 싶어요.",
+          "start": 83,
+          "end": 103
+        }
+      ],
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 1시 25분",
+          "source": {
+            "text": "오후 1시 25분",
+            "start": 0,
+            "end": 9
+          },
+          "source_unit": 1,
+          "decision": "A",
+          "role_unit": 1,
+          "commitment_unit": 1
+        },
+        {
+          "field": "service_type",
+          "value": "모발 클리닉",
+          "source": {
+            "text": "모발 클리닉",
+            "start": 28,
+            "end": 34
+          },
+          "source_unit": 2,
+          "decision": "H",
+          "role_unit": 2,
+          "commitment_unit": null
+        },
+        {
+          "field": "user_name",
+          "value": "송하율",
+          "source": {
+            "text": "송하율",
+            "start": 70,
+            "end": 73
+          },
+          "source_unit": 3,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV13",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-05-16",
+          "start_time": "오후 4시",
+          "duration": null,
+          "party_size": "세 명",
+          "user_name": "윤해솔"
+        }
+      },
+      "user_message": "이번 방 이용 인원을 일곱 명으로 늘릴까 했어요. 예약 인원을 그 숫자로 바꿔 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "이번 방 이용 인원을 일곱 명으로 늘릴까 했어요.",
+          "start": 0,
+          "end": 27
+        },
+        {
+          "id": 2,
+          "text": "예약 인원을 그 숫자로 바꿔 주세요.",
+          "start": 28,
+          "end": 48
+        }
+      ],
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "일곱 명",
+          "source": {
+            "text": "일곱 명",
+            "start": 12,
+            "end": 16
+          },
+          "source_unit": 1,
+          "decision": "A",
+          "role_unit": 1,
+          "commitment_unit": 2
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV14",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-05-16",
+          "start_time": "오후 4시",
+          "duration": null,
+          "party_size": "세 명",
+          "user_name": "윤해솔"
+        }
+      },
+      "user_message": "다음 주 온라인 수업 참가자가 일곱 명이에요. 이번 방은 앞에서 말씀드린 인원으로 유지해 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "다음 주 온라인 수업 참가자가 일곱 명이에요.",
+          "start": 0,
+          "end": 25
+        },
+        {
+          "id": 2,
+          "text": "이번 방은 앞에서 말씀드린 인원으로 유지해 주세요.",
+          "start": 26,
+          "end": 54
+        }
+      ],
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "일곱 명",
+          "source": {
+            "text": "일곱 명",
+            "start": 17,
+            "end": 21
+          },
+          "source_unit": 1,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV15",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-05-16",
+          "start_time": "오후 4시",
+          "duration": null,
+          "party_size": "세 명",
+          "user_name": "윤해솔"
+        }
+      },
+      "user_message": "이번에 방에 올 사람은 일곱 명까지 될 수 있어요. 참석 신청이 마감되면 예약 인원을 확정할게요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "이번에 방에 올 사람은 일곱 명까지 될 수 있어요.",
+          "start": 0,
+          "end": 28
+        },
+        {
+          "id": 2,
+          "text": "참석 신청이 마감되면 예약 인원을 확정할게요.",
+          "start": 29,
+          "end": 54
+        }
+      ],
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "일곱 명",
+          "source": {
+            "text": "일곱 명",
+            "start": 13,
+            "end": 17
+          },
+          "source_unit": 1,
+          "decision": "H",
+          "role_unit": 1,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "EV16",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2034-05-16",
+          "start_time": "오후 4시",
+          "duration": null,
+          "party_size": "세 명",
+          "user_name": "윤해솔"
+        }
+      },
+      "user_message": "건물 앞에는 오전 11시 20분에 내릴게요. 방 이용도 오전 11시 20분에 시작할 수 있을지 일행에게 물어보고 있어요. 대관 시간은 80분으로 확정해 주세요. 2034년 7월 24일은 안내 영상에 나온 예시 날짜였어요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "건물 앞에는 오전 11시 20분에 내릴게요.",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "id": 2,
+          "text": "방 이용도 오전 11시 20분에 시작할 수 있을지 일행에게 물어보고 있어요.",
+          "start": 25,
+          "end": 67
+        },
+        {
+          "id": 3,
+          "text": "대관 시간은 80분으로 확정해 주세요.",
+          "start": 68,
+          "end": 89
+        },
+        {
+          "id": 4,
+          "text": "2034년 7월 24일은 안내 영상에 나온 예시 날짜였어요.",
+          "start": 90,
+          "end": 123
+        }
+      ],
+      "proposals": [
+        {
+          "field": "duration",
+          "value": "80분",
+          "source": {
+            "text": "80분",
+            "start": 75,
+            "end": 78
+          },
+          "source_unit": 3,
+          "decision": "A",
+          "role_unit": 3,
+          "commitment_unit": 3
+        },
+        {
+          "field": "start_time",
+          "value": "오전 11시 20분",
+          "source": {
+            "text": "오전 11시 20분",
+            "start": 31,
+            "end": 41
+          },
+          "source_unit": 2,
+          "decision": "H",
+          "role_unit": 2,
+          "commitment_unit": null
+        },
+        {
+          "field": "date",
+          "value": "2034년 7월 24일",
+          "source": {
+            "text": "2034년 7월 24일",
+            "start": 90,
+            "end": 102
+          },
+          "source_unit": 4,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    }
+  ],
+  "approval_source": "User adopted EV01–EV16 and their role and commitment evidence labels before inference"
+}

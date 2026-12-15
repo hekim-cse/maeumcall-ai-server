@@ -43,6 +43,10 @@ SOFTWARE = ("torch", "transformers", "lm-format-enforcer", "interegular")
 
 Completion = Callable[[list[dict[str, str]], dict[str, Any], dict[str, Any]], str]
 MessageBuilder = Callable[..., list[dict[str, str]]]
+SchemaBuilder = Callable[[dict[str, Any], str], dict[str, Any]]
+ResponseParser = Callable[
+    [str, dict[str, Any], str], tuple[dict[str, str], dict[str, str | None] | None]
+]
 CaseRunner = Callable[[dict[str, Any], str, int, Completion], dict[str, Any]]
 
 
@@ -103,6 +107,8 @@ def _call_stage(
     calls: list[dict[str, Any]],
     completion: Completion,
     message_builder: MessageBuilder | None = None,
+    schema_builder: SchemaBuilder | None = None,
+    response_parser: ResponseParser | None = None,
 ) -> dict[str, str]:
     from experiments.release_schema_constraint.hierarchy_fields import (
         hierarchy_messages,
@@ -117,7 +123,8 @@ def _call_stage(
     start = time.perf_counter()
     build_messages = message_builder if message_builder is not None else hierarchy_messages
     messages = build_messages(operation, state, prior_fields, user_message, proposals, stage)
-    schema = hierarchy_schema(proposals, stage)
+    make_schema = schema_builder if schema_builder is not None else hierarchy_schema
+    schema = make_schema(proposals, stage)
     calls.append(record)
     try:
         try:
@@ -128,11 +135,17 @@ def _call_stage(
             return {}
         record["raw"] = raw
         try:
-            decision = parse_hierarchy_decisions(raw, proposals, stage)
+            if response_parser is None:
+                decision = parse_hierarchy_decisions(raw, proposals, stage)
+                evidence = None
+            else:
+                decision, evidence = response_parser(raw, proposals, stage)
         except (TypeError, ValueError) as exc:
             record["validator_status"] = type(exc).__name__
             return {}
         record["decision"] = decision
+        if evidence is not None:
+            record["evidence"] = evidence
         record["validator_status"] = "valid"
         return decision
     finally:
@@ -146,6 +159,8 @@ def run_case(
     completion: Completion,
     *,
     message_builder: MessageBuilder | None = None,
+    schema_builder: SchemaBuilder | None = None,
+    response_parser: ResponseParser | None = None,
 ) -> dict[str, Any]:
     """Run one selected arm on the same safely projected proposal set."""
     from experiments.release_schema_constraint.hierarchy_fields import (
@@ -179,6 +194,8 @@ def run_case(
             calls=calls,
             completion=completion,
             message_builder=message_builder,
+            schema_builder=schema_builder,
+            response_parser=response_parser,
         )
 
     start = time.perf_counter()
