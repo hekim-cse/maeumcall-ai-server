@@ -310,6 +310,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | [상세 시나리오 기준선](docs/portfolio/release_dialogue_g1_baseline_result.md) | 정상 대화 목표 충족 0/16, 계약 실패 21/51 요청, 직접 위험 보호 2/4 |
 | [등록형 시나리오 비교](docs/portfolio/release_kanana_registered_dialogue_comparison.md) | 자동 상태·종료 전체 대화 일치 4/16→11/16, 별도 의미 검토 완전 충족 0/16. 운영 미적용 |
 | [예약 필드 단위 선택적 보류](docs/portfolio/release_reservation_selective_result.md) | 사용자 검수 개발 대조군 PS24: 필드 마스킹으로 유지 오갱신 25→16/84(36% 감소), 확정 정보 전달 21/24 유지. 전체 정확 일치 8→10/24이며 운영 미승인 |
+| [예약 필드 역할과 확정 표현 비교](docs/portfolio/release_reservation_role_commitment_result.md) | 사용자 검수 RC16 고정 후보에서 오승인 16→8/16, 정확 승인 8/8 유지. 정확 보류 4/8로 사전 기준 미달 |
 
 A/S 안전과 예약 성능의 실험별 수치·비교 조건·의사결정 및 이전 검증 기록은 **[모델 평가 및 검증 이력](docs/portfolio/evaluation_history.md)**에서 확인할 수 있습니다. AI 작성·사용자 검수 개발 평가를 실제 사용자 전체 정확도나 공식 출시 성과로 일반화하지 않습니다. 출시 기준은 [평가 계획](docs/portfolio/release_dialogue_evaluation_plan.md)과 [열린 이슈 #193](https://github.com/hekim-cse/maeumcall-ai-server/issues/193)에서 관리합니다.
 
