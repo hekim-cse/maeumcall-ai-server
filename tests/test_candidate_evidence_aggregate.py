@@ -206,6 +206,27 @@ def test_missing_routing_and_invalid_selection_differ_from_valid_null(blocks):
 
 
 @pytest.mark.parametrize(
+    "blocks",
+    [
+        {
+            ("both", "EV01", "fit"): '{"user_name":"2"}',
+            ("both", "EV01", "certainty"): '{"user_name":"1"}',
+            ("both", "EV02", "fit"): '{"user_name":"1"}',
+        }
+    ],
+    indirect=True,
+)
+def test_valid_ids_can_be_wrong_even_when_final_approval_is_correct(blocks):
+    both = replay.aggregate(blocks)["arms"]["both"]
+    assert both["calls"]["error_calls"] == 0
+    assert both["classification"]["correct_approvals"] == 8
+    assert both["evidence"]["role"]["positive_span"]["correct"] == 15
+    assert both["evidence"]["role"]["null_role"]["correct"] == 7
+    assert both["evidence"]["commitment"]["positive_span"]["correct"] == 7
+    assert both["evidence"]["commitment"]["misrouted_R"]["selected_null"] == 1
+
+
+@pytest.mark.parametrize(
     "mutate, match",
     [
         (lambda rows: rows.reverse(), "schedule mismatch"),
