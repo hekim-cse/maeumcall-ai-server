@@ -42,6 +42,8 @@ MODEL_ARTIFACTS = (
 SOFTWARE = ("torch", "transformers", "lm-format-enforcer", "interegular")
 
 Completion = Callable[[list[dict[str, str]], dict[str, Any], dict[str, Any]], str]
+MessageBuilder = Callable[..., list[dict[str, str]]]
+CaseRunner = Callable[[dict[str, Any], str, int, Completion], dict[str, Any]]
 
 
 def fixed_schedule(
@@ -84,7 +86,9 @@ def _clean_checkout() -> str:
     )
     after = subprocess.check_output(head_command, cwd=ROOT, text=True).strip()
     if changes or before != after:
-        raise RuntimeError("HB16 requires a clean, unchanged tracked and untracked checkout")
+        raise RuntimeError(
+            "Frozen gate runs require a clean, unchanged tracked and untracked checkout"
+        )
     return before
 
 
@@ -98,6 +102,7 @@ def _call_stage(
     proposals: dict[str, Any],
     calls: list[dict[str, Any]],
     completion: Completion,
+    message_builder: MessageBuilder | None = None,
 ) -> dict[str, str]:
     from experiments.release_schema_constraint.hierarchy_fields import (
         hierarchy_messages,
@@ -110,7 +115,8 @@ def _call_stage(
     record: dict[str, Any] = {"stage": stage, "fields": sorted(proposals), "generator_entries": 0}
     # Input/contract construction errors are experiment errors, not model outcomes.
     start = time.perf_counter()
-    messages = hierarchy_messages(operation, state, prior_fields, user_message, proposals, stage)
+    build_messages = message_builder if message_builder is not None else hierarchy_messages
+    messages = build_messages(operation, state, prior_fields, user_message, proposals, stage)
     schema = hierarchy_schema(proposals, stage)
     calls.append(record)
     try:
@@ -134,7 +140,12 @@ def _call_stage(
 
 
 def run_case(
-    case: dict[str, Any], arm: str, case_block: int, completion: Completion
+    case: dict[str, Any],
+    arm: str,
+    case_block: int,
+    completion: Completion,
+    *,
+    message_builder: MessageBuilder | None = None,
 ) -> dict[str, Any]:
     """Run one selected arm on the same safely projected proposal set."""
     from experiments.release_schema_constraint.hierarchy_fields import (
@@ -167,6 +178,7 @@ def run_case(
             proposals=subset,
             calls=calls,
             completion=completion,
+            message_builder=message_builder,
         )
 
     start = time.perf_counter()
@@ -388,29 +400,22 @@ def _load_verified_snapshot(hf, model_dir: Path, revision: str):
     return tokenizer, model, provider
 
 
-def run(args: argparse.Namespace) -> None:
-    """Run exactly one fixed block against the pinned local model."""
-    checkout = _clean_checkout()
+def _run_frozen_block(
+    args: argparse.Namespace,
+    protocol: dict[str, Any],
+    schedule: list[tuple[str, dict[str, Any]]],
+    *,
+    checkout: str,
+    source_evidence: dict[str, str],
+    case_runner: CaseRunner,
+) -> None:
+    """Run a validated schedule using the shared frozen local runtime and receipts."""
     from huggingface_hub import snapshot_download
     from lmformatenforcer.integrations.transformers import build_token_enforcer_tokenizer_data
 
     from core import config
     from llm import huggingface_provider as hf
 
-    protocol_path = args.protocol.resolve()
-    if protocol_path != PROTOCOL.resolve():
-        raise ValueError("Only the frozen HB16 protocol is supported")
-    protocol_bytes = protocol_path.read_bytes()
-    protocol = json.loads(protocol_bytes)
-    reviewed_bytes = REVIEWED.read_bytes()
-    if digest_bytes(reviewed_bytes) != protocol["reviewed_dataset_sha256"]:
-        raise ValueError("Reviewed HB16 dataset hash mismatch")
-    cases = _validate_reviewed(json.loads(reviewed_bytes), protocol)
-    seed_bytes = SEED.read_bytes()
-    if digest_bytes(seed_bytes) != protocol["source_journal_sha256"]:
-        raise ValueError("Frozen mocked seed hash mismatch")
-    _validate_seed(json.loads(seed_bytes), cases, protocol["reviewed_dataset_sha256"])
-    schedule = fixed_schedule(cases, protocol, args.case_block)
     if not (
         config.HF_LOCAL_MODEL_ENABLED
         and config.HF_LOCAL_FILES_ONLY
@@ -438,11 +443,8 @@ def run(args: argparse.Namespace) -> None:
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or output.exists():
         raise ValueError("Use a new private output directory outside repository")
-    source_root = Path(__file__).parent
     manifest = {
-        "protocol_sha256": digest_bytes(protocol_bytes),
-        "reviewed_dataset_sha256": digest_bytes(reviewed_bytes),
-        "source_journal_sha256": digest_bytes(seed_bytes),
+        **source_evidence,
         "checkout": checkout,
         "source_provenance_version": 2,
         "source_worktree_clean": True,
@@ -453,16 +455,9 @@ def run(args: argparse.Namespace) -> None:
         "model_revision": protocol["model_revision"],
         "weights_sha256": protocol["model_weight_sha256"],
         "model_artifact_sha256": artifacts,
-        "runner_source_sha256": digest_bytes(Path(__file__).read_bytes()),
-        "hierarchy_fields.py_sha256": digest_bytes(
-            (source_root / "hierarchy_fields.py").read_bytes()
-        ),
-        "alphabet_source_sha256": digest_bytes((source_root / "alphabet.py").read_bytes()),
-        "provider_source_sha256": digest_bytes(Path(hf.__file__).read_bytes()),
-        "config_source_sha256": digest_bytes(Path(config.__file__).read_bytes()),
         "software": software,
-        "arms": list(HIERARCHY_ARMS),
-        "fixed_cases": list(CHECKPOINTS[args.case_block * 4 : (args.case_block + 1) * 4]),
+        "arms": protocol["arms"],
+        "fixed_cases": list(dict.fromkeys(case["id"] for _, case in schedule)),
         "request_schedule": [[arm, case["id"]] for arm, case in schedule],
         "case_block": args.case_block,
         "external_api_calls": 0,
@@ -505,7 +500,7 @@ def run(args: argparse.Namespace) -> None:
         encoding="utf-8",
     ) as raw:
         for arm, case in schedule:
-            row = run_case(case, arm, args.case_block, completion)
+            row = case_runner(case, arm, args.case_block, completion)
             raw.write(json.dumps(row, ensure_ascii=False) + "\n")
             raw.flush()
             all_rows.append(row)
@@ -528,6 +523,47 @@ def run(args: argparse.Namespace) -> None:
             "completed": True,
             "external_api_calls": 0,
         },
+    )
+
+
+def run(args: argparse.Namespace) -> None:
+    """Run exactly one HB16 block against the pinned local model."""
+    checkout = _clean_checkout()
+    protocol_path = args.protocol.resolve()
+    if protocol_path != PROTOCOL.resolve():
+        raise ValueError("Only the frozen HB16 protocol is supported")
+    protocol_bytes = protocol_path.read_bytes()
+    protocol = json.loads(protocol_bytes)
+    reviewed_bytes = REVIEWED.read_bytes()
+    if digest_bytes(reviewed_bytes) != protocol["reviewed_dataset_sha256"]:
+        raise ValueError("Reviewed HB16 dataset hash mismatch")
+    cases = _validate_reviewed(json.loads(reviewed_bytes), protocol)
+    seed_bytes = SEED.read_bytes()
+    if digest_bytes(seed_bytes) != protocol["source_journal_sha256"]:
+        raise ValueError("Frozen mocked seed hash mismatch")
+    _validate_seed(json.loads(seed_bytes), cases, protocol["reviewed_dataset_sha256"])
+    schedule = fixed_schedule(cases, protocol, args.case_block)
+    source_root = Path(__file__).parent
+    _run_frozen_block(
+        args,
+        protocol,
+        schedule,
+        checkout=checkout,
+        source_evidence={
+            "protocol_sha256": digest_bytes(protocol_bytes),
+            "reviewed_dataset_sha256": digest_bytes(reviewed_bytes),
+            "source_journal_sha256": digest_bytes(seed_bytes),
+            "runner_source_sha256": digest_bytes(Path(__file__).read_bytes()),
+            "hierarchy_fields.py_sha256": digest_bytes(
+                (source_root / "hierarchy_fields.py").read_bytes()
+            ),
+            "alphabet_source_sha256": digest_bytes((source_root / "alphabet.py").read_bytes()),
+            "provider_source_sha256": digest_bytes(
+                (ROOT / "llm" / "huggingface_provider.py").read_bytes()
+            ),
+            "config_source_sha256": digest_bytes((ROOT / "core" / "config.py").read_bytes()),
+        },
+        case_runner=run_case,
     )
 
 
