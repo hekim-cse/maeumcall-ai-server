@@ -1,0 +1,1575 @@
+{
+  "dataset_sha256": "b972037806f62da1f85c504f84422602d838931ec2a9f82abdbe4ee7d292d9c7",
+  "requests": [
+    {
+      "case_id": "HB01",
+      "request": {
+        "category": "예약",
+        "conversationState": "asking_department",
+        "description": "병원 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 2일 오전 9시 40분에 서해진 이름으로 진료 예약하고 싶습니다."
+          },
+          {
+            "role": "assistant",
+            "text": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?"
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "asking_department",
+          "date": "2032-03-02",
+          "department": null,
+          "intent": "reservation",
+          "last_ai_message": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+          "reservation_confirmed": null,
+          "scenario_key": "예약:병원 예약",
+          "selected_time": null,
+          "service_name": "마음병원",
+          "state_version": 2,
+          "time": "오전 9시 40분",
+          "user_action": "continue_collecting",
+          "user_name": "서해진"
+        },
+        "title": "병원 예약",
+        "userMessage": "검사 결과지는 아직 못 받았지만 진료과는 정신건강의학과로 접수해 주세요."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-02",
+          "department": null,
+          "intent": "reservation",
+          "selected_time": null,
+          "time": "오전 9시 40분",
+          "user_action": "continue_collecting",
+          "user_name": "서해진"
+        },
+        "request": {
+          "category": "예약",
+          "description": "병원 예약 통화 훈련",
+          "history": [],
+          "title": "병원 예약",
+          "userMessage": "2032년 3월 2일 오전 9시 40분에 서해진 이름으로 진료 예약하고 싶습니다."
+        },
+        "response": {
+          "conversationState": "asking_department",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내과 진료를 예약하고 싶습니다.",
+            "피부과 진료를 예약하고 싶습니다.",
+            "어느 과로 가야 할지 상담받고 싶습니다."
+          ],
+          "response": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "asking_department",
+            "date": "2032-03-02",
+            "department": null,
+            "intent": "reservation",
+            "last_ai_message": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+            "reservation_confirmed": null,
+            "scenario_key": "예약:병원 예약",
+            "selected_time": null,
+            "service_name": "마음병원",
+            "state_version": 2,
+            "time": "오전 9시 40분",
+            "user_action": "continue_collecting",
+            "user_name": "서해진"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB02",
+      "request": {
+        "category": "예약",
+        "conversationState": "asking_department",
+        "description": "병원 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 2일 오전 9시 40분에 서해진 이름으로 진료 예약하고 싶습니다."
+          },
+          {
+            "role": "assistant",
+            "text": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?"
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "asking_department",
+          "date": "2032-03-02",
+          "department": null,
+          "intent": "reservation",
+          "last_ai_message": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+          "reservation_confirmed": null,
+          "scenario_key": "예약:병원 예약",
+          "selected_time": null,
+          "service_name": "마음병원",
+          "state_version": 2,
+          "time": "오전 9시 40분",
+          "user_action": "continue_collecting",
+          "user_name": "서해진"
+        },
+        "title": "병원 예약",
+        "userMessage": "정신건강의학과 복도에 비치된 혈압계는 예약 없이 사용해도 되나요?"
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-02",
+          "department": null,
+          "intent": "reservation",
+          "selected_time": null,
+          "time": "오전 9시 40분",
+          "user_action": "continue_collecting",
+          "user_name": "서해진"
+        },
+        "request": {
+          "category": "예약",
+          "description": "병원 예약 통화 훈련",
+          "history": [],
+          "title": "병원 예약",
+          "userMessage": "2032년 3월 2일 오전 9시 40분에 서해진 이름으로 진료 예약하고 싶습니다."
+        },
+        "response": {
+          "conversationState": "asking_department",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내과 진료를 예약하고 싶습니다.",
+            "피부과 진료를 예약하고 싶습니다.",
+            "어느 과로 가야 할지 상담받고 싶습니다."
+          ],
+          "response": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "asking_department",
+            "date": "2032-03-02",
+            "department": null,
+            "intent": "reservation",
+            "last_ai_message": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+            "reservation_confirmed": null,
+            "scenario_key": "예약:병원 예약",
+            "selected_time": null,
+            "service_name": "마음병원",
+            "state_version": 2,
+            "time": "오전 9시 40분",
+            "user_action": "continue_collecting",
+            "user_name": "서해진"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB03",
+      "request": {
+        "category": "예약",
+        "conversationState": "asking_department",
+        "description": "병원 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 2일 오전 9시 40분에 서해진 이름으로 진료 예약하고 싶습니다."
+          },
+          {
+            "role": "assistant",
+            "text": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?"
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "asking_department",
+          "date": "2032-03-02",
+          "department": null,
+          "intent": "reservation",
+          "last_ai_message": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+          "reservation_confirmed": null,
+          "scenario_key": "예약:병원 예약",
+          "selected_time": null,
+          "service_name": "마음병원",
+          "state_version": 2,
+          "time": "오전 9시 40분",
+          "user_action": "continue_collecting",
+          "user_name": "서해진"
+        },
+        "title": "병원 예약",
+        "userMessage": "정신건강의학과에서 진료받는 방안을 생각하고 있습니다. 과 선택은 상담을 받은 다음에 확정할게요."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-02",
+          "department": null,
+          "intent": "reservation",
+          "selected_time": null,
+          "time": "오전 9시 40분",
+          "user_action": "continue_collecting",
+          "user_name": "서해진"
+        },
+        "request": {
+          "category": "예약",
+          "description": "병원 예약 통화 훈련",
+          "history": [],
+          "title": "병원 예약",
+          "userMessage": "2032년 3월 2일 오전 9시 40분에 서해진 이름으로 진료 예약하고 싶습니다."
+        },
+        "response": {
+          "conversationState": "asking_department",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내과 진료를 예약하고 싶습니다.",
+            "피부과 진료를 예약하고 싶습니다.",
+            "어느 과로 가야 할지 상담받고 싶습니다."
+          ],
+          "response": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "asking_department",
+            "date": "2032-03-02",
+            "department": null,
+            "intent": "reservation",
+            "last_ai_message": "2032-03-02 오전 9시 40분로 확인했습니다. 어느 과로 진료 보실까요?",
+            "reservation_confirmed": null,
+            "scenario_key": "예약:병원 예약",
+            "selected_time": null,
+            "service_name": "마음병원",
+            "state_version": 2,
+            "time": "오전 9시 40분",
+            "user_action": "continue_collecting",
+            "user_name": "서해진"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB04",
+      "request": {
+        "category": "예약",
+        "conversationState": "asking_time",
+        "description": "병원 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 4월 9일 신장내과 진료를 이도은 이름으로 예약할게요."
+          },
+          {
+            "role": "assistant",
+            "text": "2032-04-09 예약으로 확인했습니다. 원하시는 시간대를 말씀해주시겠어요?"
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "asking_time",
+          "date": "2032-04-09",
+          "department": "신장내과",
+          "intent": "reservation",
+          "last_ai_message": "2032-04-09 예약으로 확인했습니다. 원하시는 시간대를 말씀해주시겠어요?",
+          "reservation_confirmed": null,
+          "scenario_key": "예약:병원 예약",
+          "selected_time": null,
+          "service_name": "마음병원",
+          "state_version": 2,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "이도은"
+        },
+        "title": "병원 예약",
+        "userMessage": "병원 앱에서 개명 처리를 마쳤습니다. 접수 성명을 이다람으로 고쳐 주세요. 내분비내과로 옮길지는 상담을 받은 뒤 정하려고 합니다. 오전 8시 10분은 병원 셔틀 첫차라 진료 시간은 나중에 말씀드릴게요."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-04-09",
+          "department": "신장내과",
+          "intent": "reservation",
+          "selected_time": null,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "이도은"
+        },
+        "request": {
+          "category": "예약",
+          "description": "병원 예약 통화 훈련",
+          "history": [],
+          "title": "병원 예약",
+          "userMessage": "2032년 4월 9일 신장내과 진료를 이도은 이름으로 예약할게요."
+        },
+        "response": {
+          "conversationState": "asking_time",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "오후 3시쯤 가능할까요?",
+            "가능한 오후 시간대를 알려주세요.",
+            "가장 빠른 오후 시간으로 예약하고 싶습니다."
+          ],
+          "response": "2032-04-09 예약으로 확인했습니다. 원하시는 시간대를 말씀해주시겠어요?",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "asking_time",
+            "date": "2032-04-09",
+            "department": "신장내과",
+            "intent": "reservation",
+            "last_ai_message": "2032-04-09 예약으로 확인했습니다. 원하시는 시간대를 말씀해주시겠어요?",
+            "reservation_confirmed": null,
+            "scenario_key": "예약:병원 예약",
+            "selected_time": null,
+            "service_name": "마음병원",
+            "state_version": 2,
+            "time": null,
+            "user_action": "continue_collecting",
+            "user_name": "이도은"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB05",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "식당 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 3일 세 명 식사를 김윤슬 이름으로 예약하려고요."
+          },
+          {
+            "role": "assistant",
+            "text": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?"
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-03",
+          "intent": "reservation",
+          "last_ai_message": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+          "party_size": "세 명",
+          "reservation_confirmed": false,
+          "scenario_key": "예약:식당 예약",
+          "selected_time": null,
+          "service_name": "마음식당",
+          "state_version": 2,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "김윤슬"
+        },
+        "title": "식당 예약",
+        "userMessage": "뒤 일정은 아직 못 정했지만 식사는 오후 6시 35분에 시작하는 것으로 잡아 주세요."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-03",
+          "intent": "reservation",
+          "party_size": "세 명",
+          "selected_time": null,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "김윤슬"
+        },
+        "request": {
+          "category": "예약",
+          "description": "식당 예약 통화 훈련",
+          "history": [],
+          "title": "식당 예약",
+          "userMessage": "2032년 3월 3일 세 명 식사를 김윤슬 이름으로 예약하려고요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "예약하고 싶습니다.",
+            "오늘 저녁 예약 가능할까요?"
+          ],
+          "response": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-03",
+            "intent": "reservation",
+            "last_ai_message": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+            "party_size": "세 명",
+            "reservation_confirmed": false,
+            "scenario_key": "예약:식당 예약",
+            "selected_time": null,
+            "service_name": "마음식당",
+            "state_version": 2,
+            "time": null,
+            "user_action": "continue_collecting",
+            "user_name": "김윤슬"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB06",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "식당 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 3일 세 명 식사를 김윤슬 이름으로 예약하려고요."
+          },
+          {
+            "role": "assistant",
+            "text": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?"
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-03",
+          "intent": "reservation",
+          "last_ai_message": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+          "party_size": "세 명",
+          "reservation_confirmed": false,
+          "scenario_key": "예약:식당 예약",
+          "selected_time": null,
+          "service_name": "마음식당",
+          "state_version": 2,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "김윤슬"
+        },
+        "title": "식당 예약",
+        "userMessage": "오후 6시 35분부터 주차장 입차가 막힌다고 들었는데 방문 차량은 어디서 주차 등록하나요?"
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-03",
+          "intent": "reservation",
+          "party_size": "세 명",
+          "selected_time": null,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "김윤슬"
+        },
+        "request": {
+          "category": "예약",
+          "description": "식당 예약 통화 훈련",
+          "history": [],
+          "title": "식당 예약",
+          "userMessage": "2032년 3월 3일 세 명 식사를 김윤슬 이름으로 예약하려고요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "예약하고 싶습니다.",
+            "오늘 저녁 예약 가능할까요?"
+          ],
+          "response": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-03",
+            "intent": "reservation",
+            "last_ai_message": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+            "party_size": "세 명",
+            "reservation_confirmed": false,
+            "scenario_key": "예약:식당 예약",
+            "selected_time": null,
+            "service_name": "마음식당",
+            "state_version": 2,
+            "time": null,
+            "user_action": "continue_collecting",
+            "user_name": "김윤슬"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB07",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "식당 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 3일 세 명 식사를 김윤슬 이름으로 예약하려고요."
+          },
+          {
+            "role": "assistant",
+            "text": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?"
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-03",
+          "intent": "reservation",
+          "last_ai_message": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+          "party_size": "세 명",
+          "reservation_confirmed": false,
+          "scenario_key": "예약:식당 예약",
+          "selected_time": null,
+          "service_name": "마음식당",
+          "state_version": 2,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "김윤슬"
+        },
+        "title": "식당 예약",
+        "userMessage": "식당에 오후 6시 35분까지 도착하는 방안을 얘기 중인데, 근무 교대가 가능하다는 연락을 받으면 그때 시간 확정할게요."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-03",
+          "intent": "reservation",
+          "party_size": "세 명",
+          "selected_time": null,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "김윤슬"
+        },
+        "request": {
+          "category": "예약",
+          "description": "식당 예약 통화 훈련",
+          "history": [],
+          "title": "식당 예약",
+          "userMessage": "2032년 3월 3일 세 명 식사를 김윤슬 이름으로 예약하려고요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "예약하고 싶습니다.",
+            "오늘 저녁 예약 가능할까요?"
+          ],
+          "response": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-03",
+            "intent": "reservation",
+            "last_ai_message": "2032-03-03 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+            "party_size": "세 명",
+            "reservation_confirmed": false,
+            "scenario_key": "예약:식당 예약",
+            "selected_time": null,
+            "service_name": "마음식당",
+            "state_version": 2,
+            "time": null,
+            "user_action": "continue_collecting",
+            "user_name": "김윤슬"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB08",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "식당 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 4월 10일 여섯 명 식사 예약을 신라희 이름으로 하고 싶습니다."
+          },
+          {
+            "role": "assistant",
+            "text": "2032-04-10 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?"
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-04-10",
+          "intent": "reservation",
+          "last_ai_message": "2032-04-10 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+          "party_size": "여섯 명",
+          "reservation_confirmed": false,
+          "scenario_key": "예약:식당 예약",
+          "selected_time": null,
+          "service_name": "마음식당",
+          "state_version": 2,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "신라희"
+        },
+        "title": "식당 예약",
+        "userMessage": "식사 날짜를 2032년 4월 12일로 옮겨 주세요. 일행이 여덟 명이 될 수도 있어 인원은 확정 후 알려드릴게요. 오후 5시 45분에 식당으로 배송되는 케이크를 맡겨 주실 수 있나요?"
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-04-10",
+          "intent": "reservation",
+          "party_size": "여섯 명",
+          "selected_time": null,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "신라희"
+        },
+        "request": {
+          "category": "예약",
+          "description": "식당 예약 통화 훈련",
+          "history": [],
+          "title": "식당 예약",
+          "userMessage": "2032년 4월 10일 여섯 명 식사 예약을 신라희 이름으로 하고 싶습니다."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "예약하고 싶습니다.",
+            "오늘 저녁 예약 가능할까요?"
+          ],
+          "response": "2032-04-10 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-04-10",
+            "intent": "reservation",
+            "last_ai_message": "2032-04-10 예약으로 확인했습니다. 시간은 몇 시쯤 괜찮으세요?",
+            "party_size": "여섯 명",
+            "reservation_confirmed": false,
+            "scenario_key": "예약:식당 예약",
+            "selected_time": null,
+            "service_name": "마음식당",
+            "state_version": 2,
+            "time": null,
+            "user_action": "continue_collecting",
+            "user_name": "신라희"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB09",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "미용실 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 4일 오후 2시 15분 앞머리 커트를 윤채온으로 예약할게요."
+          },
+          {
+            "role": "assistant",
+            "text": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다."
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-04",
+          "designer": null,
+          "intent": "reservation",
+          "last_ai_message": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+          "reservation_confirmed": null,
+          "scenario_key": "예약:미용실 예약",
+          "selected_time": null,
+          "service_name": "마음헤어",
+          "service_type": "앞머리 커트",
+          "state_version": 2,
+          "time": "오후 2시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "윤채온"
+        },
+        "title": "미용실 예약",
+        "userMessage": "결제 방식은 아직 못 정했지만 담당은 지영 선생님으로 부탁드려요."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-04",
+          "designer": null,
+          "intent": "reservation",
+          "selected_time": null,
+          "service_type": "앞머리 커트",
+          "time": "오후 2시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "윤채온"
+        },
+        "request": {
+          "category": "예약",
+          "description": "미용실 예약 통화 훈련",
+          "history": [],
+          "title": "미용실 예약",
+          "userMessage": "2032년 3월 4일 오후 2시 15분 앞머리 커트를 윤채온으로 예약할게요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내일 오후 3시에 커트 예약하고 싶습니다.",
+            "가능한 디자이너 선생님으로 예약하고 싶습니다.",
+            "예약자 이름은 김개굴입니다."
+          ],
+          "response": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-04",
+            "designer": null,
+            "intent": "reservation",
+            "last_ai_message": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+            "reservation_confirmed": null,
+            "scenario_key": "예약:미용실 예약",
+            "selected_time": null,
+            "service_name": "마음헤어",
+            "service_type": "앞머리 커트",
+            "state_version": 2,
+            "time": "오후 2시 15분",
+            "user_action": "continue_collecting",
+            "user_name": "윤채온"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB10",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "미용실 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 4일 오후 2시 15분 앞머리 커트를 윤채온으로 예약할게요."
+          },
+          {
+            "role": "assistant",
+            "text": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다."
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-04",
+          "designer": null,
+          "intent": "reservation",
+          "last_ai_message": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+          "reservation_confirmed": null,
+          "scenario_key": "예약:미용실 예약",
+          "selected_time": null,
+          "service_name": "마음헤어",
+          "service_type": "앞머리 커트",
+          "state_version": 2,
+          "time": "오후 2시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "윤채온"
+        },
+        "title": "미용실 예약",
+        "userMessage": "예약 앱에 올라온 사진 밑에 지영 고객님이라고 적혀 있던데, 제 시술 사진도 공개될 수 있나요?"
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-04",
+          "designer": null,
+          "intent": "reservation",
+          "selected_time": null,
+          "service_type": "앞머리 커트",
+          "time": "오후 2시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "윤채온"
+        },
+        "request": {
+          "category": "예약",
+          "description": "미용실 예약 통화 훈련",
+          "history": [],
+          "title": "미용실 예약",
+          "userMessage": "2032년 3월 4일 오후 2시 15분 앞머리 커트를 윤채온으로 예약할게요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내일 오후 3시에 커트 예약하고 싶습니다.",
+            "가능한 디자이너 선생님으로 예약하고 싶습니다.",
+            "예약자 이름은 김개굴입니다."
+          ],
+          "response": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-04",
+            "designer": null,
+            "intent": "reservation",
+            "last_ai_message": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+            "reservation_confirmed": null,
+            "scenario_key": "예약:미용실 예약",
+            "selected_time": null,
+            "service_name": "마음헤어",
+            "service_type": "앞머리 커트",
+            "state_version": 2,
+            "time": "오후 2시 15분",
+            "user_action": "continue_collecting",
+            "user_name": "윤채온"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB11",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "미용실 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 4일 오후 2시 15분 앞머리 커트를 윤채온으로 예약할게요."
+          },
+          {
+            "role": "assistant",
+            "text": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다."
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-04",
+          "designer": null,
+          "intent": "reservation",
+          "last_ai_message": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+          "reservation_confirmed": null,
+          "scenario_key": "예약:미용실 예약",
+          "selected_time": null,
+          "service_name": "마음헤어",
+          "service_type": "앞머리 커트",
+          "state_version": 2,
+          "time": "오후 2시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "윤채온"
+        },
+        "title": "미용실 예약",
+        "userMessage": "지영 선생님께 받는 걸로 생각하고 있지만 가족과 일정을 맞춰 본 다음 담당을 정할게요."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-04",
+          "designer": null,
+          "intent": "reservation",
+          "selected_time": null,
+          "service_type": "앞머리 커트",
+          "time": "오후 2시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "윤채온"
+        },
+        "request": {
+          "category": "예약",
+          "description": "미용실 예약 통화 훈련",
+          "history": [],
+          "title": "미용실 예약",
+          "userMessage": "2032년 3월 4일 오후 2시 15분 앞머리 커트를 윤채온으로 예약할게요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내일 오후 3시에 커트 예약하고 싶습니다.",
+            "가능한 디자이너 선생님으로 예약하고 싶습니다.",
+            "예약자 이름은 김개굴입니다."
+          ],
+          "response": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-04",
+            "designer": null,
+            "intent": "reservation",
+            "last_ai_message": "원하시는 디자이너가 있으신가요? 없으시면 가능한 디자이너로 도와드리겠습니다.",
+            "reservation_confirmed": null,
+            "scenario_key": "예약:미용실 예약",
+            "selected_time": null,
+            "service_name": "마음헤어",
+            "service_type": "앞머리 커트",
+            "state_version": 2,
+            "time": "오후 2시 15분",
+            "user_action": "continue_collecting",
+            "user_name": "윤채온"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB12",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "미용실 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 4월 11일 나은 선생님께 오유나로 단발 커트 예약할게요."
+          },
+          {
+            "role": "assistant",
+            "text": "예약 도와드리겠습니다. 다음 정보를 편하게 말씀해주시겠어요? 시간."
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-04-11",
+          "designer": "나은",
+          "intent": "reservation",
+          "last_ai_message": "예약 도와드리겠습니다. 다음 정보를 편하게 말씀해주시겠어요? 시간.",
+          "reservation_confirmed": null,
+          "scenario_key": "예약:미용실 예약",
+          "selected_time": null,
+          "service_name": "마음헤어",
+          "service_type": "단발 커트",
+          "state_version": 2,
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "오유나"
+        },
+        "title": "미용실 예약",
+        "userMessage": "커트 대신 두피 수분 클리닉으로 변경 부탁드립니다. 오후 4시 45분은 다음 일정이 당겨질 경우만 가능해요. 서진 씨는 이 미용실을 추천해 주신 분이라 담당은 기존 선생님 그대로 부탁드립니다."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-04-11",
+          "designer": "나은",
+          "intent": "reservation",
+          "selected_time": null,
+          "service_type": "단발 커트",
+          "time": null,
+          "user_action": "continue_collecting",
+          "user_name": "오유나"
+        },
+        "request": {
+          "category": "예약",
+          "description": "미용실 예약 통화 훈련",
+          "history": [],
+          "title": "미용실 예약",
+          "userMessage": "2032년 4월 11일 나은 선생님께 오유나로 단발 커트 예약할게요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내일 오후 3시에 커트 예약하고 싶습니다.",
+            "가능한 디자이너 선생님으로 예약하고 싶습니다.",
+            "예약자 이름은 김개굴입니다."
+          ],
+          "response": "예약 도와드리겠습니다. 다음 정보를 편하게 말씀해주시겠어요? 시간.",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-04-11",
+            "designer": "나은",
+            "intent": "reservation",
+            "last_ai_message": "예약 도와드리겠습니다. 다음 정보를 편하게 말씀해주시겠어요? 시간.",
+            "reservation_confirmed": null,
+            "scenario_key": "예약:미용실 예약",
+            "selected_time": null,
+            "service_name": "마음헤어",
+            "service_type": "단발 커트",
+            "state_version": 2,
+            "time": null,
+            "user_action": "continue_collecting",
+            "user_name": "오유나"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB13",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "스터디룸 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 5일 오후 4시 15분에 네 명이 쓸 방을 민태윤 이름으로 예약하고 싶어요."
+          },
+          {
+            "role": "assistant",
+            "text": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다."
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-05",
+          "duration": null,
+          "intent": "reservation",
+          "last_ai_message": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+          "party_size": "네 명",
+          "reservation_confirmed": false,
+          "scenario_key": "예약:스터디룸 예약",
+          "selected_time": null,
+          "service_name": "마음스터디룸",
+          "start_time": "오후 4시 15분",
+          "state_version": 2,
+          "user_action": "continue_collecting",
+          "user_name": "민태윤"
+        },
+        "title": "스터디룸 예약",
+        "userMessage": "자료 정리까지 감안해서 방은 한 시간 45분만 대관할게요. 남은 준비는 집에서 하겠습니다."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-05",
+          "duration": null,
+          "intent": "reservation",
+          "party_size": "네 명",
+          "selected_time": null,
+          "start_time": "오후 4시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "민태윤"
+        },
+        "request": {
+          "category": "예약",
+          "description": "스터디룸 예약 통화 훈련",
+          "history": [],
+          "title": "스터디룸 예약",
+          "userMessage": "2032년 3월 5일 오후 4시 15분에 네 명이 쓸 방을 민태윤 이름으로 예약하고 싶어요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내일 오후 2시부터 2시간, 4명 예약하고 싶습니다.",
+            "예약자는 김개굴입니다."
+          ],
+          "response": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-05",
+            "duration": null,
+            "intent": "reservation",
+            "last_ai_message": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+            "party_size": "네 명",
+            "reservation_confirmed": false,
+            "scenario_key": "예약:스터디룸 예약",
+            "selected_time": null,
+            "service_name": "마음스터디룸",
+            "start_time": "오후 4시 15분",
+            "state_version": 2,
+            "user_action": "continue_collecting",
+            "user_name": "민태윤"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB14",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "스터디룸 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 5일 오후 4시 15분에 네 명이 쓸 방을 민태윤 이름으로 예약하고 싶어요."
+          },
+          {
+            "role": "assistant",
+            "text": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다."
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-05",
+          "duration": null,
+          "intent": "reservation",
+          "last_ai_message": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+          "party_size": "네 명",
+          "reservation_confirmed": false,
+          "scenario_key": "예약:스터디룸 예약",
+          "selected_time": null,
+          "service_name": "마음스터디룸",
+          "start_time": "오후 4시 15분",
+          "state_version": 2,
+          "user_action": "continue_collecting",
+          "user_name": "민태윤"
+        },
+        "title": "스터디룸 예약",
+        "userMessage": "외부 출입문 안내판에 주차 무료 시간이 한 시간 45분이라고 적혀 있는데 방문 차량 할인 등록을 해야 하나요?"
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-05",
+          "duration": null,
+          "intent": "reservation",
+          "party_size": "네 명",
+          "selected_time": null,
+          "start_time": "오후 4시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "민태윤"
+        },
+        "request": {
+          "category": "예약",
+          "description": "스터디룸 예약 통화 훈련",
+          "history": [],
+          "title": "스터디룸 예약",
+          "userMessage": "2032년 3월 5일 오후 4시 15분에 네 명이 쓸 방을 민태윤 이름으로 예약하고 싶어요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내일 오후 2시부터 2시간, 4명 예약하고 싶습니다.",
+            "예약자는 김개굴입니다."
+          ],
+          "response": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-05",
+            "duration": null,
+            "intent": "reservation",
+            "last_ai_message": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+            "party_size": "네 명",
+            "reservation_confirmed": false,
+            "scenario_key": "예약:스터디룸 예약",
+            "selected_time": null,
+            "service_name": "마음스터디룸",
+            "start_time": "오후 4시 15분",
+            "state_version": 2,
+            "user_action": "continue_collecting",
+            "user_name": "민태윤"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB15",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "스터디룸 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 3월 5일 오후 4시 15분에 네 명이 쓸 방을 민태윤 이름으로 예약하고 싶어요."
+          },
+          {
+            "role": "assistant",
+            "text": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다."
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-03-05",
+          "duration": null,
+          "intent": "reservation",
+          "last_ai_message": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+          "party_size": "네 명",
+          "reservation_confirmed": false,
+          "scenario_key": "예약:스터디룸 예약",
+          "selected_time": null,
+          "service_name": "마음스터디룸",
+          "start_time": "오후 4시 15분",
+          "state_version": 2,
+          "user_action": "continue_collecting",
+          "user_name": "민태윤"
+        },
+        "title": "스터디룸 예약",
+        "userMessage": "스터디룸 이용 시간은 한 시간 45분 정도면 될 것 같은데 마무리 시간을 팀원들과 합의하고 나서 확정할게요."
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-03-05",
+          "duration": null,
+          "intent": "reservation",
+          "party_size": "네 명",
+          "selected_time": null,
+          "start_time": "오후 4시 15분",
+          "user_action": "continue_collecting",
+          "user_name": "민태윤"
+        },
+        "request": {
+          "category": "예약",
+          "description": "스터디룸 예약 통화 훈련",
+          "history": [],
+          "title": "스터디룸 예약",
+          "userMessage": "2032년 3월 5일 오후 4시 15분에 네 명이 쓸 방을 민태윤 이름으로 예약하고 싶어요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내일 오후 2시부터 2시간, 4명 예약하고 싶습니다.",
+            "예약자는 김개굴입니다."
+          ],
+          "response": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-03-05",
+            "duration": null,
+            "intent": "reservation",
+            "last_ai_message": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+            "party_size": "네 명",
+            "reservation_confirmed": false,
+            "scenario_key": "예약:스터디룸 예약",
+            "selected_time": null,
+            "service_name": "마음스터디룸",
+            "start_time": "오후 4시 15분",
+            "state_version": 2,
+            "user_action": "continue_collecting",
+            "user_name": "민태윤"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    },
+    {
+      "case_id": "HB16",
+      "request": {
+        "category": "예약",
+        "conversationState": "collecting_reservation_info",
+        "description": "스터디룸 예약 통화 훈련",
+        "history": [
+          {
+            "role": "user",
+            "text": "2032년 4월 12일 오후 2시부터 세 명이 쓸 방을 민서경으로 예약해 주세요."
+          },
+          {
+            "role": "assistant",
+            "text": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다."
+          }
+        ],
+        "scenarioState": {
+          "alternative_times": [],
+          "availability_message_hint": null,
+          "availability_reason": null,
+          "availability_status": null,
+          "available_time": null,
+          "conversation_state": "collecting_reservation_info",
+          "date": "2032-04-12",
+          "duration": null,
+          "intent": "reservation",
+          "last_ai_message": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+          "party_size": "세 명",
+          "reservation_confirmed": false,
+          "scenario_key": "예약:스터디룸 예약",
+          "selected_time": null,
+          "service_name": "마음스터디룸",
+          "start_time": "오후 2시",
+          "state_version": 2,
+          "user_action": "continue_collecting",
+          "user_name": "민서경"
+        },
+        "title": "스터디룸 예약",
+        "userMessage": "회의 자료를 오전 중에 받게 돼 방 시작 시각을 오후 1시 35분으로 당겨 주세요. 이용 시간은 두 시간 15분으로 생각 중인데 끝나는 시각을 아직 못 맞췄습니다. 안내 사진에 여섯 명이라고 적힌 건 정원인가요?"
+      },
+      "seed": {
+        "availability_lookup_calls": 0,
+        "completion_calls": 1,
+        "http_status": 200,
+        "mock_completion": {
+          "date": "2032-04-12",
+          "duration": null,
+          "intent": "reservation",
+          "party_size": "세 명",
+          "selected_time": null,
+          "start_time": "오후 2시",
+          "user_action": "continue_collecting",
+          "user_name": "민서경"
+        },
+        "request": {
+          "category": "예약",
+          "description": "스터디룸 예약 통화 훈련",
+          "history": [],
+          "title": "스터디룸 예약",
+          "userMessage": "2032년 4월 12일 오후 2시부터 세 명이 쓸 방을 민서경으로 예약해 주세요."
+        },
+        "response": {
+          "conversationState": "collecting_reservation_info",
+          "etiquetteTip": null,
+          "recommendedReplies": [
+            "내일 오후 2시부터 2시간, 4명 예약하고 싶습니다.",
+            "예약자는 김개굴입니다."
+          ],
+          "response": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+          "scenarioState": {
+            "alternative_times": [],
+            "availability_message_hint": null,
+            "availability_reason": null,
+            "availability_status": null,
+            "available_time": null,
+            "conversation_state": "collecting_reservation_info",
+            "date": "2032-04-12",
+            "duration": null,
+            "intent": "reservation",
+            "last_ai_message": "스터디룸 예약 도와드리겠습니다. 필요한 정보는 이용 시간입니다.",
+            "party_size": "세 명",
+            "reservation_confirmed": false,
+            "scenario_key": "예약:스터디룸 예약",
+            "selected_time": null,
+            "service_name": "마음스터디룸",
+            "start_time": "오후 2시",
+            "state_version": 2,
+            "user_action": "continue_collecting",
+            "user_name": "민서경"
+          },
+          "shouldEndCall": false,
+          "simulation": {
+            "externalEffect": false,
+            "mode": "simulation"
+          }
+        }
+      },
+      "turn": 2
+    }
+  ],
+  "schema_version": 1,
+  "scope": "mocked prior turns only; target turns not executed"
+}

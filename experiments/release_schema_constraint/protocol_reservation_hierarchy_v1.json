@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "scope": "HB01–HB16 AI-authored user-reviewed fixed-proposal gate-only development diagnostic; paired contrasts, not actual extraction or service release evaluation",
+  "reviewed_dataset_sha256": "b972037806f62da1f85c504f84422602d838931ec2a9f82abdbe4ee7d292d9c7",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    "HB01",
+    "HB02",
+    "HB03",
+    "HB04",
+    "HB05",
+    "HB06",
+    "HB07",
+    "HB08",
+    "HB09",
+    "HB10",
+    "HB11",
+    "HB12",
+    "HB13",
+    "HB14",
+    "HB15",
+    "HB16"
+  ],
+  "block_size": 4,
+  "block_count": 4,
+  "arms": [
+    "flat_batch",
+    "flat_single",
+    "binary_independent",
+    "binary_cascade"
+  ],
+  "order": "Global per-case cyclic four-arm order, each arm at each position four times; four independent sequential processes of four cases/16 logical requests each, no selective retries.",
+  "retry_policy": "Exactly one generation per planned stage; flat_single one per proposal. Any malformed or failed output retained, never invent prediction. Independent certainty evaluated on all proposals even if fit fails; cascade certainty only predicted fit=1, no call if all fit rejected/unobserved.",
+  "design": "A flat batch A/R/H, B flat singleton same classification prompt and schema keys, C independent fit/certainty on all proposals and logical composition with fit-only and certainty-only ablations, D actual serial fit then certainty conditional on fit positive. Identical fixed reviewed proposal source/prior/utterance, labels only for scoring.",
+  "acceptance": "Measure on planned 24 proposal labels per arm (8 A/R/H each), case exact 16, paired 4 and mixed 4. R/H false approval, correct A recall, H recall, fit accuracy, certainty conditional on gold-fit and pred-fit, failure/unobserved and latency/calls/tokens. No claim of service accuracy. Development gate for further actual native evaluation: at least 7/8 correct A approvals, at most 2/16 false approvals on R/H, at least 6/8 correct H, no malformed/unknown, no degrade vs flat baseline; require repeat/independent data for release. If not passed, record limitations and don't run an end-to-end claim.",
+  "previous_ps_v1_aggregate_sha256": "83674c2eb8e64bb0990eaed44340796dffe8a56c8ca66e2a011b588aa735aeab",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "source_journal_sha256": "fc0882d312534da7360f7ff9222925c5aa0ed8f6ba5d75809e8bc50987f4fa2f",
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}

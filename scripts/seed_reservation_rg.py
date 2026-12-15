@@ -108,6 +108,7 @@ def approved_seed_cases(dataset: dict[str, Any]) -> list[tuple[str, str, dict, s
         [f"SG{i:02d}" for i in range(1, 21)],
         [f"FT{i:02d}" for i in range(1, 21)],
         [f"PS{i:02d}" for i in range(1, 25)],
+        [f"HB{i:02d}" for i in range(1, 17)],
     ):
         per_scenario = len(ids) // len(SEED_SCENARIOS)
         cohort = ids[0][:2]
