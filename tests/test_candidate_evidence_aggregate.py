@@ -1,6 +1,8 @@
 """Mocked EV16 journals exercise the same replay used for local inference."""
 
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -59,6 +61,32 @@ def _mock_completion(case, arm, failures):
     return complete
 
 
+def _manifest(protocol_bytes, source_hashes, checkout, block, schedule):
+    protocol = json.loads(protocol_bytes)
+    return {
+        "protocol_sha256": hashlib.sha256(protocol_bytes).hexdigest(),
+        "reviewed_dataset_sha256": protocol["reviewed_dataset_sha256"],
+        "scope": protocol["scope"],
+        "model_name": protocol["model_name"],
+        "model_revision": protocol["model_revision"],
+        "weights_sha256": protocol["model_weight_sha256"],
+        "model_artifact_sha256": protocol["model_artifact_sha256"],
+        "software": protocol["software"],
+        "arms": list(runner.ARMS),
+        "external_api_calls": 0,
+        "case_block": block,
+        "fixed_cases": list(runner.CHECKPOINTS[block * 4 : (block + 1) * 4]),
+        "request_schedule": schedule,
+        "checkout": checkout,
+        "source_provenance_version": 2,
+        "source_worktree_clean": True,
+        "local_verified_snapshot": True,
+        "model_snapshot_path": "/private/mock/ev16-snapshot",
+        "platform": "mock",
+        **source_hashes,
+    }
+
+
 @pytest.fixture
 def blocks(tmp_path, monkeypatch, request):
     failures = getattr(request, "param", {})
@@ -75,28 +103,13 @@ def blocks(tmp_path, monkeypatch, request):
         directory = tmp_path / f"block-{block}"
         directory.mkdir()
         schedule = runner.fixed_schedule(review["cases"], protocol, block)
-        manifest = {
-            "protocol_sha256": replay._sha(protocol_bytes),
-            "reviewed_dataset_sha256": replay._sha(review_bytes),
-            "scope": protocol["scope"],
-            "model_name": protocol["model_name"],
-            "model_revision": protocol["model_revision"],
-            "weights_sha256": protocol["model_weight_sha256"],
-            "model_artifact_sha256": protocol["model_artifact_sha256"],
-            "software": protocol["software"],
-            "arms": list(runner.ARMS),
-            "external_api_calls": 0,
-            "case_block": block,
-            "fixed_cases": list(runner.CHECKPOINTS[block * 4 : (block + 1) * 4]),
-            "request_schedule": [[arm, case["id"]] for arm, case in schedule],
-            "checkout": "a" * 40,
-            "source_provenance_version": 2,
-            "source_worktree_clean": True,
-            "local_verified_snapshot": True,
-            "model_snapshot_path": "/private/mock/ev16-snapshot",
-            "platform": "mock",
-            **source_hashes,
-        }
+        manifest = _manifest(
+            protocol_bytes,
+            source_hashes,
+            "a" * 40,
+            block,
+            [[arm, case["id"]] for arm, case in schedule],
+        )
         runtime = {
             **protocol["runtime"],
             "generation_budget": protocol["max_new_tokens"],
@@ -128,6 +141,74 @@ def blocks(tmp_path, monkeypatch, request):
             },
         )
     return tmp_path
+
+
+@pytest.fixture
+def real_git_manifest(tmp_path, monkeypatch):
+    def git(*args):
+        return subprocess.check_output(
+            [
+                "git",
+                "-c",
+                "user.name=EV16 Test",
+                "-c",
+                "user.email=ev16@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "-c",
+                "core.autocrlf=false",
+                *args,
+            ],
+            cwd=tmp_path,
+        )
+
+    git("init", "-q", "--object-format=sha1")
+    source_hashes = {}
+    for key, relative_path in runner.SOURCE_FILES.items():
+        content = (runner.ROOT / relative_path).read_bytes()
+        target = tmp_path / relative_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+        source_hashes[key] = hashlib.sha256(content).hexdigest()
+    git("add", ".")
+    git("commit", "-qm", "Freeze EV16 sources")
+    checkout = git("rev-parse", "HEAD").decode("ascii").strip()
+    monkeypatch.setattr(replay, "ROOT", tmp_path)
+    protocol_bytes = runner.PROTOCOL.read_bytes()
+    schedule = replay._block_schedule(0)
+    manifest = _manifest(protocol_bytes, source_hashes, checkout, 0, schedule)
+    return manifest, json.loads(protocol_bytes), schedule
+
+
+def test_manifest_replays_committed_sources_through_real_git(real_git_manifest):
+    manifest, protocol, schedule = real_git_manifest
+    identity = replay._manifest_identity(
+        manifest, protocol, manifest["protocol_sha256"], 0, schedule
+    )
+    assert identity["checkout"] == manifest["checkout"]
+    assert (
+        identity["candidate_evidence_fields.py_sha256"]
+        == manifest["candidate_evidence_fields.py_sha256"]
+    )
+
+
+def test_manifest_rejects_missing_checkout_through_real_git(real_git_manifest):
+    manifest, protocol, schedule = real_git_manifest
+    manifest["checkout"] = "0" * 40
+    with pytest.raises(ValueError, match="Frozen EV16 source checkout or blob unavailable"):
+        replay._manifest_identity(manifest, protocol, manifest["protocol_sha256"], 0, schedule)
+
+
+@pytest.mark.parametrize("parser_name", ["candidate_evidence_fields.py", "hierarchy_fields.py"])
+def test_manifest_rejects_parser_drift_from_git_checkout(real_git_manifest, parser_name):
+    manifest, protocol, schedule = real_git_manifest
+    relative_path = next(p for p in runner.SOURCE_FILES.values() if Path(p).name == parser_name)
+    parser = replay.ROOT / relative_path
+    parser.write_bytes(parser.read_bytes() + b"\n# uncommitted parser edit\n")
+    with pytest.raises(ValueError, match="Current EV16 parser/projection differs"):
+        replay._manifest_identity(manifest, protocol, manifest["protocol_sha256"], 0, schedule)
 
 
 def test_replay_preserves_proposal_and_evidence_denominators(blocks):

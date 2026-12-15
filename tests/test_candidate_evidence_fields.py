@@ -1,6 +1,8 @@
 """EV16's source selection preserves prompt inputs and rejects malformed selections."""
 
+import json
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
@@ -139,3 +141,61 @@ def test_lmfe_selection_schema_supports_real_null_and_only_allowed_ids(case):
         assert accepts('{"user_name":' + value + "}")
     for value in ('"0"', '"3"', "1", '""', '"null"', "false"):
         assert not accepts('{"user_name":' + value + "}")
+
+
+@pytest.fixture(scope="module")
+def kanana_tokenizer_data():
+    pytest.importorskip("lmformatenforcer")
+    pytest.importorskip("transformers")
+    from lmformatenforcer.integrations.transformers import build_token_enforcer_tokenizer_data
+    from transformers import AutoTokenizer
+
+    cache = (
+        Path.home()
+        / ".cache/huggingface/hub/models--kakaocorp--kanana-1.5-2.1b-instruct-2505/snapshots"
+        / "7df4bc35ccd610e451809d7106e1c3cf82bfd44c"
+    )
+    if not (cache / "tokenizer.json").is_file():
+        pytest.skip("Pinned local Kanana tokenizer unavailable")
+    tokenizer = AutoTokenizer.from_pretrained(str(cache), local_files_only=True)
+    return tokenizer, build_token_enforcer_tokenizer_data(tokenizer)
+
+
+@pytest.mark.parametrize(
+    ("case_id", "stage", "result"),
+    [
+        ("EV01", "certainty", {"user_name": "2"}),
+        ("EV03", "certainty", {"user_name": None}),
+        ("EV16", "fit", {"date": None, "duration": "3", "start_time": "2"}),
+        ("EV16", "certainty", {"duration": "3", "start_time": None}),
+    ],
+    ids=["single-id", "single-null", "mixed-fit", "mixed-certainty"],
+)
+def test_real_cached_kanana_tokenizer_allows_evidence_and_eos(
+    kanana_tokenizer_data, case_id, stage, result
+):
+    from experiments.release_schema_constraint.alphabet import build_hangul_complete_prefix_fn
+    from experiments.release_schema_constraint.candidate_evidence_runner import REVIEWED
+
+    cases = json.loads(REVIEWED.read_text(encoding="utf-8"))["cases"]
+    approved = next(case for case in cases if case["id"] == case_id)
+    proposals = fixed_proposals(approved)
+    if stage == "certainty":
+        # The cascade only routes proposals with positive role evidence.
+        proposals = {
+            proposal["field"]: proposals[proposal["field"]]
+            for proposal in approved["proposals"]
+            if proposal["role_unit"] is not None
+        }
+    schema = build_schema(proposals, stage, units=approved["units"], select=True)
+    tokenizer, data = kanana_tokenizer_data
+    enforcer = build_hangul_complete_prefix_fn(schema, data).token_enforcer
+    sequence = [tokenizer.eos_token_id]
+    payload = json.dumps(result, separators=(",", ":"))
+    for token in tokenizer.encode(payload, add_special_tokens=False):
+        allowed = enforcer.get_allowed_tokens(sequence).allowed_tokens
+        assert tokenizer.eos_token_id not in allowed
+        assert token in allowed
+        sequence.append(token)
+    assert tokenizer.eos_token_id in enforcer.get_allowed_tokens(sequence).allowed_tokens
+    assert enforcer.prefix_states[tuple(sequence)].parser.can_end()
