@@ -45,6 +45,7 @@ class ReplayCohort:
     arms: tuple[str, ...]
     kinds: tuple[str, ...]
     two_turn_kinds: frozenset[str]
+    hold_only_kinds: frozenset[str] = frozenset()
 
 
 _TC_COHORT = ReplayCohort("TC", ARMS, KINDS, frozenset({"tentative", "other_role"}))
@@ -216,9 +217,10 @@ def _validate_protocol(dataset, protocol, data_hash, cohort):
             corrections.append(
                 {key for key, value in values.items() if not _equivalent(key, first[key], value)}
             )
+        final_corrections = set() if case["kind"] in cohort.hold_only_kinds else {target}
         _require(
-            corrections[-1] == {target} and not any(corrections[:-1]),
-            f"{case['id']}: expected one approved correction at the final checkpoint",
+            corrections[-1] == final_corrections and not any(corrections[:-1]),
+            f"{case['id']}: approved final checkpoint delta differs from the cohort design",
         )
     return cases
 
