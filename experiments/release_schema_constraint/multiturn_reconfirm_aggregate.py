@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import subprocess
 from collections import Counter
 from collections.abc import Mapping
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from experiments.release_schema_constraint.aggregate_free_text_blocks import (
     _duration,
@@ -405,6 +406,36 @@ def _read_block(directory, index, cases, protocol, protocol_hash, data_hash):
     return rows, manifest, _sha(files["raw"])
 
 
+def _verify_frozen_sources(checkout, sources):
+    """Verify the recorded Git blobs even when replaying from a later checkout."""
+    git = ["git", "--no-replace-objects"]
+    try:
+        object_type = subprocess.check_output(
+            [*git, "cat-file", "-t", checkout], cwd=ROOT, stderr=subprocess.PIPE
+        )
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(f"Frozen MU12 checkout {checkout} is unavailable") from exc
+    _require(object_type == b"commit\n", "Frozen MU12 checkout must identify a Git commit")
+    for file, digest in sources.items():
+        path = PurePosixPath(file)
+        _require(
+            not path.is_absolute()
+            and file == path.as_posix()
+            and file != "."
+            and ".." not in path.parts,
+            f"Invalid frozen source path {file}",
+        )
+        try:
+            blob = subprocess.check_output(
+                [*git, "cat-file", "blob", f"{checkout}:{file}"],
+                cwd=ROOT,
+                stderr=subprocess.PIPE,
+            )
+        except subprocess.CalledProcessError as exc:
+            raise ValueError(f"Frozen MU12 source {file} is unavailable at {checkout}") from exc
+        _require(_sha(blob) == digest, f"Committed source digest differs from frozen {file}")
+
+
 def aggregate(blocks_root: Path, *, reviewed=REVIEWED, protocol_path=PROTOCOL):
     """Independently validate frozen evidence and recompute every public number."""
     protocol_bytes = protocol_path.read_bytes()
@@ -461,6 +492,7 @@ def aggregate(blocks_root: Path, *, reviewed=REVIEWED, protocol_path=PROTOCOL):
         isinstance(checkout, str)
         and len(checkout) == 40
         and all(c in "0123456789abcdef" for c in checkout)
+        and isinstance(sources, Mapping)
         and bool(sources)
         and all(_is_sha(digest) for digest in sources.values())
         and all(
@@ -468,15 +500,7 @@ def aggregate(blocks_root: Path, *, reviewed=REVIEWED, protocol_path=PROTOCOL):
         ),
         "Source checkout or file hashes drifted across blocks",
     )
-    for file, digest in sources.items():
-        path = (ROOT / file).resolve()
-        _require(
-            path.is_relative_to(ROOT.resolve()) and path.is_file(),
-            f"Invalid frozen source path {file}",
-        )
-        _require(
-            _sha(path.read_bytes()) == digest, f"Local source digest differs from frozen {file}"
-        )
+    _verify_frozen_sources(checkout, sources)
 
     summary = {}
     for arm in ARMS:

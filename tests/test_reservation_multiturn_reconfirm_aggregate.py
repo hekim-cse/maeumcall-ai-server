@@ -1,10 +1,14 @@
 import json
+import subprocess
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
 from experiments.release_schema_constraint import multiturn_reconfirm_aggregate as scoring
 from scripts.seed_reservation_rg import seed_request
+
+_TRACKED_SOURCE = "llm/huggingface_provider.py"
 
 
 def _body(state, fields, *, ended=False):
@@ -58,6 +62,11 @@ def _write(path, payload):
 def blocks(tmp_path):
     protocol = scoring._load(scoring.PROTOCOL.read_bytes())
     cases = scoring._load(scoring.REVIEWED.read_bytes())["cases"]
+    checkout = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=scoring.ROOT, text=True)
+    checkout = checkout.strip()
+    source_bytes = subprocess.check_output(
+        ["git", "cat-file", "blob", f"{checkout}:{_TRACKED_SOURCE}"], cwd=scoring.ROOT
+    )
     for index in range(4):
         start = index * 3
         directory = tmp_path / f"block-{index}"
@@ -92,16 +101,13 @@ def blocks(tmp_path):
             if arm == "current" and case["id"] == "MU02" and number == 1:
                 row["response"]["scenarioState"][case["target_field"]] = "틀린 진료과"
             rows.append(row)
-        source = scoring.PROTOCOL
         manifest = {
             "case_block": index,
             "arms": list(scoring.ARMS),
             "schedule": [[arm, case["id"], turn] for arm, case, turn in planned],
             "source_worktree_clean": True,
-            "checkout": "0" * 40,
-            "source_sha256": {
-                str(source.relative_to(scoring.ROOT)): scoring._sha(source.read_bytes())
-            },
+            "checkout": checkout,
+            "source_sha256": {_TRACKED_SOURCE: scoring._sha(source_bytes)},
             "reviewed_dataset_sha256": scoring._sha(scoring.REVIEWED.read_bytes()),
             "protocol_sha256": scoring._sha(scoring.PROTOCOL.read_bytes()),
             "model_name": protocol["model_name"],
@@ -189,3 +195,18 @@ def test_skipped_turn_preserves_denominator_and_omits_latency():
     assert result["first_no_update_observed"] == 0
     assert result["final_dialogue_success_rate"] == scoring._rate(0, 1)
     assert result["chat_latency"]["count"] == 1
+
+
+def test_replay_verifies_committed_sources_without_opening_moving_worktree(blocks, monkeypatch):
+    original_read = Path.read_bytes
+
+    def read_bytes(path):
+        if path == scoring.ROOT / _TRACKED_SOURCE:
+            return b"changed after inference"
+        return original_read(path)
+
+    monkeypatch.setattr(Path, "read_bytes", read_bytes)
+    assert scoring.aggregate(blocks)["arms"]["current"]["overall"]["dialogues_planned"] == 12
+
+    with pytest.raises(ValueError, match="checkout .* is unavailable"):
+        scoring._verify_frozen_sources("0" * 40, {_TRACKED_SOURCE: "0" * 64})
