@@ -108,7 +108,8 @@ def test_counts_span_pair_outcomes_and_holds_without_hiding_failed_turn(reviewed
         ("both", 502, "unsupported_correction", {}),
         ("both", 200, "fabricated", {}),
         ("both", 200, None, {"irrelevant": "boundary_repair"}),
-        ("recovery", 200, None, {"user_name": "unconfirmed_span"}),
+        ("recovery", 200, None, {"user_name": "boundary_repair"}),
+        ("both", 200, None, {"user_name": "unconfirmed_span"}),
         ("both", 502, None, {"user_name": "boundary_repair"}),
     ],
 )

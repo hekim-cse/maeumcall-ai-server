@@ -27,7 +27,7 @@ _XR_COHORT = ReplayCohort(
 )
 _XR_DIAGNOSTICS = (("recovery_reason", None), ("span_statuses", {}))
 _RECOVERY_REASONS = frozenset({"unsupported_correction", "sibling_values", "unknown_with_values"})
-_SPAN_REASONS = frozenset({"boundary_repair", "ambiguous_span", "unconfirmed_span"})
+_SPAN_REASONS = frozenset({"boundary_repair", "ambiguous_span"})
 
 
 def _check_xr_stage(row, arm, case, turn):

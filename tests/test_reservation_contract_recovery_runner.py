@@ -146,12 +146,23 @@ def test_combined_validation_runs_native_repair_then_span(monkeypatch):
     assert record["span_statuses"] == {"user_name": "boundary_repair"}
 
 
-def test_invalid_contract_leaves_followup_unattempted(chat_client, cases):
+@pytest.mark.parametrize("arm", runner.ARMS)
+@pytest.mark.parametrize("malformed", ("missing_fields", "invalid_action", "extra_key", "blank"))
+def test_invalid_contract_leaves_followup_unattempted(chat_client, cases, arm, malformed):
     case = cases[1]
     seed = seed_dialogue(chat_client, case)
-    first, second = runner.run_dialogue(chat_client, lambda _: "{}", "both", case, seed)
+    raw = {
+        "missing_fields": "{}",
+        "invalid_action": _completion(case, "not_an_action"),
+        "extra_key": _completion(case, unexpected="불필요한 값"),
+        "blank": "   ",
+    }[malformed]
+    first, second = runner.run_dialogue(chat_client, lambda _: raw, arm, case, seed)
     assert first["http_status"] == 502
+    assert first["response"]["error"]["code"] == "AI_RESPONSE_VALIDATION_FAILED"
     assert len(first["model_calls"]) == 2
+    assert first["recovery_reason"] is None
+    assert not first["span_statuses"]
     assert second["skip_reason"] == "prior_turn_failed"
     assert second["request"] is second["http_status"] is second["elapsed_seconds"] is None
     assert second["recovery_reason"] is None
