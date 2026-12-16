@@ -258,7 +258,7 @@ def _prepare_runtime(protocol):
     return provider, artifacts, software, runtime
 
 
-def _measure(output, dialogues, provider):
+def _measure(output, dialogues, provider, baseline_arm, dialogue_runner):
     from fastapi.testclient import TestClient
 
     import main
@@ -271,7 +271,9 @@ def _measure(output, dialogues, provider):
             external_provider, "_call_openai_sync", side_effect=no_external_call
         ) as external:
             seeds = {
-                case["id"]: seed_dialogue(client, case) for arm, case in dialogues if arm == ARMS[0]
+                case["id"]: seed_dialogue(client, case)
+                for arm, case in dialogues
+                if arm == baseline_arm
             }
             private_write(output / "seeds.json", seeds)
             with os.fdopen(
@@ -280,7 +282,7 @@ def _measure(output, dialogues, provider):
                 encoding="utf-8",
             ) as stream:
                 for arm, case in dialogues:
-                    for record in run_dialogue(client, provider, arm, case, seeds[case["id"]]):
+                    for record in dialogue_runner(client, provider, arm, case, seeds[case["id"]]):
                         records.append(record)
                         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
                         stream.flush()
@@ -294,17 +296,45 @@ def _measure(output, dialogues, provider):
 def run(
     output: Path, block: int, protocol_path: Path = PROTOCOL, *, expected_checkout: str
 ) -> None:
+    run_frozen_block(
+        output,
+        block,
+        protocol_path,
+        expected_checkout=expected_checkout,
+        reviewed_path=REVIEWED,
+        model_reference=MODEL_REFERENCE,
+        arms=ARMS,
+        validate=validate_inputs,
+        schedule=scheduled_dialogues,
+        dialogue_runner=run_dialogue,
+    )
+
+
+def run_frozen_block(
+    output: Path,
+    block: int,
+    protocol_path: Path,
+    *,
+    expected_checkout: str,
+    reviewed_path: Path,
+    model_reference: Path,
+    arms: tuple[str, ...],
+    validate,
+    schedule,
+    dialogue_runner,
+) -> None:
+    """Share frozen model setup, route seeding and evidence capture for reservation ablations."""
     checkout = _clean_checkout()
     if checkout != expected_checkout:
-        raise RuntimeError("Worktree HEAD must equal the frozen TC evaluation commit")
+        raise RuntimeError("Worktree HEAD must equal the frozen evaluation commit")
     encoded_protocol = protocol_path.read_bytes()
     protocol = json.loads(encoded_protocol)
-    previous = json.loads(MODEL_REFERENCE.read_bytes())
+    previous = json.loads(model_reference.read_bytes())
     if any(protocol[key] != previous[key] for key in PIN_KEYS):
-        raise ValueError("TC must reuse the exact MU model and runtime")
-    encoded = REVIEWED.read_bytes()
-    cases = validate_inputs(json.loads(encoded), encoded, protocol)
-    dialogues = scheduled_dialogues(cases, block)
+        raise ValueError("Evaluation must reuse the exact reference model and runtime")
+    encoded = reviewed_path.read_bytes()
+    cases = validate(json.loads(encoded), encoded, protocol)
+    dialogues = schedule(cases, block)
     output = output.resolve()
     if output.is_relative_to(ROOT) or output.exists() or output.parent.stat().st_mode & 0o077:
         raise ValueError("Use a new directory under a private evidence folder outside the repo")
@@ -319,7 +349,7 @@ def run(
         "reviewed_dataset_sha256": digest_bytes(encoded),
         "protocol_sha256": digest_bytes(encoded_protocol),
         "case_block": block,
-        "arms": list(ARMS),
+        "arms": list(arms),
         "schedule": [
             [arm, case["id"], turn]
             for arm, case in dialogues
@@ -340,7 +370,7 @@ def run(
     output.mkdir(mode=0o700)
     private_write(output / "runtime.json", runtime)
     private_write(output / "manifest.json", manifest)
-    records = _measure(output, dialogues, provider)
+    records = _measure(output, dialogues, provider, arms[0], dialogue_runner)
 
     if _clean_checkout() != checkout or any(
         _hash(ROOT / key) != sha for key, sha in source_sha.items()

@@ -6,6 +6,7 @@ import argparse
 import re
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import dataclass
 from pathlib import Path
 
 from experiments.release_schema_constraint.aggregate_free_text_blocks import (
@@ -33,19 +34,32 @@ REVIEWED = ROOT / "evals/release_dialogue/reservation_transition_evidence_review
 PROTOCOL = Path(__file__).with_name("protocol_reservation_transition_evidence_v1.json")
 ARMS = ("current", "transition", "evidence", "both")
 _EVIDENCE_REASONS = frozenset({"ungrounded_role", "unconfirmed", "missing_proposal"})
-_EXPECTED_IDS = [f"TC{i:02d}" for i in range(1, 13)]
+_TC_DIAGNOSTICS = (("transition_field", None), ("evidence_statuses", {}))
 
 
-def _planned_turns(cases, offset):
+@dataclass(frozen=True)
+class ReplayCohort:
+    """Fixed reservation contrasts that share one native /chat archive format."""
+
+    prefix: str
+    arms: tuple[str, ...]
+    kinds: tuple[str, ...]
+    two_turn_kinds: frozenset[str]
+
+
+_TC_COHORT = ReplayCohort("TC", ARMS, KINDS, frozenset({"tentative", "other_role"}))
+
+
+def _planned_turns(cases, offset, arms=ARMS):
     planned = []
     for position, case in enumerate(cases, start=offset):
-        shift = position % len(ARMS)
-        for arm in ARMS[shift:] + ARMS[:shift]:
+        shift = position % len(arms)
+        for arm in arms[shift:] + arms[:shift]:
             planned.extend((arm, case, index + 1) for index in range(len(case["turns"])))
     return planned
 
 
-def _score_turn(case, turn, row):
+def _score_turn(case, turn, row, diagnostic_fields=_TC_DIAGNOSTICS):
     plan = case["turns"][turn - 1]
     expected = plan["expected_fields"]
     expected_prior = (
@@ -101,12 +115,11 @@ def _score_turn(case, turn, row):
         "accidental_fields": sorted(accidental),
         "elapsed_seconds": row["elapsed_seconds"],
         "model_calls": len(row["model_calls"]),
-        "transition_field": row.get("transition_field"),
-        "evidence_statuses": row.get("evidence_statuses", {}),
+        **{key: row.get(key, default) for key, default in diagnostic_fields},
     }
 
 
-def _summarize(rows, cases):
+def _summarize(rows, cases, *, diagnostic_fields=_TC_DIAGNOSTICS):
     by_key = {(row["case_id"], row["turn"]): row for row in rows}
     dialogues = [
         {
@@ -114,7 +127,7 @@ def _summarize(rows, cases):
             "scenario": case["scenario"],
             "kind": case["kind"],
             "turns": [
-                _score_turn(case, turn, by_key[case["id"], turn])
+                _score_turn(case, turn, by_key[case["id"], turn], diagnostic_fields)
                 for turn in range(1, len(case["turns"]) + 1)
             ],
         }
@@ -164,25 +177,29 @@ def _summarize(rows, cases):
     }
 
 
-def _validate_protocol(dataset, protocol, data_hash):
+def _validate_protocol(dataset, protocol, data_hash, cohort):
     cases = dataset["cases"]
+    ids = [f"{cohort.prefix}{i:02d}" for i in range(1, len(SCENARIOS) * len(cohort.kinds) + 1)]
     _require(
         dataset["approval_status"] == "approved"
         and all(c["approval_status"] == "approved" for c in cases)
-        and [c["id"] for c in cases] == _EXPECTED_IDS
+        and [c["id"] for c in cases] == ids
         and [(case["scenario"], case["kind"]) for case in cases]
-        == [(scenario, kind) for scenario in SCENARIOS for kind in KINDS],
-        "Expected three approved TC cases per scenario",
+        == [(scenario, kind) for scenario in SCENARIOS for kind in cohort.kinds],
+        f"Expected {len(cohort.kinds)} approved {cohort.prefix} cases per scenario",
     )
     _require(
-        _same(protocol["arms"], list(ARMS))
-        and _same([protocol["block_count"], protocol["block_size"]], [4, 3])
+        _same(protocol["arms"], list(cohort.arms))
+        and _same(
+            [protocol["block_count"], protocol["block_size"]],
+            [len(SCENARIOS), len(cohort.kinds)],
+        )
         and _same(
             protocol["checkpoints"],
             [[case["id"], turn] for case in cases for turn in range(1, len(case["turns"]) + 1)],
         )
         and protocol["reviewed_dataset_sha256"] == data_hash,
-        "Approved TC review hash or experiment schedule drift",
+        f"Approved {cohort.prefix} review hash or experiment schedule drift",
     )
     for case in cases:
         first = case["initial"]["fields"]
@@ -190,7 +207,7 @@ def _validate_protocol(dataset, protocol, data_hash):
         corrections = []
         _require(target in first, f"{case['id']}: target is absent from native fields")
         _require(
-            len(case["turns"]) == (1 if case["kind"] == "explicit" else 2),
+            len(case["turns"]) == (2 if case["kind"] in cohort.two_turn_kinds else 1),
             f"{case['id']}: contrast turn count drift",
         )
         for turn in case["turns"]:
@@ -206,7 +223,34 @@ def _validate_protocol(dataset, protocol, data_hash):
     return cases
 
 
-def _read_block(directory, index, cases, protocol, protocol_hash, data_hash, checkout):
+def _check_tc_stage(row, arm, case, turn):
+    transition = row["transition_field"]
+    evidence = row["evidence_statuses"]
+    fields = case["initial"]["fields"]
+    observed = row["http_status"] == 200
+    _require(
+        (
+            transition is None
+            or (
+                observed
+                and arm in {"transition", "both"}
+                and isinstance(transition, str)
+                and transition in fields
+            )
+        )
+        and isinstance(evidence, Mapping)
+        and (not evidence or (observed and arm in {"evidence", "both"}))
+        and all(
+            key in fields and isinstance(reason, str) and reason in _EVIDENCE_REASONS
+            for key, reason in evidence.items()
+        ),
+        f"{arm}/{case['id']}/{turn}: invalid stage diagnostics",
+    )
+
+
+def _read_block(
+    directory, index, cases, protocol, protocol_hash, data_hash, checkout, arms, check_stage
+):
     payloads = {
         key: (directory / f"{key}.{('jsonl' if key == 'raw' else 'json')}").read_bytes()
         for key in ("manifest", "runtime", "seeds", "raw")
@@ -218,7 +262,7 @@ def _read_block(directory, index, cases, protocol, protocol_hash, data_hash, che
     )
     manifest, runtime, seeds = (_load(payloads[key]) for key in ("manifest", "runtime", "seeds"))
     rows = [_load(line) for line in payloads["raw"].splitlines()]
-    planned = _planned_turns(cases, index * protocol["block_size"])
+    planned = _planned_turns(cases, index * protocol["block_size"], arms)
     _require(
         manifest.get("checkout") == checkout and manifest.get("source_worktree_clean") is True,
         f"Block {index}: checkout differs from expected {checkout} or was dirty",
@@ -226,7 +270,7 @@ def _read_block(directory, index, cases, protocol, protocol_hash, data_hash, che
     expected_manifest = {
         "source_provenance_version": SOURCE_PROVENANCE_VERSION,
         "case_block": index,
-        "arms": list(ARMS),
+        "arms": list(arms),
         "schedule": [[arm, case["id"], turn] for arm, case, turn in planned],
         "reviewed_dataset_sha256": data_hash,
         "protocol_sha256": protocol_hash,
@@ -245,28 +289,7 @@ def _read_block(directory, index, cases, protocol, protocol_hash, data_hash, che
     bodies = {case["id"]: _check_seed(case, seeds[case["id"]]) for case in cases}
     _check_rows(rows, bodies, planned)
     for row, (arm, case, turn) in zip(rows, planned, strict=True):
-        transition = row["transition_field"]
-        evidence = row["evidence_statuses"]
-        fields = case["initial"]["fields"]
-        observed = row["http_status"] == 200
-        _require(
-            (
-                transition is None
-                or (
-                    observed
-                    and arm in {"transition", "both"}
-                    and isinstance(transition, str)
-                    and transition in fields
-                )
-            )
-            and isinstance(evidence, Mapping)
-            and (not evidence or (observed and arm in {"evidence", "both"}))
-            and all(
-                key in fields and isinstance(reason, str) and reason in _EVIDENCE_REASONS
-                for key, reason in evidence.items()
-            ),
-            f"{arm}/{case['id']}/{turn}: invalid stage diagnostics",
-        )
+        check_stage(row, arm, case, turn)
     expected_counts = {
         "requests": len(rows),
         "observed_requests": sum(row["http_status"] is not None for row in rows),
@@ -280,10 +303,10 @@ def _read_block(directory, index, cases, protocol, protocol_hash, data_hash, che
     return rows, manifest["source_sha256"], _sha(payloads["raw"])
 
 
-def aggregate(
-    blocks_root: Path, *, expected_checkout: str, reviewed=REVIEWED, protocol_path=PROTOCOL
+def _replay_archive(
+    blocks_root: Path, *, expected_checkout: str, reviewed, protocol_path, cohort, check_stage
 ):
-    """Verify the frozen inputs and reproduce all overall and per-domain results."""
+    """Verify fixed evidence against the caller-supplied checkout without new inference."""
     _require(
         isinstance(expected_checkout, str) and re.fullmatch(r"[0-9a-f]{40}", expected_checkout),
         "Expected checkout must be a full lowercase Git commit ID",
@@ -292,19 +315,27 @@ def aggregate(
     protocol_bytes = protocol_path.read_bytes()
     data_hash, protocol_hash = _sha(review_bytes), _sha(protocol_bytes)
     protocol = _load(protocol_bytes)
-    cases = _validate_protocol(_load(review_bytes), protocol, data_hash)
+    cases = _validate_protocol(_load(review_bytes), protocol, data_hash, cohort)
     blocks = [f"block-{index}" for index in range(protocol["block_count"])]
     _require(
         {directory.name for directory in blocks_root.glob("block-*") if directory.is_dir()}
         == set(blocks),
-        "TC raw block allocation differs from protocol",
+        f"{cohort.prefix} raw block allocation differs from protocol",
     )
     rows, source_sets, raw_hashes = [], [], {}
     for index, block in enumerate(blocks):
         start = index * protocol["block_size"]
         group = cases[start : start + protocol["block_size"]]
         part, sources, raw = _read_block(
-            blocks_root / block, index, group, protocol, protocol_hash, data_hash, expected_checkout
+            blocks_root / block,
+            index,
+            group,
+            protocol,
+            protocol_hash,
+            data_hash,
+            expected_checkout,
+            cohort.arms,
+            check_stage,
         )
         rows.extend(part)
         source_sets.append(sources)
@@ -315,30 +346,49 @@ def aggregate(
         and bool(sources)
         and all(_is_sha(digest) for digest in sources.values())
         and all(_same(sources, item) for item in source_sets),
-        "TC source hashes drifted between blocks",
+        f"{cohort.prefix} source hashes drifted between blocks",
     )
     _verify_frozen_sources(expected_checkout, sources)
-    summaries = {}
-    for arm in ARMS:
-        arm_rows = [row for row in rows if row["arm"] == arm]
-        summaries[arm] = {
-            "overall": _summarize(arm_rows, cases),
-            "by_scenario": {
-                scenario: _summarize(
-                    arm_rows, [case for case in cases if case["scenario"] == scenario]
-                )
-                for scenario in SCENARIOS
-            },
-        }
-    return {
+    metadata = {
         "checkout": expected_checkout,
         "reviewed_dataset_sha256": data_hash,
         "protocol_sha256": protocol_hash,
         "model_name": protocol["model_name"],
         "model_revision": protocol["model_revision"],
         "block_raw_sha256": raw_hashes,
-        "arms": summaries,
     }
+    return metadata, rows, cases
+
+
+def _summarize_arms(rows, cases, arms, summarize):
+    summaries = {}
+    for arm in arms:
+        arm_rows = [row for row in rows if row["arm"] == arm]
+        summaries[arm] = {
+            "overall": summarize(arm_rows, cases),
+            "by_scenario": {
+                scenario: summarize(
+                    arm_rows, [case for case in cases if case["scenario"] == scenario]
+                )
+                for scenario in SCENARIOS
+            },
+        }
+    return summaries
+
+
+def aggregate(
+    blocks_root: Path, *, expected_checkout: str, reviewed=REVIEWED, protocol_path=PROTOCOL
+):
+    """Verify the frozen TC archive and reproduce overall and per-domain results."""
+    metadata, rows, cases = _replay_archive(
+        blocks_root,
+        expected_checkout=expected_checkout,
+        reviewed=reviewed,
+        protocol_path=protocol_path,
+        cohort=_TC_COHORT,
+        check_stage=_check_tc_stage,
+    )
+    return {**metadata, "arms": _summarize_arms(rows, cases, ARMS, _summarize)}
 
 
 def main():
