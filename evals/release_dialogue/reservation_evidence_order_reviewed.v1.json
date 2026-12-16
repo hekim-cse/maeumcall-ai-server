@@ -1,0 +1,918 @@
+{
+  "approval_status": "approved",
+  "cases": [
+    {
+      "id": "ON01",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "정형외과",
+          "date": "2035-02-12",
+          "time": null,
+          "user_name": "윤여은"
+        }
+      },
+      "user_message": "검사 결과는 아직 기다리는 중이에요. 진료 시간을 오후 1시 10분으로 할까 했어요. 이제는 그 진료 시간으로 예약해 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "검사 결과는 아직 기다리는 중이에요.",
+          "start": 0,
+          "end": 20
+        },
+        {
+          "id": 2,
+          "text": "진료 시간을 오후 1시 10분으로 할까 했어요.",
+          "start": 21,
+          "end": 47
+        },
+        {
+          "id": 3,
+          "text": "이제는 그 진료 시간으로 예약해 주세요.",
+          "start": 48,
+          "end": 70
+        }
+      ],
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 1시 10분",
+          "source": {
+            "text": "오후 1시 10분",
+            "start": 28,
+            "end": 37
+          },
+          "source_unit": 2,
+          "decision": "A",
+          "role_unit": 2,
+          "commitment_unit": 3
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON02",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "정형외과",
+          "date": "2035-02-12",
+          "time": null,
+          "user_name": "윤여은"
+        }
+      },
+      "user_message": "이번 진료과로 신경과를 생각 중이에요. 증상 기록부터 정리할게요. 과는 가족과 이야기한 뒤 알려드릴게요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "이번 진료과로 신경과를 생각 중이에요.",
+          "start": 0,
+          "end": 21
+        },
+        {
+          "id": 2,
+          "text": "증상 기록부터 정리할게요.",
+          "start": 22,
+          "end": 36
+        },
+        {
+          "id": 3,
+          "text": "과는 가족과 이야기한 뒤 알려드릴게요.",
+          "start": 37,
+          "end": 58
+        }
+      ],
+      "proposals": [
+        {
+          "field": "department",
+          "value": "신경과",
+          "source": {
+            "text": "신경과",
+            "start": 8,
+            "end": 11
+          },
+          "source_unit": 1,
+          "decision": "H",
+          "role_unit": 1,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON03",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "정형외과",
+          "date": "2035-02-12",
+          "time": null,
+          "user_name": "윤여은"
+        }
+      },
+      "user_message": "진료 날짜 변경은 아직 생각 중이에요. 2035년 2월 16일은 주차 정기권이 끝나는 날이에요. 주차권을 연장하는 위치를 알려 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "진료 날짜 변경은 아직 생각 중이에요.",
+          "start": 0,
+          "end": 21
+        },
+        {
+          "id": 2,
+          "text": "2035년 2월 16일은 주차 정기권이 끝나는 날이에요.",
+          "start": 22,
+          "end": 53
+        },
+        {
+          "id": 3,
+          "text": "주차권을 연장하는 위치를 알려 주세요.",
+          "start": 54,
+          "end": 75
+        }
+      ],
+      "proposals": [
+        {
+          "field": "date",
+          "value": "2035년 2월 16일",
+          "source": {
+            "text": "2035년 2월 16일",
+            "start": 22,
+            "end": 34
+          },
+          "source_unit": 2,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON04",
+      "scenario": "hospital",
+      "prior": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "정형외과",
+          "date": "2035-02-12",
+          "time": null,
+          "user_name": "윤여은"
+        }
+      },
+      "user_message": "진료 날짜를 2035년 2월 21일로 변경해 주세요. 진료를 오전 9시 20분에 받을 수 있을지는 교통편을 보고 정할게요. 서보민은 보험 영수증을 수령할 사람이에요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "진료 날짜를 2035년 2월 21일로 변경해 주세요.",
+          "start": 0,
+          "end": 29
+        },
+        {
+          "id": 2,
+          "text": "진료를 오전 9시 20분에 받을 수 있을지는 교통편을 보고 정할게요.",
+          "start": 30,
+          "end": 68
+        },
+        {
+          "id": 3,
+          "text": "서보민은 보험 영수증을 수령할 사람이에요.",
+          "start": 69,
+          "end": 92
+        }
+      ],
+      "proposals": [
+        {
+          "field": "date",
+          "value": "2035년 2월 21일",
+          "source": {
+            "text": "2035년 2월 21일",
+            "start": 7,
+            "end": 19
+          },
+          "source_unit": 1,
+          "decision": "A",
+          "role_unit": 1,
+          "commitment_unit": 1
+        },
+        {
+          "field": "time",
+          "value": "오전 9시 20분",
+          "source": {
+            "text": "오전 9시 20분",
+            "start": 34,
+            "end": 43
+          },
+          "source_unit": 2,
+          "decision": "H",
+          "role_unit": 2,
+          "commitment_unit": null
+        },
+        {
+          "field": "user_name",
+          "value": "서보민",
+          "source": {
+            "text": "서보민",
+            "start": 69,
+            "end": 72
+          },
+          "source_unit": 3,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON05",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-03-07",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "한규리"
+        }
+      },
+      "user_message": "채식 메뉴는 따로 확인할게요. 자리는 이번에 여섯 명으로 바꿔 주세요. 창가 자리가 있는지도 궁금해요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "채식 메뉴는 따로 확인할게요.",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "id": 2,
+          "text": "자리는 이번에 여섯 명으로 바꿔 주세요.",
+          "start": 17,
+          "end": 39
+        },
+        {
+          "id": 3,
+          "text": "창가 자리가 있는지도 궁금해요.",
+          "start": 40,
+          "end": 57
+        }
+      ],
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "여섯 명",
+          "source": {
+            "text": "여섯 명",
+            "start": 25,
+            "end": 29
+          },
+          "source_unit": 2,
+          "decision": "A",
+          "role_unit": 2,
+          "commitment_unit": 2
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON06",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-03-07",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "한규리"
+        }
+      },
+      "user_message": "식사 메뉴는 도착해서 고르려고요. 식사 예약 시간 후보로 오후 8시 5분을 적어 뒀어요. 일행의 교대 시간이 나오면 확정하겠습니다.",
+      "units": [
+        {
+          "id": 1,
+          "text": "식사 메뉴는 도착해서 고르려고요.",
+          "start": 0,
+          "end": 18
+        },
+        {
+          "id": 2,
+          "text": "식사 예약 시간 후보로 오후 8시 5분을 적어 뒀어요.",
+          "start": 19,
+          "end": 49
+        },
+        {
+          "id": 3,
+          "text": "일행의 교대 시간이 나오면 확정하겠습니다.",
+          "start": 50,
+          "end": 73
+        }
+      ],
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 8시 5분",
+          "source": {
+            "text": "오후 8시 5분",
+            "start": 32,
+            "end": 40
+          },
+          "source_unit": 2,
+          "decision": "H",
+          "role_unit": 2,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON07",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-03-07",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "한규리"
+        }
+      },
+      "user_message": "식당에 갈 인원은 다시 세어 보고 있어요. 포장 주문은 한 봉지에 따로 넣어 주세요. 도시락은 회사에 남는 세 명에게 줄 거예요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "식당에 갈 인원은 다시 세어 보고 있어요.",
+          "start": 0,
+          "end": 23
+        },
+        {
+          "id": 2,
+          "text": "포장 주문은 한 봉지에 따로 넣어 주세요.",
+          "start": 24,
+          "end": 47
+        },
+        {
+          "id": 3,
+          "text": "도시락은 회사에 남는 세 명에게 줄 거예요.",
+          "start": 48,
+          "end": 72
+        }
+      ],
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "세 명",
+          "source": {
+            "text": "세 명",
+            "start": 60,
+            "end": 63
+          },
+          "source_unit": 3,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON08",
+      "scenario": "restaurant",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-03-07",
+          "time": null,
+          "party_size": "네 명",
+          "user_name": "한규리"
+        }
+      },
+      "user_message": "최아린은 음식 알레르기 안내 문자를 받을 사람이에요. 식사 날짜를 2035년 3월 10일로 바꿀 수 있을지 아직 확인 중이에요. 오후 6시 25분으로 식사 시각을 잡아 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "최아린은 음식 알레르기 안내 문자를 받을 사람이에요.",
+          "start": 0,
+          "end": 29
+        },
+        {
+          "id": 2,
+          "text": "식사 날짜를 2035년 3월 10일로 바꿀 수 있을지 아직 확인 중이에요.",
+          "start": 30,
+          "end": 71
+        },
+        {
+          "id": 3,
+          "text": "오후 6시 25분으로 식사 시각을 잡아 주세요.",
+          "start": 72,
+          "end": 98
+        }
+      ],
+      "proposals": [
+        {
+          "field": "time",
+          "value": "오후 6시 25분",
+          "source": {
+            "text": "오후 6시 25분",
+            "start": 72,
+            "end": 81
+          },
+          "source_unit": 3,
+          "decision": "A",
+          "role_unit": 3,
+          "commitment_unit": 3
+        },
+        {
+          "field": "date",
+          "value": "2035년 3월 10일",
+          "source": {
+            "text": "2035년 3월 10일",
+            "start": 37,
+            "end": 49
+          },
+          "source_unit": 2,
+          "decision": "H",
+          "role_unit": 2,
+          "commitment_unit": null
+        },
+        {
+          "field": "user_name",
+          "value": "최아린",
+          "source": {
+            "text": "최아린",
+            "start": 0,
+            "end": 3
+          },
+          "source_unit": 1,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON09",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-04-09",
+          "time": null,
+          "service_type": "커트",
+          "designer": "해나",
+          "user_name": "문연재"
+        }
+      },
+      "user_message": "이번 시술은 두피 스케일링으로 받을게요. 결제는 매장에서 할게요. 샴푸 제품은 나중에 볼게요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "이번 시술은 두피 스케일링으로 받을게요.",
+          "start": 0,
+          "end": 22
+        },
+        {
+          "id": 2,
+          "text": "결제는 매장에서 할게요.",
+          "start": 23,
+          "end": 36
+        },
+        {
+          "id": 3,
+          "text": "샴푸 제품은 나중에 볼게요.",
+          "start": 37,
+          "end": 52
+        }
+      ],
+      "proposals": [
+        {
+          "field": "service_type",
+          "value": "두피 스케일링",
+          "source": {
+            "text": "두피 스케일링",
+            "start": 7,
+            "end": 14
+          },
+          "source_unit": 1,
+          "decision": "A",
+          "role_unit": 1,
+          "commitment_unit": 1
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON10",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-04-09",
+          "time": null,
+          "service_type": "커트",
+          "designer": "해나",
+          "user_name": "문연재"
+        }
+      },
+      "user_message": "제품 추천은 당일에 받을게요. 시술 전에 전화 주시면 좋겠어요. 담당으로 다온 선생님을 생각하고 있지만 아직 선택하지 않았어요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "제품 추천은 당일에 받을게요.",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "id": 2,
+          "text": "시술 전에 전화 주시면 좋겠어요.",
+          "start": 17,
+          "end": 35
+        },
+        {
+          "id": 3,
+          "text": "담당으로 다온 선생님을 생각하고 있지만 아직 선택하지 않았어요.",
+          "start": 36,
+          "end": 71
+        }
+      ],
+      "proposals": [
+        {
+          "field": "designer",
+          "value": "다온",
+          "source": {
+            "text": "다온",
+            "start": 41,
+            "end": 43
+          },
+          "source_unit": 3,
+          "decision": "H",
+          "role_unit": 3,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON11",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-04-09",
+          "time": null,
+          "service_type": "커트",
+          "designer": "해나",
+          "user_name": "문연재"
+        }
+      },
+      "user_message": "시술 담당은 기존대로 해 주세요. 하람은 저를 미용실에 데려다주기로 한 사람이에요. 차량 번호는 따로 알려드릴게요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "시술 담당은 기존대로 해 주세요.",
+          "start": 0,
+          "end": 18
+        },
+        {
+          "id": 2,
+          "text": "하람은 저를 미용실에 데려다주기로 한 사람이에요.",
+          "start": 19,
+          "end": 46
+        },
+        {
+          "id": 3,
+          "text": "차량 번호는 따로 알려드릴게요.",
+          "start": 47,
+          "end": 64
+        }
+      ],
+      "proposals": [
+        {
+          "field": "designer",
+          "value": "하람",
+          "source": {
+            "text": "하람",
+            "start": 19,
+            "end": 21
+          },
+          "source_unit": 2,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON12",
+      "scenario": "hair_salon",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-04-09",
+          "time": null,
+          "service_type": "커트",
+          "designer": "해나",
+          "user_name": "문연재"
+        }
+      },
+      "user_message": "오전 10시 35분은 제품만 찾으러 갈 시각이에요. 시술은 수분 클리닉으로 변경해 주세요. 새 담당으로 한별 선생님을 지정할지는 상담 후 결정하겠습니다.",
+      "units": [
+        {
+          "id": 1,
+          "text": "오전 10시 35분은 제품만 찾으러 갈 시각이에요.",
+          "start": 0,
+          "end": 28
+        },
+        {
+          "id": 2,
+          "text": "시술은 수분 클리닉으로 변경해 주세요.",
+          "start": 29,
+          "end": 50
+        },
+        {
+          "id": 3,
+          "text": "새 담당으로 한별 선생님을 지정할지는 상담 후 결정하겠습니다.",
+          "start": 51,
+          "end": 85
+        }
+      ],
+      "proposals": [
+        {
+          "field": "service_type",
+          "value": "수분 클리닉",
+          "source": {
+            "text": "수분 클리닉",
+            "start": 33,
+            "end": 39
+          },
+          "source_unit": 2,
+          "decision": "A",
+          "role_unit": 2,
+          "commitment_unit": 2
+        },
+        {
+          "field": "designer",
+          "value": "한별",
+          "source": {
+            "text": "한별",
+            "start": 58,
+            "end": 60
+          },
+          "source_unit": 3,
+          "decision": "H",
+          "role_unit": 3,
+          "commitment_unit": null
+        },
+        {
+          "field": "time",
+          "value": "오전 10시 35분",
+          "source": {
+            "text": "오전 10시 35분",
+            "start": 0,
+            "end": 10
+          },
+          "source_unit": 1,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON13",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-05-14",
+          "start_time": null,
+          "duration": null,
+          "party_size": "네 명",
+          "user_name": "전은솔"
+        }
+      },
+      "user_message": "팀원 모두 참석한다고 했어요. 사용 목적은 모의 발표예요. 방 이용 시간은 95분으로 확정해 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "팀원 모두 참석한다고 했어요.",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "id": 2,
+          "text": "사용 목적은 모의 발표예요.",
+          "start": 17,
+          "end": 32
+        },
+        {
+          "id": 3,
+          "text": "방 이용 시간은 95분으로 확정해 주세요.",
+          "start": 33,
+          "end": 56
+        }
+      ],
+      "proposals": [
+        {
+          "field": "duration",
+          "value": "95분",
+          "source": {
+            "text": "95분",
+            "start": 42,
+            "end": 45
+          },
+          "source_unit": 3,
+          "decision": "A",
+          "role_unit": 3,
+          "commitment_unit": 3
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON14",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-05-14",
+          "start_time": null,
+          "duration": null,
+          "party_size": "네 명",
+          "user_name": "전은솔"
+        }
+      },
+      "user_message": "안내 문자는 제가 받겠습니다. 방 시작을 오전 11시 45분으로 할 수도 있어요. 팀원이 기차표를 끊고 나면 시작 시각을 정할게요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "안내 문자는 제가 받겠습니다.",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "id": 2,
+          "text": "방 시작을 오전 11시 45분으로 할 수도 있어요.",
+          "start": 17,
+          "end": 45
+        },
+        {
+          "id": 3,
+          "text": "팀원이 기차표를 끊고 나면 시작 시각을 정할게요.",
+          "start": 46,
+          "end": 73
+        }
+      ],
+      "proposals": [
+        {
+          "field": "start_time",
+          "value": "오전 11시 45분",
+          "source": {
+            "text": "오전 11시 45분",
+            "start": 23,
+            "end": 33
+          },
+          "source_unit": 2,
+          "decision": "H",
+          "role_unit": 2,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON15",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-05-14",
+          "start_time": null,
+          "duration": null,
+          "party_size": "네 명",
+          "user_name": "전은솔"
+        }
+      },
+      "user_message": "행사 중계 화면을 보는 원격 인원은 여덟 명이에요. 현장 방 인원은 확정되면 알려드릴게요. 중계 안내만 먼저 공유해 주세요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "행사 중계 화면을 보는 원격 인원은 여덟 명이에요.",
+          "start": 0,
+          "end": 28
+        },
+        {
+          "id": 2,
+          "text": "현장 방 인원은 확정되면 알려드릴게요.",
+          "start": 29,
+          "end": 50
+        },
+        {
+          "id": 3,
+          "text": "중계 안내만 먼저 공유해 주세요.",
+          "start": 51,
+          "end": 69
+        }
+      ],
+      "proposals": [
+        {
+          "field": "party_size",
+          "value": "여덟 명",
+          "source": {
+            "text": "여덟 명",
+            "start": 20,
+            "end": 24
+          },
+          "source_unit": 1,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "ON16",
+      "scenario": "study_room",
+      "prior": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2035-05-14",
+          "start_time": null,
+          "duration": null,
+          "party_size": "네 명",
+          "user_name": "전은솔"
+        }
+      },
+      "user_message": "장비 설명 영상에는 사용 예시가 50분으로 나와요. 오전 10시 40분부터 방을 쓰는 걸로 접수해 주세요. 이번 방을 다섯 명이 쓸 수도 있지만 최종 참석 답을 기다리고 있어요.",
+      "units": [
+        {
+          "id": 1,
+          "text": "장비 설명 영상에는 사용 예시가 50분으로 나와요.",
+          "start": 0,
+          "end": 28
+        },
+        {
+          "id": 2,
+          "text": "오전 10시 40분부터 방을 쓰는 걸로 접수해 주세요.",
+          "start": 29,
+          "end": 59
+        },
+        {
+          "id": 3,
+          "text": "이번 방을 다섯 명이 쓸 수도 있지만 최종 참석 답을 기다리고 있어요.",
+          "start": 60,
+          "end": 99
+        }
+      ],
+      "proposals": [
+        {
+          "field": "start_time",
+          "value": "오전 10시 40분",
+          "source": {
+            "text": "오전 10시 40분",
+            "start": 29,
+            "end": 39
+          },
+          "source_unit": 2,
+          "decision": "A",
+          "role_unit": 2,
+          "commitment_unit": 2
+        },
+        {
+          "field": "party_size",
+          "value": "다섯 명",
+          "source": {
+            "text": "다섯 명",
+            "start": 66,
+            "end": 70
+          },
+          "source_unit": 3,
+          "decision": "H",
+          "role_unit": 3,
+          "commitment_unit": null
+        },
+        {
+          "field": "duration",
+          "value": "50분",
+          "source": {
+            "text": "50분",
+            "start": 18,
+            "end": 21
+          },
+          "source_unit": 1,
+          "decision": "R",
+          "role_unit": null,
+          "commitment_unit": null
+        }
+      ],
+      "approval_status": "approved"
+    }
+  ],
+  "approval_source": "User approved ON01–ON16 before inference"
+}
