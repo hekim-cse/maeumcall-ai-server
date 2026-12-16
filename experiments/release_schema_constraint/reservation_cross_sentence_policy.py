@@ -36,12 +36,18 @@ _REQUEST = re.compile(
     r"(?:바꿔|옮겨|늘려|줄여|넣어|적어|(?:변경|정정|수정|확정|예약)\s*해)\s*주세[요욥]|"
     r"(?:변경|정정|수정|확정)\s*부탁"
 )
-_WITHDRAWAL = re.compile(
-    r"(?:취소|철회)\s*(?:할게요|하겠습니다|합니다|했어요|해\s*주세[요욥]|부탁)|"
-    r"없던\s*일로\s*(?:할게요|하겠습니다|해\s*주세[요욥])|"
-    r"그대로\s*(?:두세요|둘게요|유지해\s*주세[요욥]|진행해\s*주세[요욥])|"
-    r"(?:바꾸지|변경하지)\s*(?:마세요|말아\s*주세[요욥]|않을게요)"
+# Use affirmative conjugation families at a clause ending. Prefix matches
+# could mistake a request not to cancel (취소해 주시면 안 돼요) for a withdrawal.
+_AFFIRMATIVE_HADA = (
+    r"(?:해(?:요|\s*주세[요욥])|할(?:게|래)요|하겠(?:습니다|어요)|했(?:습니다|어요)|합니다)"
 )
+_WITHDRAWAL = re.compile(
+    rf"(?:(?:취소|철회)\s*(?:{_AFFIRMATIVE_HADA}|부탁(?:합니다|드려요|드립니다)?)|"
+    rf"없던\s*일로\s*{_AFFIRMATIVE_HADA}|"
+    r"그대로\s*(?:두세요|둘게요|(?:유지|진행)해\s*주세[요욥])|"
+    r"(?:바꾸지|변경하지)\s*(?:마세요|말아\s*주세[요욥]|않을게요))\s*$"
+)
+_PRE_ACTION_NEGATION = re.compile(r"(?<![가-힣])안\s*$")
 _REFERENCE = re.compile(
     r"(?P<external>(?:자료|문서|안내문|첨부|사이트)\s*에\s*(?:적힌|쓰인|나온|표시된)\s*)"
     r"(?P<external_role>[가-힣\s]{1,20}?)(?:으?로)(?:만)?\s*"
@@ -103,6 +109,11 @@ def _clauses(utterance: str) -> list[tuple[str, str]]:
     return list(zip(parts[::2], [*parts[1::2], ""], strict=True))
 
 
+def _withdraws(clause: str) -> bool:
+    match = _WITHDRAWAL.search(clause)
+    return match is not None and not _PRE_ACTION_NEGATION.search(clause[: match.start()])
+
+
 def _reference_fields(
     match: re.Match[str], clause: str, fields: tuple[str, ...]
 ) -> tuple[str, ...]:
@@ -155,7 +166,7 @@ def _resolve_reference(
         if (
             "?" in mark
             or "？" in mark
-            or _WITHDRAWAL.search(clause)
+            or _withdraws(clause)
             or (_UNCONFIRMED.search(clause) and not _CHOICE.search(clause))
         ):
             continue
@@ -179,7 +190,7 @@ def _later_withdraws(field: str, fields: tuple[str, ...], later: list[tuple[str,
         if "?" in mark or "？" in mark or _OTHER_ROLE.search(text):
             continue
         targets = {name for name in fields if _ROLE_CUES[name].search(text)}
-        if _WITHDRAWAL.search(text) and (
+        if _withdraws(text) and (
             field in targets
             or (
                 not targets
@@ -207,7 +218,7 @@ def _links(operation: str, state: str, utterance: str) -> dict[str, _Link]:
             continue
         for mention in _REFERENCE.finditer(clause):
             tail = clause[mention.end() :]
-            if not (_UPDATE.search(tail) or _WITHDRAWAL.search(tail)):
+            if not (_UPDATE.search(tail) or _withdraws(tail)):
                 continue
             targets = _reference_fields(mention, clause, fields)
             if len(targets) > 1:
@@ -225,7 +236,7 @@ def _links(operation: str, state: str, utterance: str) -> dict[str, _Link]:
                 for text, mark in later
             ):
                 continue
-            withdrawn = _WITHDRAWAL.search(clause) or _later_withdraws(field, fields, later)
+            withdrawn = _withdraws(clause) or _later_withdraws(field, fields, later)
             committed = bool(
                 _REQUEST.search(tail)
                 and not withdrawn
