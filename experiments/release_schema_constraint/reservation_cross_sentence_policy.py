@@ -36,7 +36,12 @@ _REQUEST = re.compile(
     r"(?:바꿔|옮겨|늘려|줄여|넣어|적어|(?:변경|정정|수정|확정|예약)\s*해)\s*주세[요욥]|"
     r"(?:변경|정정|수정|확정)\s*부탁"
 )
-_WITHDRAWAL = re.compile(r"취소|철회|없던\s*일|그대로|바꾸지\s*마|변경하지\s*마")
+_WITHDRAWAL = re.compile(
+    r"(?:취소|철회)\s*(?:할게요|하겠습니다|합니다|했어요|해\s*주세[요욥]|부탁)|"
+    r"없던\s*일로\s*(?:할게요|하겠습니다|해\s*주세[요욥])|"
+    r"그대로\s*(?:두세요|둘게요|유지해\s*주세[요욥]|진행해\s*주세[요욥])|"
+    r"(?:바꾸지|변경하지)\s*(?:마세요|말아\s*주세[요욥]|않을게요)"
+)
 _REFERENCE = re.compile(
     r"(?P<external>(?:자료|문서|안내문|첨부|사이트)\s*에\s*(?:적힌|쓰인|나온|표시된)\s*)"
     r"(?P<external_role>[가-힣\s]{1,20}?)(?:으?로)(?:만)?\s*"
@@ -82,6 +87,9 @@ _CHOICE = re.compile(
 )
 _BACKWARD_WITHDRAWAL = re.compile(r"(?:그|방금|앞(?:서|에서))\s*(?:변경|정정|수정|요청)")
 _SHORT_WITHDRAWAL = re.compile(r"^\s*(?:그건|그거는|그것은)\s*(?:취소|철회|없던\s*일)")
+_COMPACT_DATE_ALTERNATIVE = re.compile(
+    r"(?<=[0-9일])(?:이)?나\s*(?P<day>[0-9]{1,2}\s*일|[월화수목금토일]요일)"
+)
 
 
 @dataclass(frozen=True)
@@ -118,7 +126,12 @@ def _candidate_mentions(field: str, clause: str) -> list[tuple[object | None, st
         return []
     tail = clause[anchor.end() :]
     if field in TYPED_FIELDS:
-        return [(value, source) for source, value in _source_mentions(field, tail)]
+        mentions = [(value, source) for source, value in _source_mentions(field, tail)]
+        if field == "date" and mentions:
+            mentions.extend(
+                (None, match["day"]) for match in _COMPACT_DATE_ALTERNATIVE.finditer(tail)
+            )
+        return mentions
     if field == "designer":
         return [(person[0], person[0]) for person in _PERSON.finditer(tail)]
     if field == "user_name" and (match := _EXPLICIT_NAME.match(tail)) is not None:

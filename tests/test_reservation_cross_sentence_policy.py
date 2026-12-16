@@ -180,6 +180,8 @@ def test_recovery_requires_native_action_error_matching_grounded_field():
     ("antecedent", "expected"),
     [
         ("진료일 변경 후보는 2041년 5월 6일이나 다음 주 수요일이에요.", "ambiguous"),
+        ("진료일 변경 후보는 2041년 5월 6일이나 9일이에요.", "ambiguous"),
+        ("진료일 변경 후보는 2041년 5월 6일이나 목요일이에요.", "ambiguous"),
         ("진료일 변경 후보는 다음 주 수요일이에요.", "missing"),
         ("진료일 변경 후보는 2041년 5월 6일이에요.", "linked"),
     ],
@@ -214,6 +216,9 @@ def test_unparsed_typed_mention_counts_as_candidate_without_inventing_value(ante
         ("진료일은 그대로 두세요.", "uncommitted"),
         ("아, 방금 변경은 취소할게요.", "uncommitted"),
         ("그건 취소할게요.", "uncommitted"),
+        ("그건 취소하지 마세요.", "linked"),
+        ("예약 날짜 변경은 취소 안 할게요.", "linked"),
+        ("그거는 철회하지 않겠습니다.", "linked"),
         ("아, 그거는 취소할게요.", "uncommitted"),
         ("그것은 철회할게요.", "uncommitted"),
         ("진료 시각은 오후 4시로 바꿔 주세요. 그건 취소할게요.", "linked"),
