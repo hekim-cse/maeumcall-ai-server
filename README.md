@@ -316,6 +316,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | [예약 4개 시나리오 필드 재확인](docs/portfolio/release_reservation_multiturn_reconfirm_result.md) | MU12 기존 Kanana, 전체 턴 상태 성공 4/12 → 4/12, 첫 턴 오갱신 2/8 → 1/8, 필드 재확인 0/4 → 3/4. 운영 적용 보류 |
 | [예약 정정과 필드 근거 검증](docs/portfolio/release_reservation_transition_evidence_result.md) | TC12 현재·전이·근거·결합 비교. 502 2/19 / 2/19 / 2/19 / 2/19, 정정 9/12 / 9/12 / 9/12 / 9/12, 전체 턴 성공 5/12 / 5/12 / 9/12 / 9/12. 개발 평가 |
 | [예약 계약 복구와 구절 선택](docs/portfolio/release_reservation_contract_recovery_result.md) | XR16 현재·복구·구절·결합 비교. 502 2/20 / 1/20 / 2/20 / 1/20, 정정 13/16 / 13/16 / 14/16 / 15/16, 전체 턴 성공 2/16 / 2/16 / 2/16 / 3/16. 개발 평가 |
+| [예약 앞 문장 참조와 필드 근거](docs/portfolio/release_reservation_cross_sentence_result.md) | CS24 기준·참조·근거·결합 비교. 502 2/28 / 0/28 / 2/28 / 0/28, 정정 14/20 / 16/20 / 7/20 / 13/20, 전체 턴 성공 9/24 / 15/24 / 11/24 / 17/24. 개발 평가 |
 
 A/S 안전과 예약 성능의 실험별 수치·비교 조건·의사결정 및 이전 검증 기록은 **[모델 평가 및 검증 이력](docs/portfolio/evaluation_history.md)**에서 확인할 수 있습니다. AI 작성·사용자 검수 개발 평가를 실제 사용자 전체 정확도나 공식 출시 성과로 일반화하지 않습니다. 출시 기준은 [평가 계획](docs/portfolio/release_dialogue_evaluation_plan.md)과 [열린 이슈 #193](https://github.com/hekim-cse/maeumcall-ai-server/issues/193)에서 관리합니다.
 
