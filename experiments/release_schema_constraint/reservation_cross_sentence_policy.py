@@ -78,9 +78,10 @@ _EXPLICIT_NAME = re.compile(
     r"^\s*(?:은|는|이|가)\s+(?P<name>[가-힣]{2,5})(?=\s*(?:입니다|이에요|예요))"
 )
 _CHOICE = re.compile(
-    r"(?:또는|혹은|이랑|이나(?=\s)|두\s*가지|중에|하나를\s*고르|(?<=[가-힣])(?:과|와)\s+[가-힣])"
+    r"(?:또는|혹은|이랑|두\s*가지|중에|하나를\s*고르|(?<=[가-힣])(?:과|와)\s+[가-힣])"
 )
 _BACKWARD_WITHDRAWAL = re.compile(r"(?:그|방금|앞(?:서|에서))\s*(?:변경|정정|수정|요청)")
+_SHORT_WITHDRAWAL = re.compile(r"^\s*(?:그건|그거는|그것은)\s*(?:취소|철회|없던\s*일)")
 
 
 @dataclass(frozen=True)
@@ -156,13 +157,22 @@ def _resolve_reference(
 
 def _later_withdraws(field: str, fields: tuple[str, ...], later: list[tuple[str, str]]) -> bool:
     follows_reference = True
+    adjacent = True
     for text, mark in later:
+        if text.strip() in {"", "아", "어", "음"}:
+            continue
+        adjacent_withdrawal = adjacent and _SHORT_WITHDRAWAL.search(text)
+        adjacent = False
         if "?" in mark or "？" in mark or _OTHER_ROLE.search(text):
             continue
         targets = {name for name in fields if _ROLE_CUES[name].search(text)}
         if _WITHDRAWAL.search(text) and (
             field in targets
-            or (not targets and follows_reference and _BACKWARD_WITHDRAWAL.search(text))
+            or (
+                not targets
+                and follows_reference
+                and (adjacent_withdrawal or _BACKWARD_WITHDRAWAL.search(text))
+            )
         ):
             return True
         if _REQUEST.search(text):

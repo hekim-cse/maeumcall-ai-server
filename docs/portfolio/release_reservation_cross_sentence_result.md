@@ -59,6 +59,7 @@
 
 - 실모델 실행 고정 커밋 `59ffc98`. 기존 모델 리비전 `7df4bc35ccd610e451809d7106e1c3cf82bfd44c`, MPS FP16. [채택 데이터](../../evals/release_dialogue/reservation_cross_sentence_reviewed.v1.json) · [동결 프로토콜](../../experiments/release_schema_constraint/protocol_reservation_cross_sentence_v1.json)
 - 리뷰에서 해석이 어려운 후보의 모호성, 후속 질문, 철회 범위와 공란을 점검한 뒤 같은 대조군을 재실행했습니다. 최초 실행 `8041564`의 집계 SHA-256은 `96c6d0411c50adcbf37aef71a4814418ee6eb89dcc48feb734360bc2f2c197ab`입니다. 두 실행의 원시 응답은 저장소 밖 비공개 경로에 보관했습니다. 미래 체크아웃에서도 재생 인자로 고정 커밋을 지정합니다.
+- 재리뷰에서 수량 강조 조사와 직전 요청의 짧은 철회를 보강했습니다. 재실행의 Kanana 출력 112턴을 수정된 `/chat` 경로에 순서대로 공급해 요청·응답 상태·재시도·진단 결과가 동일함을 확인했습니다. 표의 지연은 위 고정 커밋에서 실모델을 실행해 측정한 값입니다.
 
 | SHA-256 | 값 |
 | --- | --- |

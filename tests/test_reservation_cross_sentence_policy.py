@@ -213,6 +213,10 @@ def test_unparsed_typed_mention_counts_as_candidate_without_inventing_value(ante
         ("진료 시각은 그대로 유지해 주세요.", "linked"),
         ("진료일은 그대로 두세요.", "uncommitted"),
         ("아, 방금 변경은 취소할게요.", "uncommitted"),
+        ("그건 취소할게요.", "uncommitted"),
+        ("아, 그거는 취소할게요.", "uncommitted"),
+        ("그것은 철회할게요.", "uncommitted"),
+        ("진료 시각은 오후 4시로 바꿔 주세요. 그건 취소할게요.", "linked"),
         ("진료 시각은 오후 4시로 바꿔 주세요. 그 변경은 취소할게요.", "linked"),
     ],
 )
@@ -251,3 +255,27 @@ def test_reference_recovery_distinguishes_blank_from_actual_alternative_selectio
             "date": "2041년 5월 6일",
             "selected_time": None,
         }
+
+
+@pytest.mark.parametrize(
+    ("description", "expected", "value"),
+    [
+        ("식사 인원이 여덟 명이나 돼요.", "linked", "여덟 명"),
+        ("식사 인원은 일곱 명이나 여덟 명이에요.", "ambiguous", None),
+    ],
+)
+def test_particle_ina_distinguishes_emphasis_from_two_actual_candidates(
+    description, expected, value
+):
+    native = {"party_size": None, "user_action": "unknown"}
+    delta, statuses = apply_cross_sentence_reference(
+        "restaurant_extraction",
+        _COLLECTING,
+        f"{description} 예약 인원은 그 인원으로 바꿔 주세요.",
+        native,
+    )
+    assert statuses == {"party_size": expected}
+    assert delta == {
+        "party_size": value,
+        "user_action": "continue_collecting" if value else "unknown",
+    }
