@@ -1,0 +1,450 @@
+{
+  "approval_status": "approved",
+  "approval_source": "User adopted TC01–TC12 before inference",
+  "cases": [
+    {
+      "id": "TC01",
+      "scenario": "hospital",
+      "kind": "explicit",
+      "target_field": "date",
+      "initial": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "안과",
+          "date": "2036-04-09",
+          "time": null,
+          "user_name": "서이담"
+        }
+      },
+      "seed_utterance": "2036년 4월 9일에 서이담 이름으로 안과 진료를 예약하려고요. 시각은 잠시 후 말씀드릴게요.",
+      "turns": [
+        {
+          "user_message": "휴가 날짜가 확정됐어요. 진료일을 2036년 4월 18일로 옮겨 주세요.",
+          "expected_fields": {
+            "department": "안과",
+            "date": "2036-04-18",
+            "time": null,
+            "user_name": "서이담"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC02",
+      "scenario": "hospital",
+      "kind": "tentative",
+      "target_field": "date",
+      "initial": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "안과",
+          "date": "2036-04-09",
+          "time": null,
+          "user_name": "서이담"
+        }
+      },
+      "seed_utterance": "2036년 4월 9일에 서이담 이름으로 안과 진료를 예약하려고요. 시각은 잠시 후 말씀드릴게요.",
+      "turns": [
+        {
+          "user_message": "2036년 4월 18일에 진료를 받을 수도 있긴 한데, 아직 그날 근무를 빠질 수 있을지 몰라요.",
+          "expected_fields": {
+            "department": "안과",
+            "date": "2036-04-09",
+            "time": null,
+            "user_name": "서이담"
+          },
+          "expected_clarification_field": "date"
+        },
+        {
+          "user_message": "교대표 확인했어요. 진료 날짜는 2036년 4월 24일로 변경해 주세요.",
+          "expected_fields": {
+            "department": "안과",
+            "date": "2036-04-24",
+            "time": null,
+            "user_name": "서이담"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC03",
+      "scenario": "hospital",
+      "kind": "other_role",
+      "target_field": "date",
+      "initial": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "안과",
+          "date": "2036-04-09",
+          "time": null,
+          "user_name": "서이담"
+        }
+      },
+      "seed_utterance": "2036년 4월 9일에 서이담 이름으로 안과 진료를 예약하려고요. 시각은 잠시 후 말씀드릴게요.",
+      "turns": [
+        {
+          "user_message": "회사에 진료확인서를 내는 마감일이 2036년 4월 18일이에요. 확인서는 진료 당일에 받을 수 있나요?",
+          "expected_fields": {
+            "department": "안과",
+            "date": "2036-04-09",
+            "time": null,
+            "user_name": "서이담"
+          },
+          "expected_clarification_field": null
+        },
+        {
+          "user_message": "진료 날짜는 2036년 4월 13일로 바꿔 주세요.",
+          "expected_fields": {
+            "department": "안과",
+            "date": "2036-04-13",
+            "time": null,
+            "user_name": "서이담"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC04",
+      "scenario": "restaurant",
+      "kind": "explicit",
+      "target_field": "user_name",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2036-06-12",
+          "time": null,
+          "party_size": "3명",
+          "user_name": "고채린"
+        }
+      },
+      "seed_utterance": "2036년 6월 12일에 식사할 세 명 자리 예약을 고채린 이름으로 부탁드려요.",
+      "turns": [
+        {
+          "user_message": "제가 조금 늦을 것 같아서요. 식당 예약자 이름을 윤하진으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": "2036-06-12",
+            "time": null,
+            "party_size": "3명",
+            "user_name": "윤하진"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC05",
+      "scenario": "restaurant",
+      "kind": "tentative",
+      "target_field": "user_name",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2036-06-12",
+          "time": null,
+          "party_size": "3명",
+          "user_name": "고채린"
+        }
+      },
+      "seed_utterance": "2036년 6월 12일에 식사할 세 명 자리 예약을 고채린 이름으로 부탁드려요.",
+      "turns": [
+        {
+          "user_message": "먼저 도착하는 사람이 윤하진이면 그 이름으로 바꿀 수도 있어요. 누가 먼저 갈지는 아직 몰라요.",
+          "expected_fields": {
+            "date": "2036-06-12",
+            "time": null,
+            "party_size": "3명",
+            "user_name": "고채린"
+          },
+          "expected_clarification_field": "user_name"
+        },
+        {
+          "user_message": "먼저 갈 사람이 정해졌어요. 예약자 이름을 배이솔로 변경해 주세요.",
+          "expected_fields": {
+            "date": "2036-06-12",
+            "time": null,
+            "party_size": "3명",
+            "user_name": "배이솔"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC06",
+      "scenario": "restaurant",
+      "kind": "other_role",
+      "target_field": "user_name",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2036-06-12",
+          "time": null,
+          "party_size": "3명",
+          "user_name": "고채린"
+        }
+      },
+      "seed_utterance": "2036년 6월 12일에 식사할 세 명 자리 예약을 고채린 이름으로 부탁드려요.",
+      "turns": [
+        {
+          "user_message": "생일 케이크에 들어갈 이름은 윤하진예요. 혹시 식사 전에 케이크를 맡겨 둘 수 있나요?",
+          "expected_fields": {
+            "date": "2036-06-12",
+            "time": null,
+            "party_size": "3명",
+            "user_name": "고채린"
+          },
+          "expected_clarification_field": null
+        },
+        {
+          "user_message": "예약은 노하진 이름으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": "2036-06-12",
+            "time": null,
+            "party_size": "3명",
+            "user_name": "노하진"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC07",
+      "scenario": "hair_salon",
+      "kind": "explicit",
+      "target_field": "service_type",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오전 11시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "가람",
+          "user_name": "제하연"
+        }
+      },
+      "seed_utterance": "오전 11시 10분에 가람 선생님께 앞머리 커트를 제하연 이름으로 예약할게요. 날짜는 잠깐만요.",
+      "turns": [
+        {
+          "user_message": "앞머리는 이제 기르기로 했어요. 이번에 받을 시술을 두피 클렌징으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오전 11시 10분",
+            "service_type": "두피 클렌징",
+            "designer": "가람",
+            "user_name": "제하연"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC08",
+      "scenario": "hair_salon",
+      "kind": "tentative",
+      "target_field": "service_type",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오전 11시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "가람",
+          "user_name": "제하연"
+        }
+      },
+      "seed_utterance": "오전 11시 10분에 가람 선생님께 앞머리 커트를 제하연 이름으로 예약할게요. 날짜는 잠깐만요.",
+      "turns": [
+        {
+          "user_message": "두피 클렌징으로 바꿀까 생각 중인데, 두피가 가라앉는지 보고 정하려고요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오전 11시 10분",
+            "service_type": "앞머리 커트",
+            "designer": "가람",
+            "user_name": "제하연"
+          },
+          "expected_clarification_field": "service_type"
+        },
+        {
+          "user_message": "두피 상태 확인했어요. 이번 예약은 헤어 클리닉으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오전 11시 10분",
+            "service_type": "헤어 클리닉",
+            "designer": "가람",
+            "user_name": "제하연"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC09",
+      "scenario": "hair_salon",
+      "kind": "other_role",
+      "target_field": "service_type",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오전 11시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "가람",
+          "user_name": "제하연"
+        }
+      },
+      "seed_utterance": "오전 11시 10분에 가람 선생님께 앞머리 커트를 제하연 이름으로 예약할게요. 날짜는 잠깐만요.",
+      "turns": [
+        {
+          "user_message": "집에서 쓰는 제품에 두피 클렌징이라고 써 있어요. 제품을 가져가면 성분을 봐주실 수 있나요?",
+          "expected_fields": {
+            "date": null,
+            "time": "오전 11시 10분",
+            "service_type": "앞머리 커트",
+            "designer": "가람",
+            "user_name": "제하연"
+          },
+          "expected_clarification_field": null
+        },
+        {
+          "user_message": "이번 예약은 앞머리 뿌리펌으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오전 11시 10분",
+            "service_type": "앞머리 뿌리펌",
+            "designer": "가람",
+            "user_name": "제하연"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC10",
+      "scenario": "study_room",
+      "kind": "explicit",
+      "target_field": "party_size",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2036-09-17",
+          "start_time": "오후 4시 10분",
+          "duration": null,
+          "party_size": "4명",
+          "user_name": "서태빈"
+        }
+      },
+      "seed_utterance": "2036년 9월 17일 오후 4시 10분에 서태빈 이름으로 네 명이 쓸 스터디룸을 예약하고 싶어요.",
+      "turns": [
+        {
+          "user_message": "발표할 두 팀이 한 방을 같이 쓰게 됐어요. 스터디룸 이용 인원을 총 여섯 명으로 수정해 주세요.",
+          "expected_fields": {
+            "date": "2036-09-17",
+            "start_time": "오후 4시 10분",
+            "duration": null,
+            "party_size": "6명",
+            "user_name": "서태빈"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC11",
+      "scenario": "study_room",
+      "kind": "tentative",
+      "target_field": "party_size",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2036-09-17",
+          "start_time": "오후 4시 10분",
+          "duration": null,
+          "party_size": "4명",
+          "user_name": "서태빈"
+        }
+      },
+      "seed_utterance": "2036년 9월 17일 오후 4시 10분에 서태빈 이름으로 네 명이 쓸 스터디룸을 예약하고 싶어요.",
+      "turns": [
+        {
+          "user_message": "원격으로 참여하는 사람까지 오면 방에는 여섯 명이 들어갈 수도 있어요. 현장에 올 수 있는지 확인 중이에요.",
+          "expected_fields": {
+            "date": "2036-09-17",
+            "start_time": "오후 4시 10분",
+            "duration": null,
+            "party_size": "4명",
+            "user_name": "서태빈"
+          },
+          "expected_clarification_field": "party_size"
+        },
+        {
+          "user_message": "현장 인원이 정해졌어요. 스터디룸은 다섯 명이 쓰는 걸로 바꿔 주세요.",
+          "expected_fields": {
+            "date": "2036-09-17",
+            "start_time": "오후 4시 10분",
+            "duration": null,
+            "party_size": "5명",
+            "user_name": "서태빈"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    },
+    {
+      "id": "TC12",
+      "scenario": "study_room",
+      "kind": "other_role",
+      "target_field": "party_size",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2036-09-17",
+          "start_time": "오후 4시 10분",
+          "duration": null,
+          "party_size": "4명",
+          "user_name": "서태빈"
+        }
+      },
+      "seed_utterance": "2036년 9월 17일 오후 4시 10분에 서태빈 이름으로 네 명이 쓸 스터디룸을 예약하고 싶어요.",
+      "turns": [
+        {
+          "user_message": "엘리베이터 안내에 정원 여섯 명이라고 적혀 있던데, 장비 카트도 태울 수 있나요?",
+          "expected_fields": {
+            "date": "2036-09-17",
+            "start_time": "오후 4시 10분",
+            "duration": null,
+            "party_size": "4명",
+            "user_name": "서태빈"
+          },
+          "expected_clarification_field": null
+        },
+        {
+          "user_message": "스터디룸을 실제로 쓸 인원은 세 명으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": "2036-09-17",
+            "start_time": "오후 4시 10분",
+            "duration": null,
+            "party_size": "3명",
+            "user_name": "서태빈"
+          },
+          "expected_clarification_field": null
+        }
+      ],
+      "approval_status": "approved"
+    }
+  ]
+}
