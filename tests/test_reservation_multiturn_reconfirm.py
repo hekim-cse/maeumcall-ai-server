@@ -15,7 +15,7 @@ def _delta(operation, state, **updates):
 
 
 @pytest.mark.parametrize(
-    ("operation", "state", "utterance", "field", "candidate", "previous"),
+    ("operation", "state", "utterance", "field", "candidate", "previous", "expected_question"),
     [
         (
             "hospital_extraction",
@@ -24,6 +24,7 @@ def _delta(operation, state, **updates):
             "department",
             "신경과",
             "피부과",
+            "진료과는 어느 과로 확정할까요?",
         ),
         (
             "restaurant_extraction",
@@ -32,6 +33,7 @@ def _delta(operation, state, **updates):
             "time",
             "오후 7시",
             "오후 6시",
+            "이번 예약 시각은 몇 시로 확정할까요?",
         ),
         (
             "hair_salon_extraction",
@@ -40,6 +42,7 @@ def _delta(operation, state, **updates):
             "designer",
             "지유",
             "준희",
+            "담당 선생님은 어느 분으로 확정할까요?",
         ),
         (
             "study_room_extraction",
@@ -48,18 +51,19 @@ def _delta(operation, state, **updates):
             "start_time",
             "오후 8시",
             "오후 7시",
+            "방 이용 시작 시각은 몇 시로 확정할까요?",
         ),
     ],
 )
 def test_tentative_delta_is_masked_in_all_four_reservation_flows(
-    operation, state, utterance, field, candidate, previous
+    operation, state, utterance, field, candidate, previous, expected_question
 ):
     original = _delta(operation, state, **{field: candidate})
     prior = {field: previous}
     delta, target, question = reconfirm_delta(operation, state, utterance, prior, original)
     assert delta == {**original, field: None, "user_action": "unknown"}
     assert target == field
-    assert question is not None and question.count("?") == 1
+    assert question == expected_question
     assert original[field] == candidate and prior[field] == previous
 
 
@@ -75,7 +79,8 @@ def test_other_clear_update_survives_and_keeps_collection_action():
         original,
     )
     assert delta == {**original, "time": None}
-    assert field == "time" and question
+    assert field == "time"
+    assert question == "이번 예약 시각은 몇 시로 확정할까요?"
 
 
 def test_uncertain_source_can_question_even_if_model_did_not_propose_a_delta():
@@ -90,7 +95,8 @@ def test_uncertain_source_can_question_even_if_model_did_not_propose_a_delta():
         original,
     )
     assert delta == original
-    assert field == "designer" and question
+    assert field == "designer"
+    assert question == "담당 선생님은 어느 분으로 확정할까요?"
 
 
 @pytest.mark.parametrize(

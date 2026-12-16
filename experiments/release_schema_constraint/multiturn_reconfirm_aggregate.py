@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 from collections import Counter
 from collections.abc import Mapping
@@ -17,6 +18,10 @@ from experiments.release_schema_constraint.aggregate_free_text_blocks import (
     _sha,
 )
 from experiments.release_schema_constraint.hierarchy_metrics import _latency, _rate
+from experiments.release_schema_constraint.multiturn_reconfirm_runner import (
+    SOURCE_PROVENANCE_VERSION,
+    committed_source_paths,
+)
 from experiments.release_schema_constraint.reservation_state_metrics import _equivalent
 from experiments.release_schema_constraint.runner import ROOT, private_write
 from schemas.chat_models import ChatResponse
@@ -223,8 +228,8 @@ def _checked_response(body, label):
     except ValueError as exc:
         raise ValueError(f"{label}: invalid ChatResponse") from exc
     _require(
-        body.get("simulation") == {"mode": "simulation", "externalEffect": False},
-        f"{label}: simulation metadata must be present",
+        _same(body.get("simulation"), {"mode": "simulation", "externalEffect": False}),
+        f"{label}: invalid or missing simulation metadata",
     )
     return body
 
@@ -346,6 +351,7 @@ def _check_rows(rows, seeds, planned):
                 and isinstance(question, str)
                 and bool(question.strip())
                 and question == body["response"]
+                and question == body["scenarioState"].get("last_ai_message")
             ),
             f"{label}: clarification metadata does not match spoken response",
         )
@@ -355,7 +361,7 @@ def _check_rows(rows, seeds, planned):
             )
 
 
-def _read_block(directory, index, cases, protocol, protocol_hash, data_hash):
+def _read_block(directory, index, cases, protocol, protocol_hash, data_hash, expected_checkout):
     paths = {name: directory / f"{name}.json" for name in ("manifest", "runtime", "seeds")}
     paths["raw"] = directory / "raw.jsonl"
     files = {name: path.read_bytes() for name, path in paths.items()}
@@ -374,6 +380,14 @@ def _read_block(directory, index, cases, protocol, protocol_hash, data_hash):
         and _same(manifest["arms"], list(ARMS))
         and _same(manifest["schedule"], [[arm, case["id"], turn] for arm, case, turn in planned]),
         f"Block {index}: freeze schedule drift",
+    )
+    _require(
+        manifest.get("checkout") == expected_checkout,
+        f"Block {index}: checkout differs from expected {expected_checkout}",
+    )
+    _require(
+        _same(manifest.get("source_provenance_version"), SOURCE_PROVENANCE_VERSION),
+        f"Block {index}: source provenance version differs from expected",
     )
     _require(
         manifest.get("source_worktree_clean") is True
@@ -416,6 +430,16 @@ def _verify_frozen_sources(checkout, sources):
     except subprocess.CalledProcessError as exc:
         raise ValueError(f"Frozen MU12 checkout {checkout} is unavailable") from exc
     _require(object_type == b"commit\n", "Frozen MU12 checkout must identify a Git commit")
+
+    expected_paths = committed_source_paths(checkout)
+    missing = sorted(expected_paths - sources.keys())
+    unexpected = sorted(sources.keys() - expected_paths)
+    _require(
+        not missing and not unexpected,
+        f"Frozen MU12 source paths differ from the committed set. Missing {missing}. "
+        f"Unexpected {unexpected}",
+    )
+
     for file, digest in sources.items():
         path = PurePosixPath(file)
         _require(
@@ -436,8 +460,14 @@ def _verify_frozen_sources(checkout, sources):
         _require(_sha(blob) == digest, f"Committed source digest differs from frozen {file}")
 
 
-def aggregate(blocks_root: Path, *, reviewed=REVIEWED, protocol_path=PROTOCOL):
+def aggregate(
+    blocks_root: Path, *, expected_checkout: str, reviewed=REVIEWED, protocol_path=PROTOCOL
+):
     """Independently validate frozen evidence and recompute every public number."""
+    _require(
+        isinstance(expected_checkout, str) and re.fullmatch(r"[0-9a-f]{40}", expected_checkout),
+        "Expected checkout must be a full lowercase Git commit ID",
+    )
     protocol_bytes = protocol_path.read_bytes()
     dataset_bytes = reviewed.read_bytes()
     protocol = _load(protocol_bytes)
@@ -481,26 +511,21 @@ def aggregate(blocks_root: Path, *, reviewed=REVIEWED, protocol_path=PROTOCOL):
             protocol,
             protocol_hash,
             data_hash,
+            expected_checkout,
         )
         rows.extend(block_rows)
         manifests.append(manifest)
         raw_hashes[block] = raw_hash
 
-    checkout = manifests[0]["checkout"]
     sources = manifests[0]["source_sha256"]
     _require(
-        isinstance(checkout, str)
-        and len(checkout) == 40
-        and all(c in "0123456789abcdef" for c in checkout)
-        and isinstance(sources, Mapping)
+        isinstance(sources, Mapping)
         and bool(sources)
         and all(_is_sha(digest) for digest in sources.values())
-        and all(
-            m["checkout"] == checkout and _same(m["source_sha256"], sources) for m in manifests
-        ),
-        "Source checkout or file hashes drifted across blocks",
+        and all(_same(m["source_sha256"], sources) for m in manifests),
+        "Source file hashes drifted across blocks",
     )
-    _verify_frozen_sources(checkout, sources)
+    _verify_frozen_sources(expected_checkout, sources)
 
     summary = {}
     for arm in ARMS:
@@ -517,7 +542,7 @@ def aggregate(blocks_root: Path, *, reviewed=REVIEWED, protocol_path=PROTOCOL):
     return {
         "protocol_sha256": protocol_hash,
         "reviewed_dataset_sha256": data_hash,
-        "checkout": checkout,
+        "checkout": expected_checkout,
         "model_name": protocol["model_name"],
         "model_revision": protocol["model_revision"],
         "block_raw_sha256": raw_hashes,
@@ -528,9 +553,12 @@ def aggregate(blocks_root: Path, *, reviewed=REVIEWED, protocol_path=PROTOCOL):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--blocks-root", type=Path, required=True)
+    parser.add_argument("--expected-checkout", required=True, help="Full frozen Git commit ID")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    private_write(args.output, aggregate(args.blocks_root))
+    private_write(
+        args.output, aggregate(args.blocks_root, expected_checkout=args.expected_checkout)
+    )
 
 
 if __name__ == "__main__":

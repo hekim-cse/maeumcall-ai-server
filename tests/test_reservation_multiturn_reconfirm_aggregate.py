@@ -38,6 +38,8 @@ def _turn(case, arm, index, prior, history):
     )
     response = _body(case["initial"]["conversation_state"], plan["expected_fields"])
     extra = plan["expected_clarification_field"] if arm == "reconfirm" else None
+    if extra:
+        response["scenarioState"]["last_ai_message"] = response["response"]
     return {
         "case_id": case["id"],
         "scenario": case["scenario"],
@@ -58,15 +60,28 @@ def _write(path, payload):
     return scoring._sha(path.read_bytes())
 
 
+@pytest.fixture(scope="module")
+def expected_checkout():
+    return subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=scoring.ROOT, text=True
+    ).strip()
+
+
+@pytest.fixture(scope="module")
+def frozen_source_hashes(expected_checkout):
+    hashes = {}
+    for path in scoring.committed_source_paths(expected_checkout):
+        blob = subprocess.check_output(
+            ["git", "cat-file", "blob", f"{expected_checkout}:{path}"], cwd=scoring.ROOT
+        )
+        hashes[path] = scoring._sha(blob)
+    return hashes
+
+
 @pytest.fixture
-def blocks(tmp_path):
+def blocks(tmp_path, expected_checkout, frozen_source_hashes):
     protocol = scoring._load(scoring.PROTOCOL.read_bytes())
     cases = scoring._load(scoring.REVIEWED.read_bytes())["cases"]
-    checkout = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=scoring.ROOT, text=True)
-    checkout = checkout.strip()
-    source_bytes = subprocess.check_output(
-        ["git", "cat-file", "blob", f"{checkout}:{_TRACKED_SOURCE}"], cwd=scoring.ROOT
-    )
     for index in range(4):
         start = index * 3
         directory = tmp_path / f"block-{index}"
@@ -106,8 +121,9 @@ def blocks(tmp_path):
             "arms": list(scoring.ARMS),
             "schedule": [[arm, case["id"], turn] for arm, case, turn in planned],
             "source_worktree_clean": True,
-            "checkout": checkout,
-            "source_sha256": {_TRACKED_SOURCE: scoring._sha(source_bytes)},
+            "checkout": expected_checkout,
+            "source_provenance_version": scoring.SOURCE_PROVENANCE_VERSION,
+            "source_sha256": frozen_source_hashes,
             "reviewed_dataset_sha256": scoring._sha(scoring.REVIEWED.read_bytes()),
             "protocol_sha256": scoring._sha(scoring.PROTOCOL.read_bytes()),
             "model_name": protocol["model_name"],
@@ -136,8 +152,8 @@ def blocks(tmp_path):
     return tmp_path
 
 
-def test_paired_rollup_distinguishes_final_fields_and_full_path(blocks):
-    summary = scoring.aggregate(blocks)["arms"]
+def test_paired_rollup_distinguishes_final_fields_and_full_path(blocks, expected_checkout):
+    summary = scoring.aggregate(blocks, expected_checkout=expected_checkout)["arms"]
     current = summary["current"]["overall"]
     reconfirm = summary["reconfirm"]["overall"]
     assert current["first_false_update_rate"] == scoring._rate(1, 8)
@@ -154,20 +170,20 @@ def test_paired_rollup_distinguishes_final_fields_and_full_path(blocks):
     assert hospital["chat_latency"]["count"] == 5
 
 
-def test_rejects_archive_drift_and_rehashed_history_change(blocks):
+def test_rejects_archive_drift_and_rehashed_history_change(blocks, expected_checkout):
     directory = blocks / "block-0"
     raw = directory / "raw.jsonl"
     rows = [json.loads(line) for line in raw.read_text(encoding="utf-8").splitlines()]
     rows[3]["request"]["history"][1]["text"] = "다른 응답으로 변경"
     raw.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
     with pytest.raises(ValueError, match="archived bytes differ"):
-        scoring.aggregate(blocks)
+        scoring.aggregate(blocks, expected_checkout=expected_checkout)
     receipt = directory / "result.json"
     values = json.loads(receipt.read_text(encoding="utf-8"))
     values["raw_sha256"] = scoring._sha(raw.read_bytes())
     _write(receipt, values)
     with pytest.raises(ValueError, match="history or native state drift"):
-        scoring.aggregate(blocks)
+        scoring.aggregate(blocks, expected_checkout=expected_checkout)
 
 
 def test_skipped_turn_preserves_denominator_and_omits_latency():
@@ -197,7 +213,9 @@ def test_skipped_turn_preserves_denominator_and_omits_latency():
     assert result["chat_latency"]["count"] == 1
 
 
-def test_replay_verifies_committed_sources_without_opening_moving_worktree(blocks, monkeypatch):
+def test_replay_verifies_committed_sources_without_opening_moving_worktree(
+    blocks, expected_checkout, monkeypatch
+):
     original_read = Path.read_bytes
 
     def read_bytes(path):
@@ -206,7 +224,53 @@ def test_replay_verifies_committed_sources_without_opening_moving_worktree(block
         return original_read(path)
 
     monkeypatch.setattr(Path, "read_bytes", read_bytes)
-    assert scoring.aggregate(blocks)["arms"]["current"]["overall"]["dialogues_planned"] == 12
+    summary = scoring.aggregate(blocks, expected_checkout=expected_checkout)
+    assert summary["arms"]["current"]["overall"]["dialogues_planned"] == 12
 
     with pytest.raises(ValueError, match="checkout .* is unavailable"):
         scoring._verify_frozen_sources("0" * 40, {_TRACKED_SOURCE: "0" * 64})
+
+
+def test_rejects_wrong_independent_checkout(blocks, expected_checkout):
+    with pytest.raises(ValueError, match="Expected checkout must be a full"):
+        scoring.aggregate(blocks, expected_checkout=expected_checkout[:10])
+    with pytest.raises(ValueError, match="checkout differs from expected"):
+        scoring.aggregate(blocks, expected_checkout="0" * 40)
+
+
+def test_rejects_source_omitted_from_every_rehashed_manifest(blocks, expected_checkout):
+    for block in blocks.glob("block-*"):
+        manifest_path = block / "manifest.json"
+        receipt_path = block / "result.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        del manifest["source_sha256"][_TRACKED_SOURCE]
+        receipt["manifest_sha256"] = _write(manifest_path, manifest)
+        _write(receipt_path, receipt)
+
+    with pytest.raises(ValueError, match=r"Missing .*huggingface_provider\.py"):
+        scoring.aggregate(blocks, expected_checkout=expected_checkout)
+
+
+@pytest.mark.parametrize(
+    ("response_patch", "error"),
+    [
+        ({"simulation": {"mode": "simulation", "externalEffect": True}}, "invalid ChatResponse"),
+        ({"simulation": {"mode": "simulation", "externalEffect": 0}}, "simulation metadata"),
+        ({"extra": 1}, "invalid ChatResponse"),
+        ({"response": "   "}, "invalid ChatResponse"),
+    ],
+)
+def test_rejects_rehashed_malformed_chat_response(blocks, expected_checkout, response_patch, error):
+    directory = blocks / "block-0"
+    raw = directory / "raw.jsonl"
+    receipt_path = directory / "result.json"
+    rows = [json.loads(line) for line in raw.read_text(encoding="utf-8").splitlines()]
+    rows[0]["response"].update(response_patch)
+    raw.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    receipt["raw_sha256"] = scoring._sha(raw.read_bytes())
+    _write(receipt_path, receipt)
+
+    with pytest.raises(ValueError, match=error):
+        scoring.aggregate(blocks, expected_checkout=expected_checkout)

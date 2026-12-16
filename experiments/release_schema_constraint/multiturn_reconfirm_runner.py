@@ -8,6 +8,7 @@ import importlib
 import json
 import os
 import platform
+import subprocess
 import time
 from contextlib import ExitStack
 from copy import deepcopy
@@ -32,6 +33,7 @@ ON_PROTOCOL = Path(__file__).with_name("protocol_reservation_evidence_order_v1.j
 ARMS = ("current", "reconfirm")
 CASE_IDS = tuple(f"MU{index:02d}" for index in range(1, 13))
 SIMULATION = {"mode": "simulation", "externalEffect": False}
+SOURCE_PROVENANCE_VERSION = 2
 PIN_KEYS = (
     "model_name",
     "model_revision",
@@ -58,6 +60,40 @@ SOURCE_PATHS = (
     "scripts/seed_reservation_rg.py",
     "services/flow/registry.py",
 )
+SOURCE_MODULE_TREES = (
+    "core",
+    "experiments/release_schema_constraint",
+    "llm",
+    "schemas",
+    "services/flow",
+)
+
+
+def committed_source_paths(checkout: str) -> frozenset[str]:
+    """Freeze the source inventory from Git, including shared reservation graph code."""
+    try:
+        listing = subprocess.check_output(
+            [
+                "git",
+                "--no-replace-objects",
+                "ls-tree",
+                "-r",
+                "-z",
+                "--name-only",
+                checkout,
+                "--",
+                *SOURCE_PATHS,
+                *SOURCE_MODULE_TREES,
+            ],
+            cwd=ROOT,
+            stderr=subprocess.PIPE,
+        )
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(f"Cannot list source paths from frozen checkout {checkout}") from exc
+    tracked = [path.decode() for path in listing.split(b"\0") if path]
+    if set(SOURCE_PATHS) - set(tracked):
+        raise ValueError("Frozen checkout is missing an explicit MU12 source dependency")
+    return frozenset(path for path in tracked if path in SOURCE_PATHS or path.endswith(".py"))
 
 
 def scheduled_dialogues(
@@ -237,7 +273,13 @@ def _post_turn(client, module, provider, arm: str, record: dict[str, Any]) -> bo
         field, question = followup
         if response is not None and field and question and not response.shouldEndCall:
             record["followup_field"], record["followup_question"] = followup
-            return response.model_copy(update={"response": question, "recommendedReplies": []})
+            return response.model_copy(
+                update={
+                    "response": question,
+                    "recommendedReplies": [],
+                    "scenarioState": {**response.scenarioState, "last_ai_message": question},
+                }
+            )
         return response
 
     with ExitStack() as stack:
@@ -369,11 +411,10 @@ def run(output: Path, block: int, protocol_path: Path = PROTOCOL) -> None:
     }
     if any(runtime.get(key) != value for key, value in protocol["runtime"].items()):
         raise RuntimeError("Frozen runtime differs before measurement")
-    sources = [ROOT / path for path in SOURCE_PATHS]
-    sources.extend((ROOT / "services/flow/reservation").rglob("*.py"))
-    source_sha = {str(path.relative_to(ROOT)): _hash(path) for path in sorted(set(sources))}
+    source_sha = {path: _hash(ROOT / path) for path in sorted(committed_source_paths(checkout))}
     manifest = {
         "checkout": checkout,
+        "source_provenance_version": SOURCE_PROVENANCE_VERSION,
         "source_worktree_clean": True,
         "source_sha256": source_sha,
         "reviewed_dataset_sha256": digest_bytes(encoded),
