@@ -63,22 +63,43 @@ def test_native_chat_seeds_each_approved_case(chat_client, cases):
     ("arm", "expected_status", "attempts"),
     [("current", 502, 2), ("transition", 200, 1), ("evidence", 502, 2), ("both", 200, 1)],
 )
+@pytest.mark.parametrize(
+    ("case_id", "target_field", "value", "expected_state"),
+    [
+        ("TC01", "date", "2036-04-18", "asking_time"),
+        ("TC04", "user_name", "윤하진", "collecting_reservation_info"),
+        ("TC07", "service_type", "두피 클렌징", "collecting_reservation_info"),
+        ("TC10", "party_size", "6명", "collecting_reservation_info"),
+    ],
+)
 def test_native_chat_separates_transition_repair_from_evidence(
-    arm, expected_status, attempts, chat_client, cases
+    arm, expected_status, attempts, case_id, target_field, value, expected_state, chat_client, cases
 ):
-    case = cases[0]
+    case = next(case for case in cases if case["id"] == case_id)
     seed = runner.seed_dialogue(chat_client, case)
-    completion = _date_completion("change_date")
+    prior = case["initial"]["fields"]
+    completion = json.dumps(
+        {
+            **dict.fromkeys(prior),
+            target_field: value,
+            "intent": "reservation",
+            "user_action": f"change_{target_field}",
+            "selected_time": None,
+        },
+        ensure_ascii=False,
+    )
     row = next(runner.run_dialogue(chat_client, lambda _: completion, arm, case, seed))
 
     assert row["http_status"] == expected_status
     assert len(row["model_calls"]) == attempts
     assert row["evidence_statuses"] == {}
     if expected_status == 200:
-        assert row["transition_field"] == "date"
-        assert row["response"]["scenarioState"]["date"] == "2036-04-18"
-        assert row["response"]["scenarioState"]["department"] == "안과"
-        assert row["response"]["scenarioState"]["time"] is None
+        assert row["transition_field"] == target_field
+        body = row["response"]
+        state = body["scenarioState"]
+        assert body["conversationState"] == state["conversation_state"] == expected_state
+        assert body["shouldEndCall"] is False
+        assert {field: state[field] for field in prior} == {**prior, target_field: value}
     else:
         assert row["transition_field"] is None
         assert row["response"]["error"]["code"] == "AI_RESPONSE_VALIDATION_FAILED"
