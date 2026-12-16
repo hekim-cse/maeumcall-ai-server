@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "scope": "MU01–MU12 user-reviewed native /chat reservation field update development diagnostic",
+  "reviewed_dataset_sha256": "0d9a58d715c76ccd29d9d6f1bbd316cf70fc04f50cfca0d6b544512530666c8c",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "MU01",
+      1
+    ],
+    [
+      "MU02",
+      1
+    ],
+    [
+      "MU02",
+      2
+    ],
+    [
+      "MU03",
+      1
+    ],
+    [
+      "MU03",
+      2
+    ],
+    [
+      "MU04",
+      1
+    ],
+    [
+      "MU05",
+      1
+    ],
+    [
+      "MU05",
+      2
+    ],
+    [
+      "MU06",
+      1
+    ],
+    [
+      "MU06",
+      2
+    ],
+    [
+      "MU07",
+      1
+    ],
+    [
+      "MU08",
+      1
+    ],
+    [
+      "MU08",
+      2
+    ],
+    [
+      "MU09",
+      1
+    ],
+    [
+      "MU09",
+      2
+    ],
+    [
+      "MU10",
+      1
+    ],
+    [
+      "MU11",
+      1
+    ],
+    [
+      "MU11",
+      2
+    ],
+    [
+      "MU12",
+      1
+    ],
+    [
+      "MU12",
+      2
+    ]
+  ],
+  "block_size": 3,
+  "block_count": 4,
+  "arms": [
+    "current",
+    "reconfirm"
+  ],
+  "order": "Four process blocks of three cases each; independently seed case and complete each dialogue in both arms, alternating arm order by global case index.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold after failed/incorrect T1.",
+  "design": "Current native /chat response vs evaluation-only clause-grounded field clarification. Both arms use the same model and bootstrapped prior state; T2 uses the actual same-arm T1 state/history. Existing native structured retry behavior stays active. No external API or extra model generation for the clarification policy.",
+  "acceptance": "Report first-turn false updates /8 tentative or unrelated, immediate correct updates /4 explicit, complete trajectory success /12, final snapshot success separately, field-specific clarification questions, and P50/P95 actual /chat across 20 planned requests per arm and 5 per scenario. Preserve missing/not reached. Development diagnostic only.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}
