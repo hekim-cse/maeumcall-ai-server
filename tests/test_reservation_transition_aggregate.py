@@ -216,3 +216,31 @@ def test_rejects_rehashed_cross_arm_followup_state(blocks):
 def test_rejects_wholly_different_checkout(blocks):
     with pytest.raises(ValueError, match="checkout differs from expected"):
         scoring.aggregate(blocks[0], expected_checkout="0" * 40)
+
+
+@pytest.mark.parametrize(
+    ("arm", "status", "diagnostic"),
+    [
+        ("transition", 502, {"transition_field": "date"}),
+        ("evidence", 502, {"evidence_statuses": {"date": "ungrounded_role"}}),
+        ("both", 200, {"evidence_statuses": {"date": "unsupported_test_label"}}),
+    ],
+)
+def test_rejects_rehashed_invalid_stage_diagnostics(blocks, arm, status, diagnostic):
+    block = blocks[0] / "block-0"
+    raw = block / "raw.jsonl"
+    receipt_path = block / "result.json"
+    rows = [json.loads(line) for line in raw.read_text(encoding="utf-8").splitlines()]
+    row = next(row for row in rows if row["case_id"] == "TC01" and row["arm"] == arm)
+    row.update(diagnostic, http_status=status)
+    if status == 502:
+        row["response"] = {"error": {"code": "AI_RESPONSE_VALIDATION_FAILED"}}
+
+    raw.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    receipt["raw_sha256"] = scoring._sha(raw.read_bytes())
+    receipt["http_errors"] = sum(row["http_status"] not in (None, 200) for row in rows)
+    _write(receipt_path, receipt)
+
+    with pytest.raises(ValueError, match="invalid stage diagnostics"):
+        scoring.aggregate(blocks[0], expected_checkout=blocks[1])

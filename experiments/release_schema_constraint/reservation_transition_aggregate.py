@@ -32,6 +32,7 @@ from experiments.release_schema_constraint.runner import ROOT, private_write
 REVIEWED = ROOT / "evals/release_dialogue/reservation_transition_evidence_reviewed.v1.json"
 PROTOCOL = Path(__file__).with_name("protocol_reservation_transition_evidence_v1.json")
 ARMS = ("current", "transition", "evidence", "both")
+_EVIDENCE_REASONS = frozenset({"ungrounded_role", "unconfirmed", "missing_proposal"})
 _EXPECTED_IDS = [f"TC{i:02d}" for i in range(1, 13)]
 
 
@@ -247,19 +248,21 @@ def _read_block(directory, index, cases, protocol, protocol_hash, data_hash, che
         transition = row["transition_field"]
         evidence = row["evidence_statuses"]
         fields = case["initial"]["fields"]
+        observed = row["http_status"] == 200
         _require(
             (
                 transition is None
                 or (
-                    arm in {"transition", "both"}
+                    observed
+                    and arm in {"transition", "both"}
                     and isinstance(transition, str)
                     and transition in fields
                 )
             )
             and isinstance(evidence, Mapping)
-            and (not evidence or arm in {"evidence", "both"})
+            and (not evidence or (observed and arm in {"evidence", "both"}))
             and all(
-                key in fields and isinstance(reason, str) and reason
+                key in fields and isinstance(reason, str) and reason in _EVIDENCE_REASONS
                 for key, reason in evidence.items()
             ),
             f"{arm}/{case['id']}/{turn}: invalid stage diagnostics",
