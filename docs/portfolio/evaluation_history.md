@@ -127,6 +127,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](nlu_internal_test80_verifie
 | [예약 후보별 근거 선택](release_reservation_candidate_evidence_result.md) | EV16 고정 후보 24개, 128회 생성. 이진/역할/확정/결합 오승인 14/14/15/16개(16개 중), 정확 승인 7/7/8/8개(8개 중), 정확 보류 전 조건 0/8. 운영 적용 보류 |
 | [예약 근거 순서와 공란 표기 비교](release_reservation_evidence_order_result.md) | ON16 고정 후보 24개. 원문/역순 null과 원문/역순 문자열 오승인 15/15/1/1개(16개 중), 정확 승인 8/8/2/1개(8개 중), 103회 생성. 운영 적용 보류 |
 | [예약 4개 시나리오 필드 재확인](release_reservation_multiturn_reconfirm_result.md) | MU12 기존 Kanana, 전체 턴 상태 성공 4/12 → 4/12, 첫 턴 오갱신 2/8 → 1/8, 필드 재확인 0/4 → 3/4. 운영 적용 보류 |
+| [예약 정정과 필드 근거 검증](release_reservation_transition_evidence_result.md) | TC12 현재·전이·근거·결합 비교. 502 2/19 / 2/19 / 2/19 / 2/19, 정정 9/12 / 9/12 / 9/12 / 9/12, 전체 턴 성공 5/12 / 5/12 / 9/12 / 9/12. 개발 평가 |
 
 ## 구조화 NLU 안내에서 이전한 보조 관측 기록
 
