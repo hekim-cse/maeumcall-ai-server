@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "scope": "TC01–TC12 user-reviewed reservation collection development diagnostic: transition and field evidence ablation",
+  "reviewed_dataset_sha256": "58c04ec23b9fdc7621b993f105e65fb49e2761f3c941ce738c8c7d1bfab6570c",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "TC01",
+      1
+    ],
+    [
+      "TC02",
+      1
+    ],
+    [
+      "TC02",
+      2
+    ],
+    [
+      "TC03",
+      1
+    ],
+    [
+      "TC03",
+      2
+    ],
+    [
+      "TC04",
+      1
+    ],
+    [
+      "TC05",
+      1
+    ],
+    [
+      "TC05",
+      2
+    ],
+    [
+      "TC06",
+      1
+    ],
+    [
+      "TC06",
+      2
+    ],
+    [
+      "TC07",
+      1
+    ],
+    [
+      "TC08",
+      1
+    ],
+    [
+      "TC08",
+      2
+    ],
+    [
+      "TC09",
+      1
+    ],
+    [
+      "TC09",
+      2
+    ],
+    [
+      "TC10",
+      1
+    ],
+    [
+      "TC11",
+      1
+    ],
+    [
+      "TC11",
+      2
+    ],
+    [
+      "TC12",
+      1
+    ],
+    [
+      "TC12",
+      2
+    ]
+  ],
+  "block_size": 3,
+  "block_count": 4,
+  "arms": [
+    "current",
+    "transition",
+    "evidence",
+    "both"
+  ],
+  "order": "Four process blocks of three cases. Rotate arm order left by global case index modulo four. Complete each arm's dialogue before advancing to the next arm.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold after failed/incorrect T1.",
+  "design": "Native /chat, transition-only, field evidence-only, and both. The seed uses native /chat with a mock extraction. Subsequent turns use each arm's actual response, state and history. Same model and settings across arms. No external service or evaluator retries.",
+  "acceptance": "Report HTTP 502 and unattempted turns separately, first-pass explicit correction application across 12 correction turns, protected-field false updates, all-turn state/field success, and actual /chat P50/P95 by arm and scenario. Any network/HTTP failures are separate from observed field scores.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}
