@@ -174,3 +174,80 @@ def test_recovery_requires_native_action_error_matching_grounded_field():
         )
         is None
     )
+
+
+@pytest.mark.parametrize(
+    ("antecedent", "expected"),
+    [
+        ("진료일 변경 후보는 2041년 5월 6일이나 다음 주 수요일이에요.", "ambiguous"),
+        ("진료일 변경 후보는 다음 주 수요일이에요.", "missing"),
+        ("진료일 변경 후보는 2041년 5월 6일이에요.", "linked"),
+    ],
+)
+def test_unparsed_typed_mention_counts_as_candidate_without_inventing_value(antecedent, expected):
+    native = {"user_action": "continue_collecting", "date": "2041년 5월 6일"}
+    utterance = f"{antecedent} 예약 날짜는 그날로 수정해 주세요."
+    delta, statuses = apply_cross_sentence_reference(_HOSPITAL, _HOSPITAL_STATE, utterance, native)
+    assert statuses == {"date": expected}
+    expected_delta = native if expected == "linked" else {"user_action": "unknown", "date": None}
+    assert delta == expected_delta
+    if expected == "ambiguous":
+        # A claimed link cannot bypass evidence validation if the source remains ambiguous.
+        checked, withheld = apply_context_field_evidence(
+            _HOSPITAL,
+            _HOSPITAL_STATE,
+            utterance,
+            {"date": "2041-05-03"},
+            native,
+            {"date": "linked"},
+        )
+        assert checked == expected_delta
+        assert "date" in withheld
+
+
+@pytest.mark.parametrize(
+    ("last_sentence", "status"),
+    [
+        ("진료 날짜를 2041년 5월 8일로 바꿔 주세요?", "linked"),
+        ("진료 날짜를 2041년 5월 8일로 바꿔 주세요.", None),
+        ("진료 시각은 그대로 유지해 주세요.", "linked"),
+        ("진료일은 그대로 두세요.", "uncommitted"),
+        ("아, 방금 변경은 취소할게요.", "uncommitted"),
+        ("진료 시각은 오후 4시로 바꿔 주세요. 그 변경은 취소할게요.", "linked"),
+    ],
+)
+def test_followup_question_or_other_field_does_not_cancel_reference(last_sentence, status):
+    native = {"user_action": "unknown", "date": None}
+    utterance = (
+        f"진료일 후보는 2041년 5월 6일이에요. 예약 날짜를 그날로 변경해 주세요. {last_sentence}"
+    )
+    delta, statuses = apply_cross_sentence_reference(_HOSPITAL, _HOSPITAL_STATE, utterance, native)
+    assert statuses == ({"date": status} if status else {})
+    assert delta == (
+        {"user_action": "continue_collecting", "date": "2041년 5월 6일"}
+        if status == "linked"
+        else native
+    )
+
+
+@pytest.mark.parametrize("selected_time", [None, " \t ", "오전 9시"])
+def test_reference_recovery_distinguishes_blank_from_actual_alternative_selection(selected_time):
+    raw = {
+        **DEFAULT_HOSPITAL_STRUCTURED_RESULT,
+        "user_action": "change_date",
+        "selected_time": selected_time,
+    }
+    utterance = "예약 날짜 후보는 2041년 5월 6일이에요. 진료일은 그날로 바꿔 주세요."
+    with pytest.raises(ValueError) as exc:
+        _VALIDATE(raw)
+    repaired = recover_referenced_correction(_HOSPITAL, _HOSPITAL_STATE, utterance, raw, exc.value)
+    if selected_time and selected_time.strip():
+        assert repaired is None
+    else:
+        assert repaired is not None and repaired[1] == "referenced_correction"
+        assert _VALIDATE(repaired[0]) == {
+            **raw,
+            "user_action": "continue_collecting",
+            "date": "2041년 5월 6일",
+            "selected_time": None,
+        }

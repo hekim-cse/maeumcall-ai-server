@@ -181,10 +181,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--blocks-root", type=Path, required=True)
     parser.add_argument("--expected-checkout", required=True, help="Full frozen Git commit ID")
+    parser.add_argument(
+        "--protocol", type=Path, default=PROTOCOL, help="Protocol used for this run"
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     private_write(
-        args.output, aggregate(args.blocks_root, expected_checkout=args.expected_checkout)
+        args.output,
+        aggregate(
+            args.blocks_root,
+            expected_checkout=args.expected_checkout,
+            protocol_path=args.protocol,
+        ),
     )
 
 

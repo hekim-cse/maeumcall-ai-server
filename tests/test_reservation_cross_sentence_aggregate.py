@@ -5,10 +5,14 @@ from hashlib import sha256
 import pytest
 
 from experiments.release_schema_constraint import reservation_cross_sentence_aggregate as scoring
+from experiments.release_schema_constraint.multiturn_reconfirm_runner import (
+    SOURCE_PROVENANCE_VERSION,
+)
 from experiments.release_schema_constraint.reservation_transition_aggregate import (
     _planned_turns,
     _validate_protocol,
 )
+from scripts.seed_reservation_rg import seed_request
 
 
 @pytest.fixture
@@ -125,3 +129,140 @@ def test_stage_diagnostics_belongs_to_successful_applicable_arm(
     else:
         with pytest.raises(ValueError, match="invalid cross-sentence stage diagnostics"):
             scoring._check_cs_stage(row, arm, case, 1)
+
+
+def test_cli_replays_exact_protocol_bytes(cases, tmp_path, monkeypatch):
+    # The runner may accept equivalent protocol JSON whose byte hash differs.
+    protocol = json.loads(scoring.PROTOCOL.read_bytes())
+    custom = tmp_path / "alternate-protocol.json"
+    custom.write_text(json.dumps(protocol, separators=(",", ":")), encoding="utf-8")
+    protocol_hash = sha256(custom.read_bytes()).hexdigest()
+    assert protocol_hash != sha256(scoring.PROTOCOL.read_bytes()).hexdigest()
+    checkout = "a" * 40
+    monkeypatch.setattr(
+        "experiments.release_schema_constraint.reservation_transition_aggregate._verify_frozen_sources",
+        lambda _checkout, _sources: None,
+    )
+
+    def attach(block, name, payload, *, json_lines=False):
+        if json_lines:
+            encoded = "\n".join(json.dumps(row, ensure_ascii=False) for row in payload).encode()
+            suffix = "jsonl"
+        else:
+            encoded = json.dumps(payload, ensure_ascii=False).encode()
+            suffix = "json"
+        (block / f"{name}.{suffix}").write_bytes(encoded)
+        return sha256(encoded).hexdigest()
+
+    def response(case, fields):
+        return {
+            "response": "나머지 정보를 알려 주세요.",
+            "recommendedReplies": [],
+            "simulation": {"mode": "simulation", "externalEffect": False},
+            "conversationState": case["initial"]["conversation_state"],
+            "shouldEndCall": False,
+            "scenarioState": {
+                **fields,
+                "conversation_state": case["initial"]["conversation_state"],
+                "intent": "reservation",
+                "user_action": "continue_collecting",
+            },
+        }
+
+    for index in range(4):
+        offset = index * 6
+        group = cases[offset : offset + 6]
+        planned = _planned_turns(group, offset, scoring.ARMS)
+        block = tmp_path / f"block-{index}"
+        block.mkdir()
+        seeds = {
+            c["id"]: {
+                "request": seed_request(c["scenario"], c["seed_utterance"]),
+                "response": response(c, c["initial"]["fields"]),
+                "http_status": 200,
+            }
+            for c in group
+        }
+        rows = []
+        for arm, case, turn in planned:
+            seed = seeds[case["id"]]
+            plan = case["turns"][turn - 1]
+            previous = seed["response"] if turn == 1 else rows[-1]["response"]
+            history = [
+                {"role": "user", "text": case["seed_utterance"]},
+                {"role": "assistant", "text": seed["response"]["response"]},
+            ]
+            if turn == 2:
+                history.extend(
+                    [
+                        {"role": "user", "text": case["turns"][0]["user_message"]},
+                        {"role": "assistant", "text": previous["response"]},
+                    ]
+                )
+            request = seed_request(case["scenario"], plan["user_message"])
+            request.update(
+                history=history,
+                conversationState=previous["conversationState"],
+                scenarioState=previous["scenarioState"],
+            )
+            row = _row(case, turn, previous["scenarioState"], plan["expected_fields"])
+            row.update(
+                arm=arm,
+                scenario=case["scenario"],
+                request=request,
+                response=response(case, plan["expected_fields"]),
+                followup_field=None,
+                followup_question=None,
+            )
+            rows.append(row)
+        manifest = {
+            "checkout": checkout,
+            "source_worktree_clean": True,
+            "source_provenance_version": SOURCE_PROVENANCE_VERSION,
+            "source_sha256": {"synthetic_fixture.py": "b" * 64},
+            "case_block": index,
+            "arms": list(scoring.ARMS),
+            "schedule": [[arm, case["id"], turn] for arm, case, turn in planned],
+            "reviewed_dataset_sha256": protocol["reviewed_dataset_sha256"],
+            "protocol_sha256": protocol_hash,
+            "model_name": protocol["model_name"],
+            "model_revision": protocol["model_revision"],
+            "weights_sha256": protocol["model_weight_sha256"],
+            "model_artifact_sha256": protocol["model_artifact_sha256"],
+            "software": protocol["software"],
+        }
+        attach(
+            block,
+            "result",
+            {
+                "manifest_sha256": attach(block, "manifest", manifest),
+                "seeds_sha256": attach(block, "seeds", seeds),
+                "runtime_sha256": attach(block, "runtime", protocol["runtime"]),
+                "raw_sha256": attach(block, "raw", rows, json_lines=True),
+                "requests": len(rows),
+                "observed_requests": len(rows),
+                "http_errors": 0,
+                "model_calls": 0,
+            },
+        )
+
+    output = tmp_path / "aggregate.json"
+    argv = [
+        "aggregate",
+        "--blocks-root",
+        str(tmp_path),
+        "--expected-checkout",
+        checkout,
+        "--output",
+        str(output),
+    ]
+    monkeypatch.setattr("sys.argv", argv)
+    with pytest.raises(ValueError, match="freeze, source, model or runtime drift"):
+        scoring.main()
+    assert not output.exists()
+
+    monkeypatch.setattr("sys.argv", [*argv, "--protocol", str(custom)])
+    scoring.main()
+    result = json.loads(output.read_bytes())
+    assert result["protocol_sha256"] == protocol_hash
+    assert result["arms"]["baseline"]["overall"]["turns_planned"] == 28

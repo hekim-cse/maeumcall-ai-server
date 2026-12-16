@@ -182,17 +182,65 @@ def test_cross_sentence_fallback_runs_after_common_recovery_and_before_evidence(
     assert record["evidence_statuses"] == {"time": "ungrounded_role"}
 
 
-def test_malformed_output_is_never_salvaged_and_followup_is_unattempted(chat_client, cases):
+@pytest.mark.parametrize("arm", runner.ARMS)
+@pytest.mark.parametrize(
+    ("raw_override", "fields", "error_fragment"),
+    [
+        ("{}", {}, "response keys mismatch"),
+        (" \t\n", {}, "response must not be empty"),
+        (None, {"action": "change_unknown_field"}, "user_action must be one of"),
+        (None, {"action": " \t"}, "user_action must be one of"),
+        (None, {"unexpected_field": "값"}, "unexpected=['unexpected_field']"),
+    ],
+    ids=["missing-keys", "blank-completion", "illegal-enum", "blank-action", "extra-key"],
+)
+def test_malformed_output_is_never_salvaged_and_followup_is_unattempted(
+    chat_client, cases, arm, raw_override, fields, error_fragment
+):
     case = cases[4]
     seed = seed_dialogue(chat_client, case)
-    first, second = runner.run_dialogue(chat_client, lambda _: "{}", "both", case, seed)
+    raw = raw_override if raw_override is not None else _completion(case, **fields)
+    prompts = []
+
+    def provider(messages):
+        prompts.append(messages[-1]["content"])
+        return raw
+
+    first, second = runner.run_dialogue(chat_client, provider, arm, case, seed)
     assert first["http_status"] == 502
+    assert first["response"]["error"]["code"] == "AI_RESPONSE_VALIDATION_FAILED"
     assert len(first["model_calls"]) == 2
+    assert len(prompts) == 2
+    assert error_fragment in prompts[1]
     assert second["skip_reason"] == "prior_turn_failed"
     assert second["request"] is second["http_status"] is second["elapsed_seconds"] is None
     for row in (first, second):
         assert row["recovery_reason"] is None
         assert row["span_statuses"] == row["reference_statuses"] == row["evidence_statuses"] == {}
+
+
+@pytest.mark.parametrize("arm", ("reference", "both"))
+def test_referenced_correction_treats_blank_selected_time_as_native_null(chat_client, cases, arm):
+    case = cases[2]
+    seed = seed_dialogue(chat_client, case)
+    result = []
+    for selected_time in (None, " \t\n"):
+        raw = _completion(case, "change_date", date="2037-01-26", selected_time=selected_time)
+        result.append(
+            next(runner.run_dialogue(chat_client, lambda _, raw=raw: raw, arm, case, seed))
+        )
+
+    null, blank = result
+    assert null["http_status"] == blank["http_status"] == 200
+    assert null["response"] == blank["response"]
+    assert null["recovery_reason"] == blank["recovery_reason"] == "referenced_correction"
+    assert null["reference_statuses"] == blank["reference_statuses"] == {"date": "linked"}
+    assert null["span_statuses"] == blank["span_statuses"]
+    assert null["evidence_statuses"] == blank["evidence_statuses"] == {}
+    assert len(null["model_calls"]) == len(blank["model_calls"]) == 1
+    state = blank["response"]["scenarioState"]
+    assert state["selected_time"] is None
+    assert _equivalent("date", state["date"], "2037-01-26")
 
 
 def test_ambiguous_reference_holds_and_followup_uses_same_arm_actual_state(chat_client, cases):

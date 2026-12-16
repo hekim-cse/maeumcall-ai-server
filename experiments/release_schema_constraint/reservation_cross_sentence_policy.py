@@ -78,8 +78,9 @@ _EXPLICIT_NAME = re.compile(
     r"^\s*(?:은|는|이|가)\s+(?P<name>[가-힣]{2,5})(?=\s*(?:입니다|이에요|예요))"
 )
 _CHOICE = re.compile(
-    r"(?:또는|혹은|이랑|두\s*가지|중에|하나를\s*고르|(?<=[가-힣])(?:과|와)\s+[가-힣])"
+    r"(?:또는|혹은|이랑|이나(?=\s)|두\s*가지|중에|하나를\s*고르|(?<=[가-힣])(?:과|와)\s+[가-힣])"
 )
+_BACKWARD_WITHDRAWAL = re.compile(r"(?:그|방금|앞(?:서|에서))\s*(?:변경|정정|수정|요청)")
 
 
 @dataclass(frozen=True)
@@ -110,15 +111,13 @@ def _reference_fields(
     )
 
 
-def _candidate_mentions(field: str, clause: str) -> list[tuple[object, str]]:
+def _candidate_mentions(field: str, clause: str) -> list[tuple[object | None, str]]:
     anchor = _ROLE_CUES[field].search(clause)
     if anchor is None or _OTHER_ROLE.search(clause) or _REFERENCE.search(clause):
         return []
     tail = clause[anchor.end() :]
     if field in TYPED_FIELDS:
-        return [
-            (value, source) for source, value in _source_mentions(field, tail) if value is not None
-        ]
+        return [(value, source) for source, value in _source_mentions(field, tail)]
     if field == "designer":
         return [(person[0], person[0]) for person in _PERSON.finditer(tail)]
     if field == "user_name" and (match := _EXPLICIT_NAME.match(tail)) is not None:
@@ -134,6 +133,7 @@ def _resolve_reference(
     if external:
         return _Link("missing")
     candidates: dict[object, str] = {}
+    unresolved = 0
     for clause, mark in before:
         mentions = _candidate_mentions(field, clause)
         if not mentions:
@@ -145,12 +145,29 @@ def _resolve_reference(
             or (_UNCONFIRMED.search(clause) and not _CHOICE.search(clause))
         ):
             continue
-        candidates.update(mentions)
-        if _CHOICE.search(clause) or len(candidates) > 1:
+        candidates.update((value, source) for value, source in mentions if value is not None)
+        unresolved += sum(value is None for value, _ in mentions)
+        if _CHOICE.search(clause) or len(candidates) + unresolved > 1:
             return _Link("ambiguous")
     if not candidates:
         return _Link("missing")
     return _Link("linked", next(iter(candidates.values())))
+
+
+def _later_withdraws(field: str, fields: tuple[str, ...], later: list[tuple[str, str]]) -> bool:
+    follows_reference = True
+    for text, mark in later:
+        if "?" in mark or "？" in mark or _OTHER_ROLE.search(text):
+            continue
+        targets = {name for name in fields if _ROLE_CUES[name].search(text)}
+        if _WITHDRAWAL.search(text) and (
+            field in targets
+            or (not targets and follows_reference and _BACKWARD_WITHDRAWAL.search(text))
+        ):
+            return True
+        if _REQUEST.search(text):
+            follows_reference = False
+    return False
 
 
 def _links(operation: str, state: str, utterance: str) -> dict[str, _Link]:
@@ -180,11 +197,12 @@ def _links(operation: str, state: str, utterance: str) -> dict[str, _Link]:
                 continue
             field = targets[0]
             later = clauses[index + 1 :]
-            if any(_candidate_sources(field, text) and _REQUEST.search(text) for text, _ in later):
+            if any(
+                _candidate_sources(field, text + mark) and _REQUEST.search(text)
+                for text, mark in later
+            ):
                 continue
-            withdrawn = _WITHDRAWAL.search(clause) or any(
-                _WITHDRAWAL.search(text) and not _OTHER_ROLE.search(text) for text, _ in later
-            )
+            withdrawn = _WITHDRAWAL.search(clause) or _later_withdraws(field, fields, later)
             committed = bool(
                 _REQUEST.search(tail)
                 and not withdrawn
@@ -269,9 +287,9 @@ def recover_referenced_correction(
     links = _links(operation, state, utterance)
     if set(links) != {field} or links[field].value is None:
         return None
-    if raw["selected_time"] is not None:
+    if (raw["selected_time"] or "").strip():
         return None
-    siblings = {key for key in spec.field_names - {field} if raw[key] is not None}
+    siblings = {key for key in spec.field_names - {field} if (raw[key] or "").strip()}
     if any(
         _canonical(key, raw[key]) in _candidate_sources(key, utterance)
         or _supports_correction(operation, key, raw[key], utterance)
