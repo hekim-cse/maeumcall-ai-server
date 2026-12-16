@@ -313,6 +313,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | [예약 필드 역할과 확정 표현 비교](docs/portfolio/release_reservation_role_commitment_result.md) | 사용자 검수 RC16 고정 후보에서 오승인 16→13/16, 정확 승인 8/8 유지. 정확 보류 1/8로 사전 기준 미달 |
 | [예약 후보별 근거 선택](docs/portfolio/release_reservation_candidate_evidence_result.md) | EV16 고정 후보에서 두 근거 선택 시 오승인 14→16/16, 역할 근거 10/24·확정 근거 3/16 정확. 운영 적용 보류 |
 | [예약 근거 순서와 공란 표기 비교](docs/portfolio/release_reservation_evidence_order_result.md) | ON16에서 목록 역순에 따라 ID 1 선택 감소. ‘근거 없음’ 표기에서 오승인 15→1/16, 정확 승인 8→2·1/8로 운영 적용 보류 |
+| [예약 4개 시나리오 필드 재확인](docs/portfolio/release_reservation_multiturn_reconfirm_result.md) | MU12 기존 Kanana, 전체 턴 상태 성공 4/12 → 4/12, 첫 턴 오갱신 2/8 → 1/8, 필드 재확인 0/4 → 3/4. 운영 적용 보류 |
 
 A/S 안전과 예약 성능의 실험별 수치·비교 조건·의사결정 및 이전 검증 기록은 **[모델 평가 및 검증 이력](docs/portfolio/evaluation_history.md)**에서 확인할 수 있습니다. AI 작성·사용자 검수 개발 평가를 실제 사용자 전체 정확도나 공식 출시 성과로 일반화하지 않습니다. 출시 기준은 [평가 계획](docs/portfolio/release_dialogue_evaluation_plan.md)과 [열린 이슈 #193](https://github.com/hekim-cse/maeumcall-ai-server/issues/193)에서 관리합니다.
 
