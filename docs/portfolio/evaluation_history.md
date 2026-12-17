@@ -132,6 +132,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](nlu_internal_test80_verifie
 | [예약 앞 문장 참조와 필드 근거](release_reservation_cross_sentence_result.md) | CS24 기준·참조·근거·결합 비교. 502 2/28 / 0/28 / 2/28 / 0/28, 정정 14/20 / 16/20 / 7/20 / 13/20, 전체 턴 성공 9/24 / 15/24 / 11/24 / 17/24. 개발 평가 |
 | [명시적 예약 정정과 담당자 호칭](release_reservation_correction_honorific_result.md) | EC·EH 예약 개발 평가. 결합 조건에서 정정 0/12 → 9/12, 담당자 저장값 정확 일치 3/6 → 6/6, 대화 성공 6/22 → 18/22. 502는 조건마다 3/25 |
 | [예약 시각 정정과 대안 선택 계약](release_reservation_time_contract_result.md) | RT20 4조건 개발 평가. 결합 조건 502 7/23 → 4/24, 시간 정정 9/12 → 10/12. 보류 오갱신 4/8, 대안 0/4. 이전 EC 502 3건은 저장 응답 재생에서 200으로 복구 |
+| [예약 대안 선택과 철회 검증](release_reservation_alternative_selection_result.md) | AT24 개발 평가. 서버 검증·복구만 적용해 대안 선택 2/12 → 12/12, 502 16/25 → 2/28. RT 502 네 건은 저장 응답 재생에서 200으로 복구 |
 
 ## 구조화 NLU 안내에서 이전한 보조 관측 기록
 
