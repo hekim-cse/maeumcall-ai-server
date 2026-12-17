@@ -50,7 +50,8 @@ _SCOPE_BLOCKERS = re.compile(
 )
 _PENDING_TAIL = re.compile(
     r"^(?:아\s*[,，]\s*)?(?:아직|우선|일단)\s*"
-    r"(?:확정|결정|정한\s*건|변경|정정)(?:은|는|이)?\s*(?:아니|안|하지\s*않)"
+    r"(?:(?:확정|결정|정한\s*건|변경|정정)(?:은|는|이)?\s*(?:아니|안|하지\s*않)|"
+    r"(?:고민|검토)\s*중(?:이에요|입니다)?\s*$)"
 )
 _KEEP_BOOKING = re.compile(
     r"^(?:제\s+|이번\s*)?예약(?:은|을)\s*(?:원래\s*)?(?:그대로|기존대로)\s*"
@@ -93,11 +94,21 @@ def _sentences(utterance: str) -> Iterator[tuple[str, str, str, bool]]:
 
 
 def _withdrawn(field: str, fields: tuple[str, ...], later: str) -> bool:
-    return _later_withdraws(field, fields, _clauses(later)) or any(
-        _PENDING_TAIL.match(clause.strip()) or _KEEP_BOOKING.fullmatch(clause.strip())
-        for clause, mark in _clauses(later)
-        if not set(mark) & {"?", "？"}
-    )
+    clauses = _clauses(later)
+    if _later_withdraws(field, fields, clauses):
+        return True
+    # A later field mention can set the topic for a following pending answer,
+    # including when that field was introduced in a question.
+    topic = {field}
+    for clause, mark in clauses:
+        topic = {key for key in fields if _FIELD_ROLE[key].search(clause)} or topic
+        if set(mark) & {"?", "？"}:
+            continue
+        if _KEEP_BOOKING.fullmatch(clause.strip()) or (
+            topic == {field} and _PENDING_TAIL.match(clause.strip())
+        ):
+            return True
+    return False
 
 
 def _explicit_candidates(
@@ -195,7 +206,12 @@ def _normalize_designer(
     fields = _CONTEXT[operation][3]
     pattern = re.compile(rf"(?<![0-9A-Za-z가-힣]){re.escape(name)}\s*선생님")
     for clause, mark, later, quoted in _sentences(utterance):
-        if quoted or _OTHER_ROLE.search(clause) or _THIRD_PARTY.search(clause):
+        if (
+            quoted
+            or _SCOPE_BLOCKERS.search(clause)
+            or _OTHER_ROLE.search(clause)
+            or _THIRD_PARTY.search(clause)
+        ):
             continue
         if _withdrawn("designer", fields, later):
             continue

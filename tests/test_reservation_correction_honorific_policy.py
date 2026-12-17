@@ -71,6 +71,7 @@ def test_existing_evidence_rejection_is_relaxed_for_the_proposed_value(
         "식사 예약 인원을 아홉 명으로 늘려 주세요. 방금 변경은 취소할게요.",
         "식사 예약 인원을 아홉 명으로 늘려 주세요. 예약은 그대로 둘게요.",
         "식사 예약 인원을 아홉 명으로 늘려 주세요. 아직 확정은 아니에요.",
+        "식사 예약 인원을 아홉 명으로 늘려 주세요. 혹시 지금 확정되는 건가요? 아직 고민 중이에요.",
         "“조카들이 온대요. 식사 예약 인원을 아홉 명으로 늘려 주세요.”라고 적혀 있어요.",
         "식사 예약 인원을 아홉 명으로 늘려 주세요?",
         "식사 예약 인원을 아홉 명으로 안 늘려 주세요.",
@@ -85,6 +86,18 @@ def test_pending_or_unrelated_proposal_stays_withheld(utterance):
     result, diagnostics = _evidence(_RESTAURANT, utterance, "party_size", "9명", "5명")
     assert result == {"user_action": "unknown", "party_size": None}
     assert diagnostics.get("party_size") != "explicit_correction"
+
+
+def test_pending_reply_about_a_later_field_does_not_block_the_confirmed_correction():
+    result, diagnostics = _evidence(
+        _RESTAURANT,
+        "식사 예약 인원을 아홉 명으로 늘려 주세요. 식사 날짜는 언제 알려드리면 되나요? 아직 고민 중이에요.",
+        "party_size",
+        "9명",
+        "5명",
+    )
+    assert result == {"user_action": "continue_collecting", "party_size": "9명"}
+    assert diagnostics == {"party_size": "explicit_correction"}
 
 
 def test_established_value_is_never_inferred_or_decreased_by_increase_command():
@@ -128,6 +141,21 @@ def test_name_is_canonicalized_only_after_full_surface_verification(surface, pro
 def test_title_only_unconfirmed_and_third_party_dont_normalize(utterance, proposal):
     result, diagnostics = _evidence(
         _SALON, utterance, "designer", proposal, "연하민", explicit=False, normalize=True
+    )
+    assert result == {"user_action": "unknown", "designer": None}
+    assert diagnostics["designer"] != "designer_honorific_normalized"
+
+
+@pytest.mark.parametrize("proposal", ["유다해", "유다해선생님"])
+def test_attached_honorific_does_not_bypass_a_comma_delimited_condition(proposal):
+    result, diagnostics = _evidence(
+        _SALON,
+        "일정이 맞으면, 제 시술 담당을 유다해선생님으로 바꿔 주세요.",
+        "designer",
+        proposal,
+        "연하민",
+        explicit=False,
+        normalize=True,
     )
     assert result == {"user_action": "unknown", "designer": None}
     assert diagnostics["designer"] != "designer_honorific_normalized"
