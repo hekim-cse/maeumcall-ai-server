@@ -251,7 +251,16 @@ def _check_tc_stage(row, arm, case, turn):
 
 
 def _read_block(
-    directory, index, cases, protocol, protocol_hash, data_hash, checkout, arms, check_stage
+    directory,
+    index,
+    cases,
+    protocol,
+    protocol_hash,
+    data_hash,
+    checkout,
+    arms,
+    check_stage,
+    check_seed=None,
 ):
     payloads = {
         key: (directory / f"{key}.{('jsonl' if key == 'raw' else 'json')}").read_bytes()
@@ -288,7 +297,8 @@ def _read_block(
         f"Block {index}: freeze, source, model or runtime drift",
     )
     _require(set(seeds) == {c["id"] for c in cases}, f"Block {index}: seed allocation drift")
-    bodies = {case["id"]: _check_seed(case, seeds[case["id"]]) for case in cases}
+    seed_validator = check_seed or _check_seed
+    bodies = {case["id"]: seed_validator(case, seeds[case["id"]]) for case in cases}
     _check_rows(rows, bodies, planned)
     for row, (arm, case, turn) in zip(rows, planned, strict=True):
         check_stage(row, arm, case, turn)
@@ -314,6 +324,7 @@ def _replay_archive(
     cohort,
     check_stage,
     validate_protocol=None,
+    check_seed=None,
 ):
     """Verify fixed evidence against the caller-supplied checkout without new inference."""
     _require(
@@ -350,6 +361,7 @@ def _replay_archive(
             expected_checkout,
             cohort.arms,
             check_stage,
+            check_seed,
         )
         rows.extend(part)
         source_sets.append(sources)

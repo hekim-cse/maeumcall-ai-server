@@ -258,7 +258,7 @@ def _prepare_runtime(protocol):
     return provider, artifacts, software, runtime
 
 
-def _measure(output, dialogues, provider, baseline_arm, dialogue_runner):
+def _measure(output, dialogues, provider, baseline_arm, dialogue_runner, seed_runner):
     from fastapi.testclient import TestClient
 
     import main
@@ -271,7 +271,7 @@ def _measure(output, dialogues, provider, baseline_arm, dialogue_runner):
             external_provider, "_call_openai_sync", side_effect=no_external_call
         ) as external:
             seeds = {
-                case["id"]: seed_dialogue(client, case)
+                case["id"]: seed_runner(client, case)
                 for arm, case in dialogues
                 if arm == baseline_arm
             }
@@ -322,6 +322,7 @@ def run_frozen_block(
     validate,
     schedule,
     dialogue_runner,
+    seed_runner=seed_dialogue,
 ) -> None:
     """Share frozen model setup, route seeding and evidence capture for reservation ablations."""
     checkout = _clean_checkout()
@@ -370,7 +371,7 @@ def run_frozen_block(
     output.mkdir(mode=0o700)
     private_write(output / "runtime.json", runtime)
     private_write(output / "manifest.json", manifest)
-    records = _measure(output, dialogues, provider, arms[0], dialogue_runner)
+    records = _measure(output, dialogues, provider, arms[0], dialogue_runner, seed_runner)
 
     if _clean_checkout() != checkout or any(
         _hash(ROOT / key) != sha for key, sha in source_sha.items()
