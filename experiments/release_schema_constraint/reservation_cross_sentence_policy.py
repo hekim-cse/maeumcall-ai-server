@@ -45,7 +45,8 @@ _WITHDRAWAL = re.compile(
     rf"(?:(?:취소|철회)\s*(?:{_AFFIRMATIVE_HADA}|부탁(?:합니다|드려요|드립니다)?)|"
     rf"없던\s*일로\s*{_AFFIRMATIVE_HADA}|"
     r"그대로\s*(?:두세요|둘게요|(?:유지|진행)해\s*주세[요욥])|"
-    r"(?:바꾸지|변경하지)\s*(?:마세요|말아\s*주세[요욥]|않을게요))\s*$"
+    r"(?:바꾸지|변경하지)\s*(?:마세요|말아\s*주세[요욥]|않을게요))"
+    r"(?:\s*(?:감사합니다|고맙습니다|감사해요|고마워요))?\s*$"
 )
 _PRE_ACTION_NEGATION = re.compile(r"(?<![가-힣])안\s*$")
 _REFERENCE = re.compile(
