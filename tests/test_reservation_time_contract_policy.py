@@ -114,6 +114,10 @@ def test_unmentioned_hallucinated_sibling_is_cleared_after_validation(action):
         "오후 5시 35분으로 시술 시각을 바꿀까 고민 중이에요.",
         "시술 시각을 오후 5시 35분으로 정정해 주세요. 잠깐만요, 방금 변경은 취소할게요.",
         "시술 시각을 오후 5시 35분으로 옮겨 주세요. 방금 변경은 취소하고 원래 잡은 시각으로 둘게요.",
+        "시술 시각을 오후 5시 35분으로 정정해 주세요. 이건 취소하겠습니다.",
+        "시술 시각을 오후 5시 35분으로 정정해 주세요. 아니 됐어요.",
+        "시술 시각을 오후 5시 35분으로 정정해 주세요. 아니, 됐어요.",
+        "시술 시각을 오후 5시 35분으로 정정해 주세요. 시술 시각 변경을 취소하겠습니다.",
         "시술 시각을 오후 5시 35분으로 정정해 주세요?",
         "메모에는 “시술 시각을 오후 5시 35분으로 정정해 주세요”라고 적었어요.",
     ],
@@ -142,6 +146,8 @@ def test_uncertain_quoted_or_withdrawn_time_revalidates_as_a_noop(utterance):
         ({"intent": "cancellation"}, _REQUEST),
         ({}, "시술은 그대로 둘게요. 오후 5시 35분으로 차량 배차를 옮겨 주세요."),
         ({}, "동료의 시술 시각을 오후 5시 35분으로 정정해 주세요."),
+        ({}, "아내 예약 시각을 오후 5시 35분으로 변경해 주세요."),
+        ({}, "남편의 예약 시각을 오후 5시 35분으로 변경해 주세요."),
         ({}, _REQUEST + " 미용실 예약 시각은 오후 6시 15분으로 변경해 주세요."),
         ({"date": "2038-08-23"}, _REQUEST + " 시술 날짜도 2038년 8월 23일로 바꿔 주세요."),
     ],
@@ -150,6 +156,46 @@ def test_malformed_unsupported_conflicting_or_grounded_sibling_delta_falls_throu
     raw_overrides, utterance
 ):
     assert _try_recover(_SALON, utterance, _delta(**raw_overrides)) is None
+
+
+@pytest.mark.parametrize(
+    "utterance",
+    [
+        _REQUEST + " 차량 예약을 취소하겠습니다.",
+        _REQUEST + " 차량 배차 문의도 했어요. 이건 취소하겠습니다.",
+        _REQUEST + " 이건 취소하지 마세요.",
+        "아내와 상의했고 제 시술 시각을 오후 5시 35분으로 정정해 주세요.",
+    ],
+)
+def test_unrelated_or_negated_withdrawal_does_not_veto_direct_correction(utterance):
+    delta, reason = _try_recover(_SALON, utterance, _delta())
+    assert reason == "collection_time_correction"
+    assert delta["time"] == _VALUE
+
+
+@pytest.mark.parametrize(
+    ("operation", "field", "value", "utterance"),
+    [
+        (
+            _SALON,
+            "time",
+            "오후 1시 35분",
+            "시술 시각을 오후 1시 35분으로 변경해 주세요. 아, 방금 말한 변경 요청은 없던 일로 해요.",
+        ),
+        (
+            "study_room_extraction",
+            "start_time",
+            "오후 4시 50분",
+            "방 시작 시각을 오후 4시 50분으로 변경해 주세요. 방금 변경은 취소하고 원래 잡은 시각으로 둘게요.",
+        ),
+    ],
+)
+def test_withdrawal_referring_back_to_change_keeps_old_time(operation, field, value, utterance):
+    raw = _delta(operation, field=field, value=value)
+    delta, reason = _try_recover(operation, utterance, raw)
+    assert reason == "collection_time_hold"
+    assert delta["user_action"] == "unknown"
+    assert delta[field] is delta["selected_time"] is None
 
 
 def test_native_alternative_selection_and_validation_are_untouched():

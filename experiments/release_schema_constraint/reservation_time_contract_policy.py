@@ -16,6 +16,7 @@ from experiments.release_schema_constraint.reservation_correction_honorific_poli
 from experiments.release_schema_constraint.reservation_cross_sentence_policy import (
     _OTHER_ROLE,
     _clauses,
+    _withdraws,
 )
 from experiments.release_schema_constraint.reservation_grounding import (
     TYPED_FIELDS,
@@ -66,7 +67,37 @@ _RETAIN_PREVIOUS_TIME = re.compile(
     r"(?:취소|철회)하고\s*(?:원래|기존)(?:\s*잡은\s*(?:시각|시간))?"
     r"\s*(?:으?로\s*)?(?:둘게요|할게요|진행해\s*주세[요욥])\s*$"
 )
+_FAMILY_BOOKING_OWNER = re.compile(
+    r"(?<![0-9A-Za-z가-힣])(?:아내|남편|배우자|어머니|아버지|엄마|아빠|부모님|자녀|아들|딸|누나|언니|형|오빠|동생)"
+    r"(?:의\s*|\s+)(?:미용실\s*|진료\s*|식사\s*|스터디룸\s*)?예약"
+)
+_LOCAL_WITHDRAWAL = re.compile(
+    r"^(?:이\s*(?:건|거는|것은|걸|거를|것을)|"
+    r"(?:방금|앞서)\s*말한\s*(?:변경|수정|정정)(?:\s*요청)?(?:은|는|을|를)?)"
+    r"\s*(?:취소|철회|없던\s*일)"
+)
+_DECLINED_CHANGE = re.compile(r"^아니\s*됐어요\s*$")
 _COMMA = re.compile(r"([,，]+)")
+
+
+def _adjacent_withdrawal(utterance: str) -> bool:
+    """Resolve a short retraction only against the immediately preceding correction."""
+    declined = False
+    for clause, mark in _clauses(utterance):
+        text = clause.strip()
+        if not text or text in {"아", "어", "음", "잠깐만요"}:
+            continue
+        if "?" in mark or "？" in mark:
+            return False
+        if text == "아니" and not declined:
+            declined = True
+            continue
+        return bool(
+            _DECLINED_CHANGE.fullmatch(text)
+            or (declined and text == "됐어요")
+            or (_LOCAL_WITHDRAWAL.search(text) and _withdraws(text))
+        )
+    return False
 
 
 def _time_evidence(operation: str, field: str, utterance: str) -> tuple[set[object], set[object]]:
@@ -77,7 +108,11 @@ def _time_evidence(operation: str, field: str, utterance: str) -> tuple[set[obje
         parts = _COMMA.split(sentence)
         for index in range(0, len(parts), 2):
             clause = parts[index]
-            if _OTHER_ROLE.search(clause) or _THIRD_PARTY.search(clause):
+            if (
+                _OTHER_ROLE.search(clause)
+                or _THIRD_PARTY.search(clause)
+                or _FAMILY_BOOKING_OWNER.search(clause)
+            ):
                 continue
             following = "".join(parts[index + 1 :]) + mark + later
             blocked = (
@@ -87,6 +122,7 @@ def _time_evidence(operation: str, field: str, utterance: str) -> tuple[set[obje
                 or _SCOPE_BLOCKERS.search(sentence)
                 or _NEGATED_CHANGE.search(sentence)
                 or _withdrawn(field, fields, following)
+                or _adjacent_withdrawal(following)
                 or any(
                     "?" not in punctuation
                     and "？" not in punctuation
