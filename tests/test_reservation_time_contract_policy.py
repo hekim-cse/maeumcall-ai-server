@@ -172,6 +172,7 @@ def test_malformed_unsupported_conflicting_or_grounded_sibling_delta_falls_throu
         _REQUEST + " 차량 예약을 취소하겠습니다.",
         _REQUEST + " 차량 배차 문의도 했어요. 이건 취소하겠습니다.",
         _REQUEST + " 이건 취소하지 마세요.",
+        _REQUEST + " 그건 다시 취소하지 마세요.",
         "아내와 상의했고 제 시술 시각을 오후 5시 35분으로 정정해 주세요.",
     ],
 )
@@ -211,6 +212,15 @@ def test_withdrawn_time_can_be_explicitly_requested_again():
     delta, reason = _try_recover(_SALON, utterance, _delta())
     assert reason == "collection_time_correction"
     assert delta["time"] == _VALUE
+
+
+def test_repeated_withdrawal_scopes_to_the_latest_request_of_the_same_time():
+    utterance = (
+        f"{_REQUEST} 방금 변경은 취소할게요. 시술 시각을 17:35로 바꿔 주세요. 그건 다시 취소할게요."
+    )
+    delta, reason = _try_recover(_SALON, utterance, _delta())
+    assert reason == "collection_time_hold"
+    assert delta["time"] is delta["selected_time"] is None
 
 
 @pytest.mark.parametrize(
