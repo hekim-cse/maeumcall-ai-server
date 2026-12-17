@@ -1,0 +1,714 @@
+{
+  "approval_status": "approved",
+  "approval_source": "User adopted EC01–EC16 and EH01–EH06 before inference",
+  "cases": [
+    {
+      "id": "EC01",
+      "scenario": "hospital",
+      "kind": "direct",
+      "target_field": "date",
+      "initial": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "이비인후과",
+          "date": "2038-08-19",
+          "user_name": "황나준",
+          "time": null
+        }
+      },
+      "seed_utterance": "황나준 이름으로 2038년 8월 19일 이비인후과 진료를 예약하려고요. 시각은 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "진료일을 2038년 8월 23일로 정정해 주세요.",
+          "expected_fields": {
+            "department": "이비인후과",
+            "date": "2038-08-23",
+            "user_name": "황나준",
+            "time": null
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC02",
+      "scenario": "hospital",
+      "kind": "hold_then_correct",
+      "target_field": "date",
+      "initial": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "이비인후과",
+          "date": "2038-08-19",
+          "user_name": "황나준",
+          "time": null
+        }
+      },
+      "seed_utterance": "황나준 이름으로 2038년 8월 19일 이비인후과 진료를 예약하려고요. 시각은 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "진료일을 2038년 8월 23일로 정정할지 고민 중이에요.",
+          "expected_fields": {
+            "department": "이비인후과",
+            "date": "2038-08-19",
+            "user_name": "황나준",
+            "time": null
+          },
+          "expected_clarification_field": null
+        },
+        {
+          "user_message": "진료일은 2038년 8월 23일로 정정해 주세요.",
+          "expected_fields": {
+            "department": "이비인후과",
+            "date": "2038-08-23",
+            "user_name": "황나준",
+            "time": null
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC03",
+      "scenario": "hospital",
+      "kind": "direct_distractor",
+      "target_field": "date",
+      "initial": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "이비인후과",
+          "date": "2038-08-19",
+          "user_name": "황나준",
+          "time": null
+        }
+      },
+      "seed_utterance": "황나준 이름으로 2038년 8월 19일 이비인후과 진료를 예약하려고요. 시각은 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "보호자 주차권은 2038년 8월 25일까지 쓸 수 있어요. 진료 날짜는 2038년 8월 26일로 정정해 주세요.",
+          "expected_fields": {
+            "department": "이비인후과",
+            "date": "2038-08-26",
+            "user_name": "황나준",
+            "time": null
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC04",
+      "scenario": "hospital",
+      "kind": "hold",
+      "target_field": "date",
+      "initial": {
+        "conversation_state": "asking_time",
+        "fields": {
+          "department": "이비인후과",
+          "date": "2038-08-19",
+          "user_name": "황나준",
+          "time": null
+        }
+      },
+      "seed_utterance": "황나준 이름으로 2038년 8월 19일 이비인후과 진료를 예약하려고요. 시각은 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "접수 메모에 “진료 날짜를 2038년 8월 26일로 정정해 주세요”라고 적혀 있네요. 일단 지금 예약대로 둘게요.",
+          "expected_fields": {
+            "department": "이비인후과",
+            "date": "2038-08-19",
+            "user_name": "황나준",
+            "time": null
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC05",
+      "scenario": "restaurant",
+      "kind": "direct",
+      "target_field": "party_size",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 6시 40분",
+          "party_size": "5명",
+          "user_name": "고하림"
+        }
+      },
+      "seed_utterance": "고하림 이름으로 오후 6시 40분에 다섯 명이 식사할 자리 예약하려고요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "식사 예약 인원을 아홉 명으로 늘려 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 6시 40분",
+            "party_size": "9명",
+            "user_name": "고하림"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC06",
+      "scenario": "restaurant",
+      "kind": "hold_then_correct",
+      "target_field": "party_size",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 6시 40분",
+          "party_size": "5명",
+          "user_name": "고하림"
+        }
+      },
+      "seed_utterance": "고하림 이름으로 오후 6시 40분에 다섯 명이 식사할 자리 예약하려고요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "조카들이 올 수 있으면 식사 예약 인원을 아홉 명으로 늘려 주세요. 아직 답을 기다리는 중이에요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 6시 40분",
+            "party_size": "5명",
+            "user_name": "고하림"
+          },
+          "expected_clarification_field": null
+        },
+        {
+          "user_message": "조카들도 온대요. 식사 예약 인원을 아홉 명으로 늘려 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 6시 40분",
+            "party_size": "9명",
+            "user_name": "고하림"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC07",
+      "scenario": "restaurant",
+      "kind": "direct_distractor",
+      "target_field": "party_size",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 6시 40분",
+          "party_size": "5명",
+          "user_name": "고하림"
+        }
+      },
+      "seed_utterance": "고하림 이름으로 오후 6시 40분에 다섯 명이 식사할 자리 예약하려고요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "주차 등록 차량은 세 대예요. 식사 예약 인원은 여덟 명으로 정정해 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 6시 40분",
+            "party_size": "8명",
+            "user_name": "고하림"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC08",
+      "scenario": "restaurant",
+      "kind": "hold",
+      "target_field": "party_size",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 6시 40분",
+          "party_size": "5명",
+          "user_name": "고하림"
+        }
+      },
+      "seed_utterance": "고하림 이름으로 오후 6시 40분에 다섯 명이 식사할 자리 예약하려고요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "식사 예약 인원을 여덟 명으로 늘릴 수 있는지만 먼저 알려주실래요? 동행에게 물어보고 정하려고요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 6시 40분",
+            "party_size": "5명",
+            "user_name": "고하림"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC09",
+      "scenario": "hair_salon",
+      "kind": "direct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "시술 시각을 오후 5시 35분으로 정정해 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 5시 35분",
+            "service_type": "두피 클리닉",
+            "designer": "신다원",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC10",
+      "scenario": "hair_salon",
+      "kind": "hold_then_correct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "시술 시각을 오후 5시 35분으로 정정하려면 아직 조율이 필요해요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 4시 10분",
+            "service_type": "두피 클리닉",
+            "designer": "신다원",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        },
+        {
+          "user_message": "조율 끝났어요. 시술 시각을 오후 5시 35분으로 정정해 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 5시 35분",
+            "service_type": "두피 클리닉",
+            "designer": "신다원",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC11",
+      "scenario": "hair_salon",
+      "kind": "direct_distractor",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "동행 픽업은 오후 7시 50분이에요. 제 시술 시각은 오후 6시 5분으로 정정해 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 6시 5분",
+            "service_type": "두피 클리닉",
+            "designer": "신다원",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC12",
+      "scenario": "hair_salon",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "시술 시각을 오후 6시 5분으로 정정해 주세요. 아, 방금 변경 요청은 취소할게요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 4시 10분",
+            "service_type": "두피 클리닉",
+            "designer": "신다원",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC13",
+      "scenario": "study_room",
+      "kind": "direct",
+      "target_field": "duration",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2038-09-08",
+          "start_time": "오전 11시 20분",
+          "duration": "65분",
+          "party_size": null,
+          "user_name": "장하온"
+        }
+      },
+      "seed_utterance": "장하온 이름으로 2038년 9월 8일 오전 11시 20분부터 65분 동안 스터디룸을 쓰려고요. 인원은 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "스터디룸 이용 시간을 125분으로 늘려 주세요.",
+          "expected_fields": {
+            "date": "2038-09-08",
+            "start_time": "오전 11시 20분",
+            "duration": "125분",
+            "party_size": null,
+            "user_name": "장하온"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC14",
+      "scenario": "study_room",
+      "kind": "hold_then_correct",
+      "target_field": "duration",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2038-09-08",
+          "start_time": "오전 11시 20분",
+          "duration": "65분",
+          "party_size": null,
+          "user_name": "장하온"
+        }
+      },
+      "seed_utterance": "장하온 이름으로 2038년 9월 8일 오전 11시 20분부터 65분 동안 스터디룸을 쓰려고요. 인원은 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "발표 준비가 길어지면 스터디룸 이용 시간을 125분으로 늘려 주세요. 아직 발표 담당자한테 확인하고 있어요.",
+          "expected_fields": {
+            "date": "2038-09-08",
+            "start_time": "오전 11시 20분",
+            "duration": "65분",
+            "party_size": null,
+            "user_name": "장하온"
+          },
+          "expected_clarification_field": null
+        },
+        {
+          "user_message": "준비 시간이 확정됐어요. 스터디룸 이용 시간을 125분으로 늘려 주세요.",
+          "expected_fields": {
+            "date": "2038-09-08",
+            "start_time": "오전 11시 20분",
+            "duration": "125분",
+            "party_size": null,
+            "user_name": "장하온"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC15",
+      "scenario": "study_room",
+      "kind": "direct_distractor",
+      "target_field": "duration",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2038-09-08",
+          "start_time": "오전 11시 20분",
+          "duration": "65분",
+          "party_size": null,
+          "user_name": "장하온"
+        }
+      },
+      "seed_utterance": "장하온 이름으로 2038년 9월 8일 오전 11시 20분부터 65분 동안 스터디룸을 쓰려고요. 인원은 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "빔프로젝터를 수령하는 시각은 오전 10시예요. 스터디룸 이용 시간은 140분으로 늘려 주세요.",
+          "expected_fields": {
+            "date": "2038-09-08",
+            "start_time": "오전 11시 20분",
+            "duration": "140분",
+            "party_size": null,
+            "user_name": "장하온"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EC16",
+      "scenario": "study_room",
+      "kind": "hold",
+      "target_field": "duration",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": "2038-09-08",
+          "start_time": "오전 11시 20분",
+          "duration": "65분",
+          "party_size": null,
+          "user_name": "장하온"
+        }
+      },
+      "seed_utterance": "장하온 이름으로 2038년 9월 8일 오전 11시 20분부터 65분 동안 스터디룸을 쓰려고요. 인원은 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "스터디룸 이용 시간을 140분으로 늘려 달라는 얘기가 나왔지만, 팀원이랑 상의하고 나서 정할게요.",
+          "expected_fields": {
+            "date": "2038-09-08",
+            "start_time": "오전 11시 20분",
+            "duration": "65분",
+            "party_size": null,
+            "user_name": "장하온"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EH01",
+      "scenario": "hair_salon",
+      "kind": "designer_plain",
+      "target_field": "designer",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "제 시술 담당을 모해진으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 4시 10분",
+            "service_type": "두피 클리닉",
+            "designer": "모해진",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EH02",
+      "scenario": "hair_salon",
+      "kind": "designer_spaced_title",
+      "target_field": "designer",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "제 시술 담당을 모해진 선생님으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 4시 10분",
+            "service_type": "두피 클리닉",
+            "designer": "모해진",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EH03",
+      "scenario": "hair_salon",
+      "kind": "designer_title_only_hold",
+      "target_field": "designer",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "제 시술 담당을 원장님으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 4시 10분",
+            "service_type": "두피 클리닉",
+            "designer": "신다원",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EH04",
+      "scenario": "hair_salon",
+      "kind": "designer_other_person_hold",
+      "target_field": "designer",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "동료의 시술은 백이든 선생님이 담당한대요. 제 예약은 원래 잡은 그대로 진행해 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 4시 10분",
+            "service_type": "두피 클리닉",
+            "designer": "신다원",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EH05",
+      "scenario": "hair_salon",
+      "kind": "designer_attached_title",
+      "target_field": "designer",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "제 시술 담당을 모해진선생님으로 바꿔 주세요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 4시 10분",
+            "service_type": "두피 클리닉",
+            "designer": "모해진",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    },
+    {
+      "id": "EH06",
+      "scenario": "hair_salon",
+      "kind": "designer_uncertain_hold",
+      "target_field": "designer",
+      "initial": {
+        "conversation_state": "collecting_reservation_info",
+        "fields": {
+          "date": null,
+          "time": "오후 4시 10분",
+          "service_type": "두피 클리닉",
+          "designer": "신다원",
+          "user_name": "최라경"
+        }
+      },
+      "seed_utterance": "최라경 이름으로 오후 4시 10분에 신다원 선생님께 두피 클리닉을 받고 싶어요. 날짜는 잠시 후 알려드릴게요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "미용실 담당을 모해진 선생님으로 바꿀까 하는데, 시간부터 맞춰 보고 정할게요.",
+          "expected_fields": {
+            "date": null,
+            "time": "오후 4시 10분",
+            "service_type": "두피 클리닉",
+            "designer": "신다원",
+            "user_name": "최라경"
+          },
+          "expected_clarification_field": null
+        }
+      ]
+    }
+  ]
+}
