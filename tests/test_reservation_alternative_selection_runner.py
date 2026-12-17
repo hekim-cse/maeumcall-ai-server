@@ -73,15 +73,20 @@ def test_only_prompt_arms_change_system_message_and_only_server_arms_repair(clie
 
 
 @pytest.mark.parametrize("arm", run.ARMS)
-@pytest.mark.parametrize("invalid", ["blank", "enum", "extra"])
+@pytest.mark.parametrize("invalid", ["blank", "enum", "extra", "blank_selected_time"])
 def test_invalid_completion_uses_native_retry_and_skips_followup(client, cases, arm, invalid):
     case = cases[5]
-    seed = seed_rt_dialogue(client, case)
     selected = case["initial"]["alternative_times"][1]
+    if invalid == "blank_selected_time":
+        # An affirmative selection with a blank value must not invent a
+        # slot. Use a two-turn fixture so native follow-up skipping is visible.
+        case = {**case, "user_messages": [f"{selected}으로 할게요.", case["user_messages"][1]]}
+    seed = seed_rt_dialogue(client, case)
     raw = {
         "blank": " ",
         "enum": _completion(case, action="change_unrecognized", selected=selected),
         "extra": _completion(case, selected=selected, unsupported_field="값"),
+        "blank_selected_time": _completion(case, selected=" \t "),
     }[invalid]
     first, second = run.run_dialogue(client, lambda _: raw, arm, case, seed)
     assert first["http_status"] == 502

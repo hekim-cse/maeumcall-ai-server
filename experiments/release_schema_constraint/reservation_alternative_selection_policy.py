@@ -25,8 +25,8 @@ _HOURS = {
 }
 _DIGITS = dict(zip("일이삼사오육칠팔구", range(1, 10), strict=True))
 _CLOCK = re.compile(
-    r"(?<![0-9A-Za-z가-힣:])(?:(?P<colon_hour>[0-9]{1,2}):(?P<colon_minute>[0-9]{2})(?![0-9:])|"
-    r"(?:(?P<period>오전|오후|저녁)\s*)?"
+    r"(?<![0-9A-Za-z가-힣:])(?:(?P<period>오전|오후|저녁)\s*)?"
+    r"(?:(?P<colon_hour>[0-9]{1,2}):(?P<colon_minute>[0-9]{2})(?![0-9:])|"
     r"(?P<hour>[0-9]{1,2}|열\s*[한두]|다섯|여섯|일곱|여덟|아홉|[한두세네열])\s*시(?!간|각|점)"
     r"(?:\s*(?:(?P<minute>[0-9]{1,2}|[일이삼사오육칠팔구십]{1,3})\s*분|(?P<half>반)))?)"
 )
@@ -62,6 +62,10 @@ _ADJACENT_HOLD = re.compile(
     r"(?:아니\s*됐어요|아직\s*(?:(?:시간|시각)\s*선택은\s*)?"
     r"확정(?:은|이|한\s*건|된\s*건)?\s*아니(?:에요|예요))"
 )
+_ADJACENT_REFUSAL = re.compile(
+    r"(?:그|이)\s*(?:시각|시간|자리)\s*(?:선택(?:은|이|을)\s*하지|(?:은|는|을|를)?\s*선택하지)"
+    r"\s*말아\s*주세[요욥]"
+)
 _DECLINE_COMMA = re.compile(r"아니\s*[,，]\s*(?=됐어요\s*$)")
 _SLOT_ECHO = re.compile(r"^(?:그|해당)\s*(?:시각|시간|자리)(?:으?로|부터)")
 _FILLER = frozenset({"아", "어", "음", "잠시만요", "잠깐만요"})
@@ -87,20 +91,26 @@ def _minute_value(text: str) -> int | None:
 
 
 def _clock_value(match: re.Match[str]) -> tuple[int, int] | None:
-    if match["colon_hour"] is not None:
+    colon = match["colon_hour"] is not None
+    if colon:
         hour, minute = int(match["colon_hour"]), int(match["colon_minute"])
     else:
         token = re.sub(r"\s+", "", match["hour"])
         hour = int(token) if token.isascii() and token.isdigit() else _HOURS[token]
         minute = _minute_value(match["minute"]) if match["minute"] else (30 if match["half"] else 0)
-        period = match["period"]
-        if period:
-            if not 1 <= hour <= 12 or (period == "저녁" and hour == 12):
-                return None
-            hour = hour % 12 + (12 if period in {"오후", "저녁"} else 0)
-        elif 1 <= hour <= 12:
-            # A standalone '5시' can mean either offered half of the day.
+    period = match["period"]
+    if period:
+        afternoon = period in {"오후", "저녁"}
+        if period == "저녁" and hour == 12:
             return None
+        if 1 <= hour <= 12:
+            hour = hour % 12 + (12 if afternoon else 0)
+        elif not colon or (hour >= 12) != afternoon:
+            # A contradictory period on an explicit 24-hour clock is unresolved.
+            return None
+    elif not colon and 1 <= hour <= 12:
+        # An unqualified "5시" can mean either half of the day.
+        return None
     return (hour, minute) if minute is not None and 0 <= hour < 24 and 0 <= minute < 60 else None
 
 
@@ -120,7 +130,9 @@ def _offered_clocks(options: Sequence[str]) -> dict[tuple[int, int], str]:
 
 
 def _withdraw_selection(clause: str, *, follows_selection: bool) -> bool:
-    if follows_selection and _ADJACENT_HOLD.fullmatch(clause):
+    if follows_selection and (
+        _ADJACENT_HOLD.fullmatch(clause) or _ADJACENT_REFUSAL.fullmatch(clause)
+    ):
         return True
     action = _WITHDRAW_ACTION.search(clause)
     if action is None or _NEGATE_WITHDRAWAL.search(clause[: action.start()]):

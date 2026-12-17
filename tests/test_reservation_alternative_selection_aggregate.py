@@ -32,6 +32,12 @@ def _row(case, turn, *, status=200, latency=1.0, **changes):
     initial = case["initial"]
     state = expected["expected_state"]
     options = expected["expected_alternative_times"]
+    lookup = {
+        "availability_status": "unavailable",
+        "availability_reason": "requested_time_unavailable",
+        "availability_message_hint": "다른 시간에 이용할 수 있습니다.",
+    }
+    returned_lookup = dict.fromkeys(lookup) if state == "collecting_reservation_info" else lookup
     return {
         "case_id": case["id"],
         "turn": turn,
@@ -40,7 +46,7 @@ def _row(case, turn, *, status=200, latency=1.0, **changes):
             "scenarioState": {
                 **initial["fields"],
                 "alternative_times": initial["alternative_times"],
-                "availability_status": "unavailable",
+                **lookup,
                 "reservation_confirmed": False,
             },
         }
@@ -57,7 +63,7 @@ def _row(case, turn, *, status=200, latency=1.0, **changes):
                 "available_time": expected["expected_available_time"],
                 "reservation_confirmed": expected["expected_reservation_confirmed"],
                 "alternative_times": initial["alternative_times"] if options is None else options,
-                "availability_status": "unavailable",
+                **returned_lookup,
                 **changes,
             },
         }
@@ -131,6 +137,30 @@ def test_wrong_off_list_route_without_a_slot_is_not_false_approval(frozen):
     case = cases[2]
     row = _row(case, 1, user_action="unknown")
     result = scoring._score_turn(case, 1, row)
+    assert not result["checkpoint_matches"]
+    assert not result["false_approval"]
+
+
+@pytest.mark.parametrize("key", scoring._LOOKUP_METADATA)
+@pytest.mark.parametrize("case_index", [8, 14, 20])
+def test_non_hospital_off_list_clears_lookup_metadata_without_approving(frozen, key, case_index):
+    case = scoring.validate_reviewed_protocol(*frozen)[case_index]
+    row = _row(case, 1)
+    assert scoring._score_turn(case, 1, row)["checkpoint_matches"]
+
+    stale = row["request"]["scenarioState"][key]
+    result = scoring._score_turn(case, 1, _row(case, 1, **{key: stale}))
+    assert not result["checkpoint_matches"]
+    assert not result["false_approval"]
+
+
+@pytest.mark.parametrize("key", scoring._LOOKUP_METADATA)
+def test_hospital_off_list_preserves_incoming_lookup_metadata(frozen, key):
+    case = scoring.validate_reviewed_protocol(*frozen)[2]
+    row = _row(case, 1)
+    assert scoring._score_turn(case, 1, row)["checkpoint_matches"]
+
+    result = scoring._score_turn(case, 1, _row(case, 1, **{key: None}))
     assert not result["checkpoint_matches"]
     assert not result["false_approval"]
 

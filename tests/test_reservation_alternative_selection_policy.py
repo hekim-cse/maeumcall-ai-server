@@ -100,6 +100,38 @@ def test_canonical_selected_slot_handles_equivalent_clock_notation(utterance):
     assert reason == "alternative_selection_recovered"
 
 
+@pytest.mark.parametrize("clock", ["4:35", "오전 4:35"])
+def test_morning_colon_clock_selects_the_morning_offer(clock):
+    offer = "오전 4시 35분"
+    repaired, reason = _adapt(
+        _SALON, f"{clock}으로 잡아 주세요.", _delta(selected_time="04:35"), options=[offer]
+    )
+    assert repaired == _delta(selected_time=offer)
+    assert reason == "alternative_selection_recovered"
+
+
+@pytest.mark.parametrize("clock", ["16:35", "오후 4:35", "오후 16:35"])
+def test_afternoon_colon_clock_selects_the_afternoon_offer(clock):
+    offer = "오후 4시 35분"
+    repaired, reason = _adapt(
+        _SALON, f"{clock}으로 잡아 주세요.", _delta(selected_time="16:35"), options=[offer]
+    )
+    assert repaired == _delta(selected_time=offer)
+    assert reason == "alternative_selection_recovered"
+
+
+@pytest.mark.parametrize(
+    ("clock", "offer"),
+    [("오후 10:20", "오전 10시 20분"), ("오전 16:35", "오후 4시 35분")],
+)
+def test_period_is_never_dropped_to_match_an_incompatible_offer(clock, offer):
+    repaired, reason = _adapt(
+        _SALON, f"{clock}으로 잡아 주세요.", _delta(selected_time=offer), options=[offer]
+    )
+    assert repaired == _delta(action=_HOLD, selected_time=None)
+    assert reason == "alternative_unproven"
+
+
 @pytest.mark.parametrize(
     "utterance",
     [
@@ -134,6 +166,8 @@ def test_off_list_inquiry_never_selects_an_offered_or_unoffered_time(utterance, 
         "오후 5시 35분으로 할게요. 잠깐만요, 아직 확정은 아니에요.",
         "오후 5시 35분으로 할게요. 아니 됐어요.",
         "오후 5시 35분으로 할게요. 아니, 됐어요.",
+        "오후 5시 35분으로 할게요. 잠깐만요, 그 시간 선택은 하지 말아 주세요.",
+        "오후 5시 35분으로 할게요. 그 시각은 선택하지 말아 주세요.",
     ],
 )
 @pytest.mark.parametrize(
@@ -152,6 +186,7 @@ def test_explicit_withdrawal_overrides_valid_or_repairable_output(utterance, raw
         "저녁 모임도 조율 중이에요. 아직 확정은 아니에요.",
         "꽃다발 주문 얘기도 했어요. 아니, 됐어요.",
         "아직 확정은 아니에요?",
+        "꽃다발 받는 시간도 골랐어요. 그 시간 선택은 하지 말아 주세요.",
     ],
 )
 def test_unrelated_or_questioned_short_hold_does_not_cancel_earlier_time(phrase):
@@ -190,6 +225,7 @@ def test_native_valid_slot_is_withheld_without_matching_unique_commitment(uttera
         _delta(action="arbitrary_action"),
         _delta(intent="not_a_reservation_intent"),
         _delta(time=_VALUE, selected_time=None),
+        _delta(time=_VALUE, selected_time=" \t"),
     ],
 )
 def test_incompatible_or_unknown_model_fields_use_original_failure_path(raw):

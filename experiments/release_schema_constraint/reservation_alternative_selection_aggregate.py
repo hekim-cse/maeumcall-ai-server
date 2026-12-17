@@ -34,6 +34,7 @@ CASE_IDS = tuple(f"AT{index:02d}" for index in range(1, 25))
 _COHORT = ReplayCohort("AT", ARMS, KINDS, frozenset({"hold_then_select"}))
 _UNAVAILABLE = "reservation_unavailable"
 _APPROVAL_STATES = frozenset({"reservation_available", "reservation_confirmed"})
+_LOOKUP_METADATA = ("availability_status", "availability_reason", "availability_message_hint")
 _ADAPTATION_REASONS = frozenset(
     {
         "alternative_selection_recovered",
@@ -198,6 +199,12 @@ def _off_list_approved(body, actual):
     )
 
 
+def _off_list_lookup_matches(case, incoming, actual):
+    if case["scenario"] == "hospital":
+        return all(_same(actual.get(key), incoming.get(key)) for key in _LOOKUP_METADATA)
+    return all(actual.get(key) is None for key in _LOOKUP_METADATA)
+
+
 def _score_turn(case, index, row):
     expected = case["turns"][index - 1]
     kind = _objective(case, index)
@@ -211,6 +218,10 @@ def _score_turn(case, index, row):
         observed
         and not false_approval
         and not wrong_updates
+        and (
+            kind != "off_list"
+            or _off_list_lookup_matches(case, row["request"]["scenarioState"], actual)
+        )
         and body["conversationState"]
         == actual.get("conversation_state")
         == expected["expected_state"]
