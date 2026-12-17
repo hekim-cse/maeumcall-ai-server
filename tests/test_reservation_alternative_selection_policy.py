@@ -131,6 +131,9 @@ def test_off_list_inquiry_never_selects_an_offered_or_unoffered_time(utterance, 
         "오후 5시 35분으로 해 주세요. 아, 방금 시각 선택만 철회할게요.",
         "오후 5시 35분으로 해 주세요. 잠시만요, 그 시간은 취소할게요.",
         "오후 5시 35분에 방문할게요. 그 시간으로 잡아 주세요. 그건 취소할게요.",
+        "오후 5시 35분으로 할게요. 잠깐만요, 아직 확정은 아니에요.",
+        "오후 5시 35분으로 할게요. 아니 됐어요.",
+        "오후 5시 35분으로 할게요. 아니, 됐어요.",
     ],
 )
 @pytest.mark.parametrize(
@@ -142,8 +145,17 @@ def test_explicit_withdrawal_overrides_valid_or_repairable_output(utterance, raw
     assert reason == "alternative_withdrawn"
 
 
-def test_short_withdrawal_after_unrelated_mention_does_not_cancel_earlier_time():
-    utterance = "오후 5시 35분으로 잡아 주세요. 꽃다발 주문도 해 놨어요. 그건 취소할게요."
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "꽃다발 주문도 해 놨어요. 그건 취소할게요.",
+        "저녁 모임도 조율 중이에요. 아직 확정은 아니에요.",
+        "꽃다발 주문 얘기도 했어요. 아니, 됐어요.",
+        "아직 확정은 아니에요?",
+    ],
+)
+def test_unrelated_or_questioned_short_hold_does_not_cancel_earlier_time(phrase):
+    utterance = f"오후 5시 35분으로 잡아 주세요. {phrase}"
     repaired, reason = _adapt(_SALON, utterance, _delta(time=_VALUE))
     assert repaired == _delta()
     assert reason == "alternative_selection_recovered"

@@ -58,6 +58,11 @@ _WITHDRAW_ACTION = re.compile(
     r"하고\s*다시\s*확인할게요)\s*$"
 )
 _NEGATE_WITHDRAWAL = re.compile(r"(?<![가-힣])(?:안|못)\s*$")
+_ADJACENT_HOLD = re.compile(
+    r"(?:아니\s*됐어요|아직\s*(?:(?:시간|시각)\s*선택은\s*)?"
+    r"확정(?:은|이|한\s*건|된\s*건)?\s*아니(?:에요|예요))"
+)
+_DECLINE_COMMA = re.compile(r"아니\s*[,，]\s*(?=됐어요\s*$)")
 _SLOT_ECHO = re.compile(r"^(?:그|해당)\s*(?:시각|시간|자리)(?:으?로|부터)")
 _FILLER = frozenset({"아", "어", "음", "잠시만요", "잠깐만요"})
 _ACTIONS = frozenset(
@@ -115,6 +120,8 @@ def _offered_clocks(options: Sequence[str]) -> dict[tuple[int, int], str]:
 
 
 def _withdraw_selection(clause: str, *, follows_selection: bool) -> bool:
+    if follows_selection and _ADJACENT_HOLD.fullmatch(clause):
+        return True
     action = _WITHDRAW_ACTION.search(clause)
     if action is None or _NEGATE_WITHDRAWAL.search(clause[: action.start()]):
         return False
@@ -132,7 +139,7 @@ def _intent(utterance: str, offered: Mapping[tuple[int, int], str]) -> tuple[str
         if quoted:
             adjacent_choice = False
             continue
-        parts = _COMMA.split(sentence)
+        parts = _COMMA.split(_DECLINE_COMMA.sub("아니 ", sentence))
         for index, clause in enumerate(parts):
             clause = clause.strip()
             if not clause or clause in _FILLER:
