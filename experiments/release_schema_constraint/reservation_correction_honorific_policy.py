@@ -113,12 +113,13 @@ def _withdrawn(field: str, fields: tuple[str, ...], later: str) -> bool:
 
 def _explicit_candidates(
     operation: str, field: str, utterance: str
-) -> dict[object, tuple[str, str | None]]:
-    """Find local assignments of a single typed span and mark scoped blockers."""
+) -> tuple[dict[object, tuple[str, str | None]], set[object]]:
+    """Separate current-booking assignments from values scoped to other roles."""
     if field not in TYPED_FIELDS:
-        return {}
+        return {}, set()
     fields = _CONTEXT[operation][3]
     candidates = {}
+    foreign_values = set()
     for clause, mark, later, quoted in _sentences(utterance):
         mentions = _source_mentions(field, clause)
         if len(mentions) != 1 or mentions[0][1] is None:
@@ -136,17 +137,14 @@ def _explicit_candidates(
             verb = assignment["verb"]
             if verb == "늘려" and field not in {"party_size", "duration"}:
                 continue
-            blocked = (
-                quoted
-                or set(mark) & {"?", "？"}
-                or _SCOPE_BLOCKERS.search(clause)
-                or _OTHER_ROLE.search(clause)
-                or _THIRD_PARTY.search(clause)
-            )
+            if _OTHER_ROLE.search(clause) or _THIRD_PARTY.search(clause):
+                foreign_values.add(value)
+                continue
+            blocked = quoted or set(mark) & {"?", "？"} or _SCOPE_BLOCKERS.search(clause)
             withdrawn = _withdrawn(field, fields, later)
             status = "withdrawn" if withdrawn else "unconfirmed" if blocked else None
             candidates[value] = (verb, status)
-    return candidates
+    return candidates, foreign_values
 
 
 def recover_explicit_correction(
@@ -173,19 +171,18 @@ def recover_explicit_correction(
     value = _canonical(field, raw[field]) if isinstance(raw.get(field), str) else None
     if value is None or (raw["selected_time"] or "").strip():
         return None
-    candidates = _explicit_candidates(operation, field, utterance)
+    candidates, _ = _explicit_candidates(operation, field, utterance)
     if set(candidates) != {value} or candidates[value][1] is not None:
         return None
     siblings = {key for key in spec.field_names - {field} if (raw[key] or "").strip()}
-    if any(
-        _canonical(key, raw[key]) in _candidate_sources(key, utterance)
-        or _supports_correction(operation, key, raw[key], utterance)
-        or any(
-            status is None for _, status in _explicit_candidates(operation, key, utterance).values()
-        )
-        for key in siblings
-    ):
-        return None
+    for key in siblings:
+        alternatives, _ = _explicit_candidates(operation, key, utterance)
+        if (
+            _canonical(key, raw[key]) in _candidate_sources(key, utterance)
+            or _supports_correction(operation, key, raw[key], utterance)
+            or any(status is None for _, status in alternatives.values())
+        ):
+            return None
     return {
         **raw,
         **dict.fromkeys(siblings),
@@ -246,7 +243,7 @@ def apply_correction_honorific_evidence(
         if not isinstance(proposal, str) or link_statuses.get(field) == "linked":
             continue
         if explicit_correction and field in TYPED_FIELDS:
-            candidates = _explicit_candidates(operation, field, utterance)
+            candidates, foreign_values = _explicit_candidates(operation, field, utterance)
             value = _canonical(field, proposal)
             if value in candidates:
                 verb, status = candidates[value]
@@ -264,6 +261,9 @@ def apply_correction_honorific_evidence(
                     status = "inconsistent_increase"
                 result[field] = None if status else proposal
                 evidence[field] = status or "explicit_correction"
+            elif value in foreign_values:
+                result[field] = None
+                evidence[field] = "ungrounded_role"
         if normalize_designer and operation == "hair_salon_extraction" and field == "designer":
             name, status = _normalize_designer(operation, utterance, proposal)
             if status is not None:

@@ -100,6 +100,30 @@ def test_pending_reply_about_a_later_field_does_not_block_the_confirmed_correcti
     assert diagnostics == {"party_size": "explicit_correction"}
 
 
+@pytest.mark.parametrize("other_count", ["아홉", "여덟"])
+@pytest.mark.parametrize("other_first", [False, True])
+def test_other_persons_request_does_not_overwrite_or_compete_with_the_current_booking(
+    other_count, other_first
+):
+    current = "제 식사 예약 인원을 아홉 명으로 늘려 주세요."
+    other = f"동료의 식사 예약 인원을 {other_count} 명으로 늘려 주세요."
+    utterance = " ".join((other, current) if other_first else (current, other))
+    result, diagnostics = _evidence(_RESTAURANT, utterance, "party_size", "9명", "5명")
+    assert result == {"user_action": "continue_collecting", "party_size": "9명"}
+    assert diagnostics == {"party_size": "explicit_correction"}
+
+
+def test_other_persons_value_is_withheld_when_the_base_gate_accepts_it():
+    utterance = (
+        "동료의 식사 예약 인원은 아홉 명이에요. 동료의 식사 예약 인원을 아홉 명으로 늘려 주세요."
+    )
+    baseline, _ = _evidence(_RESTAURANT, utterance, "party_size", "9명", "5명", explicit=False)
+    assert baseline["party_size"] == "9명"
+    result, diagnostics = _evidence(_RESTAURANT, utterance, "party_size", "9명", "5명")
+    assert result == {"user_action": "unknown", "party_size": None}
+    assert diagnostics == {"party_size": "ungrounded_role"}
+
+
 def test_established_value_is_never_inferred_or_decreased_by_increase_command():
     result, diagnostics = _evidence(
         _RESTAURANT, "식사 인원을 다섯 명으로 늘려 주세요.", "party_size", "5명", "9명"
