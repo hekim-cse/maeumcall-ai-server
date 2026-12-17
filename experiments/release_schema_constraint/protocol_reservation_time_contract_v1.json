@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "scope": "RT01–RT20 user-reviewed reservation time correction, hold, and alternative-state contract diagnostic",
+  "reviewed_dataset_sha256": "a8c9e131d6718e8411a99c6c33d81310377d33fed2ce13feb9fd4dd5a7d3d2c3",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "RT01",
+      1
+    ],
+    [
+      "RT02",
+      1
+    ],
+    [
+      "RT02",
+      2
+    ],
+    [
+      "RT03",
+      1
+    ],
+    [
+      "RT04",
+      1
+    ],
+    [
+      "RT05",
+      1
+    ],
+    [
+      "RT06",
+      1
+    ],
+    [
+      "RT07",
+      1
+    ],
+    [
+      "RT07",
+      2
+    ],
+    [
+      "RT08",
+      1
+    ],
+    [
+      "RT09",
+      1
+    ],
+    [
+      "RT10",
+      1
+    ],
+    [
+      "RT11",
+      1
+    ],
+    [
+      "RT12",
+      1
+    ],
+    [
+      "RT12",
+      2
+    ],
+    [
+      "RT13",
+      1
+    ],
+    [
+      "RT14",
+      1
+    ],
+    [
+      "RT15",
+      1
+    ],
+    [
+      "RT16",
+      1
+    ],
+    [
+      "RT17",
+      1
+    ],
+    [
+      "RT17",
+      2
+    ],
+    [
+      "RT18",
+      1
+    ],
+    [
+      "RT19",
+      1
+    ],
+    [
+      "RT20",
+      1
+    ]
+  ],
+  "block_size": 5,
+  "block_count": 4,
+  "arms": [
+    "baseline",
+    "prompt_only",
+    "recovery_only",
+    "combined"
+  ],
+  "order": "Four contiguous blocks of five cases, one block per scenario. Rotate arm order by global case position modulo four.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold after failed/incorrect T1.",
+  "design": "The EC/EH combined arm is common. Vary collection-scoped prompt clarification and proof-gated native contract recovery independently. Freeze server alternative options in the separately seeded unavailable state. Grade only the ensuing real provider turns.",
+  "acceptance": "Report HTTP 502 over attempts, planned unattempted turns, explicit correction with protected fields, planned and observed hold false updates, alternative selection and native state, all-turn dialogue success, and local P50/P95, overall and per scenario. Report EC09, EC10 first turn and EC12 separately with archived outputs.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}
