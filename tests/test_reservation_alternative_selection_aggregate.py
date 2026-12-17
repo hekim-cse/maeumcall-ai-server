@@ -141,7 +141,9 @@ def test_wrong_off_list_route_without_a_slot_is_not_false_approval(frozen):
     assert not result["false_approval"]
 
 
-@pytest.mark.parametrize("key", scoring._LOOKUP_METADATA)
+@pytest.mark.parametrize(
+    "key", ("availability_status", "availability_reason", "availability_message_hint")
+)
 @pytest.mark.parametrize("case_index", [8, 14, 20])
 def test_non_hospital_off_list_clears_lookup_metadata_without_approving(frozen, key, case_index):
     case = scoring.validate_reviewed_protocol(*frozen)[case_index]
@@ -154,7 +156,9 @@ def test_non_hospital_off_list_clears_lookup_metadata_without_approving(frozen, 
     assert not result["false_approval"]
 
 
-@pytest.mark.parametrize("key", scoring._LOOKUP_METADATA)
+@pytest.mark.parametrize(
+    "key", ("availability_status", "availability_reason", "availability_message_hint")
+)
 def test_hospital_off_list_preserves_incoming_lookup_metadata(frozen, key):
     case = scoring.validate_reviewed_protocol(*frozen)[2]
     row = _row(case, 1)
