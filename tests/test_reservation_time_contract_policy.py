@@ -106,6 +106,13 @@ def test_unmentioned_hallucinated_sibling_is_cleared_after_validation(action):
     assert delta["date"] is delta["designer"] is delta["selected_time"] is None
 
 
+def test_blank_selected_time_does_not_erase_proven_time():
+    delta, reason = _try_recover(_SALON, _REQUEST, _delta(selected_time=" \t"))
+    assert reason == "collection_time_correction"
+    assert delta["time"] == _VALUE
+    assert delta["selected_time"] is None
+
+
 @pytest.mark.parametrize(
     "utterance",
     [
@@ -138,6 +145,7 @@ def test_uncertain_quoted_or_withdrawn_time_revalidates_as_a_noop(utterance):
     [
         ({"selected_time": "17:25"}, _REQUEST),
         ({"time": None}, _REQUEST),
+        ({"time": " \t"}, _REQUEST),
         ({"time": "오후 5시쯤"}, _REQUEST),
         ({"user_action": "new_time"}, _REQUEST),
         ({"user_action": "select_alternative_time"}, _REQUEST),
@@ -196,6 +204,34 @@ def test_withdrawal_referring_back_to_change_keeps_old_time(operation, field, va
     assert reason == "collection_time_hold"
     assert delta["user_action"] == "unknown"
     assert delta[field] is delta["selected_time"] is None
+
+
+def test_withdrawn_time_can_be_explicitly_requested_again():
+    utterance = f"{_REQUEST} 방금 변경은 취소할게요. 시술 시각을 17:35로 바꿔 주세요."
+    delta, reason = _try_recover(_SALON, utterance, _delta())
+    assert reason == "collection_time_correction"
+    assert delta["time"] == _VALUE
+
+
+@pytest.mark.parametrize(
+    "ending",
+    [
+        "시술 시각을 17:35로 바꿀까 고민 중이에요.",
+        "시술 시각을 17:35로 바꿔 주세요. 아니, 됐어요.",
+    ],
+)
+def test_later_uncertain_or_withdrawn_repetition_keeps_old_time(ending):
+    utterance = f"{_REQUEST} 방금 변경은 취소할게요. {ending}"
+    delta, reason = _try_recover(_SALON, utterance, _delta())
+    assert reason == "collection_time_hold"
+    assert delta["user_action"] == "unknown"
+    assert delta["time"] is delta["selected_time"] is None
+
+
+def test_distinct_time_after_withdrawal_remains_ambiguous():
+    utterance = f"{_REQUEST} 방금 변경은 취소할게요. 시술 시각을 18:40으로 바꿔 주세요."
+    assert _try_recover(_SALON, utterance, _delta()) is None
+    assert _try_recover(_SALON, utterance, _delta(value="18:40")) is None
 
 
 def test_native_alternative_selection_and_validation_are_untouched():

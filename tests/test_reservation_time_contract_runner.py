@@ -83,10 +83,16 @@ def test_native_alternative_selection_is_preserved(client, cases, arm, index):
 
 
 @pytest.mark.parametrize("arm", runner.ARMS)
-def test_invalid_completion_does_not_rescue_or_start_followup(client, cases, arm):
+@pytest.mark.parametrize("invalid", ["blank", "enum", "extra_field"])
+def test_invalid_completion_does_not_rescue_or_start_followup(client, cases, arm, invalid):
     case = cases[11]
     seed = runner.seed_rt_dialogue(client, case)
-    rows = list(runner.run_dialogue(client, lambda _: " ", arm, case, seed))
+    raw = {
+        "blank": " ",
+        "enum": _completion(case, "change_unknown_field"),
+        "extra_field": _completion(case, unsupported_field="값"),
+    }[invalid]
+    rows = list(runner.run_dialogue(client, lambda _: raw, arm, case, seed))
     first, second = rows
     assert first["http_status"] == 502
     assert len(first["model_calls"]) == 2
@@ -94,3 +100,16 @@ def test_invalid_completion_does_not_rescue_or_start_followup(client, cases, arm
     assert second["skip_reason"] == "prior_turn_failed"
     assert second["http_status"] is None
     assert not second["model_calls"]
+
+
+@pytest.mark.parametrize("arm", runner.ARMS)
+def test_valid_retry_keeps_the_next_turn_reachable(client, cases, arm):
+    case = cases[11]
+    seed = runner.seed_rt_dialogue(client, case)
+    raw = iter([_completion(case, "change_unknown_field"), _completion(case), _completion(case)])
+    first, second = runner.run_dialogue(client, lambda _: next(raw), arm, case, seed)
+    assert first["http_status"] == second["http_status"] == 200
+    assert len(first["model_calls"]) == 2
+    assert len(second["model_calls"]) == 1
+    assert first["recovery_reason"] is second["recovery_reason"] is None
+    assert second["request"]["scenarioState"] == first["response"]["scenarioState"]

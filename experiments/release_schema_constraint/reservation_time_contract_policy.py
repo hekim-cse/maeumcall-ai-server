@@ -100,9 +100,9 @@ def _adjacent_withdrawal(utterance: str) -> bool:
     return False
 
 
-def _time_evidence(operation: str, field: str, utterance: str) -> tuple[set[object], set[object]]:
-    committed: set[object] = set()
-    withheld: set[object] = set()
+def _time_evidence(operation: str, field: str, utterance: str) -> dict[object, bool]:
+    """Track the latest commitment per value while retaining distinct candidates."""
+    candidates: dict[object, bool] = {}
     fields = _CONTEXT[operation][3]
     for sentence, mark, later, quoted in _sentences(utterance):
         parts = _COMMA.split(sentence)
@@ -142,10 +142,10 @@ def _time_evidence(operation: str, field: str, utterance: str) -> tuple[set[obje
                     if not _TIME_CHANGE.search(suffix):
                         continue
                     if blocked or len(mentions) != 1:
-                        withheld.add(value)
+                        candidates[value] = False
                     elif _TIME_REQUEST.fullmatch(suffix):
-                        committed.add(value)
-    return committed, withheld
+                        candidates[value] = True
+    return candidates
 
 
 def _could_be_grounded(field: str, value: str, utterance: str) -> bool:
@@ -203,11 +203,11 @@ def recover_collection_time_contract(
     ):
         return None
 
-    committed, withheld = _time_evidence(operation, field, utterance)
-    if committed | withheld != {proposal}:
+    candidates = _time_evidence(operation, field, utterance)
+    if candidates.keys() != {proposal}:
         return None
     repaired = {**raw, **dict.fromkeys(spec.field_names)}
-    if proposal in withheld:
+    if not candidates[proposal]:
         return {**repaired, "user_action": "unknown"}, "collection_time_hold"
     return {
         **repaired,
