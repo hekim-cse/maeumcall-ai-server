@@ -306,7 +306,14 @@ def _read_block(
 
 
 def _replay_archive(
-    blocks_root: Path, *, expected_checkout: str, reviewed, protocol_path, cohort, check_stage
+    blocks_root: Path,
+    *,
+    expected_checkout: str,
+    reviewed,
+    protocol_path,
+    cohort,
+    check_stage,
+    validate_protocol=None,
 ):
     """Verify fixed evidence against the caller-supplied checkout without new inference."""
     _require(
@@ -317,7 +324,12 @@ def _replay_archive(
     protocol_bytes = protocol_path.read_bytes()
     data_hash, protocol_hash = _sha(review_bytes), _sha(protocol_bytes)
     protocol = _load(protocol_bytes)
-    cases = _validate_protocol(_load(review_bytes), protocol, data_hash, cohort)
+    dataset = _load(review_bytes)
+    cases = (
+        _validate_protocol(dataset, protocol, data_hash, cohort)
+        if validate_protocol is None
+        else validate_protocol(dataset, protocol, data_hash)
+    )
     blocks = [f"block-{index}" for index in range(protocol["block_count"])]
     _require(
         {directory.name for directory in blocks_root.glob("block-*") if directory.is_dir()}

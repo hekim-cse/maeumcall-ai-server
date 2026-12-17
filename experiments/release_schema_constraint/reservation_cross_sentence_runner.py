@@ -75,7 +75,9 @@ def validate_inputs(reviewed: dict[str, Any], encoded: bytes, protocol: dict[str
     ]
 
 
-def _validator_hook(module, arm: str, record: dict[str, Any]):
+def _validator_hook(
+    module, arm: str, record: dict[str, Any], *, extra_recovery=None, field_evidence=None
+):
     from experiments.release_schema_constraint.reservation_cross_sentence_policy import (
         apply_context_field_evidence,
         apply_cross_sentence_reference,
@@ -88,6 +90,7 @@ def _validator_hook(module, arm: str, record: dict[str, Any]):
     utterance = request["userMessage"]
     use_reference = arm in {"reference", "both"}
     use_evidence = arm in {"evidence", "both"}
+    evidence_validator = field_evidence or apply_context_field_evidence
 
     def complete(messages, *, completion, validator, operation, **kwargs):
         def validate(parsed):
@@ -102,6 +105,8 @@ def _validator_hook(module, arm: str, record: dict[str, Any]):
                     repaired = recover_referenced_correction(
                         operation, state, utterance, parsed, error
                     )
+                if repaired is None and extra_recovery is not None:
+                    repaired = extra_recovery(operation, state, utterance, parsed, error)
                 if repaired is None:
                     raise
                 draft, recovery_reason = repaired
@@ -122,7 +127,7 @@ def _validator_hook(module, arm: str, record: dict[str, Any]):
 
             evidence = {}
             if use_evidence:
-                delta, evidence = apply_context_field_evidence(
+                delta, evidence = evidence_validator(
                     operation, state, utterance, request["scenarioState"], native, links
                 )
                 if delta != native:
@@ -147,6 +152,10 @@ def run_dialogue(client, provider, arm: str, case: dict[str, Any], seed: dict[st
     """Evaluate an arm with its own actual native replies and state."""
     if arm not in ARMS:
         raise ValueError(f"Unsupported CS condition {arm}")
+    yield from run_dialogue_with_hook(client, provider, arm, case, seed, _validator_hook)
+
+
+def run_dialogue_with_hook(client, provider, arm, case, seed, hook):
     scenario = case["scenario"]
     module, _ = _modules(scenario)
     previous_request, previous_body = seed["request"], seed["response"]
@@ -171,9 +180,7 @@ def run_dialogue(client, provider, arm: str, case: dict[str, Any], seed: dict[st
             "evidence_statuses": {},
         }
         if continuing:
-            with patch.object(
-                module, "complete_validated_json", _validator_hook(module, arm, record)
-            ):
+            with patch.object(module, "complete_validated_json", hook(module, arm, record)):
                 continuing = _post_turn(client, module, provider, arm, record)
             if record["http_status"] != 200:
                 record.update(
