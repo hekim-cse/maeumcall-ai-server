@@ -57,7 +57,7 @@ def validate_inputs(reviewed, encoded, protocol):
     ]
 
 
-def _variant_hook(module, arm, record):
+def _variant_hook(module, arm, record, *, proven_recovery=None):
     if arm == "baseline":
         return _validator_hook(module, "both", record)
     explicit = arm in {"correction_only", "combined"}
@@ -65,6 +65,7 @@ def _variant_hook(module, arm, record):
         module,
         "both",
         record,
+        proven_recovery=proven_recovery,
         extra_recovery=recover_explicit_correction if explicit else None,
         field_evidence=partial(
             apply_correction_honorific_evidence,

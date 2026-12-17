@@ -76,7 +76,13 @@ def validate_inputs(reviewed: dict[str, Any], encoded: bytes, protocol: dict[str
 
 
 def _validator_hook(
-    module, arm: str, record: dict[str, Any], *, extra_recovery=None, field_evidence=None
+    module,
+    arm: str,
+    record: dict[str, Any],
+    *,
+    proven_recovery=None,
+    extra_recovery=None,
+    field_evidence=None,
 ):
     from experiments.release_schema_constraint.reservation_cross_sentence_policy import (
         apply_context_field_evidence,
@@ -98,6 +104,21 @@ def _validator_hook(
             try:
                 native = validator(parsed)
             except ValueError as error:
+                if proven_recovery is not None:
+                    proven = proven_recovery(operation, state, utterance, parsed, error)
+                    if proven is not None:
+                        draft, reason = proven
+                        try:
+                            native = validator(draft)
+                        except (TypeError, ValueError):
+                            raise error from None
+                        record.update(
+                            recovery_reason=reason,
+                            span_statuses={},
+                            reference_statuses={},
+                            evidence_statuses={},
+                        )
+                        return native
                 # All conditions use XR recovery first (and its unmodified retry
                 # message if recovery fails). Reference-aware recovery is additive.
                 repaired = recover_contract_delta(operation, state, utterance, parsed, error)
