@@ -147,6 +147,18 @@ def _raw(operation=_RESTAURANT, **fields):
         (
             _RESTAURANT,
             _RESTAURANT_OPTIONS,
+            "오후 6시 20분이 후보 목록에 포함됐어?",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            "오후 6시 20분이 후보 목록에 포함되었어?",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
             f"{_READBACK} 그걸로 확인할게요.",
             "offered_check",
         ),
