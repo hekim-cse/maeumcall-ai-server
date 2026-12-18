@@ -108,6 +108,24 @@ def _raw(operation=_RESTAURANT, **fields):
             f"{_READBACK} 친구가 자기 예약에서 30분 늦게 가능한지 문의하고 있대요.",
             "offered_check",
         ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            "오후 6시 20분이 후보 목록에 있는지 다시 알려 주세요.",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            "오후 6시 20분도 대안 목록 안에 포함돼 있는지 확인해 주세요.",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            "오후 6시 20분이 선택지에 들어 있었나요?",
+            "offered_check",
+        ),
     ],
 )
 def test_recognized_hold_changes_only_action_and_validates(operation, options, utterance, reason):
@@ -132,6 +150,9 @@ def test_recognized_hold_changes_only_action_and_validates(operation, options, u
         f"{_READBACK} 그보다 30분 늦게도 자리가 있나요?",
         f"{_READBACK} 더 늦게도 자리가 있는지 확인해 주세요.",
         "오후 6시 20분은 도착 시각인가요 그리고 더 늦게도 자리가 있나요?",
+        "오후 6시 20분이 후보 목록에 있는지 그리고 더 늦게도 자리가 있는지 알려 주세요.",
+        "오후 6시 20분이 후보 목록에 있는지 다시 알려 주세요. 그보다 30분 늦게도 자리가 있나요?",
+        "오후 6시 45분이 후보 목록에 있는지 다시 알려 주세요.",
         f"{_ACTIVE} 그 시간은 됐어요. 오후 8시 10분에도 자리가 있나요?",
         f"{_ACTIVE} 오후 8시 10분에도 자리가 있나요? 그 시간 문의는 취소할게요.",
         f"{_ACTIVE} 그 시간 문의는 취소할까요?",
@@ -164,6 +185,8 @@ def test_competing_or_unproven_intent_preserves_native_transition(utterance):
         {"intent": _STATE},
         {"intent": None},
         {"selected_time": "오후 6시 20분"},
+        {"selected_time": ""},
+        {"time": "  "},
         {"party_size": 3},
         {"extra": None},
     ],

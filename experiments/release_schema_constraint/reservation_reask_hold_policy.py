@@ -56,8 +56,12 @@ _MEANING_QUESTION = re.compile(
 )
 _READBACK = re.compile(
     r"(?:맞나요|맞죠|이었죠|였죠|제대로\s*들었는지|잘\s*들었는지)|"
-    r"(?:선택지|목록|대안|후보)에\s*(?:들어\s*)?있었나요|"
     r"다시\s*(?:한\s*번\s*)?(?:말씀해|알려)\s*주(?:세[요욥]|실래요)"
+)
+_OFFERED_MEMBERSHIP = re.compile(
+    r"(?:선택지|목록|대안|후보)(?:\s*(?:목록|리스트))?\s*(?:안\s*)?에(?:도|는)?\s*"
+    r"(?:(?:들어\s*)?있(?:나요|을까요|는지|었나요|었는지)|"
+    r"포함\s*(?:돼\s*있(?:나요|는지)|됐(?:나요|는지)|되었(?:나요|는지)))"
 )
 _ORDINAL_OPTION = re.compile(
     r"(?:첫\s*(?:번째|시간|시각)|(?:두|세)\s*번째)|"
@@ -134,11 +138,18 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
                     reason = "reask_hold_withdrawal"
                 continue
             new_alternative = _NEW_ALTERNATIVE.search(clause)
-            availability_question = _ACTIVE_QUESTION.search(clause)
+            # A list membership question is a single cue. Strip only its span
+            # so a separate availability question in the same clause survives.
+            remaining, membership_checks = _OFFERED_MEMBERSHIP.subn(" ", clause)
+            availability_question = _ACTIVE_QUESTION.search(remaining)
             if (only_offered or (not sentence_values and _ORDINAL_OPTION.search(clause))) and (
                 not new_alternative
                 and not availability_question
-                and (_MEANING_QUESTION.search(clause) or _READBACK.search(clause))
+                and (
+                    membership_checks
+                    or _MEANING_QUESTION.search(clause)
+                    or _READBACK.search(clause)
+                )
             ):
                 if reason is None:
                     reason = "reask_hold_offered_check"
@@ -147,7 +158,7 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
             # a time entirely. The prior option check does not cancel that inquiry.
             if availability_question or (
                 (new_alternative or own_booking or values - offered.keys() or interrogative)
-                and _AVAILABILITY.search(clause)
+                and _AVAILABILITY.search(remaining)
             ):
                 active_inquiries += 1
                 adjacent_inquiry = True
@@ -174,10 +185,7 @@ def guard_reask_hold(
             raw["intent"] != "reservation"
             and not (spec.allows_null_intent and raw["intent"] is None)
         )
-        or any(
-            raw[field] is not None and (not isinstance(raw[field], str) or raw[field].strip())
-            for field in spec.field_names
-        )
+        or any(raw[field] is not None for field in spec.field_names)
     ):
         return None
     offered = _offered_clocks(alternative_times)
