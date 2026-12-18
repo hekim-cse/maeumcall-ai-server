@@ -134,6 +134,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](nlu_internal_test80_verifie
 | [예약 시각 정정과 대안 선택 계약](release_reservation_time_contract_result.md) | RT20 4조건 개발 평가. 결합 조건 502 7/23 → 4/24, 시간 정정 9/12 → 10/12. 보류 오갱신 4/8, 대안 0/4. 이전 EC 502 3건은 저장 응답 재생에서 200으로 복구 |
 | [예약 대안 선택과 철회 검증](release_reservation_alternative_selection_result.md) | AT24 개발 평가. 서버 검증·복구만 적용해 대안 선택 2/12 → 12/12, 502 16/25 → 2/28. RT 502 네 건은 저장 응답 재생에서 200으로 복구 |
 | [목록 밖 예약 시각 문의의 intent 복구](release_reservation_other_time_intent_result.md) | OT24 개발 평가. 목록 밖 정상 전이 6/8 → 7/8, 502 7/24 → 6/24. AT03·04는 저장 응답 재생에서 200으로 복구 |
+| [예약 시각 확인·철회 재문의 전이](release_reservation_reask_hold_result.md) | QH24 개발 평가. 정상 전이 15/24 → 21/24, 잘못된 재문의(관측) 6/13 → 0/13, 철회 오갱신(관측) 3/3 → 0/3, 502 3/24 유지 |
 
 ## 구조화 NLU 안내에서 이전한 보조 관측 기록
 
