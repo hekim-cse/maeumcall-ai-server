@@ -60,7 +60,14 @@ _TERMINATED_INQUIRY = re.compile(
 )
 _OUTSIDE_CONTEXT = re.compile(
     r"셔틀|픽업|택배|(?:자료|링크)\s*(?:전달|공유)|(?:케이크|안경|선물)\s*(?:수령|픽업|찾)|"
+    r"(?:회의|면담|면접|발표|공연)\s*(?:의\s*)?(?:시각|시간|일정|시작)|"
     r"다른\s*팀|(?:있|되|가능하)냐(?:고|는)|(?:묻|물어봤|문의했|질문했)"
+)
+_EXAMPLE_PREFIX = re.compile(r"(?:^|\s)(?:예(?:를\s*들(?:어|면)|시로)|가령)(?=\s|[,，])")
+_INQUIRY_AS_EXAMPLE = re.compile(
+    r"^\s*(?:방금|아까|앞서|지금)\s*(?:(?:말씀드린|말한|물어본)\s*)?"
+    r"(?:(?:시간|시각)\s*)?(?:문의|질문|말)(?:은|는|이|가)\s*(?:그냥\s*)?"
+    r"(?:예시(?:였|로\s*(?:말했|말씀드렸|든\s*거|여쭤봤))|예를\s*든\s*거)"
 )
 _CONDITIONAL_PREFIX = re.compile(
     r"(?:만약|아직|가정|조건부|미정|확인\s*중|(?:되|가능하|맞으)면|(?:안|못)\s+)"
@@ -81,7 +88,9 @@ def _proves_other_time_inquiry(
             continue
         if _TERMINATED_INQUIRY.search(sentence) or _ADJACENT_HOLD.fullmatch(sentence.strip()):
             return False
-        if _CONDITIONAL_PREFIX.search(sentence):
+        if inquiries and _INQUIRY_AS_EXAMPLE.search(sentence):
+            return False
+        if _EXAMPLE_PREFIX.search(sentence) or _CONDITIONAL_PREFIX.search(sentence):
             continue
 
         for clause in _COMMA.split(sentence):
