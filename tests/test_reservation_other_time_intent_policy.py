@@ -1,0 +1,155 @@
+from copy import deepcopy
+
+import pytest
+
+from experiments.release_schema_constraint.reservation_other_time_intent_policy import (
+    recover_other_time_intent,
+)
+from experiments.release_schema_constraint.schema import _FLAT
+from services.flow.reservation.hair_salon.llm_structured import (
+    _normalize_hair_salon_analysis_result,
+)
+from services.flow.reservation.hospital.llm_structured import _normalize_hospital_analysis_result
+from services.flow.reservation.restaurant.llm_structured import (
+    _normalize_restaurant_analysis_result,
+)
+from services.flow.reservation.study_room.llm_structured import (
+    _normalize_study_room_analysis_result,
+)
+
+_STATE = "reservation_unavailable"
+_OPTIONS = ("오전 9시 25분", "오후 1시 45분")
+_HOSPITAL = "hospital_extraction"
+_QUESTION = "오전 11시 55분에도 진료를 받을 수 있나요?"
+_HOSPITAL_ERROR = ValueError("intent must be reservation or null")
+_VALIDATORS = {
+    _HOSPITAL: _normalize_hospital_analysis_result,
+    "restaurant_extraction": _normalize_restaurant_analysis_result,
+    "hair_salon_extraction": _normalize_hair_salon_analysis_result,
+    "study_room_extraction": _normalize_study_room_analysis_result,
+}
+
+
+def _raw(operation=_HOSPITAL, state=_STATE, **changes):
+    return {
+        **_FLAT[operation].defaults,
+        "intent": state,
+        "user_action": "ask_other_time",
+        **changes,
+    }
+
+
+@pytest.mark.parametrize(
+    ("operation", "state", "utterance"),
+    [
+        (_HOSPITAL, _STATE, _QUESTION),
+        (_HOSPITAL, _STATE, "그 두 시간 말고 오전 10시 35분쯤에도 진료 가능한지 봐주실 수 있나요?"),
+        (_HOSPITAL, _STATE, "오후 4시 35분은 이동이 어려워요. 오후 3시 10분도 가능할까요?"),
+        (_HOSPITAL, "suggest_alternative", "오후 2시 10분에 진료 가능한지 확인해 주세요."),
+        (
+            "restaurant_extraction",
+            _STATE,
+            "오후 6시 45분에도 세 명이 앉을 자리가 있는지 봐주실래요?",
+        ),
+        (
+            "hair_salon_extraction",
+            _STATE,
+            "오후 3시 15분에도 다운펌을 받을 수 있는지 확인해 주실 수 있나요?",
+        ),
+        ("study_room_extraction", _STATE, "오후 3시 20분부터 쓸 수 있는지 확인해 주세요."),
+    ],
+)
+def test_proven_inquiry_changes_only_intent_and_passes_native_validation(
+    operation, state, utterance
+):
+    raw = _raw(operation, state, selected_time="  ")
+    original = deepcopy(raw)
+    validator = _VALIDATORS[operation]
+    with pytest.raises(ValueError) as failure:
+        validator(raw, conversation_state=state, alternative_times=_OPTIONS)
+    repaired, reason = recover_other_time_intent(
+        operation, state, utterance, _OPTIONS, raw, failure.value
+    )
+    assert repaired == {**original, "intent": "reservation"}
+    assert raw == original
+    assert reason == "other_time_intent_recovered"
+    result = validator(repaired, conversation_state=state, alternative_times=_OPTIONS)
+    assert result["user_action"] == "ask_other_time"
+    assert result["selected_time"] is None
+
+
+@pytest.mark.parametrize(
+    "utterance",
+    [
+        "오전 11시 55분은 셔틀이 도착하는 시각이에요.",
+        "오전 11시 55분에는 셔틀이 있나요?",
+        "오전 11시 55분도 진료가 가능하다고 들었어요.",
+        "친구가 오전 11시 55분에 진료 가능한지 물어봤대요.",
+        "아내 예약은 오전 11시 55분에도 가능한가요?",
+        "다른 팀 공지에 '오전 11시 55분에 진료 가능한가요?'라고 적혀 있어요.",
+        "오전 9시 25분도 가능한 시간 맞나요?",
+        "오전 11시 55분으로 예약할게요.",
+        "오전 11시 55분에 진료 가능한지는 확인하지 않으셔도 돼요.",
+        "오전 11시 55분에 진료 가능한지는 확인하지 마세요.",
+        "일정이 맞으면, 오전 11시 55분에도 진료를 받을 수 있나요?",
+        "오전인지 오후인지 모르겠는데 11시 55분에도 가능한가요?",
+        "오전 11시 55분이나 오후 3시 10분도 가능할까요?",
+        "오전 11시 55분도 가능할까요? 오후 3시 10분도 가능한가요?",
+        "오전 11시 55분도 가능할까요? 오후 1시 45분으로 예약할게요.",
+        "오전 11시 55분도 가능할까요? 그 시간으로 잡아 주세요.",
+        "오전 11시 55분도 가능할까요? 잠시만요, 방금 다른 시각 문의는 취소할게요.",
+        "오전 11시 55분도 가능할까요? 방금 여쭤본 시각은 확인하지 말아 주세요.",
+        "오전 11시 55분도 가능할까요? 지금 물어본 시작 시각은 확인을 보류해 주세요.",
+        "오전 11시 55분도 가능할까요? 아니, 됐어요.",
+    ],
+)
+def test_unproven_or_withdrawn_inquiry_does_not_repair_malformed_intent(utterance):
+    assert (
+        recover_other_time_intent(_HOSPITAL, _STATE, utterance, _OPTIONS, _raw(), _HOSPITAL_ERROR)
+        is None
+    )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"intent": "time_inquiry"},
+        {"intent": "suggest_alternative"},
+        {"user_action": "select_alternative_time"},
+        {"user_action": "ask_unknown_time"},
+        {"selected_time": "오전 9시 25분"},
+        {"time": "오전 11시 55분"},
+        {"date": "오늘"},
+        {"user_name": []},
+        {"unexpected": None},
+    ],
+)
+def test_exact_shape_and_intent_only_error_are_required(changes):
+    assert (
+        recover_other_time_intent(
+            _HOSPITAL, _STATE, _QUESTION, _OPTIONS, _raw(**changes), _HOSPITAL_ERROR
+        )
+        is None
+    )
+
+
+@pytest.mark.parametrize(
+    ("operation", "state", "options", "error"),
+    [
+        (_HOSPITAL, "asking_time", _OPTIONS, _HOSPITAL_ERROR),
+        ("restaurant_extraction", "suggest_alternative", _OPTIONS, _HOSPITAL_ERROR),
+        (_HOSPITAL, _STATE, (), _HOSPITAL_ERROR),
+        (_HOSPITAL, _STATE, ["오전 9시 25분", "09:25"], _HOSPITAL_ERROR),
+        (_HOSPITAL, _STATE, _OPTIONS, ValueError("invalid response keys")),
+        (_HOSPITAL, _STATE, _OPTIONS, TypeError("intent must be reservation or null")),
+    ],
+)
+def test_repair_does_not_relax_other_state_list_or_field_contracts(
+    operation, state, options, error
+):
+    assert (
+        recover_other_time_intent(
+            operation, state, _QUESTION, options, _raw(operation, state), error
+        )
+        is None
+    )

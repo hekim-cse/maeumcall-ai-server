@@ -1,0 +1,154 @@
+"""Repair the state name copied into intent on a proven off-list inquiry."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+from experiments.release_schema_constraint.reservation_alternative_selection_policy import (
+    _ADJACENT_HOLD,
+    _AFFIRM,
+    _AVAILABILITY,
+    _CLOCK,
+    _COMMA,
+    _FOREIGN_BOOKING,
+    _clock_value,
+    _offered_clocks,
+)
+from experiments.release_schema_constraint.reservation_correction_honorific_policy import (
+    _THIRD_PARTY,
+    _sentences,
+)
+from experiments.release_schema_constraint.reservation_cross_sentence_policy import _OTHER_ROLE
+from experiments.release_schema_constraint.reservation_time_contract_policy import (
+    _FAMILY_BOOKING_OWNER,
+)
+from experiments.release_schema_constraint.schema import _FLAT
+
+_ACTION = "ask_other_time"
+_REASON = "other_time_intent_recovered"
+_TIME_SUFFIX = r"\s*(?:쯤|경)?\s*(?:부터(?:도|는)?|에도|에는|에|도|은|는)?\s*"
+_DIRECT_QUESTION = r"(?:가능(?:하나요|한가요|할까요|합니까)|있(?:나요|을까요|습니까)|되나요)"
+_INDIRECT_QUESTION = (
+    r"(?:가능(?:한지|할지)|있(?:는지|을지)|되는지)\s*"
+    r"(?:확인해|알아봐|봐)\s*주(?:세[요욥]|실래요|실\s*수\s*있(?:나요|을까요))"
+)
+_BOOKING_CONTEXT = {
+    "hospital_extraction": r"(?:(?:재활\s*)?진료(?:를|가)?\s*)?(?:받을\s*수\s*)?",
+    "restaurant_extraction": r"(?:(?:[0-9]+|[한두세네]|다섯|여섯)\s*명이\s*앉을\s*)?(?:(?:식사|자리)(?:가|도|를)?\s*)?",
+    "hair_salon_extraction": (
+        r"(?:(?:시술|커트|염색|다운펌|펌)(?:을|를|이|가)?\s*)?"
+        r"(?:(?:시술\s*)?받을\s*수\s*)?"
+    ),
+    "study_room_extraction": (
+        r"(?:(?:시작할\s*수\s*있는\s*방(?:이|도)?|입실\s*가능한\s*방(?:이|도)?|"
+        r"(?:입실할|쓸|이용할|시작할)\s*수)\s*)?"
+    ),
+}
+_INQUIRY_TAILS = {
+    operation: re.compile(
+        rf"{_TIME_SUFFIX}{booking}(?:{_DIRECT_QUESTION}|{_INDIRECT_QUESTION})\s*$"
+    )
+    for operation, booking in _BOOKING_CONTEXT.items()
+}
+_TERMINATED_INQUIRY = re.compile(
+    r"(?:문의|질문|확인|조회|확정)(?:은|는|을|를|이|도)?\s*"
+    r"(?:취소|철회|보류|하지\s*(?:않|말)|안\s*해|(?:안|못)\s*하|아니)|"
+    r"(?:취소|철회|보류)\s*(?:할[게래]요|하겠습니다|해\s*주세[요욥])\s*$|"
+    r"아니\s*[,，]?\s*됐어요"
+)
+_OUTSIDE_CONTEXT = re.compile(
+    r"셔틀|픽업|택배|(?:자료|링크)\s*(?:전달|공유)|(?:케이크|안경|선물)\s*(?:수령|픽업|찾)|"
+    r"다른\s*팀|(?:있|되|가능하)냐(?:고|는)|(?:묻|물어봤|문의했|질문했)"
+)
+_CONDITIONAL_PREFIX = re.compile(
+    r"(?:만약|아직|가정|조건부|미정|확인\s*중|(?:되|가능하|맞으)면|(?:안|못)\s+)"
+)
+
+
+def _proves_other_time_inquiry(
+    operation: str, utterance: str, alternative_times: Sequence[str]
+) -> bool:
+    offered = _offered_clocks(alternative_times) if isinstance(alternative_times, Sequence) else {}
+    if not offered:
+        return False
+
+    inquiries = 0
+    inquiry_tail = _INQUIRY_TAILS[operation]
+    for sentence, mark, _, quoted in _sentences(utterance):
+        if quoted:
+            continue
+        if _TERMINATED_INQUIRY.search(sentence) or _ADJACENT_HOLD.fullmatch(sentence.strip()):
+            return False
+        if _CONDITIONAL_PREFIX.search(sentence):
+            continue
+
+        for clause in _COMMA.split(sentence):
+            if (
+                _OTHER_ROLE.search(clause)
+                or _THIRD_PARTY.search(clause)
+                or _FAMILY_BOOKING_OWNER.search(clause)
+                or _FOREIGN_BOOKING.search(clause)
+                or _OUTSIDE_CONTEXT.search(clause)
+            ):
+                continue
+            mentions = list(_CLOCK.finditer(clause))
+            if not mentions:
+                if _AFFIRM.search(clause):
+                    return False
+                continue
+            tail = clause[mentions[-1].end() :]
+            if not inquiry_tail.fullmatch(tail):
+                if _AFFIRM.search(tail) or ("?" in mark and _AVAILABILITY.search(tail)):
+                    return False
+                continue
+            if len(mentions) != 1:
+                return False
+            value = _clock_value(mentions[0])
+            if value is None or value in offered:
+                return False
+            inquiries += 1
+
+    return inquiries == 1
+
+
+def recover_other_time_intent(
+    operation: str,
+    state: str,
+    utterance: str,
+    alternative_times: Sequence[str],
+    raw: Any,
+    error: ValueError,
+) -> tuple[dict[str, Any], str] | None:
+    """Correct only intent, for subsequent validation by the native state contract."""
+    spec = _FLAT.get(operation)
+    if (
+        operation not in _INQUIRY_TAILS
+        or spec is None
+        or state not in spec.alternative_states
+        or _ACTION not in spec.actions_by_state.get(state, ())
+    ):
+        return None
+
+    expected_error = (
+        "intent must be reservation or null"
+        if spec.allows_null_intent
+        else "intent must be reservation"
+    )
+    if (
+        type(error) is not ValueError
+        or str(error) != expected_error
+        or not isinstance(raw, Mapping)
+        or raw.keys() != spec.defaults.keys()
+        or raw["intent"] != state
+        or raw["user_action"] != _ACTION
+        or any(
+            raw[field] is not None and (not isinstance(raw[field], str) or raw[field].strip())
+            for field in spec.field_names
+        )
+        or not _proves_other_time_inquiry(operation, utterance, alternative_times)
+    ):
+        return None
+
+    return {**raw, "intent": "reservation"}, _REASON
