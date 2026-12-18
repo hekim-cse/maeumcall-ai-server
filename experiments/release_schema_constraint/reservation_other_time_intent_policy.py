@@ -14,6 +14,8 @@ from experiments.release_schema_constraint.reservation_alternative_selection_pol
     _COMMA,
     _FILLER,
     _FOREIGN_BOOKING,
+    _SHORT_TARGET,
+    _WITHDRAW_ACTION,
     _clock_value,
     _offered_clocks,
 )
@@ -56,7 +58,6 @@ _INQUIRY_TAILS = {
 _TERMINATED_INQUIRY = re.compile(
     r"(?:문의|질문|확인|조회|확정)(?:은|는|을|를|이|도)?\s*"
     r"(?:취소|철회|보류|하지\s*(?:않|말)|안\s*해|(?:안|못)\s*하|아니)|"
-    r"(?:취소|철회|보류)\s*(?:할[게래]요|하겠습니다|해\s*주세[요욥])\s*$|"
     r"아니\s*[,，]?\s*됐어요"
 )
 _OUTSIDE_CONTEXT = re.compile(
@@ -82,8 +83,10 @@ _NO_FURTHER_CHECK = re.compile(
     r"(?:(?:더|다시|추가로)\s*)?(?:확인|조회)\s*(?:해\s*)?(?:주실\s*)?"
     r"필요(?:는|가)?\s*없(?:어요|습니다)\s*$"
 )
-_BARE_WITHDRAWAL = re.compile(r"(?:취소|철회|보류)\s*(?:해요|합니다)\s*$")
 _QUOTED_SPAN = re.compile(r""""[^"]*"|'[^']*'|“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』""")
+# Private-use marker carries only ownership through sentence and comma splitting.
+_QUOTED_FOREIGN_OWNER = "\ue000"
+_DISCOURSE_FILLER = _FILLER | {"아뇨", "아니요", "사실", "사실은", "실은", "그러니까", "정확히는"}
 _OWN_BOOKING = re.compile(r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)")
 _NEGATED_OWN_BOOKING = re.compile(
     r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)\s*(?:은|는|이|가)?\s*"
@@ -95,12 +98,18 @@ _CONDITIONAL_PREFIX = re.compile(
 
 
 def _unquoted_speech(quote: re.Match[str]) -> str:
-    # A quoted ownership label can identify a booking, but quoted propositions
-    # and requests cannot supply evidence or cancel the speaker's inquiry.
     contents = quote[0][1:-1].strip()
-    if _FAMILY_BOOKING_OWNER.fullmatch(contents) or _FOREIGN_BOOKING.fullmatch(contents):
-        return f" {contents} "
+    # Retain the ownership signal without admitting quoted questions or actions.
+    if _FAMILY_BOOKING_OWNER.search(contents) or _FOREIGN_BOOKING.search(contents):
+        return f" {_QUOTED_FOREIGN_OWNER} "
     return " "
+
+
+def _withdraws_inquiry(target: str) -> bool:
+    demonstrative = _SHORT_TARGET.match(target)
+    if demonstrative:
+        target = target[demonstrative.end() :].lstrip()
+    return bool(_NO_FURTHER_CHECK.fullmatch(target) or _WITHDRAW_ACTION.fullmatch(target))
 
 
 def _proves_other_time_inquiry(
@@ -126,12 +135,12 @@ def _proves_other_time_inquiry(
             adjacent_inquiry = False
             continue
 
-        conditional = _CONDITIONAL_PREFIX.search(sentence)
+        conditional = False
         continues_reference = False
         clauses = _COMMA.split(sentence)
         for index, clause in enumerate(clauses):
             clause = clause.strip()
-            if not clause or clause in _FILLER or clause in {"아뇨", "아니요"}:
+            if not clause or clause in _DISCOURSE_FILLER:
                 continue
             follows_inquiry, adjacent_inquiry = adjacent_inquiry, False
             reference = _REFERENCED_INQUIRY.match(clause) if inquiries else None
@@ -142,10 +151,15 @@ def _proves_other_time_inquiry(
             if (
                 not interrogative
                 and (same_inquiry or follows_inquiry)
-                and (_NO_FURTHER_CHECK.fullmatch(target) or _BARE_WITHDRAWAL.fullmatch(target))
+                and _withdraws_inquiry(target)
             ):
                 return False
-            if _FAMILY_BOOKING_OWNER.search(clause) or _FOREIGN_BOOKING.search(clause):
+            foreign_mention = (
+                _QUOTED_FOREIGN_OWNER in clause
+                or _FAMILY_BOOKING_OWNER.search(clause)
+                or _FOREIGN_BOOKING.search(clause)
+            )
+            if foreign_mention:
                 if not interrogative and (
                     same_inquiry or (follows_inquiry and _RESTATED_BOOKING.search(clause))
                 ):
@@ -156,7 +170,10 @@ def _proves_other_time_inquiry(
                 foreign_booking = True
                 continue
             if _OWN_BOOKING.match(clause):
+                if foreign_booking:
+                    conditional = False  # The caveat described the preceding booking.
                 foreign_booking = False
+            conditional = conditional or bool(_CONDITIONAL_PREFIX.search(clause))
             if (
                 conditional
                 or foreign_booking

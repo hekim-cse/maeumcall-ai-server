@@ -48,6 +48,8 @@
 
 재리뷰에서 인용·미확정 문장의 예약 주체, 쉼표 뒤에도 이어지는 문의 참조, 짧은 철회 발화를 다뤘습니다. 코드 커밋 `5e08e2d`에서도 지연을 제외한 OT24 48개 체크포인트와 AT03·04를 동일하게 재현했습니다.
 
+후속 재리뷰에서는 인용 원문의 예약 주체 신호만 보존하도록 바꾸고, 같은 문장 안의 예약 주체 전환과 담화 표지 및 지시어가 있는 철회를 확인했습니다. 이번 보강에서도 OT24와 AT03·04의 저장 응답 재생 결과가 같았습니다.
+
 ## 재현 근거
 
 실측 커밋 `a7df2df`, Kanana 리비전 `7df4bc35ccd610e451809d7106e1c3cf82bfd44c`, MPS FP16. [고정 데이터](../../evals/release_dialogue/reservation_other_time_intent_reviewed.v1.json) · [실행 프로토콜](../../experiments/release_schema_constraint/protocol_reservation_other_time_intent_v1.json)
