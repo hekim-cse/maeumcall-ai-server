@@ -113,6 +113,11 @@ def test_proven_inquiry_changes_only_intent_and_passes_native_validation(
         "제 예약 말고, 오전 11시 55분에도 가능한가요?",
         "남편의 예약인데, 오전 11시 55분에도 가능한가요?",
         "친구 예약 건이에요. 제 예약 말고 오전 11시 55분에도 가능한가요?",
+        "오전 11시 55분에도 진료 가능한가요? 방금 문의는 친구 예약 건이에요.",
+        "오전 11시 55분에도 진료 가능한가요? 제 예약 말고 친구 예약을 말씀드린 거예요.",
+        "오전 11시 55분에도 진료 가능한가요? 더 확인해 주실 필요 없어요.",
+        "오전 11시 55분에도 진료 가능한가요? 잠깐만요, 더 조회해 주실 필요는 없습니다.",
+        "오전 11시 55분에도 진료 가능한가요? 방금 시간 문의는 더 확인해 주실 필요 없어요.",
     ],
 )
 def test_unproven_or_withdrawn_inquiry_does_not_repair_malformed_intent(utterance):
@@ -129,6 +134,10 @@ def test_unproven_or_withdrawn_inquiry_does_not_repair_malformed_intent(utteranc
         "오전 11시 55분에도 진료를 받을 수 있나요? 친구는 '방금 문의는 취소할게요'라고 했어요.",
         "그건 친구 예약이에요. 제 예약은 오전 11시 55분에도 가능한가요?",
         "남편의 예약 얘기는 나중에 하고, 제 진료는 오전 11시 55분에도 가능한가요?",
+        "오전 11시 55분에도 진료 가능한가요? 친구 예약은 오후 3시에 잡혀 있어요.",
+        "오전 11시 55분에도 진료 가능한가요? 친구 예약은 오후 3시라고 말씀드린 거예요.",
+        "오전 11시 55분에도 진료 가능한가요? 셔틀 시각은 더 확인해 주실 필요 없어요.",
+        "오전 11시 55분에도 진료 가능한가요? 셔틀 시각은 알겠어요. 더 확인해 주실 필요 없어요.",
     ],
 )
 def test_unrelated_quotation_or_explicit_return_to_own_booking_preserves_proof(utterance):

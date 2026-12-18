@@ -12,6 +12,7 @@ from experiments.release_schema_constraint.reservation_alternative_selection_pol
     _AVAILABILITY,
     _CLOCK,
     _COMMA,
+    _FILLER,
     _FOREIGN_BOOKING,
     _clock_value,
     _offered_clocks,
@@ -64,10 +65,22 @@ _OUTSIDE_CONTEXT = re.compile(
     r"다른\s*팀|(?:있|되|가능하)냐(?:고|는)|(?:묻|물어봤|문의했|질문했)"
 )
 _EXAMPLE_PREFIX = re.compile(r"(?:^|\s)(?:예(?:를\s*들(?:어|면)|시로)|가령)(?=\s|[,，])")
-_INQUIRY_AS_EXAMPLE = re.compile(
+_INQUIRY_REFERENCE = (
     r"^\s*(?:방금|아까|앞서|지금)\s*(?:(?:말씀드린|말한|물어본)\s*)?"
-    r"(?:(?:시간|시각)\s*)?(?:문의|질문|말)(?:은|는|이|가)\s*(?:그냥\s*)?"
+    r"(?:(?:다른\s*)?(?:시간|시각)\s*)?(?:문의|질문|말)(?:은|는|이|가)\s*"
+)
+_REFERENCED_INQUIRY = re.compile(_INQUIRY_REFERENCE)
+_INQUIRY_AS_EXAMPLE = re.compile(
+    _INQUIRY_REFERENCE + r"(?:그냥\s*)?"
     r"(?:예시(?:였|로\s*(?:말했|말씀드렸|든\s*거|여쭤봤))|예를\s*든\s*거)"
+)
+_RESTATED_BOOKING = re.compile(
+    r"예약(?:\s*건)?(?:을|를)\s*(?:말씀드린|말한|여쭤본|물어본)\s*"
+    r"(?:거(?:예요|에요|였습니다)|겁니다|것(?:이에요|입니다))\s*$"
+)
+_NO_FURTHER_CHECK = re.compile(
+    r"(?:(?:더|다시|추가로)\s*)?(?:확인|조회)\s*(?:해\s*)?(?:주실\s*)?"
+    r"필요(?:는|가)?\s*없(?:어요|습니다)\s*$"
 )
 _QUOTED_SPAN = re.compile(r""""[^"]*"|'[^']*'|“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』""")
 _OWN_BOOKING = re.compile(r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)")
@@ -88,6 +101,7 @@ def _proves_other_time_inquiry(
         return False
 
     inquiries = 0
+    adjacent_inquiry = False
     foreign_booking = False
     inquiry_tail = _INQUIRY_TAILS[operation]
     # Quoted fragments are neither proof nor cancellation. Keep the speaker's
@@ -101,14 +115,29 @@ def _proves_other_time_inquiry(
         if inquiries and _INQUIRY_AS_EXAMPLE.search(sentence):
             return False
         if _EXAMPLE_PREFIX.search(sentence) or _CONDITIONAL_PREFIX.search(sentence):
+            adjacent_inquiry = False
             continue
 
-        for clause in _COMMA.split(sentence):
-            if (
-                _FAMILY_BOOKING_OWNER.search(clause)
-                or _FOREIGN_BOOKING.search(clause)
-                or _NEGATED_OWN_BOOKING.match(clause)
-            ):
+        clauses = _COMMA.split(sentence)
+        for index, clause in enumerate(clauses):
+            clause = clause.strip()
+            if not clause or clause in _FILLER or clause in {"아뇨", "아니요"}:
+                continue
+            follows_inquiry, adjacent_inquiry = adjacent_inquiry, False
+            reference = _REFERENCED_INQUIRY.match(clause) if inquiries else None
+            interrogative = index == len(clauses) - 1 and bool(set(mark) & {"?", "？"})
+            if not interrogative and (reference or follows_inquiry):
+                target = clause[reference.end() :] if reference else clause
+                if _NO_FURTHER_CHECK.fullmatch(target):
+                    return False
+            if _FAMILY_BOOKING_OWNER.search(clause) or _FOREIGN_BOOKING.search(clause):
+                if not interrogative and (
+                    reference or (follows_inquiry and _RESTATED_BOOKING.search(clause))
+                ):
+                    return False
+                foreign_booking = True
+                continue
+            if _NEGATED_OWN_BOOKING.match(clause):
                 foreign_booking = True
                 continue
             if _OWN_BOOKING.match(clause):
@@ -136,6 +165,7 @@ def _proves_other_time_inquiry(
             if value is None or value in offered:
                 return False
             inquiries += 1
+            adjacent_inquiry = True
 
     return inquiries == 1
 
