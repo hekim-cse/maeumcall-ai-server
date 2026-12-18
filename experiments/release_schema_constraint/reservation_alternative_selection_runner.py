@@ -67,7 +67,7 @@ def validate_inputs(reviewed, encoded, protocol):
     ]
 
 
-def _at_hook(module, arm, record):
+def _at_hook(module, arm, record, *, additional_recovery=None):
     from experiments.release_schema_constraint.reservation_alternative_selection_policy import (
         adapt_alternative_selection,
     )
@@ -77,7 +77,12 @@ def _at_hook(module, arm, record):
     use_server = arm in {"recovery_only", "combined"}
 
     def adapt(operation, state, utterance, raw, error=None):
-        return adapt_alternative_selection(operation, state, utterance, options, raw, error=error)
+        adjusted = adapt_alternative_selection(
+            operation, state, utterance, options, raw, error=error
+        )
+        if adjusted is None and error is not None and additional_recovery is not None:
+            adjusted = additional_recovery(operation, state, utterance, options, raw, error)
+        return adjusted
 
     hook = _variant_hook(
         module,
