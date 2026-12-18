@@ -89,11 +89,16 @@ _QUOTED_FOREIGN_OWNER = "\ue000"
 _DISCOURSE_FILLER = _FILLER | {"아뇨", "아니요", "사실", "사실은", "실은", "그러니까", "정확히는"}
 _OWN_BOOKING = re.compile(r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)")
 _NEGATED_OWN_BOOKING = re.compile(
-    r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)\s*(?:은|는|이|가)?\s*"
-    r"(?:말고|아니|외에|빼고)"
+    r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)\s*"
+    r"(?:(?:은|는|이|가)?\s*(?:말고|아니|외에|빼고)|"
+    r"(?:이?랑|과|와|하고)(?:은|는)?\s*(?:상관|관계)\s*없)"
 )
 _CONDITIONAL_PREFIX = re.compile(
     r"(?:만약|아직|가정|조건부|미정|확인\s*중|(?:되|가능하|맞으)면|(?:안|못)\s+)"
+)
+_DETACHED_CONDITION = re.compile(
+    r"(?:만약\s*)?(?:(?:(?:제|저희|그날|기존)\s*)?(?:일정|시간|시각|스케줄)\s*(?:이|가|만)?\s*)?"
+    r"(?:맞으면|되면|가능하면|괜찮으면)(?:요)?"
 )
 
 
@@ -109,6 +114,8 @@ def _withdraws_inquiry(target: str) -> bool:
     demonstrative = _SHORT_TARGET.match(target)
     if demonstrative:
         target = target[demonstrative.end() :].lstrip()
+        if target == "됐어요":
+            return True
     return bool(_NO_FURTHER_CHECK.fullmatch(target) or _WITHDRAW_ACTION.fullmatch(target))
 
 
@@ -148,10 +155,9 @@ def _proves_other_time_inquiry(
             same_inquiry = reference is not None or continues_reference
             continues_reference = reference is not None and not target
             interrogative = index == len(clauses) - 1 and bool(set(mark) & {"?", "？"})
-            if (
-                not interrogative
-                and (same_inquiry or follows_inquiry)
-                and _withdraws_inquiry(target)
+            if (same_inquiry or follows_inquiry) and (
+                _DETACHED_CONDITION.fullmatch(target)
+                or (not interrogative and _withdraws_inquiry(target))
             ):
                 return False
             foreign_mention = (

@@ -50,6 +50,8 @@
 
 후속 재리뷰에서는 인용 원문의 예약 주체 신호만 보존하도록 바꾸고, 같은 문장 안의 예약 주체 전환과 담화 표지 및 지시어가 있는 철회를 확인했습니다. 이번 보강에서도 OT24와 AT03·04의 저장 응답 재생 결과가 같았습니다.
 
+시간 문의 뒤에 붙은 조건이나 같은 문의의 철회도 복구하지 않도록 보강했습니다. 다른 사람의 일정과 별개 주제의 조건은 구분했습니다. 관련 테스트 678개와 저장 응답 재생을 다시 통과했습니다.
+
 ## 재현 근거
 
 실측 커밋 `a7df2df`, Kanana 리비전 `7df4bc35ccd610e451809d7106e1c3cf82bfd44c`, MPS FP16. [고정 데이터](../../evals/release_dialogue/reservation_other_time_intent_reviewed.v1.json) · [실행 프로토콜](../../experiments/release_schema_constraint/protocol_reservation_other_time_intent_v1.json)
