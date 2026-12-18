@@ -134,15 +134,20 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
                     reason = "reask_hold_withdrawal"
                 continue
             new_alternative = _NEW_ALTERNATIVE.search(clause)
+            availability_question = _ACTIVE_QUESTION.search(clause)
             if (only_offered or (not sentence_values and _ORDINAL_OPTION.search(clause))) and (
                 not new_alternative
+                and not availability_question
                 and (_MEANING_QUESTION.search(clause) or _READBACK.search(clause))
             ):
                 if reason is None:
                     reason = "reask_hold_offered_check"
                 continue
-            if (new_alternative or own_booking or values - offered.keys()) and (
-                _AVAILABILITY.search(clause) or _ACTIVE_QUESTION.search(clause)
+            # An explicit availability question can use a relative time or omit
+            # a time entirely. The prior option check does not cancel that inquiry.
+            if availability_question or (
+                (new_alternative or own_booking or values - offered.keys() or interrogative)
+                and _AVAILABILITY.search(clause)
             ):
                 active_inquiries += 1
                 adjacent_inquiry = True

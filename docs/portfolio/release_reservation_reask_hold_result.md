@@ -34,6 +34,8 @@
 
 기존 OT11·OT12·OT22·OT23·OT24의 저장 응답을 동일한 `/chat`에서 별도 재생했습니다. 기준에서는 다섯 건 모두 잘못된 재문의로 전이했습니다. 개선 조건에서는 다섯 건 모두 `unknown`으로 기존 시각·순서가 같은 대안 목록·조회값을 보존했습니다. 별도 OT05의 502는 두 조건에 남았고, AT03·04의 정상 병원 재문의는 두 조건 모두 200과 `suggest_alternative`를 유지했습니다. QH24 원시 응답 재생의 48개 체크포인트도 지연을 제외하고 일치했습니다.
 
+리뷰에서 후보 시각을 확인한 뒤 “그보다 30분 늦게도 자리가 있나요?”처럼 실제 문의가 이어지는 반례를 추가했습니다. 상대 시각과 시각을 생략한 가용성 문의가 정상 전이하는지 검증했습니다. 보강 후 QH24와 기존 OT·AT 저장 응답 재생이 동일했고 관련 테스트 760개를 통과했습니다.
+
 ## 재현 근거
 
 실측 커밋 `ed57f6b`, Kanana 리비전 `7df4bc35ccd610e451809d7106e1c3cf82bfd44c`, MPS FP16. [고정 데이터](../../evals/release_dialogue/reservation_reask_hold_reviewed.v1.json) · [실행 프로토콜](../../experiments/release_schema_constraint/protocol_reservation_reask_hold_v1.json)
@@ -51,10 +53,11 @@
 원시 응답과 재생 로그는 저장소 밖에 보관했습니다. 집계기는 고정 체크아웃, 응답 순서, 블록 해시를 검증합니다.
 
 ```bash
+replay_dir=$(mktemp -d "$PRIVATE_EVIDENCE_ROOT/qh24-replay.XXXXXXXX") &&
 python -m experiments.release_schema_constraint.reservation_reask_hold_aggregate \
   --expected-checkout ed57f6b0f81f4e2a2bddab43395a5f6c999b3b78 \
   --blocks-root "$PRIVATE_EVIDENCE_ROOT" \
-  --output "$PRIVATE_EVIDENCE_ROOT/qh24-replayed-aggregate.json"
+  --output "$replay_dir/aggregate.json" &&
 printf '%s  %s\n' '8697709de9afe499100fb544c41c0b2171b0fa03baefd74d0bd8d282a48dd589' \
-  "$PRIVATE_EVIDENCE_ROOT/qh24-replayed-aggregate.json" | shasum -a 256 -c
+  "$replay_dir/aggregate.json" | shasum -a 256 -c
 ```
