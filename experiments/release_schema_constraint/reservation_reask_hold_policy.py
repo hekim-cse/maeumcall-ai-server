@@ -70,11 +70,15 @@ _TIME_OFFSET = (
     r"\s*(?:분|시간)"
 )
 _RELATIVE_SLOT = re.compile(
-    rf"(?:(?:보다|에서|기준(?:으로)?)\s*(?:{_TIME_OFFSET})?|{_TIME_OFFSET})\s*"
+    rf"(?:(?P<anchor>보다|에서|기준(?:으로)?)\s*(?:{_TIME_OFFSET})?|{_TIME_OFFSET})\s*"
     r"(?:더\s*)?(?:앞|뒤|전|후|이전|이후|일찍|늦(?:은|게)?|"
     r"빠[르른를]|이[르른를]|당[기긴길겨겼]|미[루룬룰뤄뤘])"
 )
 _EXPLICIT_TARGET_PREFIX = re.compile(r"\s*(?:인\s*)?")
+_TOPIC_PARTICLE = re.compile(r"\s*[은는이가](?![가-힣])")
+_EXCLUDED_SLOT = re.compile(
+    r"\s*(?:[은는을를이가]\s*)?(?:말고|빼(?:고|면)|제외(?:하|한)|뺀|아닌|외에)"
+)
 _ORDINAL_OPTION = re.compile(
     r"(?:첫\s*(?:번째|시간|시각)|(?:두|세)\s*번째)|"
     r"(?:안내|제시|제안)\s*(?:해\s*)?(?:주신|하신)?\s*(?:두|세)\s*(?:시간|시각)"
@@ -135,9 +139,8 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
         clauses = [part.strip() for part in _COMMA.split(sentence) if part.strip()]
         scoped = [(clause, _other_booking(clause)) for clause in clauses]
         own_text = " ".join(clause for clause, other_booking in scoped if not other_booking)
-        sentence_values = {_clock_value(match) for match in _CLOCK.finditer(own_text)}
+        sentence_values, relative_slot = _question_time_targets(own_text)
         only_offered = bool(sentence_values) and sentence_values <= offered.keys()
-        relative_slot = _referred_to_relative_slot(own_text, offered)
         for index, (clause, other_booking) in enumerate(scoped):
             if clause in _FILLER:
                 continue
@@ -191,16 +194,31 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
     return reason if active_inquiries == 0 else None
 
 
-def _referred_to_relative_slot(clause: str, offered: Mapping[tuple[int, int], str]) -> bool:
-    for modifier in _RELATIVE_SLOT.finditer(clause):
-        prefix = _EXPLICIT_TARGET_PREFIX.match(clause, modifier.end())
+def _question_time_targets(text: str) -> tuple[set[tuple[int, int] | None], bool]:
+    clocks = list(_CLOCK.finditer(text))
+    reference_positions: set[int] = set()
+    subject_positions: set[int] = set()
+    clock_index = 0
+    implicit_target = any(_EXCLUDED_SLOT.match(text, clock.end()) for clock in clocks)
+    for modifier in _RELATIVE_SLOT.finditer(text):
+        while clock_index < len(clocks) and clocks[clock_index].end() <= modifier.start():
+            clock = clocks[clock_index]
+            if _TOPIC_PARTICLE.match(text, clock.end()):
+                subject_positions.add(clock.start())
+            clock_index += 1
+        if modifier.group("anchor") is not None and clock_index:
+            reference = clocks[clock_index - 1]
+            if not text[reference.end() : modifier.start()].strip():
+                reference_positions.add(reference.start())
+                subject_positions.discard(reference.start())
+        prefix = _EXPLICIT_TARGET_PREFIX.match(text, modifier.end())
         assert prefix is not None
-        target = _CLOCK.match(clause, prefix.end())
-        # A clock directly after the comparison names the target. The clock
-        # before the modifier is only the reference for relative time.
-        if target is None or _clock_value(target) not in offered:
-            return True
-    return False
+        # A target may follow the comparison or precede its reference as the subject.
+        named_target = _CLOCK.match(text, prefix.end()) is not None or bool(subject_positions)
+        implicit_target |= not named_target
+    return {
+        _clock_value(clock) for clock in clocks if clock.start() not in reference_positions
+    }, implicit_target
 
 
 def guard_reask_hold(
