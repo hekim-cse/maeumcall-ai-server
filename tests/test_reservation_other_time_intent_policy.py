@@ -118,6 +118,9 @@ def test_proven_inquiry_changes_only_intent_and_passes_native_validation(
         "오전 11시 55분에도 진료 가능한가요? 더 확인해 주실 필요 없어요.",
         "오전 11시 55분에도 진료 가능한가요? 잠깐만요, 더 조회해 주실 필요는 없습니다.",
         "오전 11시 55분에도 진료 가능한가요? 방금 시간 문의는 더 확인해 주실 필요 없어요.",
+        "오전 11시 55분에도 진료 가능한가요? 취소해요.",
+        "오전 11시 55분에도 진료 가능한가요? 취소합니다.",
+        "오전 11시 55분에도 진료 가능한가요? 보류해요.",
     ],
 )
 def test_unproven_or_withdrawn_inquiry_does_not_repair_malformed_intent(utterance):
@@ -138,6 +141,10 @@ def test_unproven_or_withdrawn_inquiry_does_not_repair_malformed_intent(utteranc
         "오전 11시 55분에도 진료 가능한가요? 친구 예약은 오후 3시라고 말씀드린 거예요.",
         "오전 11시 55분에도 진료 가능한가요? 셔틀 시각은 더 확인해 주실 필요 없어요.",
         "오전 11시 55분에도 진료 가능한가요? 셔틀 시각은 알겠어요. 더 확인해 주실 필요 없어요.",
+        "오전 11시 55분에도 진료 가능한가요? 셔틀 문의가 있었어요. 취소합니다.",
+        "오전 11시 55분에도 진료 가능한가요? 보류해요?",
+        "친구 예약은 아직 미정인데요. 제 예약은 오전 11시 55분에도 가능한가요?",
+        "‘엄마 예약’은 나중에 확인할게요. 제 예약은 오전 11시 55분에도 가능한가요?",
     ],
 )
 def test_unrelated_quotation_or_explicit_return_to_own_booking_preserves_proof(utterance):
@@ -153,6 +160,11 @@ def test_unrelated_quotation_or_explicit_return_to_own_booking_preserves_proof(u
     [
         "오후 6시 45분에도 자리가 있나요? 방금 '오후 6시 45분' 문의는 취소할게요.",
         "제 예약 말고 친구 예약인데, 오후 6시 45분에도 자리가 있나요?",
+        "'엄마 예약' 오후 6시 45분에도 자리가 있나요?",
+        "친구 예약은 아직 미정인데요. 오후 6시 45분에도 자리가 있나요?",
+        "오후 6시 45분에도 자리가 있나요? 방금 문의는, 친구 예약 건이에요.",
+        "오후 6시 45분에도 자리가 있나요? 방금 문의는, 더 확인해 주실 필요 없어요.",
+        "오후 6시 45분에도 자리가 있나요? 방금 문의는, 취소합니다.",
     ],
 )
 def test_review_regressions_for_restaurant_inquiry(utterance):

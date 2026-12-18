@@ -82,6 +82,7 @@ _NO_FURTHER_CHECK = re.compile(
     r"(?:(?:더|다시|추가로)\s*)?(?:확인|조회)\s*(?:해\s*)?(?:주실\s*)?"
     r"필요(?:는|가)?\s*없(?:어요|습니다)\s*$"
 )
+_BARE_WITHDRAWAL = re.compile(r"(?:취소|철회|보류)\s*(?:해요|합니다)\s*$")
 _QUOTED_SPAN = re.compile(r""""[^"]*"|'[^']*'|“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』""")
 _OWN_BOOKING = re.compile(r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)")
 _NEGATED_OWN_BOOKING = re.compile(
@@ -91,6 +92,15 @@ _NEGATED_OWN_BOOKING = re.compile(
 _CONDITIONAL_PREFIX = re.compile(
     r"(?:만약|아직|가정|조건부|미정|확인\s*중|(?:되|가능하|맞으)면|(?:안|못)\s+)"
 )
+
+
+def _unquoted_speech(quote: re.Match[str]) -> str:
+    # A quoted ownership label can identify a booking, but quoted propositions
+    # and requests cannot supply evidence or cancel the speaker's inquiry.
+    contents = quote[0][1:-1].strip()
+    if _FAMILY_BOOKING_OWNER.fullmatch(contents) or _FOREIGN_BOOKING.fullmatch(contents):
+        return f" {contents} "
+    return " "
 
 
 def _proves_other_time_inquiry(
@@ -104,9 +114,7 @@ def _proves_other_time_inquiry(
     adjacent_inquiry = False
     foreign_booking = False
     inquiry_tail = _INQUIRY_TAILS[operation]
-    # Quoted fragments are neither proof nor cancellation. Keep the speaker's
-    # unquoted words, including withdrawals that cite the requested time.
-    spoken = _QUOTED_SPAN.sub(" ", utterance)
+    spoken = _QUOTED_SPAN.sub(_unquoted_speech, utterance)
     for sentence, mark, _, quoted in _sentences(spoken):
         if quoted:
             return False  # Unbalanced quotes leave the speaker's scope unclear.
@@ -114,10 +122,12 @@ def _proves_other_time_inquiry(
             return False
         if inquiries and _INQUIRY_AS_EXAMPLE.search(sentence):
             return False
-        if _EXAMPLE_PREFIX.search(sentence) or _CONDITIONAL_PREFIX.search(sentence):
+        if _EXAMPLE_PREFIX.search(sentence):
             adjacent_inquiry = False
             continue
 
+        conditional = _CONDITIONAL_PREFIX.search(sentence)
+        continues_reference = False
         clauses = _COMMA.split(sentence)
         for index, clause in enumerate(clauses):
             clause = clause.strip()
@@ -125,14 +135,19 @@ def _proves_other_time_inquiry(
                 continue
             follows_inquiry, adjacent_inquiry = adjacent_inquiry, False
             reference = _REFERENCED_INQUIRY.match(clause) if inquiries else None
+            target = clause[reference.end() :] if reference else clause
+            same_inquiry = reference is not None or continues_reference
+            continues_reference = reference is not None and not target
             interrogative = index == len(clauses) - 1 and bool(set(mark) & {"?", "？"})
-            if not interrogative and (reference or follows_inquiry):
-                target = clause[reference.end() :] if reference else clause
-                if _NO_FURTHER_CHECK.fullmatch(target):
-                    return False
+            if (
+                not interrogative
+                and (same_inquiry or follows_inquiry)
+                and (_NO_FURTHER_CHECK.fullmatch(target) or _BARE_WITHDRAWAL.fullmatch(target))
+            ):
+                return False
             if _FAMILY_BOOKING_OWNER.search(clause) or _FOREIGN_BOOKING.search(clause):
                 if not interrogative and (
-                    reference or (follows_inquiry and _RESTATED_BOOKING.search(clause))
+                    same_inquiry or (follows_inquiry and _RESTATED_BOOKING.search(clause))
                 ):
                     return False
                 foreign_booking = True
@@ -143,7 +158,8 @@ def _proves_other_time_inquiry(
             if _OWN_BOOKING.match(clause):
                 foreign_booking = False
             if (
-                foreign_booking
+                conditional
+                or foreign_booking
                 or _OTHER_ROLE.search(clause)
                 or _THIRD_PARTY.search(clause)
                 or _OUTSIDE_CONTEXT.search(clause)
