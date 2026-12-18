@@ -46,6 +46,8 @@
 
 리뷰와 독립 검수에서 부분 인용 뒤 철회, 타인 예약 문맥, 직전 문의를 정정하거나 철회하는 경우를 보강했습니다. 코드 커밋 `a1beb23`에서 OT24 체크포인트 48개와 AT03·04를 다시 재생해 두 로그가 각각 최초 재생 로그와 같은 SHA-256임을 확인했습니다. 표의 P95는 최초 실측값입니다.
 
+재리뷰에서 인용·미확정 문장의 예약 주체, 쉼표 뒤에도 이어지는 문의 참조, 짧은 철회 발화를 다뤘습니다. 코드 커밋 `5e08e2d`에서도 지연을 제외한 OT24 48개 체크포인트와 AT03·04를 동일하게 재현했습니다.
+
 ## 재현 근거
 
 실측 커밋 `a7df2df`, Kanana 리비전 `7df4bc35ccd610e451809d7106e1c3cf82bfd44c`, MPS FP16. [고정 데이터](../../evals/release_dialogue/reservation_other_time_intent_reviewed.v1.json) · [실행 프로토콜](../../experiments/release_schema_constraint/protocol_reservation_other_time_intent_v1.json)
