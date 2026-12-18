@@ -321,6 +321,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | [예약 시각 정정과 대안 선택 계약](docs/portfolio/release_reservation_time_contract_result.md) | RT20 4조건 개발 평가. 결합 조건 502 7/23 → 4/24, 시간 정정 9/12 → 10/12. 보류 오갱신 4/8, 대안 0/4. 이전 EC 502 3건은 저장 응답 재생에서 200으로 복구 |
 | [예약 대안 선택과 철회 검증](docs/portfolio/release_reservation_alternative_selection_result.md) | AT24 개발 평가. 서버 검증·복구만 적용해 대안 선택 2/12 → 12/12, 502 16/25 → 2/28. RT 502 네 건은 저장 응답 재생에서 200으로 복구 |
 | [목록 밖 예약 시각 문의의 intent 복구](docs/portfolio/release_reservation_other_time_intent_result.md) | OT24 개발 평가. 목록 밖 정상 전이 6/8 → 7/8, 502 7/24 → 6/24. AT03·04는 저장 응답 재생에서 200으로 복구 |
+| [예약 시각 확인·철회 재문의 전이](docs/portfolio/release_reservation_reask_hold_result.md) | QH24 개발 평가. 정상 전이 15/24 → 21/24, 잘못된 재문의(관측) 6/13 → 0/13, 실제 문의·수락 8/8 유지, 502 3/24 유지 |
 
 A/S 안전과 예약 성능의 실험별 수치·비교 조건·의사결정 및 이전 검증 기록은 **[모델 평가 및 검증 이력](docs/portfolio/evaluation_history.md)**에서 확인할 수 있습니다. AI 작성·사용자 검수 개발 평가를 실제 사용자 전체 정확도나 공식 출시 성과로 일반화하지 않습니다. 출시 기준은 [평가 계획](docs/portfolio/release_dialogue_evaluation_plan.md)과 [열린 이슈 #193](https://github.com/hekim-cse/maeumcall-ai-server/issues/193)에서 관리합니다.
 
