@@ -58,10 +58,19 @@ _READBACK = re.compile(
     r"(?:맞나요|맞죠|이었죠|였죠|제대로\s*들었는지|잘\s*들었는지)|"
     r"다시\s*(?:한\s*번\s*)?(?:말씀해|알려)\s*주(?:세[요욥]|실래요)"
 )
+_MEMBERSHIP_ENDING = r"(?:는지|나요|을까요|어요|습니까|죠|지요)"
 _OFFERED_MEMBERSHIP = re.compile(
     r"(?:선택지|목록|대안|후보)(?:\s*(?:목록|리스트))?\s*(?:안\s*)?에(?:도|는)?\s*"
-    r"(?:(?:들어\s*)?있(?:나요|을까요|는지|었나요|었는지)|"
-    r"포함\s*(?:돼\s*있(?:나요|는지)|됐(?:나요|는지)|되었(?:나요|는지)))"
+    rf"(?:(?:들어\s*)?있(?:었)?{_MEMBERSHIP_ENDING}|"
+    rf"포함\s*(?:(?:돼|되어)\s*있(?:었)?{_MEMBERSHIP_ENDING}|"
+    rf"(?:됐|되었){_MEMBERSHIP_ENDING}))"
+)
+_TIME_OFFSET = (
+    r"(?:(?:약|한)\s*)?(?:[0-9]+|[한두세네다섯여섯일이삼사오육칠팔구십반열스무]+)\s*(?:분|시간)"
+)
+_RELATIVE_SLOT = re.compile(
+    rf"(?:(?:보다|에서|기준(?:으로)?)\s*(?:{_TIME_OFFSET})?|{_TIME_OFFSET})\s*"
+    r"(?:더\s*)?(?:앞|뒤|이전|이후|일찍|늦|빠[르른를]|이[르른를]|당[기긴길겨겼]|미[루룬룰뤄뤘])"
 )
 _ORDINAL_OPTION = re.compile(
     r"(?:첫\s*(?:번째|시간|시각)|(?:두|세)\s*번째)|"
@@ -80,7 +89,7 @@ _COMMITMENT = re.compile(
     r"(?:으로|로|부터)\s*(?:예약해|예약\s*잡아|잡아|확정해|변경해|바꿔|선택해)"
     r"\s*주(?:세[요욥]|실래요)|"
     r"(?:으로|로|부터)\s*(?:예약\s*(?:할게요|하겠습니다)|부탁드(?:려요|립니다)|"
-    r"(?:하|갈|쓸|잡을)게요|(?:하|가|쓰)겠습니다)|"
+    r"(?:할|갈|쓸|잡을|진행할|정할|선택할)게요|(?:하|가|쓰|진행하|정하|선택하)겠습니다)|"
     r"(?:날짜|예약일)(?:은|는|을|를)?\s*(?:변경해|바꿔)\s*주(?:세[요욥]|실래요)"
 )
 _OTHER_SPEAKER = re.compile(
@@ -109,6 +118,7 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
             return None
         sentence_values = {_clock_value(match) for match in _CLOCK.finditer(sentence)}
         only_offered = bool(sentence_values) and sentence_values <= offered.keys()
+        relative_slot = _RELATIVE_SLOT.search(sentence)
         clauses = [part.strip() for part in _COMMA.split(sentence) if part.strip()]
         for index, clause in enumerate(clauses):
             if clause in _FILLER:
@@ -142,23 +152,27 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
             # so a separate availability question in the same clause survives.
             remaining, membership_checks = _OFFERED_MEMBERSHIP.subn(" ", clause)
             availability_question = _ACTIVE_QUESTION.search(remaining)
+            option_check = (
+                membership_checks or _MEANING_QUESTION.search(clause) or _READBACK.search(clause)
+            )
             if (only_offered or (not sentence_values and _ORDINAL_OPTION.search(clause))) and (
-                not new_alternative
+                not relative_slot
+                and not new_alternative
                 and not availability_question
-                and (
-                    membership_checks
-                    or _MEANING_QUESTION.search(clause)
-                    or _READBACK.search(clause)
-                )
+                and option_check
             ):
                 if reason is None:
                     reason = "reask_hold_offered_check"
                 continue
             # An explicit availability question can use a relative time or omit
             # a time entirely. The prior option check does not cancel that inquiry.
-            if availability_question or (
-                (new_alternative or own_booking or values - offered.keys() or interrogative)
-                and _AVAILABILITY.search(remaining)
+            if (
+                (relative_slot and option_check)
+                or availability_question
+                or (
+                    (new_alternative or own_booking or values - offered.keys() or interrogative)
+                    and _AVAILABILITY.search(remaining)
+                )
             ):
                 active_inquiries += 1
                 adjacent_inquiry = True

@@ -126,6 +126,30 @@ def _raw(operation=_RESTAURANT, **fields):
             "오후 6시 20분이 선택지에 들어 있었나요?",
             "offered_check",
         ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            "오후 6시 20분도 대안 목록 안에 포함되어 있는지 확인해 주세요.",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            "오후 6시 20분이 후보 목록에 포함되었어요?",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            "오후 6시 20분이 후보 목록에 포함됐어요?",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            f"{_READBACK} 그걸로 확인할게요.",
+            "offered_check",
+        ),
     ],
 )
 def test_recognized_hold_changes_only_action_and_validates(operation, options, utterance, reason):
@@ -153,6 +177,11 @@ def test_recognized_hold_changes_only_action_and_validates(operation, options, u
         "오후 6시 20분이 후보 목록에 있는지 그리고 더 늦게도 자리가 있는지 알려 주세요.",
         "오후 6시 20분이 후보 목록에 있는지 다시 알려 주세요. 그보다 30분 늦게도 자리가 있나요?",
         "오후 6시 45분이 후보 목록에 있는지 다시 알려 주세요.",
+        "오후 6시 20분보다 30분 늦은 시간도 후보 목록에 있나요?",
+        "오후 6시 20분보다 30분 빠른 시간도, 후보 목록에 포함됐나요?",
+        f"{_READBACK} 30분 뒤 시간도 후보 목록에 있나요?",
+        f"{_READBACK} 그걸로 할게요.",
+        f"{_READBACK} 그 시간으로 진행할게요.",
         f"{_ACTIVE} 그 시간은 됐어요. 오후 8시 10분에도 자리가 있나요?",
         f"{_ACTIVE} 오후 8시 10분에도 자리가 있나요? 그 시간 문의는 취소할게요.",
         f"{_ACTIVE} 그 시간 문의는 취소할까요?",
