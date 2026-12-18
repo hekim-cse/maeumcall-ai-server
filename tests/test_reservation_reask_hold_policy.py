@@ -111,6 +111,19 @@ def _raw(operation=_RESTAURANT, **fields):
         (
             _RESTAURANT,
             _RESTAURANT_OPTIONS,
+            "오후 6시 20분이 처음 말씀하신 후보 시간 맞나요, 친구가 자기 예약에서 "
+            "오후 8시 10분보다 30분 늦게 가능한지 문의하고 있대요.",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
+            "오후 6시 20분보다 늦은 오후 7시 50분도 후보 목록에 있나요?",
+            "offered_check",
+        ),
+        (
+            _RESTAURANT,
+            _RESTAURANT_OPTIONS,
             "오후 6시 20분이 후보 목록에 있는지 다시 알려 주세요.",
             "offered_check",
         ),
@@ -190,6 +203,9 @@ def test_recognized_hold_changes_only_action_and_validates(operation, options, u
         "오후 6시 20분이 후보 목록에 있는지 다시 알려 주세요. 그보다 30분 늦게도 자리가 있나요?",
         "오후 6시 45분이 후보 목록에 있는지 다시 알려 주세요.",
         "오후 6시 20분보다 30분 늦은 시간도 후보 목록에 있나요?",
+        "오후 6시 20분에서 30분 후인 시간도 후보 목록에 있나요?",
+        "오후 6시 20분에서 30분 전인 시간도 후보 목록에 있나요?",
+        "오후 6시 20분보다 늦은 오후 8시 10분도 후보 목록에 있나요?",
         "오후 6시 20분보다 30분 빠른 시간도, 후보 목록에 포함됐나요?",
         f"{_READBACK} 30분 뒤 시간도 후보 목록에 있나요?",
         f"{_READBACK} 그걸로 할게요.",

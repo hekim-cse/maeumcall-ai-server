@@ -66,12 +66,15 @@ _OFFERED_MEMBERSHIP = re.compile(
     rf"(?:됐|되었){_MEMBERSHIP_ENDING}))"
 )
 _TIME_OFFSET = (
-    r"(?:(?:약|한)\s*)?(?:[0-9]+|[한두세네다섯여섯일이삼사오육칠팔구십반열스무]+)\s*(?:분|시간)"
+    r"(?:(?:약|한)\s*)?(?:[0-9]{1,4}|[한두세네다섯여섯일이삼사오육칠팔구십반열스무]{1,8})"
+    r"\s*(?:분|시간)"
 )
 _RELATIVE_SLOT = re.compile(
     rf"(?:(?:보다|에서|기준(?:으로)?)\s*(?:{_TIME_OFFSET})?|{_TIME_OFFSET})\s*"
-    r"(?:더\s*)?(?:앞|뒤|이전|이후|일찍|늦|빠[르른를]|이[르른를]|당[기긴길겨겼]|미[루룬룰뤄뤘])"
+    r"(?:더\s*)?(?:앞|뒤|전|후|이전|이후|일찍|늦(?:은|게)?|"
+    r"빠[르른를]|이[르른를]|당[기긴길겨겼]|미[루룬룰뤄뤘])"
 )
+_EXPLICIT_TARGET_PREFIX = re.compile(r"\s*(?:인\s*)?")
 _ORDINAL_OPTION = re.compile(
     r"(?:첫\s*(?:번째|시간|시각)|(?:두|세)\s*번째)|"
     r"(?:안내|제시|제안)\s*(?:해\s*)?(?:주신|하신)?\s*(?:두|세)\s*(?:시간|시각)"
@@ -107,6 +110,19 @@ _REPORTED_SCOPE = re.compile(
 _OWN_BOOKING = re.compile(r"(?<![가-힣])(?:제|내|저희|우리)\s*(?:예약|진료|시술|식사|방|스터디룸)")
 
 
+def _other_booking(clause: str) -> bool:
+    if _OWN_BOOKING.search(clause):
+        return False
+    return bool(
+        _FAMILY_BOOKING_OWNER.search(clause)
+        or _FOREIGN_BOOKING.search(clause)
+        or (
+            _REPORTED_SCOPE.search(clause)
+            and (_THIRD_PARTY.search(clause) or _OTHER_SPEAKER.search(clause))
+        )
+    )
+
+
 def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str | None:
     """Require a positive hold cue and no competing request in the speaker's turn."""
     reason = None
@@ -116,24 +132,20 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
         # A quoted booking, withdrawal or inquiry cannot establish the speaker's scope.
         if quoted:
             return None
-        sentence_values = {_clock_value(match) for match in _CLOCK.finditer(sentence)}
-        only_offered = bool(sentence_values) and sentence_values <= offered.keys()
-        relative_slot = _RELATIVE_SLOT.search(sentence)
         clauses = [part.strip() for part in _COMMA.split(sentence) if part.strip()]
-        for index, clause in enumerate(clauses):
+        scoped = [(clause, _other_booking(clause)) for clause in clauses]
+        own_text = " ".join(clause for clause, other_booking in scoped if not other_booking)
+        sentence_values = {_clock_value(match) for match in _CLOCK.finditer(own_text)}
+        only_offered = bool(sentence_values) and sentence_values <= offered.keys()
+        relative_slot = _referred_to_relative_slot(own_text, offered)
+        for index, (clause, other_booking) in enumerate(scoped):
             if clause in _FILLER:
                 continue
             follows_inquiry, adjacent_inquiry = adjacent_inquiry, False
             interrogative = index == len(clauses) - 1 and bool(set(mark) & {"?", "？"})
             values = {_clock_value(match) for match in _CLOCK.finditer(clause)}
             own_booking = _OWN_BOOKING.search(clause)
-            foreign_booking = _FAMILY_BOOKING_OWNER.search(clause) or _FOREIGN_BOOKING.search(
-                clause
-            )
-            attributed_inquiry = _REPORTED_SCOPE.search(clause) and (
-                _THIRD_PARTY.search(clause) or _OTHER_SPEAKER.search(clause)
-            )
-            if not own_booking and (foreign_booking or attributed_inquiry):
+            if other_booking:
                 if values and _REPORTED_INQUIRY.search(clause) and reason is None:
                     reason = "reask_hold_third_party"
                 continue
@@ -177,6 +189,18 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
                 active_inquiries += 1
                 adjacent_inquiry = True
     return reason if active_inquiries == 0 else None
+
+
+def _referred_to_relative_slot(clause: str, offered: Mapping[tuple[int, int], str]) -> bool:
+    for modifier in _RELATIVE_SLOT.finditer(clause):
+        prefix = _EXPLICIT_TARGET_PREFIX.match(clause, modifier.end())
+        assert prefix is not None
+        target = _CLOCK.match(clause, prefix.end())
+        # A clock directly after the comparison names the target. The clock
+        # before the modifier is only the reference for relative time.
+        if target is None or _clock_value(target) not in offered:
+            return True
+    return False
 
 
 def guard_reask_hold(
