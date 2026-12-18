@@ -44,6 +44,8 @@
 
 예시 발화와 예약 외 회의 시각 문의가 복구되지 않도록 실측 뒤 보강했습니다. 보강 커밋 `12596d0`에서 비공개 실측 응답을 `/chat`으로 재생한 기록은 지연을 제외한 48개 체크포인트가 실측과 일치함을 보여줍니다. 기존 AT 두 건도 같은 보강 커밋에서 재생했습니다. 비공개 기록의 `replay-12596d0.receipt.json`에 비교에 사용한 스크립트와 로그의 해시를 남겼습니다. 동일 정책과 원시 기록이 필요한 로컬 검증입니다.
 
+리뷰와 독립 검수에서 부분 인용 뒤 철회, 타인 예약 문맥, 직전 문의를 정정하거나 철회하는 경우를 보강했습니다. 코드 커밋 `a1beb23`에서 OT24 체크포인트 48개와 AT03·04를 다시 재생해 두 로그가 각각 최초 재생 로그와 같은 SHA-256임을 확인했습니다. 표의 P95는 최초 실측값입니다.
+
 ## 재현 근거
 
 실측 커밋 `a7df2df`, Kanana 리비전 `7df4bc35ccd610e451809d7106e1c3cf82bfd44c`, MPS FP16. [고정 데이터](../../evals/release_dialogue/reservation_other_time_intent_reviewed.v1.json) · [실행 프로토콜](../../experiments/release_schema_constraint/protocol_reservation_other_time_intent_v1.json)
