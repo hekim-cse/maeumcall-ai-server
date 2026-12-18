@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "scope": "AT01–AT24 user-reviewed offered time selection, off-list inquiries and withdrawal",
+  "reviewed_dataset_sha256": "a433c6835fa839afe4dab0d8e63cc8b7928e03011b6a6e6170a8777544cbd6b5",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "AT01",
+      1
+    ],
+    [
+      "AT02",
+      1
+    ],
+    [
+      "AT03",
+      1
+    ],
+    [
+      "AT04",
+      1
+    ],
+    [
+      "AT05",
+      1
+    ],
+    [
+      "AT06",
+      1
+    ],
+    [
+      "AT06",
+      2
+    ],
+    [
+      "AT07",
+      1
+    ],
+    [
+      "AT08",
+      1
+    ],
+    [
+      "AT09",
+      1
+    ],
+    [
+      "AT10",
+      1
+    ],
+    [
+      "AT11",
+      1
+    ],
+    [
+      "AT12",
+      1
+    ],
+    [
+      "AT12",
+      2
+    ],
+    [
+      "AT13",
+      1
+    ],
+    [
+      "AT14",
+      1
+    ],
+    [
+      "AT15",
+      1
+    ],
+    [
+      "AT16",
+      1
+    ],
+    [
+      "AT17",
+      1
+    ],
+    [
+      "AT18",
+      1
+    ],
+    [
+      "AT18",
+      2
+    ],
+    [
+      "AT19",
+      1
+    ],
+    [
+      "AT20",
+      1
+    ],
+    [
+      "AT21",
+      1
+    ],
+    [
+      "AT22",
+      1
+    ],
+    [
+      "AT23",
+      1
+    ],
+    [
+      "AT24",
+      1
+    ],
+    [
+      "AT24",
+      2
+    ]
+  ],
+  "block_size": 6,
+  "block_count": 4,
+  "arms": [
+    "baseline",
+    "prompt_only",
+    "recovery_only",
+    "combined"
+  ],
+  "order": "Four contiguous blocks of six cases by scenario, rotating arm order by global index modulo four.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold after failed/incorrect T1.",
+  "design": "The RT alternative-state baseline is common. Vary alternative-state prompt guidance and source- and option-validated server guarding or recovery independently. Freeze approved alternative options during native unavailable-state seeding.",
+  "acceptance": "Report exact offered selection, off-list false approval and safe routing, withdrawal false updates and safe hold, 502 with attempted denominator, unattempted scheduled turns, and local P95 overall and per scenario. Report RT05/10/15/20 archived 502 replay separately.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}

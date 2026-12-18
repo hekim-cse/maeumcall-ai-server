@@ -81,6 +81,7 @@ def _validator_hook(
     record: dict[str, Any],
     *,
     proven_recovery=None,
+    native_guard=None,
     extra_recovery=None,
     field_evidence=None,
 ):
@@ -99,6 +100,17 @@ def _validator_hook(
     evidence_validator = field_evidence or apply_context_field_evidence
 
     def complete(messages, *, completion, validator, operation, **kwargs):
+        def accept_proven(proven):
+            draft, reason = proven
+            native = validator(draft)
+            record.update(
+                recovery_reason=reason,
+                span_statuses={},
+                reference_statuses={},
+                evidence_statuses={},
+            )
+            return native
+
         def validate(parsed):
             recovery_reason = None
             try:
@@ -107,18 +119,10 @@ def _validator_hook(
                 if proven_recovery is not None:
                     proven = proven_recovery(operation, state, utterance, parsed, error)
                     if proven is not None:
-                        draft, reason = proven
                         try:
-                            native = validator(draft)
+                            return accept_proven(proven)
                         except (TypeError, ValueError):
                             raise error from None
-                        record.update(
-                            recovery_reason=reason,
-                            span_statuses={},
-                            reference_statuses={},
-                            evidence_statuses={},
-                        )
-                        return native
                 # All conditions use XR recovery first (and its unmodified retry
                 # message if recovery fails). Reference-aware recovery is additive.
                 repaired = recover_contract_delta(operation, state, utterance, parsed, error)
@@ -135,6 +139,11 @@ def _validator_hook(
                     native = validator(draft)
                 except (TypeError, ValueError):
                     raise error from None
+            else:
+                if native_guard is not None:
+                    proved = native_guard(operation, state, utterance, native)
+                    if proved is not None:
+                        return accept_proven(proved)
 
             delta, spans = select_grounded_spans(operation, state, utterance, native)
             if delta != native:

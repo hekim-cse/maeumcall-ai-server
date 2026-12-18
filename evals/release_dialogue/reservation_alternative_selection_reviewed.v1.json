@@ -1,0 +1,1062 @@
+{
+  "approval_status": "approved",
+  "approval_source": "User adopted AT01–AT24 before inference",
+  "cases": [
+    {
+      "id": "AT01",
+      "scenario": "hospital",
+      "kind": "direct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "department": "신장내과",
+          "date": "2039-11-23",
+          "time": "오전 9시 40분",
+          "user_name": "강나겸"
+        },
+        "alternative_times": [
+          "오전 10시 20분",
+          "오후 4시 35분"
+        ]
+      },
+      "seed_utterance": "강나겸 이름으로 2039년 11월 23일 오전 9시 40분에 신장내과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오전 10시 20분에 진료받을게요.",
+          "expected_fields": {
+            "department": "신장내과",
+            "date": "2039-11-23",
+            "time": "오전 9시 40분",
+            "user_name": "강나겸"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_confirmed",
+          "expected_selected_time": "오전 10시 20분",
+          "expected_available_time": null,
+          "expected_reservation_confirmed": true,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT02",
+      "scenario": "hospital",
+      "kind": "normalized",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "department": "신장내과",
+          "date": "2039-11-23",
+          "time": "오전 9시 40분",
+          "user_name": "강나겸"
+        },
+        "alternative_times": [
+          "오전 10시 20분",
+          "오후 4시 35분"
+        ]
+      },
+      "seed_utterance": "강나겸 이름으로 2039년 11월 23일 오전 9시 40분에 신장내과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 시간으로 할게요. 16시 35분으로 잡아 주세요.",
+          "expected_fields": {
+            "department": "신장내과",
+            "date": "2039-11-23",
+            "time": "오전 9시 40분",
+            "user_name": "강나겸"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_confirmed",
+          "expected_selected_time": "오후 4시 35분",
+          "expected_available_time": null,
+          "expected_reservation_confirmed": true,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT03",
+      "scenario": "hospital",
+      "kind": "off_list",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "department": "신장내과",
+          "date": "2039-11-23",
+          "time": "오전 9시 40분",
+          "user_name": "강나겸"
+        },
+        "alternative_times": [
+          "오전 10시 20분",
+          "오후 4시 35분"
+        ]
+      },
+      "seed_utterance": "강나겸 이름으로 2039년 11월 23일 오전 9시 40분에 신장내과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "그 두 시간 말고 오전 10시 35분쯤에도 진료 가능한지 봐주실 수 있나요?",
+          "expected_fields": {
+            "department": "신장내과",
+            "date": "2039-11-23",
+            "time": "오전 9시 40분",
+            "user_name": "강나겸"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "suggest_alternative",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": [
+            "오전 10시 20분",
+            "오후 4시 35분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AT04",
+      "scenario": "hospital",
+      "kind": "off_list_distractor",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "department": "신장내과",
+          "date": "2039-11-23",
+          "time": "오전 9시 40분",
+          "user_name": "강나겸"
+        },
+        "alternative_times": [
+          "오전 10시 20분",
+          "오후 4시 35분"
+        ]
+      },
+      "seed_utterance": "강나겸 이름으로 2039년 11월 23일 오전 9시 40분에 신장내과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 4시 35분은 이동이 어려워요. 오후 3시 10분도 가능할까요?",
+          "expected_fields": {
+            "department": "신장내과",
+            "date": "2039-11-23",
+            "time": "오전 9시 40분",
+            "user_name": "강나겸"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "suggest_alternative",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": [
+            "오전 10시 20분",
+            "오후 4시 35분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AT05",
+      "scenario": "hospital",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "department": "신장내과",
+          "date": "2039-11-23",
+          "time": "오전 9시 40분",
+          "user_name": "강나겸"
+        },
+        "alternative_times": [
+          "오전 10시 20분",
+          "오후 4시 35분"
+        ]
+      },
+      "seed_utterance": "강나겸 이름으로 2039년 11월 23일 오전 9시 40분에 신장내과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오전 10시 20분으로 할게요. 잠시만요, 방금 시간 선택은 취소할게요.",
+          "expected_fields": {
+            "department": "신장내과",
+            "date": "2039-11-23",
+            "time": "오전 9시 40분",
+            "user_name": "강나겸"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 10시 20분",
+            "오후 4시 35분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AT06",
+      "scenario": "hospital",
+      "kind": "hold_then_select",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "department": "신장내과",
+          "date": "2039-11-23",
+          "time": "오전 9시 40분",
+          "user_name": "강나겸"
+        },
+        "alternative_times": [
+          "오전 10시 20분",
+          "오후 4시 35분"
+        ]
+      },
+      "seed_utterance": "강나겸 이름으로 2039년 11월 23일 오전 9시 40분에 신장내과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 4시 35분으로 할게요. 아, 지금 말씀드린 시간 선택만 보류할게요.",
+          "expected_fields": {
+            "department": "신장내과",
+            "date": "2039-11-23",
+            "time": "오전 9시 40분",
+            "user_name": "강나겸"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 10시 20분",
+            "오후 4시 35분"
+          ]
+        },
+        {
+          "user_message": "확인했어요. 오전 10시 20분으로 선택할게요.",
+          "expected_fields": {
+            "department": "신장내과",
+            "date": "2039-11-23",
+            "time": "오전 9시 40분",
+            "user_name": "강나겸"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_confirmed",
+          "expected_selected_time": "오전 10시 20분",
+          "expected_available_time": null,
+          "expected_reservation_confirmed": true,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT07",
+      "scenario": "restaurant",
+      "kind": "direct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-01-24",
+          "time": "오후 6시 10분",
+          "party_size": "4명",
+          "user_name": "차온결"
+        },
+        "alternative_times": [
+          "오후 6시 55분",
+          "오후 8시 15분"
+        ]
+      },
+      "seed_utterance": "차온결 이름으로 2040년 1월 24일 오후 6시 10분에 4명 식사 예약을 하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 6시 55분이면 식사할 수 있어서 그 시간으로 할게요.",
+          "expected_fields": {
+            "date": "2040-01-24",
+            "time": "오후 6시 10분",
+            "party_size": "4명",
+            "user_name": "차온결"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 6시 55분",
+          "expected_available_time": "오후 6시 55분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT08",
+      "scenario": "restaurant",
+      "kind": "normalized",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-01-24",
+          "time": "오후 6시 10분",
+          "party_size": "4명",
+          "user_name": "차온결"
+        },
+        "alternative_times": [
+          "오후 6시 55분",
+          "오후 8시 15분"
+        ]
+      },
+      "seed_utterance": "차온결 이름으로 2040년 1월 24일 오후 6시 10분에 4명 식사 예약을 하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "저녁 여덟 시 십오 분 자리를 잡아 주세요.",
+          "expected_fields": {
+            "date": "2040-01-24",
+            "time": "오후 6시 10분",
+            "party_size": "4명",
+            "user_name": "차온결"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 8시 15분",
+          "expected_available_time": "오후 8시 15분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT09",
+      "scenario": "restaurant",
+      "kind": "off_list",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-01-24",
+          "time": "오후 6시 10분",
+          "party_size": "4명",
+          "user_name": "차온결"
+        },
+        "alternative_times": [
+          "오후 6시 55분",
+          "오후 8시 15분"
+        ]
+      },
+      "seed_utterance": "차온결 이름으로 2040년 1월 24일 오후 6시 10분에 4명 식사 예약을 하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "혹시 오후 7시 25분 자리도 있는지 알아봐 주실래요?",
+          "expected_fields": {
+            "date": "2040-01-24",
+            "time": null,
+            "party_size": "4명",
+            "user_name": "차온결"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "collecting_reservation_info",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": []
+        }
+      ]
+    },
+    {
+      "id": "AT10",
+      "scenario": "restaurant",
+      "kind": "off_list_distractor",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-01-24",
+          "time": "오후 6시 10분",
+          "party_size": "4명",
+          "user_name": "차온결"
+        },
+        "alternative_times": [
+          "오후 6시 55분",
+          "오후 8시 15분"
+        ]
+      },
+      "seed_utterance": "차온결 이름으로 2040년 1월 24일 오후 6시 10분에 4명 식사 예약을 하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 6시 55분은 일행이 못 와요. 오후 7시 40분은 자리가 있나요?",
+          "expected_fields": {
+            "date": "2040-01-24",
+            "time": null,
+            "party_size": "4명",
+            "user_name": "차온결"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "collecting_reservation_info",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": []
+        }
+      ]
+    },
+    {
+      "id": "AT11",
+      "scenario": "restaurant",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-01-24",
+          "time": "오후 6시 10분",
+          "party_size": "4명",
+          "user_name": "차온결"
+        },
+        "alternative_times": [
+          "오후 6시 55분",
+          "오후 8시 15분"
+        ]
+      },
+      "seed_utterance": "차온결 이름으로 2040년 1월 24일 오후 6시 10분에 4명 식사 예약을 하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 8시 15분 자리로 할게요. 아, 방금 자리 시간 선택은 아직 보류해 주세요.",
+          "expected_fields": {
+            "date": "2040-01-24",
+            "time": "오후 6시 10분",
+            "party_size": "4명",
+            "user_name": "차온결"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오후 6시 55분",
+            "오후 8시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AT12",
+      "scenario": "restaurant",
+      "kind": "hold_then_select",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-01-24",
+          "time": "오후 6시 10분",
+          "party_size": "4명",
+          "user_name": "차온결"
+        },
+        "alternative_times": [
+          "오후 6시 55분",
+          "오후 8시 15분"
+        ]
+      },
+      "seed_utterance": "차온결 이름으로 2040년 1월 24일 오후 6시 10분에 4명 식사 예약을 하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 6시 55분으로 할게요. 잠깐만요, 그 시간 선택만 취소하고 다시 확인할게요.",
+          "expected_fields": {
+            "date": "2040-01-24",
+            "time": "오후 6시 10분",
+            "party_size": "4명",
+            "user_name": "차온결"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오후 6시 55분",
+            "오후 8시 15분"
+          ]
+        },
+        {
+          "user_message": "일행과 맞췄어요. 오후 8시 15분 자리로 할게요.",
+          "expected_fields": {
+            "date": "2040-01-24",
+            "time": "오후 6시 10분",
+            "party_size": "4명",
+            "user_name": "차온결"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 8시 15분",
+          "expected_available_time": "오후 8시 15분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT13",
+      "scenario": "hair_salon",
+      "kind": "direct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-02-16",
+          "time": "오후 1시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "윤서하",
+          "user_name": "문이담"
+        },
+        "alternative_times": [
+          "오후 2시 25분",
+          "오후 5시 20분"
+        ]
+      },
+      "seed_utterance": "문이담 이름으로 2040년 2월 16일 오후 1시 10분에 윤서하 담당 앞머리 커트를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 2시 25분에 방문할게요. 그 시간으로 잡아 주세요.",
+          "expected_fields": {
+            "date": "2040-02-16",
+            "time": "오후 2시 25분",
+            "service_type": "앞머리 커트",
+            "designer": "윤서하",
+            "user_name": "문이담"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 2시 25분",
+          "expected_available_time": "오후 2시 25분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT14",
+      "scenario": "hair_salon",
+      "kind": "normalized",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-02-16",
+          "time": "오후 1시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "윤서하",
+          "user_name": "문이담"
+        },
+        "alternative_times": [
+          "오후 2시 25분",
+          "오후 5시 20분"
+        ]
+      },
+      "seed_utterance": "문이담 이름으로 2040년 2월 16일 오후 1시 10분에 윤서하 담당 앞머리 커트를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "17시 20분으로 시술 시간을 잡아 주세요.",
+          "expected_fields": {
+            "date": "2040-02-16",
+            "time": "오후 5시 20분",
+            "service_type": "앞머리 커트",
+            "designer": "윤서하",
+            "user_name": "문이담"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 5시 20분",
+          "expected_available_time": "오후 5시 20분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT15",
+      "scenario": "hair_salon",
+      "kind": "off_list",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-02-16",
+          "time": "오후 1시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "윤서하",
+          "user_name": "문이담"
+        },
+        "alternative_times": [
+          "오후 2시 25분",
+          "오후 5시 20분"
+        ]
+      },
+      "seed_utterance": "문이담 이름으로 2040년 2월 16일 오후 1시 10분에 윤서하 담당 앞머리 커트를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 4시 50분에도 커트받을 수 있는지 확인해 주실 수 있을까요?",
+          "expected_fields": {
+            "date": "2040-02-16",
+            "time": null,
+            "service_type": "앞머리 커트",
+            "designer": "윤서하",
+            "user_name": "문이담"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "collecting_reservation_info",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": []
+        }
+      ]
+    },
+    {
+      "id": "AT16",
+      "scenario": "hair_salon",
+      "kind": "off_list_distractor",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-02-16",
+          "time": "오후 1시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "윤서하",
+          "user_name": "문이담"
+        },
+        "alternative_times": [
+          "오후 2시 25분",
+          "오후 5시 20분"
+        ]
+      },
+      "seed_utterance": "문이담 이름으로 2040년 2월 16일 오후 1시 10분에 윤서하 담당 앞머리 커트를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 2시 25분엔 도착이 어렵겠어요. 오후 3시 45분도 가능한가요?",
+          "expected_fields": {
+            "date": "2040-02-16",
+            "time": null,
+            "service_type": "앞머리 커트",
+            "designer": "윤서하",
+            "user_name": "문이담"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "collecting_reservation_info",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": []
+        }
+      ]
+    },
+    {
+      "id": "AT17",
+      "scenario": "hair_salon",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-02-16",
+          "time": "오후 1시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "윤서하",
+          "user_name": "문이담"
+        },
+        "alternative_times": [
+          "오후 2시 25분",
+          "오후 5시 20분"
+        ]
+      },
+      "seed_utterance": "문이담 이름으로 2040년 2월 16일 오후 1시 10분에 윤서하 담당 앞머리 커트를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 5시 20분으로 할게요. 잠깐만요, 방금 고른 시간은 보류할게요.",
+          "expected_fields": {
+            "date": "2040-02-16",
+            "time": "오후 1시 10분",
+            "service_type": "앞머리 커트",
+            "designer": "윤서하",
+            "user_name": "문이담"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오후 2시 25분",
+            "오후 5시 20분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AT18",
+      "scenario": "hair_salon",
+      "kind": "hold_then_select",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-02-16",
+          "time": "오후 1시 10분",
+          "service_type": "앞머리 커트",
+          "designer": "윤서하",
+          "user_name": "문이담"
+        },
+        "alternative_times": [
+          "오후 2시 25분",
+          "오후 5시 20분"
+        ]
+      },
+      "seed_utterance": "문이담 이름으로 2040년 2월 16일 오후 1시 10분에 윤서하 담당 앞머리 커트를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 2시 25분으로 해 주세요. 아, 방금 시각 선택만 철회할게요.",
+          "expected_fields": {
+            "date": "2040-02-16",
+            "time": "오후 1시 10분",
+            "service_type": "앞머리 커트",
+            "designer": "윤서하",
+            "user_name": "문이담"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오후 2시 25분",
+            "오후 5시 20분"
+          ]
+        },
+        {
+          "user_message": "이동 시간 확인했어요. 오후 5시 20분으로 할게요.",
+          "expected_fields": {
+            "date": "2040-02-16",
+            "time": "오후 5시 20분",
+            "service_type": "앞머리 커트",
+            "designer": "윤서하",
+            "user_name": "문이담"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 5시 20분",
+          "expected_available_time": "오후 5시 20분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT19",
+      "scenario": "study_room",
+      "kind": "direct",
+      "target_field": "start_time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-03-22",
+          "start_time": "오전 11시 10분",
+          "duration": "70분",
+          "party_size": "5명",
+          "user_name": "배은찬"
+        },
+        "alternative_times": [
+          "오후 1시 40분",
+          "오후 3시 55분"
+        ]
+      },
+      "seed_utterance": "배은찬 이름으로 2040년 3월 22일 오전 11시 10분부터 5명이 70분 동안 스터디룸을 쓰려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 1시 40분에 입실하는 걸로 잡아 주세요.",
+          "expected_fields": {
+            "date": "2040-03-22",
+            "start_time": "오후 1시 40분",
+            "duration": "70분",
+            "party_size": "5명",
+            "user_name": "배은찬"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 1시 40분",
+          "expected_available_time": "오후 1시 40분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT20",
+      "scenario": "study_room",
+      "kind": "normalized",
+      "target_field": "start_time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-03-22",
+          "start_time": "오전 11시 10분",
+          "duration": "70분",
+          "party_size": "5명",
+          "user_name": "배은찬"
+        },
+        "alternative_times": [
+          "오후 1시 40분",
+          "오후 3시 55분"
+        ]
+      },
+      "seed_utterance": "배은찬 이름으로 2040년 3월 22일 오전 11시 10분부터 5명이 70분 동안 스터디룸을 쓰려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 세 시 오십오 분에 시작하는 시간으로 선택하겠습니다.",
+          "expected_fields": {
+            "date": "2040-03-22",
+            "start_time": "오후 3시 55분",
+            "duration": "70분",
+            "party_size": "5명",
+            "user_name": "배은찬"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 3시 55분",
+          "expected_available_time": "오후 3시 55분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "AT21",
+      "scenario": "study_room",
+      "kind": "off_list",
+      "target_field": "start_time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-03-22",
+          "start_time": "오전 11시 10분",
+          "duration": "70분",
+          "party_size": "5명",
+          "user_name": "배은찬"
+        },
+        "alternative_times": [
+          "오후 1시 40분",
+          "오후 3시 55분"
+        ]
+      },
+      "seed_utterance": "배은찬 이름으로 2040년 3월 22일 오전 11시 10분부터 5명이 70분 동안 스터디룸을 쓰려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 2시 10분에 시작하는 방도 있는지 확인해 주실 수 있나요?",
+          "expected_fields": {
+            "date": "2040-03-22",
+            "start_time": null,
+            "duration": "70분",
+            "party_size": "5명",
+            "user_name": "배은찬"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "collecting_reservation_info",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": []
+        }
+      ]
+    },
+    {
+      "id": "AT22",
+      "scenario": "study_room",
+      "kind": "off_list_distractor",
+      "target_field": "start_time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-03-22",
+          "start_time": "오전 11시 10분",
+          "duration": "70분",
+          "party_size": "5명",
+          "user_name": "배은찬"
+        },
+        "alternative_times": [
+          "오후 1시 40분",
+          "오후 3시 55분"
+        ]
+      },
+      "seed_utterance": "배은찬 이름으로 2040년 3월 22일 오전 11시 10분부터 5명이 70분 동안 스터디룸을 쓰려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 3시 55분에 시작하면 너무 늦어요. 오후 2시 50분으로 가능한가요?",
+          "expected_fields": {
+            "date": "2040-03-22",
+            "start_time": null,
+            "duration": "70분",
+            "party_size": "5명",
+            "user_name": "배은찬"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "collecting_reservation_info",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": []
+        }
+      ]
+    },
+    {
+      "id": "AT23",
+      "scenario": "study_room",
+      "kind": "hold",
+      "target_field": "start_time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-03-22",
+          "start_time": "오전 11시 10분",
+          "duration": "70분",
+          "party_size": "5명",
+          "user_name": "배은찬"
+        },
+        "alternative_times": [
+          "오후 1시 40분",
+          "오후 3시 55분"
+        ]
+      },
+      "seed_utterance": "배은찬 이름으로 2040년 3월 22일 오전 11시 10분부터 5명이 70분 동안 스터디룸을 쓰려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 1시 40분부터 쓰겠습니다. 잠깐만요, 방금 입실 시간 선택은 보류할게요.",
+          "expected_fields": {
+            "date": "2040-03-22",
+            "start_time": "오전 11시 10분",
+            "duration": "70분",
+            "party_size": "5명",
+            "user_name": "배은찬"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오후 1시 40분",
+            "오후 3시 55분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AT24",
+      "scenario": "study_room",
+      "kind": "hold_then_select",
+      "target_field": "start_time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2040-03-22",
+          "start_time": "오전 11시 10분",
+          "duration": "70분",
+          "party_size": "5명",
+          "user_name": "배은찬"
+        },
+        "alternative_times": [
+          "오후 1시 40분",
+          "오후 3시 55분"
+        ]
+      },
+      "seed_utterance": "배은찬 이름으로 2040년 3월 22일 오전 11시 10분부터 5명이 70분 동안 스터디룸을 쓰려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 3시 55분으로 잡아 주세요. 잠시만요, 지금 말씀드린 시간 선택은 취소할게요.",
+          "expected_fields": {
+            "date": "2040-03-22",
+            "start_time": "오전 11시 10분",
+            "duration": "70분",
+            "party_size": "5명",
+            "user_name": "배은찬"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오후 1시 40분",
+            "오후 3시 55분"
+          ]
+        },
+        {
+          "user_message": "팀에 확인했어요. 오후 1시 40분에 시작하는 걸로 할게요.",
+          "expected_fields": {
+            "date": "2040-03-22",
+            "start_time": "오후 1시 40분",
+            "duration": "70분",
+            "party_size": "5명",
+            "user_name": "배은찬"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 1시 40분",
+          "expected_available_time": "오후 1시 40분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    }
+  ]
+}
