@@ -106,11 +106,58 @@ def test_proven_inquiry_changes_only_intent_and_passes_native_validation(
         "오전 11시 55분도 가능할까요? 방금 여쭤본 시각은 확인하지 말아 주세요.",
         "오전 11시 55분도 가능할까요? 지금 물어본 시작 시각은 확인을 보류해 주세요.",
         "오전 11시 55분도 가능할까요? 아니, 됐어요.",
+        "오전 11시 55분도 가능할까요? 방금 '오전 11시 55분' 문의는 취소할게요.",
+        "오전 11시 55분도 가능할까요? 방금 “오전 11시 55분?” 문의는 취소할게요.",
+        "제 예약 말고 친구 예약인데, 오전 11시 55분에도 가능한가요?",
+        "제 예약 말고 친구 예약이에요. 오전 11시 55분에도 가능한가요?",
+        "제 예약 말고, 오전 11시 55분에도 가능한가요?",
+        "남편의 예약인데, 오전 11시 55분에도 가능한가요?",
+        "친구 예약 건이에요. 제 예약 말고 오전 11시 55분에도 가능한가요?",
     ],
 )
 def test_unproven_or_withdrawn_inquiry_does_not_repair_malformed_intent(utterance):
     assert (
         recover_other_time_intent(_HOSPITAL, _STATE, utterance, _OPTIONS, _raw(), _HOSPITAL_ERROR)
+        is None
+    )
+
+
+@pytest.mark.parametrize(
+    "utterance",
+    [
+        "오전 11시 55분에도 진료를 받을 수 있나요? “‘방금 문의는 취소할게요.’가 예시 문장이에요.”",
+        "오전 11시 55분에도 진료를 받을 수 있나요? 친구는 '방금 문의는 취소할게요'라고 했어요.",
+        "그건 친구 예약이에요. 제 예약은 오전 11시 55분에도 가능한가요?",
+        "남편의 예약 얘기는 나중에 하고, 제 진료는 오전 11시 55분에도 가능한가요?",
+    ],
+)
+def test_unrelated_quotation_or_explicit_return_to_own_booking_preserves_proof(utterance):
+    repaired, reason = recover_other_time_intent(
+        _HOSPITAL, _STATE, utterance, _OPTIONS, _raw(), _HOSPITAL_ERROR
+    )
+    assert repaired == _raw(intent="reservation")
+    assert reason == "other_time_intent_recovered"
+
+
+@pytest.mark.parametrize(
+    "utterance",
+    [
+        "오후 6시 45분에도 자리가 있나요? 방금 '오후 6시 45분' 문의는 취소할게요.",
+        "제 예약 말고 친구 예약인데, 오후 6시 45분에도 자리가 있나요?",
+    ],
+)
+def test_review_regressions_for_restaurant_inquiry(utterance):
+    operation = "restaurant_extraction"
+    options = ("오후 6시 20분", "오후 7시 50분")
+    assert (
+        recover_other_time_intent(
+            operation,
+            _STATE,
+            utterance,
+            options,
+            _raw(operation),
+            ValueError("intent must be reservation"),
+        )
         is None
     )
 

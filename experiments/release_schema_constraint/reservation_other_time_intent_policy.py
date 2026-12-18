@@ -69,6 +69,12 @@ _INQUIRY_AS_EXAMPLE = re.compile(
     r"(?:(?:시간|시각)\s*)?(?:문의|질문|말)(?:은|는|이|가)\s*(?:그냥\s*)?"
     r"(?:예시(?:였|로\s*(?:말했|말씀드렸|든\s*거|여쭤봤))|예를\s*든\s*거)"
 )
+_QUOTED_SPAN = re.compile(r""""[^"]*"|'[^']*'|“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』""")
+_OWN_BOOKING = re.compile(r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)")
+_NEGATED_OWN_BOOKING = re.compile(
+    r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)\s*(?:은|는|이|가)?\s*"
+    r"(?:말고|아니|외에|빼고)"
+)
 _CONDITIONAL_PREFIX = re.compile(
     r"(?:만약|아직|가정|조건부|미정|확인\s*중|(?:되|가능하|맞으)면|(?:안|못)\s+)"
 )
@@ -82,10 +88,14 @@ def _proves_other_time_inquiry(
         return False
 
     inquiries = 0
+    foreign_booking = False
     inquiry_tail = _INQUIRY_TAILS[operation]
-    for sentence, mark, _, quoted in _sentences(utterance):
+    # Quoted fragments are neither proof nor cancellation. Keep the speaker's
+    # unquoted words, including withdrawals that cite the requested time.
+    spoken = _QUOTED_SPAN.sub(" ", utterance)
+    for sentence, mark, _, quoted in _sentences(spoken):
         if quoted:
-            continue
+            return False  # Unbalanced quotes leave the speaker's scope unclear.
         if _TERMINATED_INQUIRY.search(sentence) or _ADJACENT_HOLD.fullmatch(sentence.strip()):
             return False
         if inquiries and _INQUIRY_AS_EXAMPLE.search(sentence):
@@ -95,10 +105,18 @@ def _proves_other_time_inquiry(
 
         for clause in _COMMA.split(sentence):
             if (
-                _OTHER_ROLE.search(clause)
-                or _THIRD_PARTY.search(clause)
-                or _FAMILY_BOOKING_OWNER.search(clause)
+                _FAMILY_BOOKING_OWNER.search(clause)
                 or _FOREIGN_BOOKING.search(clause)
+                or _NEGATED_OWN_BOOKING.match(clause)
+            ):
+                foreign_booking = True
+                continue
+            if _OWN_BOOKING.match(clause):
+                foreign_booking = False
+            if (
+                foreign_booking
+                or _OTHER_ROLE.search(clause)
+                or _THIRD_PARTY.search(clause)
                 or _OUTSIDE_CONTEXT.search(clause)
             ):
                 continue
