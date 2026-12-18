@@ -32,13 +32,16 @@ from experiments.release_schema_constraint.schema import _FLAT
 _ACTION = "ask_other_time"
 _REASON = "other_time_intent_recovered"
 _TIME_SUFFIX = r"\s*(?:쯤|경)?\s*(?:부터(?:도|는)?|에도|에는|에|도|은|는)?\s*"
+_CONTINUED_AVAILABILITY = r"(?:(?:아직(?:도)?|여전히)\s*)?"
 _DIRECT_QUESTION = r"(?:가능(?:하나요|한가요|할까요|합니까)|있(?:나요|을까요|습니까)|되나요)"
 _INDIRECT_QUESTION = (
     r"(?:가능(?:한지|할지)|있(?:는지|을지)|되는지)\s*"
     r"(?:확인해|알아봐|봐)\s*주(?:세[요욥]|실래요|실\s*수\s*있(?:나요|을까요))"
 )
 _BOOKING_CONTEXT = {
-    "hospital_extraction": r"(?:(?:재활\s*)?진료(?:를|가)?\s*)?(?:받을\s*수\s*)?",
+    "hospital_extraction": (
+        rf"(?:(?:재활\s*)?진료(?:를|가)?\s*)?{_CONTINUED_AVAILABILITY}(?:받을\s*수\s*)?"
+    ),
     "restaurant_extraction": r"(?:(?:[0-9]+|[한두세네]|다섯|여섯)\s*명이\s*앉을\s*)?(?:(?:식사|자리)(?:가|도|를)?\s*)?",
     "hair_salon_extraction": (
         r"(?:(?:시술|커트|염색|다운펌|펌)(?:을|를|이|가)?\s*)?"
@@ -51,7 +54,8 @@ _BOOKING_CONTEXT = {
 }
 _INQUIRY_TAILS = {
     operation: re.compile(
-        rf"{_TIME_SUFFIX}{booking}(?:{_DIRECT_QUESTION}|{_INDIRECT_QUESTION})\s*$"
+        rf"{_TIME_SUFFIX}{_CONTINUED_AVAILABILITY}{booking}"
+        rf"{_CONTINUED_AVAILABILITY}(?:{_DIRECT_QUESTION}|{_INDIRECT_QUESTION})\s*$"
     )
     for operation, booking in _BOOKING_CONTEXT.items()
 }
@@ -87,18 +91,24 @@ _QUOTED_SPAN = re.compile(r""""[^"]*"|'[^']*'|“[^”]*”|‘[^’]*’|「[^�
 # Private-use marker carries only ownership through sentence and comma splitting.
 _QUOTED_FOREIGN_OWNER = "\ue000"
 _DISCOURSE_FILLER = _FILLER | {"아뇨", "아니요", "사실", "사실은", "실은", "그러니까", "정확히는"}
-_OWN_BOOKING = re.compile(r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)")
+_OWN_BOOKING_HEAD = r"^\s*(?:제|내|저의|저희(?:의)?)\s*(?:예약|진료|식사|시술|스터디룸)"
+_OWN_BOOKING = re.compile(_OWN_BOOKING_HEAD)
+_INQUIRY_WORD = r"(?:문의|질문|여쭤본\s*(?:거|것|말)|물어본\s*(?:거|것|말))"
+_INQUIRY_WORD_PATTERN = re.compile(_INQUIRY_WORD)
 _NEGATED_OWN_BOOKING = re.compile(
-    r"^\s*(?:제|저희)\s*(?:예약|진료|식사|시술|스터디룸)\s*"
-    r"(?:(?:은|는|이|가)?\s*(?:말고|아니|외에|빼고)|"
-    r"(?:이?랑|과|와|하고)(?:은|는)?\s*(?:상관|관계)\s*없)"
+    _OWN_BOOKING_HEAD + r"\s*(?:(?:은|는|이|가)?\s*(?:말고|아니|외에|빼고)|"
+    r"(?:이?랑|과|와|하고)(?:은|는)?\s*(?:(?:상관|관계|관련)\s*(?:이|가)?\s*없|별개)|"
+    rf"(?:에\s*(?:관한|대한)|관련)\s*{_INQUIRY_WORD}\s*(?:은|는|이|가)?\s*아니)"
 )
+_CONDITION_VERB = r"(?:맞|되|가능하|괜찮)(?:으)?(?:시)?면"
 _CONDITIONAL_PREFIX = re.compile(
-    r"(?:만약|아직|가정|조건부|미정|확인\s*중|(?:되|가능하|맞으)면|(?:안|못)\s+)"
+    rf"(?:만약|가정|조건부|미정|확인\s*중|{_CONDITION_VERB}|(?:안|못)\s+)"
 )
+_NOT_YET = re.compile(r"(?<![가-힣])아직(?:도)?(?![가-힣])")
 _DETACHED_CONDITION = re.compile(
-    r"(?:만약\s*)?(?:(?:(?:제|저희|그날|기존)\s*)?(?:일정|시간|시각|스케줄)\s*(?:이|가|만)?\s*)?"
-    r"(?:맞으면|되면|가능하면|괜찮으면)(?:요)?"
+    r"(?:만약\s*)?(?:(?:(?:제|저희|그날|기존)\s*)?"
+    r"(?:일정|시간|시각|스케줄)\s*(?:이|가|만)?\s*)?"
+    rf"{_CONDITION_VERB}(?=\s|요?$)"
 )
 
 
@@ -156,7 +166,7 @@ def _proves_other_time_inquiry(
             continues_reference = reference is not None and not target
             interrogative = index == len(clauses) - 1 and bool(set(mark) & {"?", "？"})
             if (same_inquiry or follows_inquiry) and (
-                _DETACHED_CONDITION.fullmatch(target)
+                _DETACHED_CONDITION.match(target)
                 or (not interrogative and _withdraws_inquiry(target))
             ):
                 return False
@@ -173,13 +183,26 @@ def _proves_other_time_inquiry(
                 foreign_booking = True
                 continue
             if _NEGATED_OWN_BOOKING.match(clause):
+                if not interrogative and (
+                    same_inquiry or (follows_inquiry and _INQUIRY_WORD_PATTERN.search(clause))
+                ):
+                    return False
                 foreign_booking = True
                 continue
             if _OWN_BOOKING.match(clause):
                 if foreign_booking:
                     conditional = False  # The caveat described the preceding booking.
                 foreign_booking = False
-            conditional = conditional or bool(_CONDITIONAL_PREFIX.search(clause))
+            mentions = list(_CLOCK.finditer(clause))
+            split_at = mentions[-1].end() if mentions else len(clause)
+            tail = clause[split_at:]
+            direct_inquiry = bool(inquiry_tail.fullmatch(tail))
+            # '아직' inside the matched availability question asks if a slot
+            # remains open. Elsewhere it can introduce unresolved context.
+            caveat_text = clause[:split_at] if direct_inquiry else clause
+            conditional = conditional or bool(
+                _CONDITIONAL_PREFIX.search(clause) or _NOT_YET.search(caveat_text)
+            )
             if (
                 conditional
                 or foreign_booking
@@ -188,13 +211,11 @@ def _proves_other_time_inquiry(
                 or _OUTSIDE_CONTEXT.search(clause)
             ):
                 continue
-            mentions = list(_CLOCK.finditer(clause))
             if not mentions:
                 if _AFFIRM.search(clause):
                     return False
                 continue
-            tail = clause[mentions[-1].end() :]
-            if not inquiry_tail.fullmatch(tail):
+            if not direct_inquiry:
                 if _AFFIRM.search(tail) or ("?" in mark and _AVAILABILITY.search(tail)):
                     return False
                 continue

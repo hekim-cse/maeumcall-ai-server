@@ -43,6 +43,7 @@ def _raw(operation=_HOSPITAL, state=_STATE, **changes):
     ("operation", "state", "utterance"),
     [
         (_HOSPITAL, _STATE, _QUESTION),
+        (_HOSPITAL, _STATE, "오전 11시 55분에도 진료를 아직 받을 수 있나요?"),
         (_HOSPITAL, _STATE, "그 두 시간 말고 오전 10시 35분쯤에도 진료 가능한지 봐주실 수 있나요?"),
         (_HOSPITAL, _STATE, "오후 4시 35분은 이동이 어려워요. 오후 3시 10분도 가능할까요?"),
         (_HOSPITAL, "suggest_alternative", "오후 2시 10분에 진료 가능한지 확인해 주세요."),
@@ -51,6 +52,8 @@ def _raw(operation=_HOSPITAL, state=_STATE, **changes):
             _STATE,
             "오후 6시 45분에도 세 명이 앉을 자리가 있는지 봐주실래요?",
         ),
+        ("restaurant_extraction", _STATE, "오후 6시 45분에도 아직도 자리가 있나요?"),
+        ("restaurant_extraction", _STATE, "오후 6시 45분에도 자리가 여전히 있나요?"),
         (
             "hair_salon_extraction",
             _STATE,
@@ -124,6 +127,10 @@ def test_proven_inquiry_changes_only_intent_and_passes_native_validation(
         "친구 예약은 아직 미정인데, 제 예약은 일정이 맞으면 오전 11시 55분에도 가능한가요?",
         "친구 예약인데요. 제 예약이랑은 상관없고, 오전 11시 55분에도 진료 가능한가요?",
         "오전 11시 55분에도 진료 가능한가요? 그 시간은 됐어요.",
+        "아직 일정이 정해지지 않았는데, 오전 11시 55분에도 진료 가능한가요?",
+        "제 예약에 관한 문의는 아니에요. 오전 11시 55분에도 진료 가능한가요?",
+        "오전 11시 55분에도 진료 가능한가요? 저희 예약과 별개인 질문이에요.",
+        "오전 11시 55분에도 진료 가능한가요? 방금 문의는, 제 예약과는 관련 없는 얘기예요.",
     ],
 )
 def test_unproven_or_withdrawn_inquiry_does_not_repair_malformed_intent(utterance):
@@ -155,6 +162,8 @@ def test_unproven_or_withdrawn_inquiry_does_not_repair_malformed_intent(utteranc
         "오전 11시 55분에도 진료 가능한가요? 친구 일정이 맞으면요.",
         "오전 11시 55분에도 진료 가능한가요? 셔틀은 알아서 알아볼게요. 시간 되면요.",
         "오전 11시 55분에도 진료 가능한가요? 그 시간은 됐어요?",
+        "오전 11시 55분에도 진료 가능한가요? 친구 일정이 맞으면 전화할게요.",
+        "오전 11시 55분에도 진료 가능한가요? 제 예약과는 관계없는 얘기도 나중에 드릴게요.",
     ],
 )
 def test_unrelated_quotation_or_explicit_return_to_own_booking_preserves_proof(utterance):
@@ -186,6 +195,10 @@ def test_unrelated_quotation_or_explicit_return_to_own_booking_preserves_proof(u
         "오후 6시 45분에도 자리가 있나요, 일정이 맞으면요?",
         "오후 6시 45분에도 자리가 있나요? 일정이 맞으면요.",
         "오후 6시 45분에도 자리가 있나요? 사실, 제 시간이 되면요.",
+        "오후 6시 45분에도 자리가 있나요, 일정이 맞으시면요.",
+        "오후 6시 45분에도 자리가 있나요, 일정이 맞으면 확인해 주세요.",
+        "오후 6시 45분에도 자리가 있나요? 시간이 되시면 조회해 주실래요?",
+        "오후 6시 45분에도 자리가 있나요? 제 예약과는 관계없는 문의예요.",
     ],
 )
 def test_review_regressions_for_restaurant_inquiry(utterance):
