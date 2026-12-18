@@ -1,0 +1,182 @@
+"""Keep the current reservation when the source turn proves no new inquiry."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+from experiments.release_schema_constraint.reservation_alternative_selection_policy import (
+    _AVAILABILITY,
+    _CLOCK,
+    _COMMA,
+    _FILLER,
+    _FOREIGN_BOOKING,
+    _clock_value,
+    _offered_clocks,
+)
+from experiments.release_schema_constraint.reservation_correction_honorific_policy import (
+    _THIRD_PARTY,
+    _sentences,
+)
+from experiments.release_schema_constraint.reservation_time_contract_policy import (
+    _FAMILY_BOOKING_OWNER,
+)
+from experiments.release_schema_constraint.schema import _FLAT
+
+_ACTION = "ask_other_time"
+_HOLD = "unknown"
+_STATE = "reservation_unavailable"
+
+_FOCUS = r"(?:시간|시각|자리)"
+_QUESTION = r"(?:문의|질문)"
+_PREVIOUS = r"(?:방금|아까|앞서|지금)(?:\s*(?:여쭤본|물어본|말씀(?:드린|하신)|말한))?\s*"
+_WITHDRAW_TARGET = (
+    rf"(?:{_PREVIOUS}(?:시작\s*)?(?:{_FOCUS}\s*)?{_QUESTION}|"
+    rf"{_PREVIOUS}(?:시작\s*)?{_FOCUS}|"
+    rf"(?:그|이)\s*(?:{_FOCUS}\s*{_QUESTION}|{_QUESTION}|{_FOCUS}|건)|"
+    rf"(?:{_FOCUS}\s*)?{_QUESTION})"
+    r"\s*(?:은|는|이|가|을|를)?\s*"
+)
+_WITHDRAW_ACTION = (
+    r"(?:(?:확인|조회)(?:을|를)?\s*)?"
+    r"(?:(?:취소|철회|보류)\s*(?:할[게래]요|합니다|하겠습니다|해요|해\s*주세[요욥])|"
+    r"없던\s*(?:걸로|것으로)\s*해\s*주세[요욥]|"
+    r"(?:확인|조회)\s*하지\s*(?:말아\s*주세[요욥]|마세[요욥]|"
+    r"않으셔도\s*(?:돼요|됩니다)|않아도\s*(?:돼요|됩니다))|"
+    r"됐어요)"
+)
+_NAMED_WITHDRAWAL = re.compile(rf"{_WITHDRAW_TARGET}{_WITHDRAW_ACTION}")
+_ADJACENT_WITHDRAWAL = re.compile(rf"(?:{_WITHDRAW_TARGET})?{_WITHDRAW_ACTION}")
+
+_MEANING_QUESTION = re.compile(
+    r"(?:시각|시간)(?:인가요|입니까|이라는\s*말씀인가요)|"
+    r"(?:시작|종료|도착|입실|접수)(?:하는|해야\s*하는|하면\s*되는)\s*"
+    r"(?:건가요|거예요)|같은\s*테이블에\s*앉는\s*건가요"
+)
+_READBACK = re.compile(
+    r"(?:맞나요|맞죠|이었죠|였죠|제대로\s*들었는지|잘\s*들었는지)|"
+    r"(?:선택지|목록|대안|후보)에\s*(?:들어\s*)?있었나요|"
+    r"다시\s*(?:한\s*번\s*)?(?:말씀해|알려)\s*주(?:세[요욥]|실래요)"
+)
+_ORDINAL_OPTION = re.compile(
+    r"(?:첫\s*(?:번째|시간|시각)|(?:두|세)\s*번째)|"
+    r"(?:안내|제시|제안)\s*(?:해\s*)?(?:주신|하신)?\s*(?:두|세)\s*(?:시간|시각)"
+)
+_NEW_ALTERNATIVE = re.compile(
+    r"(?:다른|새로운|별도)\s*(?:시간대?|시각|자리)|"
+    r"(?:시간대?|시각|자리)\s*(?:를|을)?\s*(?:더|추가로)\s*(?:알려|찾아)|"
+    r"(?:그|두)\s*(?:시간대?|시각|자리)\s*말고"
+)
+_ACTIVE_QUESTION = re.compile(
+    r"(?:되는지|되나요|될까요|가능한지|가능한가요|가능할까요)|"
+    r"(?:있나요|있을까요|있는지)|(?:다른\s*시간|시간대).*(?:있|알려)"
+)
+_COMMITMENT = re.compile(
+    r"(?:으로|로|부터)\s*(?:예약해|예약\s*잡아|잡아|확정해|변경해|바꿔|선택해)"
+    r"\s*주(?:세[요욥]|실래요)|"
+    r"(?:으로|로|부터)\s*(?:예약\s*(?:할게요|하겠습니다)|부탁드(?:려요|립니다)|"
+    r"(?:하|갈|쓸|잡을)게요|(?:하|가|쓰)겠습니다)|"
+    r"(?:날짜|예약일)(?:은|는|을|를)?\s*(?:변경해|바꿔)\s*주(?:세[요욥]|실래요)"
+)
+_OTHER_SPEAKER = re.compile(
+    r"(?:다른|옆|앞)\s*(?:팀|모임|손님)|"
+    r"(?:앞|옆)에\s*계신\s*(?:분|손님)|"
+    r"옆방(?:을\s*(?:쓰|이용하)는)?\s*(?:팀|모임)|"
+    r"(?:아버지|어머니|부모님|배우자|형제|동생|언니|누나|형|오빠|아내|남편)"
+    r"\s*(?:께서|가|이|은|는|의)"
+)
+_REPORTED_INQUIRY = re.compile(r"문의|질문|알아보고|물어봤|되냐|가능한지|되는지|쓸\s*수")
+_REPORTED_SCOPE = re.compile(
+    r"자기\s*(?:예약|진료|시술|방|염색|커트)|공지에|"
+    r"(?:있|했|됐|좋)대요|더라고요|(?:문의|질문)이\s*있었어요"
+)
+_OWN_BOOKING = re.compile(r"(?<![가-힣])(?:제|내|저희|우리)\s*(?:예약|진료|시술|식사|방|스터디룸)")
+
+
+def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str | None:
+    """Require a positive hold cue and no competing request in the speaker's turn."""
+    reason = None
+    active_inquiries = 0
+    adjacent_inquiry = False
+    for sentence, mark, _, quoted in _sentences(utterance):
+        # A quoted booking, withdrawal or inquiry cannot establish the speaker's scope.
+        if quoted:
+            return None
+        sentence_values = {_clock_value(match) for match in _CLOCK.finditer(sentence)}
+        only_offered = bool(sentence_values) and sentence_values <= offered.keys()
+        clauses = [part.strip() for part in _COMMA.split(sentence) if part.strip()]
+        for index, clause in enumerate(clauses):
+            if clause in _FILLER:
+                continue
+            follows_inquiry, adjacent_inquiry = adjacent_inquiry, False
+            interrogative = index == len(clauses) - 1 and bool(set(mark) & {"?", "？"})
+            values = {_clock_value(match) for match in _CLOCK.finditer(clause)}
+            own_booking = _OWN_BOOKING.search(clause)
+            foreign_booking = _FAMILY_BOOKING_OWNER.search(clause) or _FOREIGN_BOOKING.search(
+                clause
+            )
+            attributed_inquiry = _REPORTED_SCOPE.search(clause) and (
+                _THIRD_PARTY.search(clause) or _OTHER_SPEAKER.search(clause)
+            )
+            if not own_booking and (foreign_booking or attributed_inquiry):
+                if values and _REPORTED_INQUIRY.search(clause) and reason is None:
+                    reason = "reask_hold_third_party"
+                continue
+            if not interrogative and _COMMITMENT.search(clause):
+                return None
+            if not interrogative and (
+                _NAMED_WITHDRAWAL.fullmatch(clause)
+                or (follows_inquiry and _ADJACENT_WITHDRAWAL.fullmatch(clause))
+            ):
+                if active_inquiries <= 1:
+                    active_inquiries = 0
+                    reason = "reask_hold_withdrawal"
+                continue
+            new_alternative = _NEW_ALTERNATIVE.search(clause)
+            if (only_offered or (not sentence_values and _ORDINAL_OPTION.search(clause))) and (
+                not new_alternative
+                and (_MEANING_QUESTION.search(clause) or _READBACK.search(clause))
+            ):
+                if reason is None:
+                    reason = "reask_hold_offered_check"
+                continue
+            if (new_alternative or own_booking or values - offered.keys()) and (
+                _AVAILABILITY.search(clause) or _ACTIVE_QUESTION.search(clause)
+            ):
+                active_inquiries += 1
+                adjacent_inquiry = True
+    return reason if active_inquiries == 0 else None
+
+
+def guard_reask_hold(
+    operation: str,
+    state: str,
+    utterance: str,
+    alternative_times: Sequence[str],
+    raw: Any,
+) -> tuple[dict[str, Any], str] | None:
+    """Return a minimal validated-action candidate for a proven hold before transition."""
+    spec = _FLAT.get(operation)
+    if (
+        spec is None
+        or state != _STATE
+        or not {_ACTION, _HOLD} <= spec.actions_by_state.get(state, ())
+        or not isinstance(raw, Mapping)
+        or raw.keys() != spec.defaults.keys()
+        or raw["user_action"] != _ACTION
+        or (
+            raw["intent"] != "reservation"
+            and not (spec.allows_null_intent and raw["intent"] is None)
+        )
+        or any(
+            raw[field] is not None and (not isinstance(raw[field], str) or raw[field].strip())
+            for field in spec.field_names
+        )
+    ):
+        return None
+    offered = _offered_clocks(alternative_times)
+    if not offered:
+        return None
+    reason = _hold_reason(utterance, offered)
+    return ({**raw, "user_action": _HOLD}, reason) if reason else None
