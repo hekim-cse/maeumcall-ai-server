@@ -132,3 +132,21 @@ def test_old_qh_hold_and_ot_recovery_are_shared(frozen, arm):
     cases = scoring.validate_reviewed_protocol(*frozen)
     scoring._check_stage(_row(cases[0], reason="reask_hold_offered_check"), arm, cases[0], 1)
     scoring._check_stage(_row(cases[6], reason=scoring.ot.RECOVERY_REASON), arm, cases[6], 1)
+
+
+def test_hospital_recovery_count_is_filtered_to_each_scenario(frozen):
+    cases = scoring.validate_reviewed_protocol(*frozen)
+    rows = [
+        {
+            **_row(case, reason=scoring.RECOVERY_REASON if case["id"] == "HZ03" else None),
+            "arm": "hold_recovery",
+        }
+        for case in cases
+    ]
+    summary = scoring._summarize_arms(rows, cases, ("hold_recovery",), scoring._summarize)
+    arm = summary["hold_recovery"]
+    assert arm["overall"]["hospital_hold_recovery_interventions"] == 1
+    assert {
+        scenario: metrics["hospital_hold_recovery_interventions"]
+        for scenario, metrics in arm["by_scenario"].items()
+    } == {"hospital": 1, "restaurant": 0, "hair_salon": 0, "study_room": 0}

@@ -86,7 +86,12 @@ def validate_reviewed_protocol(dataset, protocol, data_hash):
 
 def _summarize(rows, cases):
     summary = qh._summarize(rows, cases)
-    recovered = {row["case_id"] for row in rows if row["recovery_reason"] == RECOVERY_REASON}
+    case_ids = {case["id"] for case in cases}
+    recovered = {
+        row["case_id"]
+        for row in rows
+        if row["case_id"] in case_ids and row["recovery_reason"] == RECOVERY_REASON
+    }
     for case in summary["cases"]:
         (turn,) = case["turns"]
         turn["hospital_hold_intent_recovered"] = case["id"] in recovered

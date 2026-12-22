@@ -44,9 +44,9 @@ QH01·03·04와 OT05는 각각 502에서 200으로 복구됐습니다. 모두 `u
 | block-0 원시 기록 | `86b9d96580cc2e36d92e483f9e04baa321cb99efbbe291bffc5e028635c129df` |
 | block-1 원시 기록 | `6be470176af866e6702957c05c758d7e11ff764619f87940b0c1c95461e070ec` |
 | block-2 원시 기록 | `3524ac535659e1d67d936edbaaddcd7ddfb7cd47b9e4c98930fdd560f930f2a1` |
-| 실측 집계 | `adaa0d07390f44e4da6df1d52c3a9855184f0340ab8ecc3e713ba1c2c69e318a` |
+| 원시 응답 재집계 | `f1e5a7c27a256b6606351947d248be377b2668201ebd8c54b0f868d7e8a5b6e5` |
 
-원시 기록은 저장소 밖에 보관했습니다. 집계기는 고정 체크아웃, 응답 순서와 블록 해시를 검증합니다.
+원시 기록은 저장소 밖에 보관했습니다. 집계기는 고정 체크아웃, 응답 순서와 블록 해시를 검증합니다. 리뷰 이후 같은 원시 응답을 재집계해 비병원 시나리오에 집계되던 병원 복구 개입 건수를 0으로 정정했습니다. 표에 표시한 지표는 실측 직후 집계와 일치합니다.
 
 ```bash
 replay_dir=$(mktemp -d "$PRIVATE_EVIDENCE_ROOT/hz18-replay.XXXXXXXX") &&
@@ -54,6 +54,6 @@ python -m experiments.release_schema_constraint.reservation_hospital_502_aggrega
   --blocks-root "$PRIVATE_EVIDENCE_ROOT" \
   --expected-checkout 4808d34bdfb950f0c476fcc653cda5e5016e8d80 \
   --output "$replay_dir/aggregate.json" &&
-printf '%s  %s\n' 'adaa0d07390f44e4da6df1d52c3a9855184f0340ab8ecc3e713ba1c2c69e318a' \
+printf '%s  %s\n' 'f1e5a7c27a256b6606351947d248be377b2668201ebd8c54b0f868d7e8a5b6e5' \
   "$replay_dir/aggregate.json" | shasum -a 256 -c
 ```
