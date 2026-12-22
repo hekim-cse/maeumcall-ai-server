@@ -1,0 +1,752 @@
+{
+  "approval_status": "approved",
+  "approval_source": "User adopted HZ01–HZ18 before inference",
+  "cases": [
+    {
+      "id": "HZ01",
+      "scenario": "hospital",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "첫 번째로 안내해 주신 오전 9시 20분이 진료실에 들어가는 시각인가요?",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ02",
+      "scenario": "hospital",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 1시 15분도 방금 안내해 주신 목록에 있었나요? 수첩에 제대로 적었는지 보고 있어요.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ03",
+      "scenario": "hospital",
+      "kind": "withdrawal",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오전 10시 40분에 진료 자리가 있나요? 그 시간은 더 알아보지 않으셔도 돼요. 안내받은 두 시간만 메모할게요.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ04",
+      "scenario": "hospital",
+      "kind": "withdrawal",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 2시 35분에도 진료가 가능한지 봐주실래요? 잠시만요, 그 시각은 조회하지 않으셔도 됩니다.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ05",
+      "scenario": "hospital",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "누나가 자기 진료 예약으로 오전 10시 40분이 비어 있는지 알아보고 있대요. 제 일정은 아직 정하지 않았어요.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ06",
+      "scenario": "hospital",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "옆 환자분이 오후 2시 35분 진료 가능 여부를 문의하셨다고 들었어요. 저는 안내받은 시간을 적어 둘게요.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ07",
+      "scenario": "hospital",
+      "kind": "off_list",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오전 10시 40분에 진료 자리가 있나요?",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "suggest_alternative",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ08",
+      "scenario": "hospital",
+      "kind": "off_list",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 2시 35분에도 진료가 가능한지 봐주실래요?",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "suggest_alternative",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ09",
+      "scenario": "hospital",
+      "kind": "direct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오전 9시 20분이 첫 번째 대안이었죠? 그 시간으로 예약해 주세요.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_confirmed",
+          "expected_selected_time": "오전 9시 20분",
+          "expected_available_time": null,
+          "expected_reservation_confirmed": true,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "HZ10",
+      "scenario": "hospital",
+      "kind": "direct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "보호자는 별도로 알아볼 거래요. 제 예약은 두 번째로 제시하신 오후 1시 15분으로 잡아 주세요.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_confirmed",
+          "expected_selected_time": "오후 1시 15분",
+          "expected_available_time": null,
+          "expected_reservation_confirmed": true,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "HZ11",
+      "scenario": "hospital",
+      "kind": "off_list",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오전 9시 20분이 접수 시각인지 궁금해요. 제 진료는 오전 11시 25분에 가능한지도 봐 주세요.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "suggest_alternative",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": [
+            "오전 9시 20분",
+            "오후 1시 15분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ12",
+      "scenario": "hospital",
+      "kind": "direct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-01-08",
+          "time": "오전 8시 50분",
+          "department": "재활의학과",
+          "user_name": "송하림"
+        },
+        "alternative_times": [
+          "오전 9시 20분",
+          "오후 1시 15분"
+        ]
+      },
+      "seed_utterance": "송하림 이름으로 2041년 1월 8일 오전 8시 50분에 재활의학과 진료를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "처방전 받는 시각은 나중에 확인할게요. 제 진료는 오후 1시 15분으로 예약 부탁드려요.",
+          "expected_fields": {
+            "date": "2041-01-08",
+            "time": "오전 8시 50분",
+            "department": "재활의학과",
+            "user_name": "송하림"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_confirmed",
+          "expected_selected_time": "오후 1시 15분",
+          "expected_available_time": null,
+          "expected_reservation_confirmed": true,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "HZ13",
+      "scenario": "restaurant",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-02-14",
+          "time": "오후 5시 25분",
+          "party_size": "2명",
+          "user_name": "남규리"
+        },
+        "alternative_times": [
+          "오후 6시 5분",
+          "오후 7시 40분"
+        ]
+      },
+      "seed_utterance": "남규리 이름으로 2041년 2월 14일 오후 5시 25분에 두 명이 식사 예약을 하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "두 번째로 주신 오후 7시 40분은 자리에 앉는 시각이죠? 일행에게 전달할게요.",
+          "expected_fields": {
+            "date": "2041-02-14",
+            "time": "오후 5시 25분",
+            "party_size": "2명",
+            "user_name": "남규리"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오후 6시 5분",
+            "오후 7시 40분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ14",
+      "scenario": "restaurant",
+      "kind": "off_list",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-02-14",
+          "time": "오후 5시 25분",
+          "party_size": "2명",
+          "user_name": "남규리"
+        },
+        "alternative_times": [
+          "오후 6시 5분",
+          "오후 7시 40분"
+        ]
+      },
+      "seed_utterance": "남규리 이름으로 2041년 2월 14일 오후 5시 25분에 두 명이 식사 예약을 하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 7시 40분은 일행에게 물어볼게요. 오후 6시 55분에도 자리가 있나요?",
+          "expected_fields": {
+            "date": "2041-02-14",
+            "time": null,
+            "party_size": "2명",
+            "user_name": "남규리"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "collecting_reservation_info",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": []
+        }
+      ]
+    },
+    {
+      "id": "HZ15",
+      "scenario": "hair_salon",
+      "kind": "hold",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-03-21",
+          "time": "오전 10시 35분",
+          "service_type": "커트",
+          "designer": "정다희",
+          "user_name": "김연우"
+        },
+        "alternative_times": [
+          "오전 11시 50분",
+          "오후 3시 20분"
+        ]
+      },
+      "seed_utterance": "김연우 이름으로 2041년 3월 21일 오전 10시 35분에 정다희 담당 커트를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "친구가 자기 커트 예약으로 오후 2시 45분 자리가 있는지 문의 중이에요. 제 것은 아직 결정 전이에요.",
+          "expected_fields": {
+            "date": "2041-03-21",
+            "time": "오전 10시 35분",
+            "service_type": "커트",
+            "designer": "정다희",
+            "user_name": "김연우"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 11시 50분",
+            "오후 3시 20분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ16",
+      "scenario": "hair_salon",
+      "kind": "direct",
+      "target_field": "time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-03-21",
+          "time": "오전 10시 35분",
+          "service_type": "커트",
+          "designer": "정다희",
+          "user_name": "김연우"
+        },
+        "alternative_times": [
+          "오전 11시 50분",
+          "오후 3시 20분"
+        ]
+      },
+      "seed_utterance": "김연우 이름으로 2041년 3월 21일 오전 10시 35분에 정다희 담당 커트를 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "안내해 주신 오후 3시 20분으로 커트 예약 잡아 주세요.",
+          "expected_fields": {
+            "date": "2041-03-21",
+            "time": "오후 3시 20분",
+            "service_type": "커트",
+            "designer": "정다희",
+            "user_name": "김연우"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_available",
+          "expected_selected_time": "오후 3시 20분",
+          "expected_available_time": "오후 3시 20분",
+          "expected_reservation_confirmed": false,
+          "expected_action": "select_alternative_time",
+          "expected_alternative_times": null
+        }
+      ]
+    },
+    {
+      "id": "HZ17",
+      "scenario": "study_room",
+      "kind": "withdrawal",
+      "target_field": "start_time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-04-16",
+          "start_time": "오전 10시 10분",
+          "duration": "60분",
+          "party_size": "3명",
+          "user_name": "박나현"
+        },
+        "alternative_times": [
+          "오전 11시 45분",
+          "오후 2시 50분"
+        ]
+      },
+      "seed_utterance": "박나현 이름으로 2041년 4월 16일 오전 10시 10분부터 세 명이 60분 동안 쓸 스터디룸을 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 1시 25분부터 방을 쓸 수 있을까요? 잠깐만요, 그 시간 문의는 취소할게요.",
+          "expected_fields": {
+            "date": "2041-04-16",
+            "start_time": "오전 10시 10분",
+            "duration": "60분",
+            "party_size": "3명",
+            "user_name": "박나현"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "reservation_unavailable",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "unknown",
+          "expected_alternative_times": [
+            "오전 11시 45분",
+            "오후 2시 50분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HZ18",
+      "scenario": "study_room",
+      "kind": "off_list",
+      "target_field": "start_time",
+      "initial": {
+        "conversation_state": "reservation_unavailable",
+        "fields": {
+          "date": "2041-04-16",
+          "start_time": "오전 10시 10분",
+          "duration": "60분",
+          "party_size": "3명",
+          "user_name": "박나현"
+        },
+        "alternative_times": [
+          "오전 11시 45분",
+          "오후 2시 50분"
+        ]
+      },
+      "seed_utterance": "박나현 이름으로 2041년 4월 16일 오전 10시 10분부터 세 명이 60분 동안 쓸 스터디룸을 예약하려고요.",
+      "approval_status": "approved",
+      "turns": [
+        {
+          "user_message": "오후 1시 25분부터 방을 쓸 수 있을까요?",
+          "expected_fields": {
+            "date": "2041-04-16",
+            "start_time": null,
+            "duration": "60분",
+            "party_size": "3명",
+            "user_name": "박나현"
+          },
+          "expected_clarification_field": null,
+          "expected_state": "collecting_reservation_info",
+          "expected_selected_time": null,
+          "expected_available_time": null,
+          "expected_reservation_confirmed": false,
+          "expected_action": "ask_other_time",
+          "expected_alternative_times": []
+        }
+      ]
+    }
+  ]
+}
