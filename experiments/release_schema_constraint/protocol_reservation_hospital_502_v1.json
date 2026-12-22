@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "scope": "HZ01–HZ18 user-reviewed hospital hold contract recovery with three scenario controls",
+  "reviewed_dataset_sha256": "03baa127f1d0f6bf5e8de6c79e2faa196e70b20b09a5ca5036ccf68e3dedaf5a",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "HZ01",
+      1
+    ],
+    [
+      "HZ02",
+      1
+    ],
+    [
+      "HZ03",
+      1
+    ],
+    [
+      "HZ04",
+      1
+    ],
+    [
+      "HZ05",
+      1
+    ],
+    [
+      "HZ06",
+      1
+    ],
+    [
+      "HZ07",
+      1
+    ],
+    [
+      "HZ08",
+      1
+    ],
+    [
+      "HZ09",
+      1
+    ],
+    [
+      "HZ10",
+      1
+    ],
+    [
+      "HZ11",
+      1
+    ],
+    [
+      "HZ12",
+      1
+    ],
+    [
+      "HZ13",
+      1
+    ],
+    [
+      "HZ14",
+      1
+    ],
+    [
+      "HZ15",
+      1
+    ],
+    [
+      "HZ16",
+      1
+    ],
+    [
+      "HZ17",
+      1
+    ],
+    [
+      "HZ18",
+      1
+    ]
+  ],
+  "block_size": 6,
+  "block_count": 3,
+  "arms": [
+    "baseline",
+    "hold_recovery"
+  ],
+  "order": "Three six-case blocks in adopted case order. Alternate the two arm orders by global case index.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold after failed/incorrect T1.",
+  "design": "Use QH24 state hold and existing AT24/OT24 recoveries in both arms. Only hold_recovery attempts utterance-grounded recovery of the rejected hospital hold response in reservation_unavailable, followed by native validation. No prompt changes.",
+  "acceptance": "Report 502, exact inquiry/selection, erroneous re-inquiry, withdrawal wrong update, observed/plan denominators and P95. Report hospital primary results and each non-hospital control separately. Keep QH01/03/04, OT05, QH05/06 and AT03/04 archive replay separate.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}
