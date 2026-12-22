@@ -14,9 +14,9 @@ from experiments.release_schema_constraint.reservation_cross_sentence_runner imp
 )
 from experiments.release_schema_constraint.reservation_hospital_502_runner import _hz_hook
 from experiments.release_schema_constraint.reservation_inquiry_withdrawal_policy import (
-    guard_inquiry_withdrawal,
+    RENEWED_LOOKUP,
+    guard_with_inquiry_withdrawal,
 )
-from experiments.release_schema_constraint.reservation_reask_hold_policy import guard_reask_hold
 from experiments.release_schema_constraint.reservation_time_contract_runner import seed_rt_dialogue
 from experiments.release_schema_constraint.reservation_transition_runner import run_frozen_block
 from experiments.release_schema_constraint.runner import ROOT, digest_bytes
@@ -56,17 +56,12 @@ def validate_inputs(reviewed, encoded, protocol):
 
 
 def _hw_hook(module, arm, record):
-    def hold_guard(operation, state, utterance, options, raw):
-        proof = guard_inquiry_withdrawal(operation, state, utterance, options, raw)
-        if proof is not None:
-            return proof
-        return guard_reask_hold(operation, state, utterance, options, raw)
-
     return _hz_hook(
         module,
         "hold_recovery",
         record,
-        hold_guard=hold_guard if arm == "withdrawal_guard" else None,
+        hold_guard=guard_with_inquiry_withdrawal if arm == "withdrawal_guard" else None,
+        additional_lookup=RENEWED_LOOKUP if arm == "withdrawal_guard" else None,
     )
 
 

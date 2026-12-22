@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -20,6 +21,8 @@ def recover_hospital_hold_intent(
     alternative_times: Sequence[str],
     raw: Any,
     error: ValueError,
+    *,
+    additional_lookup: re.Pattern[str] | None = None,
 ) -> tuple[dict[str, Any], str] | None:
     """Build an intent-and-action recovery candidate for native revalidation."""
     spec = _FLAT[_OPERATION]
@@ -36,7 +39,12 @@ def recover_hospital_hold_intent(
     ):
         return None
     candidate = guard_reask_hold(
-        operation, state, utterance, alternative_times, {**raw, "intent": "reservation"}
+        operation,
+        state,
+        utterance,
+        alternative_times,
+        {**raw, "intent": "reservation"},
+        additional_lookup=additional_lookup,
     )
     if candidate is None:
         return None

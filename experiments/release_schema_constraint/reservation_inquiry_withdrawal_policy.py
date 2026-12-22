@@ -20,6 +20,7 @@ from experiments.release_schema_constraint.reservation_reask_hold_policy import 
     _WITHDRAW_TARGET,
     _hold_reason,
     _other_booking,
+    guard_reask_hold,
 )
 from experiments.release_schema_constraint.schema import _FLAT
 
@@ -39,7 +40,10 @@ _INQUIRY_WITHDRAWAL = re.compile(
     r"(?:조회|확인)(?:는|을)?\s*안\s*해\s*주셔도\s*(?:돼요|됩니다|괜찮아요)|"
     r"(?:조회|확인)(?:는|을)?\s*(?:됐어요|건너뛰고|여기서\s*멈춰\s*주세요))"
 )
-_RENEWED_LOOKUP = re.compile(r"(?:알아봐|확인해|조회해|찾아봐)\s*주(?:세요|실래요|시겠어요)\s*$")
+RENEWED_LOOKUP = re.compile(
+    r"(?:(?:알아봐|확인해|조회해|찾아봐)\s*주(?:세요|실래요|시겠어요)|"
+    r"(?:알아봐|확인|조회)\s*부탁(?:드(?:려요|립니다)|해요))\s*$"
+)
 _RESERVATION_ACCEPTANCE = re.compile(
     r"(?:으로|로|부터)\s*(?:(?:진료|커트|식사|이용)\s*)?"
     r"예약\s*(?:부탁드(?:려요|립니다)|신청해\s*주세요)"
@@ -62,7 +66,7 @@ def _withdraws_only_inquiry(utterance: str, offered: Mapping[tuple[int, int], st
                 # Reuse the existing scope checks for adjacent and competing inquiries.
                 clause = "그 시간은 확인하지 말아 주세요"
             elif not _other_booking(clause) and (
-                (found_withdrawal and _RENEWED_LOOKUP.search(clause))
+                (found_withdrawal and RENEWED_LOOKUP.search(clause))
                 or _RESERVATION_ACCEPTANCE.search(clause)
             ):
                 return False
@@ -100,3 +104,13 @@ def guard_inquiry_withdrawal(
     if offered and _withdraws_only_inquiry(utterance, offered):
         return {**raw, "user_action": _HOLD}, RECOVERY_REASON
     return None
+
+
+def guard_with_inquiry_withdrawal(operation, state, utterance, options, raw):
+    """Apply the new withdrawal proof or keep the existing hold rules."""
+    proof = guard_inquiry_withdrawal(operation, state, utterance, options, raw)
+    if proof is not None:
+        return proof
+    return guard_reask_hold(
+        operation, state, utterance, options, raw, additional_lookup=RENEWED_LOOKUP
+    )

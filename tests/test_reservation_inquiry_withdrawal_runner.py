@@ -81,6 +81,39 @@ def test_withdrawal_guard_does_not_repair_unrelated_contract_errors(
     assert treatment["recovery_reason"] is None
 
 
+@pytest.mark.parametrize(
+    "withdrawal",
+    ["그 시간은 더 알아보지 않으셔도 돼요.", "그 시간은 확인하지 말아 주세요."],
+)
+def test_explicit_followup_lookup_is_not_held(client, cases, withdrawal):
+    case = {
+        **cases["HZ03"],
+        "user_messages": [
+            f"오전 11시 35분에도 외래 진료 자리가 있나요? {withdrawal} "
+            "오후 3시 10분도 확인 부탁드려요."
+        ],
+    }
+    _, treatment = _run(client, case, {"intent": "reservation"})
+    assert treatment["http_status"] == 200
+    assert treatment["response"]["scenarioState"]["user_action"] == "ask_other_time"
+    assert treatment["response"]["conversationState"] == "suggest_alternative"
+
+
+def test_invalid_intent_is_not_repaired_to_hold_when_the_caller_asks_again(client, cases):
+    case = {
+        **cases["HZ03"],
+        "user_messages": [
+            "오전 11시 35분에도 외래 진료 자리가 있나요? 그 시간은 확인하지 말아 주세요. "
+            "오후 3시 10분도 확인 부탁드립니다."
+        ],
+    }
+    baseline, treatment = _run(client, case)
+    assert baseline["http_status"] == 200
+    assert baseline["recovery_reason"] == "hospital_hold_intent_recovered"
+    assert treatment["http_status"] == 502
+    assert treatment["recovery_reason"] is None
+
+
 def test_all_approved_inputs_have_paired_attempts_in_counterbalanced_order():
     encoded = hw.REVIEWED.read_bytes()
     reviewed = hw.validate_inputs(
