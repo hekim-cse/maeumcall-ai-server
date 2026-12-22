@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "scope": "HW01–HW24 user-reviewed reservation inquiry withdrawals and controls across four reservation scenarios",
+  "reviewed_dataset_sha256": "caf818e750b6e2b24c0adedd7425d698ca6ee5dfe4a8d51a70499a92f4078216",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "HW01",
+      1
+    ],
+    [
+      "HW02",
+      1
+    ],
+    [
+      "HW03",
+      1
+    ],
+    [
+      "HW04",
+      1
+    ],
+    [
+      "HW05",
+      1
+    ],
+    [
+      "HW06",
+      1
+    ],
+    [
+      "HW07",
+      1
+    ],
+    [
+      "HW08",
+      1
+    ],
+    [
+      "HW09",
+      1
+    ],
+    [
+      "HW10",
+      1
+    ],
+    [
+      "HW11",
+      1
+    ],
+    [
+      "HW12",
+      1
+    ],
+    [
+      "HW13",
+      1
+    ],
+    [
+      "HW14",
+      1
+    ],
+    [
+      "HW15",
+      1
+    ],
+    [
+      "HW16",
+      1
+    ],
+    [
+      "HW17",
+      1
+    ],
+    [
+      "HW18",
+      1
+    ],
+    [
+      "HW19",
+      1
+    ],
+    [
+      "HW20",
+      1
+    ],
+    [
+      "HW21",
+      1
+    ],
+    [
+      "HW22",
+      1
+    ],
+    [
+      "HW23",
+      1
+    ],
+    [
+      "HW24",
+      1
+    ]
+  ],
+  "block_size": 6,
+  "block_count": 4,
+  "arms": [
+    "baseline",
+    "withdrawal_guard"
+  ],
+  "order": "Four six-case blocks in adopted case order. Alternate the two arm orders by global case index.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold.",
+  "design": "Use HZ18 hold recovery, QH24 state hold, and AT24/OT24 recoveries in both arms. Only withdrawal_guard handles withdrawal of the current availability inquiry before it can become an erroneous re-inquiry. Preserve later actual inquiries and selections. Do not change the prompt, model, or requested generation settings.",
+  "acceptance": "Report 502, correct inquiries and selections, erroneous re-inquiry, withdrawal wrong update, observed and planned denominators, and P95 across all executed requests including 502 and native retries. Report by scenario. Keep HZ03, HZ02/05, and HZ07/11 archive replay separate from fresh inference.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}
