@@ -1,0 +1,246 @@
+"""Source-proven reservation action recovery and inquiry withdrawal experiments."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping
+
+from experiments.release_schema_constraint.reservation_alternative_selection_policy import (
+    _CLOCK,
+    _COMMA,
+    _clock_value,
+    _offered_clocks,
+)
+from experiments.release_schema_constraint.reservation_correction_honorific_policy import (
+    _SCOPE_BLOCKERS,
+    _THIRD_PARTY,
+    _sentences,
+)
+from experiments.release_schema_constraint.reservation_inquiry_withdrawal_policy import (
+    _INQUIRY_WITHDRAWAL,
+)
+from experiments.release_schema_constraint.reservation_other_time_intent_policy import (
+    _CONDITIONAL_MARKER,
+    _CONDITIONAL_PREFIX,
+    _DETACHED_CONDITION,
+    _EXAMPLE_PREFIX,
+    _proves_other_time_inquiry,
+)
+from experiments.release_schema_constraint.reservation_reask_hold_policy import (
+    _RELATIVE_SLOT,
+    _other_booking,
+)
+from experiments.release_schema_constraint.reservation_validation_failures_policy import (
+    _DOMAIN,
+    _EXAMPLE_ATTRIBUTION,
+    _FOREIGN_ATTRIBUTION,
+    _expanded_inquiry,
+)
+from experiments.release_schema_constraint.schema import _FLAT
+
+ACTION_REASON = "reservation_wrong_action_recovered"
+WITHDRAWAL_REASON = "reservation_inquiry_scope_withdrawn"
+
+_STATE = "reservation_unavailable"
+_ASK = "ask_other_time"
+_SELECT = "select_alternative_time"
+_COLLECT = "continue_collecting"
+_LOOKUP = r"(?:확인|조회|알아보|알아봐)"
+_STOP = re.compile(
+    rf"(?:(?:더|따로|다시)\s*)?{_LOOKUP}"
+    r"(?:하?지\s*(?:말아\s*주(?:세요|실래요)|마세요|않으셔도\s*(?:돼요|괜찮(?:습니다|아요))))$"
+    rf"|(?:(?:더|따로|다시)\s*)?{_LOOKUP}(?:은|는|을)?\s*"
+    r"(?:안\s*해\s*주셔도\s*돼요|됐어요|건너뛰어\s*주세요)$"
+    rf"|(?:(?:더|따로|다시)\s*)?{_LOOKUP}(?:해|\s*주지)?\s*"
+    r"(?:주실\s*)?필요(?:는|가)?\s*없(?:어요|습니다)$"
+)
+_TARGET = re.compile(
+    r"^(?:(?:그|이)\s*(?:시간|시각)|"
+    r"(?:방금|아까)\s*(?:물어본|문의한|말씀드린)\s*(?:시간|시각))"
+)
+_TARGET_DETAIL = re.compile(
+    r"^\s*(?:은|는|을|에|의)?\s*"
+    r"(?:(?:빈\s*)?(?:자리|방|좌석|진료|접수|가능(?:한지|\s*여부)|"
+    r"(?:시술|(?:뿌리\s*)?염색)이\s*되는지)"
+    r"\s*(?:(?:가|이)\s*있는지)?(?:은|는|을|를)?\s*)?"
+)
+_INQUIRY_ANCHOR = re.compile(
+    r"(?:있는지|되는지|가능한지).{0,32}(?:여쭤보|여쭤봤|물어보|물어봤|문의하|문의했)"
+)
+_RESTAURANT_PARTY = re.compile(r"(?:일행|어른|아이|[0-9]+\s*명|[한두세네]\s*명).{0,30}들어갈\s*수")
+_CHOICE = re.compile(
+    r"\s*(?:으?로|부터)\s*"
+    r"(?:(?:물리치료|진료|초진|뿌리\s*염색|염색|커트|시술|식사|"
+    r"[한두세네0-9]+\s*자리|이용할\s*방(?:으로)?|쓸\s*방(?:으로)?)\s+)?"
+    r"(?:예약(?:해\s*주세요|\s*부탁드(?:려요|립니다)|할게요)|잡아\s*주세요)$"
+)
+_OTHER_CHANGE = re.compile(
+    r"(?:바꿔|변경해|정정해|취소해)\s*주|"
+    r"(?<![가-힣])(?:내일|모레|다음\s*주|[0-9]+월\s*[0-9]+일)(?:에|로|부터)?(?![가-힣])"
+)
+_COURTESY = re.compile(r"(?:감사(?:합니다|드려요)|고맙습니다)$")
+
+
+def _source_clauses(utterance):
+    clauses = []
+    for sentence, mark, _, quoted in _sentences(utterance):
+        if quoted or _EXAMPLE_PREFIX.search(sentence):
+            return None
+        parts = [part.strip() for part in _COMMA.split(sentence) if part.strip()]
+        for index, clause in enumerate(parts):
+            if (
+                _THIRD_PARTY.search(clause)
+                or _other_booking(clause)
+                or _CONDITIONAL_MARKER.search(clause)
+                or _DETACHED_CONDITION.match(clause)
+                or _EXAMPLE_ATTRIBUTION.match(clause)
+                or _FOREIGN_ATTRIBUTION.match(clause)
+            ):
+                return None
+            if not _COURTESY.fullmatch(clause):
+                clauses.append((clause, mark if index == len(parts) - 1 else ""))
+    return clauses
+
+
+def _withdrawal_target(clause):
+    named = _TARGET.match(clause)
+    mentions = list(_CLOCK.finditer(clause))
+    if named and not mentions:
+        target = None
+        rest = clause[named.end() :]
+    elif len(mentions) == 1 and mentions[0].start() == 0:
+        target = _clock_value(mentions[0])
+        if target is None:
+            return None
+        rest = clause[mentions[0].end() :]
+    else:
+        return None
+
+    explicit = _TARGET_DETAIL.sub("", rest, count=1)
+    if _STOP.fullmatch(explicit) or _INQUIRY_WITHDRAWAL.fullmatch(clause):
+        return (target,)
+    return None
+
+
+def _shape(operation, state, raw):
+    spec = _FLAT.get(operation)
+    if (
+        spec is None
+        or operation not in _DOMAIN
+        or state != _STATE
+        or not isinstance(raw, Mapping)
+        or raw.keys() != spec.defaults.keys()
+        or any(value is not None and not isinstance(value, str) for value in raw.values())
+    ):
+        return None
+    if raw["intent"] in ("reservation", state) or (
+        raw["intent"] is None and spec.allows_null_intent
+    ):
+        return spec
+    return None
+
+
+def _candidate(spec, action, selected_time=None):
+    return {
+        **spec.defaults,
+        "intent": "reservation",
+        "user_action": action,
+        "selected_time": selected_time,
+    }
+
+
+def _actual_inquiry(operation, utterance, options, offered):
+    return _proves_other_time_inquiry(operation, utterance, options) or _expanded_inquiry(
+        operation, utterance, offered
+    )
+
+
+def _offered_choice(clauses, offered):
+    if len(clauses) not in {1, 2}:
+        return None
+    if len(clauses) == 2:
+        withdrawal = _withdrawal_target(clauses[0][0])
+        if withdrawal is None or withdrawal[0] is None or withdrawal[0] in offered:
+            return None
+    clause, mark = clauses[-1]
+    clocks = list(_CLOCK.finditer(clause))
+    if (
+        len(clocks) != 1
+        or "?" in mark
+        or "？" in mark
+        or _RELATIVE_SLOT.search(clause)
+        or _SCOPE_BLOCKERS.search(clause)
+        or _CONDITIONAL_PREFIX.search(clause)
+        or not _CHOICE.fullmatch(clause[clocks[0].end() :])
+    ):
+        return None
+    return offered.get(_clock_value(clocks[0]))
+
+
+def recover_wrong_reservation_action(operation, state, utterance, options, raw, error):
+    """Discard a malformed collection delta only when the source proves the replacement."""
+    spec = _shape(operation, state, raw)
+    if spec is None or raw["user_action"] != _COLLECT or type(error) is not ValueError:
+        return None
+    expected = f"user_action must be one of {sorted(spec.actions_by_state[state])}"
+    if raw["intent"] == state:
+        expected = "intent must be reservation" + (" or null" if spec.allows_null_intent else "")
+    if str(error) != expected:
+        return None
+    offered = _offered_clocks(options)
+    clauses = _source_clauses(utterance)
+    if not offered or not clauses or _OTHER_CHANGE.search(utterance):
+        return None
+    selection = _offered_choice(clauses, offered)
+    if selection is not None:
+        return _candidate(spec, _SELECT, selection), ACTION_REASON
+    if any(
+        _CHOICE.fullmatch(clause[clock.end() :])
+        for clause, _ in clauses
+        for clock in _CLOCK.finditer(clause)
+    ):
+        return None
+    withdrawals = [_withdrawal_target(clause) for clause, _ in clauses]
+    if any(withdrawals):
+        # The new request must name a clock distinct from the explicit first withdrawal.
+        if len(clauses) != 2 or withdrawals[0] is None or withdrawals[1] is not None:
+            return None
+        target = withdrawals[0][0]
+        inquiry, mark = clauses[1]
+        clocks = list(_CLOCK.finditer(inquiry))
+        if target is None or len(clocks) != 1 or _clock_value(clocks[0]) == target:
+            return None
+        utterance = inquiry + mark
+    if _actual_inquiry(operation, utterance, options, offered):
+        return _candidate(spec, _ASK), ACTION_REASON
+    return None
+
+
+def preserve_withdrawn_reservation_inquiry(operation, state, utterance, options, raw):
+    """Hold only when one source-proven inquiry is followed by its explicit withdrawal."""
+    spec = _shape(operation, state, raw)
+    if spec is None or raw["user_action"] not in {_ASK, _COLLECT}:
+        return None
+    offered = _offered_clocks(options)
+    clauses = _source_clauses(utterance)
+    if not offered or clauses is None or len(clauses) != 2 or _OTHER_CHANGE.search(utterance):
+        return None
+    (inquiry, mark), (withdrawal, _) = clauses
+    clocks = list(_CLOCK.finditer(inquiry))
+    if len(clocks) != 1:
+        return None
+    time = _clock_value(clocks[0])
+    if time is None or time in offered:
+        return None
+    target = _withdrawal_target(withdrawal)
+    if target is None or target[0] not in (None, time):
+        return None
+    inquiry_context = _DOMAIN[operation].search(inquiry) or (
+        operation == "restaurant_extraction" and _RESTAURANT_PARTY.search(inquiry)
+    )
+    if not (
+        _actual_inquiry(operation, inquiry + mark, options, offered)
+        or (inquiry_context and _INQUIRY_ANCHOR.search(inquiry))
+    ):
+        return None
+    return _candidate(spec, "unknown"), WITHDRAWAL_REASON
