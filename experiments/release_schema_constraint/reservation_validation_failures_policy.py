@@ -31,8 +31,12 @@ from experiments.release_schema_constraint.reservation_other_time_intent_policy 
     _OUTSIDE_CONTEXT,
     _TERMINATED_INQUIRY,
     _proves_other_time_inquiry,
+    _withdraws_inquiry,
 )
-from experiments.release_schema_constraint.reservation_reask_hold_policy import _other_booking
+from experiments.release_schema_constraint.reservation_reask_hold_policy import (
+    _RELATIVE_SLOT,
+    _other_booking,
+)
 from experiments.release_schema_constraint.schema import _FLAT
 
 FIELD_CONFLICT_REASON = "validation_field_conflict_recovered"
@@ -69,7 +73,7 @@ _EXPLICIT_TIME_WITHDRAWAL = re.compile(
     r"(?:은|는|도)?\s*알아봐\s*주지\s*않으셔도\s*돼요"
 )
 _ACCEPT_END = re.compile(
-    r"(?:으?로|부터)\s*.*(?:예약\s*부탁드(?:려요|립니다)|(?:예약해|잡아)\s*주세요)\s*$"
+    r"\s*(?:으?로|부터)\s*.*(?:예약\s*부탁드(?:려요|립니다)|(?:예약해|잡아)\s*주세요)\s*$"
 )
 _EXAMPLE_ATTRIBUTION = re.compile(
     r"^(?:(?:이|그)\s*(?:건|거는|것은)|(?:방금|아까)\s*(?:말한|물어본)\s*(?:건|거는|것은))"
@@ -92,17 +96,23 @@ def _expanded_inquiry(operation, utterance, offered):
             clause = clause.strip()
             if not clause:
                 continue
-            if active and (
-                _DETACHED_CONDITION.match(clause)
-                or _INQUIRY_AS_EXAMPLE.search(clause)
-                or _EXAMPLE_ATTRIBUTION.fullmatch(clause)
-                or _FOREIGN_ATTRIBUTION.fullmatch(clause)
+            if _DETACHED_CONDITION.match(clause) or (
+                active
+                and (
+                    _INQUIRY_AS_EXAMPLE.search(clause)
+                    or _EXAMPLE_ATTRIBUTION.fullmatch(clause)
+                    or _FOREIGN_ATTRIBUTION.fullmatch(clause)
+                )
             ):
                 return False
             if _other_booking(clause):
                 reference = None
                 continue
-            if _INQUIRY_WITHDRAWAL.fullmatch(clause) or _WITHDRAWAL.fullmatch(clause):
+            if (
+                _INQUIRY_WITHDRAWAL.fullmatch(clause)
+                or _WITHDRAWAL.fullmatch(clause)
+                or (active and _withdraws_inquiry(clause))
+            ):
                 if len(active) != 1:
                     return False
                 active.clear()
@@ -170,7 +180,7 @@ def _offered_acceptance(operation, utterance, options, offered):
         or _other_booking(clause)
         or _SCOPE_BLOCKERS.search(clause)
         or _CONDITIONAL_PREFIX.search(clause)
-        or not _ACCEPT_END.search(clause[mentions[0].end() :])
+        or not _ACCEPT_END.match(clause[mentions[0].end() :])
     ):
         return None
     prior = clauses[:-1]
@@ -285,7 +295,7 @@ def recover_validation_failure(
             return None
     if decision is None or (decision == _SELECT and action != _SELECT):
         return None
-    if decision == _SELECT and slot is None:
+    if decision == _SELECT and (slot is None or _RELATIVE_SLOT.search(utterance)):
         return None
     reason = COMBINED_REASON if used_evidence else FIELD_CONFLICT_REASON
     return {**probe, "user_action": decision, "selected_time": slot}, reason

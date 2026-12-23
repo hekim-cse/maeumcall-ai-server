@@ -130,6 +130,9 @@ def test_salon_noisy_selection_follows_only_source_supported_action(
         "오전 10시 15분으로 커트 예약해 주세요. 오후 2시 45분으로 커트 예약해 주세요.",
         "오전 10시 15분으로 커트 예약해 주세요. 그 시각으로 커트 예약해 주세요. 오후 2시 45분으로 커트 예약 부탁드려요.",
         "오후 3시 25분에 커트를 받을 수 있을까요? 그 시각은 더 조회하지 마세요. 오전 10시 15분으로 커트할지는 미정이에요.",
+        "안내해 주신 오전 10시 15분보다 30분 뒤로 커트 예약 부탁드려요.",
+        "오전 10시 15분에서 30분 뒤로 커트 예약해 주세요.",
+        "오전 10시 15분 이후 첫 빈자리로 커트 예약 부탁드려요.",
     ],
 )
 def test_noisy_selection_never_approves_off_list_or_ambiguous_requested_slot(utterance):
@@ -175,6 +178,9 @@ def test_unrelated_field_is_never_discarded_to_recover_inquiry():
         "오후 3시 25분에 외래 진료 빈자리가 남아 있나요? 제 일정이 맞으면요.",
         "오후 3시 25분에 외래 진료 빈자리가 남아 있나요? 친구 진료 문의예요.",
         "오후 3시 25분에 외래 진료 빈자리가 남아 있나요? 이건 예시예요.",
+        "오후 3시 25분에 외래 진료 빈자리가 남아 있나요? 그 시간은 더 확인해 주실 필요는 없어요.",
+        "제 일정이 맞으면, 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
+        "제 일정이 맞으면요. 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
     ],
 )
 def test_expanded_inquiry_requires_a_current_unconditional_own_request(utterance):
