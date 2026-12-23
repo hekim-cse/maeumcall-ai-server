@@ -127,7 +127,12 @@ def _other_booking(clause: str) -> bool:
     )
 
 
-def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str | None:
+def _hold_reason(
+    utterance: str,
+    offered: Mapping[tuple[int, int], str],
+    *,
+    additional_lookup: re.Pattern[str] | None = None,
+) -> str | None:
     """Require a positive hold cue and no competing request in the speaker's turn."""
     reason = None
     active_inquiries = 0
@@ -167,6 +172,11 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
             # so a separate availability question in the same clause survives.
             remaining, membership_checks = _OFFERED_MEMBERSHIP.subn(" ", clause)
             availability_question = _ACTIVE_QUESTION.search(remaining)
+            renewed_lookup = (
+                reason == "reask_hold_withdrawal"
+                and additional_lookup is not None
+                and additional_lookup.search(remaining)
+            )
             option_check = (
                 membership_checks or _MEANING_QUESTION.search(clause) or _READBACK.search(clause)
             )
@@ -174,6 +184,7 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
                 not relative_slot
                 and not new_alternative
                 and not availability_question
+                and not renewed_lookup
                 and option_check
             ):
                 if reason is None:
@@ -184,6 +195,7 @@ def _hold_reason(utterance: str, offered: Mapping[tuple[int, int], str]) -> str 
             if (
                 (relative_slot and option_check)
                 or availability_question
+                or renewed_lookup
                 or (
                     (new_alternative or own_booking or values - offered.keys() or interrogative)
                     and _AVAILABILITY.search(remaining)
@@ -227,6 +239,8 @@ def guard_reask_hold(
     utterance: str,
     alternative_times: Sequence[str],
     raw: Any,
+    *,
+    additional_lookup: re.Pattern[str] | None = None,
 ) -> tuple[dict[str, Any], str] | None:
     """Return a minimal validated-action candidate for a proven hold before transition."""
     spec = _FLAT.get(operation)
@@ -247,5 +261,5 @@ def guard_reask_hold(
     offered = _offered_clocks(alternative_times)
     if not offered:
         return None
-    reason = _hold_reason(utterance, offered)
+    reason = _hold_reason(utterance, offered, additional_lookup=additional_lookup)
     return ({**raw, "user_action": _HOLD}, reason) if reason else None

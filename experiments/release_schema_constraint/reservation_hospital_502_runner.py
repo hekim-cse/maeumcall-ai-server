@@ -53,7 +53,7 @@ def validate_inputs(reviewed, encoded, protocol):
     ]
 
 
-def _hz_hook(module, arm, record):
+def _hz_hook(module, arm, record, *, hold_guard=None, additional_lookup=None):
     from experiments.release_schema_constraint.reservation_hospital_502_policy import (
         recover_hospital_hold_intent,
     )
@@ -68,14 +68,16 @@ def _hz_hook(module, arm, record):
         current = recover_other_time_intent(operation, state, utterance, options, raw, error)
         if current is not None:
             return current
-        return recover_hospital_hold_intent(operation, state, utterance, options, raw, error)
+        return recover_hospital_hold_intent(
+            operation, state, utterance, options, raw, error, additional_lookup=additional_lookup
+        )
 
     return _at_hook(
         module,
         "recovery_only",
         record,
         additional_recovery=recover if arm == "hold_recovery" else recover_other_time_intent,
-        hold_guard=guard_reask_hold,
+        hold_guard=guard_reask_hold if hold_guard is None else hold_guard,
     )
 
 
