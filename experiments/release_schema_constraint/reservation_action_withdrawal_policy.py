@@ -24,9 +24,11 @@ from experiments.release_schema_constraint.reservation_other_time_intent_policy 
     _CONDITIONAL_PREFIX,
     _DETACHED_CONDITION,
     _EXAMPLE_PREFIX,
+    _OUTSIDE_CONTEXT,
     _proves_other_time_inquiry,
 )
 from experiments.release_schema_constraint.reservation_reask_hold_policy import (
+    _OTHER_SPEAKER,
     _RELATIVE_SLOT,
     _other_booking,
 )
@@ -68,16 +70,36 @@ _INQUIRY_ANCHOR = re.compile(
     r"(?:있는지|되는지|가능한지).{0,32}(?:여쭤보|여쭤봤|물어보|물어봤|문의하|문의했)"
 )
 _RESTAURANT_PARTY = re.compile(r"(?:일행|어른|아이|[0-9]+\s*명|[한두세네]\s*명).{0,30}들어갈\s*수")
+_ACTIVITY = {
+    "hospital_extraction": r"물리치료|진료|초진",
+    "restaurant_extraction": r"식사|[한두세네0-9]+\s*자리",
+    "hair_salon_extraction": r"(?:뿌리\s*)?염색|커트|시술",
+    "study_room_extraction": r"(?:이용할|쓸)\s*방(?:으로)?|스터디룸",
+}
+_DISTINCT_ACTIVITY = {
+    "hospital_extraction": re.compile(r"물리치료|진료|초진"),
+    "restaurant_extraction": re.compile(r"식사|테이블"),
+    "hair_salon_extraction": re.compile(r"염색|커트"),
+    "study_room_extraction": re.compile(r"스터디룸|입실"),
+}
+_ACCEPT_PREFIX = re.compile(
+    r"\s*(?:(?:첫\s*번째로|두\s*번째로)\s*)?"
+    r"(?:(?:말씀|안내|제시)(?:하신|해\s*주신)\s*)?"
+)
 _CHOICE = re.compile(
-    r"\s*(?:으?로|부터)\s*"
-    r"(?:(?:물리치료|진료|초진|뿌리\s*염색|염색|커트|시술|식사|"
-    r"[한두세네0-9]+\s*자리|이용할\s*방(?:으로)?|쓸\s*방(?:으로)?)\s+)?"
+    rf"\s*(?:으?로|부터)\s*(?:(?P<activity>{'|'.join(_ACTIVITY.values())})\s+)?"
     r"(?:예약(?:해\s*주세요|\s*부탁드(?:려요|립니다)|할게요)|잡아\s*주세요)$"
 )
 _OTHER_CHANGE = re.compile(
     r"(?:바꿔|변경해|정정해|취소해)\s*주|"
     r"(?<![가-힣])(?:내일|모레|다음\s*주|[0-9]+월\s*[0-9]+일)(?:에|로|부터)?(?![가-힣])"
 )
+_COMPETING_FIELD_REQUEST = re.compile(
+    r"(?:담당(?:자|선생님)?|디자이너|인원(?:수)?|예약자|이용\s*시간)"
+    r"\s*(?:은|는|을|를)?\s*[^,.?!。！？]{1,28}(?:으?로)\s*"
+    r"(?:하고\s*싶|해도\s*(?:되|돼|될)|해\s*줄|해\s*주|할게|하겠습니다)"
+)
+_PARKING_LOOKUP = re.compile(r"(?:주차|발렛)\s*(?:할\s*자리|할\s*수|공간|가능|되나요)")
 _COURTESY = re.compile(r"(?:감사(?:합니다|드려요)|고맙습니다)$")
 
 
@@ -90,7 +112,9 @@ def _source_clauses(utterance):
         for index, clause in enumerate(parts):
             if (
                 _THIRD_PARTY.search(clause)
+                or _OTHER_SPEAKER.search(clause)
                 or _other_booking(clause)
+                or _COMPETING_FIELD_REQUEST.search(clause)
                 or _CONDITIONAL_MARKER.search(clause)
                 or _DETACHED_CONDITION.match(clause)
                 or _EXAMPLE_ATTRIBUTION.match(clause)
@@ -149,13 +173,31 @@ def _candidate(spec, action, selected_time=None):
     }
 
 
+def _has_other_activity(operation, utterance):
+    return any(
+        context.search(utterance)
+        for other, context in _DISTINCT_ACTIVITY.items()
+        if other != operation
+    )
+
+
+def _has_outside_inquiry(utterance):
+    return any(
+        (_OUTSIDE_CONTEXT.search(sentence) or _PARKING_LOOKUP.search(sentence))
+        and ("?" in mark or "？" in mark or _CLOCK.search(sentence))
+        for sentence, mark, _, _ in _sentences(utterance)
+    )
+
+
 def _actual_inquiry(operation, utterance, options, offered):
+    if _has_other_activity(operation, utterance) or _has_outside_inquiry(utterance):
+        return False
     return _proves_other_time_inquiry(operation, utterance, options) or _expanded_inquiry(
         operation, utterance, offered
     )
 
 
-def _offered_choice(clauses, offered):
+def _offered_choice(operation, clauses, offered):
     if len(clauses) not in {1, 2}:
         return None
     if len(clauses) == 2:
@@ -171,10 +213,16 @@ def _offered_choice(clauses, offered):
         or _RELATIVE_SLOT.search(clause)
         or _SCOPE_BLOCKERS.search(clause)
         or _CONDITIONAL_PREFIX.search(clause)
-        or not _CHOICE.fullmatch(clause[clocks[0].end() :])
     ):
         return None
-    return offered.get(_clock_value(clocks[0]))
+    clock = clocks[0]
+    choice = _CHOICE.fullmatch(clause[clock.end() :])
+    if not _ACCEPT_PREFIX.fullmatch(clause[: clock.start()]) or choice is None:
+        return None
+    activity = choice["activity"]
+    if activity and not re.fullmatch(_ACTIVITY[operation], activity):
+        return None
+    return offered.get(_clock_value(clock))
 
 
 def recover_wrong_reservation_action(operation, state, utterance, options, raw, error):
@@ -191,7 +239,7 @@ def recover_wrong_reservation_action(operation, state, utterance, options, raw, 
     clauses = _source_clauses(utterance)
     if not offered or not clauses or _OTHER_CHANGE.search(utterance):
         return None
-    selection = _offered_choice(clauses, offered)
+    selection = _offered_choice(operation, clauses, offered)
     if selection is not None:
         return _candidate(spec, _SELECT, selection), ACTION_REASON
     if any(
@@ -226,6 +274,8 @@ def preserve_withdrawn_reservation_inquiry(operation, state, utterance, options,
     if not offered or clauses is None or len(clauses) != 2 or _OTHER_CHANGE.search(utterance):
         return None
     (inquiry, mark), (withdrawal, _) = clauses
+    if _has_other_activity(operation, inquiry) or _has_outside_inquiry(inquiry + mark):
+        return None
     clocks = list(_CLOCK.finditer(inquiry))
     if len(clocks) != 1:
         return None

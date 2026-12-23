@@ -73,6 +73,12 @@ def test_vf19_uses_source_inquiry_and_drops_ungrounded_slot():
         "오후 1시 55분으로 염색은 안 예약해 주세요.",
         "오후 1시 55분으로 예약할 수 있으면 예약해 주세요.",
         "오후 1시 55분보다 30분 뒤로 염색 예약해 주세요.",
+        "오후 1시 55분으로 물리치료 예약해 주세요.",
+        "토요일 오후 1시 55분으로 염색 예약해 주세요.",
+        "다다음 주 월요일 오후 1시 55분으로 염색 예약해 주세요.",
+        "오후 3시 40분에 물리치료를 받을 수 있는지 확인해 주세요.",
+        "담당은 민지 선생님으로 하고 싶어요. 오후 3시 25분에 염색할 자리가 있나요?",
+        "인원을 두 명으로 해도 될까요? 오후 3시 25분에 염색할 자리가 있나요?",
         "오후 1시 55분으로 염색 예약해 주세요. 내일로 바꿔 주세요.",
         "오후 1시 55분으로 염색 예약해 주세요. 오후 3시 40분에 뿌리 염색을 시작할 수 있나요?",
         "친구가 오후 1시 55분으로 염색 예약해 주세요.",
@@ -89,6 +95,39 @@ def test_action_repair_keeps_a_distinct_explicit_inquiry_after_withdrawal():
     )
     assert reason == ACTION_REASON
     assert candidate["user_action"] == "ask_other_time"
+
+
+@pytest.mark.parametrize(
+    ("utterance", "expected"),
+    [
+        ("오후 1시 55분으로 예약해 주세요.", _OPTIONS[0]),
+        ("안내해 주신 오후 1시 55분으로 물리치료 예약해 주세요.", _OPTIONS[0]),
+        ("오후 1시 55분으로 뿌리 염색 예약해 주세요.", None),
+        ("토요일 오후 1시 55분으로 물리치료 예약해 주세요.", None),
+        ("제 진료 시간은 그대로 두고 어머니가 오후 3시 25분에 초진받을 자리가 있나요?", None),
+        ("오후 3시 25분에 진료 받으러 올 때 주차할 자리가 있나요?", None),
+    ],
+)
+def test_hospital_acceptance_requires_an_offered_time_and_matching_activity(utterance, expected):
+    raw = {
+        **_FLAT[_HOSPITAL].defaults,
+        "intent": "reservation",
+        "user_action": "continue_collecting",
+    }
+    with pytest.raises(ValueError) as invalid:
+        _normalize_hospital_analysis_result(
+            raw, conversation_state=_STATE, alternative_times=_OPTIONS
+        )
+    result = recover_wrong_reservation_action(
+        _HOSPITAL, _STATE, utterance, _OPTIONS, raw, invalid.value
+    )
+    if expected is None:
+        assert result is None
+    else:
+        candidate, reason = result
+        assert reason == ACTION_REASON
+        assert candidate["user_action"] == "select_alternative_time"
+        assert candidate["selected_time"] == expected
 
 
 def _hospital_withdrawal(utterance):
