@@ -24,6 +24,7 @@ from experiments.release_schema_constraint.reservation_inquiry_withdrawal_policy
     guard_with_inquiry_withdrawal,
 )
 from experiments.release_schema_constraint.reservation_other_time_intent_policy import (
+    _CONDITIONAL_MARKER,
     _CONDITIONAL_PREFIX,
     _DETACHED_CONDITION,
     _EXAMPLE_PREFIX,
@@ -121,7 +122,7 @@ def _expanded_inquiry(operation, utterance, offered):
             if (
                 _TERMINATED_INQUIRY.search(clause)
                 or _CHANGE.search(clause)
-                or _CONDITIONAL_PREFIX.search(clause)
+                or _CONDITIONAL_MARKER.search(clause)
             ):
                 return False
             mentions = list(_CLOCK.finditer(clause))
@@ -130,7 +131,11 @@ def _expanded_inquiry(operation, utterance, offered):
             if _ACCEPT_END.search(clause):
                 return False
             if question:
-                if _OUTSIDE_CONTEXT.search(clause) or _THIRD_PARTY.search(clause):
+                if (
+                    _CONDITIONAL_PREFIX.search(clause)
+                    or _OUTSIDE_CONTEXT.search(clause)
+                    or _THIRD_PARTY.search(clause)
+                ):
                     return False
                 target = value if mentions else reference if _REFERENCE.match(clause) else None
                 if target is None or target in offered:
@@ -141,6 +146,7 @@ def _expanded_inquiry(operation, utterance, offered):
                 if value
                 and not question
                 and _REFERENCE_ANCHOR.search(clause)
+                and not _CONDITIONAL_PREFIX.search(clause)
                 and not _OUTSIDE_CONTEXT.search(clause)
                 and not _THIRD_PARTY.search(clause)
                 and "?" not in mark

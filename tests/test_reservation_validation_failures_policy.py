@@ -197,3 +197,17 @@ def test_expanded_inquiry_requires_a_current_unconditional_own_request(utterance
         )
         is None
     )
+
+
+@pytest.mark.parametrize("remark", ["차는 안 가져가요.", "동행은 못 와요."])
+def test_unrelated_negation_does_not_block_an_unconditional_inquiry(remark):
+    result = _candidate(
+        _HOSPITAL,
+        f"{remark} 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
+        {"intent": _STATE, "user_action": "ask_other_time"},
+        field_conflict=False,
+        inquiry_evidence=True,
+    )
+    assert result is not None
+    assert result[0]["user_action"] == "ask_other_time"
+    assert result[1] == INQUIRY_EVIDENCE_REASON

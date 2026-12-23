@@ -101,9 +101,8 @@ _NEGATED_OWN_BOOKING = re.compile(
     rf"(?:에\s*(?:관한|대한)|관련)\s*{_INQUIRY_WORD}\s*(?:은|는|이|가)?\s*아니)"
 )
 _CONDITION_VERB = r"(?:맞|되|가능하|괜찮)(?:으)?(?:시)?면"
-_CONDITIONAL_PREFIX = re.compile(
-    rf"(?:만약|가정|조건부|미정|확인\s*중|{_CONDITION_VERB}|(?:안|못)\s+)"
-)
+_CONDITIONAL_MARKER = re.compile(rf"만약|가정|조건부|미정|확인\s*중|{_CONDITION_VERB}")
+_CONDITIONAL_PREFIX = re.compile(rf"(?:{_CONDITIONAL_MARKER.pattern}|(?:안|못)\s+)")
 _NOT_YET = re.compile(r"(?<![가-힣])아직(?:도)?(?![가-힣])")
 _DETACHED_CONDITION = re.compile(
     r"(?:만약\s*)?(?:(?:(?:제|저희|그날|기존)\s*)?"
