@@ -181,6 +181,9 @@ def test_unrelated_field_is_never_discarded_to_recover_inquiry():
         "오후 3시 25분에 외래 진료 빈자리가 남아 있나요? 그 시간은 더 확인해 주실 필요는 없어요.",
         "제 일정이 맞으면, 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
         "제 일정이 맞으면요. 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
+        "제 일정이 변경 가능하면, 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
+        "만약 제 일정이 변경 가능하면요. 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
+        "제 일정은 아직 확인 중이에요. 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
     ],
 )
 def test_expanded_inquiry_requires_a_current_unconditional_own_request(utterance):
