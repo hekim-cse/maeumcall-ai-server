@@ -164,3 +164,27 @@ def test_unrelated_field_is_never_discarded_to_recover_inquiry():
         )
         is None
     )
+
+
+@pytest.mark.parametrize(
+    "utterance",
+    [
+        "예를 들면 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
+        "예를 들어, 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
+        "친구가 오후 3시 25분에 외래 진료 빈자리가 남아 있나요?",
+        "오후 3시 25분에 외래 진료 빈자리가 남아 있나요? 제 일정이 맞으면요.",
+        "오후 3시 25분에 외래 진료 빈자리가 남아 있나요? 친구 진료 문의예요.",
+        "오후 3시 25분에 외래 진료 빈자리가 남아 있나요? 이건 예시예요.",
+    ],
+)
+def test_expanded_inquiry_requires_a_current_unconditional_own_request(utterance):
+    assert (
+        _candidate(
+            _HOSPITAL,
+            utterance,
+            {"intent": _STATE, "user_action": "ask_other_time"},
+            field_conflict=True,
+            inquiry_evidence=True,
+        )
+        is None
+    )

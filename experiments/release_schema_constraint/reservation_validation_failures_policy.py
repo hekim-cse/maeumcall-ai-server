@@ -16,6 +16,7 @@ from experiments.release_schema_constraint.reservation_alternative_selection_pol
 )
 from experiments.release_schema_constraint.reservation_correction_honorific_policy import (
     _SCOPE_BLOCKERS,
+    _THIRD_PARTY,
     _sentences,
 )
 from experiments.release_schema_constraint.reservation_inquiry_withdrawal_policy import (
@@ -24,6 +25,9 @@ from experiments.release_schema_constraint.reservation_inquiry_withdrawal_policy
 )
 from experiments.release_schema_constraint.reservation_other_time_intent_policy import (
     _CONDITIONAL_PREFIX,
+    _DETACHED_CONDITION,
+    _EXAMPLE_PREFIX,
+    _INQUIRY_AS_EXAMPLE,
     _OUTSIDE_CONTEXT,
     _TERMINATED_INQUIRY,
     _proves_other_time_inquiry,
@@ -67,17 +71,34 @@ _EXPLICIT_TIME_WITHDRAWAL = re.compile(
 _ACCEPT_END = re.compile(
     r"(?:으?로|부터)\s*.*(?:예약\s*부탁드(?:려요|립니다)|(?:예약해|잡아)\s*주세요)\s*$"
 )
+_EXAMPLE_ATTRIBUTION = re.compile(
+    r"^(?:(?:이|그)\s*(?:건|거는|것은)|(?:방금|아까)\s*(?:말한|물어본)\s*(?:건|거는|것은))"
+    r"\s*(?:그냥\s*)?(?:예시|가정)(?:예요|였어요|입니다|이었어요)\s*$"
+)
+_FOREIGN_ATTRIBUTION = re.compile(
+    r"^(?:(?:이|그)\s*(?:건|문의는|질문은)\s*)?"
+    r"(?:친구|지인|동료|보호자|가족|동생|형제|부모님|누나|언니|형|오빠)(?:의)?\s*"
+    r"(?:(?:진료|식사|시술|커트|방|예약)\s*)?(?:문의|질문)(?:예요|였어요|입니다|이었어요)\s*$"
+)
 
 
 def _expanded_inquiry(operation, utterance, offered):
     active = []
     reference = None
     for sentence, mark, _, quoted in _sentences(utterance):
-        if quoted:
+        if quoted or _EXAMPLE_PREFIX.search(sentence):
             return False
         for clause in _COMMA.split(sentence.strip()):
+            clause = clause.strip()
             if not clause:
                 continue
+            if active and (
+                _DETACHED_CONDITION.match(clause)
+                or _INQUIRY_AS_EXAMPLE.search(clause)
+                or _EXAMPLE_ATTRIBUTION.fullmatch(clause)
+                or _FOREIGN_ATTRIBUTION.fullmatch(clause)
+            ):
+                return False
             if _other_booking(clause):
                 reference = None
                 continue
@@ -95,7 +116,11 @@ def _expanded_inquiry(operation, utterance, offered):
             if _ACCEPT_END.search(clause):
                 return False
             if question:
-                if _CONDITIONAL_PREFIX.search(clause) or _OUTSIDE_CONTEXT.search(clause):
+                if (
+                    _CONDITIONAL_PREFIX.search(clause)
+                    or _OUTSIDE_CONTEXT.search(clause)
+                    or _THIRD_PARTY.search(clause)
+                ):
                     return False
                 target = value if mentions else reference if _REFERENCE.match(clause) else None
                 if target is None or target in offered:
@@ -108,6 +133,7 @@ def _expanded_inquiry(operation, utterance, offered):
                 and _REFERENCE_ANCHOR.search(clause)
                 and not _CONDITIONAL_PREFIX.search(clause)
                 and not _OUTSIDE_CONTEXT.search(clause)
+                and not _THIRD_PARTY.search(clause)
                 and "?" not in mark
                 else None
             )
