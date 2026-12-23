@@ -324,6 +324,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | [예약 시각 확인·철회 재문의 전이](docs/portfolio/release_reservation_reask_hold_result.md) | QH24 개발 평가. 정상 전이 15/24 → 21/24, 잘못된 재문의(관측) 6/13 → 0/13, 실제 문의·수락 8/8 유지, 502 3/24 유지 |
 | [병원 예약 확인·철회 의도 오류 복구](docs/portfolio/release_reservation_hospital_502_result.md) | HZ18 개발 평가. 502 7/18 → 5/18(병원 6/12 → 4/12), 실제 문의 3/5·수락 2/4 유지. 기존 QH·OT 실패 4건은 저장 응답 재생에서 502 → 200 |
 | [예약 시간 문의 철회 처리](docs/portfolio/release_reservation_inquiry_withdrawal_result.md) | HW24 개발 평가. 철회 오갱신(상태 관측) 2/2 → 0/2, 정상 문의 5/12·수락 1/6·502 9/24 유지. 철회 4건 중 2건은 양쪽 모두 502 |
+| [예약 502 원인별 복구](docs/portfolio/release_reservation_validation_failures_result.md) | VF24 개발 평가. 502 7/24 → 3/24, 정상 문의 3/12 → 7/12, 수락 3/4 유지. HZ·HW 저장 502 13건은 결합 조건에서 모두 복구 |
 
 A/S 안전과 예약 성능의 실험별 수치·비교 조건·의사결정 및 이전 검증 기록은 **[모델 평가 및 검증 이력](docs/portfolio/evaluation_history.md)**에서 확인할 수 있습니다. AI 작성·사용자 검수 개발 평가를 실제 사용자 전체 정확도나 공식 출시 성과로 일반화하지 않습니다. 출시 기준은 [평가 계획](docs/portfolio/release_dialogue_evaluation_plan.md)과 [열린 이슈 #193](https://github.com/hekim-cse/maeumcall-ai-server/issues/193)에서 관리합니다.
 

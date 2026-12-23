@@ -55,13 +55,14 @@ def validate_inputs(reviewed, encoded, protocol):
     ]
 
 
-def _hw_hook(module, arm, record):
+def _hw_hook(module, arm, record, *, fallback=None):
     return _hz_hook(
         module,
         "hold_recovery",
         record,
         hold_guard=guard_with_inquiry_withdrawal if arm == "withdrawal_guard" else None,
         additional_lookup=RENEWED_LOOKUP if arm == "withdrawal_guard" else None,
+        fallback=fallback,
     )
 
 
