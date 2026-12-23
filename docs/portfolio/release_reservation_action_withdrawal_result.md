@@ -54,6 +54,8 @@
 
 네 조건에서 502는 3·1·2·0건, 정답 상태와 필드 일치는 0·2·2·4건입니다. 대조군 VF02·04·05·11·18·22는 네 조건에서 정답을 유지했습니다. 원본 자료의 해시를 확인했으며 이번 재생에서는 추론을 실행하지 않았습니다.
 
+리뷰 후 행동 복구 시 시술과 인원 표현을 현재 예약값과 대조하도록 보완했습니다. 기존과 다른 시술·인원을 그대로 수락하지 않는 대조 테스트가 통과했고, VR 96턴과 VF 저장 응답 40회 재생 결과는 유지됐습니다. 표의 지연은 최초 최종 실측 커밋의 값입니다.
+
 ## 재현 근거
 
 실측 커밋 `9cb8365`, Kanana 리비전 `7df4bc35ccd610e451809d7106e1c3cf82bfd44c`, MPS FP16. [고정 정답](../../evals/release_dialogue/reservation_action_withdrawal_reviewed.v1.json) · [프로토콜](../../experiments/release_schema_constraint/protocol_reservation_action_withdrawal_v1.json)

@@ -101,6 +101,9 @@ _COMPETING_FIELD_REQUEST = re.compile(
 )
 _PARKING_LOOKUP = re.compile(r"(?:주차|발렛)\s*(?:할\s*자리|할\s*수|공간|가능|되나요)")
 _COURTESY = re.compile(r"(?:감사(?:합니다|드려요)|고맙습니다)$")
+_HAIR_SERVICE = re.compile(r"(?:뿌리\s*)?염색|커트|다운펌|볼륨매직|펌|클리닉")
+_PARTY = re.compile(r"(?<![0-9가-힣])([0-9]{1,3}|한|두|세|네)\s*(?:명|자리)(?![0-9])")
+_PARTY_WORDS = dict(zip("한두세네", (1, 2, 3, 4), strict=True))
 
 
 def _source_clauses(utterance):
@@ -225,7 +228,29 @@ def _offered_choice(operation, clauses, offered):
     return offered.get(_clock_value(clock))
 
 
-def recover_wrong_reservation_action(operation, state, utterance, options, raw, error):
+def _party_count(value):
+    match = _PARTY.fullmatch(value)
+    token = match[1] if match else value
+    return (
+        int(token)
+        if len(token) <= 3 and token.isascii() and token.isdecimal()
+        else _PARTY_WORDS.get(token)
+    )
+
+
+def _matches_existing_scope(operation, utterance, existing):
+    if operation == "hair_salon_extraction":
+        requested = {re.sub(r"\s+", "", item) for item in _HAIR_SERVICE.findall(utterance)}
+        current = re.sub(r"\s+", "", existing.get("service_type") or "")
+        return not requested or requested == {current}
+    if operation in {"restaurant_extraction", "study_room_extraction"}:
+        requested = {_party_count(match[0]) for match in _PARTY.finditer(utterance)}
+        current = _party_count(str(existing.get("party_size") or "").strip())
+        return not requested or (current is not None and requested == {current})
+    return True
+
+
+def recover_wrong_reservation_action(operation, state, utterance, options, raw, error, *, existing):
     """Discard a malformed collection delta only when the source proves the replacement."""
     spec = _shape(operation, state, raw)
     if spec is None or raw["user_action"] != _COLLECT or type(error) is not ValueError:
@@ -237,7 +262,12 @@ def recover_wrong_reservation_action(operation, state, utterance, options, raw, 
         return None
     offered = _offered_clocks(options)
     clauses = _source_clauses(utterance)
-    if not offered or not clauses or _OTHER_CHANGE.search(utterance):
+    if (
+        not offered
+        or not clauses
+        or _OTHER_CHANGE.search(utterance)
+        or not _matches_existing_scope(operation, utterance, existing)
+    ):
         return None
     selection = _offered_choice(operation, clauses, offered)
     if selection is not None:

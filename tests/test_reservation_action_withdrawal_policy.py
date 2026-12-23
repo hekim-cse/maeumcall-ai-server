@@ -11,6 +11,9 @@ from services.flow.reservation.hair_salon.llm_structured import (
     _normalize_hair_salon_analysis_result,
 )
 from services.flow.reservation.hospital.llm_structured import _normalize_hospital_analysis_result
+from services.flow.reservation.restaurant.llm_structured import (
+    _normalize_restaurant_analysis_result,
+)
 
 _STATE = "reservation_unavailable"
 _SALON = "hair_salon_extraction"
@@ -18,7 +21,7 @@ _HOSPITAL = "hospital_extraction"
 _OPTIONS = ["오후 1시 55분", "오후 5시 15분"]
 
 
-def _from_invalid_salon(utterance, **values):
+def _from_invalid_salon(utterance, *, existing_service="염색", **values):
     raw = {
         **_FLAT[_SALON].defaults,
         "intent": "reservation",
@@ -30,7 +33,13 @@ def _from_invalid_salon(utterance, **values):
             raw, conversation_state=_STATE, alternative_times=_OPTIONS
         )
     result = recover_wrong_reservation_action(
-        _SALON, _STATE, utterance, _OPTIONS, raw, invalid.value
+        _SALON,
+        _STATE,
+        utterance,
+        _OPTIONS,
+        raw,
+        invalid.value,
+        existing={"service_type": existing_service},
     )
     if result is not None:
         _normalize_hair_salon_analysis_result(
@@ -57,6 +66,7 @@ def test_vf06_uses_offered_clock_in_source_instead_of_withdrawn_model_slot():
 def test_vf19_uses_source_inquiry_and_drops_ungrounded_slot():
     candidate, reason = _from_invalid_salon(
         "오후 5시 15분은 메모했어요. 오후 2시 50분에 뿌리 염색을 시작할 수 있는지도 봐 주세요.",
+        existing_service="뿌리 염색",
         time="오후 2시 50분",
         service_type="염색",
         selected_time="오후 3시",
@@ -91,7 +101,8 @@ def test_action_repair_does_not_accept_unproven_slot(utterance):
 
 def test_action_repair_keeps_a_distinct_explicit_inquiry_after_withdrawal():
     candidate, reason = _from_invalid_salon(
-        "오후 3시 5분 조회는 됐어요. 오후 2시 45분에 뿌리 염색을 시작할 자리가 있는지 확인 부탁드려요."
+        "오후 3시 5분 조회는 됐어요. 오후 2시 45분에 뿌리 염색을 시작할 자리가 있는지 확인 부탁드려요.",
+        existing_service="뿌리 염색",
     )
     assert reason == ACTION_REASON
     assert candidate["user_action"] == "ask_other_time"
@@ -119,7 +130,7 @@ def test_hospital_acceptance_requires_an_offered_time_and_matching_activity(utte
             raw, conversation_state=_STATE, alternative_times=_OPTIONS
         )
     result = recover_wrong_reservation_action(
-        _HOSPITAL, _STATE, utterance, _OPTIONS, raw, invalid.value
+        _HOSPITAL, _STATE, utterance, _OPTIONS, raw, invalid.value, existing={}
     )
     if expected is None:
         assert result is None
@@ -189,3 +200,39 @@ def test_vf14_cancels_pending_off_list_inquiry_without_using_raw_collection_valu
 )
 def test_withdrawal_guard_requires_the_same_scoped_inquiry_without_competing_requests(utterance):
     assert _hospital_withdrawal(utterance) is None
+
+
+def test_same_slot_does_not_approve_a_different_hair_service():
+    assert (
+        _from_invalid_salon(
+            "오후 1시 55분으로 커트 예약해 주세요.",
+            existing_service="뿌리 염색",
+            service_type="커트",
+        )
+        is None
+    )
+    approved, _ = _from_invalid_salon(
+        "오후 1시 55분으로 뿌리 염색 예약해 주세요.",
+        existing_service="뿌리염색",
+    )
+    assert approved["selected_time"] == _OPTIONS[0]
+
+
+@pytest.mark.parametrize(("party", "expected"), [("두", None), ("세", _OPTIONS[0])])
+def test_same_slot_requires_the_existing_party_size(party, expected):
+    operation = "restaurant_extraction"
+    raw = {**_FLAT[operation].defaults, "user_action": "continue_collecting"}
+    with pytest.raises(ValueError) as invalid:
+        _normalize_restaurant_analysis_result(
+            raw, conversation_state=_STATE, alternative_times=_OPTIONS
+        )
+    result = recover_wrong_reservation_action(
+        operation,
+        _STATE,
+        f"오후 1시 55분으로 {party} 자리 예약해 주세요.",
+        _OPTIONS,
+        raw,
+        invalid.value,
+        existing={"party_size": "3명"},
+    )
+    assert (result[0]["selected_time"] if result else None) == expected

@@ -79,7 +79,15 @@ def _vr_hook(module, arm, record):
         )
         if previous is not None or not action:
             return previous
-        return recover_wrong_reservation_action(operation, state, utterance, options, raw, error)
+        return recover_wrong_reservation_action(
+            operation,
+            state,
+            utterance,
+            options,
+            raw,
+            error,
+            existing=record["request"]["scenarioState"],
+        )
 
     return _hw_hook(
         module,
