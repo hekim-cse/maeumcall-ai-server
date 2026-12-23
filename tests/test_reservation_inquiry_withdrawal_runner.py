@@ -83,14 +83,19 @@ def test_withdrawal_guard_does_not_repair_unrelated_contract_errors(
 
 @pytest.mark.parametrize(
     "withdrawal",
-    ["그 시간은 더 알아보지 않으셔도 돼요.", "그 시간은 확인하지 말아 주세요."],
+    [
+        "그 시간은 더 알아보지 않으셔도 돼요.",
+        "그 시간은 확인 안 해 주셔도 돼요.",
+        "그 시간은 확인하지 말아 주세요.",
+    ],
 )
-def test_explicit_followup_lookup_is_not_held(client, cases, withdrawal):
+@pytest.mark.parametrize("closing", ["", " 감사합니다", " 고맙습니다", ", 감사합니다"])
+def test_explicit_followup_lookup_is_not_held(client, cases, withdrawal, closing):
     case = {
         **cases["HZ03"],
         "user_messages": [
             f"오전 11시 35분에도 외래 진료 자리가 있나요? {withdrawal} "
-            "오후 3시 10분도 확인 부탁드려요."
+            f"오후 3시 10분도 확인 부탁드려요{closing}."
         ],
     }
     _, treatment = _run(client, case, {"intent": "reservation"})
