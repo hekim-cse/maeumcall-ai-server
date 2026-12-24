@@ -70,12 +70,16 @@ _INQUIRY_ANCHOR = re.compile(
     r"(?:있는지|되는지|가능한지).{0,32}(?:여쭤보|여쭤봤|물어보|물어봤|문의하|문의했)"
 )
 _RESTAURANT_PARTY = re.compile(r"(?:일행|어른|아이|[0-9]+\s*명|[한두세네]\s*명).{0,30}들어갈\s*수")
-_HAIR_ACTIVITY = r"(?:(?:여성|남성|어린이|학생)\s*)?커트|(?:뿌리\s*)?염색|다운펌|볼륨매직|펌|클리닉"
+_HAIR_ACTIVITY = (
+    r"(?:(?:여성|남성|여자|남자|어린이|학생)\s*)?커트|"
+    r"(?:(?:뿌리|전체|부분|새치)\s*)?염색|다운펌|볼륨매직|펌|클리닉"
+)
 _PARTY_NUMBER = r"(?:[0-9]{1,3}|한|두|세|네)"
 _ADULT = r"(?:어른|성인)"
 _CHILD = r"(?:아이|어린이)"
 _ADULT_CHILD_PARTY = (
-    rf"{_ADULT}\s*{_PARTY_NUMBER}\s*명\s*(?:과|하고|및)\s*{_CHILD}\s*{_PARTY_NUMBER}\s*명"
+    rf"{_ADULT}\s*(?P<adults>{_PARTY_NUMBER})\s*명\s*(?:과|하고|및)\s*"
+    rf"{_CHILD}\s*(?P<children>{_PARTY_NUMBER})\s*명"
 )
 _ACTIVITY = {
     "hospital_extraction": r"물리치료|진료|초진",
@@ -109,8 +113,11 @@ _COMPETING_FIELD_REQUEST = re.compile(
 _PARKING_LOOKUP = re.compile(r"(?:주차|발렛)\s*(?:할\s*자리|할\s*수|공간|가능|되나요)")
 _COURTESY = re.compile(r"(?:감사(?:합니다|드려요)|고맙습니다)$")
 _HAIR_SERVICE = re.compile(_HAIR_ACTIVITY)
-_PARTY = re.compile(rf"(?<![0-9가-힣])({_PARTY_NUMBER})\s*(?:명|자리)(?![0-9])")
+_PARTY = re.compile(
+    rf"(?<![0-9가-힣])(?:(?:{_ADULT}|{_CHILD})\s*)?({_PARTY_NUMBER})\s*(?:명|자리)(?![0-9])"
+)
 _PARTY_COMPOSITION = re.compile(_ADULT_CHILD_PARTY)
+_PARTY_UNCERTAIN = re.compile(r"\s*(?:쯤|정도|남짓|내외|(?:이나|이거나|또는|혹은|아니면)(?=\s|$))")
 _PARTY_WORDS = dict(zip("한두세네", (1, 2, 3, 4), strict=True))
 
 
@@ -252,22 +259,28 @@ def _matches_existing_scope(operation, utterance, existing):
         current = re.sub(r"\s+", "", existing.get("service_type") or "")
         return not requested or requested == {current}
     if operation in {"restaurant_extraction", "study_room_extraction"}:
+        current = _party_count(str(existing.get("party_size") or "").strip())
+        compositions = list(_PARTY_COMPOSITION.finditer(utterance))
+        if compositions:
+            if len(compositions) != 1 or current is None:
+                return False
+            (found,) = compositions
+            if (
+                _PARTY_UNCERTAIN.match(utterance, found.end())
+                or _PARTY.search(utterance[: found.start()])
+                or _PARTY.search(utterance[found.end() :])
+            ):
+                return False
+            return _party_count(found["adults"]) + _party_count(found["children"]) == current
         mentions = list(_PARTY.finditer(utterance))
         if not mentions:
             return True
-        current = _party_count(str(existing.get("party_size") or "").strip())
-        if len(mentions) == 1:
-            return current is not None and _party_count(mentions[0][0]) == current
-        # Multiple numbers only form one party when roles and conjunction prove composition.
-        composition = _PARTY_COMPOSITION.search(utterance)
-        if len(mentions) != 2 or composition is None:
+        if len(mentions) != 1 or current is None:
             return False
-        first, second = mentions
+        (mention,) = mentions
         return (
-            current is not None
-            and composition.start() < first.start()
-            and second.end() == composition.end()
-            and _party_count(first[0]) + _party_count(second[0]) == current
+            not _PARTY_UNCERTAIN.match(utterance, mention.end())
+            and _party_count(mention[1]) == current
         )
     return True
 

@@ -231,6 +231,21 @@ def test_hair_action_recovery_requires_the_exact_modified_service(service, appro
         assert (result[0]["user_action"] if result else None) == (action if approved else None)
 
 
+@pytest.mark.parametrize(
+    ("base", "specific", "requested_service"),
+    [
+        ("커트", "남자 커트", "남자 커트"),
+        ("염색", "전체 염색", "전체염색"),
+    ],
+)
+def test_hair_inquiry_keeps_service_modifiers(base, specific, requested_service):
+    utterance = f"오후 3시 40분에 {requested_service} 자리가 있나요?"
+    assert _from_invalid_salon(utterance, existing_service=base) is None
+    result, reason = _from_invalid_salon(utterance, existing_service=specific)
+    assert result["user_action"] == "ask_other_time"
+    assert reason == ACTION_REASON
+
+
 def test_offered_choice_ignores_only_service_of_proven_canceled_inquiry():
     candidate, reason = _from_invalid_salon(
         "오후 3시 5분에 뿌리 염색이 되는지 조회는 됐어요. 오후 1시 55분으로 염색 예약해 주세요.",
@@ -271,11 +286,15 @@ def test_same_slot_requires_the_existing_party_size(party, expected):
     ("party", "approved"),
     [
         ("어른 두 명과 아이 한 명", True),
+        ("어른두 명과 아이한 명", True),
+        ("어른두 명과 아이두 명", False),
         ("성인 2명과 어린이 1명", True),
         ("어른 두 명과 아이 두 명", False),
         ("어른 두 명 아니면 아이 한 명", False),
         ("어른 두 명 또는 아이 한 명", False),
         ("어른 두 명과 아이 한 명 4자리", False),
+        ("어른두 명과 아이한 명 아이한 명", False),
+        ("어른두 명과 아이한 명 정도", False),
     ],
 )
 def test_party_components_are_summed_only_for_a_clear_conjunction(party, approved):
