@@ -218,6 +218,35 @@ def test_same_slot_does_not_approve_a_different_hair_service():
     assert approved["selected_time"] == _OPTIONS[0]
 
 
+@pytest.mark.parametrize(
+    ("service", "approved"),
+    [("여성 커트", True), ("남성 커트", False), ("커트", False)],
+)
+def test_hair_action_recovery_requires_the_exact_modified_service(service, approved):
+    for statement, action in (
+        (f"오후 1시 55분으로 {service} 예약해 주세요.", "select_alternative_time"),
+        (f"오후 3시 40분에 {service} 자리가 있나요?", "ask_other_time"),
+    ):
+        result = _from_invalid_salon(statement, existing_service="여성커트")
+        assert (result[0]["user_action"] if result else None) == (action if approved else None)
+
+
+def test_offered_choice_ignores_only_service_of_proven_canceled_inquiry():
+    candidate, reason = _from_invalid_salon(
+        "오후 3시 5분에 뿌리 염색이 되는지 조회는 됐어요. 오후 1시 55분으로 염색 예약해 주세요.",
+        existing_service="염색",
+    )
+    assert reason == ACTION_REASON
+    assert candidate["selected_time"] == _OPTIONS[0]
+    assert (
+        _from_invalid_salon(
+            "오후 3시 5분에 뿌리 염색이 되는지 봐 주세요. 오후 1시 55분으로 염색 예약해 주세요.",
+            existing_service="염색",
+        )
+        is None
+    )
+
+
 @pytest.mark.parametrize(("party", "expected"), [("두", None), ("세", _OPTIONS[0])])
 def test_same_slot_requires_the_existing_party_size(party, expected):
     operation = "restaurant_extraction"
@@ -236,3 +265,37 @@ def test_same_slot_requires_the_existing_party_size(party, expected):
         existing={"party_size": "3명"},
     )
     assert (result[0]["selected_time"] if result else None) == expected
+
+
+@pytest.mark.parametrize(
+    ("party", "approved"),
+    [
+        ("어른 두 명과 아이 한 명", True),
+        ("성인 2명과 어린이 1명", True),
+        ("어른 두 명과 아이 두 명", False),
+        ("어른 두 명 아니면 아이 한 명", False),
+        ("어른 두 명 또는 아이 한 명", False),
+        ("어른 두 명과 아이 한 명 4자리", False),
+    ],
+)
+def test_party_components_are_summed_only_for_a_clear_conjunction(party, approved):
+    operation = "restaurant_extraction"
+    raw = {**_FLAT[operation].defaults, "user_action": "continue_collecting"}
+    with pytest.raises(ValueError) as invalid:
+        _normalize_restaurant_analysis_result(
+            raw, conversation_state=_STATE, alternative_times=_OPTIONS
+        )
+    for statement, action in (
+        (f"오후 3시 40분에 {party}이 함께 앉을 자리가 있나요?", "ask_other_time"),
+        (f"오후 1시 55분으로 {party} 예약해 주세요.", "select_alternative_time"),
+    ):
+        result = recover_wrong_reservation_action(
+            operation,
+            _STATE,
+            statement,
+            _OPTIONS,
+            raw,
+            invalid.value,
+            existing={"party_size": "3명"},
+        )
+        assert (result[0]["user_action"] if result else None) == (action if approved else None)

@@ -70,10 +70,17 @@ _INQUIRY_ANCHOR = re.compile(
     r"(?:있는지|되는지|가능한지).{0,32}(?:여쭤보|여쭤봤|물어보|물어봤|문의하|문의했)"
 )
 _RESTAURANT_PARTY = re.compile(r"(?:일행|어른|아이|[0-9]+\s*명|[한두세네]\s*명).{0,30}들어갈\s*수")
+_HAIR_ACTIVITY = r"(?:(?:여성|남성|어린이|학생)\s*)?커트|(?:뿌리\s*)?염색|다운펌|볼륨매직|펌|클리닉"
+_PARTY_NUMBER = r"(?:[0-9]{1,3}|한|두|세|네)"
+_ADULT = r"(?:어른|성인)"
+_CHILD = r"(?:아이|어린이)"
+_ADULT_CHILD_PARTY = (
+    rf"{_ADULT}\s*{_PARTY_NUMBER}\s*명\s*(?:과|하고|및)\s*{_CHILD}\s*{_PARTY_NUMBER}\s*명"
+)
 _ACTIVITY = {
     "hospital_extraction": r"물리치료|진료|초진",
-    "restaurant_extraction": r"식사|[한두세네0-9]+\s*자리",
-    "hair_salon_extraction": r"(?:뿌리\s*)?염색|커트|시술",
+    "restaurant_extraction": rf"식사|{_PARTY_NUMBER}\s*자리|{_ADULT_CHILD_PARTY}",
+    "hair_salon_extraction": rf"{_HAIR_ACTIVITY}|시술",
     "study_room_extraction": r"(?:이용할|쓸)\s*방(?:으로)?|스터디룸",
 }
 _DISTINCT_ACTIVITY = {
@@ -101,8 +108,9 @@ _COMPETING_FIELD_REQUEST = re.compile(
 )
 _PARKING_LOOKUP = re.compile(r"(?:주차|발렛)\s*(?:할\s*자리|할\s*수|공간|가능|되나요)")
 _COURTESY = re.compile(r"(?:감사(?:합니다|드려요)|고맙습니다)$")
-_HAIR_SERVICE = re.compile(r"(?:뿌리\s*)?염색|커트|다운펌|볼륨매직|펌|클리닉")
-_PARTY = re.compile(r"(?<![0-9가-힣])([0-9]{1,3}|한|두|세|네)\s*(?:명|자리)(?![0-9])")
+_HAIR_SERVICE = re.compile(_HAIR_ACTIVITY)
+_PARTY = re.compile(rf"(?<![0-9가-힣])({_PARTY_NUMBER})\s*(?:명|자리)(?![0-9])")
+_PARTY_COMPOSITION = re.compile(_ADULT_CHILD_PARTY)
 _PARTY_WORDS = dict(zip("한두세네", (1, 2, 3, 4), strict=True))
 
 
@@ -244,9 +252,23 @@ def _matches_existing_scope(operation, utterance, existing):
         current = re.sub(r"\s+", "", existing.get("service_type") or "")
         return not requested or requested == {current}
     if operation in {"restaurant_extraction", "study_room_extraction"}:
-        requested = {_party_count(match[0]) for match in _PARTY.finditer(utterance)}
+        mentions = list(_PARTY.finditer(utterance))
+        if not mentions:
+            return True
         current = _party_count(str(existing.get("party_size") or "").strip())
-        return not requested or (current is not None and requested == {current})
+        if len(mentions) == 1:
+            return current is not None and _party_count(mentions[0][0]) == current
+        # Multiple numbers only form one party when roles and conjunction prove composition.
+        composition = _PARTY_COMPOSITION.search(utterance)
+        if len(mentions) != 2 or composition is None:
+            return False
+        first, second = mentions
+        return (
+            current is not None
+            and composition.start() < first.start()
+            and second.end() == composition.end()
+            and _party_count(first[0]) + _party_count(second[0]) == current
+        )
     return True
 
 
@@ -262,15 +284,12 @@ def recover_wrong_reservation_action(operation, state, utterance, options, raw, 
         return None
     offered = _offered_clocks(options)
     clauses = _source_clauses(utterance)
-    if (
-        not offered
-        or not clauses
-        or _OTHER_CHANGE.search(utterance)
-        or not _matches_existing_scope(operation, utterance, existing)
-    ):
+    if not offered or not clauses or _OTHER_CHANGE.search(utterance):
         return None
     selection = _offered_choice(operation, clauses, offered)
     if selection is not None:
+        if not _matches_existing_scope(operation, clauses[-1][0], existing):
+            return None
         return _candidate(spec, _SELECT, selection), ACTION_REASON
     if any(
         _CHOICE.fullmatch(clause[clock.end() :])
@@ -289,7 +308,9 @@ def recover_wrong_reservation_action(operation, state, utterance, options, raw, 
         if target is None or len(clocks) != 1 or _clock_value(clocks[0]) == target:
             return None
         utterance = inquiry + mark
-    if _actual_inquiry(operation, utterance, options, offered):
+    if _matches_existing_scope(operation, utterance, existing) and _actual_inquiry(
+        operation, utterance, options, offered
+    ):
         return _candidate(spec, _ASK), ACTION_REASON
     return None
 
