@@ -119,6 +119,10 @@ _PARTY = re.compile(
 )
 _PARTY_COMPOSITION = re.compile(_ADULT_CHILD_PARTY)
 _PARTY_UNCERTAIN = re.compile(r"\s*(?:쯤|정도|남짓|내외|(?:이나|이거나|또는|혹은|아니면)(?=\s|$))")
+_PARTY_RESTATEMENT = re.compile(
+    r"(?:(?:저희|일행|예약\s*인원|총원)(?:은|는|이|가)\s*|총\s*)"
+    rf"(?:총\s*)?{_PARTY_NUMBER}\s*명\s*(?:이에요|입니다|이거든요)\s*$"
+)
 _PARTY_WORDS = dict(zip("한두세네", (1, 2, 3, 4), strict=True))
 
 
@@ -284,6 +288,11 @@ def _matches_existing_scope(operation, utterance, existing):
                 not clauses
                 or any(mention["role"] for mention in mentions)
                 or sum(bool(_PARTY.search(clause)) for clause, _ in clauses) != len(mentions)
+                or sum(
+                    bool(_PARTY.search(clause) and not _PARTY_RESTATEMENT.fullmatch(clause))
+                    for clause, _ in clauses
+                )
+                != 1
             ):
                 return False
         return all(
