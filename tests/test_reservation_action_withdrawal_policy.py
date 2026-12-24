@@ -318,3 +318,33 @@ def test_party_components_are_summed_only_for_a_clear_conjunction(party, approve
             existing={"party_size": "3명"},
         )
         assert (result[0]["user_action"] if result else None) == (action if approved else None)
+
+
+@pytest.mark.parametrize(
+    ("statement", "approved"),
+    [
+        ("오후 3시 40분에 3명 식사할 자리가 있나요? 저희는 3명이에요.", True),
+        ("오후 3시 40분에 3명 식사할 자리가 있나요? 친구를 포함하면 4명이에요.", False),
+        ("오후 3시 40분에 어른 3명 식사할 자리가 있나요? 아이도 3명이에요.", False),
+        ("오후 3시 40분에 3명 또는 3명 정도 식사할 자리가 있나요?", False),
+    ],
+)
+def test_distinct_plain_mentions_can_restate_the_same_party_total(statement, approved):
+    operation = "restaurant_extraction"
+    raw = {**_FLAT[operation].defaults, "user_action": "continue_collecting"}
+    with pytest.raises(ValueError) as invalid:
+        _normalize_restaurant_analysis_result(
+            raw, conversation_state=_STATE, alternative_times=_OPTIONS
+        )
+    result = recover_wrong_reservation_action(
+        operation,
+        _STATE,
+        statement,
+        _OPTIONS,
+        raw,
+        invalid.value,
+        existing={"party_size": "3명"},
+    )
+    assert (result[0]["user_action"] if result else None) == (
+        "ask_other_time" if approved else None
+    )

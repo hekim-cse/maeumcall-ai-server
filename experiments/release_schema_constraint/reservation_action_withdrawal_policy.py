@@ -114,7 +114,8 @@ _PARKING_LOOKUP = re.compile(r"(?:주차|발렛)\s*(?:할\s*자리|할\s*수|공
 _COURTESY = re.compile(r"(?:감사(?:합니다|드려요)|고맙습니다)$")
 _HAIR_SERVICE = re.compile(_HAIR_ACTIVITY)
 _PARTY = re.compile(
-    rf"(?<![0-9가-힣])(?:(?:{_ADULT}|{_CHILD})\s*)?({_PARTY_NUMBER})\s*(?:명|자리)(?![0-9])"
+    rf"(?<![0-9가-힣])(?:(?P<role>{_ADULT}|{_CHILD})\s*)?"
+    rf"(?P<count>{_PARTY_NUMBER})\s*(?:명|자리)(?![0-9])"
 )
 _PARTY_COMPOSITION = re.compile(_ADULT_CHILD_PARTY)
 _PARTY_UNCERTAIN = re.compile(r"\s*(?:쯤|정도|남짓|내외|(?:이나|이거나|또는|혹은|아니면)(?=\s|$))")
@@ -245,7 +246,7 @@ def _offered_choice(operation, clauses, offered):
 
 def _party_count(value):
     match = _PARTY.fullmatch(value)
-    token = match[1] if match else value
+    token = match["count"] if match else value
     return (
         int(token)
         if len(token) <= 3 and token.isascii() and token.isdecimal()
@@ -275,12 +276,20 @@ def _matches_existing_scope(operation, utterance, existing):
         mentions = list(_PARTY.finditer(utterance))
         if not mentions:
             return True
-        if len(mentions) != 1 or current is None:
+        if current is None:
             return False
-        (mention,) = mentions
-        return (
+        if len(mentions) > 1:
+            clauses = _source_clauses(utterance)
+            if (
+                not clauses
+                or any(mention["role"] for mention in mentions)
+                or sum(bool(_PARTY.search(clause)) for clause, _ in clauses) != len(mentions)
+            ):
+                return False
+        return all(
             not _PARTY_UNCERTAIN.match(utterance, mention.end())
-            and _party_count(mention[1]) == current
+            and _party_count(mention["count"]) == current
+            for mention in mentions
         )
     return True
 
