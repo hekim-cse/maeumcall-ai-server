@@ -138,6 +138,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](nlu_internal_test80_verifie
 | [병원 예약 확인·철회 의도 오류 복구](release_reservation_hospital_502_result.md) | HZ18 개발 평가. 502 7/18 → 5/18, 정상 전이 8/18 → 10/18, 실제 문의 3/5·수락 2/4 유지. 잘못된 재문의와 철회 오갱신은 같은 한 건이며 운영 적용은 보류 |
 | [예약 시간 문의 철회 처리](release_reservation_inquiry_withdrawal_result.md) | HW24 개발 평가. 철회 오갱신(상태 관측) 2/2 → 0/2, 정상 문의 5/12·수락 1/6·502 9/24 유지. 철회 4건 중 2건은 양쪽 모두 502 |
 | [예약 502 원인별 복구](release_reservation_validation_failures_result.md) | VF24 개발 평가. 502 7/24 → 3/24, 정상 문의 3/12 → 7/12, 수락 3/4 유지. HZ·HW 저장 502 13건은 결합 조건에서 모두 복구 |
+| [예약 행동 복구와 문의 철회](release_reservation_action_withdrawal_result.md) | VR24 개발 평가. 502 12/24 → 8/24, 정상 전이 6/24 → 15/24, 철회 보존 1/8 → 8/8. VF 실패 4건은 결합 조건에서 저장 응답 재생 일치 |
 
 ## 구조화 NLU 안내에서 이전한 보조 관측 기록
 
