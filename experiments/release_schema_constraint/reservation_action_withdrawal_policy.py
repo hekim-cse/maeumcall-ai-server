@@ -36,6 +36,8 @@ from experiments.release_schema_constraint.reservation_validation_failures_polic
     _DOMAIN,
     _EXAMPLE_ATTRIBUTION,
     _FOREIGN_ATTRIBUTION,
+    _INQUIRY_END,
+    _REFERENCE,
     _expanded_inquiry,
 )
 from experiments.release_schema_constraint.schema import _FLAT
@@ -119,6 +121,10 @@ _PARTY = re.compile(
 )
 _PARTY_COMPOSITION = re.compile(_ADULT_CHILD_PARTY)
 _PARTY_UNCERTAIN = re.compile(r"\s*(?:쯤|정도|남짓|내외|(?:이나|이거나|또는|혹은|아니면)(?=\s|$))")
+_PARTY_INCREASE = re.compile(
+    rf"추가(?:로|해서)?\s*{_PARTY_NUMBER}\s*명|"
+    r"명(?:이|을|도)?\s*더\s*(?:와|오|가|갈|올|참석|늘|추가)"
+)
 _PARTY_RESTATEMENT = re.compile(
     r"(?:(?:저희|일행|예약\s*인원|총원)(?:은|는|이|가)\s*|총\s*)"
     rf"(?:총\s*)?{_PARTY_NUMBER}\s*명\s*(?:이에요|입니다|이거든요)\s*$"
@@ -264,6 +270,8 @@ def _matches_existing_scope(operation, utterance, existing):
         current = re.sub(r"\s+", "", existing.get("service_type") or "")
         return not requested or requested == {current}
     if operation in {"restaurant_extraction", "study_room_extraction"}:
+        if _PARTY_INCREASE.search(utterance):
+            return False
         current = _party_count(str(existing.get("party_size") or "").strip())
         compositions = list(_PARTY_COMPOSITION.finditer(utterance))
         if compositions:
@@ -284,15 +292,20 @@ def _matches_existing_scope(operation, utterance, existing):
             return False
         if len(mentions) > 1:
             clauses = _source_clauses(utterance)
-            if (
-                not clauses
-                or any(mention["role"] for mention in mentions)
-                or sum(bool(_PARTY.search(clause)) for clause, _ in clauses) != len(mentions)
-                or sum(
-                    bool(_PARTY.search(clause) and not _PARTY_RESTATEMENT.fullmatch(clause))
-                    for clause, _ in clauses
+            if not clauses or any(mention["role"] for mention in mentions):
+                return False
+            counted = [clause for clause, _ in clauses if _PARTY.search(clause)]
+            if len(counted) != len(mentions):
+                return False
+            # A separate count can only repeat the total or belong to the actual inquiry.
+            inquiries = [clause for clause in counted if not _PARTY_RESTATEMENT.fullmatch(clause)]
+            if len(inquiries) > 1 or any(
+                not (
+                    (_CLOCK.search(clause) or _REFERENCE.match(clause))
+                    and _DOMAIN[operation].search(clause)
+                    and _INQUIRY_END.search(clause)
                 )
-                > 1
+                for clause in inquiries
             ):
                 return False
         return all(
