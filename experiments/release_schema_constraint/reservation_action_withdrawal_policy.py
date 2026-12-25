@@ -292,7 +292,7 @@ def _matches_existing_scope(operation, utterance, existing):
                     bool(_PARTY.search(clause) and not _PARTY_RESTATEMENT.fullmatch(clause))
                     for clause, _ in clauses
                 )
-                != 1
+                > 1
             ):
                 return False
         return all(
