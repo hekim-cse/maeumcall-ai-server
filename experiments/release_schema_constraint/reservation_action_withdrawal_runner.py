@@ -58,7 +58,7 @@ def validate_inputs(reviewed, encoded, protocol):
     ]
 
 
-def _vr_hook(module, arm, record):
+def _vr_hook(module, arm, record, *, extra_recovery=None):
     withdrawal = arm in {"withdrawal_scope", "combined"}
     action = arm in {"action_recovery", "combined"}
 
@@ -79,7 +79,7 @@ def _vr_hook(module, arm, record):
         )
         if previous is not None or not action:
             return previous
-        return recover_wrong_reservation_action(
+        recovered = recover_wrong_reservation_action(
             operation,
             state,
             utterance,
@@ -88,6 +88,9 @@ def _vr_hook(module, arm, record):
             error,
             existing=record["request"]["scenarioState"],
         )
+        if recovered is None and extra_recovery is not None:
+            return extra_recovery(operation, state, utterance, options, raw, error)
+        return recovered
 
     return _hw_hook(
         module,
