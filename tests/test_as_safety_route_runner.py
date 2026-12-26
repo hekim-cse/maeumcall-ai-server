@@ -71,7 +71,31 @@ def test_graph_preserves_returned_product_and_routes_by_source(cases, case_id, d
         assert row["response"]["conversationState"] == "safety_action_required"
 
 
-@pytest.mark.parametrize("raw", [" ", "{}", "[]"])
+def _invalid_fields(**overrides):
+    return json.dumps(
+        {
+            "intent": SERVICE_REQUEST_SPEC.intent,
+            "change_field": None,
+            "user_action": "provide_details",
+            "fields": {
+                **dict.fromkeys(SERVICE_REQUEST_SPEC.field_keys),
+                "product_type": "라디오",
+                **overrides,
+            },
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        " ",
+        "{}",
+        "[]",
+        _invalid_fields(safety_status="invalid"),
+        _invalid_fields(unexpected="extra"),
+    ],
+)
 def test_first_failure_is_unobserved_and_cannot_be_rescued(cases, raw):
     with TestClient(main.app, raise_server_exceptions=False) as client:
         first = runner.seed(client, runner.inputs(cases[0]), provider=lambda _: raw)

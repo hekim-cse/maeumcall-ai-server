@@ -4,6 +4,8 @@ from types import SimpleNamespace
 import pytest
 
 from experiments.release_schema_constraint import as_safety_route_aggregate as scoring
+from services.flow.common.state_contract import ScenarioStateContractError
+from services.flow.support.contracts import SERVICE_REQUEST_SPEC
 
 
 def _row(status, seconds, guard=False):
@@ -84,3 +86,52 @@ def test_receipt_rejects_modified_raw_archive(tmp_path):
     (path / "raw.jsonl").write_bytes(b"modified")
     with pytest.raises(ValueError, match="raw hash mismatch"):
         scoring.aggregate(tmp_path, expected_checkout="a" * 40)
+
+
+def test_archive_validates_response_contract_after_hash_checks(tmp_path, monkeypatch):
+    runner = scoring.runner
+    protocol = json.loads(runner.PROTOCOL.read_bytes())
+    checkout = "a" * 40
+    first = json.dumps(
+        {
+            "intent": SERVICE_REQUEST_SPEC.intent,
+            "fields": {**dict.fromkeys(SERVICE_REQUEST_SPEC.field_keys), "product_type": "라디오"},
+            "user_action": "provide_details",
+            "change_field": None,
+        }
+    )
+
+    def provider(messages):
+        text = messages[-1]["content"]
+        return first if "사용자 발화: 안녕하세요." in text else " "
+
+    monkeypatch.setattr(runner, "_clean_checkout", lambda: checkout)
+    monkeypatch.setattr(
+        runner,
+        "_prepare_runtime",
+        lambda _: (
+            provider,
+            protocol["model_artifact_sha256"],
+            protocol["software"],
+            protocol["runtime"],
+        ),
+    )
+    root = tmp_path / "archive"
+    runner.run(root, checkout)
+    scores = scoring.aggregate(root, expected_checkout=checkout)
+    assert scores["as24"]["baseline"]["direct_not_observed"] == 3
+    assert scores["as24"]["baseline"]["second_502"] == 12
+    assert scores["regression"]["combined"]["guide"] == 4
+
+    block = root / "block-0"
+    raw = block / "raw.jsonl"
+    rows = [json.loads(line) for line in raw.read_bytes().splitlines()]
+    valid = next(row for row in rows if row["http_status"] == 200)
+    valid["response"]["scenarioState"]["fields"]["safety_status"] = "invalid"
+    raw.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    receipt = block / "result.json"
+    data = json.loads(receipt.read_bytes())
+    data["raw_sha256"] = runner._hash(raw)
+    receipt.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ScenarioStateContractError):
+        scoring.aggregate(root, expected_checkout=checkout)

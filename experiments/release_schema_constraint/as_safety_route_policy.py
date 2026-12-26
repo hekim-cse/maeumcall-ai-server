@@ -24,13 +24,16 @@ _HYPOTHETICAL = re.compile(
 _OTHER_PERSON = re.compile(
     r"(?:친구|지인|동료|가족|이웃|다른\s*사람|남)(?:의|이\s*쓰는|가\s*쓰는|이\s*사용하는|가\s*사용하는)\s*"
 )
-_CLAUSE_BREAK = re.compile(r"(?<=[.!?])\s*|\n+|,\s*|(?<=고)\s+|(?<=는데)\s+|(?<=지만)\s+")
+_CLAUSE_BREAK = re.compile(
+    r"(?<=[.!?])\s*|\n+|,\s*|(?<=고)\s+|(?<=며)\s+|(?<=는데)\s+|(?<=지만)\s+"
+)
 _LOCATION = re.compile(r"(?:옆|근처|사이|주변|쪽)(?:에|에서|의)?\s*$")
+_NEARBY = re.compile(r"(?:옆|근처|주변)(?:에|에서)\s*(?:있던|있는|놓인|둔|놓아둔)\s*$")
 _PART = re.compile(r"(?:본체|단자|충전대|충전기|배터리|충전지|조절기|케이블|전선|전원|기기|제품)")
 _SOURCE = re.compile(r"^(.+?)(?:에서(?:도)?|(?:가|는)\s*(?:가운데|둥글게|볼록|부풀|팽창))")
 
 
-def _owner(clause: str, product: str) -> Decision:
+def _owner(clause: str, product: str, *, separate_product: bool) -> Decision:
     """Use the source clause alone, never a product mention in a later sentence."""
     if not product.strip():
         return "uncertain"
@@ -49,8 +52,10 @@ def _owner(clause: str, product: str) -> Decision:
     for alias in aliases:
         found = re.search(rf"(?<![가-힣]){re.escape(alias)}", subject)
         if found:
+            if _NEARBY.search(subject[: found.start()]):
+                return "other" if separate_product else "uncertain"
             suffix = subject[found.end() :].strip()
-            if re.match(r"(?:옆|근처|주변|사이)", suffix):
+            if re.match(r"(?:의\s*)?(?:옆|근처|주변|사이)", suffix):
                 return (
                     "other"
                     if re.search(r"(?:둔|있는|있던|놓인|놓아둔)\s+\S+", suffix)
@@ -74,6 +79,12 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
         if not signal:
             return "pass"
     candidates = set()
+    # Identical product names can describe two devices, e.g. a nearby speaker and mine.
+    own_product = (
+        re.compile(rf"(?:제|저희|제가 쓰는)\s*{re.escape(product.split()[-1])}")
+        if product.strip()
+        else None
+    )
     for clause in _CLAUSE_BREAK.split(message):
         clause = clause.strip()
         original = has_explicit_safety_issue(clause)
@@ -84,7 +95,8 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
             return "protect"
         if _HYPOTHETICAL.search(clause):
             continue
-        candidates.add(_owner(clause, product))
+        other_mention = bool(own_product and own_product.search(message.replace(clause, "", 1)))
+        candidates.add(_owner(clause, product, separate_product=other_mention))
     if "protect" in candidates:
         return "protect"
     if source and _HAZARD_REFERENCE.search(message) and _UNCERTAIN.search(message):
