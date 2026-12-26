@@ -55,7 +55,7 @@ def validate_inputs(reviewed, encoded, protocol):
     ]
 
 
-def _hw_hook(module, arm, record, *, fallback=None, extra_hold_guard=None):
+def _hw_hook(module, arm, record, *, fallback=None, extra_hold_guard=None, precheck=None):
     def hold_guard(operation, state, utterance, options, raw):
         if extra_hold_guard is not None:
             held = extra_hold_guard(operation, state, utterance, options, raw)
@@ -69,6 +69,7 @@ def _hw_hook(module, arm, record, *, fallback=None, extra_hold_guard=None):
         record,
         hold_guard=hold_guard if arm == "withdrawal_guard" else None,
         additional_lookup=RENEWED_LOOKUP if arm == "withdrawal_guard" else None,
+        precheck=precheck,
         fallback=fallback,
     )
 

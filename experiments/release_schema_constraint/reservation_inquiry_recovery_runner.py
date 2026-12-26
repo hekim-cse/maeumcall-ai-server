@@ -55,7 +55,7 @@ def validate_inputs(reviewed, encoded, protocol):
     ]
 
 
-def _rq_hook(module, arm, record):
+def _rq_hook(module, arm, record, *, precheck=None):
     extra = None
     if arm != "baseline":
         extra = partial(
@@ -64,7 +64,7 @@ def _rq_hook(module, arm, record):
             inquiry_evidence=arm in {"inquiry_evidence", "combined"},
             field_conflict=arm in {"field_conflict", "combined"},
         )
-    return _vr_hook(module, "combined", record, extra_recovery=extra)
+    return _vr_hook(module, "combined", record, extra_recovery=extra, precheck=precheck)
 
 
 def run_dialogue(client, provider, arm, case, seed):

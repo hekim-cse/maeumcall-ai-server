@@ -58,7 +58,7 @@ def validate_inputs(reviewed, encoded, protocol):
     ]
 
 
-def _vr_hook(module, arm, record, *, extra_recovery=None):
+def _vr_hook(module, arm, record, *, extra_recovery=None, precheck=None):
     withdrawal = arm in {"withdrawal_scope", "combined"}
     action = arm in {"action_recovery", "combined"}
 
@@ -96,6 +96,7 @@ def _vr_hook(module, arm, record, *, extra_recovery=None):
         module,
         "withdrawal_guard",
         record,
+        precheck=precheck,
         fallback=fallback,
         extra_hold_guard=preserve_withdrawn_reservation_inquiry if withdrawal else None,
     )
