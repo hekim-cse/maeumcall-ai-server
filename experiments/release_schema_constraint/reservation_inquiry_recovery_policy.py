@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 
 from experiments.release_schema_constraint.reservation_action_withdrawal_policy import (
+    _HAIR_ACTIVITY,
+    _PARTY_NUMBER,
     _actual_inquiry,
     _candidate,
     _has_other_activity,
@@ -20,6 +22,9 @@ from experiments.release_schema_constraint.reservation_alternative_selection_pol
     _CLOCK,
     _clock_value,
     _offered_clocks,
+)
+from experiments.release_schema_constraint.reservation_other_time_intent_policy import (
+    _TIME_SUFFIX,
 )
 from experiments.release_schema_constraint.reservation_validation_failures_policy import (
     _REFERENCE,
@@ -50,13 +55,28 @@ _QUERY = re.compile(
     r"(?:\s*(?:확인해|알려|봐|알아봐)\s*주(?:실래요|세요)|"
     r"\s*확인\s*부탁드(?:려요|립니다)|\s*궁금해요)?$"
 )
+_SERVICE_PREFIX = re.compile(r"(?:(?:제|저희)\s*)?진료를?")
+_MEMO_PREFIX = re.compile(r"(?:(?:첫|두)\s*번째로\s*)?(?:말씀하신|안내하신)?\s*")
+_DURATION = re.compile(r"(?P<hours>[0-9]{1,2}|한|두|세|네)\s*시간\s*")
+_PARTY = rf"(?:(?:저희|일행)\s*)?(?:{_PARTY_NUMBER}\s*명이?|셋이)\s*"
 _BOOKING_EVIDENCE = {
     "hospital_extraction": re.compile(
-        rf"(?:진료|물리치료|접수)(?:를|가)?\s*(?:{_CLOCK.pattern}에\s*)?(?:받|볼|되)"
+        r"(?:(?:제가|저희가|제|저희)\s*)?(?:바로\s*)?"
+        r"(?:진료|물리치료|접수)(?:를|가)?\s*"
+        r"(?:받을\s*(?:수(?:도)?\s*)?|볼\s*수\s*|될\s*수\s*)"
+        r"(?:자리(?:가|도)?\s*(?:남아\s*)?)?"
     ),
-    "restaurant_extraction": re.compile(r"앉을\s*(?:자리|수)|식사\s*가능|테이블이?\s*있"),
-    "hair_salon_extraction": re.compile(r"(?:염색|커트|시술|펌)(?:을|이)?\s*(?:받|시작|할|되)"),
-    "study_room_extraction": re.compile(r"(?:쓸|이용할|입실할\s*수\s*있는)\s*방"),
+    "restaurant_extraction": re.compile(
+        rf"(?:{_PARTY})?(?:앉을\s*(?:자리(?:가|도)?|수)|식사|테이블이?)\s*"
+    ),
+    "hair_salon_extraction": re.compile(
+        rf"(?:{_HAIR_ACTIVITY}|시술)(?:을|이)?\s*"
+        r"(?:(?:받을|시작할)\s*수\s*|(?:할|시작할)\s*자리(?:가|도)?)\s*"
+    ),
+    "study_room_extraction": re.compile(
+        rf"(?:{_PARTY})?(?:{_DURATION.pattern})?"
+        r"(?:쓸|이용할|입실할\s*수\s*있는)\s*방(?:이|도)?\s*"
+    ),
 }
 _CONFLICT = re.compile(
     r"주차|발렛|택시|셔틀|대여|예시|가정|다른\s*(?:날|예약)|"
@@ -69,7 +89,48 @@ _CONFLICT = re.compile(
 )
 
 
-def _extended_target(operation, clauses, offered):
+def _booking_question(operation, inquiry, clock, existing):
+    """Bind the clock, booked activity and availability predicate in a single clause."""
+    if clock:
+        prefix = inquiry[: clock.start()].strip()
+        if prefix and not (
+            operation == "hospital_extraction" and _SERVICE_PREFIX.fullmatch(prefix)
+        ):
+            return False
+        body = inquiry[clock.end() :]
+    else:
+        reference = _REFERENCE.match(inquiry)
+        if not reference:
+            return False
+        body = inquiry[reference.end() :]
+        prefix = ""
+    body = re.sub(rf"^{_TIME_SUFFIX}", "", body, count=1)
+    if operation == "hospital_extraction":
+        if prefix:
+            body = prefix + " " + body
+        body = re.sub(r"^도착하면\s*", "", body)
+        department = existing.get("department")
+        if department:
+            body = body.removeprefix(department).lstrip()
+    ending = _QUERY.search(body)
+    if ending:
+        activity = body[: ending.start()]
+    elif operation == "study_room_extraction" and body.endswith("방이 남았나요"):
+        activity = body.removesuffix("남았나요")
+    else:
+        return False
+    evidence = _BOOKING_EVIDENCE[operation].fullmatch(activity)
+    if not evidence:
+        return False
+    if operation == "restaurant_extraction" and "셋이" in activity:
+        return _party_count(str(existing.get("party_size") or "")) == 3
+    if operation == "study_room_extraction" and evidence["hours"]:
+        hours = _party_count(evidence["hours"])
+        return existing.get("duration") in {f"{hours * 60}분", f"{hours}시간"}
+    return True
+
+
+def _extended_target(operation, clauses, offered, *, existing):
     if len(clauses) == 2:
         if operation == "hair_salon_extraction" and _KEEP_STAFF.fullmatch(clauses[0][0]):
             clauses = clauses[1:]
@@ -78,14 +139,12 @@ def _extended_target(operation, clauses, offered):
     if len(clauses) not in {1, 2}:
         return None
     inquiry, _ = clauses[-1]
-    if _CONFLICT.search(inquiry) or not (
-        _QUERY.search(inquiry) or inquiry.endswith("방이 남았나요")
-    ):
-        return None
-    if not _BOOKING_EVIDENCE[operation].search(inquiry):
+    if _CONFLICT.search(inquiry):
         return None
     clocks = list(_CLOCK.finditer(inquiry))
-    if len(clocks) > 1:
+    if len(clocks) > 1 or not _booking_question(
+        operation, inquiry, clocks[0] if clocks else None, existing
+    ):
         return None
     target = _clock_value(clocks[0]) if clocks else None
     if len(clauses) == 2:
@@ -96,17 +155,17 @@ def _extended_target(operation, clauses, offered):
         prior = _clock_value(earlier[0])
         if prior is None or _CONFLICT.search(previous) and not _withdrawal_target(previous):
             return None
+        prefix = previous[: earlier[0].start()]
         suffix = previous[earlier[0].end() :]
         if not clocks:
-            anchored = _ANCHOR.fullmatch(suffix) or (
-                suffix in {"이에요", "입니다"}
-                and _ARRIVAL.fullmatch(previous[: earlier[0].start()])
+            anchored = (not prefix and _ANCHOR.fullmatch(suffix)) or (
+                suffix in {"이에요", "입니다"} and _ARRIVAL.fullmatch(prefix)
             )
             if not _REFERENCE.match(inquiry) or not anchored:
                 return None
             target = prior
         elif prior == target or not (
-            (prior in offered and _CONTEXT.fullmatch(suffix))
+            (prior in offered and _MEMO_PREFIX.fullmatch(prefix) and _CONTEXT.fullmatch(suffix))
             or (_withdrawal_target(previous) == (prior,) and "?" not in mark)
         ):
             return None
@@ -175,7 +234,7 @@ def recover_inquiry(
     if _has_other_activity(operation, utterance) or _has_outside_inquiry(utterance):
         return None
     legacy = _actual_inquiry(operation, utterance, options, offered)
-    target = _extended_target(operation, clauses, offered)
+    target = _extended_target(operation, clauses, offered, existing=existing)
     if target is None or not (legacy or inquiry_evidence):
         return None
     needs_fields = action != _ASK or any(raw[name] for name in spec.field_names)

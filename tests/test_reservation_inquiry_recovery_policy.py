@@ -125,7 +125,11 @@ def test_reviewed_source_does_not_confuse_inquiry_with_acceptance_or_withdrawal(
     operation = f"{case['scenario']}_extraction"
     clauses = policy._source_clauses(case["turns"][0]["user_message"])
     offered = policy._offered_clocks(case["initial"]["alternative_times"])
-    target = policy._extended_target(operation, clauses, offered) if clauses else None
+    target = (
+        policy._extended_target(operation, clauses, offered, existing=case["initial"]["fields"])
+        if clauses
+        else None
+    )
     assert (target is not None) == (case["turns"][0]["expected_action"] == "ask_other_time")
 
 
@@ -153,3 +157,26 @@ def test_unsafe_inference_is_blocked(utterance):
 def test_inconsistent_confirmation_is_blocked(field):
     raw = {"user_action": "confirm", "time": "오후 6시 20분", "party_size": "3", **field}
     assert _apply(_VR["VR08"], raw) is None
+
+
+@pytest.mark.parametrize(
+    ("case_id", "utterance"),
+    [
+        ("RQ01", "신경외과는 오후 3시 20분에 진료받을 수 있나요?"),
+        ("RQ01", "이번 주 금요일 오후 3시 20분에 진료받을 수 있을까요?"),
+        ("RQ01", "오후 3시 20분에 진료받을 때 보호자도 들어갈 수 있나요?"),
+        ("RQ01", "오후 3시 20분에 진료받을 수 있는지는 알 필요 없고 주사만 맞을 수 있나요?"),
+        ("RQ01", "오후 3시 20분에 진료받는 건 됐고 접수만 가능한지 궁금해요."),
+        ("RQ01", "내일 오전 10시 30분은 메모했어요. 오후 3시 20분에 진료받을 수 있나요?"),
+        ("RQ09", "민지 선생님으로 오후 3시 20분에 뿌리 염색을 받을 수 있나요?"),
+        ("RQ09", "오후 3시 20분에 뿌리 염색받지 않고 드라이만 받을 수 있을까요?"),
+        ("RQ17", "오후 3시 20분에 저희 다섯 명이 앉을 수 있나요?"),
+        ("RQ17", "오후 3시 20분에 세 명이 앉을 자리에 의자가 있는지 궁금해요."),
+        ("RQ21", "오후 3시 20분부터 세 명이 세 시간 쓸 방이 있나요?"),
+        ("RQ21", "오후 3시 20분에 입실할 수 있는 방에 빔프로젝터가 있나요?"),
+    ],
+)
+def test_inquiry_requires_the_same_booking_and_activity(case_id, utterance):
+    case = _RQ[case_id]
+    raw = {"user_action": "ask_other_time", case["target_field"]: "오후 3시 20분"}
+    assert _apply(case, raw, utterance=utterance) is None
