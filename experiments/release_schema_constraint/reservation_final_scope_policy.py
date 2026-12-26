@@ -71,6 +71,9 @@ def _parts(utterance):
     clauses = _source_clauses(utterance)
     if not clauses:
         return
+    # A trailing hesitation has no subsequent instruction resolving it.
+    if clauses[-1][0] in {"아", "잠깐만요"}:
+        return
     for clause, mark in clauses:
         if clause in {"아", "잠깐만요"}:
             continue
@@ -119,7 +122,7 @@ def _decision(operation, utterance, offered, existing):
     active = set()
     mentioned = set()
     last = selected = None
-    withdrawn = False
+    withdrawn = set()
     for clause, mark in _parts(utterance):
         if not _matches_existing_scope(operation, clause, existing):
             return None
@@ -150,7 +153,7 @@ def _decision(operation, utterance, offered, existing):
             if reference and clock not in active:
                 return None
             active.discard(clock)
-            withdrawn = True
+            withdrawn.add(clock)
         elif clock in offered and _MEMO.fullmatch(tail):
             pass
         elif clock in offered and withdrawn and tail == "도 아직 결정하지 않았어요":
@@ -169,11 +172,14 @@ def _decision(operation, utterance, offered, existing):
         mentioned.add(clock)
         last = clock
     if selected:
-        return _ACCEPT, selected, mentioned, withdrawn
+        return _ACCEPT, selected, mentioned, bool(withdrawn)
     if len(active) == 1:
-        return (_HOLD if active.pop() in offered else _ASK), None, mentioned, withdrawn
+        # A new active inquiry supersedes a withdrawn clock, even when the
+        # model repeats it. Retain non-withdrawn context such as an offered memo.
+        grounded = mentioned - (withdrawn - active)
+        return (_HOLD if active.pop() in offered else _ASK), None, grounded, bool(withdrawn)
     if not active and withdrawn:
-        return _HOLD, None, mentioned, withdrawn
+        return _HOLD, None, mentioned, True
     return None
 
 

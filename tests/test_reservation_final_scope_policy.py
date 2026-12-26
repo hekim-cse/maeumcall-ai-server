@@ -137,3 +137,31 @@ def test_ambiguous_or_changed_booking_abstains(utterance):
         )
         is None
     )
+
+
+@pytest.mark.parametrize(
+    ("utterance", "time"),
+    [
+        ("오후 6시 45분으로 예약해 주세요. 잠깐만요.", "오후 6시 45분"),
+        ("저녁 7시 20분에 세 명이 앉을 수 있나요? 아, 잠깐만요.", "저녁 7시 20분"),
+        (_FS["FS09"]["turns"][0]["user_message"], "저녁 7시 20분"),
+    ],
+)
+def test_unresolved_interruption_or_superseded_clock_blocks_recovery(utterance, time):
+    raw = {
+        "user_action": "select_alternative_time",
+        "time": time,
+        "selected_time": "오후 6시 45분",
+        "party_size": "3명",
+    }
+    assert _apply(_FS["FS09"], raw, utterance=utterance) is None
+
+
+def test_replacement_inquiry_accepts_only_current_clock():
+    raw = {
+        "user_action": "select_alternative_time",
+        "time": "저녁 7시 50분",
+        "selected_time": "오후 6시 45분",
+        "party_size": "3명",
+    }
+    assert _apply(_FS["FS09"], raw) == policy.SCOPE_REASON
