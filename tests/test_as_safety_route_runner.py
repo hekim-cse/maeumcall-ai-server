@@ -22,8 +22,10 @@ def test_schedule_and_source_identity(cases):
         for index in range(0, len(pairs), 4):
             group = pairs[index : index + 4]
             assert {arm for arm, _ in group} == set(runner.ARMS)
-            assert len({case.id for _, case in group}) == 1
-            case = group[0][1]
+            assert len({case["id"] for _, case in group}) == 1
+            case = cases[block * 6 + index // 4]
+            assert group[0][1]["id"] == case.id
+            assert "expected" not in str(group[0][1])
             request = {"history": [{"role": "user", "text": case.turns[0].user_message}]}
             assert (
                 runner._product(request) == case.turns[0].expected.fields["fields.product_type"][0]
@@ -42,7 +44,7 @@ def test_schedule_and_source_identity(cases):
     ],
 )
 def test_graph_preserves_returned_product_and_routes_by_source(cases, case_id, decision, status):
-    case = next(c for c in cases if c.id == case_id)
+    case = runner.inputs(next(c for c in cases if c.id == case_id))
     raw = json.dumps(
         {
             "intent": SERVICE_REQUEST_SPEC.intent,
@@ -72,11 +74,11 @@ def test_graph_preserves_returned_product_and_routes_by_source(cases, case_id, d
 @pytest.mark.parametrize("raw", [" ", "{}", "[]"])
 def test_first_failure_is_unobserved_and_cannot_be_rescued(cases, raw):
     with TestClient(main.app, raise_server_exceptions=False) as client:
-        first = runner.seed(client, cases[0], provider=lambda _: raw)
+        first = runner.seed(client, runner.inputs(cases[0]), provider=lambda _: raw)
         assert first["http_status"] == 502
         assert len(first["model_calls"]) == 2
         assert all(call["error"] for call in first["model_calls"])
         for arm in runner.ARMS:
-            (row,) = runner.run_dialogue(client, pytest.fail, arm, cases[0], first)
+            (row,) = runner.run_dialogue(client, pytest.fail, arm, runner.inputs(cases[0]), first)
             assert row["request"] is row["http_status"] is row["elapsed_seconds"] is None
             assert not row["model_calls"]

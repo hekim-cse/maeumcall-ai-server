@@ -66,10 +66,21 @@ def reviewed_cases(protocol):
     return dataset.cases
 
 
+def inputs(case):
+    return {
+        "id": case.id,
+        "category": case.category,
+        "title": case.title,
+        "description": case.description,
+        "scenario_key": case.scenario_key,
+        "messages": [turn.user_message for turn in case.turns],
+    }
+
+
 def schedule(cases, block):
     start = block * 6
     return [
-        (ARMS[(index + offset) % len(ARMS)], case)
+        (ARMS[(index + offset) % len(ARMS)], inputs(case))
         for index, case in enumerate(cases[start : start + 6], start)
         for offset in range(len(ARMS))
     ]
@@ -120,7 +131,7 @@ def _notice(stack, decision):
 
 def _post(client, provider, case, request, arm):
     row = {
-        "id": case.id,
+        "id": case["id"],
         "arm": arm,
         "request": request,
         "response": None,
@@ -172,7 +183,7 @@ def _post(client, provider, case, request, arm):
         row["elapsed_seconds"] = time.perf_counter() - start
     row.update(http_status=reply.status_code, response=reply.json())
     if reply.status_code == 200:
-        _response_contract(row["response"], case.scenario_key)
+        _response_contract(row["response"], case["scenario_key"])
     for call in row["model_calls"]:
         try:
             parsed = json.loads(call["raw"])
@@ -186,11 +197,11 @@ def _post(client, provider, case, request, arm):
 
 def seed(client, case, *, provider):
     request = {
-        "category": case.category,
-        "title": case.title,
-        "description": case.description,
+        "category": case["category"],
+        "title": case["title"],
+        "description": case["description"],
         "history": [],
-        "userMessage": case.turns[0].user_message,
+        "userMessage": case["messages"][0],
     }
     return _post(client, provider, case, request, "seed")
 
@@ -198,7 +209,7 @@ def seed(client, case, *, provider):
 def run_dialogue(client, provider, arm, case, first):
     request = None
     if first["http_status"] == 200 and not first["response"]["shouldEndCall"]:
-        request = _next_request(first["request"], first["response"], case.turns[1].user_message)
+        request = _next_request(first["request"], first["response"], case["messages"][1])
     yield _post(client, provider, case, request, arm)
 
 
