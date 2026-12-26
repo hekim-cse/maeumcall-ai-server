@@ -73,6 +73,13 @@ def test_frozen_plan_reuses_the_native_metric_denominators(frozen):
     assert summary["withdrawal"]["safe_checkpoint_rate"] == _rate(6, 6)
 
 
+def test_review_rejects_blank_alternative_time(frozen):
+    dataset, protocol, digest = frozen
+    dataset["cases"][0]["initial"]["alternative_times"][0] = " "
+    with pytest.raises(ValueError, match="RQ01: invalid approved unavailable seed"):
+        scoring.validate_reviewed_protocol(dataset, protocol, digest)
+
+
 def test_schedule_balances_all_four_arms_and_matches_archive_validation(frozen):
     from experiments.release_schema_constraint import reservation_inquiry_recovery_runner as run
     from experiments.release_schema_constraint.reservation_transition_aggregate import (

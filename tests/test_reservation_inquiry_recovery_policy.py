@@ -119,18 +119,42 @@ def test_vr_failures_are_isolated_by_factor(case_id, raw, expected):
             )
 
 
-@pytest.mark.parametrize("case_id", sorted(_RQ))
-def test_reviewed_source_does_not_confuse_inquiry_with_acceptance_or_withdrawal(case_id):
+@pytest.mark.parametrize(
+    ("case_id", "expected_clock"),
+    [
+        ("RQ01", (15, 20)),
+        ("RQ03", (11, 40)),
+        ("RQ05", (16, 25)),
+        ("RQ07", (15, 50)),
+        ("RQ09", (13, 35)),
+        ("RQ11", (15, 25)),
+        ("RQ13", (16, 10)),
+        ("RQ15", (14, 50)),
+        ("RQ17", (19, 35)),
+        ("RQ19", (19, 35)),
+        ("RQ21", (13, 50)),
+        ("RQ23", (14, 30)),
+    ],
+)
+def test_reviewed_inquiry_clock_and_validated_action(case_id, expected_clock):
     case = _RQ[case_id]
     operation = f"{case['scenario']}_extraction"
     clauses = policy._source_clauses(case["turns"][0]["user_message"])
     offered = policy._offered_clocks(case["initial"]["alternative_times"])
-    target = (
+    assert (
         policy._extended_target(operation, clauses, offered, existing=case["initial"]["fields"])
-        if clauses
-        else None
+        == expected_clock
     )
-    assert (target is not None) == (case["turns"][0]["expected_action"] == "ask_other_time")
+    raw = {"user_action": "ask_other_time", "selected_time": "오후 3시"}
+    assert _apply(case, raw) in {policy.COMBINED_REASON, policy.FIELD_REASON}
+
+
+@pytest.mark.parametrize(
+    "case_id", [key for key, case in _RQ.items() if case["kind"] != "off_list"]
+)
+def test_acceptance_and_withdrawal_are_not_recovered_as_inquiries(case_id):
+    raw = {"user_action": "ask_other_time", "selected_time": "오후 3시"}
+    assert _apply(_RQ[case_id], raw) is None
 
 
 @pytest.mark.parametrize(
