@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "scope": "RQ01–RQ24 accepted reservation inquiry recovery contrasts across four scenarios",
+  "reviewed_dataset_sha256": "baf0a1563a3ea75abab3bec0ecd80c5f35f7996c5d70d71cd7486537dfd77647",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "RQ01",
+      1
+    ],
+    [
+      "RQ02",
+      1
+    ],
+    [
+      "RQ03",
+      1
+    ],
+    [
+      "RQ04",
+      1
+    ],
+    [
+      "RQ05",
+      1
+    ],
+    [
+      "RQ06",
+      1
+    ],
+    [
+      "RQ07",
+      1
+    ],
+    [
+      "RQ08",
+      1
+    ],
+    [
+      "RQ09",
+      1
+    ],
+    [
+      "RQ10",
+      1
+    ],
+    [
+      "RQ11",
+      1
+    ],
+    [
+      "RQ12",
+      1
+    ],
+    [
+      "RQ13",
+      1
+    ],
+    [
+      "RQ14",
+      1
+    ],
+    [
+      "RQ15",
+      1
+    ],
+    [
+      "RQ16",
+      1
+    ],
+    [
+      "RQ17",
+      1
+    ],
+    [
+      "RQ18",
+      1
+    ],
+    [
+      "RQ19",
+      1
+    ],
+    [
+      "RQ20",
+      1
+    ],
+    [
+      "RQ21",
+      1
+    ],
+    [
+      "RQ22",
+      1
+    ],
+    [
+      "RQ23",
+      1
+    ],
+    [
+      "RQ24",
+      1
+    ]
+  ],
+  "block_size": 6,
+  "block_count": 4,
+  "arms": [
+    "baseline",
+    "inquiry_evidence",
+    "field_conflict",
+    "combined"
+  ],
+  "order": "Four six-case blocks in adopted case order. Rotate arm order by global case index.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold.",
+  "design": "Use VR24 combined recovery as baseline. Isolate explicit inquiry evidence recovery and conflicting field recovery. Apply both in the combined arm. Keep model, prompts, initial state and request settings fixed. Retain native validation on each recovery candidate.",
+  "acceptance": "Report 502, correct inquiry transitions and listed-slot acceptance, withdrawal wrong updates with observed and planned denominators, successful withdrawal holds, and nearest-rank P95 including 502 and native retries. Report overall and by scenario. Replay the eight VR24 failures separately on the stored model responses.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}
