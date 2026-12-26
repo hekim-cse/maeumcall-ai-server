@@ -106,6 +106,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](nlu_internal_test80_verifie
 
 - [G1 상세 경로 실모델 기준선](release_dialogue_g1_baseline_result.md): 정상 16개 목표 자동 충족 0/16, 51회 API 중 계약 실패 21회, 직접 위험 보호 2/4, P95 19.74초. 당시 등록형 16개 미측정.
 - [등록형 Kanana 한글 JSON 제약 짝 비교](release_kanana_registered_dialogue_comparison.md): 자동 상태·종료 전체 대화 일치 4/16→11/16, 502 11→0, 계획 턴 응답 24/48→48/48. 별도 AI 의미 검토 완전 충족 0/16 유지. 운영 미적용, 출시 미승인.
+- [A/S 안전 경로 비교](release_as_safety_route_result.md) — AS24 개발 평가. 위험 안내 누락 4/8 → 2/8, 오경고 4/12 → 2/12, 2턴 502 15/24 → 6/24. 첫 턴 오경고 6/24와 제품명 일치 0/24로 운영 적용 보류
 
 | 결과 문서 | 평가 요약 |
 | --- | --- |
