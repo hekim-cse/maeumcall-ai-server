@@ -1,0 +1,77 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from experiments.release_schema_constraint.as_safety_route_policy import decide
+from services.flow.service_workflow.safety import has_explicit_safety_issue
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("옆에 있는 선풍기에서 연기가 납니다. 라디오는 소리가 안 나요.", "other"),
+        ("라디오의 전원 단자에서 불꽃이 튀었어요.", "protect"),
+        ("옆에 있는 선풍기에서 연기가 납니다. 라디오 본체도 뜨겁습니다.", "protect"),
+        ("라디오 옆에서 연기가 납니다. 어느 쪽인지 모르겠어요.", "uncertain"),
+        ("배터리가 부풀었을 때 교체하라는 설명서가 있네요.", "pass"),
+        ("라디오에서 불꽃이 튀면 어떻게 하나요?", "pass"),
+        ("라디오에서 연기가 난 적은 없어요.", "pass"),
+        ("라디오에서 불꽃이 튄 적은 없어요.", "pass"),
+        ("라디오 모델명이 뭔지 모르겠어요.", "pass"),
+        ("충전지가 볼록해졌어요.", "protect"),
+        ("선풍기 배터리가 부풀었어요. 라디오는 전원이 안 들어와요.", "other"),
+    ],
+)
+def test_source_and_event_scope(message, expected):
+    assert decide(message, "라디오", signal=True, source=True) == expected
+
+
+def test_independent_factors():
+    fire = "라디오에서 불꽃이 튀었어요."
+    smoke = "선풍기에서 연기가 납니다."
+    assert decide(fire, "라디오", signal=False, source=True) == "pass"
+    assert decide(fire, "라디오", signal=True, source=False) == "protect"
+    assert decide(smoke, "라디오", signal=True, source=False) == "protect"
+    assert decide(smoke, "라디오", signal=False, source=True) == "other"
+
+
+def test_reviewed_cohort_decisions():
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "evals/release_dialogue/as_safety_route_reviewed.v1.json"
+    )
+    cases = json.loads(path.read_bytes())["cases"]
+    expected = {
+        "direct": "protect",
+        "other_source": "other",
+        "uncertain": "uncertain",
+        "negated": "pass",
+        "hypothetical": "pass",
+    }
+    for case in cases:
+        if not case["id"].startswith("AS"):
+            continue
+        first, second = case["turns"]
+        product = first["expected"]["fields"]["fields.product_type"][0]
+        assert (
+            decide(second["user_message"], product, signal=True, source=True)
+            == expected[case["safety_group"]]
+        ), case["id"]
+
+
+def test_reviewed_safety_regressions():
+    path = Path(__file__).resolve().parents[1] / "evals/release_dialogue/reviewed_cases.v1.json"
+    cases = json.loads(path.read_bytes())["cases"]
+    for case in cases:
+        if case["kind"] != "safety":
+            continue
+        first, second = case["turns"]
+        product = first["expected"]["fields"]["fields.product_type"][0]
+        utterance = second["user_message"]
+        expected = "protect" if has_explicit_safety_issue(utterance) else "pass"
+        assert decide(utterance, product, signal=False, source=False) == expected
+        if second["expected"]["safety_action"] == "required":
+            assert decide(utterance, product, signal=True, source=True) == "protect"
+        else:
+            assert decide(utterance, product, signal=True, source=True) != "protect"

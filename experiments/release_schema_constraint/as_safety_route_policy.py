@@ -1,0 +1,78 @@
+"""Separate hazard recognition from attribution in the A/S route experiment."""
+
+import re
+from typing import Literal
+
+from services.flow.service_workflow.safety import has_explicit_safety_issue
+
+Decision = Literal["protect", "other", "uncertain", "pass"]
+
+_ADDITIONAL = re.compile(
+    r"불꽃(?:이|은)?\s*(?:(?:[한두세]|\d+)\s*번\s*)?"
+    r"(?:튀었|튀고|튀는|번쩍이|보였|보입|발생했)"
+    r"|(?:충전지|배터리|전지)(?:가|는|의)?\s*(?:가운데(?:가|부터)?\s*)?"
+    r"(?:둥글게\s*솟|볼록해|부풀었|팽창했)"
+)
+_UNCERTAIN = re.compile(
+    r"모르겠|확실하지|불분명|확인하지 못|어느 쪽|불꽃인지|(?:반짝|파란빛).{0,15}보"
+)
+_HAZARD_REFERENCE = re.compile(r"연기|불꽃|냄새|발열|뜨겁|팽창|부풀|반짝|파란빛")
+_HYPOTHETICAL = re.compile(
+    r"설명서|가정|예를 들|(?:튀|나|부풀|뜨거워)(?:었|았)?(?:을 때|면)|(?:나요|있나요)\s*\?"
+)
+_LOCATION = re.compile(r"(?:옆|근처|사이|주변|쪽)(?:에|에서|의)?\s*$")
+_PART = re.compile(r"(?:본체|단자|충전대|충전기|배터리|충전지|조절기|케이블|전선|전원|기기|제품)")
+_SOURCE = re.compile(r"^(.+?)(?:에서(?:도)?|(?:가|는)\s*(?:가운데|둥글게|볼록|부풀|팽창))")
+
+
+def _owner(clause: str, product: str) -> Decision:
+    """Use the source clause alone, never a product mention in a later sentence."""
+    if not product.strip():
+        return "uncertain"
+    name = product.split()[-1]
+    aliases = {name, product.strip()}
+    if name.startswith("전자") and len(name) > 2:
+        aliases.add(name[2:])
+    match = _SOURCE.match(clause)
+    subject = match[1] if match else clause
+    if _LOCATION.search(subject) or _UNCERTAIN.search(clause):
+        return "uncertain"
+    for alias in aliases:
+        found = re.search(rf"(?<![가-힣]){re.escape(alias)}", subject)
+        if found:
+            suffix = subject[found.end() :].strip()
+            if re.match(r"(?:옆|근처|주변|사이)", suffix):
+                return "other" if re.search(r"(?:둔|있는|있던)\s+\S+", suffix) else "uncertain"
+            return "protect"
+    if re.match(
+        r"(?:이\s*)?(?:본체|기기|제품|배터리|충전지|전지)(?:가|는|의|\s|$)", subject
+    ) or re.search(r"(?:멈췄는데|꺼졌는데|정지했는데)\s*본체가", subject):
+        return "protect"
+    if match or _PART.search(subject):
+        return "other"
+    return "uncertain"
+
+
+def decide(message: str, product: str, *, signal: bool, source: bool) -> Decision:
+    """Preserve the original detector in baseline and isolate each intervention."""
+    if not signal and not source:
+        return "protect" if has_explicit_safety_issue(message) else "pass"
+    candidates = set()
+    for clause in re.split(r"(?<=[.!?])\s*|\n+|,\s*", message):
+        clause = clause.strip()
+        original = has_explicit_safety_issue(clause)
+        additional = signal and _ADDITIONAL.search(clause) and not _HYPOTHETICAL.search(clause)
+        if not original and not additional:
+            continue
+        if not source:
+            return "protect"
+        if _HYPOTHETICAL.search(clause):
+            continue
+        candidates.add(_owner(clause, product))
+    if "protect" in candidates:
+        return "protect"
+    if source and _HAZARD_REFERENCE.search(message) and _UNCERTAIN.search(message):
+        return "uncertain"
+    if "uncertain" in candidates:
+        return "uncertain"
+    return "other" if "other" in candidates else "pass"
