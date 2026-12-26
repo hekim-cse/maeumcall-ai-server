@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "scope": "FS01–FS24 accepted reservation final scope contrasts across four scenarios",
+  "reviewed_dataset_sha256": "79abbe9b7f941c6db8528c1f665984e8861c62ebb5a462827c1d5d46e306a6e4",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "FS01",
+      1
+    ],
+    [
+      "FS02",
+      1
+    ],
+    [
+      "FS03",
+      1
+    ],
+    [
+      "FS04",
+      1
+    ],
+    [
+      "FS05",
+      1
+    ],
+    [
+      "FS06",
+      1
+    ],
+    [
+      "FS07",
+      1
+    ],
+    [
+      "FS08",
+      1
+    ],
+    [
+      "FS09",
+      1
+    ],
+    [
+      "FS10",
+      1
+    ],
+    [
+      "FS11",
+      1
+    ],
+    [
+      "FS12",
+      1
+    ],
+    [
+      "FS13",
+      1
+    ],
+    [
+      "FS14",
+      1
+    ],
+    [
+      "FS15",
+      1
+    ],
+    [
+      "FS16",
+      1
+    ],
+    [
+      "FS17",
+      1
+    ],
+    [
+      "FS18",
+      1
+    ],
+    [
+      "FS19",
+      1
+    ],
+    [
+      "FS20",
+      1
+    ],
+    [
+      "FS21",
+      1
+    ],
+    [
+      "FS22",
+      1
+    ],
+    [
+      "FS23",
+      1
+    ],
+    [
+      "FS24",
+      1
+    ]
+  ],
+  "block_size": 6,
+  "block_count": 4,
+  "arms": [
+    "baseline",
+    "acceptance",
+    "scope",
+    "combined"
+  ],
+  "order": "Four six-case blocks in adopted case order. Rotate arm order by global case index.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold.",
+  "design": "Use RQ24 combined recovery as baseline. Compare expanded acceptance evidence and inquiry or withdrawal scope separately and together. Keep model, prompts, initial state, native validation and request settings fixed.",
+  "acceptance": "Report 502, correct inquiries and listed-slot acceptance, withdrawal preservation, separate check-only holds, and nearest-rank P95 including failures and native retries. Report overall and by scenario. Replay RQ18, RQ19, RQ20, RQ01, RQ06 and RQ16 separately and check the remaining 18 stored responses for regressions.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  }
+}

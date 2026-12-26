@@ -140,6 +140,7 @@ Q5 짝 비교는 [일반 64건·안전 16건 결과](nlu_internal_test80_verifie
 | [예약 502 원인별 복구](release_reservation_validation_failures_result.md) | VF24 개발 평가. 502 7/24 → 3/24, 정상 문의 3/12 → 7/12, 수락 3/4 유지. HZ·HW 저장 502 13건은 결합 조건에서 모두 복구 |
 | [예약 행동 복구와 문의 철회](release_reservation_action_withdrawal_result.md) | VR24 개발 평가. 502 12/24 → 8/24, 정상 전이 6/24 → 15/24, 철회 보존 1/8 → 8/8. VF 실패 4건은 결합 조건에서 저장 응답 재생 일치 |
 | [예약 문의 근거와 행동·필드 충돌 복구](release_reservation_inquiry_recovery_result.md) | RQ24 개발 평가. 502 10/24 → 5/24, 정상 문의 5/12 → 10/12, 수락·철회 보존 각 4/6 유지. VR 502 8건 중 7건은 저장 응답 재생에서 복구 |
+| [예약 문의·수락·철회 범위](release_reservation_final_scope_result.md) | FS24 개발 평가. 정상 전이 11/24 → 21/24, 502 5/24 → 2/24, 철회 보존 4/6 → 6/6. RQ 실패 6건은 저장 응답 재생에서 복구 |
 
 ## 구조화 NLU 안내에서 이전한 보조 관측 기록
 
