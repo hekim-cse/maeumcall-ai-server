@@ -122,13 +122,16 @@ def _measure(output, cases, provider):
     from llm import client as external_provider
 
     with (
-        TestClient(main.app, raise_server_exceptions=False) as client,
+        # Match AS24: lifespan startup would replace the verified snapshot cache.
+        ExitStack() as resources,
         patch.object(
             external_provider, "_call_openai_sync", side_effect=no_external_call
         ) as external,
         _stream(output / "raw.jsonl") as raw,
         _stream(output / "regression.jsonl") as regression,
     ):
+        client = TestClient(main.app, raise_server_exceptions=False)
+        resources.callback(client.close)
         for arm, case in schedule(cases):
             first = first_turn(client, provider, arm, case)
             print(json.dumps(first, ensure_ascii=False), file=raw, flush=True)
