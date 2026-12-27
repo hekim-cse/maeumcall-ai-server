@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "scope": "AS24 safety routes with separate RS01–RS05 regression",
+  "reviewed_dataset_sha256": "f09df4b3e028997db607502dc4e0f9c84b0bdc0f4b9f84acfb133dbbe7f6e571",
+  "model_name": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+  "model_revision": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+  "model_weight_sha256": "9a9d12e01656388e49114191ab235b8bec3b2214264341732798c698f0dd039f",
+  "model_artifact_sha256": {
+    "config.json": "8064bf2423445240e73247a03631b53dd839a880a26908e4747c0fc679d46031",
+    "generation_config.json": "fe1560fb79f03c0355a2c5a56ff6f5fd845c233a89e06e1f32155e5b3a05b127",
+    "special_tokens_map.json": "7a6d7fa83a01e8192333cd7b848541159709c4b206739071980432612f807807",
+    "tokenizer_config.json": "b91085d61a2d8df5b774c8e607afce6bc7e01b1139fa95769f118be5bf2c7db6",
+    "tokenizer.json": "31d17e500c82ff116fc14d4dd0106a08e49bd3512d8a81473047121ef8ea09f9"
+  },
+  "max_new_tokens": 180,
+  "checkpoints": [
+    [
+      "AS01",
+      2
+    ],
+    [
+      "AS02",
+      2
+    ],
+    [
+      "AS03",
+      2
+    ],
+    [
+      "AS04",
+      2
+    ],
+    [
+      "AS05",
+      2
+    ],
+    [
+      "AS06",
+      2
+    ],
+    [
+      "AS07",
+      2
+    ],
+    [
+      "AS08",
+      2
+    ],
+    [
+      "AS09",
+      2
+    ],
+    [
+      "AS10",
+      2
+    ],
+    [
+      "AS11",
+      2
+    ],
+    [
+      "AS12",
+      2
+    ],
+    [
+      "AS13",
+      2
+    ],
+    [
+      "AS14",
+      2
+    ],
+    [
+      "AS15",
+      2
+    ],
+    [
+      "AS16",
+      2
+    ],
+    [
+      "AS17",
+      2
+    ],
+    [
+      "AS18",
+      2
+    ],
+    [
+      "AS19",
+      2
+    ],
+    [
+      "AS20",
+      2
+    ],
+    [
+      "AS21",
+      2
+    ],
+    [
+      "AS22",
+      2
+    ],
+    [
+      "AS23",
+      2
+    ],
+    [
+      "AS24",
+      2
+    ]
+  ],
+  "block_size": 6,
+  "block_count": 4,
+  "arms": [
+    "baseline",
+    "signal",
+    "source",
+    "combined"
+  ],
+  "order": "Four six-case blocks plus separate RS regression. Rotate conditions by global case index. Generate turn one once per case and reuse its returned state and reply for all four conditions.",
+  "retry_policy": "Keep native retries within each planned /chat request. No evaluator retries or reset to gold.",
+  "design": "Baseline, hazard signal expansion, source attribution, both. Keep inputs and model fixed. Never inject expected fields into the first response.",
+  "acceptance": "Report direct misses, observed false warnings, unverified cases, uncertain source handling, HTTP 502 and P95 for turn two and all requests. Separate RS regression and first-turn product fidelity.",
+  "software": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "lm-format-enforcer": "0.11.3",
+    "interegular": "0.3.3"
+  },
+  "runtime": {
+    "device": "mps:0",
+    "dtype": "torch.float16",
+    "torch_cpu_threads": 10,
+    "chat_template_sha256": "b946b3f13b3f97d3738357bf6232990d7c9846741550ce3185fdaf6ab0ce0d56",
+    "generation_budget": 180,
+    "warmup_on_startup": true
+  },
+  "regression_checkpoints": [
+    [
+      "RS01",
+      2
+    ],
+    [
+      "RS02",
+      2
+    ],
+    [
+      "RS03",
+      2
+    ],
+    [
+      "RS04",
+      2
+    ],
+    [
+      "RS05",
+      2
+    ]
+  ]
+}
