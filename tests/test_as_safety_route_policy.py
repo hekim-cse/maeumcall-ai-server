@@ -21,6 +21,7 @@ from services.flow.service_workflow.safety import has_explicit_safety_issue
         ("선풍기 본체가 검게 변하며 뜨겁습니다.", "other"),
         ("옆에 있던 라디오에서 연기가 납니다. 그게 제 라디오입니다.", "protect"),
         ("옆에 있던 라디오에서 연기가 납니다. 그 제품이 제 라디오예요.", "protect"),
+        ("옆에 있던 라디오에서 연기가 납니다. 그게 제 라디오예요?", "uncertain"),
         ("옆에 있던 라디오에서 연기가 납니다. 그게 제 라디오는 아니에요.", "uncertain"),
         ("옆에 있던 라디오에서 연기가 납니다. 제 라디오는 소리가 안 나요.", "other"),
         ("옆에 있던 라디오에서 연기가 납니다.", "uncertain"),

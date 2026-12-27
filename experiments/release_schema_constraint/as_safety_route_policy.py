@@ -106,7 +106,7 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
             own_product.match(following, reference.end()) if own_product and reference else None
         )
         confirmed = bool(
-            mention and re.match(r"(?:입니다|예요|이에요|죠)", following[mention.end() :])
+            mention and re.fullmatch(r"(?:입니다|예요|이에요|죠)[.!]?", following[mention.end() :])
         )
         separate = bool(
             own_product
