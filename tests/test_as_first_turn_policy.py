@@ -22,7 +22,12 @@ from experiments.release_schema_constraint.as_first_turn_policy import decide
         ("무선 마우스 수리할게요. 열이 많이 나요.", "무선 마우스", None),
         ("무선 마우스 수리할게요. 근처에서 불꽃이 보였어요.", "무선 마우스", None),
         ("무선 마우스 수리할게요. 안전 이상은 없지만 냄새가 나네요.", "무선 마우스", None),
-        ("무선 마우스 수리할게요. 키보드 수리도 부탁해요.", None, "null"),
+        ("무선 마우스 수리할게요. 키보드 수리도 부탁해요.", None, None),
+        ("", None, None),
+        ("   ", None, None),
+        ("수리 접수할게요. 충전기가 녹습니다.", None, None),
+        ("안전 이상은 없습니다. 충전기가 녹습니다. 수리 접수할게요.", None, None),
+        ("무선 마우스 수리할게요. 충전기가 녹습니다.", "무선 마우스", None),
         ("안녕하세요.", None, None),
     ],
 )

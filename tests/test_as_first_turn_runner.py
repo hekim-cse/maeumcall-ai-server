@@ -77,6 +77,44 @@ def test_native_failure_is_not_overwritten(cases):
     assert len(row["model_calls"]) == 2
 
 
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"safety_status": "invalid"},
+        {"extra": "value"},
+        {"product_type": "   ", "safety_status": None},
+    ],
+)
+def test_invalid_native_fields_fail_before_override(cases, fields):
+    parsed = json.loads(_completion(None))
+    parsed["fields"].update(fields)
+    with TestClient(main.app, raise_server_exceptions=False) as client:
+        row = runner.first_turn(client, lambda _: json.dumps(parsed), "combined", cases[0])
+    assert row["http_status"] == 502
+    assert len(row["model_calls"]) == 2
+
+
+@pytest.mark.parametrize(
+    "action,fields", [("unknown", {}), ("provide_details", {"safety_status": "safety_issue"})]
+)
+def test_invalid_override_is_a_request_error(cases, action, fields):
+    parsed = json.loads(_completion(None))
+    parsed["user_action"] = action
+    parsed["fields"] = dict.fromkeys(SERVICE_REQUEST_SPEC.field_keys) | fields
+    arm = "product" if action == "unknown" else "safety"
+    with TestClient(main.app, raise_server_exceptions=False) as client:
+        row = runner.first_turn(client, lambda _: json.dumps(parsed), arm, cases[0])
+    assert row["http_status"] == 502
+    assert len(row["model_calls"]) == 1
+
+
+def test_unrecognized_hazard_preserves_protection(cases):
+    case = {**cases[0], "messages": ["무선 마우스 수리할게요. 충전기가 녹습니다."]}
+    with TestClient(main.app, raise_server_exceptions=False) as client:
+        row = runner.first_turn(client, _completion, "combined", case)
+    assert row["response"]["conversationState"] == "safety_action_required"
+
+
 def test_regression_keeps_real_first_state(tmp_path, cases):
     runner._measure(tmp_path, cases[-2:], _completion)
     first = {

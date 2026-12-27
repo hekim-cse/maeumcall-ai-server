@@ -49,6 +49,13 @@ def score(folder):
     ):
         _require(receipt[key + "_sha256"] == runner._hash(folder / filename), "Archive drift")
     manifest = json.loads((folder / "manifest.json").read_bytes())
+    runtime = json.loads((folder / "runtime.json").read_bytes())
+    for key in ("model_revision", "model_artifact_sha256", "software"):
+        _require(manifest[key] == protocol[key], f"{key} drift")
+    _require(manifest["weights_sha256"] == protocol["model_weight_sha256"], "Weight drift")
+    _require(
+        all(runtime[key] == value for key, value in protocol["runtime"].items()), "Runtime drift"
+    )
     inputs = runner.inputs(protocol)
     expected = [(case["id"], arm) for arm, case in runner.schedule(inputs)]
     _require(manifest["schedule"] == [[arm, case] for case, arm in expected], "Schedule drift")

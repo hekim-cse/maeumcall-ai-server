@@ -14,6 +14,7 @@ from experiments.release_schema_constraint.hierarchy_runner import ROOT, _clean_
 from experiments.release_schema_constraint.multiturn_reconfirm_runner import _hash
 from experiments.release_schema_constraint.reservation_transition_runner import _prepare_runtime
 from experiments.release_schema_constraint.runner import private_write
+from llm.errors import AIResponseValidationError
 from scripts.seed_reservation_rg import no_external_call
 from services.flow.service_workflow import nodes, structured
 from services.flow.support.contracts import SERVICE_REQUEST_SPEC
@@ -93,12 +94,15 @@ def first_turn(client, provider, arm, case):
             fields["product_type"] = product
         if safety is not None:
             fields["safety_status"] = None if safety == "null" else safety
-        return structured._validate_analysis(
-            spec,
-            {**result, "fields": fields},
-            conversation_state=conversation_state,
-            current_fields=current_fields,
-        )
+        try:
+            return structured._validate_analysis(
+                spec,
+                {**result, "fields": fields},
+                conversation_state=conversation_state,
+                current_fields=current_fields,
+            )
+        except ValueError as error:
+            raise AIResponseValidationError("First-turn override violates the contract") from error
 
     with ExitStack() as stack:
         if arm in ("safety", "combined"):

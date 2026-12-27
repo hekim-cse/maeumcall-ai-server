@@ -27,11 +27,20 @@ _NO_ISSUE = re.compile(
     r"안전(?:상|에)?\s*(?:이상|문제)(?:은|는|이|가)?\s*없(?:습니다|어요|고|네요)"
     r"(?=\s|[.!]|$)"
 )
-_POSSIBLE_HAZARD = re.compile(
-    r"연기|불꽃|스파크|화재|폭발|발열|과열|열이|뜨거|뜨겁|탄\s*내|냄새|"
-    r"부풀|팽창|볼록|누출|누액|액체|새고|누전|감전|타는|타버|그을|안전|위험|"
-    r"불이|불났|화상|전기가\s*통|전기가\s*올|녹았|녹아|터졌|터지|"
-    r"충격|쇼트|연소|뜨끈|달아올|지직|찌릿|솟았|갈라졌|찢어|파손|누수|변형"
+# Only recognized intake clauses may clear an existing model classification.
+_INTAKE_ONLY = re.compile(
+    r"(?:안녕하세요|수리 맡길 게 있는데요|수리 부탁드려요|"
+    r"모델명은 [A-Za-z0-9-]+(?:이에요|예요|입니다)|"
+    r"(?:A\s*/\s*S|수리|점검)(?:를)?\s*(?:접수\s*)?"
+    r"(?:부탁드립니다|신청(?:하려고요|할게요)|할게요|하려고요|하고 싶습니다|"
+    r"하려고 전화(?:드렸어요|했어요)|맡기고 싶어요|맡길게요|맡기려는데|맡기려고요)|"
+    r"(?:A\s*/\s*S 신청할 제품은|수리 맡길 제품은|수리받으려는 건)\s*(?:입니다|예요|이에요)|"
+    r"(?:입니다|예요|이에요)|"
+    r"인데 휴대폰을 꽂아도 충전 표시가 안 떠요|"
+    r"화면이 멈춰서 수리 신청하려고요|"
+    r"(?:(?:휴대폰|노트북)에서 쓰는\s*)?"
+    r"(?:이|가) (?:카드를 못 읽어서 수리 맡기려고요|버튼을 못 눌러서 수리 맡길게요)|"
+    r"화면만 멈췄어요|확인해 보니)"
 )
 _QUESTION = re.compile(
     r"(?:불꽃(?:이|은)?\s*튀면\s*어떻게\s*(?:해야\s*)?(?:하나요|하죠)|"
@@ -70,14 +79,19 @@ def _safety(message: str, name: str | None) -> str | None:
         return "safety_issue"
     if decision != "pass":
         return None
-    if _NO_ISSUE.search(message):
-        return (
-            "no_safety_issue" if not _POSSIBLE_HAZARD.search(_NO_ISSUE.sub("", message)) else None
-        )
-    # Unrecognized risk language stays with the original classifier.
-    if _POSSIBLE_HAZARD.search(_QUESTION.sub("", message)):
+    if not name:
         return None
-    return "null" if _INTAKE.search(message) else None
+    remainder = message.replace(name, "", 1)
+    remainder = re.sub(r"(?<=쓰는)\s+(?=[이가] )", " ", remainder)
+    remainder = re.sub(r"^(?:을|를)\s*", "", remainder.strip())
+    remainder = re.sub(r"(?<=\s)(?:을|를)\s+", " ", remainder)
+    remainder = _QUESTION.sub("", remainder)
+    negative = bool(_NO_ISSUE.search(remainder))
+    remainder = _NO_ISSUE.sub("", remainder)
+    clauses = re.split(r"[.!?]+", remainder)
+    if any(part.strip() and not _INTAKE_ONLY.fullmatch(part.strip()) for part in clauses):
+        return None
+    return "no_safety_issue" if negative else "null"
 
 
 def decide(message: str, *, product: bool, safety: bool) -> tuple[str | None, str | None]:
