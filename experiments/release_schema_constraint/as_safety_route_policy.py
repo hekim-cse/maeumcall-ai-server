@@ -25,8 +25,9 @@ _OTHER_PERSON = re.compile(
     r"(?:친구|지인|동료|가족|이웃|다른\s*사람|남)(?:의|이\s*쓰는|가\s*쓰는|이\s*사용하는|가\s*사용하는)\s*"
 )
 _CLAUSE_BREAK = re.compile(
-    r"(?<=[.!?])\s*|\n+|(?:,|(?<=고)|(?<=며)|(?<=는데)|(?<=지만))"
-    r"(?!\s*(?:아주\s*|매우\s*|너무\s*)?뜨(?:거워|겁))\s*"
+    r"(?<=[.!?])\s*|\n+|(?:,|(?:(?<=고)|(?<=며)|(?<=는데)|(?<=지만))(?=\s))"
+    r"(?!\s*(?:아주\s*|매우\s*|너무\s*)?"
+    r"뜨(?:거워(?:집니다|졌어요|져요|요|서)|겁습니다)\s*(?=[.!]|$))\s*"
 )
 _REFERS_BACK = re.compile(r"^(?:그게|그것이|그\s*(?:제품|기기|물건)(?:이|가|는))\s*")
 _LOCATION = re.compile(r"(?:옆|근처|사이|주변|쪽)(?:에|에서|의)?\s*$")
@@ -106,7 +107,7 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
             own_product.match(following, reference.end()) if own_product and reference else None
         )
         confirmed = bool(
-            mention and re.fullmatch(r"(?:입니다|예요|이에요|죠)[.!]?", following[mention.end() :])
+            mention and re.fullmatch(r"(?:입니다|예요|이에요|죠)[.!]", following[mention.end() :])
         )
         separate = bool(
             own_product

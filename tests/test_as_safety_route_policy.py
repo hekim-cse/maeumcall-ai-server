@@ -17,11 +17,16 @@ from services.flow.service_workflow.safety import has_explicit_safety_issue
         ("라디오는 화면만 안 나오는데 옆 전기포트에서 연기가 납니다.", "other"),
         ("친구의 라디오에서 연기가 납니다.", "other"),
         ("라디오 본체가 검게 변하며 뜨겁습니다.", "protect"),
+        ("라디오 본체가 검게 변하며  뜨겁습니다.", "protect"),
         ("라디오 본체가 검게 변하고 너무 뜨거워졌어요.", "protect"),
         ("선풍기 본체가 검게 변하며 뜨겁습니다.", "other"),
         ("옆에 있던 라디오에서 연기가 납니다. 그게 제 라디오입니다.", "protect"),
         ("옆에 있던 라디오에서 연기가 납니다. 그 제품이 제 라디오예요.", "protect"),
         ("옆에 있던 라디오에서 연기가 납니다. 그게 제 라디오예요?", "uncertain"),
+        ("옆에 있던 라디오에서 연기가 납니다. 그게 제 라디오죠, 맞나요?", "uncertain"),
+        ("라디오에서 고무 타는 냄새가 납니다.", "protect"),
+        ("라디오에서 연기가 납니다, 뜨거워질 수도 있나요?", "protect"),
+        ("라디오에서 연기가 납니다, 뜨겁습니다?", "protect"),
         ("옆에 있던 라디오에서 연기가 납니다. 그게 제 라디오는 아니에요.", "uncertain"),
         ("옆에 있던 라디오에서 연기가 납니다. 제 라디오는 소리가 안 나요.", "other"),
         ("옆에 있던 라디오에서 연기가 납니다.", "uncertain"),
@@ -53,6 +58,10 @@ from services.flow.service_workflow.safety import has_explicit_safety_issue
 )
 def test_source_and_event_scope(message, expected):
     assert decide(message, "라디오", signal=True, source=True) == expected
+
+
+def test_product_name_is_not_a_clause_boundary():
+    assert decide("냉장고에서 연기가 납니다.", "냉장고", signal=True, source=True) == "protect"
 
 
 def test_independent_factors():
