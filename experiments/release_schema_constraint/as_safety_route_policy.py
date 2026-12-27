@@ -25,15 +25,17 @@ _OTHER_PERSON = re.compile(
     r"(?:친구|지인|동료|가족|이웃|다른\s*사람|남)(?:의|이\s*쓰는|가\s*쓰는|이\s*사용하는|가\s*사용하는)\s*"
 )
 _CLAUSE_BREAK = re.compile(
-    r"(?<=[.!?])\s*|\n+|,\s*|(?<=고)\s+|(?<=며)\s+|(?<=는데)\s+|(?<=지만)\s+"
+    r"(?<=[.!?])\s*|\n+|(?:,|(?<=고)|(?<=며)|(?<=는데)|(?<=지만))"
+    r"(?!\s*(?:아주\s*|매우\s*|너무\s*)?뜨(?:거워|겁))\s*"
 )
+_REFERS_BACK = re.compile(r"^(?:그게|그것이|그\s*(?:제품|기기|물건)(?:이|가|는))\s*")
 _LOCATION = re.compile(r"(?:옆|근처|사이|주변|쪽)(?:에|에서|의)?\s*$")
 _NEARBY = re.compile(r"(?:옆|근처|주변)(?:에|에서)\s*(?:있던|있는|놓인|둔|놓아둔)\s*$")
 _PART = re.compile(r"(?:본체|단자|충전대|충전기|배터리|충전지|조절기|케이블|전선|전원|기기|제품)")
 _SOURCE = re.compile(r"^(.+?)(?:에서(?:도)?|(?:가|는)\s*(?:가운데|둥글게|볼록|부풀|팽창))")
 
 
-def _owner(clause: str, product: str, *, separate_product: bool) -> Decision:
+def _owner(clause: str, product: str, *, separate_product: bool, confirmed: bool) -> Decision:
     """Use the source clause alone, never a product mention in a later sentence."""
     if not product.strip():
         return "uncertain"
@@ -53,6 +55,8 @@ def _owner(clause: str, product: str, *, separate_product: bool) -> Decision:
         found = re.search(rf"(?<![가-힣]){re.escape(alias)}", subject)
         if found:
             if _NEARBY.search(subject[: found.start()]):
+                if confirmed:
+                    return "protect"
                 return "other" if separate_product else "uncertain"
             suffix = subject[found.end() :].strip()
             if re.match(r"(?:의\s*)?(?:옆|근처|주변|사이)", suffix):
@@ -85,8 +89,8 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
         if product.strip()
         else None
     )
-    for clause in _CLAUSE_BREAK.split(message):
-        clause = clause.strip()
+    clauses = [part.strip() for part in _CLAUSE_BREAK.split(message) if part.strip()]
+    for index, clause in enumerate(clauses):
         original = has_explicit_safety_issue(clause)
         additional = signal and _ADDITIONAL.search(clause) and not _HYPOTHETICAL.search(clause)
         if not original and not additional:
@@ -95,8 +99,24 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
             return "protect"
         if _HYPOTHETICAL.search(clause):
             continue
-        other_mention = bool(own_product and own_product.search(message.replace(clause, "", 1)))
-        candidates.add(_owner(clause, product, separate_product=other_mention))
+        # A direct identification in the next clause refers to the same device.
+        following = clauses[index + 1] if index + 1 < len(clauses) else ""
+        reference = _REFERS_BACK.match(following)
+        mention = (
+            own_product.match(following, reference.end()) if own_product and reference else None
+        )
+        confirmed = bool(
+            mention and re.match(r"(?:입니다|예요|이에요|죠)", following[mention.end() :])
+        )
+        separate = bool(
+            own_product
+            and any(
+                own_product.search(part)
+                for i, part in enumerate(clauses)
+                if i != index and not _REFERS_BACK.match(part)
+            )
+        )
+        candidates.add(_owner(clause, product, separate_product=separate, confirmed=confirmed))
     if "protect" in candidates:
         return "protect"
     if source and _HAZARD_REFERENCE.search(message) and _UNCERTAIN.search(message):
