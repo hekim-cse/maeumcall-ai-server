@@ -17,6 +17,9 @@ _UNCERTAIN = re.compile(
     r"모르겠|확실하지|불분명|확인하지 못|어느 쪽|불꽃인지|(?:반짝|파란빛).{0,15}보"
 )
 _HAZARD_REFERENCE = re.compile(r"연기|불꽃|냄새|발열|뜨겁|팽창|부풀|반짝|파란빛")
+_MANUAL_CITATION = re.compile(
+    r"설명서(?:에는|에서|엔|에)[^.!?\n]*?(?:라고|다고)\s*(?:적혀|쓰여|나와|기재)"
+)
 _HYPOTHETICAL = re.compile(
     r"설명서(?:에|에는|엔|에서)|가정|예를 들|"
     r"(?:튀|나|부풀|뜨거워)(?:었|았)?(?:을 때|면|다면)|(?:나요|있나요)\s*\?"
@@ -92,7 +95,9 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
         if product.strip()
         else None
     )
-    clauses = [part.strip() for part in _CLAUSE_BREAK.split(message) if part.strip()]
+    # Remove only the quoted span before splitting. A separate report can follow it.
+    text = _MANUAL_CITATION.sub(" ", message) if source else message
+    clauses = [part.strip() for part in _CLAUSE_BREAK.split(text) if part.strip()]
     for index, clause in enumerate(clauses):
         original = has_explicit_safety_issue(clause)
         additional = signal and _ADDITIONAL.search(clause) and not _HYPOTHETICAL.search(clause)
@@ -127,7 +132,7 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
         candidates.add(_owner(clause, product, separate_product=separate, confirmed=confirmed))
     if "protect" in candidates:
         return "protect"
-    if source and _HAZARD_REFERENCE.search(message) and _UNCERTAIN.search(message):
+    if source and _HAZARD_REFERENCE.search(text) and _UNCERTAIN.search(text):
         return "uncertain"
     if "uncertain" in candidates:
         return "uncertain"
