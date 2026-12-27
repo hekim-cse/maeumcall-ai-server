@@ -28,6 +28,8 @@ _CLAUSE_BREAK = re.compile(
     r"(?<=[.!?])\s*|\n+|(?:,|(?:(?<=고)|(?<=며)|(?<=는데)|(?<=지만))(?=\s))"
     r"(?!\s*(?:아주\s*|매우\s*|너무\s*)?"
     r"뜨(?:거워(?:집니다|졌어요|져요|요|서)|겁습니다)\s*(?=[.!]|$))\s*"
+    # A missing space after a hazard verb must not split nouns such as 냉장고.
+    r"|(?:(?<=나고)|(?<=나며)|(?<=튀고)|(?<=부풀고))(?=[가-힣]+에서)"
 )
 _REFERS_BACK = re.compile(r"^(?:그게|그것이|그\s*(?:제품|기기|물건)(?:이|가|는))\s*")
 _LOCATION = re.compile(r"(?:옆|근처|사이|주변|쪽)(?:에|에서|의)?\s*$")
@@ -106,9 +108,14 @@ def decide(message: str, product: str, *, signal: bool, source: bool) -> Decisio
         mention = (
             own_product.match(following, reference.end()) if own_product and reference else None
         )
-        confirmed = bool(
-            mention and re.fullmatch(r"(?:입니다|예요|이에요|죠)[.!]", following[mention.end() :])
+        # Only the final clause may end without punctuation. A comma can
+        # introduce a confirmation question, so the preceding clause is insufficient.
+        ending = (
+            r"(?:입니다|예요|이에요|죠)[.!]?"
+            if index + 2 == len(clauses)
+            else r"(?:입니다|예요|이에요|죠)[.!]"
         )
+        confirmed = bool(mention and re.fullmatch(ending, following[mention.end() :]))
         separate = bool(
             own_product
             and any(
