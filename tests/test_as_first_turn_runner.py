@@ -108,8 +108,11 @@ def test_invalid_override_is_a_request_error(cases, action, fields):
     assert len(row["model_calls"]) == 1
 
 
-def test_unrecognized_hazard_preserves_protection(cases):
-    case = {**cases[0], "messages": ["무선 마우스 수리할게요. 충전기가 녹습니다."]}
+@pytest.mark.parametrize(
+    "message", ["무선 마우스 수리할게요. 충전기가 녹습니다.", "누전되는 전기장판 수리할게요."]
+)
+def test_unrecognized_hazard_preserves_protection(cases, message):
+    case = {**cases[0], "messages": [message]}
     with TestClient(main.app, raise_server_exceptions=False) as client:
         row = runner.first_turn(client, _completion, "combined", case)
     assert row["response"]["conversationState"] == "safety_action_required"

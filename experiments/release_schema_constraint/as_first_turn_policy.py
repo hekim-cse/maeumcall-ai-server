@@ -8,6 +8,12 @@ from services.flow.service_workflow.safety import has_explicit_safety_issue
 # Capture the source span before an intake verb, after a target introduction,
 # or as the subject of a reported malfunction. Conflicting spans are ambiguous.
 _INTAKE = re.compile(r"(?:A\s*/\s*S|수리|점검|접수|고장|정비)", re.IGNORECASE)
+_HAZARD_IN_NAME = re.compile(
+    r"누전|감전|연기|불꽃|스파크|화재|폭발|발열|과열|뜨거|뜨겁|냄새|"
+    r"부풀|팽창|누출|누액|누수|녹|타는|그을|위험|불이|불났|"
+    r"전기가|전류가|쇼트|지직|찌릿|갈라|파손|변형|깨[진져]|"
+    r"(?:되는|났던|나는|난|빠진|터진|고장난|부푼|탄|샌)(?=\s|$)"
+)
 _TARGET = re.compile(
     r"(?:^|[,.!?]\s*)"
     r"(?P<name>[가-힣A-Za-z0-9-]+?(?:\s+[가-힣A-Za-z0-9-]+?){0,5}?)"
@@ -55,7 +61,9 @@ def _product(message: str) -> str | None:
     # Start again after a product introduction even if an earlier prefix was rejected.
     text = re.sub(r"(?:제품은|제품이|건|물건은|쓰는|사용하는)\s+", ". ", message)
     candidates = {
-        match["name"] for match in _TARGET.finditer(text) if not _UNRELATED.search(match["name"])
+        match["name"]
+        for match in _TARGET.finditer(text)
+        if not _UNRELATED.search(match["name"]) and not _HAZARD_IN_NAME.search(match[0])
     }
     return next(iter(candidates)) if len(candidates) == 1 else None
 
