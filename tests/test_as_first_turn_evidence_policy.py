@@ -134,3 +134,16 @@ def test_conditional_or_question_is_not_a_denial(fields, suffix):
 @pytest.mark.parametrize("prior", ["", "모델명은 WF-1234입니다. "])
 def test_denial_with_explanation(fields, prior, tail):
     assert ground(prior + "모델명은 WF-1234 " + tail + ".", fields)["model_name"] is None
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("모델명은 WF-1234입니다 감사합니다.", "WF-1234"),
+        ("모델명은 WF-1234 또는 모델명은 WF-5678입니다.", None),
+        ("모델명은 WF-1234 또는 WF-5678입니다.", None),
+        ("모델명은 WF-1234 모델명은 WF-5678입니다.", None),
+    ],
+)
+def test_explicit_model_explanation_and_alternatives(fields, text, expected):
+    assert ground(text, fields)["model_name"] == expected

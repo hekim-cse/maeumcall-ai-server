@@ -114,7 +114,10 @@ def ground(message: str, fields: dict[str, str | None]) -> dict[str, str | None]
             ):
                 denied_models.add(identifier)
             elif (
-                not tail and re.search(r"\d", identifier) and not _UNCOMMITTED.search(model_clause)
+                not re.match(r"아님|아닌|아닐|아닙", tail)
+                and re.search(r"\d", identifier)
+                and not _UNCOMMITTED.search(model_clause)
+                and not re.search(r"또는|혹은|아니면", model_clause)
             ):
                 models.add(identifier)
         if previous_fault and clause.endswith("부터요") and _TIME.fullmatch(clause[:-1]):
