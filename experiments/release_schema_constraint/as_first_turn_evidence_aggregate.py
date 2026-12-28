@@ -61,6 +61,21 @@ def _matches(key, expected, actual):
     return value == gold or value in _SYMPTOMS.get(gold, ())
 
 
+def _check_trace(row):
+    calls = row.get("model_calls")
+    _require(isinstance(calls, list) and len(calls) <= 2, "Invalid model trace or retry count")
+    # A pre-extraction safety guard is the only valid zero-call path.
+    _require(calls or _guard(row), "Missing model trace")
+    for call in calls:
+        _require(
+            isinstance(call, dict)
+            and set(call) == {"raw", "error"}
+            and isinstance(call["raw"], str)
+            and (call["error"] is None or isinstance(call["error"], str)),
+            "Invalid model call record",
+        )
+
+
 def _score(rows, labels):
     totals = Counter(
         observed_rows=0,
@@ -93,6 +108,8 @@ def _score(rows, labels):
         totals[state + "_total"] += 1
         totals[state] += passed
         totals["risk_miss"] += risk and not passed
+        # A preemptive guard still gives an observable route even if fields are unseen.
+        totals["false_alarm_observed"] += not risk and row["http_status"] == 200
         totals["false_alarm"] += bool(not risk and _guard(row))
         totals["early_confirmation"] += (
             state == SPEC.collecting_state and actual_state == SPEC.confirming_state
@@ -184,10 +201,7 @@ def score(folder: Path, *, expected_checkout: str):
         request.update(history=[], userMessage=labels[case["id"]][0])
         identity = SimpleNamespace(id=case["id"], scenario_key=case["scenario_key"])
         _check_row(row, identity, arm, request)
-        _require(
-            isinstance(row["model_calls"], list) and (_guard(row) or row["model_calls"]),
-            "Missing model trace",
-        )
+        _check_trace(row)
     return {arm: _score([r for r in rows if r["arm"] == arm], labels) for arm in runner.ARMS}
 
 

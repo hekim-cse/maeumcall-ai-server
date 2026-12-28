@@ -84,6 +84,11 @@ def first_turn(client, provider, arm, case, *, ground_fields=None):
         )
         if spec != SERVICE_REQUEST_SPEC or conversation_state != "greeting":
             return result
+        # A model number in a warranty question or cancellation is not an intake.
+        if result["user_action"] not in ("provide_details", "unknown"):
+            return result
+        if ground_fields is not None and result["user_action"] != "provide_details":
+            return result
         product, safety = policy.decide(
             user_message,
             product=arm in ("product", "combined"),
@@ -96,9 +101,8 @@ def first_turn(client, provider, arm, case, *, ground_fields=None):
             fields["safety_status"] = None if safety == "null" else safety
         if ground_fields is not None:
             fields = ground_fields(user_message, fields)
-            if result["user_action"] in ("provide_details", "unknown"):
-                action = "provide_details" if any(fields.values()) else "unknown"
-                result = {**result, "user_action": action}
+            if not any(fields.values()):
+                result = {**result, "user_action": "unknown"}
         try:
             return structured._validate_analysis(
                 spec,

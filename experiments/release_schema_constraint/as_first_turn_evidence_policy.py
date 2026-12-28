@@ -45,7 +45,7 @@ _CONTEXT = re.compile(
 )
 _FAULT = re.compile(
     r"(?<!\w)(?:안|못)\s+\S+|지\s*않|(?:이|가|은|는)\s*없|오류|불량|고장|이상|불규칙|"
-    r"끊|멈|꺼[지져졌]|흔들|거꾸로|깨[지져졌]|느려|느립|깜빡|반복"
+    r"소음이?\s*심|냄새가?\s*나|먹통|끊|멈|꺼[지져졌]|흔들|거꾸로|깨[지져졌]|느려|느립|깜빡|반복"
 )
 _HYPOTHETICAL = re.compile(r"[?？]|다면|으면|\S면\s|경우|걱정|가정|궁금|가능|어떻게|확인할")
 
@@ -73,13 +73,15 @@ def _fault(clause: str) -> tuple[str, str | None] | None:
     onset = None
     if dates:
         date = dates[0]
-        if date.start() or not date["onset"]:
+        if not date["onset"]:
             return None
-        onset = clause[: date.end()]
-        clause = clause[date.end() :].strip()
+        onset = date[0]
+        clause = (clause[: date.start()] + clause[date.end() :].lstrip()).strip()
     # Exact quoting alone does not turn an unrelated statement into a fault.
     if not clause.endswith(("요", "니다")):
         return None
+    if re.search(r"냄새가?\s*나요$", clause):
+        return clause, onset
     if not _FAULT.search(clause) or re.search(
         r"(?:문제|이상|고장|오류|증상)(?:이|가|은|는)?\s*없|정상|아닙|아니에요|나요$|까요$", clause
     ):
@@ -90,22 +92,33 @@ def _fault(clause: str) -> tuple[str, str | None] | None:
 def ground(message: str, fields: dict[str, str | None]) -> dict[str, str | None]:
     """Return a new delta. Unsupported and conflicting claims remain unfilled."""
     models, faults, channels, schedules = set(), set(), set(), set()
+    rejected, identifiers = set(), set()
+    previous_fault = None
+    cancel = False
     for clause in _clauses(message):
+        modes = {k for k, pattern in _CHANNELS.items() if pattern.search(clause)}
+        if re.search(r"취소|철회|하지\s*않|말아", clause):
+            rejected.update(modes)
+            if not modes and re.search(r"취소|철회|접수|수리", clause):
+                cancel = True
+        identifiers.update(m[1] for m in _MODEL.finditer(clause))
+        if previous_fault and clause.endswith("부터요") and _TIME.fullmatch(clause[:-1]):
+            faults.add((previous_fault[0], clause[:-1]))
+
         if not _UNCOMMITTED.search(clause) and not clause.endswith(("나요", "까요")):
             models.update(m[1] for m in _MODEL.finditer(clause) if re.search(r"\d", m[1]))
             if _REQUEST.search(clause):
-                modes = {k for k, pattern in _CHANNELS.items() if pattern.search(clause)}
                 channels.update(modes)
                 if modes and not re.search(r"전화|연락|구매|구입|부터", clause):
                     schedules.update(match["value"] for match in _TIME.finditer(clause))
-        fault = _fault(clause)
+        fault = previous_fault = _fault(clause)
         if fault:
             faults.add(fault)
-    channel = None if re.search(r"취소|철회|하지\s*않|말아", message) else _single(channels)
+    channel = None if cancel or channels & rejected else _single(channels)
     symptom = _single({s for s, _ in faults})
     return {
         **fields,
-        "model_name": _single(models),
+        "model_name": _single(models) if len(identifiers) == 1 else None,
         "symptom": symptom,
         "occurred_at": _single({t for _, t in faults if t}) if symptom else None,
         "service_channel": channel,

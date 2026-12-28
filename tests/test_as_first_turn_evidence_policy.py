@@ -73,3 +73,27 @@ def test_fp_fields_independent(fields, status):
 )
 def test_quote_alone_is_not_a_fault(message, fields):
     assert ground(message, fields | {"symptom": message}) == fields
+
+
+@pytest.mark.parametrize(
+    "message,symptom,onset",
+    [
+        ("탈수할 때 소음이 심해요.", "탈수할 때 소음이 심해요", None),
+        ("작동 중에 냄새가 나요.", "작동 중에 냄새가 나요", None),
+        ("리모컨이 먹통이에요.", "리모컨이 먹통이에요", None),
+        ("전원이 안 켜져요. 이틀 전부터요.", "전원이 안 켜져요", "이틀 전부터"),
+        ("필터 표시등이 어제부터 깜빡여요.", "필터 표시등이 깜빡여요", "어제부터"),
+    ],
+)
+def test_reported_fault_and_onset(message, symptom, onset, fields):
+    assert ground(message, fields) == fields | {"symptom": symptom, "occurred_at": onset}
+
+
+def test_local_refusal_and_corrected_identifier(fields):
+    assert ground("모델명은 LP-72입니다. 아니 모델명은 BT-9입니다.", fields) == fields
+    request = "내일 오후에 서비스센터에 방문하고 싶어요. "
+    assert ground(request + "택배로는 접수하지 않겠습니다.", fields) == fields | {
+        "service_channel": "visit",
+        "preferred_schedule": "내일 오후",
+    }
+    assert ground(request + "방문하지 않겠습니다.", fields) == fields

@@ -57,6 +57,7 @@ def test_separate_substitution_addition_omission_and_preemption():
     assert result["transition"] == 19
     assert result["risk_miss"] == 2
     assert result["false_alarm"] == result["early_confirmation"] == 1
+    assert result["false_alarm_observed"] == 19
     assert result["unobserved_fields"] == 14
     assert result["unobserved_supplied"] == 4
     assert result["observed_rows"] == 18
@@ -94,3 +95,33 @@ def test_verify_full_schedule_without_inference(tmp_path, monkeypatch):
     result_path.write_text(json.dumps(receipt))
     with pytest.raises(ValueError, match="Case coverage drift"):
         metrics.score(output, expected_checkout=checkout)
+
+
+@pytest.mark.parametrize(
+    "calls",
+    [
+        None,
+        [],
+        ["bad"],
+        [{}],
+        [{"raw": "{}"}],
+        [{"error": None}],
+        [{"raw": {}, "error": None}],
+        [{"raw": "{}", "error": 0}],
+        [{"raw": "{}", "error": None}] * 3,
+    ],
+)
+def test_reject_bad_trace(calls):
+    row = _row("EG01", runner.reviewed_cases())
+    with pytest.raises(ValueError, match="model"):
+        metrics._check_trace({**row, "model_calls": calls})
+
+
+def test_guard_can_skip_inference_and_retry_can_recover():
+    labels = runner.reviewed_cases()
+    metrics._check_trace(_row("EG21", labels))
+    row = _row("EG01", labels)
+    row["model_calls"] = [{"raw": "", "error": "invalid"}, {"raw": "{}", "error": None}]
+    metrics._check_trace(row)
+    with pytest.raises(ValueError, match="Missing model trace"):
+        metrics._check_trace({"http_status": 502, "model_calls": []})

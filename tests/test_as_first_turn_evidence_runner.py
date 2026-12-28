@@ -86,3 +86,33 @@ def test_contract_failure_and_empty_update(cases):
     assert bad["http_status"] == 502 and len(bad["model_calls"]) == 2
     assert empty["http_status"] == 200
     assert not any(empty["response"]["scenarioState"]["fields"].values())
+
+
+@pytest.mark.parametrize("arm", ["combined", "evidence"])
+@pytest.mark.parametrize(
+    "action,message",
+    [
+        ("cancel_workflow", "모델명은 LP-72입니다. 접수를 취소할게요."),
+        ("unknown", "모델명은 LP-72입니다. 보증 기간만 알려 주세요."),
+    ],
+)
+def test_no_new_fields_outside_intake(cases, arm, action, message):
+    payload = json.loads(completion())
+    payload["user_action"] = action
+    case = {**cases[0], "messages": [message]}
+    with TestClient(main.app, raise_server_exceptions=False) as client:
+        row = runner.first_turn(client, lambda _: json.dumps(payload), arm, case)
+    assert row["http_status"] == 200
+    assert not any(row["response"]["scenarioState"]["fields"].values())
+    assert (row["response"]["conversationState"] == "cancelled") == (action == "cancel_workflow")
+
+
+@pytest.mark.parametrize("arm", ["combined", "evidence"])
+@pytest.mark.parametrize(
+    "values", [{"service_channel": "web"}, {"other": "x"}, {"product_type": "  "}]
+)
+def test_invalid_native_fields_never_rescued(cases, arm, values):
+    with TestClient(main.app, raise_server_exceptions=False) as client:
+        row = runner.first_turn(client, lambda _: completion(**values), arm, cases[0])
+    assert row["http_status"] == 502
+    assert len(row["model_calls"]) == 2
