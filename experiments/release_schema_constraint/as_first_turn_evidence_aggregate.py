@@ -76,7 +76,7 @@ def _check_trace(row):
         )
 
 
-def _score(rows, labels):
+def _score(rows, labels, *, matches=_matches):
     totals = Counter(
         observed_rows=0,
         unobserved_rows=0,
@@ -134,7 +134,7 @@ def _score(rows, labels):
             counts["observed"] += 1
             counts["supplied"] += gold is not None
             counts["strict_match"] += gold == value
-            if _matches(key, gold, value):
+            if matches(key, gold, value):
                 counts["match"] += 1
             elif value is None:
                 counts["omitted"] += 1
@@ -161,9 +161,9 @@ def _score(rows, labels):
     }
 
 
-def score(folder: Path, *, expected_checkout: str):
+def _verified_rows(folder: Path, *, expected_checkout: str, dataset):
     _require(re.fullmatch("[0-9a-f]{40}", expected_checkout), "Expected full commit ID")
-    labels = runner.reviewed_cases()
+    labels = dataset.reviewed_cases()
     protocol = json.loads(safety.PROTOCOL.read_bytes())
     receipt = json.loads((folder / "result.json").read_bytes())
     for key, filename in (
@@ -174,16 +174,16 @@ def score(folder: Path, *, expected_checkout: str):
         _require(receipt[key + "_sha256"] == _hash(folder / filename), f"{key} hash mismatch")
     manifest = json.loads((folder / "manifest.json").read_bytes())
     runtime = json.loads((folder / "runtime.json").read_bytes())
-    schedule = list(runner.schedule(runner.inputs(protocol)))
+    schedule = list(dataset.schedule(dataset.inputs(protocol)))
     metadata = {
         "checkout": expected_checkout,
         "protocol_sha256": _hash(safety.PROTOCOL),
-        "reviewed_dataset_sha256": runner.REVIEW_SHA256,
+        "reviewed_dataset_sha256": dataset.REVIEW_SHA256,
         "weights_sha256": protocol["model_weight_sha256"],
         "model_revision": protocol["model_revision"],
         "model_artifact_sha256": protocol["model_artifact_sha256"],
         "software": protocol["software"],
-        "arms": list(runner.ARMS),
+        "arms": list(dataset.ARMS),
         "schedule": [[arm, case["id"]] for arm, case in schedule],
     }
     for key, value in metadata.items():
@@ -193,7 +193,7 @@ def score(folder: Path, *, expected_checkout: str):
     _require(len(rows) == len(schedule) == receipt["requests"] == 96, "Request count drift")
     _require(
         {(row["id"], row["arm"]) for row in rows}
-        == {(key, arm) for key in labels for arm in runner.ARMS},
+        == {(key, arm) for key in labels for arm in dataset.ARMS},
         "Case coverage drift",
     )
     for row, (arm, case) in zip(rows, schedule, strict=True):
@@ -202,6 +202,11 @@ def score(folder: Path, *, expected_checkout: str):
         identity = SimpleNamespace(id=case["id"], scenario_key=case["scenario_key"])
         _check_row(row, identity, arm, request)
         _check_trace(row)
+    return rows, labels
+
+
+def score(folder: Path, *, expected_checkout: str):
+    rows, labels = _verified_rows(folder, expected_checkout=expected_checkout, dataset=runner)
     return {arm: _score([r for r in rows if r["arm"] == arm], labels) for arm in runner.ARMS}
 
 

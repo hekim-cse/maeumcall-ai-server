@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import sys
 from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
@@ -28,12 +29,16 @@ STATES = {
 
 
 def reviewed_cases():
-    data = REVIEW.read_bytes()
-    if hashlib.sha256(data).hexdigest() != REVIEW_SHA256:
-        raise ValueError("EG24 review hash mismatch")
+    return read_review(REVIEW, REVIEW_SHA256, "EG")
+
+
+def read_review(path, digest, prefix):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError(f"{prefix}24 review hash mismatch")
     cases = {}
     for line in data.decode().splitlines():
-        if not line.startswith("| EG"):
+        if not line.startswith(f"| {prefix}"):
             continue
         case_id, message, *values, state = map(str.strip, line.strip("|").split("|"))
         if case_id in cases or values[0] not in message:
@@ -51,24 +56,28 @@ def reviewed_cases():
             raise ValueError("A/S contract drift")
         fields = dict(zip(keys, (None if v == "—" else v for v in values), strict=True))
         cases[case_id] = (message, fields, STATES[state])
-    if list(cases) != [f"EG{i:02d}" for i in range(1, 25)]:
-        raise ValueError("EG24 order mismatch")
+    if list(cases) != [f"{prefix}{i:02d}" for i in range(1, 25)]:
+        raise ValueError(f"{prefix}24 order mismatch")
     return cases
 
 
 def inputs(protocol):
+    return build_inputs(protocol, reviewed_cases())
+
+
+def build_inputs(protocol, labels):
     source = route.inputs(next(c for c in route.reviewed_cases(protocol) if c.id == "AS01"))
     metadata = {key: source[key] for key in ("category", "title", "description", "scenario_key")}
     return [
         {**metadata, "id": case_id, "messages": [message]}
-        for case_id, (message, _, _) in reviewed_cases().items()
+        for case_id, (message, _, _) in labels.items()
     ]
 
 
-def schedule(cases):
+def schedule(cases, arms=ARMS):
     for index, case in enumerate(cases):
-        for offset in range(len(ARMS)):
-            yield ARMS[(index + offset) % len(ARMS)], case
+        for offset in range(len(arms)):
+            yield arms[(index + offset) % len(arms)], case
 
 
 def first_turn(client, provider, arm, case):
@@ -80,7 +89,7 @@ def first_turn(client, provider, arm, case):
     return {**row, "arm": arm}
 
 
-def _measure(output, cases, provider):
+def _measure(output, cases, provider, dataset):
     from fastapi.testclient import TestClient
 
     import main
@@ -96,8 +105,8 @@ def _measure(output, cases, provider):
     ):
         client = TestClient(main.app, raise_server_exceptions=False)
         resources.callback(client.close)
-        for arm, case in schedule(cases):
-            first = first_turn(client, provider, arm, case)
+        for arm, case in dataset.schedule(cases):
+            first = dataset.first_turn(client, provider, arm, case)
             print(json.dumps(first, ensure_ascii=False), file=raw, flush=True)
             print(case["id"], arm, first["http_status"], flush=True)
         if external.call_count:
@@ -105,13 +114,17 @@ def _measure(output, cases, provider):
 
 
 def run(output, expected_checkout):
+    run_dataset(output, expected_checkout, sys.modules[__name__])
+
+
+def run_dataset(output, expected_checkout, dataset):
     if _clean_checkout() != expected_checkout:
         raise ValueError("Unexpected checkout")
     output = output.resolve()
     if output.is_relative_to(ROOT) or output.exists():
         raise ValueError("Use a new private path outside the repository")
     protocol = json.loads(route.PROTOCOL.read_bytes())
-    cases = inputs(protocol)
+    cases = dataset.inputs(protocol)
     provider, artifacts, software, runtime = _prepare_runtime(protocol)
     output.mkdir(mode=0o700)
     private_write(output / "runtime.json", runtime)
@@ -120,22 +133,22 @@ def run(output, expected_checkout):
         {
             "checkout": expected_checkout,
             "protocol_sha256": _hash(route.PROTOCOL),
-            "reviewed_dataset_sha256": REVIEW_SHA256,
+            "reviewed_dataset_sha256": dataset.REVIEW_SHA256,
             "weights_sha256": protocol["model_weight_sha256"],
             "model_revision": protocol["model_revision"],
             "model_artifact_sha256": artifacts,
             "software": software,
-            "arms": ARMS,
-            "schedule": [[arm, case["id"]] for arm, case in schedule(cases)],
+            "arms": dataset.ARMS,
+            "schedule": [[arm, case["id"]] for arm, case in dataset.schedule(cases)],
         },
     )
-    _measure(output, cases, provider)
-    if _clean_checkout() != expected_checkout or _hash(REVIEW) != REVIEW_SHA256:
+    _measure(output, cases, provider, dataset)
+    if _clean_checkout() != expected_checkout or _hash(dataset.REVIEW) != dataset.REVIEW_SHA256:
         raise RuntimeError("Checkout or review changed during evaluation")
     private_write(
         output / "result.json",
         {
-            "requests": len(cases) * len(ARMS),
+            "requests": len(cases) * len(dataset.ARMS),
             **{
                 key + "_sha256": _hash(output / filename)
                 for key, filename in (
