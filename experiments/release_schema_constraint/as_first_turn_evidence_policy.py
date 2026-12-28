@@ -92,7 +92,7 @@ def _fault(clause: str) -> tuple[str, str | None] | None:
 def ground(message: str, fields: dict[str, str | None]) -> dict[str, str | None]:
     """Return a new delta. Unsupported and conflicting claims remain unfilled."""
     models, faults, channels, schedules = set(), set(), set(), set()
-    rejected, identifiers = set(), set()
+    rejected, denied_models = set(), set()
     previous_fault = None
     cancel = False
     for clause in _clauses(message):
@@ -101,12 +101,24 @@ def ground(message: str, fields: dict[str, str | None]) -> dict[str, str | None]
             rejected.update(modes)
             if not modes and re.search(r"취소|철회|접수|수리", clause):
                 cancel = True
-        identifiers.update(m[1] for m in _MODEL.finditer(clause))
+        # Leading "아니" introduces a correction. A trailing denial only
+        # rules out the named identifier, not other positive mentions.
+        model_clause = re.sub(r"^아니(?:요)?\s+", "", clause)
+        for match in _MODEL.finditer(model_clause):
+            identifier = match[1]
+            if re.match(r"\s*(?:아니|아닙|아님|말고)", model_clause[match.end() :]):
+                denied_models.add(identifier)
+            elif (
+                re.search(r"\d", identifier)
+                and not _UNCOMMITTED.search(model_clause)
+                and not model_clause.endswith(("나요", "까요"))
+            ):
+                models.add(identifier)
         if previous_fault and clause.endswith("부터요") and _TIME.fullmatch(clause[:-1]):
             faults.add((previous_fault[0], clause[:-1]))
+            continue
 
         if not _UNCOMMITTED.search(clause) and not clause.endswith(("나요", "까요")):
-            models.update(m[1] for m in _MODEL.finditer(clause) if re.search(r"\d", m[1]))
             if _REQUEST.search(clause):
                 channels.update(modes)
                 if modes and not re.search(r"전화|연락|구매|구입|부터", clause):
@@ -118,7 +130,7 @@ def ground(message: str, fields: dict[str, str | None]) -> dict[str, str | None]
     symptom = _single({s for s, _ in faults})
     return {
         **fields,
-        "model_name": _single(models) if len(identifiers) == 1 else None,
+        "model_name": _single(models - denied_models),
         "symptom": symptom,
         "occurred_at": _single({t for _, t in faults if t}) if symptom else None,
         "service_channel": channel,

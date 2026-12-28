@@ -97,3 +97,24 @@ def test_local_refusal_and_corrected_identifier(fields):
         "preferred_schedule": "내일 오후",
     }
     assert ground(request + "방문하지 않겠습니다.", fields) == fields
+
+
+@pytest.mark.parametrize("other,expected", [("WF-5678", "WF-1234"), ("WF-1234", None)])
+def test_denial_only_removes_named_model(fields, other, expected):
+    message = f"모델명은 WF-1234예요. 모델명은 {other} 아니에요."
+    assert ground(message, fields)["model_name"] == expected
+
+
+@pytest.mark.parametrize(
+    "dates,expected",
+    [
+        ("어제부터요.", "어제부터"),
+        ("어제부터요. 이틀 전부터요.", None),
+        ("어제부터요. 어제부터요.", "어제부터"),
+    ],
+)
+def test_adjacent_onset_conflicts(fields, dates, expected):
+    assert ground("전원이 안 켜져요. " + dates, fields) == fields | {
+        "symptom": "전원이 안 켜져요",
+        "occurred_at": expected,
+    }
