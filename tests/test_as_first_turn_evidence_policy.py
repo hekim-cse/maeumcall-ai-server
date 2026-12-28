@@ -1,0 +1,75 @@
+import pytest
+
+from experiments.release_schema_constraint.as_first_turn_evidence_policy import ground
+from services.flow.support.contracts import SERVICE_REQUEST_SPEC
+
+
+@pytest.fixture
+def fields():
+    return dict.fromkeys(SERVICE_REQUEST_SPEC.field_keys)
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "무선 청소기 수리할게요. 주문번호는 GH-42입니다.",
+        "무선 청소기 수리할게요. 모델명은 나중에 알려드릴게요.",
+        "청소기가 멈추면 어떻게 해야 하나요?",
+        "화요일 오전에 다시 연락드릴게요. 내방도 가능할까요?",
+        "출장을 원하지 않습니다.",
+        "택배로 접수해 주세요. 아니 취소할게요.",
+    ],
+)
+def test_without_evidence(message, fields):
+    invented = fields | {
+        "model_name": "GH-42",
+        "symptom": "청소기가 멈춤",
+        "occurred_at": "어제",
+        "service_channel": "onsite",
+        "preferred_schedule": "화요일 오전",
+    }
+    assert ground(message, invented) == fields
+    assert invented["model_name"] == "GH-42"
+
+
+def test_role_and_source_spans(fields):
+    message = (
+        "공기청정기 수리하려고요. 모델명은 AB-250이고 이틀 전부터 화면이 깜빡여요. "
+        "지난주에 샀고 다음 주 수요일 오전 10시에 방문하고 싶습니다."
+    )
+    assert ground(message, fields) == fields | {
+        "model_name": "AB-250",
+        "symptom": "화면이 깜빡여요",
+        "occurred_at": "이틀 전부터",
+        "service_channel": "visit",
+        "preferred_schedule": "다음 주 수요일 오전 10시",
+    }
+
+
+def test_purchase_and_callback_are_not_service_dates(fields):
+    message = "지난 화요일에 구입했고 화면이 안 켜집니다. 내일 연락드릴게요. 출장 수리를 희망해요."
+    assert ground(message, fields) == fields | {
+        "symptom": "화면이 안 켜집니다",
+        "service_channel": "onsite",
+    }
+
+
+def test_conflicting_claims(fields):
+    message = "모델은 A-3입니다. 모델은 B-4입니다. 출장 수리를 원해요. 내일 방문하고 싶어요."
+    assert ground(message, fields) == fields
+
+
+@pytest.mark.parametrize("status", [None, "safety_issue", "no_safety_issue"])
+def test_fp_fields_independent(fields, status):
+    delta = fields | {"product_type": "공기청정기", "safety_status": status}
+    assert ground("공기청정기 수리 신청할게요. 수거는 목요일 저녁이 좋아요.", delta) == delta | {
+        "service_channel": "parcel",
+        "preferred_schedule": "목요일 저녁",
+    }
+
+
+@pytest.mark.parametrize(
+    "message", ["안녕하세요", "오류가 없습니다", "다시 알려드릴게요", "동작이 멈추나요"]
+)
+def test_quote_alone_is_not_a_fault(message, fields):
+    assert ground(message, fields | {"symptom": message}) == fields

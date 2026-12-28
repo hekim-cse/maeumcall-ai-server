@@ -61,7 +61,7 @@ def schedule(cases):
             yield ARMS[(index + offset) % len(ARMS)], case
 
 
-def first_turn(client, provider, arm, case):
+def first_turn(client, provider, arm, case, *, ground_fields=None):
     if arm not in ARMS:
         raise ValueError("Unknown FP24 arm")
     original = nodes.analyze_service_workflow_message
@@ -94,6 +94,11 @@ def first_turn(client, provider, arm, case):
             fields["product_type"] = product
         if safety is not None:
             fields["safety_status"] = None if safety == "null" else safety
+        if ground_fields is not None:
+            fields = ground_fields(user_message, fields)
+            if result["user_action"] in ("provide_details", "unknown"):
+                action = "provide_details" if any(fields.values()) else "unknown"
+                result = {**result, "user_action": action}
         try:
             return structured._validate_analysis(
                 spec,
@@ -107,7 +112,7 @@ def first_turn(client, provider, arm, case):
     with ExitStack() as stack:
         if arm in ("safety", "combined"):
             stack.enter_context(patch.object(nodes, "has_explicit_safety_issue", guard))
-        if arm != "baseline":
+        if arm != "baseline" or ground_fields is not None:
             stack.enter_context(patch.object(nodes, "analyze_service_workflow_message", analyze))
         row = route.seed(client, case, provider=provider)
     return {**row, "arm": arm}
