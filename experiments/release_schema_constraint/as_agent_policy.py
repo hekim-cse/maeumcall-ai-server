@@ -49,7 +49,10 @@ def _clauses(message: str):
             yield clause, conditional
             # A completed polite predicate closes its own request even when
             # the speaker transcribed a comma instead of a full stop.
-            if clause.rstrip().endswith(("요", "니다", "시오")):
+            if re.search(
+                r"(?:주세요|주십시오|줘요|부탁드려요|부탁드립니다|합니다|할게요|하겠습니다|해요|싶어요|싶습니다)$",
+                clause.rstrip(),
+            ):
                 conditional = False
 
 

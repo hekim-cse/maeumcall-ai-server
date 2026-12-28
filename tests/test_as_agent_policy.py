@@ -178,3 +178,8 @@ def test_independent_contact_request(empty, separator):
 
 def test_unfinished_condition_survives_comma(empty):
     assert apply_channel("가능하면, 상담원 검토를 요청합니다.", empty["fields"]) == empty["fields"]
+
+
+@pytest.mark.parametrize("prefix", ["가능하면요", "가능한 경우에만요", "가능한 경우에요"])
+def test_polite_condition_is_not_a_completed_request(empty, prefix):
+    assert apply_channel(prefix + ", 상담원 검토로 진행할게요.", empty["fields"]) == empty["fields"]
