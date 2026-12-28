@@ -106,7 +106,7 @@ def ground(message: str, fields: dict[str, str | None]) -> dict[str, str | None]
         model_clause = re.sub(r"^아니(?:요)?\s+", "", clause)
         for match in _MODEL.finditer(model_clause):
             identifier = match[1]
-            if re.match(r"\s*(?:아니|아닙|아님|말고)", model_clause[match.end() :]):
+            if model_clause[match.end() :].strip() in {"아니에요", "아닙니다", "아님", "말고"}:
                 denied_models.add(identifier)
             elif (
                 re.search(r"\d", identifier)

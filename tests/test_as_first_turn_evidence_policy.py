@@ -118,3 +118,11 @@ def test_adjacent_onset_conflicts(fields, dates, expected):
         "symptom": "전원이 안 켜져요",
         "occurred_at": expected,
     }
+
+
+@pytest.mark.parametrize(
+    "suffix", ["아니면 수리가 불가능한가요?", "아니에요?", "아니면요", "아닌가요?"]
+)
+def test_conditional_or_question_is_not_a_denial(fields, suffix):
+    message = f"모델명은 WF-1234예요. 모델명은 WF-1234 {suffix}"
+    assert ground(message, fields)["model_name"] == "WF-1234"
