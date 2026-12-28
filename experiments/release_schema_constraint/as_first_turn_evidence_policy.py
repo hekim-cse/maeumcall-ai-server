@@ -106,12 +106,15 @@ def ground(message: str, fields: dict[str, str | None]) -> dict[str, str | None]
         model_clause = re.sub(r"^아니(?:요)?\s+", "", clause)
         for match in _MODEL.finditer(model_clause):
             identifier = match[1]
-            if model_clause[match.end() :].strip() in {"아니에요", "아닙니다", "아님", "말고"}:
+            tail = model_clause[match.end() :].strip()
+            if re.search(r"[?？]|(?:나요|까요|인가요|는지)$", model_clause):
+                continue
+            if re.match(
+                r"^(?:아니에요|아닙니다|아님(?:을\s*확인(?:했|하였)습니다)?|말고)(?:\s|$)", tail
+            ):
                 denied_models.add(identifier)
             elif (
-                re.search(r"\d", identifier)
-                and not _UNCOMMITTED.search(model_clause)
-                and not model_clause.endswith(("나요", "까요"))
+                not tail and re.search(r"\d", identifier) and not _UNCOMMITTED.search(model_clause)
             ):
                 models.add(identifier)
         if previous_fault and clause.endswith("부터요") and _TIME.fullmatch(clause[:-1]):

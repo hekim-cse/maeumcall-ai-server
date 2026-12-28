@@ -126,3 +126,11 @@ def test_adjacent_onset_conflicts(fields, dates, expected):
 def test_conditional_or_question_is_not_a_denial(fields, suffix):
     message = f"모델명은 WF-1234예요. 모델명은 WF-1234 {suffix}"
     assert ground(message, fields)["model_name"] == "WF-1234"
+
+
+@pytest.mark.parametrize(
+    "tail", ["아님을 확인했습니다", "아니에요 다시 확인할게요", "아닙니다 잘못 봤어요"]
+)
+@pytest.mark.parametrize("prior", ["", "모델명은 WF-1234입니다. "])
+def test_denial_with_explanation(fields, prior, tail):
+    assert ground(prior + "모델명은 WF-1234 " + tail + ".", fields)["model_name"] is None
