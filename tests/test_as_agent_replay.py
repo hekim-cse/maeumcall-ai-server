@@ -24,7 +24,8 @@ def test_archive_pins(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("case_id,channel", [("KC15", None), ("KC16", "agent_review")])
-def test_kc_empty_delta_replay(case_id, channel):
+@pytest.mark.parametrize("blank", [None, "   "])
+def test_kc_empty_delta_replay(case_id, channel, blank):
     kc = replay.kc
     case = next(
         c for c in kc.inputs(json.loads(kc.eg.route.PROTOCOL.read_bytes())) if c["id"] == case_id
@@ -32,7 +33,7 @@ def test_kc_empty_delta_replay(case_id, channel):
     raw = json.dumps(
         {
             "intent": SPEC.intent,
-            "fields": dict.fromkeys(SPEC.field_keys),
+            "fields": dict.fromkeys(SPEC.field_keys, blank),
             "user_action": "provide_details",
             "change_field": None,
         }
@@ -41,6 +42,7 @@ def test_kc_empty_delta_replay(case_id, channel):
         archived = kc.first_turn(client, lambda _: raw, "combined", case)
         result = replay._replay_case(client, case, archived)
     assert result["baseline"]["status"] == 502
+    assert result["baseline"]["attempts"] == 2
     assert result["baseline"]["mismatches"] is None
     combined = result["combined"]
     assert combined["transition"] and combined["action_match"]
@@ -69,3 +71,10 @@ def test_forbid_reuse_for_different_prompt(monkeypatch):
     monkeypatch.setattr(replay.aq, "first_turn", changed)
     with pytest.raises(ValueError, match="Changed prompt"):
         replay._replay_case(None, {"id": "KC15"}, archived)
+
+
+def test_reject_shared_prompt_drift(monkeypatch):
+    replay._verify_sources(replay.kc.eg.ROOT)
+    monkeypatch.setattr(replay, "_SOURCE_HASH", "changed")
+    with pytest.raises(ValueError, match="source drift"):
+        replay._verify_sources(replay.kc.eg.ROOT)

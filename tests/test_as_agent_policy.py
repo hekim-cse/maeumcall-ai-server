@@ -134,3 +134,23 @@ def test_review_refused_with_alternative(empty):
         apply_channel("상담원 검토 말고 택배로 접수할게요.", empty["fields"])["service_channel"]
         == "parcel"
     )
+
+
+@pytest.mark.parametrize(
+    "prefix",
+    ["상담원 검토는 받지 않고", "상담원 검토 신청을 취소합니다.", "상담원 검토 신청을 취소하고"],
+)
+def test_alternative_after_review_withdrawal(empty, prefix):
+    result = apply_channel(prefix + " 목요일 오전에 직접 방문하고 싶어요.", empty["fields"])
+    assert result["service_channel"] == "visit"
+    assert result["preferred_schedule"] == "목요일 오전"
+
+
+@pytest.mark.parametrize("prefix", ["가능한 경우", "가능하면"])
+def test_conditional_review(empty, prefix):
+    assert apply_channel(prefix + " 상담원 검토를 요청합니다.", empty["fields"]) == empty["fields"]
+
+
+def test_cancel_intake_even_after_local_refusal(empty):
+    text = "상담원 검토 신청을 취소합니다. 방문을 원해요. 수리 접수를 취소합니다."
+    assert apply_channel(text, empty["fields"]) == empty["fields"]

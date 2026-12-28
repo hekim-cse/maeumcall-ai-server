@@ -23,6 +23,14 @@ _CANCEL = re.compile(r"(?:수리|접수|신청)(?:를|을|는|은)?\s*(?:전체|
 _OUTSIDE = re.compile(r"보증\s*(?:기간|정책)|사용법|환불|반품|교환\s*정책")
 
 
+def _cancel_intake(message: str) -> bool:
+    # Remove only the review object, so a separate intake cancellation survives.
+    without_review = re.sub(
+        r"검토(?:를|는|만)?\s*(?:신청|접수|요청)(?:을|를|만|은|는)?\s*(?:취소|철회)", " ", message
+    )
+    return bool(_CANCEL.search(without_review))
+
+
 def apply_channel(message: str, fields: dict) -> dict:
     """Retain an independently chosen alternative, abstain on a conflict."""
     if (
@@ -33,14 +41,17 @@ def apply_channel(message: str, fields: dict) -> dict:
         return fields
     selected = False
     others = []
-    for clause in re.split(r"[.!。\n,，]+|(?<=[?？])|(?<=말고)\s+", message):
+    for clause in re.split(
+        r"[.!。\n,，]+|(?<=[?？])|(?<=말고)\s+|(?<=않고)\s+|(?<=취소하고)\s+|(?<=철회하고)\s+",
+        message,
+    ):
         mention = _AGENT.search(clause)
         if _WITHDRAW.search(clause) and (mention or "검토" in clause):
             selected = False
         elif mention:
             tail = clause[mention.end() :].strip()
             conditional = re.search(
-                r"다면|으면|가능하면|라면|혹은|또는|아니면", clause[: mention.start()]
+                r"다면|으면|가능하면|경우|라면|혹은|또는|아니면", clause[: mention.start()]
             )
             question = tail.endswith(("?", "？")) and not re.search(
                 r"주(?:시겠어요|실래요|세요)[?？]$", tail
@@ -54,7 +65,7 @@ def apply_channel(message: str, fields: dict) -> dict:
     alternative = ground(". ".join(others), fields)
     channel = alternative["service_channel"]
     schedule = alternative["preferred_schedule"]
-    if _CANCEL.search(message):
+    if _cancel_intake(message):
         channel = schedule = None
     elif selected:
         channel = "agent_review" if channel is None else None
@@ -77,7 +88,7 @@ def recover_empty(parsed: dict, message: str, *, semantic: bool) -> dict:
             for v in parsed["fields"].values()
         )
         or not _AGENT.search(message)
-        or _CANCEL.search(message)
+        or _cancel_intake(message)
         or _OUTSIDE.search(message)
     ):
         return parsed

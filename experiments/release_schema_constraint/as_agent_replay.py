@@ -18,6 +18,25 @@ RECEIPT = "c8f1cbd7a2842d9adeb91ea33e3aaf9557af6b4efb5a29f1a5e4dbc3eaafda61"
 IDS = ("KC15", "KC16")
 
 
+# KC24 archived the raw completions, not the prompts. Pin the prompt and
+# retry construction sources from the measured f9eea33 checkout.
+_SOURCES = (
+    "services/flow/service_workflow/structured.py",
+    "services/flow/service_workflow/structured_contract.py",
+    "services/flow/service_workflow/contracts.py",
+    "services/flow/support/contracts.py",
+    "llm/structured_output.py",
+)
+_SOURCE_HASH = "30c7bf7fecdcb9a9804a9da2d03c83f361d84a8fa7c4b6948d50d493dcd2e435"
+
+
+def _verify_sources(root):
+    digest = hashlib.sha256()
+    for name in _SOURCES:
+        digest.update((root / name).read_bytes())
+    _require(digest.hexdigest() == _SOURCE_HASH, "KC24 prompt source drift")
+
+
 def _read(folder):
     receipt = (folder / "result.json").read_bytes()
     _require(hashlib.sha256(receipt).hexdigest() == RECEIPT, "Unexpected KC24 receipt")
@@ -92,6 +111,7 @@ def replay(folder):
     import main
     from llm import client as external
 
+    _verify_sources(kc.eg.ROOT)
     records = _read(folder)
     cases = {c["id"]: c for c in kc.inputs(json.loads(kc.eg.route.PROTOCOL.read_bytes()))}
     with (

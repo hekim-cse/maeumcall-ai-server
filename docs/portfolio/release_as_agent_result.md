@@ -50,7 +50,13 @@
 HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, PYTHONPATH=. 환경에서 AQ_OUTPUT은 저장소 밖 새 경로, KC_OUTPUT은 기존 KC24 비공개 기록 경로다.
 
 ```sh
+export HF_LOCAL_MODEL_ENABLED=1 HF_LOCAL_FILES_ONLY=1 HF_WARMUP_ON_STARTUP=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=.
+export HF_MODEL_NAME=kakaocorp/kanana-1.5-2.1b-instruct-2505
+export HF_MODEL_REVISION=7df4bc35ccd610e451809d7106e1c3cf82bfd44c
 .venv/bin/python -m experiments.release_schema_constraint.as_agent_runner --output "$AQ_OUTPUT" --expected-checkout "$(git rev-parse HEAD)"
 .venv/bin/python -m experiments.release_schema_constraint.as_agent_aggregate "$AQ_OUTPUT" --expected-checkout "$(git rev-parse HEAD)"
 HF_LOCAL_MODEL_ENABLED=0 .venv/bin/python -m experiments.release_schema_constraint.as_agent_replay "$KC_OUTPUT"
 ```
+
+리뷰 후 검토 신청만 취소하고 방문을 선택하는 경우와 조건부 요청을 보완했다. KC24 재생 시 실측 커밋의 프롬프트 생성 소스 해시를 확인한다. AQ24 저장 응답 96건을 수정 코드로 재생해 시간 외 모든 기록이 같음을 검증했다. 표의 지연은 최초 실측값이다.
