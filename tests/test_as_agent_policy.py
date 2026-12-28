@@ -168,3 +168,13 @@ def test_cancel_intake_even_after_local_refusal(empty):
 )
 def test_condition_scope_across_channel_choice(empty, text, expected):
     assert apply_channel(text, empty["fields"])["service_channel"] == expected
+
+
+@pytest.mark.parametrize("separator", [", ", ". ", "，"])
+def test_independent_contact_request(empty, separator):
+    message = "답변은 가능하면 문자로 주세요" + separator + "접수는 상담원 검토로 진행할게요."
+    assert apply_channel(message, empty["fields"])["service_channel"] == "agent_review"
+
+
+def test_unfinished_condition_survives_comma(empty):
+    assert apply_channel("가능하면, 상담원 검토를 요청합니다.", empty["fields"]) == empty["fields"]

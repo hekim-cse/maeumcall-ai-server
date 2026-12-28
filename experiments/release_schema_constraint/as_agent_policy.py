@@ -47,6 +47,10 @@ def _clauses(message: str):
         ):
             conditional = conditional or bool(_CONDITION.search(clause))
             yield clause, conditional
+            # A completed polite predicate closes its own request even when
+            # the speaker transcribed a comma instead of a full stop.
+            if clause.rstrip().endswith(("요", "니다", "시오")):
+                conditional = False
 
 
 def apply_channel(message: str, fields: dict) -> dict:
