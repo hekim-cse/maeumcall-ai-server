@@ -154,3 +154,17 @@ def test_conditional_review(empty, prefix):
 def test_cancel_intake_even_after_local_refusal(empty):
     text = "상담원 검토 신청을 취소합니다. 방문을 원해요. 수리 접수를 취소합니다."
     assert apply_channel(text, empty["fields"]) == empty["fields"]
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("가능하면 방문을 취소하고 상담원 검토를 요청합니다.", None),
+        ("방문을 취소하고 상담원 검토를 요청합니다.", "agent_review"),
+        ("제 경우에는 상담원 검토로 진행할게요.", "agent_review"),
+        ("가능한 경우 상담원 검토로 진행할게요.", None),
+        ("가능하면 방문을 취소할게요. 상담원 검토로 진행할게요.", "agent_review"),
+    ],
+)
+def test_condition_scope_across_channel_choice(empty, text, expected):
+    assert apply_channel(text, empty["fields"])["service_channel"] == expected

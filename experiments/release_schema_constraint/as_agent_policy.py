@@ -31,6 +31,24 @@ def _cancel_intake(message: str) -> bool:
     return bool(_CANCEL.search(without_review))
 
 
+_CONDITION = re.compile(
+    r"다면|으면|가능하면|라면|혹은|또는|아니면|"
+    r"(?:가능한|불가능한|필요한|어려운|있는|없는|되는|안될|할|일)\s*경우"
+)
+
+
+def _clauses(message: str):
+    # A leading condition can scope over a coordinated change of channel.
+    # A new sentence starts a new decision.
+    for sentence in re.split(r"[.!。\n]+|(?<=[?？])", message):
+        conditional = False
+        for clause in re.split(
+            r"[,，]+|(?<=말고)\s+|(?<=않고)\s+|(?<=취소하고)\s+|(?<=철회하고)\s+", sentence
+        ):
+            conditional = conditional or bool(_CONDITION.search(clause))
+            yield clause, conditional
+
+
 def apply_channel(message: str, fields: dict) -> dict:
     """Retain an independently chosen alternative, abstain on a conflict."""
     if (
@@ -41,18 +59,12 @@ def apply_channel(message: str, fields: dict) -> dict:
         return fields
     selected = False
     others = []
-    for clause in re.split(
-        r"[.!。\n,，]+|(?<=[?？])|(?<=말고)\s+|(?<=않고)\s+|(?<=취소하고)\s+|(?<=철회하고)\s+",
-        message,
-    ):
+    for clause, conditional in _clauses(message):
         mention = _AGENT.search(clause)
         if _WITHDRAW.search(clause) and (mention or "검토" in clause):
             selected = False
         elif mention:
             tail = clause[mention.end() :].strip()
-            conditional = re.search(
-                r"다면|으면|가능하면|경우|라면|혹은|또는|아니면", clause[: mention.start()]
-            )
             question = tail.endswith(("?", "？")) and not re.search(
                 r"주(?:시겠어요|실래요|세요)[?？]$", tail
             )
