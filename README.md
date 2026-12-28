@@ -312,6 +312,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | [A/S 안전 경로 비교](docs/portfolio/release_as_safety_route_result.md) | AS24 개발 평가. 위험 안내 누락 4/8 → 2/8, 오경고 4/12 → 2/12, 2턴 502 15/24 → 6/24. 첫 턴 오경고 6/24와 제품명 일치 0/24로 운영 적용 보류 |
 | [A/S 첫 턴 비교](docs/portfolio/release_as_first_turn_result.md) | FP24 개발 평가. 결합 조건에서 제품명 20/20, 안전 공란 16/16, 위험 누락 0/4, 502 0/24. AS01·13 보호 복구. 미입력 필드 생성과 P95 9.72초로 운영 적용 보류 |
 | [A/S 첫 턴 필드 근거 검증](docs/portfolio/release_as_first_turn_evidence_result.md) | EG24 개발 평가. 기준 → 결합에서 조기 확인 4/16 → 0/16, 정상 전이 13/24 → 19/24. 관측 17건의 오갱신 31/119 → 5/119필드, 명시값 누락 10/67 → 2/67. 502는 3/24로 유지돼 운영 적용 보류 |
+| [A/S 첫 턴 계약 복구](docs/portfolio/release_as_first_turn_contract_result.md) | KC24 개발 평가. 누락 키 복구로 502 4/24 → 2/24, 정상 전이 18/24 → 20/24. 공통 관측 16건의 오갱신과 누락은 동일. 접수 방식 코드 오류 복구는 EG09 재생에서만 확인 |
 | [예약 필드 단위 선택적 보류](docs/portfolio/release_reservation_selective_result.md) | 사용자 검수 개발 대조군 PS24: 필드 마스킹으로 유지 오갱신 25→16/84(36% 감소), 확정 정보 전달 21/24 유지. 전체 정확 일치 8→10/24이며 운영 미승인 |
 | [예약 필드 역할과 확정 표현 비교](docs/portfolio/release_reservation_role_commitment_result.md) | 사용자 검수 RC16 고정 후보에서 오승인 16→13/16, 정확 승인 8/8 유지. 정확 보류 1/8로 사전 기준 미달 |
 | [예약 후보별 근거 선택](docs/portfolio/release_reservation_candidate_evidence_result.md) | EV16 고정 후보에서 두 근거 선택 시 오승인 14→16/16, 역할 근거 10/24·확정 근거 3/16 정확. 운영 적용 보류 |
