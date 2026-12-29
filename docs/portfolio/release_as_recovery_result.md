@@ -56,3 +56,41 @@ HF_LOCAL_MODEL_ENABLED=0 .venv/bin/python -m experiments.release_schema_constrai
 ```
 
 리뷰 후 신청합니다·요청합니다·요청해요로 끝나는 명시적 요청이 B에서 복구된 뒤 다시 사라지지 않도록 수정했다. 첫 턴 HTTP 회귀 3건과 저장 응답 256건의 시간 외 일치를 확인했다. 지연은 원 실측값이다.
+
+### 수정 전후 응답 256건 비교 재현
+
+측정이 끝난 원본 LR_OUTPUT과 수정 커밋 `b9710cd`에서 아래 명령을 실행한다. 최초 측정의 검수표·모델·실행 순서와 기록 해시를 검증한 다음 각 요청에 저장한 응답만 순서대로 반환한다. 최초 호출의 메시지 자체를 저장하지 않아 프롬프트 일치를 입증하는 절차는 아니다. 모든 요청에서 elapsed_seconds 하나만 제외한 전체 행이 일치했고 종료 시 `256 matched`를 확인했다.
+
+```sh
+HF_LOCAL_MODEL_ENABLED=0 .venv/bin/python - <<'PY'
+import hashlib, json, os
+from contextlib import closing
+from pathlib import Path
+from unittest.mock import patch
+from fastapi.testclient import TestClient
+import main
+from llm import client as external
+from experiments.release_schema_constraint import as_recovery_runner as lr
+from experiments.release_schema_constraint.as_first_turn_evidence_aggregate import _verified_rows
+from scripts.seed_reservation_rg import no_external_call
+
+folder = Path(os.environ["LR_OUTPUT"])
+digest = hashlib.sha256((folder / "result.json").read_bytes()).hexdigest()
+if digest != "09a9d5558844e8687d7d343c623360b1bb8edc5abf8265150d0b399879d7bccd":
+    raise ValueError("unexpected LR32 archive")
+rows, _ = _verified_rows(folder, dataset=lr,
+    expected_checkout="7b44552a6c2e7f2f35dd17ba5ef6550e64a32ee5")
+plan = lr.schedule(lr.inputs(json.loads(lr.eg.route.PROTOCOL.read_bytes())))
+with patch.object(external, "_call_openai_sync", side_effect=no_external_call) as api, closing(
+    TestClient(main.app, raise_server_exceptions=False)
+) as client:
+    for old, (arm, case) in zip(rows, plan, strict=True):
+        calls = iter(old["model_calls"])
+        new = lr.first_turn(client, lambda _: next(calls)["raw"], arm, case)
+        old.pop("elapsed_seconds")
+        new.pop("elapsed_seconds")
+        if old != new or next(calls, None) is not None or api.call_count:
+            raise ValueError((case["id"], arm))
+print(len(rows), "matched")
+PY
+```
