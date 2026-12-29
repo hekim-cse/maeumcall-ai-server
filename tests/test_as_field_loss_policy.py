@@ -89,7 +89,9 @@ def test_no_cross_arm_leakage():
         pytest.fail("invalid arm")
 
 
-@pytest.mark.parametrize("fire", ["불이 붙어요", "불났어요", "불이 납니다", "화재가 발생했어요"])
+@pytest.mark.parametrize(
+    "fire", ["불이 붙어요", "불났어요", "불이 납니다", "화재가 발생했어요", "불길이 치솟아요"]
+)
 @pytest.mark.parametrize("prior", [None, "no_safety_issue"])
 def test_fire_conflicts_with_explicit_denial(fire, prior):
     with policy.apply("C"):
