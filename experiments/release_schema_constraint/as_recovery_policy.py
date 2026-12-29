@@ -131,8 +131,23 @@ def apply(arm: str):
             return None
         return result
 
+    restored = None
+    prior_ground = lf.runner.ground
+
     def before(parsed, message, *, semantic):
-        return prior_empty(recover_appointment(parsed, message), message, semantic=semantic)
+        nonlocal restored
+        fixed = recover_appointment(parsed, message)
+        restored = (message, fixed["fields"]) if fixed is not parsed else None
+        return prior_empty(fixed, message, semantic=semantic)
+
+    def ground(message, fields):
+        result = prior_ground(message, fields)
+        # Only the validated, all-null recovery has stronger evidence than
+        # the generic appointment parser. Do not change other predictions.
+        if restored and restored[0] == message:
+            for key in ("service_channel", "preferred_schedule"):
+                result[key] = restored[1][key]
+        return result
 
     with ExitStack() as stack:
         if "A" in arm:
@@ -140,6 +155,7 @@ def apply(arm: str):
             stack.enter_context(patch.object(lf, "_safety", safety))
         if "B" in arm:
             stack.enter_context(patch.object(aq, "recover_empty", before))
+            stack.enter_context(patch.object(lf.runner, "ground", ground))
         if "C" in arm:
             stack.enter_context(
                 patch.object(

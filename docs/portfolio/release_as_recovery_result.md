@@ -1,6 +1,6 @@
 # A/S 첫 턴 오경고와 접수 요청 누락
 
-[LR32 검수표](as_first_turn_recovery_review.md)의 AI 작성·사용자 검수 첫 턴을 기존 Kanana로 비교했다. [LF24 결합 조건](release_as_field_loss_result.md)에서 세 규칙을 추가하면 정상 전이가 24/32에서 27/32로 늘었다. 일반 접수 오경고 2건과 빈 응답 1건을 복구했다. 나머지 502 5건과 제품명 오갱신 1건은 해결되지 않았다.
+[LR32 검수표](as_first_turn_recovery_review.md)는 AI 작성 당시의 검수 전 문구까지 그대로 보존했다. 사용자가 LR01~32 전체 문장과 정답을 채택한 뒤 원본을 33511e1에 고정하고 기존 Kanana로 비교했다. [LF24 결합 조건](release_as_field_loss_result.md)에서 세 규칙을 추가하면 정상 전이가 24/32에서 27/32로 늘었다. 일반 접수 오경고 2건과 빈 응답 1건을 복구했다. 나머지 502 5건과 제품명 오갱신 1건은 해결되지 않았다.
 
 ## 같은 입력에서 세 규칙의 효과
 
@@ -54,3 +54,5 @@ SHA=$(git rev-parse HEAD)
 .venv/bin/python -m experiments.release_schema_constraint.as_recovery_aggregate "$LR_OUTPUT" --expected-checkout "$SHA"
 HF_LOCAL_MODEL_ENABLED=0 .venv/bin/python -m experiments.release_schema_constraint.as_recovery_replay "$LF_OUTPUT"
 ```
+
+리뷰 후 신청합니다·요청합니다·요청해요로 끝나는 명시적 요청이 B에서 복구된 뒤 다시 사라지지 않도록 수정했다. 첫 턴 HTTP 회귀 3건과 저장 응답 256건의 시간 외 일치를 확인했다. 지연은 원 실측값이다.

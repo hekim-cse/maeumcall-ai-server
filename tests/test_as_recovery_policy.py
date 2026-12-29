@@ -172,3 +172,22 @@ def test_scoped_patches():
     assert hooks() == original
     with pytest.raises(ValueError), policy.apply("CA"):
         pytest.fail("Invalid arm")
+
+
+@pytest.mark.parametrize("ending", ["신청합니다", "요청합니다", "요청해요"])
+def test_recovered_choice_survives_full_turn(ending):
+    import json
+    from contextlib import closing
+
+    from fastapi.testclient import TestClient
+
+    import main
+    from experiments.release_schema_constraint import as_recovery_runner as lr
+
+    case = lr.inputs(json.loads(lr.eg.route.PROTOCOL.read_bytes()))[0]
+    case["messages"] = [f"모레 오전에 택배 수거를 {ending}."]
+    with closing(TestClient(main.app, raise_server_exceptions=True)) as client:
+        row = lr.first_turn(client, lambda _: json.dumps(_empty()), "ABC", case)
+    assert row["http_status"] == 200 and row["action"] == "provide_details"
+    fields = row["response"]["scenarioState"]["fields"]
+    assert (fields["service_channel"], fields["preferred_schedule"]) == ("parcel", "모레 오전")
