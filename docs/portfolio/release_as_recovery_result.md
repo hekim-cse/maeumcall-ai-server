@@ -49,6 +49,13 @@ LR03과 LR23에서 모델이 말하지 않은 위험을 추가했다. LR23은 �
 [로컬 환경](release_as_agent_result.md)의 Kanana 1.5 2.1B Instruct 2505, MPS FP16, 최대 180토큰으로 요청 256회, 선행 보호 40회, 재시도 44회를 포함해 실제 추론 260회를 실행했다. 각 조건은 순번마다 4회씩 배치했다. 실행 커밋의 깨끗한 작업 트리에서 LR_OUTPUT은 저장소 밖의 새 경로, LF_OUTPUT은 기존 LF24 기록으로 지정한다.
 
 ```sh
+# 아래는 예시다. 기존 비공개 LF24 기록 폴더와 새 출력 경로로 바꾼다.
+export LF_OUTPUT="$HOME/.cache/maeumcall-evaluation-evidence/release-as-field-loss-lf24"
+export LR_OUTPUT="$HOME/.cache/maeumcall-evaluation-evidence/lr32-new-$(date +%Y%m%d%H%M%S)"
+export HF_LOCAL_MODEL_ENABLED=1 HF_LOCAL_FILES_ONLY=1 HF_WARMUP_ON_STARTUP=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=.
+export HF_MODEL_NAME=kakaocorp/kanana-1.5-2.1b-instruct-2505
+export HF_MODEL_REVISION=7df4bc35ccd610e451809d7106e1c3cf82bfd44c
 SHA=$(git rev-parse HEAD)
 .venv/bin/python -m experiments.release_schema_constraint.as_recovery_runner --output "$LR_OUTPUT" --expected-checkout "$SHA"
 .venv/bin/python -m experiments.release_schema_constraint.as_recovery_aggregate "$LR_OUTPUT" --expected-checkout "$SHA"
@@ -62,6 +69,8 @@ HF_LOCAL_MODEL_ENABLED=0 .venv/bin/python -m experiments.release_schema_constrai
 측정이 끝난 원본 LR_OUTPUT과 수정 커밋 `b9710cd`에서 아래 명령을 실행한다. 최초 측정의 검수표·모델·실행 순서와 기록 해시를 검증한 다음 각 요청에 저장한 응답만 순서대로 반환한다. 최초 호출의 메시지 자체를 저장하지 않아 프롬프트 일치를 입증하는 절차는 아니다. 모든 요청에서 elapsed_seconds 하나만 제외한 전체 행이 일치했고 종료 시 `256 matched`를 확인했다.
 
 ```sh
+# 위에서 새로 측정한 폴더가 아닌, 해시가 고정된 원본 256건의 폴더를 지정한다.
+export LR_OUTPUT="$HOME/.cache/maeumcall-evaluation-evidence/release-as-recovery-lr32"
 HF_LOCAL_MODEL_ENABLED=0 .venv/bin/python - <<'PY'
 import hashlib, json, os
 from contextlib import closing
