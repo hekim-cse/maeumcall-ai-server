@@ -99,3 +99,12 @@ def test_fire_conflicts_with_explicit_denial(fire, prior):
             f"건조기 수리 접수할게요. 안전 이상은 없어요. {fire}.", {"safety_status": prior}
         )
     assert fields["safety_status"] in (None, "safety_issue")
+
+
+def test_adjective_does_not_invalidate_explicit_denial():
+    with policy.apply("C"):
+        result = runner.ground(
+            "건조기 수리 접수할게요. 안전 이상은 없어요. 수리비가 비쌀 것 같아 불길한 예감이 들어요.",
+            {},
+        )
+    assert result["safety_status"] == "no_safety_issue"
