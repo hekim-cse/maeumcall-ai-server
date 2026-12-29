@@ -63,8 +63,8 @@ def _paired_fields(rows, labels):
     }
 
 
-def _compare(rows, labels, actions):
-    groups = {arm: [r for r in rows if r["arm"] == arm] for arm in runner.ARMS}
+def _compare(rows, labels, actions, *, arms=runner.ARMS):
+    groups = {arm: [r for r in rows if r["arm"] == arm] for arm in arms}
     observed = {
         arm: {r["id"] for r in group if labels[r["id"]][2] != eg._PROTECT and aq._observed(r)}
         for arm, group in groups.items()
@@ -88,13 +88,17 @@ def _compare(rows, labels, actions):
 
 def score(folder: Path, *, expected_checkout: str):
     rows, labels = eg._verified_rows(folder, expected_checkout=expected_checkout, dataset=runner)
+    return compare_verified(rows, labels, runner)
+
+
+def compare_verified(rows, labels, dataset):
     for row in rows:
         _require(
             type(row.get("empty_repaired")) is bool
             and (not row["empty_repaired"] or row["model_calls"]),
             "Invalid consistency trace",
         )
-    return _compare(rows, labels, runner.reviewed_actions())
+    return _compare(rows, labels, dataset.reviewed_actions(), arms=dataset.ARMS)
 
 
 if __name__ == "__main__":
