@@ -190,7 +190,10 @@ def _verified_rows(folder: Path, *, expected_checkout: str, dataset):
         _require(manifest[key] == value, f"{key} drift")
     _require(all(runtime[k] == v for k, v in protocol["runtime"].items()), "Runtime drift")
     rows = list(map(json.loads, (folder / "raw.jsonl").read_bytes().splitlines()))
-    _require(len(rows) == len(schedule) == receipt["requests"] == 96, "Request count drift")
+    _require(
+        len(rows) == len(schedule) == receipt["requests"] == len(labels) * len(dataset.ARMS),
+        "Request count drift",
+    )
     _require(
         {(row["id"], row["arm"]) for row in rows}
         == {(key, arm) for key in labels for arm in dataset.ARMS},
