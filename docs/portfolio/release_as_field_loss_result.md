@@ -60,3 +60,5 @@ SHA=$(git rev-parse HEAD)
 .venv/bin/python -m experiments.release_schema_constraint.as_field_loss_aggregate "$LF_OUTPUT" --expected-checkout "$SHA"
 HF_LOCAL_MODEL_ENABLED=0 .venv/bin/python -m experiments.release_schema_constraint.as_field_loss_replay "$AQ_OUTPUT"
 ```
+
+리뷰에서 안전 이상 부정 뒤에 화재 표현이 이어지면 안전하다고 확정할 수 있는 문제가 발견됐다. C의 충돌 검사에 화재 표현을 추가하고 이전 안전값 두 가지와 표현 네 가지를 조합해 검증했다. 충돌 시 안전 이상 없음으로 확정하지 않으며 모든 화재 표현에 대한 보호 전이를 검증한 것은 아니다. 수정 후 LF24 저장 응답 192건을 재생해 시간 외 기록 일치와 AQ17~19 회귀 결과를 확인했다. 표의 지연은 최초 실측값이다.

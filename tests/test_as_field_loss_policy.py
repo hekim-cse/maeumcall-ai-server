@@ -87,3 +87,13 @@ def test_no_cross_arm_leakage():
     assert (runner.ground, evidence._fault) == original
     with pytest.raises(ValueError), policy.apply("BA"):
         pytest.fail("invalid arm")
+
+
+@pytest.mark.parametrize("fire", ["불이 붙어요", "불났어요", "불이 납니다", "화재가 발생했어요"])
+@pytest.mark.parametrize("prior", [None, "no_safety_issue"])
+def test_fire_conflicts_with_explicit_denial(fire, prior):
+    with policy.apply("C"):
+        fields = runner.ground(
+            f"건조기 수리 접수할게요. 안전 이상은 없어요. {fire}.", {"safety_status": prior}
+        )
+    assert fields["safety_status"] in (None, "safety_issue")
