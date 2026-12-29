@@ -73,8 +73,14 @@ def test_forbid_reuse_for_different_prompt(monkeypatch):
         replay._replay_case(None, {"id": "KC15"}, archived)
 
 
-def test_reject_shared_prompt_drift(monkeypatch):
-    replay._verify_sources(replay.kc.eg.ROOT)
-    monkeypatch.setattr(replay, "_SOURCE_HASH", "changed")
+def test_reject_shared_prompt_drift(tmp_path, monkeypatch):
+    # Real post-integration sources must not impersonate the KC24 checkout.
     with pytest.raises(ValueError, match="source drift"):
         replay._verify_sources(replay.kc.eg.ROOT)
+    (tmp_path / "prompt").write_bytes(b"original")
+    monkeypatch.setattr(replay, "_SOURCES", ("prompt",))
+    monkeypatch.setattr(replay, "_SOURCE_HASH", hashlib.sha256(b"original").hexdigest())
+    replay._verify_sources(tmp_path)
+    (tmp_path / "prompt").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="source drift"):
+        replay._verify_sources(tmp_path)

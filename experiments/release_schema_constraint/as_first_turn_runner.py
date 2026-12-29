@@ -114,6 +114,8 @@ def first_turn(client, provider, arm, case, *, ground_fields=None):
             raise AIResponseValidationError("First-turn override violates the contract") from error
 
     with ExitStack() as stack:
+        # Preserve the pre-integration control across FP and its derived experiments.
+        stack.enter_context(patch.object(structured, "is_initial_intake", return_value=False))
         if arm in ("safety", "combined"):
             stack.enter_context(patch.object(nodes, "has_explicit_safety_issue", guard))
         if arm != "baseline" or ground_fields is not None:

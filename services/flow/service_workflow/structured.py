@@ -12,6 +12,7 @@ from llm.structured_output import (
     render_scope_contract,
     require_exact_keys,
 )
+from services.flow.service_workflow import intake_recovery
 from services.flow.service_workflow.contracts import (
     MAX_WORKFLOW_FIELD_LENGTH,
     FieldContract,
@@ -86,6 +87,14 @@ def analyze_service_workflow_message(
 - change_detail이 아니면 change_field는 null입니다.
 - JSON 객체 외의 문장, markdown, 코드블록을 출력하지 않습니다.
 """
+
+    def validate_turn(parsed):
+        if is_initial_intake(spec, conversation_state, current_fields):
+            parsed = intake_recovery.recover_first_turn(parsed, user_message, spec.field_keys)
+        return _validate_analysis(
+            spec, parsed, conversation_state=conversation_state, current_fields=current_fields
+        )
+
     return complete_validated_json(
         [
             {
@@ -103,13 +112,16 @@ def analyze_service_workflow_message(
             {"role": "user", "content": prompt},
         ],
         completion=complete_hf_json,
-        validator=lambda parsed: _validate_analysis(
-            spec,
-            parsed,
-            conversation_state=conversation_state,
-            current_fields=current_fields,
-        ),
+        validator=validate_turn,
         operation=f"{spec.graph_name}_extraction",
+    )
+
+
+def is_initial_intake(spec: ServiceWorkflowSpec, state: str, fields: dict[str, str | None]) -> bool:
+    return (
+        spec.graph_name == "support_service_request"
+        and state == "greeting"
+        and not any(fields.values())
     )
 
 
