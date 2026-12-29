@@ -18,9 +18,13 @@ ARMS = ("baseline", "consistency", "semantic", "combined")
 
 
 def _labels():
-    data = REVIEW.read_bytes()
-    if hashlib.sha256(data).hexdigest() != REVIEW_SHA256:
-        raise ValueError("AQ24 review hash mismatch")
+    return read_labels(REVIEW, REVIEW_SHA256, "AQ")
+
+
+def read_labels(path, digest, prefix):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError(f"{prefix}24 review hash mismatch")
     cases, actions = {}, {}
     keys = (
         "product_type",
@@ -34,7 +38,7 @@ def _labels():
     if set(keys) != set(SPEC.field_keys):
         raise ValueError("A/S contract drift")
     for line in data.decode().splitlines():
-        if not line.startswith("| AQ"):
+        if not line.startswith(f"| {prefix}"):
             continue
         case_id, message, *values, action, state = map(str.strip, line.strip("|").split("|"))
         fields = dict(zip(keys, (None if v == "—" else v for v in values), strict=True))
@@ -42,8 +46,8 @@ def _labels():
             raise ValueError("Duplicate case or ungrounded product")
         cases[case_id] = (message, fields, eg.STATES[state])
         actions[case_id] = action
-    if list(cases) != [f"AQ{i:02d}" for i in range(1, 25)]:
-        raise ValueError("AQ24 order mismatch")
+    if list(cases) != [f"{prefix}{i:02d}" for i in range(1, 25)]:
+        raise ValueError(f"{prefix}24 order mismatch")
     return cases, actions
 
 
