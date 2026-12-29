@@ -253,3 +253,33 @@ def test_fire_in_another_product_is_not_bound_to_intake():
     assert not explicit_fire(
         "건조기 수리 맡길게요. 예전에 쓰던 다른 제품 설명입니다. 건조기 뒤에서 불이 붙었어요."
     )
+
+
+def test_household_appliance_fire(client, model):
+    text = "가정용 건조기 수리 맡길게요. 가정용 건조기 뒤에서 불이 붙었어요."
+    _chat(client, _request(text), "safety_action_required")
+    model.assert_not_called()
+
+
+def test_burning_fault_blocks_negative_recovery():
+    from services.flow.service_workflow.intake_recovery import recover_first_turn
+
+    text = "건조기 수리 접수할게요. 모델명은 RT-53입니다. 오늘부터 본체가 타서 안 돼요. 안전 이상은 없어요. 월요일 오전에 센터 방문을 원해요."
+    raw = json.loads(_output())
+    assert recover_first_turn(raw, text, SPEC.field_keys) == raw
+
+
+@pytest.mark.parametrize(
+    "channel,valid", [("   ", True), (" onsite ", True), (" invalid ", False), (False, False)]
+)
+def test_intake_whitespace(channel, valid):
+    from services.flow.service_workflow.intake_recovery import recover_first_turn
+
+    raw = json.loads(_output(**dict.fromkeys(SPEC.field_keys, "   ")))
+    raw["change_field"] = "  "
+    raw["fields"]["service_channel"] = channel
+    result = recover_first_turn(raw, "토요일 오전에 출장 수리를 원해요.", SPEC.field_keys)
+    if valid:
+        assert result["fields"]["service_channel"] == "onsite"
+    else:
+        assert result == raw

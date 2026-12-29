@@ -105,3 +105,7 @@ SHA=$(git rev-parse HEAD)
 .venv/bin/python -m experiments.release_schema_constraint.as_intake_comparison run "$OUT/lr" --expected-checkout "$SHA"
 .venv/bin/python -m experiments.release_schema_constraint.as_intake_comparison score "$OUT/lr" --expected-checkout "$SHA"
 ```
+
+### 리뷰 수정 후 회귀 확인
+
+가정용 제품의 화재 진술, 연소 증상과 안전 부정의 충돌, 공백 필드 검증을 보완했다. 기존 적용 후 응답을 다시 재생한 결과 LR 29/32 정상 전이와 502 세 건(LR07, LR14, LR22)이 유지됐다. LF05, 06, 13–16도 6/6 정상 전이했다. 재생은 새 추론이나 전체 대화 재측정에 포함하지 않았다.

@@ -84,7 +84,7 @@ def explicit_fire(message: str) -> bool:
         return False
     # A separate referent or a quoted example must not inherit the opener.
     if any(
-        re.search(r"다른|별개|기존|이전|예전|설명서|사례|가정|친구|이웃|옆집", part)
+        re.search(r"다른|별개|기존|이전|예전|설명서|사례|가정(?!용)|친구|이웃|옆집", part)
         for part in parts[1:]
     ):
         return False
@@ -156,7 +156,7 @@ _UNCERTAIN = re.compile(
     r"안전 이상(?:은|이 있는지는) 아직 확인 못 했어요|안전 이상은 아직 확인하지 못했어요"
 )
 _RISK = re.compile(
-    r"불꽃|화재|연기|냄새|폭발|열기|과열|발열|누전|감전|뜨거|불길|불이|위험|부풀|팽창|누액|녹았|스파크"
+    r"불꽃|화재|연기|냄새|폭발|열기|과열|발열|누전|감전|뜨거|불길|불이|위험|부풀|팽창|누액|녹았|스파크|타서|타고|타는|탔|그을|탄내|연소"
 )
 
 
@@ -194,7 +194,10 @@ def _valid_delta(parsed: dict[str, Any], field_keys: Iterable[str]) -> bool:
         or set(parsed) != {"intent", "fields", "user_action", "change_field"}
         or parsed["intent"] != "service_request"
         or parsed["user_action"] != "provide_details"
-        or parsed["change_field"] not in (None, "")
+        or (
+            parsed["change_field"] is not None
+            and (not isinstance(parsed["change_field"], str) or parsed["change_field"].strip())
+        )
         or not isinstance(parsed["fields"], dict)
         or not (set(parsed["fields"]) == set(field_keys) == _KEYS)
     ):
@@ -205,8 +208,9 @@ def _valid_delta(parsed: dict[str, Any], field_keys: Iterable[str]) -> bool:
             value is None or (isinstance(value, str) and len(value) <= MAX_WORKFLOW_FIELD_LENGTH)
             for value in fields.values()
         )
-        and fields["service_channel"] in (None, "", "agent_review", "visit", "onsite", "parcel")
-        and fields["safety_status"] in (None, "", "safety_issue", "no_safety_issue")
+        and (fields["service_channel"] or "").strip()
+        in ("", "agent_review", "visit", "onsite", "parcel")
+        and (fields["safety_status"] or "").strip() in ("", "safety_issue", "no_safety_issue")
     )
 
 
