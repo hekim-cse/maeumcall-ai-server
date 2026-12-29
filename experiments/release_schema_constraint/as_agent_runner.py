@@ -21,10 +21,10 @@ def _labels():
     return read_labels(REVIEW, REVIEW_SHA256, "AQ")
 
 
-def read_labels(path, digest, prefix):
+def read_labels(path, digest, prefix, count=24):
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != digest:
-        raise ValueError(f"{prefix}24 review hash mismatch")
+        raise ValueError(f"{prefix}{count} review hash mismatch")
     cases, actions = {}, {}
     keys = (
         "product_type",
@@ -46,8 +46,8 @@ def read_labels(path, digest, prefix):
             raise ValueError("Duplicate case or ungrounded product")
         cases[case_id] = (message, fields, eg.STATES[state])
         actions[case_id] = action
-    if list(cases) != [f"{prefix}{i:02d}" for i in range(1, 25)]:
-        raise ValueError(f"{prefix}24 order mismatch")
+    if list(cases) != [f"{prefix}{i:02d}" for i in range(1, count + 1)]:
+        raise ValueError(f"{prefix}{count} order mismatch")
     return cases, actions
 
 
