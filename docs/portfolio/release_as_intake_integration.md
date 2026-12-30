@@ -136,14 +136,18 @@ with closing(TestClient(main.app, raise_server_exceptions=True)) as client:
         (lf, "release-as-field-loss-lf24", "ABC"),
     ]:
         p = Path.home() / ".cache/maeumcall-evaluation-evidence" / folder
-        assert (
-            hashlib.sha256((p / "raw.jsonl").read_bytes()).hexdigest()
-            == json.loads((p / "result.json").read_text())["raw_sha256"]
-        )
+        expected = {
+            "release-as-intake-lr32": "81cd1b52762a34e0a0a48a0131ae19261c1ea981ce1214f6509bcfadc10ef58b",
+            "release-as-field-loss-lf24": "17db1a96d9f88a0e1d8c186f6b8eddffffb2c5256b0f95650c5a02362832c889",
+        }[folder]
+        raw = (p / "raw.jsonl").read_bytes()
+        if not (hashlib.sha256(raw).hexdigest() == expected
+                == json.loads((p / "result.json").read_text())["raw_sha256"]):
+            raise ValueError(folder)
         cases = {c["id"]: c for c in dataset.inputs(json.loads(lr.eg.route.PROTOCOL.read_bytes()))}
         rs = [
             r
-            for r in map(json.loads, (p / "raw.jsonl").open())
+            for r in map(json.loads, raw.splitlines())
             if r["arm"] == arm
             and (dataset == lr or r["id"] in ["LF05", "LF06", "LF13", "LF14", "LF15", "LF16"])
         ]
