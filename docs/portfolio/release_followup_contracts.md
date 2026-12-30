@@ -47,3 +47,5 @@ RD08–15의 마지막 네 턴은 업무별로 같은 네 문장을 반복한다
 - 커밋 e332cf3143e87caa3177e7c79c35a0895fc1c021에서 [실행 방법](release_as_intake_integration.md#재현)의 환경 변수와 전체 대화 명령을 사용한다. Kanana 1.5 2.1B Instruct 2505, MPS FP16, native, 샘플링 없음. 등록형만 평가 중 OpenAI를 Kanana로 바꿨다. 외부 호출은 0회다.
 - 비공개 원본이 있는 환경에서 `.venv/bin/python -m scripts.audit_followup_contracts "$HOME/.cache/maeumcall-evaluation-evidence"`로 기존 오류 분류를 재검산한다. [감사 코드](../../scripts/audit_followup_contracts.py)가 원본과 재현 기록의 해시를 확인한다.
 - 중간 버전 dd585a3은 26/32로 RD08과 RD17이 중단됐다. 기존 메뉴 옵션을 반복한 경우와 실제 주문번호 정정을 구분한 다음 다시 측정했다. 6dd52ef와 리뷰 반영 후 e332cf3에서 155개 요청과 응답은 모두 같았다. 지연은 마지막 실행 기준이고 중간 실행은 합산하지 않았다. 최종 비공개 result.json SHA-256은 `131688efc0a7da9d1b3fea2352783fa461f8c1b92dd3ae236ff5106842deb311`이다.
+
+- 실측 후 일정표의 15시 같은 24시간제 후보를 비교하도록 보완했다. 실측 요청 155개에서 해당 표기는 발견되지 않았으며 이 보완은 별도 회귀 테스트로 검증했다.

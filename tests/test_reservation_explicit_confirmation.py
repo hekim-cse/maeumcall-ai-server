@@ -104,6 +104,11 @@ def test_no_override_on_ambiguous_or_retracted_turn(monkeypatch, message):
         ("저녁 6시", "오후 6시", True),
         ("오후 6시 반", "저녁 6시 30분", True),
         ("오후 6시", "18:00", True),
+        ("오후 3시", "15시", True),
+        ("오후 3시 반", "15시 30분", True),
+        ("오전 12시", "0시", True),
+        ("오전 3시", "15시", False),
+        ("오전 12시", "24시", False),
         ("오전 12시", "00:00", True),
         ("오후 12시", "12:00", True),
         ("저녁 12시", "12:00", False),
@@ -145,3 +150,11 @@ def test_new_time_during_confirmation_goes_to_change_analysis(monkeypatch, refer
     )
     assert result["user_action"] == "change_start_time"
     assert result["start_time"] == "오후 5시"
+
+
+def test_catalog_clock_preserves_server_spelling():
+    from services.flow.reservation.common.confirmation import eligible_alternatives
+
+    assert eligible_alternatives("오후 3시로 예약해 주세요.", ["15시", "3시", "15시 반"]) == [
+        "15시"
+    ]
