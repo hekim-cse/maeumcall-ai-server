@@ -12,6 +12,25 @@ from services.flow.service_workflow.structured import analyze_service_workflow_m
 Node = Callable[[ServiceWorkflowState], dict[str, Any]]
 
 
+def _intake_details(
+    message: str, fields: dict[str, str | None], *, initial: bool
+) -> dict[str, str] | None:
+    if initial:
+        details = intake_recovery.compact_report(message)
+    else:
+        if fields.get("safety_status") == "safety_issue":
+            return None
+        details = intake_safety.negated_report(
+            message, fields.get("product_type")
+        ) or intake_recovery.negative_with_preference(message)
+    if not details or any(
+        len(value) > MAX_WORKFLOW_FIELD_LENGTH or fields[key] not in (None, value)
+        for key, value in details.items()
+    ):
+        return None
+    return {key: value for key, value in details.items() if fields[key] is None} or None
+
+
 def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
     def extract(state: ServiceWorkflowState) -> dict[str, Any]:
         current_fields = _normalized_fields(spec, state.get("fields"))
@@ -54,6 +73,20 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 "user_action": "unknown",
                 "change_field": None,
             }
+        elif (initial or followup) and (
+            details := _intake_details(message, current_fields, initial=initial)
+        ):
+            analyzed = structured._validate_analysis(
+                spec,
+                {
+                    "intent": spec.intent,
+                    "fields": dict.fromkeys(spec.field_keys) | details,
+                    "user_action": "provide_details",
+                    "change_field": None,
+                },
+                conversation_state=current_state,
+                current_fields=current_fields,
+            )
         else:
             analyzed = analyze_service_workflow_message(
                 spec,

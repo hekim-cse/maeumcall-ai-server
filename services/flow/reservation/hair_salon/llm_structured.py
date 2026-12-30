@@ -17,6 +17,7 @@ from llm.structured_output import (
     require_exact_keys,
     validate_action_field_delta,
 )
+from services.flow.reservation.common.confirmation import eligible_alternatives
 from services.flow.reservation.common.structured_contract import (
     STANDARD_ALTERNATIVE_SELECTION_STATES,
     validate_alternative_time_selection,
@@ -127,7 +128,7 @@ def analyze_hair_salon_reservation_user_message(
         validator=lambda parsed: _normalize_hair_salon_analysis_result(
             parsed,
             conversation_state=conversation_state,
-            alternative_times=alternative_times,
+            alternative_times=eligible_alternatives(user_message, alternative_times),
         ),
         operation="hair_salon_extraction",
     )

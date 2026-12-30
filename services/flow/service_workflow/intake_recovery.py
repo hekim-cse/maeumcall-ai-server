@@ -15,9 +15,9 @@ from services.flow.service_workflow.safety import has_explicit_safety_issue
 
 # No arbitrary product capture here: an unknown prefix might describe a hazard.
 _APPLIANCE = (
-    r"(?:(?:전기|전자|무선|유선|휴대용|탁상용|가정용|전동|벽걸이|스마트|디지털)\s*)?"
+    r"(?:(?:전기|전자|무선|유선|휴대용|탁상용?|가정용|전동|벽걸이|스마트|디지털)\s*)?"
     r"(?P<base>세탁기|건조기|냉장고|에어컨|가습기|제습기|공기청정기|식기세척기|청소기|"
-    r"저울|녹음기|액자|책상|라벨기|다리미|오븐|선풍기|정수기|전기밥솥|포트|난로|온풍기|TV|텔레비전|스피커|"
+    r"알람시계|저울|녹음기|액자|책상|라벨기|다리미|오븐|선풍기|정수기|전기밥솥|포트|난로|온풍기|TV|텔레비전|스피커|"
     r"모니터|노트북|프린터|피아노|도어록|도어락|(?:빔)?프로젝터)"
 )
 _OPEN = re.compile(
@@ -29,10 +29,8 @@ _FIRE = re.compile(
     r"불(?:이|은)?\s*붙(?:어요|었어요|었습니다)|불꽃(?:이|은)?\s*튀(?:었어요|었습니다))"
 )
 _DAY = r"(?:(?:(?:이번|다음|다다음)\s*주\s*)?[월화수목금토일]요일|오늘|내일|모레)"
-_TIME = re.compile(
-    rf"(?P<value>{_DAY}(?:\s*(?:오전|오후|저녁|아침|밤))?(?:\s*(?:[1-9]|1[0-2])시)?)"
-    r"(?:에)?\s+"
-)
+_SCHEDULE = rf"{_DAY}(?:\s*(?:오전|오후|저녁|아침|밤))?(?:\s*(?:[1-9]|1[0-2])시)?"
+_TIME = re.compile(rf"(?P<value>{_SCHEDULE})(?:에)?\s+")
 _MODE = re.compile(
     r"(?P<onsite>기사님?\s*방문|출장(?:\s*(?:수리|서비스))?)"
     r"|(?P<visit>(?:(?:서비스)?센터\s*)?방문)"
@@ -146,8 +144,9 @@ def _administrative(parts: list[str]) -> dict[str, str] | None:
 # reported fault verbatim; no guessed dates or product types from the model.
 _PRODUCT = re.compile(rf"(?P<name>{_APPLIANCE}) 수리 접수할게요")
 _MODEL = re.compile(r"모델명은 ([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)입니다")
+_ONSET = r"(?P<start>(?:오늘|어제|그제|지난주|(?:하루|이틀|사흘|일주일|[0-9]+일) 전)부터)"
 _FAULT = re.compile(
-    r"(?P<start>(?:오늘|어제|그제|지난주|(?:하루|이틀|사흘|일주일|[0-9]+일) 전)부터) "
+    rf"{_ONSET} "
     r"(?P<symptom>[가-힣]{1,12}(?: [가-힣]{1,12}){0,3} "
     r"(?:멈춰요|흔들려요|깜빡여요|거꾸로 나와요|안 돼요|내려가지 않아요|끊겨요))"
 )
@@ -236,3 +235,48 @@ def recover_first_turn(
             "user_action": "provide_details" if evidence else "unknown",
         }
     return parsed
+
+
+# An affirmative device + model + onset report. Only ordinary non-operation
+# predicates are accepted here; unparsed clauses must still reach the model.
+_COMPACT = re.compile(
+    rf"(?P<product_type>{_APPLIANCE})\s+(?P<model_name>[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)"
+    rf"(?:인데요?|입니다)[,.]?\s+{_ONSET}\s+"
+    r"(?P<symptom>(?:(?:버튼|스위치|전원)(?:을|를)?\s*(?:눌러도|켜도)\s+)?"
+    r"(?:알람|소리|화면|전원|표시등|버튼|타이머|스피커)(?:이|가|은|는)?\s*"
+    r"(?:울리|나오|켜지|작동하|반응하|보이)지\s*않(?:습니다|아요))[.!]?"
+)
+_PREFERENCE = re.compile(
+    rf"(?:을|를)?\s*원하(?:고|며)\s+(?P<schedule>{_SCHEDULE})"
+    r"(?:이|가)\s*좋(?:겠습니다|아요|습니다)"
+)
+
+
+def compact_report(message: str) -> dict[str, str] | None:
+    match = _COMPACT.fullmatch(message.strip())
+    if not match or not re.search(r"[0-9]", match["model_name"]):
+        return None
+    return {
+        "product_type": match["product_type"],
+        "model_name": match["model_name"],
+        "symptom": match["symptom"],
+        "occurred_at": match["start"],
+    }
+
+
+def negative_with_preference(message: str) -> dict[str, str] | None:
+    parts = _parts(message)
+    if len(parts) != 2 or not _NEGATIVE.fullmatch(parts[0]):
+        return None
+    mode = _MODE.match(parts[1])
+    if not mode or not mode.lastgroup:
+        return None
+    tail = parts[1][mode.end() :]
+    preference = _PREFERENCE.fullmatch(tail)
+    if not preference:
+        return None
+    return {
+        "safety_status": "no_safety_issue",
+        "service_channel": mode.lastgroup,
+        "preferred_schedule": preference["schedule"],
+    }

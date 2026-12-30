@@ -5,7 +5,9 @@ from services.flow.professor.absence.generation import (
     generate_professor_absence_ai_message,
 )
 from services.flow.professor.absence.llm_structured import (
+    DEFAULT_ABSENCE_STRUCTURED_RESULT,
     PROFESSOR_ABSENCE_CHANGE_TARGETS,
+    _normalize_absence_analysis_result,
     analyze_professor_absence_user_message,
 )
 from services.flow.professor.absence.policy import (
@@ -15,6 +17,7 @@ from services.flow.professor.absence.replies import (
     get_professor_absence_recommended_replies,
 )
 from services.flow.professor.absence.state import ProfessorAbsenceState
+from services.flow.professor.common.evidence import explicit_followup, ground_introduction
 
 
 def extract_professor_absence_info_node(state: ProfessorAbsenceState) -> dict:
@@ -24,7 +27,9 @@ def extract_professor_absence_info_node(state: ProfessorAbsenceState) -> dict:
     user_message = state.get("user_message", "") or ""
     conversation_state = state.get("conversation_state") or "greeting"
 
-    analyzed = analyze_professor_absence_user_message(
+    analyzed = explicit_followup(
+        state, DEFAULT_ABSENCE_STRUCTURED_RESULT, _normalize_absence_analysis_result
+    ) or analyze_professor_absence_user_message(
         conversation_state=conversation_state,
         user_message=user_message,
     )
@@ -34,6 +39,14 @@ def extract_professor_absence_info_node(state: ProfessorAbsenceState) -> dict:
         "absence_reason": state.get("absence_reason"),
         "user_name": state.get("user_name"),
     }
+    if (
+        conversation_state == "greeting"
+        and not any(current_fields.values())
+        and analyzed.get("user_action") == "provide_absence_info"
+    ):
+        analyzed = _normalize_absence_analysis_result(
+            ground_introduction(user_message, analyzed), conversation_state=conversation_state
+        )
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from llm.structured_output import apply_action_field_delta
+from services.flow.reservation.common.collection_evidence import ground_collection
 from services.flow.reservation.common.confirmation import explicit_confirmation
 from services.flow.reservation.hair_salon.availability import resolve_hair_salon_availability
 from services.flow.reservation.hair_salon.generation import generate_hair_salon_ai_message
@@ -42,6 +43,15 @@ def extract_hair_salon_info_node(state: HairSalonReservationState) -> dict:
         "user_name": state.get("user_name"),
         "selected_time": state.get("selected_time"),
     }
+    grounded = ground_collection(
+        analyzed, message=user_message, state=conversation_state, current=current_fields
+    )
+    if grounded is not analyzed:
+        analyzed = _normalize_hair_salon_analysis_result(
+            grounded,
+            conversation_state=conversation_state,
+            alternative_times=state.get("alternative_times") or [],
+        )
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},

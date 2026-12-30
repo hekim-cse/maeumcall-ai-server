@@ -5,6 +5,8 @@ from services.flow.professor.assignment.generation import (
     generate_professor_assignment_ai_message,
 )
 from services.flow.professor.assignment.llm_structured import (
+    DEFAULT_ASSIGNMENT_STRUCTURED_RESULT,
+    _normalize_assignment_analysis_result,
     analyze_professor_assignment_user_message,
 )
 from services.flow.professor.assignment.policy import (
@@ -14,6 +16,7 @@ from services.flow.professor.assignment.replies import (
     get_professor_assignment_recommended_replies,
 )
 from services.flow.professor.assignment.state import ProfessorAssignmentState
+from services.flow.professor.common.evidence import explicit_followup, ground_introduction
 
 
 def extract_professor_assignment_info_node(state: ProfessorAssignmentState) -> dict:
@@ -23,7 +26,9 @@ def extract_professor_assignment_info_node(state: ProfessorAssignmentState) -> d
     user_message = state.get("user_message", "") or ""
     conversation_state = state.get("conversation_state") or "greeting"
 
-    analyzed = analyze_professor_assignment_user_message(
+    analyzed = explicit_followup(
+        state, DEFAULT_ASSIGNMENT_STRUCTURED_RESULT, _normalize_assignment_analysis_result
+    ) or analyze_professor_assignment_user_message(
         conversation_state=conversation_state,
         user_message=user_message,
     )
@@ -33,6 +38,14 @@ def extract_professor_assignment_info_node(state: ProfessorAssignmentState) -> d
         "question": state.get("question"),
         "user_name": state.get("user_name"),
     }
+    if (
+        conversation_state == "greeting"
+        and not any(current_fields.values())
+        and analyzed.get("user_action") == "provide_assignment_info"
+    ):
+        analyzed = _normalize_assignment_analysis_result(
+            ground_introduction(user_message, analyzed), conversation_state=conversation_state
+        )
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},
