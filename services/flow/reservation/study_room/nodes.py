@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from llm.structured_output import apply_action_field_delta
+from services.flow.reservation.common.confirmation import explicit_confirmation
 from services.flow.reservation.study_room.availability import (
     resolve_study_room_availability,
 )
@@ -8,7 +9,9 @@ from services.flow.reservation.study_room.generation import (
     generate_study_room_ai_message,
 )
 from services.flow.reservation.study_room.llm_structured import (
+    DEFAULT_STUDY_ROOM_STRUCTURED_RESULT,
     STUDY_ROOM_CHANGE_TARGETS,
+    _normalize_study_room_analysis_result,
     analyze_study_room_reservation_user_message,
 )
 from services.flow.reservation.study_room.policy import (
@@ -24,7 +27,11 @@ def extract_study_room_info_node(state: StudyRoomReservationState) -> dict:
     user_message = state.get("user_message", "") or ""
     conversation_state = state.get("conversation_state") or "greeting"
 
-    analyzed = analyze_study_room_reservation_user_message(
+    analyzed = explicit_confirmation(
+        state,
+        schema=DEFAULT_STUDY_ROOM_STRUCTURED_RESULT,
+        validator=_normalize_study_room_analysis_result,
+    ) or analyze_study_room_reservation_user_message(
         conversation_state=conversation_state,
         user_message=user_message,
         alternative_times=state.get("alternative_times") or [],

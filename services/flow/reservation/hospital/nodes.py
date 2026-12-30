@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 from llm.structured_output import apply_action_field_delta
+from services.flow.reservation.common.confirmation import explicit_confirmation
 from services.flow.reservation.hospital.availability import resolve_hospital_availability
 from services.flow.reservation.hospital.llm_structured import (
+    DEFAULT_HOSPITAL_STRUCTURED_RESULT,
     HOSPITAL_CHANGE_TARGETS,
+    _normalize_hospital_analysis_result,
     analyze_hospital_reservation_user_message,
 )
 from services.flow.reservation.hospital.policy import clear_reservation_lookup_fields
@@ -20,7 +23,13 @@ def extract_info_node(state: HospitalReservationState) -> dict:
     user_message = state.get("user_message", "") or ""
     current_state = state.get("conversation_state") or "greeting"
 
-    analysis = analyze_hospital_reservation_user_message(
+    analysis = explicit_confirmation(
+        state,
+        schema=DEFAULT_HOSPITAL_STRUCTURED_RESULT,
+        validator=_normalize_hospital_analysis_result,
+        lookup_action="confirm_reservation_info",
+        accept_action="confirm_available_time",
+    ) or analyze_hospital_reservation_user_message(
         current_state,
         user_message,
         alternative_times=state.get("alternative_times") or [],

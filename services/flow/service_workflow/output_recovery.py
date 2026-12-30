@@ -1,0 +1,114 @@
+"""Conservative normalization of incomplete collection deltas, never control turns."""
+
+import re
+from typing import Any
+
+from llm.output_recovery import complete_nullable_keys
+from llm.structured_output import optional_string
+from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
+
+# Do not salvage a partial payload when a mention could be negated or withdrawn.
+_AMBIGUOUS = re.compile(
+    r"않|아니|아닌|아닙|아닐|말고|지\s*(?:마|말|못)|정정|수정|대신|취소|철회|보류|미정|고민|없|(?:^|\s)(?:안(?!녕|전)|못)"
+)
+
+
+def _mentioned(value: str, message: str) -> bool:
+    # Avoid treating an identifier prefix or suffix as the entire identifier.
+    return bool(
+        re.search(
+            r"(?<![a-zA-Z0-9_./-])" + re.escape(value) + r"(?![a-zA-Z0-9_-]|[./][a-zA-Z0-9])",
+            message,
+        )
+    )
+
+
+# Strip only standalone counts/durations, never suffixes of an identifier.
+_MEASURE = re.compile(
+    r"(?<!\S)[0-9]+\s*(?:개|인분|잔|병|팩|줄|세트|명|시간|분|초|일|주|개월|년|시)"
+    r"(?:째|씩|만|으로|로|을|를|에|간|입니다|이요|요)?(?=$|[\s,.!?])"
+)
+
+
+def _single_identifier(value: str, message: str) -> bool:
+    """Require one explicit identifier and no competing alphanumeric tokens."""
+    if not _mentioned(value, message) or not re.search(r"[A-Za-z0-9]", value):
+        return False
+    without_measures = _MEASURE.sub("", message)
+    if not _mentioned(value, without_measures):
+        return False
+    rest = without_measures.replace(value, "", 1)
+    return not re.search(r"[A-Za-z0-9]", rest)
+
+
+def recover_collection(
+    spec: ServiceWorkflowSpec,
+    parsed: dict[str, Any],
+    state: str,
+    current: dict[str, str | None],
+    message: str,
+) -> dict[str, Any]:
+    fields = parsed.get("fields")
+    if (
+        (state == "greeting" and spec.guards)
+        or state not in {"greeting", spec.collecting_state}
+        or parsed.get("user_action") != "provide_details"
+        or parsed.get("intent") != spec.intent
+        or not isinstance(fields, dict)
+    ):
+        return parsed
+
+    pointer = parsed.get("change_field")
+    # Do not change already valid deltas or infer an edit to a stored value.
+    if (
+        set(fields) == set(spec.field_keys)
+        and "change_field" in parsed
+        and pointer is None
+        and not any(current.get(k) and v for k, v in fields.items())
+    ):
+        return parsed
+    if _AMBIGUOUS.search(message):
+        return parsed
+    candidate = complete_nullable_keys(
+        parsed,
+        expected={"intent", "user_action", "change_field", "fields"},
+        nullable={"change_field"},
+    )
+    if pointer is not None and (
+        not isinstance(pointer, str) or pointer not in fields or current.get(pointer)
+    ):
+        return parsed
+    delta = complete_nullable_keys(fields, expected=spec.field_keys, nullable=spec.field_keys)
+    identifiers = {"order_number", "model_name"} & set(spec.field_keys)
+    for key in identifiers:
+        stored = current.get(key)
+        if stored and (delta[key] or re.search(r"[A-Za-z0-9]", message)):
+            if not _single_identifier(stored, message):
+                return parsed
+    protected = {guard.field_key for guard in spec.guards}
+    for field in spec.fields:
+        key = field.key
+        value = optional_string(delta, key)
+        delta[key] = value
+        if not value:
+            continue
+        if len(value) > MAX_WORKFLOW_FIELD_LENGTH:
+            return parsed
+        if current.get(key) is not None:
+            if current[key] != value:
+                return parsed
+            delta[key] = None
+            continue
+        # Never promote a sparse prediction to a guard decision, or hide one.
+        if key in protected:
+            return parsed
+        if field.options and value not in {opt.value for opt in field.options}:
+            return parsed
+        if key in identifiers and not _single_identifier(value, message):
+            return parsed
+        if not _mentioned(field.display_value(value), message):
+            delta[key] = None
+    if pointer is not None and not delta.get(pointer):
+        return parsed
+    # Native validator still enforces at least one new value and valid field types.
+    return {**candidate, "fields": delta, "change_field": None}

@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 from llm.structured_output import apply_action_field_delta
+from services.flow.reservation.common.confirmation import explicit_confirmation
 from services.flow.reservation.restaurant.availability import resolve_restaurant_availability
 from services.flow.reservation.restaurant.generation import generate_restaurant_ai_message
 from services.flow.reservation.restaurant.llm_structured import (
+    DEFAULT_RESTAURANT_STRUCTURED_RESULT,
     RESTAURANT_CHANGE_TARGETS,
+    _normalize_restaurant_analysis_result,
     analyze_restaurant_reservation_user_message,
 )
 from services.flow.reservation.restaurant.policy import (
@@ -24,7 +27,11 @@ def extract_restaurant_info_node(state: RestaurantReservationState) -> dict:
     user_message = state.get("user_message", "") or ""
     conversation_state = state.get("conversation_state") or "greeting"
 
-    analyzed = analyze_restaurant_reservation_user_message(
+    analyzed = explicit_confirmation(
+        state,
+        schema=DEFAULT_RESTAURANT_STRUCTURED_RESULT,
+        validator=_normalize_restaurant_analysis_result,
+    ) or analyze_restaurant_reservation_user_message(
         conversation_state,
         user_message,
         alternative_times=state.get("alternative_times") or [],

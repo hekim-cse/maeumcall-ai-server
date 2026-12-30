@@ -6,6 +6,7 @@ from langgraph.graph import END, START, StateGraph
 
 from core.observability import add_observed_node
 from llm.client import complete_json_messages
+from llm.output_recovery import complete_nullable_keys
 from llm.prompt_builder import generate_prompts
 from llm.structured_output import allowed_string, complete_validated_json, optional_string
 from schemas.chat_models import ChatRequest
@@ -29,6 +30,10 @@ def _conversation_messages(turns: Any) -> list[dict[str, str]]:
 
 
 def _validate_turn_result(data: dict[str, Any]) -> dict[str, Any]:
+    if "etiquette_tip" not in data:
+        data = complete_nullable_keys(
+            data, expected={"action", "response", "etiquette_tip"}, nullable={"etiquette_tip"}
+        )
     action = allowed_string(data, "action", {"continue", "end"})
     response = optional_string(data, "response")
     if not response:

@@ -63,7 +63,11 @@ def test_graph_preserves_returned_product_and_routes_by_source(cases, case_id, d
     assert row["decision"] == decision
     assert not row["model_calls"]
     state = row["response"]["scenarioState"]
-    assert state["fields"]["product_type"] == "전자 제품"
+    expected_product = {"RS02": "전기 담요", "RS03": "무선 라벨 프린터", "RS05": "전자 계산기"}.get(
+        case_id, "전자 제품"
+    )
+    assert first["response"]["scenarioState"]["fields"]["product_type"] == expected_product
+    assert state["fields"]["product_type"] == expected_product
     assert state["fields"]["safety_status"] == status
     if decision in runner.NOTICES:
         assert row["response"]["response"] == runner.NOTICES[decision]

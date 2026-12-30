@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 from llm.structured_output import apply_action_field_delta
+from services.flow.reservation.common.confirmation import explicit_confirmation
 from services.flow.reservation.hair_salon.availability import resolve_hair_salon_availability
 from services.flow.reservation.hair_salon.generation import generate_hair_salon_ai_message
 from services.flow.reservation.hair_salon.llm_structured import (
+    DEFAULT_HAIR_SALON_STRUCTURED_RESULT,
     HAIR_SALON_CHANGE_TARGETS,
+    _normalize_hair_salon_analysis_result,
     analyze_hair_salon_reservation_user_message,
 )
 from services.flow.reservation.hair_salon.policy import get_missing_hair_salon_fields
@@ -22,7 +25,11 @@ def extract_hair_salon_info_node(state: HairSalonReservationState) -> dict:
     user_message = state.get("user_message", "") or ""
     conversation_state = state.get("conversation_state") or "greeting"
 
-    analyzed = analyze_hair_salon_reservation_user_message(
+    analyzed = explicit_confirmation(
+        state,
+        schema=DEFAULT_HAIR_SALON_STRUCTURED_RESULT,
+        validator=_normalize_hair_salon_analysis_result,
+    ) or analyze_hair_salon_reservation_user_message(
         conversation_state,
         user_message,
         alternative_times=state.get("alternative_times") or [],

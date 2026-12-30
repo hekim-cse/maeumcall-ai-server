@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from llm.huggingface_provider import complete_hf_json
+from llm.output_recovery import complete_nullable_keys
 from llm.structured_output import (
     ActionFieldRule,
     action_field_rules_json_for_state,
@@ -109,7 +110,13 @@ def analyze_professor_appointment_user_message(
         ],
         completion=complete_hf_json,
         validator=lambda parsed: _normalize_appointment_analysis_result(
-            parsed,
+            complete_nullable_keys(
+                parsed,
+                expected=DEFAULT_APPOINTMENT_STRUCTURED_RESULT,
+                nullable=PROFESSOR_APPOINTMENT_FIELD_NAMES
+                if parsed.get("user_action") == "unknown"
+                else (),
+            ),
             conversation_state=conversation_state,
         ),
         operation="professor_appointment_extraction",
