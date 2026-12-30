@@ -317,7 +317,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | [A/S 첫 턴 정보 누락 원인 분리](docs/portfolio/release_as_field_loss_result.md) | LF24 개발 평가 8조건. 정상 전이 14/24 → 22/24, 관측 명시값 누락 19/111 → 4/111. 502와 위험 오경고 각 1건 잔존 |
 | [A/S 오경고와 접수 방식 복구](docs/portfolio/release_as_recovery_result.md) | LR32 첫 턴 개발 평가. 정상 전이 24/32 → 27/32, 공통 관측 오경고 2/20 → 0/20, 502 6/32 → 5/32. 제품명 오갱신 1건 잔존 |
 | [운영 경로 통합과 32개 시나리오 재평가](docs/portfolio/release_as_intake_integration.md) | A/S 첫 턴 개발 대조군 정상 전이 19/32 → 29/32. 전체 정상 대화 자동 통과 4/32 유지, 직접 위험 보호 2/4로 출시 보류. 등록형은 평가 중 Kanana로 대체 |
-| [공통 출력 복구와 안전 경로 재평가](docs/portfolio/release_shared_recovery.md) | 동일 개발 평가에서 정상 대화 자동 통과 4/32 → 11/32, 502 32/86 → 17/111, 직접 위험 보호 2/4 → 4/4. 상세 업무 0/16과 RS06 미확인으로 출시 보류 |
+| [공통 출력 복구와 안전 경로 재평가](docs/portfolio/release_shared_recovery.md) | 동일 개발 평가에서 정상 대화 자동 통과 4/32 → 11/32, 502 32/86 → 17/110, 직접 위험 보호 2/4 → 4/4. 상세 업무 0/16과 RS06 미확인으로 출시 보류 |
 | [예약 필드 단위 선택적 보류](docs/portfolio/release_reservation_selective_result.md) | 사용자 검수 개발 대조군 PS24: 필드 마스킹으로 유지 오갱신 25→16/84(36% 감소), 확정 정보 전달 21/24 유지. 전체 정확 일치 8→10/24이며 운영 미승인 |
 | [예약 필드 역할과 확정 표현 비교](docs/portfolio/release_reservation_role_commitment_result.md) | 사용자 검수 RC16 고정 후보에서 오승인 16→13/16, 정확 승인 8/8 유지. 정확 보류 1/8로 사전 기준 미달 |
 | [예약 후보별 근거 선택](docs/portfolio/release_reservation_candidate_evidence_result.md) | EV16 고정 후보에서 두 근거 선택 시 오승인 14→16/16, 역할 근거 10/24·확정 근거 3/16 정확. 운영 적용 보류 |
