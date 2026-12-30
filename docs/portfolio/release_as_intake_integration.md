@@ -109,3 +109,74 @@ SHA=$(git rev-parse HEAD)
 ### 리뷰 수정 후 회귀 확인
 
 가정용 제품의 화재 진술, 연소 증상과 안전 부정의 충돌, 공백 필드 검증을 보완했다. 기존 적용 후 응답을 다시 재생한 결과 LR 29/32 정상 전이와 502 세 건(LR07, LR14, LR22)이 유지됐다. LF05, 06, 13–16도 6/6 정상 전이했다. 재생은 새 추론이나 전체 대화 재측정에 포함하지 않았다.
+
+기본 제품명 별칭까지 보완한 `9d423a4`에서 아래와 같이 재확인했다. 저장소 루트에서 실행하며, 비공개 기록 보유자만 재생할 수 있다. 각 디렉터리의 `result.json`과 `raw.jsonl`이 필요하다. 원시 응답의 SHA-256은 다음과 같다.
+
+- release-as-intake-lr32 (on) `81cd1b52762a34e0a0a48a0131ae19261c1ea981ce1214f6509bcfadc10ef58b`
+- release-as-field-loss-lf24 (ABC) `17db1a96d9f88a0e1d8c186f6b8eddffffb2c5256b0f95650c5a02362832c889`
+
+```sh
+PYTHONPATH=. HF_LOCAL_MODEL_ENABLED=0 .venv/bin/python - <<'PY'
+import json, os, logging, main, hashlib
+from pathlib import Path
+from contextlib import closing, nullcontext
+from fastapi.testclient import TestClient
+from unittest.mock import patch
+from experiments.release_schema_constraint import (
+    as_recovery_runner as lr,
+    as_field_loss_runner as lf,
+    as_first_turn_evidence_aggregate as metric,
+)
+from services.flow.service_workflow import structured
+
+logging.disable(logging.WARNING)
+with closing(TestClient(main.app, raise_server_exceptions=True)) as client:
+    for dataset, folder, arm in [
+        (lr, "release-as-intake-lr32", "on"),
+        (lf, "release-as-field-loss-lf24", "ABC"),
+    ]:
+        p = Path.home() / ".cache/maeumcall-evaluation-evidence" / folder
+        assert (
+            hashlib.sha256((p / "raw.jsonl").read_bytes()).hexdigest()
+            == json.loads((p / "result.json").read_text())["raw_sha256"]
+        )
+        cases = {c["id"]: c for c in dataset.inputs(json.loads(lr.eg.route.PROTOCOL.read_bytes()))}
+        rs = [
+            r
+            for r in map(json.loads, (p / "raw.jsonl").open())
+            if r["arm"] == arm
+            and (dataset == lr or r["id"] in ["LF05", "LF06", "LF13", "LF14", "LF15", "LF16"])
+        ]
+        for active in [True]:
+            output = []
+            for r in rs:
+                calls = iter(r["model_calls"])
+
+                def provider(_):
+                    v = next(calls, None)
+                    if v is None:
+                        raise AssertionError("no completion " + r["id"])
+                    return v["raw"]
+
+                with (
+                    nullcontext()
+                    if active
+                    else patch.object(structured, "is_initial_intake", return_value=False)
+                ):
+                    out = lr.eg.route.seed(client, cases[r["id"]], provider=provider)
+                output.append(out)
+            s = metric._score(output, dataset.reviewed_cases())
+            print(
+                folder,
+                active,
+                s["transition"],
+                s["risk_miss"],
+                s["false_alarm"],
+                s["502"],
+                s["fields"],
+                [o["id"] for o in output if o["http_status"] == 502],
+            )
+            if active:
+                print(s["errors"])
+PY
+```
