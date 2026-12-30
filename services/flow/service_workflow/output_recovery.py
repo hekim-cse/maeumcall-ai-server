@@ -8,7 +8,9 @@ from llm.structured_output import optional_string
 from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
 
 # Do not salvage a partial payload when a mention could be negated or withdrawn.
-_AMBIGUOUS = re.compile(r"않|아니|아닌|아닙|말고|취소|철회|보류|미정|고민|없|(?:^|\s)(?:안|못)\s*")
+_AMBIGUOUS = re.compile(
+    r"않|아니|아닌|아닙|말고|취소|철회|보류|미정|고민|없|(?:^|\s)(?:안(?!녕|전)|못)"
+)
 
 
 def _mentioned(value: str, message: str) -> bool:

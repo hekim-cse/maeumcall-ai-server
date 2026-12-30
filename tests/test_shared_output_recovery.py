@@ -45,7 +45,7 @@ def test_collection_revalidates_partial_evidence(monkeypatch):
             spec,
             conversation_state=spec.collecting_state,
             current_fields=dict.fromkeys(spec.field_keys) | current,
-            user_message="Q-624의 메뉴 옵션을 변경하고 싶어요.",
+            user_message="안녕하세요. Q-624의 메뉴 옵션을 변경하고 싶어요.",
         )
 
     out = analyze(order_number="Q-624")
