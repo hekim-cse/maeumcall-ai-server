@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from services.flow.service_workflow import intake_recovery, structured
 from services.flow.service_workflow.contracts import ServiceWorkflowSpec
 from services.flow.service_workflow.safety import has_explicit_safety_issue
 from services.flow.service_workflow.state import ServiceWorkflowState
@@ -27,7 +28,13 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 guard.field_key == "safety_status" and guard.value == "safety_issue"
                 for guard in spec.guards
             )
-            and has_explicit_safety_issue(state.get("user_message") or "")
+            and (
+                has_explicit_safety_issue(state.get("user_message") or "")
+                or (
+                    structured.is_initial_intake(spec, current_state, current_fields)
+                    and intake_recovery.explicit_fire(state.get("user_message") or "")
+                )
+            )
         ):
             return {
                 "intent": spec.intent,

@@ -13,6 +13,11 @@ from services.flow.support.contracts import SERVICE_REQUEST_SPEC as SPEC
 
 
 def test_reject_archive_drift(tmp_path, monkeypatch):
+    with pytest.raises(ValueError, match="prompt source drift"):
+        replay._read(tmp_path)
+    # Isolate archive checks from the frozen pre-integration source check.
+    monkeypatch.setattr(replay, "_SOURCES", ())
+    monkeypatch.setattr(replay, "_SOURCE_HASH", hashlib.sha256(b"").hexdigest())
     receipt = tmp_path / "result.json"
     receipt.write_text(json.dumps({"raw_sha256": "wrong"}))
     with pytest.raises(ValueError, match="receipt"):
