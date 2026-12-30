@@ -61,3 +61,29 @@ def test_collection_revalidates_partial_evidence(monkeypatch):
     data["fields"]["extra"] = None
     with pytest.raises(AIResponseValidationError):
         analyze()
+
+
+@pytest.mark.parametrize(
+    "message,order,change",
+    [
+        ("Q-624입니다.", "Q-62", None),
+        ("Q-624입니다.", "624", None),
+        ("Q-624 메뉴 옵션은 안 바꿉니다.", "Q-624", "menu_option"),
+        ("Q-624입니다.", "Q-624", "   "),
+    ],
+)
+def test_incomplete_delta_cannot_confirm_ambiguous_input(message, order, change):
+    from services.flow.delivery.contracts import ORDER_CHANGE_SPEC as spec
+    from services.flow.service_workflow.output_recovery import recover_collection
+    from services.flow.service_workflow.structured import _validate_analysis
+
+    data = {
+        "intent": spec.intent,
+        "user_action": "provide_details",
+        "fields": {"order_number": order, "change_type": change},
+        "change_field": "change_type" if change else None,
+    }
+    current = dict.fromkeys(spec.field_keys)
+    candidate = recover_collection(spec, data, "greeting", current, message)
+    with pytest.raises(ValueError):
+        _validate_analysis(spec, candidate, conversation_state="greeting", current_fields=current)

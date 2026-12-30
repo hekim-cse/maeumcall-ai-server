@@ -1,10 +1,19 @@
 """Conservative normalization of incomplete collection deltas, never control turns."""
 
+import re
 from typing import Any
 
 from llm.output_recovery import complete_nullable_keys
 from llm.structured_output import optional_string
 from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
+
+# Do not salvage a partial payload when a mention could be negated or withdrawn.
+_AMBIGUOUS = re.compile(r"않|아니|아닌|아닙|말고|취소|철회|보류|미정|고민|없|(?:^|\s)(?:안|못)\s*")
+
+
+def _mentioned(value: str, message: str) -> bool:
+    # Avoid treating an identifier prefix or suffix as the entire identifier.
+    return bool(re.search(r"(?<![a-zA-Z0-9_-])" + re.escape(value) + r"(?![a-zA-Z0-9_-])", message))
 
 
 def recover_collection(
@@ -33,6 +42,8 @@ def recover_collection(
         and not any(current.get(k) and v for k, v in fields.items())
     ):
         return parsed
+    if _AMBIGUOUS.search(message):
+        return parsed
     candidate = complete_nullable_keys(
         parsed,
         expected={"intent", "user_action", "change_field", "fields"},
@@ -47,6 +58,7 @@ def recover_collection(
     for field in spec.fields:
         key = field.key
         value = optional_string(delta, key)
+        delta[key] = value
         if not value:
             continue
         if len(value) > MAX_WORKFLOW_FIELD_LENGTH:
@@ -61,7 +73,7 @@ def recover_collection(
             return parsed
         if field.options and value not in {opt.value for opt in field.options}:
             return parsed
-        if field.display_value(value) not in message:
+        if not _mentioned(field.display_value(value), message):
             delta[key] = None
     if pointer is not None and not delta.get(pointer):
         return parsed
