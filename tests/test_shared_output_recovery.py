@@ -99,6 +99,7 @@ def test_incomplete_delta_cannot_confirm_ambiguous_input(message, order, change)
     [
         "주문번호를 Q-625로 정정해 주세요. 메뉴 옵션을 변경해 주세요.",
         "Q-625로 바꿔 주세요. 메뉴 옵션도요.",
+        "Q-624에서 Q-625로 바꿔 주세요. 메뉴 옵션도 변경해 주세요.",
     ],
 )
 def test_copied_identifier_cannot_mask_edit(message):

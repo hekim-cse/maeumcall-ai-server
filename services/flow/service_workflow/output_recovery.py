@@ -23,6 +23,16 @@ def _mentioned(value: str, message: str) -> bool:
     )
 
 
+def _single_identifier(value: str, message: str) -> bool:
+    """Require one explicit identifier and no competing alphanumeric tokens."""
+    if not _mentioned(value, message) or not re.search(r"[A-Za-z0-9]", value):
+        return False
+    rest = message.replace(value, "", 1)
+    # A standalone elapsed duration (e.g. 40분째) is not a competing order number.
+    rest = re.sub(r"(?<!\S)[0-9]+(?:분|시간)째(?=\s|$)", "", rest)
+    return not re.search(r"[A-Za-z0-9]", rest)
+
+
 def recover_collection(
     spec: ServiceWorkflowSpec,
     parsed: dict[str, Any],
@@ -61,6 +71,12 @@ def recover_collection(
     ):
         return parsed
     delta = complete_nullable_keys(fields, expected=spec.field_keys, nullable=spec.field_keys)
+    identifiers = {"order_number", "model_name"} & set(spec.field_keys)
+    for key in identifiers:
+        stored = current.get(key)
+        if stored and (delta[key] or re.search(r"[A-Za-z0-9]", message)):
+            if not _single_identifier(stored, message):
+                return parsed
     protected = {guard.field_key for guard in spec.guards}
     for field in spec.fields:
         key = field.key
@@ -73,14 +89,14 @@ def recover_collection(
         if current.get(key) is not None:
             if current[key] != value:
                 return parsed
-            if key in {"order_number", "model_name"} and not _mentioned(value, message):
-                return parsed
             delta[key] = None
             continue
         # Never promote a sparse prediction to a guard decision, or hide one.
         if key in protected:
             return parsed
         if field.options and value not in {opt.value for opt in field.options}:
+            return parsed
+        if key in identifiers and not _single_identifier(value, message):
             return parsed
         if not _mentioned(field.display_value(value), message):
             delta[key] = None
