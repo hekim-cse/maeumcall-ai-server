@@ -4,7 +4,7 @@ from collections.abc import Callable
 from typing import Any
 
 from services.flow.service_workflow import intake_recovery, intake_safety, structured
-from services.flow.service_workflow.contracts import ServiceWorkflowSpec
+from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
 from services.flow.service_workflow.safety import has_explicit_safety_issue
 from services.flow.service_workflow.state import ServiceWorkflowState
 from services.flow.service_workflow.structured import analyze_service_workflow_message
@@ -29,8 +29,13 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 "user_action": "provide_details",
                 "change_field": None,
             }
-        elif followup and intake_safety.separate_smoke(message, target):
-            analyzed = {"fields": {}, "user_action": "unknown", "change_field": None}
+        elif followup and (symptom := intake_safety.separate_smoke_symptom(message, target)):
+            supply = current_fields["symptom"] is None and len(symptom) <= MAX_WORKFLOW_FIELD_LENGTH
+            analyzed = {
+                "fields": {"symptom": symptom} if supply else {},
+                "user_action": "provide_details" if supply else "unknown",
+                "change_field": None,
+            }
         elif (
             current_state
             in {"greeting", spec.collecting_state, spec.confirming_state, spec.ready_state}
@@ -215,10 +220,11 @@ def build_decide_node(spec: ServiceWorkflowSpec) -> Node:
 def _separate_warning(spec: ServiceWorkflowSpec, state: ServiceWorkflowState) -> bool:
     return (
         spec.graph_name == "support_service_request"
-        and state.get("conversation_state") == spec.collecting_state
-        and intake_safety.separate_smoke(
+        and state.get("conversation_state") in (spec.collecting_state, spec.confirming_state)
+        and intake_safety.separate_smoke_symptom(
             state.get("user_message") or "", (state.get("fields") or {}).get("product_type")
         )
+        is not None
     )
 
 
@@ -228,14 +234,16 @@ def build_response_node(spec: ServiceWorkflowSpec) -> Node:
         fields = _normalized_fields(spec, state.get("fields"))
         missing_fields = state.get("missing_fields") or []
 
-        if _separate_warning(spec, state):
-            message = intake_safety.OTHER_WARNING
+        if conversation_state == spec.collecting_state and _separate_warning(spec, state):
+            message = intake_safety.OTHER_WARNING + intake_safety.OTHER_QUESTION
         elif conversation_state == spec.collecting_state:
             missing_key = missing_fields[0] if missing_fields else spec.field_keys[0]
             message = _field(spec, missing_key).question
         elif conversation_state == spec.confirming_state:
             summary = _field_summary(spec, fields)
             message = f"{spec.confirmation_prefix} {summary}. 맞습니까?"
+            if _separate_warning(spec, state):
+                message = intake_safety.OTHER_WARNING + "안전이 확보되면 확인해 주세요. " + message
         elif conversation_state == spec.ready_state:
             message = spec.ready_message_for(fields)
         elif conversation_state == spec.completed_state:
@@ -260,7 +268,7 @@ def build_replies_node(spec: ServiceWorkflowSpec) -> Node:
     def attach(state: ServiceWorkflowState) -> dict[str, Any]:
         conversation_state = state.get("conversation_state") or spec.collecting_state
         missing_fields = state.get("missing_fields") or []
-        if _separate_warning(spec, state):
+        if conversation_state == spec.collecting_state and _separate_warning(spec, state):
             replies = list(intake_safety.OTHER_REPLIES)
         elif conversation_state == spec.collecting_state:
             missing_key = missing_fields[0] if missing_fields else spec.field_keys[0]

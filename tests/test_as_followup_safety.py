@@ -75,7 +75,9 @@ def test_safety_followup(monkeypatch, product, message, protect):
         assert "사용과 충전" in body["response"]
     else:
         assert body["conversationState"] == SPEC.collecting_state
-        assert body["scenarioState"]["fields"] == fields
+        symptom = "화면 숫자만 안 보여요" if product == "전자 계산기" else "영상만 안 나옵니다"
+        assert body["scenarioState"]["fields"] == fields | {"symptom": symptom}
+        assert body["scenarioState"]["user_action"] == "provide_details"
         assert "다른 기기" in body["response"]
         assert "위험 징후" in body["response"]
         assert body["recommendedReplies"] == list(intake_safety.OTHER_REPLIES)
@@ -113,9 +115,48 @@ def test_do_not_swallow_extra_details(message):
         ("전자계산기", "계산기"),
         ("TV", "텔레비전"),
         ("무선 라벨 프린터", "프린터"),
+        ("무선 라벨 프린터", "라벨기"),
+        ("라벨기", "무선 라벨 프린터"),
         ("기타", "냉장고"),
     ],
 )
 def test_unknown_or_synonymous_product_cannot_disable_guard(product, other):
     message = f"옆자리 {other}에서 연기가 납니다. 이 {product}는 화면만 안 보여요."
-    assert not intake_safety.separate_smoke(message, product)
+    assert intake_safety.separate_smoke_symptom(message, product) is None
+
+
+def test_existing_symptom_is_never_replaced():
+    fields = dict.fromkeys(SPEC.field_keys) | {
+        "product_type": "전자 계산기",
+        "symptom": "버튼이 흔들려요",
+    }
+    state = nodes.build_extract_node(SPEC)(
+        {
+            "conversation_state": SPEC.collecting_state,
+            "fields": fields,
+            "user_message": "옆자리 제습기에서 연기가 납니다. 이 계산기는 화면 숫자만 안 보여요.",
+        }
+    )
+    assert state["fields"] == fields
+    assert state["user_action"] == "unknown"
+
+
+def test_other_warning_survives_last_missing_field():
+    fields = dict.fromkeys(SPEC.field_keys, "확인") | {
+        "product_type": "전자 계산기",
+        "symptom": None,
+        "safety_status": "no_safety_issue",
+        "service_channel": "onsite",
+    }
+    state = {
+        "conversation_state": SPEC.collecting_state,
+        "fields": fields,
+        "user_message": "옆자리 제습기에서 연기가 납니다. 이 계산기는 화면 숫자만 안 보여요.",
+    }
+    state.update(nodes.build_extract_node(SPEC)(state))
+    state.update(nodes.build_decide_node(SPEC)(state))
+    assert state["conversation_state"] == SPEC.confirming_state
+    assert state["fields"] == fields | {"symptom": "화면 숫자만 안 보여요"}
+    message = nodes.build_response_node(SPEC)(state)["ai_message"]
+    assert "다른 기기" in message
+    assert SPEC.confirmation_prefix in message

@@ -9,13 +9,18 @@ from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, 
 
 # Do not salvage a partial payload when a mention could be negated or withdrawn.
 _AMBIGUOUS = re.compile(
-    r"않|아니|아닌|아닙|말고|취소|철회|보류|미정|고민|없|(?:^|\s)(?:안(?!녕|전)|못)"
+    r"않|아니|아닌|아닙|아닐|말고|지\s*(?:마|말|못)|정정|수정|대신|취소|철회|보류|미정|고민|없|(?:^|\s)(?:안(?!녕|전)|못)"
 )
 
 
 def _mentioned(value: str, message: str) -> bool:
     # Avoid treating an identifier prefix or suffix as the entire identifier.
-    return bool(re.search(r"(?<![a-zA-Z0-9_-])" + re.escape(value) + r"(?![a-zA-Z0-9_-])", message))
+    return bool(
+        re.search(
+            r"(?<![a-zA-Z0-9_./-])" + re.escape(value) + r"(?![a-zA-Z0-9_-]|[./][a-zA-Z0-9])",
+            message,
+        )
+    )
 
 
 def recover_collection(
@@ -67,6 +72,8 @@ def recover_collection(
             return parsed
         if current.get(key) is not None:
             if current[key] != value:
+                return parsed
+            if key in {"order_number", "model_name"} and not _mentioned(value, message):
                 return parsed
             delta[key] = None
             continue

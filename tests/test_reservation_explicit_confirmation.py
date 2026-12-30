@@ -42,7 +42,6 @@ def test_lookup_never_confirms_reservation(extract):
     "stage,availability,reference,outcome",
     [
         ("confirming_info", None, "오후 5시", "lookup"),
-        ("confirming_info", None, "오후 6시", "hold"),
         ("reservation_available", "available", "오후 5시", "accept"),
         ("reservation_available", "available", "오후 6시", "hold"),
         ("reservation_available", "available", None, "hold"),
@@ -97,3 +96,52 @@ def test_no_override_on_ambiguous_or_retracted_turn(monkeypatch, message):
         )["user_action"]
         == "unknown"
     )
+
+
+@pytest.mark.parametrize(
+    "requested,offered,accept",
+    [
+        ("저녁 6시", "오후 6시", True),
+        ("오후 6시 반", "저녁 6시 30분", True),
+        ("오후 6시", "18:00", True),
+        ("오전 12시", "00:00", True),
+        ("오후 12시", "12:00", True),
+        ("저녁 12시", "12:00", False),
+        ("저녁 12시", "저녁 12시", False),
+        ("오전 6시", "저녁 6시", False),
+        ("저녁 6시", "오후 6시 30분", False),
+        ("오후 6시", "6시", False),
+    ],
+)
+def test_offered_clock_equivalence(extract, requested, offered, accept):
+    state = {
+        "conversation_state": "reservation_available",
+        "availability_status": "available",
+        "available_time": offered,
+        "user_message": f"{requested}로 예약해 주세요.",
+    }
+    result = extract(state)
+    action = "confirm_available_time" if extract is extract_info_node else "confirm_reservation"
+    assert result["user_action"] == (action if accept else "unknown")
+    assert state["available_time"] == offered
+
+
+@pytest.mark.parametrize("reference", ["오후 6시", "5시", None])
+def test_new_time_during_confirmation_goes_to_change_analysis(monkeypatch, reference):
+    from services.flow.reservation.study_room import nodes
+
+    def analyze(conversation_state, user_message, alternative_times):
+        assert conversation_state == "confirming_info"
+        assert user_message == "오후 5시로 예약해 주세요."
+        return {"user_action": "change_start_time", "start_time": "오후 5시"}
+
+    monkeypatch.setattr(nodes, "analyze_study_room_reservation_user_message", analyze)
+    result = extract_study_room_info_node(
+        {
+            "conversation_state": "confirming_info",
+            "start_time": reference,
+            "user_message": "오후 5시로 예약해 주세요.",
+        }
+    )
+    assert result["user_action"] == "change_start_time"
+    assert result["start_time"] == "오후 5시"

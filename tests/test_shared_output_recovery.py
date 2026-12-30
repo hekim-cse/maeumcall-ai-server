@@ -68,6 +68,11 @@ def test_collection_revalidates_partial_evidence(monkeypatch):
     [
         ("Q-624입니다.", "Q-62", None),
         ("Q-624입니다.", "624", None),
+        ("Q.624의 메뉴를", "624", None),
+        ("Q/624의 메뉴를", "624", None),
+        ("Q.624의 메뉴를", "Q", None),
+        ("Q/624의 메뉴를", "Q", None),
+        ("Q-624 메뉴 옵션을 변경하지 마세요.", "Q-624", "menu_option"),
         ("Q-624 메뉴 옵션은 안 바꿉니다.", "Q-624", "menu_option"),
         ("Q-624입니다.", "Q-624", "   "),
     ],
@@ -87,3 +92,23 @@ def test_incomplete_delta_cannot_confirm_ambiguous_input(message, order, change)
     candidate = recover_collection(spec, data, "greeting", current, message)
     with pytest.raises(ValueError):
         _validate_analysis(spec, candidate, conversation_state="greeting", current_fields=current)
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "주문번호를 Q-625로 정정해 주세요. 메뉴 옵션을 변경해 주세요.",
+        "Q-625로 바꿔 주세요. 메뉴 옵션도요.",
+    ],
+)
+def test_copied_identifier_cannot_mask_edit(message):
+    from services.flow.delivery.contracts import ORDER_CHANGE_SPEC as spec
+    from services.flow.service_workflow.output_recovery import recover_collection
+
+    current = dict.fromkeys(spec.field_keys) | {"order_number": "Q-624"}
+    original = {
+        "intent": spec.intent,
+        "fields": {"order_number": "Q-624", "change_type": "menu_option"},
+        "user_action": "provide_details",
+    }
+    assert recover_collection(spec, original, spec.collecting_state, current, message) is original

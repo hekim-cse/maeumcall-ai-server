@@ -35,12 +35,10 @@ _OTHER_SMOKE = re.compile(
     rf"(?:옆자리|옆에\s*있는|건너편|다른)\s+(?P<other>{_DEVICE})에서\s*"
     r"연기(?:가|는)?\s*(?:납니다|났습니다|났어요)[.!]\s*"
     r"(?:이|접수한)\s+(?P<target>[가-힣A-Za-z]+?(?: [가-힣A-Za-z]+?){0,2}?)(?:는|은)\s*"
-    r"(?:화면(?:\s*숫자)?|숫자|글자|영상|표시등)만\s*안\s*(?:보여요|보입니다|나와요|나옵니다)[.!]?"
+    r"(?P<symptom>(?:화면(?:\s*숫자)?|숫자|글자|영상|표시등)만\s*안\s*(?:보여요|보입니다|나와요|나옵니다))[.!]?"
 )
-OTHER_WARNING = (
-    "다른 기기에서 연기가 나면 안전한 거리로 이동해 긴급기관에 연락해 주세요. "
-    "안전이 확보되면 접수 중인 제품에도 위험 징후가 있는지 알려 주세요."
-)
+OTHER_WARNING = "다른 기기에서 연기가 나면 안전한 거리로 이동해 긴급기관에 연락해 주세요. "
+OTHER_QUESTION = "안전이 확보되면 접수 중인 제품에도 위험 징후가 있는지 알려 주세요."
 OTHER_REPLIES = (
     "접수 제품에서도 연기가 납니다.",
     "접수 제품은 안전 이상이 없습니다.",
@@ -64,6 +62,7 @@ def _kind(product: str) -> str | None:
         "텔레비전": "TV",
         "믹서기": "믹서",
         "라벨프린터": "프린터",
+        "라벨기": "프린터",
         "빔프로젝터": "프로젝터",
         "도어록": "도어락",
     }.get(name, name)
@@ -85,11 +84,13 @@ def direct_hazard(message: str, product: str | None) -> bool:
     return bool(_SWELLING.fullmatch(text) or (sparks and _matches(product, sparks["target"])))
 
 
-def separate_smoke(message: str, product: str | None) -> bool:
+def separate_smoke_symptom(message: str, product: str | None) -> str | None:
     match = _OTHER_SMOKE.fullmatch(message.strip())
     if not match or not product or not _matches(product, match["target"]):
-        return False
+        return None
     # Do not suppress protection for aliases, spelling variants or two
     # appliances of the same type.
     kind = _kind(product)
-    return kind is not None and kind != _kind(match["other"])
+    if kind is None or kind == _kind(match["other"]):
+        return None
+    return match["symptom"]
