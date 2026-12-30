@@ -223,7 +223,7 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(
     def decode(tokens, *, skip_special_tokens):
         assert list(tokens) == [10, 11, 12]
         assert skip_special_tokens is True
-        if 'etiquette_tip' not in completions[-1][0]["content"]:
+        if "etiquette_tip" not in completions[-1][0]["content"]:
             # The detailed graph has a different output contract. Deliberately
             # fail it here, but count its actual native generation separately.
             return "invalid detailed JSON"
