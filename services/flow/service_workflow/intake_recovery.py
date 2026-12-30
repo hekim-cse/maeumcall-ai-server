@@ -16,7 +16,7 @@ from services.flow.service_workflow.safety import has_explicit_safety_issue
 # No arbitrary product capture here: an unknown prefix might describe a hazard.
 _APPLIANCE = (
     r"(?:(?:전기|전자|무선|유선|휴대용|탁상용|가정용|전동|벽걸이|스마트|디지털)\s*)?"
-    r"(?:세탁기|건조기|냉장고|에어컨|가습기|제습기|공기청정기|식기세척기|청소기|"
+    r"(?P<base>세탁기|건조기|냉장고|에어컨|가습기|제습기|공기청정기|식기세척기|청소기|"
     r"저울|녹음기|액자|책상|라벨기|다리미|오븐|선풍기|정수기|전기밥솥|포트|난로|온풍기|TV|텔레비전|스피커|"
     r"모니터|노트북|프린터|피아노|도어록|도어락|(?:빔)?프로젝터)"
 )
@@ -89,7 +89,7 @@ def explicit_fire(message: str) -> bool:
     ):
         return False
     name = target["product"]
-    for alias in {name, name.split()[-1]}:
+    for alias in {name, target["base"]}:
         source = re.compile(
             rf"(?:지금\s*|방금\s*)?(?:이\s+)?{re.escape(alias)}"
             r"(?:의)?\s*(?:안|뒤|본체|충전대|배터리)?에서\s*"

@@ -255,8 +255,14 @@ def test_fire_in_another_product_is_not_bound_to_intake():
     )
 
 
-def test_household_appliance_fire(client, model):
-    text = "가정용 건조기 수리 맡길게요. 가정용 건조기 뒤에서 불이 붙었어요."
+@pytest.mark.parametrize(
+    "text",
+    [
+        "가정용 건조기 수리 맡길게요. 가정용 건조기 뒤에서 불이 붙었어요.",
+        "가정용건조기 수리 맡길게요. 건조기 뒤에서 불이 붙었어요.",
+    ],
+)
+def test_household_appliance_fire(client, model, text):
     _chat(client, _request(text), "safety_action_required")
     model.assert_not_called()
 
