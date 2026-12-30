@@ -1,0 +1,99 @@
+import pytest
+
+from services.flow.reservation.hair_salon.nodes import extract_hair_salon_info_node
+from services.flow.reservation.hospital.nodes import extract_info_node
+from services.flow.reservation.restaurant.nodes import extract_restaurant_info_node
+from services.flow.reservation.study_room.nodes import extract_study_room_info_node
+
+
+@pytest.fixture(
+    params=[
+        extract_info_node,
+        extract_hair_salon_info_node,
+        extract_restaurant_info_node,
+        extract_study_room_info_node,
+    ]
+)
+def extract(request, monkeypatch):
+    def no_model(*args, **kwargs):
+        pytest.fail("explicit controls must not call the model")
+
+    monkeypatch.setattr(
+        request.param.__module__.replace(".nodes", ".llm_structured") + ".complete_hf_json",
+        no_model,
+    )
+    return request.param
+
+
+def test_lookup_never_confirms_reservation(extract):
+    turn = extract(
+        {
+            "conversation_state": "confirming_info",
+            "user_message": "예, 맞아요! 예약 가능 여부를 조회해 주세요.",
+        }
+    )
+    assert turn["user_action"] == (
+        "confirm_reservation_info" if extract is extract_info_node else "confirm"
+    )
+    assert not turn.get("reservation_confirmed")
+
+
+@pytest.mark.parametrize(
+    "stage,availability,reference,outcome",
+    [
+        ("confirming_info", None, "오후 5시", "lookup"),
+        ("confirming_info", None, "오후 6시", "hold"),
+        ("reservation_available", "available", "오후 5시", "accept"),
+        ("reservation_available", "available", "오후 6시", "hold"),
+        ("reservation_available", "available", None, "hold"),
+        ("reservation_available", None, "오후 5시", "hold"),
+    ],
+)
+def test_explicit_time_requires_an_offer_to_accept(
+    extract, stage, availability, reference, outcome
+):
+    key = "start_time" if extract is extract_study_room_info_node else "time"
+    result = extract(
+        {
+            "conversation_state": stage,
+            key: reference,
+            "user_message": "네, 오후 5시로 예약해 주세요.",
+            "available_time": reference if availability else None,
+            "availability_status": availability,
+        }
+    )
+    hospital = extract is extract_info_node
+    assert (
+        result["user_action"]
+        == {
+            "lookup": "confirm_reservation_info" if hospital else "confirm",
+            "hold": "unknown",
+            "accept": "confirm_available_time" if hospital else "confirm_reservation",
+        }[outcome]
+    )
+    assert result[key] == reference
+    assert result["selected_time"] is None
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "오후 5시로 예약해 주세요. 아, 일단 보류할게요.",
+        "네, 오후 5시로 예약해 주세요?",
+        "맞습니다. 예약 가능한지 확인해 주세요. 날짜를 바꾸겠습니다.",
+        "예약 가능한지 확인해 주세요.",
+    ],
+)
+def test_no_override_on_ambiguous_or_retracted_turn(monkeypatch, message):
+    from services.flow.reservation.hospital import nodes
+
+    def analyze(*args, **kwargs):
+        return {"user_action": "unknown"}
+
+    monkeypatch.setattr(nodes, "analyze_hospital_reservation_user_message", analyze)
+    assert (
+        extract_info_node(
+            {"conversation_state": "confirming_info", "time": "오후 5시", "user_message": message}
+        )["user_action"]
+        == "unknown"
+    )

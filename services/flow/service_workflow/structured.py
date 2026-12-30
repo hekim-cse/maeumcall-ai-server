@@ -18,6 +18,7 @@ from services.flow.service_workflow.contracts import (
     FieldContract,
     ServiceWorkflowSpec,
 )
+from services.flow.service_workflow.output_recovery import recover_collection
 from services.flow.service_workflow.structured_contract import (
     build_service_workflow_turn_contract,
     validate_service_workflow_turn_delta,
@@ -91,6 +92,10 @@ def analyze_service_workflow_message(
     def validate_turn(parsed):
         if is_initial_intake(spec, conversation_state, current_fields):
             parsed = intake_recovery.recover_first_turn(parsed, user_message, spec.field_keys)
+        else:
+            parsed = recover_collection(
+                spec, parsed, conversation_state, current_fields, user_message
+            )
         return _validate_analysis(
             spec, parsed, conversation_state=conversation_state, current_fields=current_fields
         )

@@ -1,0 +1,63 @@
+import pytest
+
+from services.flow.scenario.graph import _validate_turn_result
+
+
+@pytest.mark.parametrize("action", ["continue", "end"])
+def test_missing_tip_does_not_change_model_decision(action):
+    data = {"action": action, "response": "알겠습니다."}
+    assert _validate_turn_result(data) == {**data, "etiquette_tip": None}
+    assert "etiquette_tip" not in data
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"action": "continue"},
+        {"response": "네"},
+        {"action": "continue", "response": "네", "tip": "오타"},
+        {"action": "continue", "response": "네", "etiquette_tip": False},
+        {"action": "maybe", "response": "네"},
+        {"action": "end", "response": "  "},
+    ],
+)
+def test_missing_tip_never_masks_other_errors(data):
+    with pytest.raises(ValueError):
+        _validate_turn_result(data)
+
+
+def test_collection_revalidates_partial_evidence(monkeypatch):
+    import json
+
+    from llm.errors import AIResponseValidationError
+    from services.flow.delivery.contracts import ORDER_CHANGE_SPEC as spec
+    from services.flow.service_workflow import structured
+
+    data = {
+        "intent": spec.intent,
+        "user_action": "provide_details",
+        "fields": {"order_number": "Q-624", "change_type": "menu_option"},
+    }
+    monkeypatch.setattr(structured, "complete_hf_json", lambda _: json.dumps(data))
+
+    def analyze(**current):
+        return structured.analyze_service_workflow_message(
+            spec,
+            conversation_state=spec.collecting_state,
+            current_fields=dict.fromkeys(spec.field_keys) | current,
+            user_message="Q-624의 메뉴 옵션을 변경하고 싶어요.",
+        )
+
+    out = analyze(order_number="Q-624")
+    assert out["fields"] == dict.fromkeys(spec.field_keys) | {"change_type": "menu_option"}
+    with pytest.raises(AIResponseValidationError):
+        analyze(order_number="old")
+    data["change_field"] = "change_type"
+    assert analyze()["change_field"] is None
+    data["fields"]["change_type"] = "bogus"
+    with pytest.raises(AIResponseValidationError):
+        analyze()
+    data["fields"]["change_type"] = "menu_option"
+    data["fields"]["extra"] = None
+    with pytest.raises(AIResponseValidationError):
+        analyze()

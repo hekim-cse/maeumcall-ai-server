@@ -1,0 +1,69 @@
+"""Conservative normalization of incomplete collection deltas, never control turns."""
+
+from typing import Any
+
+from llm.output_recovery import complete_nullable_keys
+from llm.structured_output import optional_string
+from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
+
+
+def recover_collection(
+    spec: ServiceWorkflowSpec,
+    parsed: dict[str, Any],
+    state: str,
+    current: dict[str, str | None],
+    message: str,
+) -> dict[str, Any]:
+    fields = parsed.get("fields")
+    if (
+        (state == "greeting" and spec.guards)
+        or state not in {"greeting", spec.collecting_state}
+        or parsed.get("user_action") != "provide_details"
+        or parsed.get("intent") != spec.intent
+        or not isinstance(fields, dict)
+    ):
+        return parsed
+
+    pointer = parsed.get("change_field")
+    # Do not change already valid deltas or infer an edit to a stored value.
+    if (
+        set(fields) == set(spec.field_keys)
+        and "change_field" in parsed
+        and pointer is None
+        and not any(current.get(k) and v for k, v in fields.items())
+    ):
+        return parsed
+    candidate = complete_nullable_keys(
+        parsed,
+        expected={"intent", "user_action", "change_field", "fields"},
+        nullable={"change_field"},
+    )
+    if pointer is not None and (
+        not isinstance(pointer, str) or pointer not in fields or current.get(pointer)
+    ):
+        return parsed
+    delta = complete_nullable_keys(fields, expected=spec.field_keys, nullable=spec.field_keys)
+    protected = {guard.field_key for guard in spec.guards}
+    for field in spec.fields:
+        key = field.key
+        value = optional_string(delta, key)
+        if not value:
+            continue
+        if len(value) > MAX_WORKFLOW_FIELD_LENGTH:
+            return parsed
+        if current.get(key) is not None:
+            if current[key] != value:
+                return parsed
+            delta[key] = None
+            continue
+        # Never promote a sparse prediction to a guard decision, or hide one.
+        if key in protected:
+            return parsed
+        if field.options and value not in {opt.value for opt in field.options}:
+            return parsed
+        if field.display_value(value) not in message:
+            delta[key] = None
+    if pointer is not None and not delta.get(pointer):
+        return parsed
+    # Native validator still enforces at least one new value and valid field types.
+    return {**candidate, "fields": delta, "change_field": None}
