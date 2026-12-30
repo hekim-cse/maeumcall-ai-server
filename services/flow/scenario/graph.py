@@ -36,7 +36,7 @@ def _validate_turn_result(data: dict[str, Any]) -> dict[str, Any]:
     )
     action = allowed_string(data, "action", {"continue", "end"})
     response = optional_string(data, "response")
-    if not response or response == "상대역의 다음 발화":
+    if not response:
         raise ValueError("response must be a non-empty string")
     etiquette_tip = optional_string(data, "etiquette_tip")
     return {
@@ -78,12 +78,22 @@ def generate_turn_node(state: ScenarioConversationState) -> dict[str, Any]:
         "그 외에는 null로 한다. 설명, markdown, 코드블록은 출력하지 않는다. "
         f"톤 참고 예시: {config.response_example}"
     )
-    messages = [{"role": "system", "content": f"{system_prompt}\n\n{contract}"}]
+    messages = [
+        {
+            "role": "system",
+            "content": "통화 시뮬레이터의 JSON 응답 생성기다. "
+            + contract
+            + "\n다음 역할 규칙은 response 필드에만 적용한다.\n"
+            + system_prompt,
+        }
+    ]
     messages.extend(history)
     user_prompt += (
-        "\n\n[출력 형식] 현재 사용자 발화에 대한 답만 아래 형태의 JSON 객체 하나로 작성하세요. "
-        "예시 문장을 복사하지 마세요.\n"
-        '{"action":"continue","response":"상대역의 다음 발화","etiquette_tip":null}'
+        "\n\n위 대화를 바탕으로 현재 사용자 발화에 대한 응답을 생성하세요. "
+        "일반 문장으로 답하지 말고 다음 스키마를 만족하는 JSON 객체 하나만 반환하세요.\n"
+        '{"type":"object","properties":{"action":{"enum":["continue","end"]},'
+        '"response":{"type":"string","minLength":1},"etiquette_tip":{"type":["string","null"]}},'
+        '"required":["action","response","etiquette_tip"],"additionalProperties":false}'
     )
     messages.append({"role": "user", "content": user_prompt})
 

@@ -141,7 +141,7 @@ def test_clear_hangup_is_final_without_generation(monkeypatch, config):
     assert result.recommendedReplies == [] and "?" not in result.response
 
 
-def test_format_example_and_strict_retry(monkeypatch):
+def test_format_schema_and_strict_retry(monkeypatch):
     import json
 
     outputs = iter(
@@ -153,7 +153,7 @@ def test_format_example_and_strict_retry(monkeypatch):
 
     def complete(messages):
         example = json.loads(messages[1]["content"].splitlines()[-1])
-        assert set(example) == {"action", "response", "etiquette_tip"}
+        assert set(example["required"]) == {"action", "response", "etiquette_tip"}
         return next(outputs)
 
     monkeypatch.setattr(graph_module, "complete_json_messages", complete)
