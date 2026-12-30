@@ -27,3 +27,7 @@
 ## 재현
 
 커밋 `77036c46ad9bbb5c9affe2a8fb90d5a14a1471d7`에서 [재현 환경 및 전체 실행 명령](release_as_intake_integration.md#재현)의 HF 환경 변수와 run_release_dialogue 명령을 사용한다. Kanana 1.5 2.1B Instruct 2505, MPS FP16, native. 등록형 제공자 교체는 평가에서만 적용했다. 비공개 result.json SHA-256은 `59e9fbd60a97aceed33194bb0ba722b5f615c00a86da526309ed91c6feb3bfe5`이다. registered_completions.jsonl에서 대화와 턴별 첫 생성의 검증 결과를 확인하고 local_generations.jsonl의 대화와 턴을 observations에 연결해 모델 사용 여부를 구분했다.
+
+## 리뷰 후 확인
+
+앞 문장에 다른 목적어가 있거나 답을 요구하는 표현이 남아 있으면 서버가 먼저 종료하지 않도록 보완했다. 기존 등록형 48턴에서 보완 전후 서버 종료 판정은 모두 같았다. 이 비교는 저장된 요청의 판정 재생이다. 두 실행에서 공통으로 모델을 사용한 1·2턴만 비교해도 첫 생성 JSON 통과는 0/32에서 32/32로 바뀌었다. 별도 응답 검수에서는 RD22와 RD31의 시간 불일치, RD23의 요일 불일치도 발견됐다.

@@ -26,6 +26,16 @@ _THANKS = re.compile(
 )
 
 
+_PENDING = re.compile(
+    r"부탁|알려|주세요|주십시오|해줘(?!서)|줄래|줄수|바랍니다|궁금|"
+    r"(?:나요|까요|니|는지|습니까|어때|맞아|가능해|할래|할까|되나)$"
+)
+_SIGN_OFF = re.compile(
+    r"(?:.*(?:고마워요?|감사합니다|고맙습니다|보자|잘자|즐겁게보내|잘지내)|"
+    r"(?:이따가?|내일|다음에)(?:또|다시)?(?:전화|연락)할게요?)"
+)
+
+
 def has_explicit_farewell(message: str) -> bool:
     """Reserve ambiguous messages for normal dialogue, including quoted examples."""
     if any(mark in message for mark in "?？\"'“”‘’「」"):
@@ -33,9 +43,14 @@ def has_explicit_farewell(message: str) -> bool:
     compact = "".join(message.split()).rstrip(".!。！")
     sentences = re.split(r"[.!。！]+", compact)
     final = sentences[-1]
+    if any(_PENDING.search(part) for part in sentences[:-1]):
+        return False
+    previous = sentences[-2] if len(sentences) > 1 else ""
+    if _HANG_UP.fullmatch(final) and "전화" not in final and "통화" not in final:
+        # An omitted object can refer to a habit or task in the preceding clause.
+        return not previous or bool(_SIGN_OFF.fullmatch(previous))
     if any(rule.fullmatch(final) for rule in (_HANG_UP, _FINISH_CALL, _REASONED_HANG_UP)):
         return True
-    previous = sentences[-2] if len(sentences) > 1 else ""
     if _CALL_BACK.fullmatch(final):
         return final.endswith("안녕") or bool(
             _THANKS.fullmatch(previous) or _LEAVING.fullmatch(previous)
