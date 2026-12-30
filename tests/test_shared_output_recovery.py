@@ -113,3 +113,32 @@ def test_copied_identifier_cannot_mask_edit(message):
         "user_action": "provide_details",
     }
     assert recover_collection(spec, original, spec.collecting_state, current, message) is original
+
+
+@pytest.mark.parametrize("quantity", ["2개", "2인분", "3세트", "두개"])
+def test_quantity_in_partial_order_is_not_an_identifier(quantity):
+    from services.flow.delivery.contracts import ORDER_CHANGE_SPEC as spec
+    from services.flow.service_workflow.output_recovery import recover_collection
+    from services.flow.service_workflow.structured import _validate_analysis
+
+    current = dict.fromkeys(spec.field_keys) | {"order_number": "Q-624"}
+    raw = {
+        "intent": spec.intent,
+        "user_action": "provide_details",
+        "fields": {"requested_change": quantity},
+    }
+    for prefix in ["Q-624의", "Q-624에서 Q-625로 바꾼 후"]:
+        candidate = recover_collection(
+            spec,
+            raw,
+            spec.collecting_state,
+            current,
+            f"{prefix} 수량을 {quantity}로 변경해 주세요.",
+        )
+        if "Q-625" in prefix:
+            assert candidate is raw
+        else:
+            checked = _validate_analysis(
+                spec, candidate, conversation_state=spec.collecting_state, current_fields=current
+            )
+            assert checked["fields"]["requested_change"] == quantity

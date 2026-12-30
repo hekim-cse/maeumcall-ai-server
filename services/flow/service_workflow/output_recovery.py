@@ -23,13 +23,21 @@ def _mentioned(value: str, message: str) -> bool:
     )
 
 
+# Strip only standalone counts/durations, never suffixes of an identifier.
+_MEASURE = re.compile(
+    r"(?<!\S)[0-9]+\s*(?:개|인분|잔|병|팩|줄|세트|명|시간|분|초|일|주|개월|년|시)"
+    r"(?:째|씩|만|으로|로|을|를|에|간|입니다|이요|요)?(?=$|[\s,.!?])"
+)
+
+
 def _single_identifier(value: str, message: str) -> bool:
     """Require one explicit identifier and no competing alphanumeric tokens."""
     if not _mentioned(value, message) or not re.search(r"[A-Za-z0-9]", value):
         return False
-    rest = message.replace(value, "", 1)
-    # A standalone elapsed duration (e.g. 40분째) is not a competing order number.
-    rest = re.sub(r"(?<!\S)[0-9]+(?:분|시간)째(?=\s|$)", "", rest)
+    without_measures = _MEASURE.sub("", message)
+    if not _mentioned(value, without_measures):
+        return False
+    rest = without_measures.replace(value, "", 1)
     return not re.search(r"[A-Za-z0-9]", rest)
 
 
