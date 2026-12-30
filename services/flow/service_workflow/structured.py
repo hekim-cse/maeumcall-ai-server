@@ -13,11 +13,13 @@ from llm.structured_output import (
     require_exact_keys,
 )
 from services.flow.service_workflow import intake_recovery
+from services.flow.service_workflow.collection_clauses import grounded_delta
 from services.flow.service_workflow.contracts import (
     MAX_WORKFLOW_FIELD_LENGTH,
     FieldContract,
     ServiceWorkflowSpec,
 )
+from services.flow.service_workflow.control_turn import explicit_control
 from services.flow.service_workflow.output_recovery import recover_collection
 from services.flow.service_workflow.structured_contract import (
     build_service_workflow_turn_contract,
@@ -32,6 +34,19 @@ def analyze_service_workflow_message(
     current_fields: dict[str, str | None],
     user_message: str,
 ) -> dict[str, Any]:
+    control = explicit_control(spec, conversation_state, user_message)
+    if control:
+        return _validate_analysis(
+            spec,
+            {
+                "intent": spec.intent,
+                "user_action": control,
+                "fields": dict.fromkeys(spec.field_keys),
+                "change_field": None,
+            },
+            conversation_state=conversation_state,
+            current_fields=current_fields,
+        )
     field_schema = "\n".join(_field_instruction(field) for field in spec.fields)
     current_fields_json = json.dumps(current_fields, ensure_ascii=False, sort_keys=True)
     field_keys_json = json.dumps(list(spec.field_keys), ensure_ascii=False)
@@ -93,9 +108,9 @@ def analyze_service_workflow_message(
         if is_initial_intake(spec, conversation_state, current_fields):
             parsed = intake_recovery.recover_first_turn(parsed, user_message, spec.field_keys)
         else:
-            parsed = recover_collection(
-                spec, parsed, conversation_state, current_fields, user_message
-            )
+            parsed = grounded_delta(
+                spec, conversation_state, current_fields, user_message, parsed
+            ) or recover_collection(spec, parsed, conversation_state, current_fields, user_message)
         return _validate_analysis(
             spec, parsed, conversation_state=conversation_state, current_fields=current_fields
         )

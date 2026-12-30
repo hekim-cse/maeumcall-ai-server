@@ -63,6 +63,7 @@ def _kind(product: str) -> str | None:
         "믹서기": "믹서",
         "라벨프린터": "프린터",
         "라벨기": "프린터",
+        "알람시계": "시계",
         "빔프로젝터": "프로젝터",
         "도어록": "도어락",
     }.get(name, name)
@@ -94,3 +95,23 @@ def separate_smoke_symptom(message: str, product: str | None) -> str | None:
     if kind is None or kind == _kind(match["other"]):
         return None
     return match["symptom"]
+
+
+# A specific symptom denial alone does not imply a general safety clearance.
+# Require the customer's global assertion plus a fully negated list, if any.
+_SIGN = r"(?:연기|(?:이상\s*)?발열|과열|불꽃|타는\s*냄새|배터리\s*팽창)"
+_NEGATED_REPORT = re.compile(
+    rf"(?P<product>{_DEVICE})(?:의)?\s+"
+    r"(?P<symptom>(?:소리|음량|화면|밝기|표시등)(?:이|가|은|는)?\s*"
+    r"(?:작아졌|약해졌|흐려졌|어두워졌|끊기|깜빡이))지만[, ]+"
+    r"안전(?:상)?\s*(?:이상|문제)(?:은|는|이|가)?\s*없(?:습니다|어요)"
+    rf"(?:[.!]\s*{_SIGN}(?:(?:이나|나|와|과)\s*{_SIGN})*"
+    r"(?:도|은|는|이|가)?\s*없(?:습니다|어요))?[.!]?"
+)
+
+
+def negated_report(message: str, product: str | None) -> dict[str, str] | None:
+    found = _NEGATED_REPORT.fullmatch(message.strip())
+    if not found or not product or not _matches(product, found["product"]):
+        return None
+    return {"symptom": found["symptom"], "safety_status": "no_safety_issue"}

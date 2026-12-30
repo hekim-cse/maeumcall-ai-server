@@ -5,7 +5,9 @@ from services.flow.professor.appointment.generation import (
     generate_professor_appointment_ai_message,
 )
 from services.flow.professor.appointment.llm_structured import (
+    DEFAULT_APPOINTMENT_STRUCTURED_RESULT,
     PROFESSOR_APPOINTMENT_CHANGE_TARGETS,
+    _normalize_appointment_analysis_result,
     analyze_professor_appointment_user_message,
 )
 from services.flow.professor.appointment.policy import (
@@ -15,6 +17,7 @@ from services.flow.professor.appointment.replies import (
     get_professor_appointment_recommended_replies,
 )
 from services.flow.professor.appointment.state import ProfessorAppointmentState
+from services.flow.professor.common.evidence import explicit_followup, ground_introduction
 
 
 def extract_professor_appointment_info_node(state: ProfessorAppointmentState) -> dict:
@@ -24,7 +27,9 @@ def extract_professor_appointment_info_node(state: ProfessorAppointmentState) ->
     user_message = state.get("user_message", "") or ""
     conversation_state = state.get("conversation_state") or "greeting"
 
-    analyzed = analyze_professor_appointment_user_message(
+    analyzed = explicit_followup(
+        state, DEFAULT_APPOINTMENT_STRUCTURED_RESULT, _normalize_appointment_analysis_result
+    ) or analyze_professor_appointment_user_message(
         conversation_state=conversation_state,
         user_message=user_message,
     )
@@ -35,6 +40,14 @@ def extract_professor_appointment_info_node(state: ProfessorAppointmentState) ->
         "time": state.get("time") or state.get("appointment_time"),
         "user_name": state.get("user_name"),
     }
+    if (
+        conversation_state == "greeting"
+        and not any(current_fields.values())
+        and analyzed.get("user_action") == "provide_appointment_info"
+    ):
+        analyzed = _normalize_appointment_analysis_result(
+            ground_introduction(user_message, analyzed), conversation_state=conversation_state
+        )
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},

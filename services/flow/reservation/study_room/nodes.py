@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from llm.structured_output import apply_action_field_delta
+from services.flow.reservation.common.collection_evidence import ground_collection
 from services.flow.reservation.common.confirmation import explicit_confirmation
 from services.flow.reservation.study_room.availability import (
     resolve_study_room_availability,
@@ -44,6 +45,15 @@ def extract_study_room_info_node(state: StudyRoomReservationState) -> dict:
         "user_name": state.get("user_name"),
         "selected_time": state.get("selected_time"),
     }
+    grounded = ground_collection(
+        analyzed, message=user_message, state=conversation_state, current=current_fields
+    )
+    if grounded is not analyzed:
+        analyzed = _normalize_study_room_analysis_result(
+            grounded,
+            conversation_state=conversation_state,
+            alternative_times=state.get("alternative_times") or [],
+        )
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},
