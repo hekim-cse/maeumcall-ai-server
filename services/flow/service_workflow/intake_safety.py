@@ -114,4 +114,6 @@ def negated_report(message: str, product: str | None) -> dict[str, str] | None:
     found = _NEGATED_REPORT.fullmatch(message.strip())
     if not found or not product or not _matches(product, found["product"]):
         return None
-    return {"symptom": found["symptom"], "safety_status": "no_safety_issue"}
+    stem = found["symptom"]
+    symptom = stem + ("어요" if stem.endswith("졌") else "는 증상")
+    return {"symptom": symptom, "safety_status": "no_safety_issue"}

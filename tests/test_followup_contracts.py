@@ -68,7 +68,7 @@ def test_commands_are_bound_to_state(spec):
         (
             ORDER_CHANGE_SPEC,
             "카레의 맵기를 중간맛으로 변경해 주세요.",
-            dict(requested_change="카레의 맵기를 중간맛으로 변경"),
+            dict(change_type="menu_option", requested_change="카레의 맵기를 중간맛으로 변경"),
         ),
         (
             REFUND_REDELIVERY_SPEC,
@@ -155,3 +155,35 @@ def test_existing_identifier_correction_is_not_a_new_delta():
         change_field="order_number",
     )
     assert grounded_delta(spec, spec.collecting_state, current, "기다릴게요.", raw) is None
+
+
+@pytest.mark.parametrize(
+    "identifier,category,ok",
+    [
+        ("B-52", "menu_option", True),
+        ("B-99", "menu_option", False),
+        ("B-52", "delivery_address", False),
+    ],
+)
+def test_redundant_pointer_requires_identical_category_and_identifier(identifier, category, ok):
+    spec = ORDER_CHANGE_SPEC
+    current = dict.fromkeys(spec.field_keys) | {
+        "order_number": "B-52",
+        "change_type": "menu_option",
+    }
+    raw = dict(
+        intent=spec.intent,
+        user_action="provide_details",
+        fields={"order_number": identifier, "change_type": category},
+        change_field="change_type",
+    )
+    candidate = grounded_delta(
+        spec, spec.collecting_state, current, "피자 크기를 대형으로 변경해 주세요.", raw
+    )
+    if ok:
+        assert candidate["fields"] == dict.fromkeys(spec.field_keys) | {
+            "requested_change": "피자 크기를 대형으로 변경"
+        }
+        assert candidate["change_field"] is None
+    else:
+        assert candidate is None

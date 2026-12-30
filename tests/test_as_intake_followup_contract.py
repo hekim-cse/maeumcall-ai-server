@@ -66,7 +66,7 @@ def test_whole_product_denial_keeps_fault(text):
     fields, state = _step(text, {"product_type": "전자 메트로놈"})
     assert state == SPEC.collecting_state
     assert fields["safety_status"] == "no_safety_issue"
-    assert fields["symptom"] and fields["symptom"] in text
+    assert fields["symptom"] == ("소리가 작아졌어요" if "소리" in text else "음량이 약해졌어요")
     assert fields["product_type"] == "전자 메트로놈"
     assert fields["model_name"] is None
 

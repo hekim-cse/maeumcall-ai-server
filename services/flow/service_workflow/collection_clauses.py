@@ -32,7 +32,8 @@ _ORDER = _clause(
 _RULES = {
     "delivery_order_change": (
         _clause(
-            r"(?P<requested_change>[가-힣]{1,12}(?:의)?\s+(?:매운 단계|맵기|사이즈|크기|소스)(?:는|를|을)?\s+[가-힣]{1,10}(?:으로|로)\s*변경)해\s*주세요"
+            r"(?P<requested_change>[가-힣]{1,12}(?:의)?\s+(?:매운 단계|맵기|사이즈|크기|소스)(?:는|를|을)?\s+[가-힣]{1,10}(?:으로|로)\s*변경)해\s*주세요",
+            change_type="menu_option",
         ),
         _clause(
             r"(?:변경(?:할 수|이)?\s*(?:없으면|어려우면|불가능하면)\s+)?(?:기존|원래)\s*주문을?\s*(?:그대로\s*)?(?:진행|유지)(?:할게요|해 주세요|하겠습니다)",
@@ -151,6 +152,8 @@ def _extract(intent: str, text: str) -> dict[str, str] | None:
             if key in values:
                 return None
             values[key] = value
+    if "order_number" in values and not re.search("[0-9]", values["order_number"]):
+        return None
     return values or None
 
 
@@ -178,8 +181,20 @@ def grounded_delta(
     if not values or any(current[k] not in (None, v) for k, v in values.items()):
         return None
     delta = {k: v for k, v in values.items() if current[k] is None}
-    if parsed.get("change_field") is not None and parsed["change_field"] not in delta:
-        return None
+    pointer = parsed.get("change_field")
+    if pointer is not None and pointer not in delta:
+        # A redundant category pointer can accompany a concrete request for
+        # the same menu option. Never ignore an identifier edit or a new type.
+        if not (
+            pointer == "change_type"
+            and "requested_change" in delta
+            and current.get(pointer)
+            == values.get(pointer)
+            == parsed["fields"].get(pointer)
+            == "menu_option"
+            and parsed["fields"].get("order_number") in (None, current.get("order_number"))
+        ):
+            return None
     if not delta:
         return None
     return {**parsed, "fields": dict.fromkeys(spec.field_keys) | delta, "change_field": None}
