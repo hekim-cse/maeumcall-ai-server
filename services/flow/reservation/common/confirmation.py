@@ -77,8 +77,12 @@ def explicit_confirmation(
             matches = [
                 v for v in alternatives if requested is not None and _clock_minutes(v) == requested
             ]
-            if len(matches) == 1 and state.get("availability_status") == "unavailable":
-                selected = matches[0]
+            if requested is not None and state.get("availability_status") == "unavailable":
+                if not matches:
+                    # A request for a new time needs the native ask_other_time path.
+                    return None
+                if len(matches) == 1:
+                    selected = matches[0]
             action = "select_alternative_time" if selected else "unknown"
         else:
             reference = (
@@ -99,3 +103,14 @@ def explicit_confirmation(
         conversation_state=stage,
         alternative_times=alternatives,
     )
+
+
+def eligible_alternatives(message: str, offers: list[str] | None) -> list[str] | None:
+    """For explicit booking requests, validate model choices against the named time too."""
+    match = _BOOK.fullmatch(message.strip())
+    if not match or not offers:
+        return offers
+    requested = _clock_minutes(match["time"])
+    if requested is None:
+        return []
+    return [offer for offer in offers if _clock_minutes(offer) == requested]

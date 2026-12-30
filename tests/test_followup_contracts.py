@@ -187,3 +187,31 @@ def test_redundant_pointer_requires_identical_category_and_identifier(identifier
         assert candidate["change_field"] is None
     else:
         assert candidate is None
+
+
+@pytest.mark.parametrize("invalid", ["INVALID", "  ", "", True, "X" * 1001])
+def test_grounding_cannot_mask_bad_model_value(monkeypatch, invalid):
+    import json
+    from unittest.mock import Mock
+
+    from llm.errors import AIResponseValidationError
+    from services.flow.service_workflow import structured
+
+    spec = PASSPORT_SPEC
+    fields = dict.fromkeys(spec.field_keys)
+    data = dict(
+        intent=spec.intent,
+        user_action="provide_details",
+        fields=fields | {"application_type": invalid},
+        change_field=None,
+    )
+    mock = Mock(return_value=json.dumps(data))
+    monkeypatch.setattr(structured, "complete_hf_json", mock)
+    with pytest.raises(AIResponseValidationError):
+        analyze_service_workflow_message(
+            spec,
+            conversation_state=spec.collecting_state,
+            current_fields=fields,
+            user_message="여권을 재발급받고 싶어요.",
+        )
+    assert mock.call_count == 2

@@ -52,7 +52,7 @@ def test_control_stage(extract, stage, message, action):
     "offered, expected",
     [
         (["저녁 7시", "저녁 8시"], "저녁 7시"),
-        (["저녁 8시"], None),
+        (["오후 7시", "19:00"], None),
         (["오후 7시", "저녁 7시"], None),
     ],
 )
@@ -134,3 +134,86 @@ def test_partial_grammar_is_not_evidence(message):
         )
         is raw
     )
+
+
+@pytest.mark.parametrize("date,expected", [("2030-05-04", "2030-05-04"), ("2030-05-03", None)])
+def test_only_repeated_date_is_removed(date, expected):
+    current = {"date": "2030-05-03", "time": None, "party_size": "3명", "user_name": "김혜윤"}
+    native = {
+        "date": date,
+        "time": "오후 3시",
+        "party_size": None,
+        "user_name": None,
+        "user_action": "continue_collecting",
+    }
+    found = ground_collection(
+        native,
+        message=f"2030년 5월 {int(date[-2:])}일 오후 3시에 식사 예약할게요.",
+        state="collecting_reservation_info",
+        current=current,
+    )
+    assert found["date"] == expected
+    assert found["time"] == "오후 3시"
+    if expected:
+        assert found is native
+
+
+@pytest.mark.parametrize(
+    "clock,status", [("저녁 12시", "unavailable"), ("오후 9시", "available"), ("오후 9시", None)]
+)
+def test_ambiguous_or_inconsistent_unavailable_offer_holds(extract, clock, status):
+    result = extract(
+        {
+            "conversation_state": "reservation_unavailable",
+            "availability_status": status,
+            "user_message": f"{clock}로 예약해 주세요.",
+            "alternative_times": ["저녁 6시", "저녁 8시"],
+        }
+    )
+    assert result["user_action"] == "unknown"
+    assert result["selected_time"] is None
+
+
+@pytest.mark.parametrize(
+    "model_action,selection",
+    [
+        ("ask_other_time", None),
+        ("select_alternative_time", "오후 9시"),
+        ("select_alternative_time", "저녁 8시"),
+        ("confirm_reservation", None),
+    ],
+)
+def test_unoffered_time_keeps_native_validation(monkeypatch, model_action, selection):
+    import json
+    from unittest.mock import Mock
+
+    from llm.errors import AIResponseValidationError
+    from services.flow.reservation.restaurant import llm_structured, nodes
+
+    output = {
+        **llm_structured.DEFAULT_RESTAURANT_STRUCTURED_RESULT,
+        "user_action": model_action,
+        "selected_time": selection,
+    }
+    completion = Mock(return_value=json.dumps(output))
+    monkeypatch.setattr(llm_structured, "complete_hf_json", completion)
+    state = {
+        "conversation_state": "reservation_unavailable",
+        "availability_status": "unavailable",
+        "user_message": "오후 9시로 예약해 주세요.",
+        "alternative_times": ["저녁 6시", "저녁 8시"],
+        "time": "오후 4시",
+    }
+    if model_action != "ask_other_time":
+        with pytest.raises(AIResponseValidationError):
+            nodes.extract_restaurant_info_node(state)
+        assert completion.call_count == 2
+        return
+    result = nodes.extract_restaurant_info_node(state)
+    completion.assert_called_once()
+    assert result["user_action"] == "ask_other_time"
+    assert result["selected_time"] is None
+    decision = nodes.decide_restaurant_state_node(state | result)
+    assert decision["conversation_state"] == "collecting_reservation_info"
+    assert not decision["reservation_confirmed"]
+    assert decision["time"] is None

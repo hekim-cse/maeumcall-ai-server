@@ -73,6 +73,10 @@ def ground_collection(
     evidence = _explicit_fields(message.strip(), set(current))
     if not evidence:
         return parsed
+    # A new value for a populated slot can be an explicit correction.
+    # Preserve the native interpretation of the entire turn in that case.
+    if any(current.get(k) and current[k] != v for k, v in evidence.items()):
+        return parsed
     delta = {k: v for k, v in evidence.items() if not current.get(k)}
     return {
         **parsed,

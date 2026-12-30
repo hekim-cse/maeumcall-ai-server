@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from services.flow.service_workflow.contracts import ServiceWorkflowSpec
+from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
 
 
 @dataclass(frozen=True)
@@ -177,6 +177,16 @@ def grounded_delta(
         or not (parsed.get("change_field") is None or parsed["change_field"] in spec.field_keys)
     ):
         return None
+    # Never turn malformed model values into successful extraction by replacing them.
+    for field in spec.fields:
+        raw = parsed["fields"].get(field.key)
+        if raw is None:
+            continue
+        value = raw.strip()
+        if not value or len(value) > MAX_WORKFLOW_FIELD_LENGTH:
+            return None
+        if field.options and value not in {option.value for option in field.options}:
+            return None
     values = _extract(spec.intent, message)
     if not values or any(current[k] not in (None, v) for k, v in values.items()):
         return None

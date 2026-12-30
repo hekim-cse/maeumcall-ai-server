@@ -8,7 +8,8 @@ from datetime import date
 from typing import Any
 
 _INTRO = re.compile(
-    r"(?:교수님[, ]*안녕(?:하세요|하십니까)[.!]?\s*)?"
+    r"(?:(?:교수님[, ]*)?안녕(?:하세요|하십니까)[.!]?\s*)?(?:저는\s+)?"
+    r"(?!(?:저는|교수님|안녕하세요|안녕하십니까)\s)"
     r"(?P<subject>[가-힣A-Za-z0-9]+(?: [가-힣A-Za-z0-9]+){0,4})\s+"
     r"(?P<role>전공|수강생|수강 중인)\s+(?P<name>[가-힣]{2,5})입니다[.!]\s*(?P<body>[^.!?]+)[.!]?"
 )
@@ -28,6 +29,17 @@ _OPENERS = {
     ),
 }
 _DATE = r"(?P<date>[0-9]{4}년\s*[0-9]{1,2}월\s*[0-9]{1,2}일)"
+# The topic before "과제인데" alone does not establish the scope of a question.
+# Require a complete submission question. Delegate other wordings to normal analysis.
+_ASSIGNMENT_QUESTION = (
+    r"(?P<question>(?:"
+    r"(?:실험\s*사진|참고\s*(?:문헌|자료)|출처|표지|원본\s*파일|소스\s*코드|첨부\s*파일)"
+    r"(?:도|을|를|이|가|은|는)?\s*(?:(?:첨부|제출|포함|표기)해야\s*"
+    r"(?:하나요|할까요|합니까)|필요(?:한가요|할까요|합니까))"
+    r"|(?:제출\s*(?:기한|마감일)|마감일)(?:이|은)?\s*언제(?:인가요|입니까)"
+    r"|언제까지\s*제출해야\s*(?:하나요|할까요|합니까)"
+    r")[?？])"
+)
 _DETAILS = {
     "collecting_appointment_info": (
         "provide_appointment_info",
@@ -40,7 +52,7 @@ _DETAILS = {
         "provide_assignment_info",
         re.compile(
             r"(?P<assignment_topic>[가-힣A-Za-z0-9]+(?: [가-힣A-Za-z0-9]+){0,6})\s+과제인데[, ]+"
-            r"(?P<question>[^?!.\n]{1,100}(?:나요|까요|습니까|가요|해요)[?？])"
+            + _ASSIGNMENT_QUESTION
         ),
     ),
     "collecting_absence_info": (
