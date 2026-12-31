@@ -76,3 +76,9 @@ def test_omitted_object_in_context():
     assert not has_explicit_farewell("응. 이제 끊을게.", prior_turn=prior)
     assert not has_explicit_farewell("이제 끊을게.", prior_turn=prior)
     assert has_explicit_farewell("응. 이제 전화 끊을게.", prior_turn=prior)
+
+
+@pytest.mark.parametrize("prior", ["그럼 통화는 여기서 마칠까?", "그래, 이제 전화 끊어도 돼."])
+def test_prior_call_farewell(prior):
+    assert has_explicit_farewell("응. 이제 끊을게.", prior_turn=prior)
+    assert not has_explicit_farewell("응. 이제 끊을게.", prior_turn=prior + " 담배는 언제 끊어?")

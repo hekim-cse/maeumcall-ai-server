@@ -59,7 +59,12 @@ def has_explicit_farewell(message: str, *, prior_turn: str = "") -> bool:
     previous = sentences[-2] if len(sentences) > 1 else ""
     if _HANG_UP.fullmatch(final) and "전화" not in final and "통화" not in final:
         # An omitted object can refer to a habit or task in the preceding clause.
-        if re.search(r"끊|마치|마칠|그만두", prior_turn):
+        other_context = re.sub(
+            r"(?:통화|전화)(?:는|를)?(?:여기서|이제|이만)?(?:끊|마치|마칠|그만두)",
+            " ",
+            "".join(prior_turn.split()),
+        )
+        if re.search(r"끊|마치|마칠|그만두", other_context):
             return False
         return not previous or bool(_SIGN_OFF.fullmatch(previous))
     if any(rule.fullmatch(final) for rule in (_HANG_UP, _FINISH_CALL, _REASONED_HANG_UP)):
