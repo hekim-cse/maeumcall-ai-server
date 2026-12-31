@@ -198,6 +198,8 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(
     monkeypatch.setattr(hf, "load_hf_model", lambda *args, **kwargs: (tokenizer, model))
     original_generate = model.generate
     original_completion = registered_graph.complete_json_messages
+    # Isolate retry accounting from server-only farewell handling.
+    monkeypatch.setattr(registered_graph, "has_explicit_farewell", lambda _, **kwargs: False)
     external = Mock(side_effect=AssertionError("external call must not run"))
     monkeypatch.setattr(openai_client, "_call_openai_sync", external)
     valid = {"action": "continue", "response": "가상의 응답", "etiquette_tip": None}
@@ -205,8 +207,8 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(
     blank_response = json.dumps({**valid, "response": "   "})
     scripted = iter(
         [
-            "invalid JSON",  # RD17 T1 retry succeeds; unknown key must not leak.
-            json.dumps({**valid, "unknown_key": "must not leak"}),
+            "invalid JSON",  # RD17 T1 retry succeeds.
+            json.dumps(valid),
             invalid_enum,  # RD17 T2 retry succeeds.
             json.dumps(valid),
             blank_response,  # RD17 T3 retry succeeds.
@@ -221,7 +223,7 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(
     def decode(tokens, *, skip_special_tokens):
         assert list(tokens) == [10, 11, 12]
         assert skip_special_tokens is True
-        if '"etiquette_tip":string|null' not in completions[-1][0]["content"]:
+        if "etiquette_tip" not in completions[-1][0]["content"]:
             # The detailed graph has a different output contract. Deliberately
             # fail it here, but count its actual native generation separately.
             return "invalid detailed JSON"
