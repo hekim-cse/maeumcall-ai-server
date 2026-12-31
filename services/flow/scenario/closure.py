@@ -27,9 +27,10 @@ _THANKS = re.compile(
 
 
 _PENDING = re.compile(
-    r"부탁|알려|주세요|주십시오|해줘(?!서)|줄래|줄수|바랍니다|궁금|"
+    r"부탁(?!을?들어줘서)|알려(?!줘서|주셔서)|주세요|주십시오|주시겠|해줘(?!서)|줄래|줄수|바랍니다|궁금|"
     r"(?:나요|까요|니|는지|습니까|어때|맞아|가능해|할래|할까|되나)$"
 )
+_COMMITMENT = re.compile(r".+(?:겠습니다|했습니다|해볼게요?)")
 _SIGN_OFF = re.compile(
     r"(?:.*(?:고마워요?|감사합니다|고맙습니다|보자|잘자|즐겁게보내|잘지내)|"
     r"(?:이따가?|내일|다음에)(?:또|다시)?(?:전화|연락)할게요?)"
@@ -44,6 +45,15 @@ def has_explicit_farewell(message: str) -> bool:
     sentences = re.split(r"[.!。！]+", compact)
     final = sentences[-1]
     if any(_PENDING.search(part) for part in sentences[:-1]):
+        return False
+    # Unknown preceding statements may still need a reply, even without punctuation.
+    if any(
+        not any(
+            rule.fullmatch(part)
+            for rule in (_SIGN_OFF, _COMMITMENT, _LEAVING, _THANKS, _APPRECIATION)
+        )
+        for part in sentences[:-1]
+    ):
         return False
     previous = sentences[-2] if len(sentences) > 1 else ""
     if _HANG_UP.fullmatch(final) and "전화" not in final and "통화" not in final:
