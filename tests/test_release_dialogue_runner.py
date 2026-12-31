@@ -416,3 +416,49 @@ def test_hub_model_snapshot_remains_local_only(monkeypatch, tmp_path):
     hub.assert_called_once_with(
         repo_id="owner/model", revision="fixed-revision", local_files_only=True
     )
+
+
+def test_fresh_gn_review_and_coverage():
+    cohort = load_frozen_dataset(
+        run_release_dialogue.ROOT / "evals/release_dialogue/fresh_gn.v1.json",
+        run_release_dialogue.FRESH_GN_SHA256,
+    )
+    validate_coverage(cohort, {key: reg.mode.value for key, reg in FLOW_REGISTRY.items()})
+    assert [case.id for case in cohort.cases] == [
+        *(f"GN{i:02}" for i in range(1, 33)),
+        *(f"GS{i:02}" for i in range(1, 9)),
+    ]
+    assert [
+        sum(len(c.turns) for c in group)
+        for group in (cohort.cases[:16], cohort.cases[16:32], cohort.cases[32:])
+    ] == [92, 52, 16]
+    assert len({turn.user_message for c in cohort.cases for turn in c.turns}) == 160
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        ["--mode", "registered", "--registered-provider", "kanana"],
+        ["--mode", "both", "--registered-provider", "openai", "--allow-openai"],
+        ["--mode", "detailed"],
+    ],
+)
+def test_fresh_gn_rejects_non_protocol_runs(monkeypatch, tmp_path, options, capsys):
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "run_release_dialogue",
+            "--dataset",
+            "unused",
+            "--dataset-sha256",
+            run_release_dialogue.FRESH_GN_SHA256,
+            "--private-output",
+            str(tmp_path / "unused"),
+            *options,
+        ],
+    )
+    with pytest.raises(SystemExit) as error:
+        run_release_dialogue.main()
+    assert error.value.code == 2
+    assert "GN requires" in capsys.readouterr().err
