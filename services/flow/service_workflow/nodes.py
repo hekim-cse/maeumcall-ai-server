@@ -59,7 +59,9 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 None,
             )
             hazard = classify_hazard(message, target, previous)
-            if (followup or current_state == spec.confirming_state) and not hazard:
+            if (
+                followup or current_state in {spec.confirming_state, spec.ready_state}
+            ) and not hazard:
                 answer = intake_safety.source_answer(message, state.get("last_ai_message"))
                 hazard = answer
         product = intake_safety.inquiry_product(message) if initial else None
@@ -115,7 +117,10 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
             (
                 initial
                 or followup
-                or (current_state == spec.confirming_state and (answer or hazard == "uncertain"))
+                or (
+                    current_state in {spec.confirming_state, spec.ready_state}
+                    and (answer or hazard in {"uncertain", "other"})
+                )
             )
             and hazard
             and (answer or intake_safety.standalone_context(message, hazard))
@@ -332,7 +337,9 @@ def build_response_node(spec: ServiceWorkflowSpec) -> Node:
             elif prompt := intake_safety.safety_prompt(state.get("hazard_context")):
                 message = prompt
         elif conversation_state == spec.ready_state:
-            message = spec.ready_message_for(fields)
+            message = intake_safety.safety_prompt(
+                state.get("hazard_context")
+            ) or spec.ready_message_for(fields)
         elif conversation_state == spec.completed_state:
             message = spec.simulation_completion_message_for(fields)
         elif conversation_state == "cancelled":
@@ -357,9 +364,11 @@ def build_replies_node(spec: ServiceWorkflowSpec) -> Node:
         missing_fields = state.get("missing_fields") or []
         if conversation_state == spec.collecting_state and _separate_warning(spec, state):
             replies = list(intake_safety.OTHER_REPLIES)
-        elif conversation_state in {spec.collecting_state, spec.confirming_state} and (
-            intake_safety.safety_prompt(state.get("hazard_context"))
-        ):
+        elif conversation_state in {
+            spec.collecting_state,
+            spec.confirming_state,
+            spec.ready_state,
+        } and (intake_safety.safety_prompt(state.get("hazard_context"))):
             replies = list(
                 intake_safety.OTHER_REPLIES
                 if state.get("hazard_context") == "other"

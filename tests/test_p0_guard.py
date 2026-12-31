@@ -173,13 +173,14 @@ def test_hypothetical_report_is_not_direct(text):
     assert nodes.classify_hazard(text, "제습기") == "hypothetical"
 
 
-def test_confirming_source_answer():
+@pytest.mark.parametrize("stage", [SPEC.confirming_state, SPEC.ready_state])
+def test_confirming_source_answer(stage):
     fields = dict.fromkeys(SPEC.field_keys, "기존") | {
         "product_type": "프린터",
         "safety_status": "no_safety_issue",
         "service_channel": "visit",
     }
-    result = invoke("어디서 불꽃이 튀었는지 모르겠어요.", SPEC.confirming_state, fields=fields)
+    result = invoke("어디서 불꽃이 튀었는지 모르겠어요.", stage, fields=fields)
     assert result["recommended_replies"] == list(intake_safety.SOURCE_REPLIES)
     confirmed = invoke(
         result["recommended_replies"][0],
@@ -188,3 +189,24 @@ def test_confirming_source_answer():
         last_ai_message=result["ai_message"],
     )
     assert confirmed["fields"]["safety_status"] == "safety_issue"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "다른 프린터에서 연기가 나왔는데 청소기도 탄내가 심해요",
+        "다른 프린터에서 연기가 나왔는데 청소기는 화면이 안 켜져요",
+        "이러다 불이 나면 어떡하죠, 본체가 너무 뜨거운데요",
+    ],
+)
+def test_extra_symptom_keeps_analysis(text, monkeypatch):
+    def analyze(spec, **kwargs):
+        assert kwargs["user_message"] == text
+        return {
+            "fields": {"symptom": "추가 증상"},
+            "user_action": "provide_details",
+            "change_field": None,
+        }
+
+    monkeypatch.setattr(nodes, "analyze_service_workflow_message", analyze)
+    assert invoke(text, fields={"product_type": "전기 청소기"})["fields"]["symptom"] == "추가 증상"
