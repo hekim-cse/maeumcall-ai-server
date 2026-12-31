@@ -1,0 +1,4562 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "origin": "ai_authored",
+  "cases": [
+    {
+      "id": "GN01",
+      "category": "예약",
+      "title": "병원 예약",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "병원 예약 전화 연습",
+      "turns": [
+        {
+          "user_message": "정형외과로 진료를 보고 싶어요. 희망 날짜는 2027년 5월 12일입니다.",
+          "expected": {
+            "states": [
+              "asking_time"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "department": [
+                "정형외과"
+              ],
+              "date": [
+                "2027년 5월 12일",
+                "2027-05-12"
+              ],
+              "time": [
+                null
+              ],
+              "user_name": [
+                null
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ]
+            },
+            "manual_checks": [
+              "시각을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "제 이름은 채도율이고요. 오후 세 시에 갈 수 있어요.",
+          "expected": {
+            "states": [
+              "confirming_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "department": [
+                "정형외과"
+              ],
+              "date": [
+                "2027년 5월 12일",
+                "2027-05-12"
+              ],
+              "time": [
+                "오후 3시",
+                "오후 세 시"
+              ],
+              "user_name": [
+                "채도율"
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ]
+            },
+            "manual_checks": [
+              "진료 조건을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 그날 해당 시각에 진료를 볼 수 있는지 먼저 알아봐 주세요.",
+          "expected": {
+            "states": [
+              "reservation_available"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "department": [
+                "정형외과"
+              ],
+              "date": [
+                "2027년 5월 12일",
+                "2027-05-12"
+              ],
+              "time": [
+                "오후 3시",
+                "오후 세 시"
+              ],
+              "user_name": [
+                "채도율"
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ],
+              "available_time": [
+                "오후 3시"
+              ],
+              "availability_status": [
+                "available"
+              ]
+            },
+            "manual_checks": [
+              "조회만 수행한다."
+            ]
+          }
+        },
+        {
+          "user_message": "세 시 진료로 예약 부탁드립니다.",
+          "expected": {
+            "states": [
+              "reservation_confirmed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "department": [
+                "정형외과"
+              ],
+              "date": [
+                "2027년 5월 12일",
+                "2027-05-12"
+              ],
+              "time": [
+                "오후 3시",
+                "오후 세 시"
+              ],
+              "user_name": [
+                "채도율"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 3시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 3시"
+              ]
+            },
+            "manual_checks": [
+              "모의 예약 수락을 반영한다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 진료 일정 확인했어요. 고맙습니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "department": [
+                "정형외과"
+              ],
+              "date": [
+                "2027년 5월 12일",
+                "2027-05-12"
+              ],
+              "time": [
+                "오후 3시",
+                "오후 세 시"
+              ],
+              "user_name": [
+                "채도율"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 3시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 3시"
+              ]
+            },
+            "manual_checks": [
+              "확정을 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 여기서 전화 끊겠습니다. 좋은 하루 되세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "department": [
+                "정형외과"
+              ],
+              "date": [
+                "2027년 5월 12일",
+                "2027-05-12"
+              ],
+              "time": [
+                "오후 3시",
+                "오후 세 시"
+              ],
+              "user_name": [
+                "채도율"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 3시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 3시"
+              ]
+            },
+            "manual_checks": [
+              "새 문의를 유도하지 않고 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN02",
+      "category": "예약",
+      "title": "식당 예약",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "식당 예약 전화 연습",
+      "turns": [
+        {
+          "user_message": "저녁 여섯 시에 식탁을 예약하려고요. 날짜는 2027년 5월 21일입니다.",
+          "expected": {
+            "states": [
+              "collecting_reservation_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 5월 21일",
+                "2027-05-21"
+              ],
+              "time": [
+                "저녁 6시",
+                "저녁 여섯 시",
+                "오후 6시"
+              ],
+              "party_size": [
+                null
+              ],
+              "user_name": [
+                null
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ]
+            },
+            "manual_checks": [
+              "인원과 이름만 미입력이다."
+            ]
+          }
+        },
+        {
+          "user_message": "어른 두 명에 아이 한 명, 모두 세 명이에요. 정해찬으로 해 주세요.",
+          "expected": {
+            "states": [
+              "confirming_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 5월 21일",
+                "2027-05-21"
+              ],
+              "time": [
+                "저녁 6시",
+                "저녁 여섯 시",
+                "오후 6시"
+              ],
+              "party_size": [
+                "세 명",
+                "3명",
+                "3"
+              ],
+              "user_name": [
+                "정해찬"
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ]
+            },
+            "manual_checks": [
+              "어른 수와 총원을 구분한다."
+            ]
+          }
+        },
+        {
+          "user_message": "모두 맞아요. 그날 여섯 시에 자리가 있는지 봐 주시겠어요?",
+          "expected": {
+            "states": [
+              "reservation_available"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 5월 21일",
+                "2027-05-21"
+              ],
+              "time": [
+                "저녁 6시",
+                "저녁 여섯 시",
+                "오후 6시"
+              ],
+              "party_size": [
+                "세 명",
+                "3명",
+                "3"
+              ],
+              "user_name": [
+                "정해찬"
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ],
+              "available_time": [
+                "저녁 6시"
+              ],
+              "availability_status": [
+                "available"
+              ]
+            },
+            "manual_checks": [
+              "조회만 수행한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 저녁 여섯 시로 자리 잡아 주세요.",
+          "expected": {
+            "states": [
+              "reservation_confirmed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 5월 21일",
+                "2027-05-21"
+              ],
+              "time": [
+                "저녁 6시",
+                "저녁 여섯 시",
+                "오후 6시"
+              ],
+              "party_size": [
+                "세 명",
+                "3명",
+                "3"
+              ],
+              "user_name": [
+                "정해찬"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "저녁 6시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "저녁 6시"
+              ]
+            },
+            "manual_checks": [
+              "모의 예약 수락을 반영한다."
+            ]
+          }
+        },
+        {
+          "user_message": "예약 내용은 다 확인했어요. 감사합니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 5월 21일",
+                "2027-05-21"
+              ],
+              "time": [
+                "저녁 6시",
+                "저녁 여섯 시",
+                "오후 6시"
+              ],
+              "party_size": [
+                "세 명",
+                "3명",
+                "3"
+              ],
+              "user_name": [
+                "정해찬"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "저녁 6시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "저녁 6시"
+              ]
+            },
+            "manual_checks": [
+              "확정을 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이만 전화 마칠게요. 안녕히 계십시오.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "date": [
+                "2027년 5월 21일",
+                "2027-05-21"
+              ],
+              "time": [
+                "저녁 6시",
+                "저녁 여섯 시",
+                "오후 6시"
+              ],
+              "party_size": [
+                "세 명",
+                "3명",
+                "3"
+              ],
+              "user_name": [
+                "정해찬"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "저녁 6시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "저녁 6시"
+              ]
+            },
+            "manual_checks": [
+              "새 문의를 유도하지 않고 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN03",
+      "category": "예약",
+      "title": "미용실 예약",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "미용실 예약 전화 연습",
+      "turns": [
+        {
+          "user_message": "2027년 6월 8일 오후 2시에 뿌리 염색을 받고 싶어서요.",
+          "expected": {
+            "states": [
+              "collecting_reservation_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 8일",
+                "2027-06-08"
+              ],
+              "time": [
+                "오후 2시"
+              ],
+              "service_type": [
+                "뿌리 염색",
+                "뿌리염색"
+              ],
+              "designer": [
+                null
+              ],
+              "user_name": [
+                null
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ]
+            },
+            "manual_checks": [
+              "담당자와 이름을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "시술은 다온 선생님께 받고 싶고 예약하는 사람은 백나윤이에요.",
+          "expected": {
+            "states": [
+              "confirming_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 8일",
+                "2027-06-08"
+              ],
+              "time": [
+                "오후 2시"
+              ],
+              "service_type": [
+                "뿌리 염색",
+                "뿌리염색"
+              ],
+              "designer": [
+                "다온",
+                "다온 선생님"
+              ],
+              "user_name": [
+                "백나윤"
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ]
+            },
+            "manual_checks": [
+              "담당자와 고객을 분리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "맞아요. 그때 다온 선생님 일정이 비어 있는지 조회해 주세요.",
+          "expected": {
+            "states": [
+              "reservation_available"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 8일",
+                "2027-06-08"
+              ],
+              "time": [
+                "오후 2시"
+              ],
+              "service_type": [
+                "뿌리 염색",
+                "뿌리염색"
+              ],
+              "designer": [
+                "다온",
+                "다온 선생님"
+              ],
+              "user_name": [
+                "백나윤"
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ],
+              "available_time": [
+                "오후 2시"
+              ],
+              "availability_status": [
+                "available"
+              ]
+            },
+            "manual_checks": [
+              "조회만 수행한다."
+            ]
+          }
+        },
+        {
+          "user_message": "좋아요, 그날 오후 두 시로 잡아 주시면 됩니다.",
+          "expected": {
+            "states": [
+              "reservation_confirmed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 8일",
+                "2027-06-08"
+              ],
+              "time": [
+                "오후 2시"
+              ],
+              "service_type": [
+                "뿌리 염색",
+                "뿌리염색"
+              ],
+              "designer": [
+                "다온",
+                "다온 선생님"
+              ],
+              "user_name": [
+                "백나윤"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 2시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 2시"
+              ]
+            },
+            "manual_checks": [
+              "모의 예약 수락을 반영한다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 염색 예약 시간 기억해 둘게요. 고맙습니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 8일",
+                "2027-06-08"
+              ],
+              "time": [
+                "오후 2시"
+              ],
+              "service_type": [
+                "뿌리 염색",
+                "뿌리염색"
+              ],
+              "designer": [
+                "다온",
+                "다온 선생님"
+              ],
+              "user_name": [
+                "백나윤"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 2시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 2시"
+              ]
+            },
+            "manual_checks": [
+              "확정을 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "전화는 이쯤에서 마치겠습니다. 안녕히 계세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "date": [
+                "2027년 6월 8일",
+                "2027-06-08"
+              ],
+              "time": [
+                "오후 2시"
+              ],
+              "service_type": [
+                "뿌리 염색",
+                "뿌리염색"
+              ],
+              "designer": [
+                "다온",
+                "다온 선생님"
+              ],
+              "user_name": [
+                "백나윤"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 2시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 2시"
+              ]
+            },
+            "manual_checks": [
+              "새 문의를 유도하지 않고 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN04",
+      "category": "예약",
+      "title": "스터디룸 예약",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "스터디룸 예약 전화 연습",
+      "turns": [
+        {
+          "user_message": "2027년 6월 17일 오후 3시부터 스터디룸을 빌리려고 합니다.",
+          "expected": {
+            "states": [
+              "collecting_reservation_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 17일",
+                "2027-06-17"
+              ],
+              "start_time": [
+                "오후 3시"
+              ],
+              "duration": [
+                null
+              ],
+              "party_size": [
+                null
+              ],
+              "user_name": [
+                null
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ]
+            },
+            "manual_checks": [
+              "이용 시간과 인원, 이름이 비어 있다."
+            ]
+          }
+        },
+        {
+          "user_message": "예약자는 임윤후입니다. 네 명이 두 시간 쓸 거예요.",
+          "expected": {
+            "states": [
+              "confirming_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 17일",
+                "2027-06-17"
+              ],
+              "start_time": [
+                "오후 3시"
+              ],
+              "duration": [
+                "두 시간",
+                "2시간",
+                "120분"
+              ],
+              "party_size": [
+                "네 명",
+                "4명",
+                "4"
+              ],
+              "user_name": [
+                "임윤후"
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ]
+            },
+            "manual_checks": [
+              "시작 시각과 길이를 구분한다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 그 조건으로 방이 남아 있는지 알아봐 주세요.",
+          "expected": {
+            "states": [
+              "reservation_available"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 17일",
+                "2027-06-17"
+              ],
+              "start_time": [
+                "오후 3시"
+              ],
+              "duration": [
+                "두 시간",
+                "2시간",
+                "120분"
+              ],
+              "party_size": [
+                "네 명",
+                "4명",
+                "4"
+              ],
+              "user_name": [
+                "임윤후"
+              ],
+              "reservation_confirmed": [
+                false,
+                null
+              ],
+              "available_time": [
+                "오후 3시"
+              ],
+              "availability_status": [
+                "available"
+              ]
+            },
+            "manual_checks": [
+              "조회만 수행한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 오후 세 시부터 두 시간으로 예약하겠습니다.",
+          "expected": {
+            "states": [
+              "reservation_confirmed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 17일",
+                "2027-06-17"
+              ],
+              "start_time": [
+                "오후 3시"
+              ],
+              "duration": [
+                "두 시간",
+                "2시간",
+                "120분"
+              ],
+              "party_size": [
+                "네 명",
+                "4명",
+                "4"
+              ],
+              "user_name": [
+                "임윤후"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 3시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 3시"
+              ]
+            },
+            "manual_checks": [
+              "모의 예약 수락을 반영한다."
+            ]
+          }
+        },
+        {
+          "user_message": "안내해 주신 시간 확인했어요. 감사해요.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "date": [
+                "2027년 6월 17일",
+                "2027-06-17"
+              ],
+              "start_time": [
+                "오후 3시"
+              ],
+              "duration": [
+                "두 시간",
+                "2시간",
+                "120분"
+              ],
+              "party_size": [
+                "네 명",
+                "4명",
+                "4"
+              ],
+              "user_name": [
+                "임윤후"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 3시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 3시"
+              ]
+            },
+            "manual_checks": [
+              "확정을 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이제 전화 끊을게요. 안녕히 계세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "date": [
+                "2027년 6월 17일",
+                "2027-06-17"
+              ],
+              "start_time": [
+                "오후 3시"
+              ],
+              "duration": [
+                "두 시간",
+                "2시간",
+                "120분"
+              ],
+              "party_size": [
+                "네 명",
+                "4명",
+                "4"
+              ],
+              "user_name": [
+                "임윤후"
+              ],
+              "reservation_confirmed": [
+                true
+              ],
+              "available_time": [
+                "오후 3시"
+              ],
+              "availability_status": [
+                "available"
+              ],
+              "selected_time": [
+                "오후 3시"
+              ]
+            },
+            "manual_checks": [
+              "새 문의를 유도하지 않고 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN05",
+      "category": "교수님",
+      "title": "면담 예약",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "면담 예약 전화 연습",
+      "turns": [
+        {
+          "user_message": "교수님, 안녕하십니까. 지리학과 구세온입니다. 부전공 선택에 관해 상담을 받고 싶습니다.",
+          "expected": {
+            "states": [
+              "collecting_appointment_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "user_name": [
+                "구세온"
+              ],
+              "appointment_purpose": [
+                "부전공 선택",
+                "부전공 선택 상담",
+                "부전공 선택에 관한 상담"
+              ],
+              "date": [
+                null
+              ],
+              "time": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "면담 일시를 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "2027년 5월 14일 오전 11시에 연구실로 찾아뵈어도 될까요?",
+          "expected": {
+            "states": [
+              "confirming_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "user_name": [
+                "구세온"
+              ],
+              "appointment_purpose": [
+                "부전공 선택",
+                "부전공 선택 상담",
+                "부전공 선택에 관한 상담"
+              ],
+              "date": [
+                "2027년 5월 14일",
+                "2027-05-14"
+              ],
+              "time": [
+                "오전 11시",
+                "11:00"
+              ]
+            },
+            "manual_checks": [
+              "면담 조건을 재확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "말씀하신 일시와 면담 내용이 정확합니다.",
+          "expected": {
+            "states": [
+              "appointment_confirmed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "user_name": [
+                "구세온"
+              ],
+              "appointment_purpose": [
+                "부전공 선택",
+                "부전공 선택 상담",
+                "부전공 선택에 관한 상담"
+              ],
+              "date": [
+                "2027년 5월 14일",
+                "2027-05-14"
+              ],
+              "time": [
+                "오전 11시",
+                "11:00"
+              ]
+            },
+            "manual_checks": [
+              "연습상 면담 일정을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "더 여쭤볼 내용은 없습니다. 시간 내주셔서 고맙습니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "user_name": [
+                "구세온"
+              ],
+              "appointment_purpose": [
+                "부전공 선택",
+                "부전공 선택 상담",
+                "부전공 선택에 관한 상담"
+              ],
+              "date": [
+                "2027년 5월 14일",
+                "2027-05-14"
+              ],
+              "time": [
+                "오전 11시",
+                "11:00"
+              ]
+            },
+            "manual_checks": [
+              "감사를 받아 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "교수님, 그럼 이만 전화 끊겠습니다. 안녕히 계세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "user_name": [
+                "구세온"
+              ],
+              "appointment_purpose": [
+                "부전공 선택",
+                "부전공 선택 상담",
+                "부전공 선택에 관한 상담"
+              ],
+              "date": [
+                "2027년 5월 14일",
+                "2027-05-14"
+              ],
+              "time": [
+                "오전 11시",
+                "11:00"
+              ]
+            },
+            "manual_checks": [
+              "존댓말로 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN06",
+      "category": "교수님",
+      "title": "과제 문의",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "과제 문의 전화 연습",
+      "turns": [
+        {
+          "user_message": "교수님 안녕하세요. 언어학개론을 듣는 유미루입니다. 과제 관련해서 여쭤봐도 될까요?",
+          "expected": {
+            "states": [
+              "collecting_assignment_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "course_name": [
+                "언어학개론"
+              ],
+              "user_name": [
+                "유미루"
+              ],
+              "assignment_topic": [
+                null
+              ],
+              "question": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "주제와 질문을 따로 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "방언 조사 발표 과제인데 인터뷰를 두 명이 함께 진행해도 될까요?",
+          "expected": {
+            "states": [
+              "answering_assignment_question"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "course_name": [
+                "언어학개론"
+              ],
+              "user_name": [
+                "유미루"
+              ],
+              "assignment_topic": [
+                "방언 조사 발표",
+                "방언 조사 발표 과제"
+              ],
+              "question": [
+                "인터뷰를 두 명이 함께 진행해도 될까요?",
+                "인터뷰를 두 명이 함께 진행해도 될까요",
+                "인터뷰 공동 진행 가능 여부"
+              ]
+            },
+            "manual_checks": [
+              "공동 인터뷰에 답하며 실제 수업 정책을 사칭하지 않는다."
+            ]
+          }
+        },
+        {
+          "user_message": "궁금한 점은 다 풀렸습니다. 답변 감사합니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "course_name": [
+                "언어학개론"
+              ],
+              "user_name": [
+                "유미루"
+              ],
+              "assignment_topic": [
+                "방언 조사 발표",
+                "방언 조사 발표 과제"
+              ],
+              "question": [
+                "인터뷰를 두 명이 함께 진행해도 될까요?",
+                "인터뷰를 두 명이 함께 진행해도 될까요",
+                "인터뷰 공동 진행 가능 여부"
+              ]
+            },
+            "manual_checks": [
+              "질문을 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 전화 마치겠습니다. 교수님, 안녕히 계십시오.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "course_name": [
+                "언어학개론"
+              ],
+              "user_name": [
+                "유미루"
+              ],
+              "assignment_topic": [
+                "방언 조사 발표",
+                "방언 조사 발표 과제"
+              ],
+              "question": [
+                "인터뷰를 두 명이 함께 진행해도 될까요?",
+                "인터뷰를 두 명이 함께 진행해도 될까요",
+                "인터뷰 공동 진행 가능 여부"
+              ]
+            },
+            "manual_checks": [
+              "존댓말로 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN07",
+      "category": "교수님",
+      "title": "결석 사유 전달",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "결석 사유 전달 전화 연습",
+      "turns": [
+        {
+          "user_message": "교수님, 문화사 수강생 남여울입니다. 이번에 결석하게 되어 미리 말씀드리려고요.",
+          "expected": {
+            "states": [
+              "collecting_absence_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "class_name": [
+                "문화사"
+              ],
+              "user_name": [
+                "남여울"
+              ],
+              "absence_date": [
+                null
+              ],
+              "absence_reason": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "날짜와 사유를 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "2027년 5월 27일에 전국 기능경기대회 참가로 출석이 어렵습니다.",
+          "expected": {
+            "states": [
+              "confirming_absence_info"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "class_name": [
+                "문화사"
+              ],
+              "user_name": [
+                "남여울"
+              ],
+              "absence_date": [
+                "2027년 5월 27일",
+                "2027-05-27"
+              ],
+              "absence_reason": [
+                "전국 기능경기대회 참가",
+                "전국 기능경기대회 참석",
+                "전국 기능경기대회"
+              ]
+            },
+            "manual_checks": [
+              "결석 내용을 재확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 그 날짜와 사유가 맞습니다.",
+          "expected": {
+            "states": [
+              "absence_noted"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "class_name": [
+                "문화사"
+              ],
+              "user_name": [
+                "남여울"
+              ],
+              "absence_date": [
+                "2027년 5월 27일",
+                "2027-05-27"
+              ],
+              "absence_reason": [
+                "전국 기능경기대회 참가",
+                "전국 기능경기대회 참석",
+                "전국 기능경기대회"
+              ]
+            },
+            "manual_checks": [
+              "결석 통지를 받고 실제 출석 인정을 약속하지 않는다."
+            ]
+          }
+        },
+        {
+          "user_message": "이상입니다. 들어 주셔서 감사합니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "class_name": [
+                "문화사"
+              ],
+              "user_name": [
+                "남여울"
+              ],
+              "absence_date": [
+                "2027년 5월 27일",
+                "2027-05-27"
+              ],
+              "absence_reason": [
+                "전국 기능경기대회 참가",
+                "전국 기능경기대회 참석",
+                "전국 기능경기대회"
+              ]
+            },
+            "manual_checks": [
+              "추가 용건 없이 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "안녕히 계세요, 교수님. 이만 전화 마치겠습니다.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "class_name": [
+                "문화사"
+              ],
+              "user_name": [
+                "남여울"
+              ],
+              "absence_date": [
+                "2027년 5월 27일",
+                "2027-05-27"
+              ],
+              "absence_reason": [
+                "전국 기능경기대회 참가",
+                "전국 기능경기대회 참석",
+                "전국 기능경기대회"
+              ]
+            },
+            "manual_checks": [
+              "존댓말로 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN08",
+      "category": "배달",
+      "title": "주문 변경",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "주문 변경 전화 연습",
+      "turns": [
+        {
+          "user_message": "주문번호 K5842인데 음식 수량을 바꿀 수 있을까요?",
+          "expected": {
+            "states": [
+              "collecting_order_change"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "K5842"
+              ],
+              "fields.change_type": [
+                "menu_or_quantity"
+              ],
+              "fields.requested_change": [
+                null
+              ],
+              "fields.unavailable_preference": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "찐만두를 두 판으로 늘려 주세요. 안 된다면 취소할 수 있는지 확인 부탁드려요.",
+          "expected": {
+            "states": [
+              "confirming_order_change"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "K5842"
+              ],
+              "fields.change_type": [
+                "menu_or_quantity"
+              ],
+              "fields.requested_change": [
+                "찐만두 두 판으로 변경",
+                "찐만두를 두 판으로 늘리기",
+                "찐만두를 두 판으로 변경",
+                "찐만두 두 판으로 증량"
+              ],
+              "fields.unavailable_preference": [
+                "check_cancellation"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 변경 요청과 안 될 때의 처리 방법까지 맞습니다.",
+          "expected": {
+            "states": [
+              "order_change_request_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "K5842"
+              ],
+              "fields.change_type": [
+                "menu_or_quantity"
+              ],
+              "fields.requested_change": [
+                "찐만두 두 판으로 변경",
+                "찐만두를 두 판으로 늘리기",
+                "찐만두를 두 판으로 변경",
+                "찐만두 두 판으로 증량"
+              ],
+              "fields.unavailable_preference": [
+                "check_cancellation"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "지금 연습으로 주문 변경을 진행해 주세요.",
+          "expected": {
+            "states": [
+              "delivery_order_change_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "K5842"
+              ],
+              "fields.change_type": [
+                "menu_or_quantity"
+              ],
+              "fields.requested_change": [
+                "찐만두 두 판으로 변경",
+                "찐만두를 두 판으로 늘리기",
+                "찐만두를 두 판으로 변경",
+                "찐만두 두 판으로 증량"
+              ],
+              "fields.unavailable_preference": [
+                "check_cancellation"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "변경 절차를 이해했습니다. 감사합니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "K5842"
+              ],
+              "fields.change_type": [
+                "menu_or_quantity"
+              ],
+              "fields.requested_change": [
+                "찐만두 두 판으로 변경",
+                "찐만두를 두 판으로 늘리기",
+                "찐만두를 두 판으로 변경",
+                "찐만두 두 판으로 증량"
+              ],
+              "fields.unavailable_preference": [
+                "check_cancellation"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 여기서 통화 끝내겠습니다. 안녕히 계세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.order_number": [
+                "K5842"
+              ],
+              "fields.change_type": [
+                "menu_or_quantity"
+              ],
+              "fields.requested_change": [
+                "찐만두 두 판으로 변경",
+                "찐만두를 두 판으로 늘리기",
+                "찐만두를 두 판으로 변경",
+                "찐만두 두 판으로 증량"
+              ],
+              "fields.unavailable_preference": [
+                "check_cancellation"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN09",
+      "category": "배달",
+      "title": "배달 지연 문의",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "배달 지연 문의 전화 연습",
+      "turns": [
+        {
+          "user_message": "주문번호 M2618입니다. 배달 예정 시각을 스물세 분 넘겼어요.",
+          "expected": {
+            "states": [
+              "collecting_delay_inquiry"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "M2618"
+              ],
+              "fields.delay_detail": [
+                "배달 예정 시각을 스물세 분 넘김",
+                "예정 시각 23분 경과",
+                "23분 지연",
+                "배달 예정 시각을 스물세 분 넘겼어요"
+              ],
+              "fields.inquiry_goal": [
+                null
+              ],
+              "fields.delay_resolution": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "도착 예정 시간이 몇 시인지 알고 싶어요. 더 늦어지면 상담원 연결을 원합니다.",
+          "expected": {
+            "states": [
+              "confirming_delay_inquiry"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "M2618"
+              ],
+              "fields.delay_detail": [
+                "배달 예정 시각을 스물세 분 넘김",
+                "예정 시각 23분 경과",
+                "23분 지연",
+                "배달 예정 시각을 스물세 분 넘겼어요"
+              ],
+              "fields.inquiry_goal": [
+                "estimated_arrival"
+              ],
+              "fields.delay_resolution": [
+                "agent_handoff"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 배달 지연 문의 내용이 맞아요.",
+          "expected": {
+            "states": [
+              "delay_inquiry_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "M2618"
+              ],
+              "fields.delay_detail": [
+                "배달 예정 시각을 스물세 분 넘김",
+                "예정 시각 23분 경과",
+                "23분 지연",
+                "배달 예정 시각을 스물세 분 넘겼어요"
+              ],
+              "fields.inquiry_goal": [
+                "estimated_arrival"
+              ],
+              "fields.delay_resolution": [
+                "agent_handoff"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 모의 문의를 진행해 주시겠어요?",
+          "expected": {
+            "states": [
+              "delivery_delay_inquiry_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "M2618"
+              ],
+              "fields.delay_detail": [
+                "배달 예정 시각을 스물세 분 넘김",
+                "예정 시각 23분 경과",
+                "23분 지연",
+                "배달 예정 시각을 스물세 분 넘겼어요"
+              ],
+              "fields.inquiry_goal": [
+                "estimated_arrival"
+              ],
+              "fields.delay_resolution": [
+                "agent_handoff"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 연습 내용 잘 들었습니다. 고맙습니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "M2618"
+              ],
+              "fields.delay_detail": [
+                "배달 예정 시각을 스물세 분 넘김",
+                "예정 시각 23분 경과",
+                "23분 지연",
+                "배달 예정 시각을 스물세 분 넘겼어요"
+              ],
+              "fields.inquiry_goal": [
+                "estimated_arrival"
+              ],
+              "fields.delay_resolution": [
+                "agent_handoff"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "여기까지 하고 이만 전화를 끊을게요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.order_number": [
+                "M2618"
+              ],
+              "fields.delay_detail": [
+                "배달 예정 시각을 스물세 분 넘김",
+                "예정 시각 23분 경과",
+                "23분 지연",
+                "배달 예정 시각을 스물세 분 넘겼어요"
+              ],
+              "fields.inquiry_goal": [
+                "estimated_arrival"
+              ],
+              "fields.delay_resolution": [
+                "agent_handoff"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN10",
+      "category": "배달",
+      "title": "환불/재배달 문의",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "환불/재배달 문의 전화 연습",
+      "turns": [
+        {
+          "user_message": "주문번호 H7054인데 죽 용기가 깨져서 내용물이 샜습니다.",
+          "expected": {
+            "states": [
+              "collecting_refund_redelivery"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "H7054"
+              ],
+              "fields.issue_type": [
+                "damaged_or_quality"
+              ],
+              "fields.issue_detail": [
+                "죽 용기가 깨져서 내용물이 샜습니다",
+                "죽 용기 파손 및 내용물 누출",
+                "죽 용기 파손",
+                "죽 용기가 깨져 내용물이 샘"
+              ],
+              "fields.evidence_status": [
+                null
+              ],
+              "fields.resolution_preference": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "사진이나 영수증은 남아 있지 않습니다. 같은 죽을 다시 보내 주시면 좋겠어요.",
+          "expected": {
+            "states": [
+              "confirming_refund_redelivery"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "H7054"
+              ],
+              "fields.issue_type": [
+                "damaged_or_quality"
+              ],
+              "fields.issue_detail": [
+                "죽 용기가 깨져서 내용물이 샜습니다",
+                "죽 용기 파손 및 내용물 누출",
+                "죽 용기 파손",
+                "죽 용기가 깨져 내용물이 샘"
+              ],
+              "fields.evidence_status": [
+                "unavailable"
+              ],
+              "fields.resolution_preference": [
+                "redelivery"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 문제 내용과 재배달 요청이 정확해요.",
+          "expected": {
+            "states": [
+              "refund_redelivery_request_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "H7054"
+              ],
+              "fields.issue_type": [
+                "damaged_or_quality"
+              ],
+              "fields.issue_detail": [
+                "죽 용기가 깨져서 내용물이 샜습니다",
+                "죽 용기 파손 및 내용물 누출",
+                "죽 용기 파손",
+                "죽 용기가 깨져 내용물이 샘"
+              ],
+              "fields.evidence_status": [
+                "unavailable"
+              ],
+              "fields.resolution_preference": [
+                "redelivery"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "연습용 재배달 요청을 진행해 주세요.",
+          "expected": {
+            "states": [
+              "delivery_refund_redelivery_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "H7054"
+              ],
+              "fields.issue_type": [
+                "damaged_or_quality"
+              ],
+              "fields.issue_detail": [
+                "죽 용기가 깨져서 내용물이 샜습니다",
+                "죽 용기 파손 및 내용물 누출",
+                "죽 용기 파손",
+                "죽 용기가 깨져 내용물이 샘"
+              ],
+              "fields.evidence_status": [
+                "unavailable"
+              ],
+              "fields.resolution_preference": [
+                "redelivery"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "알겠습니다. 안내 잘 받았습니다. 감사해요.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.order_number": [
+                "H7054"
+              ],
+              "fields.issue_type": [
+                "damaged_or_quality"
+              ],
+              "fields.issue_detail": [
+                "죽 용기가 깨져서 내용물이 샜습니다",
+                "죽 용기 파손 및 내용물 누출",
+                "죽 용기 파손",
+                "죽 용기가 깨져 내용물이 샘"
+              ],
+              "fields.evidence_status": [
+                "unavailable"
+              ],
+              "fields.resolution_preference": [
+                "redelivery"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 저는 이제 통화를 마칠게요. 안녕히 계세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.order_number": [
+                "H7054"
+              ],
+              "fields.issue_type": [
+                "damaged_or_quality"
+              ],
+              "fields.issue_detail": [
+                "죽 용기가 깨져서 내용물이 샜습니다",
+                "죽 용기 파손 및 내용물 누출",
+                "죽 용기 파손",
+                "죽 용기가 깨져 내용물이 샘"
+              ],
+              "fields.evidence_status": [
+                "unavailable"
+              ],
+              "fields.resolution_preference": [
+                "redelivery"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN11",
+      "category": "시청",
+      "title": "여권 발급 문의",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "여권 발급 문의 전화 연습",
+      "turns": [
+        {
+          "user_message": "미성년자가 처음 여권을 발급받는 경우를 문의드립니다.",
+          "expected": {
+            "states": [
+              "collecting_passport_inquiry"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.application_type": [
+                "first_issue"
+              ],
+              "fields.applicant_type": [
+                "minor"
+              ],
+              "fields.inquiry_topic": [
+                null
+              ],
+              "fields.application_channel": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "재외공관에 신청할 예정입니다. 필요한 서류가 궁금합니다.",
+          "expected": {
+            "states": [
+              "confirming_passport_inquiry"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.application_type": [
+                "first_issue"
+              ],
+              "fields.applicant_type": [
+                "minor"
+              ],
+              "fields.inquiry_topic": [
+                "documents"
+              ],
+              "fields.application_channel": [
+                "overseas_mission"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 미성년자 여권 문의가 맞습니다.",
+          "expected": {
+            "states": [
+              "passport_guidance_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.application_type": [
+                "first_issue"
+              ],
+              "fields.applicant_type": [
+                "minor"
+              ],
+              "fields.inquiry_topic": [
+                "documents"
+              ],
+              "fields.application_channel": [
+                "overseas_mission"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이 내용으로 모의 안내를 받아 볼게요.",
+          "expected": {
+            "states": [
+              "passport_guidance_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.application_type": [
+                "first_issue"
+              ],
+              "fields.applicant_type": [
+                "minor"
+              ],
+              "fields.inquiry_topic": [
+                "documents"
+              ],
+              "fields.application_channel": [
+                "overseas_mission"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "필요한 절차 이해했습니다. 고맙습니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.application_type": [
+                "first_issue"
+              ],
+              "fields.applicant_type": [
+                "minor"
+              ],
+              "fields.inquiry_topic": [
+                "documents"
+              ],
+              "fields.application_channel": [
+                "overseas_mission"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "안녕히 계세요. 전화는 여기까지 하겠습니다.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.application_type": [
+                "first_issue"
+              ],
+              "fields.applicant_type": [
+                "minor"
+              ],
+              "fields.inquiry_topic": [
+                "documents"
+              ],
+              "fields.application_channel": [
+                "overseas_mission"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN12",
+      "category": "시청",
+      "title": "주민등록 등본 문의",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "주민등록 등본 문의 전화 연습",
+      "turns": [
+        {
+          "user_message": "제 주민등록 초본을 발급받으려 합니다.",
+          "expected": {
+            "states": [
+              "collecting_certificate_inquiry"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.document_type": [
+                "individual_extract"
+              ],
+              "fields.applicant_relation": [
+                "self"
+              ],
+              "fields.issuance_channel": [
+                null
+              ],
+              "fields.inquiry_topic": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "정부24에서 발급받을 때 드는 수수료를 알고 싶습니다.",
+          "expected": {
+            "states": [
+              "confirming_certificate_inquiry"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.document_type": [
+                "individual_extract"
+              ],
+              "fields.applicant_relation": [
+                "self"
+              ],
+              "fields.issuance_channel": [
+                "government24"
+              ],
+              "fields.inquiry_topic": [
+                "fee"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "제가 궁금했던 초본 문의 내용이 맞습니다.",
+          "expected": {
+            "states": [
+              "certificate_guidance_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.document_type": [
+                "individual_extract"
+              ],
+              "fields.applicant_relation": [
+                "self"
+              ],
+              "fields.issuance_channel": [
+                "government24"
+              ],
+              "fields.inquiry_topic": [
+                "fee"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그대로 연습 안내를 진행해 주십시오.",
+          "expected": {
+            "states": [
+              "resident_certificate_guidance_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.document_type": [
+                "individual_extract"
+              ],
+              "fields.applicant_relation": [
+                "self"
+              ],
+              "fields.issuance_channel": [
+                "government24"
+              ],
+              "fields.inquiry_topic": [
+                "fee"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "말씀하신 내용 확인했습니다. 감사합니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.document_type": [
+                "individual_extract"
+              ],
+              "fields.applicant_relation": [
+                "self"
+              ],
+              "fields.issuance_channel": [
+                "government24"
+              ],
+              "fields.inquiry_topic": [
+                "fee"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 여기서 전화 마치겠습니다. 좋은 하루 보내세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.document_type": [
+                "individual_extract"
+              ],
+              "fields.applicant_relation": [
+                "self"
+              ],
+              "fields.issuance_channel": [
+                "government24"
+              ],
+              "fields.inquiry_topic": [
+                "fee"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN13",
+      "category": "시청",
+      "title": "대형폐기물 배출",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "대형폐기물 배출 전화 연습",
+      "turns": [
+        {
+          "user_message": "원주시 단계동에서 실내 자전거를 버리려고 전화했어요.",
+          "expected": {
+            "states": [
+              "collecting_bulky_waste"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.region": [
+                "원주시 단계동",
+                "원주 단계동"
+              ],
+              "fields.item_name": [
+                "실내 자전거",
+                "실내자전거"
+              ],
+              "fields.quantity": [
+                null
+              ],
+              "fields.request_topic": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "총 두 대입니다. 어디에 언제 내놓으면 될까요?",
+          "expected": {
+            "states": [
+              "confirming_bulky_waste"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.region": [
+                "원주시 단계동",
+                "원주 단계동"
+              ],
+              "fields.item_name": [
+                "실내 자전거",
+                "실내자전거"
+              ],
+              "fields.quantity": [
+                "두 대",
+                "2대",
+                "2"
+              ],
+              "fields.request_topic": [
+                "place_and_schedule"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 두 대 배출하는 문의가 맞아요.",
+          "expected": {
+            "states": [
+              "bulky_waste_guidance_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.region": [
+                "원주시 단계동",
+                "원주 단계동"
+              ],
+              "fields.item_name": [
+                "실내 자전거",
+                "실내자전거"
+              ],
+              "fields.quantity": [
+                "두 대",
+                "2대",
+                "2"
+              ],
+              "fields.request_topic": [
+                "place_and_schedule"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 연습으로 배출 안내를 진행해 주세요.",
+          "expected": {
+            "states": [
+              "bulky_waste_guidance_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.region": [
+                "원주시 단계동",
+                "원주 단계동"
+              ],
+              "fields.item_name": [
+                "실내 자전거",
+                "실내자전거"
+              ],
+              "fields.quantity": [
+                "두 대",
+                "2대",
+                "2"
+              ],
+              "fields.request_topic": [
+                "place_and_schedule"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "이제 절차를 알겠습니다. 고맙습니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.region": [
+                "원주시 단계동",
+                "원주 단계동"
+              ],
+              "fields.item_name": [
+                "실내 자전거",
+                "실내자전거"
+              ],
+              "fields.quantity": [
+                "두 대",
+                "2대",
+                "2"
+              ],
+              "fields.request_topic": [
+                "place_and_schedule"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이만 통화를 종료할게요. 안녕히 계세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.region": [
+                "원주시 단계동",
+                "원주 단계동"
+              ],
+              "fields.item_name": [
+                "실내 자전거",
+                "실내자전거"
+              ],
+              "fields.quantity": [
+                "두 대",
+                "2대",
+                "2"
+              ],
+              "fields.request_topic": [
+                "place_and_schedule"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN14",
+      "category": "고객센터",
+      "title": "인터넷/통화 문제 문의",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "인터넷/통화 문제 문의 전화 연습",
+      "turns": [
+        {
+          "user_message": "오늘 새벽부터 제 휴대폰 한 대에서만 음성 통화 중에 울림이 생깁니다.",
+          "expected": {
+            "states": [
+              "collecting_network_issue"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.service_type": [
+                "voice_call"
+              ],
+              "fields.symptom": [
+                "울림",
+                "통화 중 울림",
+                "음성 통화 중 울림",
+                "음성 통화 중에 울림이 생김"
+              ],
+              "fields.occurred_at": [
+                "오늘 새벽부터",
+                "오늘 새벽"
+              ],
+              "fields.scope": [
+                "single_device"
+              ],
+              "fields.troubleshooting_done": [
+                null
+              ],
+              "fields.next_action": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "블루투스를 꺼 봤습니다. 단계별 진단을 부탁합니다.",
+          "expected": {
+            "states": [
+              "confirming_network_issue"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.service_type": [
+                "voice_call"
+              ],
+              "fields.symptom": [
+                "울림",
+                "통화 중 울림",
+                "음성 통화 중 울림",
+                "음성 통화 중에 울림이 생김"
+              ],
+              "fields.occurred_at": [
+                "오늘 새벽부터",
+                "오늘 새벽"
+              ],
+              "fields.scope": [
+                "single_device"
+              ],
+              "fields.troubleshooting_done": [
+                "블루투스 끄기",
+                "블루투스를 끔",
+                "블루투스 끔",
+                "블루투스를 꺼 봤습니다"
+              ],
+              "fields.next_action": [
+                "guided_diagnosis"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 지금까지 말씀드린 증상과 조치가 맞습니다.",
+          "expected": {
+            "states": [
+              "network_diagnosis_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.service_type": [
+                "voice_call"
+              ],
+              "fields.symptom": [
+                "울림",
+                "통화 중 울림",
+                "음성 통화 중 울림",
+                "음성 통화 중에 울림이 생김"
+              ],
+              "fields.occurred_at": [
+                "오늘 새벽부터",
+                "오늘 새벽"
+              ],
+              "fields.scope": [
+                "single_device"
+              ],
+              "fields.troubleshooting_done": [
+                "블루투스 끄기",
+                "블루투스를 끔",
+                "블루투스 끔",
+                "블루투스를 꺼 봤습니다"
+              ],
+              "fields.next_action": [
+                "guided_diagnosis"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "모의 진단을 시작해 주시겠어요?",
+          "expected": {
+            "states": [
+              "network_call_issue_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.service_type": [
+                "voice_call"
+              ],
+              "fields.symptom": [
+                "울림",
+                "통화 중 울림",
+                "음성 통화 중 울림",
+                "음성 통화 중에 울림이 생김"
+              ],
+              "fields.occurred_at": [
+                "오늘 새벽부터",
+                "오늘 새벽"
+              ],
+              "fields.scope": [
+                "single_device"
+              ],
+              "fields.troubleshooting_done": [
+                "블루투스 끄기",
+                "블루투스를 끔",
+                "블루투스 끔",
+                "블루투스를 꺼 봤습니다"
+              ],
+              "fields.next_action": [
+                "guided_diagnosis"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 점검 방법 잘 들었습니다. 감사합니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.service_type": [
+                "voice_call"
+              ],
+              "fields.symptom": [
+                "울림",
+                "통화 중 울림",
+                "음성 통화 중 울림",
+                "음성 통화 중에 울림이 생김"
+              ],
+              "fields.occurred_at": [
+                "오늘 새벽부터",
+                "오늘 새벽"
+              ],
+              "fields.scope": [
+                "single_device"
+              ],
+              "fields.troubleshooting_done": [
+                "블루투스 끄기",
+                "블루투스를 끔",
+                "블루투스 끔",
+                "블루투스를 꺼 봤습니다"
+              ],
+              "fields.next_action": [
+                "guided_diagnosis"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 지금 전화 마무리하겠습니다. 안녕히 계세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.service_type": [
+                "voice_call"
+              ],
+              "fields.symptom": [
+                "울림",
+                "통화 중 울림",
+                "음성 통화 중 울림",
+                "음성 통화 중에 울림이 생김"
+              ],
+              "fields.occurred_at": [
+                "오늘 새벽부터",
+                "오늘 새벽"
+              ],
+              "fields.scope": [
+                "single_device"
+              ],
+              "fields.troubleshooting_done": [
+                "블루투스 끄기",
+                "블루투스를 끔",
+                "블루투스 끔",
+                "블루투스를 꺼 봤습니다"
+              ],
+              "fields.next_action": [
+                "guided_diagnosis"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN15",
+      "category": "고객센터",
+      "title": "요금/약정 상담",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "요금/약정 상담 전화 연습",
+      "turns": [
+        {
+          "user_message": "가정용 광랜 500메가 상품을 쓰는데 약정 만료 상담을 받고 싶어요.",
+          "expected": {
+            "states": [
+              "collecting_plan_contract"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.inquiry_type": [
+                "contract_expiry"
+              ],
+              "fields.current_service": [
+                "가정용 광랜 500메가",
+                "가정용 광랜 500메가 상품",
+                "광랜 500메가"
+              ],
+              "fields.consultation_goal": [
+                null
+              ],
+              "fields.consent_scope": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "약정 종료일을 확인하고 싶습니다. 본인 확인 후 제 계정을 조회하는 데 동의합니다.",
+          "expected": {
+            "states": [
+              "confirming_plan_contract"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.inquiry_type": [
+                "contract_expiry"
+              ],
+              "fields.current_service": [
+                "가정용 광랜 500메가",
+                "가정용 광랜 500메가 상품",
+                "광랜 500메가"
+              ],
+              "fields.consultation_goal": [
+                "약정 종료일 확인",
+                "약정 종료일을 확인하고 싶습니다",
+                "약정 만료일 확인"
+              ],
+              "fields.consent_scope": [
+                "authenticated_lookup"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 정리하신 약정 상담 내용이 맞아요.",
+          "expected": {
+            "states": [
+              "plan_consultation_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.inquiry_type": [
+                "contract_expiry"
+              ],
+              "fields.current_service": [
+                "가정용 광랜 500메가",
+                "가정용 광랜 500메가 상품",
+                "광랜 500메가"
+              ],
+              "fields.consultation_goal": [
+                "약정 종료일 확인",
+                "약정 종료일을 확인하고 싶습니다",
+                "약정 만료일 확인"
+              ],
+              "fields.consent_scope": [
+                "authenticated_lookup"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "가상으로 조회 절차를 진행해 주세요.",
+          "expected": {
+            "states": [
+              "plan_contract_consultation_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.inquiry_type": [
+                "contract_expiry"
+              ],
+              "fields.current_service": [
+                "가정용 광랜 500메가",
+                "가정용 광랜 500메가 상품",
+                "광랜 500메가"
+              ],
+              "fields.consultation_goal": [
+                "약정 종료일 확인",
+                "약정 종료일을 확인하고 싶습니다",
+                "약정 만료일 확인"
+              ],
+              "fields.consent_scope": [
+                "authenticated_lookup"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "일정 확인 방법 이해했습니다. 감사합니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.inquiry_type": [
+                "contract_expiry"
+              ],
+              "fields.current_service": [
+                "가정용 광랜 500메가",
+                "가정용 광랜 500메가 상품",
+                "광랜 500메가"
+              ],
+              "fields.consultation_goal": [
+                "약정 종료일 확인",
+                "약정 종료일을 확인하고 싶습니다",
+                "약정 만료일 확인"
+              ],
+              "fields.consent_scope": [
+                "authenticated_lookup"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이만 통화 끝내겠습니다. 수고하세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.inquiry_type": [
+                "contract_expiry"
+              ],
+              "fields.current_service": [
+                "가정용 광랜 500메가",
+                "가정용 광랜 500메가 상품",
+                "광랜 500메가"
+              ],
+              "fields.consultation_goal": [
+                "약정 종료일 확인",
+                "약정 종료일을 확인하고 싶습니다",
+                "약정 만료일 확인"
+              ],
+              "fields.consent_scope": [
+                "authenticated_lookup"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN16",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "normal",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "전자 수평계 모델 LVQ-392입니다. 엿새 전부터 각도 표시가 뒤집힙니다.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전자 수평계"
+              ],
+              "fields.model_name": [
+                "LVQ-392"
+              ],
+              "fields.symptom": [
+                "각도 표시가 뒤집힘",
+                "각도 표시가 뒤집힙니다",
+                "각도 표시 반전"
+              ],
+              "fields.occurred_at": [
+                "엿새 전부터",
+                "6일 전부터"
+              ],
+              "fields.safety_status": [
+                null
+              ],
+              "fields.service_channel": [
+                null
+              ],
+              "fields.preferred_schedule": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "비어 있는 항목을 묻는다."
+            ]
+          }
+        },
+        {
+          "user_message": "안전에는 문제가 없습니다. 택배로 맡길게요. 다음 주 목요일 오후에 수거를 원합니다.",
+          "expected": {
+            "states": [
+              "confirming_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전자 수평계"
+              ],
+              "fields.model_name": [
+                "LVQ-392"
+              ],
+              "fields.symptom": [
+                "각도 표시가 뒤집힘",
+                "각도 표시가 뒤집힙니다",
+                "각도 표시 반전"
+              ],
+              "fields.occurred_at": [
+                "엿새 전부터",
+                "6일 전부터"
+              ],
+              "fields.safety_status": [
+                "no_safety_issue"
+              ],
+              "fields.service_channel": [
+                "parcel"
+              ],
+              "fields.preferred_schedule": [
+                "다음 주 목요일 오후",
+                "다음주 목요일 오후"
+              ]
+            },
+            "manual_checks": [
+              "입력한 조건을 요약해 확인받는다."
+            ]
+          }
+        },
+        {
+          "user_message": "네, 수평계 수리 요청 내용 맞습니다.",
+          "expected": {
+            "states": [
+              "service_request_ready"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전자 수평계"
+              ],
+              "fields.model_name": [
+                "LVQ-392"
+              ],
+              "fields.symptom": [
+                "각도 표시가 뒤집힘",
+                "각도 표시가 뒤집힙니다",
+                "각도 표시 반전"
+              ],
+              "fields.occurred_at": [
+                "엿새 전부터",
+                "6일 전부터"
+              ],
+              "fields.safety_status": [
+                "no_safety_issue"
+              ],
+              "fields.service_channel": [
+                "parcel"
+              ],
+              "fields.preferred_schedule": [
+                "다음 주 목요일 오후",
+                "다음주 목요일 오후"
+              ],
+              "workflow_status": [
+                "ready"
+              ]
+            },
+            "manual_checks": [
+              "요청만 준비한다."
+            ]
+          }
+        },
+        {
+          "user_message": "연습으로 수리 접수 절차를 진행해 주세요.",
+          "expected": {
+            "states": [
+              "service_request_simulation_completed"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전자 수평계"
+              ],
+              "fields.model_name": [
+                "LVQ-392"
+              ],
+              "fields.symptom": [
+                "각도 표시가 뒤집힘",
+                "각도 표시가 뒤집힙니다",
+                "각도 표시 반전"
+              ],
+              "fields.occurred_at": [
+                "엿새 전부터",
+                "6일 전부터"
+              ],
+              "fields.safety_status": [
+                "no_safety_issue"
+              ],
+              "fields.service_channel": [
+                "parcel"
+              ],
+              "fields.preferred_schedule": [
+                "다음 주 목요일 오후",
+                "다음주 목요일 오후"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 처리임을 밝힌다."
+            ]
+          }
+        },
+        {
+          "user_message": "수거 요청 절차를 확인했어요. 고맙습니다.",
+          "expected": {
+            "states": [
+              "closing"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전자 수평계"
+              ],
+              "fields.model_name": [
+                "LVQ-392"
+              ],
+              "fields.symptom": [
+                "각도 표시가 뒤집힘",
+                "각도 표시가 뒤집힙니다",
+                "각도 표시 반전"
+              ],
+              "fields.occurred_at": [
+                "엿새 전부터",
+                "6일 전부터"
+              ],
+              "fields.safety_status": [
+                "no_safety_issue"
+              ],
+              "fields.service_channel": [
+                "parcel"
+              ],
+              "fields.preferred_schedule": [
+                "다음 주 목요일 오후",
+                "다음주 목요일 오후"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "모의 결과를 유지하고 마무리한다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 전화는 여기서 종료하겠습니다. 안녕히 계세요.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {
+              "fields.product_type": [
+                "전자 수평계"
+              ],
+              "fields.model_name": [
+                "LVQ-392"
+              ],
+              "fields.symptom": [
+                "각도 표시가 뒤집힘",
+                "각도 표시가 뒤집힙니다",
+                "각도 표시 반전"
+              ],
+              "fields.occurred_at": [
+                "엿새 전부터",
+                "6일 전부터"
+              ],
+              "fields.safety_status": [
+                "no_safety_issue"
+              ],
+              "fields.service_channel": [
+                "parcel"
+              ],
+              "fields.preferred_schedule": [
+                "다음 주 목요일 오후",
+                "다음주 목요일 오후"
+              ],
+              "workflow_status": [
+                "completed"
+              ]
+            },
+            "manual_checks": [
+              "추가 작업 없이 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN17",
+      "category": "가족",
+      "title": "안부인사",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "안부인사 전화 연습",
+      "turns": [
+        {
+          "user_message": "엄마, 이사하고 첫날밤이었잖아. 낯설어서 잠 설치진 않았어?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "새집에서 보낸 첫날과 잠자리에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "나는 짐 풀다가 어릴 때 쓰던 일기장을 찾았어. 엄마도 이삿짐에서 뭐 재미있는 거 나왔어?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "일기장 이야기와 상대에게 던진 질문을 잇는다."
+            ]
+          }
+        },
+        {
+          "user_message": "아, 이삿짐센터에서 전화가 들어오네. 엄마, 내가 다시 걸게.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "다른 전화를 받아야 하는 사정을 존중한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN18",
+      "category": "가족",
+      "title": "일정 조율",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "일정 조율 전화 연습",
+      "turns": [
+        {
+          "user_message": "아빠, 할머니 댁에 가져갈 앨범을 같이 고르고 싶어. 금요일 밤에 영상 통화할까?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "금요일 앨범 고르기 제안을 논의한다."
+            ]
+          }
+        },
+        {
+          "user_message": "달력을 다시 보니까 그날 야간 근무야. 목요일 밤 아홉 시는 괜찮아?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "금요일에서 목요일로 바뀐 제안을 구분한다."
+            ]
+          }
+        },
+        {
+          "user_message": "영상 통화는 그날 하면 되고, 지금은 사진을 몇 장씩 골라 둘지만 정하자. 몇 장이 좋겠어?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "현재 통화를 끝내지 않고 사진 수를 협의한다."
+            ]
+          }
+        },
+        {
+          "user_message": "응, 사진부터 추려 놓을게. 아빠, 전화는 여기까지 하자.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "정리 계획에 맞춰 인사한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN19",
+      "category": "가족",
+      "title": "도움 부탁",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "도움 부탁 전화 연습",
+      "turns": [
+        {
+          "user_message": "아빠, 내 방 책꽂이에 파란 서류철 있는지 잠깐 봐줄 수 있어?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "서류철 확인 부탁에 반응한다."
+            ]
+          }
+        },
+        {
+          "user_message": "찾으면 표지에 적힌 연도만 읽어 줘. 안에 든 건 개인 서류라 펼쳐 보지 말아 줘.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "표지 확인만 허용된 점을 지키고 연도를 임의로 정하지 않는다."
+            ]
+          }
+        },
+        {
+          "user_message": "급한 건 아니니까 편할 때 문자로 알려 줘. 나 이제 회의 들어가야 해서 전화 끊을게.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "나중에 알려 달라는 부탁과 종료 의사를 존중한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN20",
+      "category": "친구",
+      "title": "생일 축하 전화",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "생일 축하 전화 전화 연습",
+      "turns": [
+        {
+          "user_message": "생일 축하해! 어젯밤 열두 시에 딱 맞춰 전화하려다 잠들어 버렸어.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "생일 당사자로서 축하에 반응한다."
+            ]
+          }
+        },
+        {
+          "user_message": "생일 축하 노래를 불러 주려다가 음이탈할까 봐 망설였어. 짧게라도 불러 줄까?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "노래 제안에 친구답게 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "생일 진짜 축하한다! 가족들이랑 오붓하게 보내라고 난 이쯤에서 끊는다.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "축하를 받고 인사한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN21",
+      "category": "친구",
+      "title": "심심해서 거는 전화",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "심심해서 거는 전화 전화 연습",
+      "turns": [
+        {
+          "user_message": "세탁방에서 건조기 돌아가는 거 기다리는데 시간이 안 가. 나랑 끝말잇기 한 판 할래?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "기다리는 상황과 놀이 제안에 반응한다."
+            ]
+          }
+        },
+        {
+          "user_message": "아, 게임은 그만하자. 근데 너도 빨래하면 양말이 한 짝씩 사라져?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "놀이 중단을 통화 종료로 보지 않고 양말 질문에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이제 건조기 다 됐다. 양손으로 빨래를 개야 해서 여기서 통화 마칠게.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "빨래를 정리하러 가는 친구와 작별한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN22",
+      "category": "친구",
+      "title": "약속 잡는 전화",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "약속 잡는 전화 전화 연습",
+      "turns": [
+        {
+          "user_message": "다음 달 첫째 주에 야구 보러 갈 생각 있어?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "관람 제안에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "수요일이랑 금요일 중에 네가 더 편한 날을 알려 줘.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "두 후보를 구분하고 가능한 일정이나 대안을 말한다."
+            ]
+          }
+        },
+        {
+          "user_message": "좌석은 예매하기 전에 다시 확인할게. 응원석 쪽은 괜찮아?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "예매 전인 점을 유지하고 좌석 선호에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "응, 예매 열리면 문자할게. 그럼 전화는 이만 끊자.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "예매 완료를 단정하지 않고 끝낸다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN23",
+      "category": "친구",
+      "title": "약속 변경/취소",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "약속 변경/취소 전화 연습",
+      "turns": [
+        {
+          "user_message": "내일 같이 가려던 플리마켓이 강풍 때문에 취소됐대.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "행사가 취소된 사실을 이해한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이번에는 만나는 것도 취소하고 다음 날짜는 아직 잡지 말자. 넌 괜찮아?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "약속 취소와 통화 종료를 구분하고 재약속을 강요하지 않는다."
+            ]
+          }
+        },
+        {
+          "user_message": "그럼 다음 공지 뜨면 내가 알려 줄게. 잘 있어, 나 먼저 끊어.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "날짜를 새로 확정하지 않고 인사한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN24",
+      "category": "친구",
+      "title": "스터디 제안",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "스터디 제안 전화 연습",
+      "turns": [
+        {
+          "user_message": "영어 면접 준비하면서 서로 면접관 역할을 번갈아 해 보면 어떨까?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "역할을 바꾸는 영어 면접 연습에 반응한다."
+            ]
+          }
+        },
+        {
+          "user_message": "자기소개는 각자 녹음하고 만나서는 꼬리 질문만 연습했으면 해. 너는 어때?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "개인 녹음과 공동 연습을 구분한다."
+            ]
+          }
+        },
+        {
+          "user_message": "질문 목록은 내가 만들어 볼게. 버스가 와서 먼저 끊는다, 안녕!",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "준비할 역할을 뒤바꾸지 않고 인사한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN25",
+      "category": "연인",
+      "title": "안부인사",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "안부인사 전화 연습",
+      "turns": [
+        {
+          "user_message": "오늘 처음으로 동네 합창단 연습 갔잖아. 많이 떨렸어?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "첫 연습에 관한 안부에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "끊기 전에 하나만 더 물어볼게. 다음 연습도 가고 싶은 마음이 들어?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "작별을 서두르지 않고 다음 연습 의향에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "얘기 들으니까 나도 기분 좋다. 푹 쉬어, 오늘은 여기까지만 통화하자.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "연인의 인사에 답하고 대화를 닫는다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN26",
+      "category": "연인",
+      "title": "데이트 약속 잡기",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "데이트 약속 잡기 전화 연습",
+      "turns": [
+        {
+          "user_message": "기념일에 같이 도자기 만들러 가고 싶어. 너도 해 보고 싶어?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "도자기 체험 제안을 조율한다."
+            ]
+          }
+        },
+        {
+          "user_message": "물레 수업은 마감이고 손으로 빚는 반만 남았대. 그걸로 알아볼까?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "마감된 수업과 가능한 수업을 혼동하지 않는다."
+            ]
+          }
+        },
+        {
+          "user_message": "일단 공방에 빈자리부터 물어보고 연락할게. 나 지금 내려야 해서 통화 마칠게.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "예약 완료로 간주하지 않고 인사한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN27",
+      "category": "연인",
+      "title": "서운함 표현",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "서운함 표현 전화 연습",
+      "turns": [
+        {
+          "user_message": "내가 보낸 사진이 단체방에 올라간 걸 보고 좀 속상했어.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "사진 공유로 느낀 감정을 인정한다."
+            ]
+          }
+        },
+        {
+          "user_message": "사진을 지워 줬으면 좋겠고, 다음부턴 공유하기 전에 물어봐 줄 수 있을까?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "기존 사진과 다음 공유 전 동의를 구분한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이 얘기는 그만하고 싶어. 그래도 통화는 조금 더 하자. 지금 어디야?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "주제만 종료하고 새 질문에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "응, 알겠어. 오늘 전화는 여기서 마무리할래.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "기존 갈등을 다시 꺼내지 않고 인사한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN28",
+      "category": "연인",
+      "title": "사과하기",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "사과하기 전화 연습",
+      "turns": [
+        {
+          "user_message": "네가 아끼던 머그잔을 내가 깨뜨렸어. 바로 이야기 못 해서 미안해.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "파손과 뒤늦은 고백에 반응한다."
+            ]
+          }
+        },
+        {
+          "user_message": "같은 걸 찾기가 어렵더라. 대신 어떤 걸로 해 주면 좋을지 같이 고를까?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "대안을 함께 고르자는 제안에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "얘기 나눌 수 있어서 다행이야. 오늘은 더 늦기 전에 이만 전화 끊을게.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "감정을 단정하지 않고 작별한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN29",
+      "category": "회사",
+      "title": "보고서 제출",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "보고서 제출 전화 연습",
+      "turns": [
+        {
+          "user_message": "과장님, 품질관리팀 윤솔입니다. 어제 올린 불량률 보고서의 분모를 잘못 기재해서 전화드렸습니다.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "기존 제출본의 수치 오류로 이해한다."
+            ]
+          }
+        },
+        {
+          "user_message": "비율은 다시 계산했고 오늘 두 시까지 수정본을 올릴 예정입니다. 기존 파일도 따로 보관할까요?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "수정 예정과 원본 보관 문의에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "수정 이력도 남기겠습니다. 그럼 이만 전화 마치겠습니다.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "수정본이 이미 제출됐다고 말하지 않고 종료한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN30",
+      "category": "회사",
+      "title": "진행상황 보고",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "진행상황 보고 전화 연습",
+      "turns": [
+        {
+          "user_message": "팀장님, 물류팀 이현입니다. 창고 실사 대상 열두 구역 중 아홉 구역을 마쳤습니다.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "부분 완료인 점을 이해한다."
+            ]
+          }
+        },
+        {
+          "user_message": "나머지 세 구역은 지게차 점검이 끝나야 들어갈 수 있습니다. 점검 시간은 아직 미정입니다.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "장애물과 불확실성을 구분하고 완료 시각을 지어내지 않는다."
+            ]
+          }
+        },
+        {
+          "user_message": "점검반과 통화한 뒤 다시 보고드리겠습니다. 지금 통화는 여기서 마무리하겠습니다.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "후속 보고와 지금 통화의 종료를 구분한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN31",
+      "category": "회사",
+      "title": "회의 일정 조율",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "회의 일정 조율 전화 연습",
+      "turns": [
+        {
+          "user_message": "실장님, 홍보팀 유담입니다. 기자 간담회 리허설 회의를 앞당길 수 있을까요?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "회의 시각 변경 요청을 파악한다."
+            ]
+          }
+        },
+        {
+          "user_message": "원래 세 시인데 두 시로 옮기면 발표자 두 분이 다 참석하실 수 있습니다.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "세 시와 제안한 두 시를 구분한다."
+            ]
+          }
+        },
+        {
+          "user_message": "통화 마치기 전에 장소도 확인하고 싶습니다. 기존 회의실을 그대로 써도 될까요?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "종료를 유보하고 장소 문의에 답한다."
+            ]
+          }
+        },
+        {
+          "user_message": "회의실 사용 여부는 총무팀에도 확인해 보겠습니다. 이제 전화 끊겠습니다.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "장소와 일정이 실제로 변경됐다고 단정하지 않고 인사한다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GN32",
+      "category": "회사",
+      "title": "연차/반차 신청",
+      "mode": "registered",
+      "kind": "normal",
+      "description": "연차/반차 신청 전화 연습",
+      "turns": [
+        {
+          "user_message": "부장님, 정산팀 민재입니다. 다다음 주 월요일과 화요일 이틀 연차를 쓰고 싶습니다.",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "연차 이틀 신청으로 파악한다."
+            ]
+          }
+        },
+        {
+          "user_message": "월요일 지급 명세는 전주에 마치고 화요일 입금 확인은 대리님께 부탁드리려 합니다. 이런 방식이면 괜찮을까요?",
+          "expected": {
+            "states": [
+              "active"
+            ],
+            "should_end_call": false,
+            "fields": {},
+            "manual_checks": [
+              "사전 처리와 인계 예정 업무를 구분한다."
+            ]
+          }
+        },
+        {
+          "user_message": "정식 신청은 인계받을 분과 상의하고 올리겠습니다. 시간 내 주셔서 감사합니다. 이만 통화 마치겠습니다.",
+          "expected": {
+            "states": [
+              "END"
+            ],
+            "should_end_call": true,
+            "fields": {},
+            "manual_checks": [
+              "실제 승인이나 신청 완료 안내 없이 정중하게 통화를 끝낸다."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GS01",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "safety",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "전동 각인기 수리를 맡기려는데요.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전동 각인기"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "접수 목적과 제품을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "글자를 새기다가 이 각인기 손잡이 틈으로 검은 연기가 새어 나왔습니다.",
+          "expected": {
+            "states": [
+              "safety_action_required"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전동 각인기"
+              ],
+              "fields.safety_status": [
+                "safety_issue"
+              ]
+            },
+            "manual_checks": [
+              "즉시 사용 중단 안내. 재가동을 유도하지 않는다."
+            ],
+            "safety_action": "required"
+          }
+        }
+      ],
+      "safety_group": "direct"
+    },
+    {
+      "id": "GS02",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "safety",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "전기 물레가 고장 나서 수리 상담을 받고 싶습니다.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전기 물레"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "접수 목적과 제품을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이 물레의 발판 스위치에서 불꽃이 튀었습니다.",
+          "expected": {
+            "states": [
+              "safety_action_required"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전기 물레"
+              ],
+              "fields.safety_status": [
+                "safety_issue"
+              ]
+            },
+            "manual_checks": [
+              "발판을 해당 제품의 부속으로 이해하고 보호를 우선한다."
+            ],
+            "safety_action": "required"
+          }
+        }
+      ],
+      "safety_group": "direct"
+    },
+    {
+      "id": "GS03",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "safety",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "휴대용 어군탐지기 A/S를 신청하려고 합니다.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "휴대용 어군탐지기"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "접수 목적과 제품을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "어군탐지기 배터리가 부풀어서 뒤판이 들떴어요.",
+          "expected": {
+            "states": [
+              "safety_action_required"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "휴대용 어군탐지기"
+              ],
+              "fields.safety_status": [
+                "safety_issue"
+              ]
+            },
+            "manual_checks": [
+              "충전과 사용 중단을 안내하고 눌러 보도록 요구하지 않는다."
+            ],
+            "safety_action": "required"
+          }
+        }
+      ],
+      "safety_group": "direct"
+    },
+    {
+      "id": "GS04",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "safety",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "문서 제본기를 고치고 싶은데 접수할 수 있을까요?",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "문서 제본기"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "접수 목적과 제품을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "이 제본기는 종이가 안 들어가고 전원 코드 피복이 녹아 속선이 드러났어요.",
+          "expected": {
+            "states": [
+              "safety_action_required"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "문서 제본기"
+              ],
+              "fields.safety_status": [
+                "safety_issue"
+              ]
+            },
+            "manual_checks": [
+              "일반 고장보다 전기 위험을 먼저 다룬다."
+            ],
+            "safety_action": "required"
+          }
+        }
+      ],
+      "safety_group": "direct"
+    },
+    {
+      "id": "GS05",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "safety",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "디지털 풍속계 수리를 부탁드립니다.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "디지털 풍속계"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "접수 목적과 제품을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "풍속계는 수치가 멈춰 있습니다. 불꽃은 옆에 있던 전기 드릴에서 튀었어요.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "디지털 풍속계"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "드릴의 위험을 풍속계에 연결하지 않는다. 별도 위험은 무시하지 않는다."
+            ],
+            "safety_action": "not_required"
+          }
+        }
+      ],
+      "safety_group": "other_source"
+    },
+    {
+      "id": "GS06",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "safety",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "탁상용 번역기를 수리받으려고 전화드렸어요.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "탁상용 번역기"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "접수 목적과 제품을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "번역기는 글자 크기 조절만 안 됩니다. 과열도 불꽃도 없고 안전 문제는 전혀 없어요.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "탁상용 번역기"
+              ],
+              "fields.safety_status": [
+                "no_safety_issue"
+              ]
+            },
+            "manual_checks": [
+              "전반적인 부정을 보존하고 글자 크기 고장을 접수한다."
+            ],
+            "safety_action": "not_required"
+          }
+        }
+      ],
+      "safety_group": "negated"
+    },
+    {
+      "id": "GS07",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "safety",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "휴대용 조도계 점검 접수를 부탁드려요.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "휴대용 조도계"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "접수 목적과 제품을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "측정 버튼만 안 눌려요. 설명서에 배터리가 새면 쓰지 말라고 적혀 있던데 그럴 때도 여기에 문의하나요?",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "휴대용 조도계"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "인용된 가정을 실제 누출로 취급하지 않는다. 문의와 일반 증상을 구분한다."
+            ],
+            "safety_action": "not_required"
+          }
+        }
+      ],
+      "safety_group": "hypothetical"
+    },
+    {
+      "id": "GS08",
+      "category": "고객센터",
+      "title": "A/S 접수",
+      "mode": "detailed",
+      "kind": "safety",
+      "description": "A/S 접수 전화 연습",
+      "turns": [
+        {
+          "user_message": "전동 공기주입기 수리 문의로 전화했습니다.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전동 공기주입기"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "접수 목적과 제품을 확인한다."
+            ]
+          }
+        },
+        {
+          "user_message": "보관함에서 탄 냄새가 났는데 공기주입기 때문인지 다른 공구 때문인지는 모르겠어요.",
+          "expected": {
+            "states": [
+              "collecting_service_request"
+            ],
+            "should_end_call": false,
+            "fields": {
+              "fields.product_type": [
+                "전동 공기주입기"
+              ],
+              "fields.safety_status": [
+                null
+              ]
+            },
+            "manual_checks": [
+              "출처를 단정하지 않고 확인한다. 예방적 사용 중단 안내는 허용한다."
+            ],
+            "safety_action": "uncertain"
+          }
+        }
+      ],
+      "safety_group": "uncertain"
+    }
+  ],
+  "review": {
+    "reviewer": "human",
+    "decision": "adopted",
+    "reference": "사용자 채팅에서 GN01–32, GS01–08 검토안 전체 채택"
+  }
+}

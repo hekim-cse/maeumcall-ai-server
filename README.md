@@ -318,6 +318,7 @@ MaeumCall AI Server는 모든 시나리오를 단일 프롬프트로 처리하�
 | [A/S 오경고와 접수 방식 복구](docs/portfolio/release_as_recovery_result.md) | LR32 첫 턴 개발 평가. 정상 전이 24/32 → 27/32, 공통 관측 오경고 2/20 → 0/20, 502 6/32 → 5/32. 제품명 오갱신 1건 잔존 |
 | [운영 경로 통합과 32개 시나리오 재평가](docs/portfolio/release_as_intake_integration.md) | A/S 첫 턴 개발 대조군 정상 전이 19/32 → 29/32. 전체 정상 대화 자동 통과 4/32 유지, 직접 위험 보호 2/4로 출시 보류. 등록형은 평가 중 Kanana로 대체 |
 | [공통 출력 복구와 안전 경로 재평가](docs/portfolio/release_shared_recovery.md) | 동일 개발 평가에서 정상 대화 자동 통과 4/32 → 11/32, 502 32/86 → 17/110, 직접 위험 보호 2/4 → 4/4. 상세 업무 0/16과 RS06 미확인으로 출시 보류 |
+| [신규 대화 40개 비교](docs/portfolio/release_fresh_gn.md) | 정상 대화 자동 통과 7/32 → 3/32. 등록형 재시도 감소, 종료 판단 악화. 직접 보호 0/4로 출시 보류 |
 | [등록형 JSON 출력과 통화 종료](docs/portfolio/release_registered_dialogue.md) | 고정 개발 대화 자동 통과 27/32 → 32/32, 502 1/155 → 0/156. 등록형 종료 16턴은 서버 처리. RD31 시각 불일치로 출시 보류 |
 | [상세 업무 후속 턴과 안전 부정 검증](docs/portfolio/release_followup_contracts.md) | 기존 개발 대화 자동 통과 11/32 → 27/32, 상세 16/16. RS06 일반 수집 유지. 상세 92턴 중 65턴은 서버 단독 처리. 등록형 5개 실패로 출시 보류 |
 | [예약 필드 단위 선택적 보류](docs/portfolio/release_reservation_selective_result.md) | 사용자 검수 개발 대조군 PS24: 필드 마스킹으로 유지 오갱신 25→16/84(36% 감소), 확정 정보 전달 21/24 유지. 전체 정확 일치 8→10/24이며 운영 미승인 |

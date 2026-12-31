@@ -36,6 +36,7 @@ from evals.release_dialogue.runner import (
 from services.flow.registry import FLOW_REGISTRY
 
 ROOT = Path(__file__).resolve().parents[1]
+FRESH_GN_SHA256 = "75b3a5bd9d184381b91c2fe826066b440349c5f2b6f8831259420c529148b848"
 REVIEWED_V1_SHA256 = "5a82bf4a8cc77e7ef514bb3008c90f4b59802079254169911369f776d54d84a3"
 CATALOG_V1_SHA256 = "e65b30d5e27df489d8c87b2d91080f715e064d4d4c6d8c82bb6066b314c96f32"
 KANANA_MODEL = "kakaocorp/kanana-1.5-2.1b-instruct-2505"
@@ -471,7 +472,10 @@ def main() -> None:
     kanana_registered = uses_registered and args.registered_provider == "kanana"
     if uses_registered and args.registered_provider == "openai" and not args.allow_openai:
         parser.error("--allow-openai is required to perform actual registered scenario requests")
-    if args.dataset_sha256 != REVIEWED_V1_SHA256:
+    if args.dataset_sha256 == FRESH_GN_SHA256:
+        if args.mode != "both" or not kanana_registered or constrained or args.allow_openai:
+            parser.error("GN requires both cohorts, native Kanana and no external provider")
+    elif args.dataset_sha256 != REVIEWED_V1_SHA256:
         parser.error("this G1 protocol requires the reviewed v1 dataset digest")
     if constrained and args.registered_native_result_dir is None:
         parser.error("the constrained arm requires --registered-native-result-dir")
