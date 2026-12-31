@@ -83,3 +83,58 @@ def test_different_device_preserves_report_and_gives_separate_warning():
     assert result["fields"]["symptom"] == "계량기는 수치 표시만 안 됩니다"
     assert result["fields"]["safety_status"] is None
     assert "다른 기기" in result["ai_message"]
+
+
+def test_repair_request_rejects_fault_modifier():
+    assert intake_safety.repair_product("녹아버린 제습기 수리 부탁드립니다.") is None
+
+
+def test_subject_without_particle_must_still_match_product():
+    assert (
+        intake_safety.routine_fault(
+            "저울 표시만 안 됩니다. 옆에 있던 커피포트에서 불꽃이 튀었어요.", "프린터"
+        )
+        is None
+    )
+
+
+def test_other_warning_offers_clearance_and_does_not_repeat():
+    result = invoke(
+        "프린터는 표시만 안 됩니다. 옆에 있던 커피포트에서 불꽃이 튀었어요.",
+        fields={"product_type": "프린터"},
+    )
+    assert result["recommended_replies"] == list(intake_safety.OTHER_REPLIES)
+    cleared = invoke(
+        result["recommended_replies"][1],
+        last_ai_message=result["ai_message"],
+        fields=result["fields"],
+    )
+    assert cleared["fields"]["safety_status"] == "no_safety_issue"
+    assert cleared["ai_message"] != result["ai_message"]
+
+
+def test_confirming_includes_separate_warning():
+    fields = dict.fromkeys(SPEC.field_keys, "기존") | {
+        "product_type": "프린터",
+        "symptom": None,
+        "safety_status": "no_safety_issue",
+        "service_channel": "visit",
+    }
+    result = invoke(
+        "프린터는 표시만 안 됩니다. 옆에 있던 커피포트에서 불꽃이 튀었어요.", fields=fields
+    )
+    assert result["conversation_state"] == SPEC.confirming_state
+    assert "다른 기기" in result["ai_message"] and SPEC.confirmation_prefix in result["ai_message"]
+
+
+def test_extra_detail_uses_full_analysis(monkeypatch):
+    def analyze(spec, **kwargs):
+        assert "모델명" in kwargs["user_message"]
+        return {
+            "fields": {"model_name": "ABC"},
+            "change_field": None,
+            "user_action": "provide_details",
+        }
+
+    monkeypatch.setattr(nodes, "analyze_service_workflow_message", analyze)
+    assert invoke("연기가 나오면 어떻게 하죠? 모델명은 ABC입니다.")["fields"]["model_name"] == "ABC"

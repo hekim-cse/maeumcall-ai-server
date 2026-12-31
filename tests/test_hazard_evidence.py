@@ -59,3 +59,35 @@ def test_actual_incident_overrides_bad_product_metadata(product, message):
 )
 def test_do_not_infer_present_danger_from_mention_alone(message, expected):
     assert classify_hazard(message, "드릴") == expected
+
+
+@pytest.mark.parametrize("product", [None, "저울", "드릴"])
+def test_secondary_product_only_mentioned_in_prior_message(product):
+    prior = "드릴을 수리하려고요. 옆에 저울도 있어요."
+    assert classify_hazard("다른 저울에서 불꽃이 튀었어요.", product, prior) == "other"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "불꽃이 튀었는데 왜 그런 건지 모르겠어요.",
+        "불꽃이 튄 적은 없고 배터리는 부풀었는데 또 부풀면 어떻게 하죠?",
+        "연기는 없고 배터리가 터졌어요. 안전 문제는 없습니다.",
+        "연기가 나면 어떡하죠? 지금 불이 났어요.",
+    ],
+)
+def test_separate_reports_do_not_suppress_actual_event(message):
+    assert classify_hazard(message, None) == "direct"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "불꽃이 튀었다는 말을 들었어요.",
+        "연기는 없고 기판이 산산조각 났어요. 안전 문제는 없습니다.",
+        "연기는 없어요. 피복이 까맣게 그슬렸어요. 안전 이상도 없어요.",
+        "불꽃은 없어요. 모델명은 XX입니다. 안전 이상은 없습니다.",
+    ],
+)
+def test_unresolved_reports_are_not_safety_clearance(message):
+    assert classify_hazard(message, None) is None

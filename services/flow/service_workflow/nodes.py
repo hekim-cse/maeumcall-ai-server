@@ -43,6 +43,7 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
         )
         target = current_fields.get("product_type")
         hazard = None
+        answer = None
         if spec.graph_name == "support_service_request" and current_state in {
             "greeting",
             spec.collecting_state,
@@ -59,7 +60,8 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
             )
             hazard = classify_hazard(message, target, previous)
             if followup and not hazard:
-                hazard = intake_safety.source_answer(message, state.get("last_ai_message"))
+                answer = intake_safety.source_answer(message, state.get("last_ai_message"))
+                hazard = answer
         product = intake_safety.inquiry_product(message) if initial else None
         if initial and not product and not hazard and not has_explicit_safety_issue(message):
             product = intake_safety.repair_product(message)
@@ -112,6 +114,7 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
         elif (
             (initial or followup)
             and hazard
+            and (answer or intake_safety.standalone_context(message, hazard))
             and current_fields.get("safety_status") != "safety_issue"
         ):
             # Never invent an all-clear from a single denied sign or an ambiguous source.
@@ -322,6 +325,8 @@ def build_response_node(spec: ServiceWorkflowSpec) -> Node:
             message = f"{spec.confirmation_prefix} {summary}. 맞습니까?"
             if _separate_warning(spec, state):
                 message = intake_safety.OTHER_WARNING + "안전이 확보되면 확인해 주세요. " + message
+            elif prompt := intake_safety.safety_prompt(state.get("hazard_context")):
+                message = prompt + " 안전이 확보되면 확인해 주세요. " + message
         elif conversation_state == spec.ready_state:
             message = spec.ready_message_for(fields)
         elif conversation_state == spec.completed_state:
@@ -351,7 +356,11 @@ def build_replies_node(spec: ServiceWorkflowSpec) -> Node:
         elif conversation_state == spec.collecting_state and (
             intake_safety.safety_prompt(state.get("hazard_context"))
         ):
-            replies = list(intake_safety.SOURCE_REPLIES)
+            replies = list(
+                intake_safety.OTHER_REPLIES
+                if state.get("hazard_context") == "other"
+                else intake_safety.SOURCE_REPLIES
+            )
         elif conversation_state == spec.collecting_state:
             missing_key = missing_fields[0] if missing_fields else spec.field_keys[0]
             replies = list(_field(spec, missing_key).replies)
