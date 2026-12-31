@@ -4,6 +4,7 @@ from typing import TypedDict
 
 
 class ServiceWorkflowState(TypedDict, total=False):
+    hazard_context: str | None
     user_message: str
     conversation_state: str
     intent: str

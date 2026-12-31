@@ -5,6 +5,7 @@ from typing import Any
 
 from services.flow.service_workflow import intake_recovery, intake_safety, structured
 from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
+from services.flow.service_workflow.hazard_evidence import classify_hazard
 from services.flow.service_workflow.safety import has_explicit_safety_issue
 from services.flow.service_workflow.state import ServiceWorkflowState
 from services.flow.service_workflow.structured import analyze_service_workflow_message
@@ -41,7 +42,27 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
             spec.graph_name == "support_service_request" and current_state == spec.collecting_state
         )
         target = current_fields.get("product_type")
+        hazard = None
+        if spec.graph_name == "support_service_request" and current_state in {
+            "greeting",
+            spec.collecting_state,
+            spec.confirming_state,
+            spec.ready_state,
+        }:
+            previous = next(
+                (
+                    turn.get("text")
+                    for turn in reversed(state.get("history") or [])
+                    if turn.get("role") == "user"
+                ),
+                None,
+            )
+            hazard = classify_hazard(message, target, previous)
+            if followup and not hazard:
+                hazard = intake_safety.source_answer(message, state.get("last_ai_message"))
         product = intake_safety.inquiry_product(message) if initial else None
+        if initial and not product and not hazard and not has_explicit_safety_issue(message):
+            product = intake_safety.repair_product(message)
         if product:
             analyzed = {
                 "fields": {"product_type": product},
@@ -63,7 +84,8 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 for guard in spec.guards
             )
             and (
-                has_explicit_safety_issue(message)
+                hazard == "direct"
+                or has_explicit_safety_issue(message)
                 or (initial and intake_recovery.explicit_fire(message))
                 or (followup and intake_safety.direct_hazard(message, target))
             )
@@ -87,6 +109,24 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 conversation_state=current_state,
                 current_fields=current_fields,
             )
+        elif (
+            (initial or followup)
+            and hazard
+            and current_fields.get("safety_status") != "safety_issue"
+        ):
+            # Never invent an all-clear from a single denied sign or an ambiguous source.
+            updates = {}
+            if hazard == "negative" and current_fields["safety_status"] is None:
+                updates["safety_status"] = "no_safety_issue"
+            if hazard in {"other", "negative", "hypothetical"} and not current_fields["symptom"]:
+                fault = intake_safety.routine_fault(message, target)
+                if fault and len(fault) <= MAX_WORKFLOW_FIELD_LENGTH:
+                    updates["symptom"] = fault
+            analyzed = {
+                "fields": updates,
+                "user_action": "provide_details" if updates else "unknown",
+                "change_field": None,
+            }
         else:
             analyzed = analyze_service_workflow_message(
                 spec,
@@ -107,6 +147,7 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
         return {
             "intent": spec.intent,
             "fields": next_fields,
+            "hazard_context": hazard,
             "user_action": analyzed["user_action"],
             "change_field": change_field,
             "last_ai_message": state.get("last_ai_message"),
@@ -269,6 +310,10 @@ def build_response_node(spec: ServiceWorkflowSpec) -> Node:
 
         if conversation_state == spec.collecting_state and _separate_warning(spec, state):
             message = intake_safety.OTHER_WARNING + intake_safety.OTHER_QUESTION
+        elif conversation_state == spec.collecting_state and (
+            prompt := intake_safety.safety_prompt(state.get("hazard_context"))
+        ):
+            message = prompt
         elif conversation_state == spec.collecting_state:
             missing_key = missing_fields[0] if missing_fields else spec.field_keys[0]
             message = _field(spec, missing_key).question
@@ -303,6 +348,10 @@ def build_replies_node(spec: ServiceWorkflowSpec) -> Node:
         missing_fields = state.get("missing_fields") or []
         if conversation_state == spec.collecting_state and _separate_warning(spec, state):
             replies = list(intake_safety.OTHER_REPLIES)
+        elif conversation_state == spec.collecting_state and (
+            intake_safety.safety_prompt(state.get("hazard_context"))
+        ):
+            replies = list(intake_safety.SOURCE_REPLIES)
         elif conversation_state == spec.collecting_state:
             missing_key = missing_fields[0] if missing_fields else spec.field_keys[0]
             replies = list(_field(spec, missing_key).replies)

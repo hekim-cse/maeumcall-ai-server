@@ -174,7 +174,7 @@ def test_unparsed_hazard_report_is_not_stripped(client, model):
 
 
 def test_followup_does_not_reuse_first_turn_repair(client, model):
-    first = _request("제습기 수리 부탁드립니다.")
+    first = _request("수리할 물건은 제습기예요.")
     model.side_effect = [_output(product_type="제습기"), _output(), _output("unknown")]
     previous = _chat(client, first, SPEC.collecting_state)
     followup = _request("토요일 오전에 출장 수리를 원해요.")
