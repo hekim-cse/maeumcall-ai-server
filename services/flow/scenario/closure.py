@@ -38,7 +38,7 @@ _SIGN_OFF = re.compile(
 )
 
 
-def has_explicit_farewell(message: str) -> bool:
+def has_explicit_farewell(message: str, *, prior_turn: str = "") -> bool:
     """Reserve ambiguous messages for normal dialogue, including quoted examples."""
     if any(mark in message for mark in "?？\"'“”‘’「」"):
         return False
@@ -59,6 +59,8 @@ def has_explicit_farewell(message: str) -> bool:
     previous = sentences[-2] if len(sentences) > 1 else ""
     if _HANG_UP.fullmatch(final) and "전화" not in final and "통화" not in final:
         # An omitted object can refer to a habit or task in the preceding clause.
+        if re.search(r"끊|마치|마칠|그만두", prior_turn):
+            return False
         return not previous or bool(_SIGN_OFF.fullmatch(previous))
     if any(rule.fullmatch(final) for rule in (_HANG_UP, _FINISH_CALL, _REASONED_HANG_UP)):
         return True

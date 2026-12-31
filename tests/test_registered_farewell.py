@@ -69,3 +69,10 @@ def test_terminal_farewells(message):
 )
 def test_ambiguous_or_nonfinal_turns_stay_with_the_model(message):
     assert not has_explicit_farewell(message)
+
+
+def test_omitted_object_in_context():
+    prior = "담배는 언제 끊을 거야?"
+    assert not has_explicit_farewell("응. 이제 끊을게.", prior_turn=prior)
+    assert not has_explicit_farewell("이제 끊을게.", prior_turn=prior)
+    assert has_explicit_farewell("응. 이제 전화 끊을게.", prior_turn=prior)

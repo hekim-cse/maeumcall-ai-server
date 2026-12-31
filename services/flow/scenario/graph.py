@@ -64,7 +64,9 @@ def generate_turn_node(state: ScenarioConversationState) -> dict[str, Any]:
     payload = dict(state.get("request_payload") or {})
     request = ChatRequest(**payload)
     history = _conversation_messages(state.get("history"))
-    if has_explicit_farewell(request.userMessage):
+    if has_explicit_farewell(
+        request.userMessage, prior_turn=history[-1]["content"] if history else ""
+    ):
         reply = "네, 수고하세요." if config.category == "회사" else "응, 다음에 또 얘기하자."
         return _turn_update({"action": "end", "response": reply, "etiquette_tip": None})
 

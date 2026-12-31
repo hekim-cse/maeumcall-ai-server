@@ -199,7 +199,7 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(
     original_generate = model.generate
     original_completion = registered_graph.complete_json_messages
     # Isolate retry accounting from server-only farewell handling.
-    monkeypatch.setattr(registered_graph, "has_explicit_farewell", lambda _: False)
+    monkeypatch.setattr(registered_graph, "has_explicit_farewell", lambda _, **kwargs: False)
     external = Mock(side_effect=AssertionError("external call must not run"))
     monkeypatch.setattr(openai_client, "_call_openai_sync", external)
     valid = {"action": "continue", "response": "가상의 응답", "etiquette_tip": None}
