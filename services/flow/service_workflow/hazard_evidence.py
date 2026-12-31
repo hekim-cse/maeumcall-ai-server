@@ -17,7 +17,7 @@ _SIGN = r"연기|스파크|불꽃|배터리|충전지|구리선|속선|전선|�
 _MENTION = re.compile(_SIGN)
 _OBSERVED = re.compile(
     r"연기(?:가|는|도)?(?:한줄기씩?|계속|조금씩)?"
-    r"(?:(?:뿜어져|새어|흘러)?나(?:와|왔|온|오고|옵니다)|올라왔|피어올랐|보였)"
+    r"(?:(?:뿜어져|새어|흘러)?나(?:와|왔|온|오고|옵니다|면서|는데|고있|요)|올라왔|피어올랐|보였)"
     r"|(?:불꽃|스파크)(?:이|가|은|는|도)?(?:[가-힣0-9]{1,20}에서)?"
     r"(?:[한두세몇]번|계속)?(?:번쩍였|튀었|튀어|튄|튑니다|났)"
     r"|(?:충전지|배터리)(?:팩)?(?:이|가|는|도)?"
@@ -36,13 +36,13 @@ _UNCERTAIN_SOURCE = re.compile(
     r".{0,32}(?:모르|구별이안|구분이안|확인이안|못봤|불분명|알수없)"
 )
 _HYPOTHETICAL = re.compile(
-    r"(?:나오|(?<!지)나|발생하|튀|새|부풀|부풀어오르|벗겨지|녹으|팽창하)면"
+    r"(?:나오|(?<!지)나|났으|발생하|튀|새|부풀|부풀어오르|벗겨지|녹으|팽창하)면(?!서)"
     r"|(?:튈|날|부풀|발생할|팽창할)(?:경우|수도|수있)"
 )
 _NONASSERTION = re.compile(
     r"(?:적|일|곳)(?:도|은|이)?없|지않|지는않|못봤|아니|아닙|아님|아닌|아닐|"
     r"다면|는지|을까|설명서|예시|사례|라고들|다고들|다는데|다는(?:말|얘기|이야기|소식)|고가정|"
-    r"을때|었을때|나면|왔으면|었으면|었나요|았나요|나와도|튀어도|보여도|부풀어도"
+    r"을때|었을때|나면(?!서)|왔으면|었으면|었나요|았나요|나와도|튀어도|보여도|부풀어도"
 )
 # A detached source requires attribution, not mere proximity to another
 # object. "옆에서" by itself does not identify a second appliance.
@@ -64,7 +64,7 @@ _DENIED_REPORT = re.compile(
     r"안전(?:상|에는|에)?(?:아무)?(?:이상|문제)(?:도|가|은|는|이)?(?:전혀)?없(?:어요|습니다)[.!]?"
 )
 _INTAKE_TARGET = re.compile(
-    r"(?P<name>[가-힣a-zA-Z0-9]{2,24}?)(?:을|를|이|가)?(?:수리|고장|점검|맡기|고치|A/S)"
+    r"(?P<name>[가-힣a-zA-Z0-9]{2,24}?)(?:을|를|이|가|은|는)?(?:수리|고장|점검|맡기|고치|A/S)"
 )
 _SPLIT = re.compile(
     r"[.!。！,，;]+|하지만|그런데|반면에|(?<=지만)|(?<=는데도)"
@@ -89,6 +89,8 @@ def _other_source(clause: str, target: str) -> bool:
     # exclusion. Explicit self-reference and intake history override hints.
     source = match["source"]
     owner = source.partition("의")[0]
+    if owner.endswith(("부분", "부위", "구멍")):
+        return False
     if re.search(r"접수|맡길|맡기|전원선|본체|스위치|틈|손잡이|경첩|피복|충전단자|코드", owner):
         return False
     return not target.endswith(owner)

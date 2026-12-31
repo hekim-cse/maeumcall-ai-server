@@ -59,7 +59,7 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 None,
             )
             hazard = classify_hazard(message, target, previous)
-            if followup and not hazard:
+            if (followup or current_state == spec.confirming_state) and not hazard:
                 answer = intake_safety.source_answer(message, state.get("last_ai_message"))
                 hazard = answer
         product = intake_safety.inquiry_product(message) if initial else None
@@ -112,7 +112,11 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 current_fields=current_fields,
             )
         elif (
-            (initial or followup)
+            (
+                initial
+                or followup
+                or (current_state == spec.confirming_state and (answer or hazard == "uncertain"))
+            )
             and hazard
             and (answer or intake_safety.standalone_context(message, hazard))
             and current_fields.get("safety_status") != "safety_issue"
@@ -326,7 +330,7 @@ def build_response_node(spec: ServiceWorkflowSpec) -> Node:
             if _separate_warning(spec, state):
                 message = intake_safety.OTHER_WARNING + "안전이 확보되면 확인해 주세요. " + message
             elif prompt := intake_safety.safety_prompt(state.get("hazard_context")):
-                message = prompt + " 안전이 확보되면 확인해 주세요. " + message
+                message = prompt
         elif conversation_state == spec.ready_state:
             message = spec.ready_message_for(fields)
         elif conversation_state == spec.completed_state:
@@ -353,7 +357,7 @@ def build_replies_node(spec: ServiceWorkflowSpec) -> Node:
         missing_fields = state.get("missing_fields") or []
         if conversation_state == spec.collecting_state and _separate_warning(spec, state):
             replies = list(intake_safety.OTHER_REPLIES)
-        elif conversation_state == spec.collecting_state and (
+        elif conversation_state in {spec.collecting_state, spec.confirming_state} and (
             intake_safety.safety_prompt(state.get("hazard_context"))
         ):
             replies = list(

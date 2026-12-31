@@ -124,7 +124,8 @@ def test_confirming_includes_separate_warning():
         "프린터는 표시만 안 됩니다. 옆에 있던 커피포트에서 불꽃이 튀었어요.", fields=fields
     )
     assert result["conversation_state"] == SPEC.confirming_state
-    assert "다른 기기" in result["ai_message"] and SPEC.confirmation_prefix in result["ai_message"]
+    assert result["ai_message"] == intake_safety.safety_prompt("other")
+    assert result["recommended_replies"] == list(intake_safety.OTHER_REPLIES)
 
 
 def test_extra_detail_uses_full_analysis(monkeypatch):
@@ -144,3 +145,46 @@ def test_general_denial_with_subject_particle():
     from services.flow.service_workflow.intake_safety import standalone_context
 
     assert standalone_context("연기가 난 적은 없어요. 안전에는 문제가 없습니다.", "negative")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "연기가 나면서 꺼졌어요",
+        "지금 연기가 나는데 불이 나면 어떡해요?",
+        "불이 났어요.",
+        "제습기 본체의 다른 부분에서 연기가 나왔어요",
+        "옆에 있던 제습기에서 불꽃이 튀었어요.",
+    ],
+)
+def test_actual_report_is_protected(text):
+    result = invoke(
+        text,
+        fields={"product_type": "제습기"},
+        history=[{"role": "user", "text": "제습기는 고장났어요."}],
+    )
+    assert result["fields"]["safety_status"] == "safety_issue"
+
+
+@pytest.mark.parametrize(
+    "text", ["불이 났으면 어떻게 해야 할지 알려 주세요.", "연기가 나면 어떻게 하죠?"]
+)
+def test_hypothetical_report_is_not_direct(text):
+    assert nodes.classify_hazard(text, "제습기") == "hypothetical"
+
+
+def test_confirming_source_answer():
+    fields = dict.fromkeys(SPEC.field_keys, "기존") | {
+        "product_type": "프린터",
+        "safety_status": "no_safety_issue",
+        "service_channel": "visit",
+    }
+    result = invoke("어디서 불꽃이 튀었는지 모르겠어요.", SPEC.confirming_state, fields=fields)
+    assert result["recommended_replies"] == list(intake_safety.SOURCE_REPLIES)
+    confirmed = invoke(
+        result["recommended_replies"][0],
+        result["conversation_state"],
+        fields=result["fields"],
+        last_ai_message=result["ai_message"],
+    )
+    assert confirmed["fields"]["safety_status"] == "safety_issue"
