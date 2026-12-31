@@ -191,7 +191,7 @@ def standalone_context(message: str, hazard: str) -> bool:
         return False
     first, second = sentences
     if hazard == "negative" and re.fullmatch(
-        r"안전(?:에는|상)?\s*(?:아무\s*)?(?:문제|이상)(?:이|은|는|도)?\s*없습니다", second
+        r"안전(?:에는|상)?\s*(?:아무\s*)?(?:문제|이상)(?:이|가|은|는|도)?\s*없습니다", second
     ):
         return True
     return bool(

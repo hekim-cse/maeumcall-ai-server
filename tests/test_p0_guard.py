@@ -138,3 +138,9 @@ def test_extra_detail_uses_full_analysis(monkeypatch):
 
     monkeypatch.setattr(nodes, "analyze_service_workflow_message", analyze)
     assert invoke("연기가 나오면 어떻게 하죠? 모델명은 ABC입니다.")["fields"]["model_name"] == "ABC"
+
+
+def test_general_denial_with_subject_particle():
+    from services.flow.service_workflow.intake_safety import standalone_context
+
+    assert standalone_context("연기가 난 적은 없어요. 안전에는 문제가 없습니다.", "negative")
