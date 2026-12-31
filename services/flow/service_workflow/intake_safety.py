@@ -187,7 +187,7 @@ def standalone_context(message: str, hazard: str) -> bool:
     sentences = [s.strip() for s in re.split(r"[.!?。！？\n]+", message) if s.strip()]
     # A second clause may contain an independent symptom or request.
     if hazard in {"hypothetical", "other"} and re.search(
-        r"(?:[,，;]|는데|지만|더니|고요|반면|그리고|면서|다가)\s*\S+", message
+        r"(?:[,，;]|는데|지만|더니|고요|반면|그리고|면서|다가)(?!요?[s.!?。！？…]*$)\s*\S+", message
     ):
         return False
     if len(sentences) <= 1:

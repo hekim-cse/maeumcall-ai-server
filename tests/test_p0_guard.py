@@ -210,3 +210,17 @@ def test_extra_symptom_keeps_analysis(text, monkeypatch):
 
     monkeypatch.setattr(nodes, "analyze_service_workflow_message", analyze)
     assert invoke(text, fields={"product_type": "전기 청소기"})["fields"]["symptom"] == "추가 증상"
+
+
+def test_politely_ended_report_has_no_extra_clause():
+    result = invoke("다른 프린터에서 불꽃이 튀었는데요.", fields={"product_type": "청소기"})
+    assert result["ai_message"] == intake_safety.safety_prompt("other")
+
+
+def test_secondary_prior_mention_does_not_hide_current_product():
+    assert (
+        nodes.classify_hazard(
+            "옆에 있던 프린터에서 불꽃이 튀었어요.", "프린터", "다른 제습기는 나중에 수리할게요."
+        )
+        == "direct"
+    )
