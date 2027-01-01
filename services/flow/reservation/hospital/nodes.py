@@ -55,6 +55,7 @@ def extract_info_node(state: HospitalReservationState) -> dict:
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analysis.get(key) for key in current_fields},
+        source_message=user_message,
         user_action=analysis["user_action"],
         change_targets=HOSPITAL_CHANGE_TARGETS,
     )

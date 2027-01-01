@@ -44,6 +44,20 @@ def _proof_status(message: str) -> str | None:
     return statuses.pop() if len(statuses) == 1 else None
 
 
+def explicit_topic(key: str, value: str, message: str) -> bool:
+    """Require a request as well as topic evidence when recovering a sparse delta."""
+    return (
+        key in {"inquiry_goal", "inquiry_topic", "request_topic"}
+        and value in _TOPIC
+        and any(
+            re.search(_TOPIC[value], clause)
+            and re.search(r"언제|어디|왜|몇\s*시|궁금|알려|문의|될까요", clause)
+            and not _REJECTED.search(clause)
+            for clause in _SPLIT.split(message)
+        )
+    )
+
+
 def _supported(key: str, value: str, message: str) -> bool:
     if key in {"inquiry_goal", "inquiry_topic", "request_topic"} and value in _TOPIC:
         return any(

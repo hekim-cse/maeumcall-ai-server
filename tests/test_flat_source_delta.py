@@ -77,3 +77,27 @@ def test_minutes_are_not_people():
         current={"time": None, "party_size": None},
     )
     assert result["party_size"] is None
+
+
+@pytest.mark.parametrize(
+    "message,date",
+    [
+        ("예약자는 최가을입니다.", "내일"),
+        ("오늘로 변경할지 고민입니다.", "내일"),
+        ("오늘로 변경해 주세요.", "오늘"),
+        ("오늘 말고 내일로 해 주세요.", "내일"),
+    ],
+)
+def test_collection_does_not_replace_stored_slots_without_evidence(message, date):
+    from llm.structured_output import apply_action_field_delta
+
+    old = {"date": "내일", "user_name": None}
+    result = apply_action_field_delta(
+        old,
+        {"date": "오늘", "user_name": "최가을" if "최가을" in message else None},
+        user_action="continue_collecting",
+        source_message=message,
+    )
+    assert result["date"] == date
+    assert result["user_name"] == ("최가을" if "최가을" in message else None)
+    assert old["date"] == "내일"

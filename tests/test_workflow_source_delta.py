@@ -83,3 +83,17 @@ def test_no_approval_for_withdrawn_or_unresolved_choice(text):
     from services.flow.service_workflow.source_delta import _supported
 
     assert not _supported("resolution_preference", "refund", text)
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ("두 개입니다. 어디에 내놓으면 될까요?", True),
+        ("두 개입니다. 장소는 미정입니다.", False),
+        ("두 개입니다. 수수료가 얼마인가요?", False),
+    ],
+)
+def test_sparse_delta_recovers_only_explicit_topic(message, expected):
+    from services.flow.service_workflow.source_delta import explicit_topic
+
+    assert explicit_topic("request_topic", "place_and_schedule", message) is expected

@@ -51,6 +51,7 @@ def extract_professor_appointment_info_node(state: ProfessorAppointmentState) ->
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},
+        source_message=user_message,
         user_action=analyzed["user_action"],
         change_targets=PROFESSOR_APPOINTMENT_CHANGE_TARGETS,
     )

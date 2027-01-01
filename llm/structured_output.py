@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
@@ -148,6 +149,7 @@ def apply_action_field_delta(
     user_action: str,
     change_targets: Mapping[str, str] | None = None,
     reset_actions: Collection[str] = (),
+    source_message: str | None = None,
 ) -> dict[str, str | None]:
     """Apply a validated current-turn delta without inferring or rewriting an action."""
     if set(current_fields) != set(current_turn_fields):
@@ -164,7 +166,30 @@ def apply_action_field_delta(
         next_fields[target] = current_turn_fields[target]
         return next_fields
 
+    # A collection turn often repeats stale or default values for unrelated
+    # slots. Only explicit replacement actions above can clear a stored value.
+    collecting = user_action in {
+        "continue_collecting",
+        "provide_appointment_info",
+        "provide_assignment_info",
+        "provide_absence_info",
+    }
     for key, value in current_turn_fields.items():
+        if (
+            collecting
+            and source_message is not None
+            and current_fields[key] is not None
+            and value != current_fields[key]
+            and value not in (None, "")
+        ):
+            # Text before a contrast is not evidence for the replacement.
+            replacement = re.split(r"말고|아니라|대신", source_message)[-1]
+            if (
+                value not in replacement
+                or not re.search(r"정정|수정|바꿔|변경|말고|아니라|대신", source_message)
+                or re.search(r"고민|철회|보류|미정|않|말아|취소|할까|안\s*해", source_message)
+            ):
+                continue
         if value is not None:
             next_fields[key] = value
     return next_fields
