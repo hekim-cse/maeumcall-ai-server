@@ -38,6 +38,12 @@ _UNCERTAIN_SOURCE = re.compile(
     r"(?:어느쪽|어디서|어디에서|어디인지|(?:에서난|나온|튀어나온)건지|때문인지.{0,20}때문인지|줄인지|출처)"
     r".{0,32}(?:모르|구별이안|구분이안|확인이안|못봤|불분명|알수없)"
 )
+# A following clause can retract source attribution, not the fact that a
+# caller does not know a service address or contact.
+_SOURCE_CLARIFICATION = re.compile(
+    r"(?:어느쪽(?:에서|인지)|출처|어디에서|어디서)(?:(?:난|나온|온|튄|튀었|났|발생했)(?:건지|는지|지))?"
+    r"(?:는|를|가|도)?(?:잘|정확히)?(?:모르|구별이안|구분이안|확인이안|못봤|불분명|알수없)"
+)
 _HYPOTHETICAL = re.compile(
     r"(?:나오|(?<!지)나|났으|발생하|튀|새|부풀|부풀어오르|벗겨지|녹으|팽창하)면(?!서)"
     r"|누액(?:시(?:문의|신고|연락|주의)|이?생기면)"
@@ -171,7 +177,7 @@ def classify_hazard(
         if _UNCERTAIN_SOURCE.search(clause) or (
             _OBSERVED.search(clause)
             and not _MENTION.search(following)
-            and _UNCERTAIN_SOURCE.search(following)
+            and _SOURCE_CLARIFICATION.match(following)
         ):
             evidence.add("uncertain")
             continue

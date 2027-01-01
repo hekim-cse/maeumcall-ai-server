@@ -110,3 +110,26 @@ def test_direct_protection_over_question(message):
     assert result["fields"]["safety_status"] == "safety_issue"
     assert "즉시 중지" in result["ai_message"]
     assert "출장비" not in result["ai_message"]
+
+
+@pytest.mark.parametrize("verb", ["수리하는지", "점검받을지", "문의해야 할지"])
+def test_unknown_repair_location_keeps_protection(verb):
+    result = invoke(f"이 기기에서 불꽃이 튀었어요, 어디서 {verb} 모르겠어요. 어디에 문의하죠?")
+    assert result["fields"]["safety_status"] == "safety_issue"
+
+
+def test_real_fault_in_cost_question_keeps_extraction(monkeypatch):
+    def analyze(spec, **kwargs):
+        assert "녹음 버튼" in kwargs["user_message"]
+        return {
+            "fields": {"symptom": "녹음 버튼이 안 눌려요"},
+            "user_action": "provide_details",
+            "change_field": None,
+        }
+
+    monkeypatch.setattr(nodes, "analyze_service_workflow_message", analyze)
+    result = invoke(
+        "배터리가 오래되면 부풀 수 있다는 얘기를 들었어요. 지금 녹음 버튼이 안 눌려서 점검비가 궁금해요.",
+        "휴대용 녹음기",
+    )
+    assert result["fields"]["symptom"] == "녹음 버튼이 안 눌려요"

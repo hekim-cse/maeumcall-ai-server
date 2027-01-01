@@ -71,4 +71,8 @@ def secondary_question(message: str) -> str | None:
         return None
     if not _FIRE.search(report):
         return None
-    return guidance(message)
+    advice = guidance(message)
+    # The other-device warning already explains evacuation and emergency contact.
+    if advice == _EMERGENCY:
+        return "이 통화 연습에서는 신고를 대신할 수 없으니 직접 신고해 주세요. 수리 문의는 안전이 확보된 뒤 제조사 서비스센터로 해 주세요."
+    return advice

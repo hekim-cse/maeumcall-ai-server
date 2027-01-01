@@ -238,7 +238,11 @@ def standalone_context(message: str, hazard: str) -> bool:
             r"|(?:건전지|충전지|배터리)(?:가|는)?\s*(?:오래되면|낡으면)\s*(?:두꺼워질|부풀)\s*수\s*있다는\s*얘기를\s*들었어요",
             first,
         )
-        and re.search(r"비용|얼마|점검비|그런가요", second)
+        and re.fullmatch(
+            r"(?:(?:만약)?(?:그런|이런)일이생기면)?(?:점검비|비용|수리비)(?:가|는|이|은)?(?:얼마예요|얼마인가요|궁금해요)"
+            r"|(?:모든제품이|다른제품도|전부|다)?그런가요",
+            "".join(second.split()),
+        )
     ):
         return True
     if hazard == "negative" and re.fullmatch(
