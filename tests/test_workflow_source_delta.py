@@ -97,3 +97,46 @@ def test_sparse_delta_recovers_only_explicit_topic(message, expected):
     from services.flow.service_workflow.source_delta import explicit_topic
 
     assert explicit_topic("request_topic", "place_and_schedule", message) is expected
+
+
+@pytest.mark.parametrize("message", ["몇 분 뒤에 도착하나요?", "도착까지 몇 시간 남았나요?"])
+def test_remaining_time_is_arrival_evidence(message):
+    from services.flow.service_workflow.source_delta import _supported, explicit_topic
+
+    assert _supported("inquiry_goal", "estimated_arrival", message)
+    assert explicit_topic("inquiry_goal", "estimated_arrival", message)
+    assert not _supported("inquiry_goal", "delay_reason", message)
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ("사진은 있고 영수증은 없어요.", "available"),
+        ("사진은 없어요. 영수증은 있어요.", "available"),
+        ("영수증은 없고 사진은 있습니다.", "available"),
+        ("사진은 있어요. 다시 보니 사진은 없어요.", "unavailable"),
+        ("사진은 있어요. 영수증은 있어요. 사진은 지워서 없어요.", "available"),
+    ],
+)
+def test_proof_corrections_apply_per_item(message, expected):
+    from services.flow.service_workflow.source_delta import _supported
+
+    assert _supported("evidence_status", expected, message)
+    assert not _supported(
+        "evidence_status", "unavailable" if expected == "available" else "available", message
+    )
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "음식이 오지 않으니 환불해 주세요.",
+        "재배달은 필요 없고 환불해 주세요.",
+        "재배달은 원하지 않고 환불해 주세요.",
+    ],
+)
+def test_refund_request_survives_negation_of_other_clause(message):
+    from services.flow.service_workflow.source_delta import _supported
+
+    assert _supported("resolution_preference", "refund", message)
+    assert not _supported("resolution_preference", "redelivery", message)

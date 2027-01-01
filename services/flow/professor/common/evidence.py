@@ -93,7 +93,10 @@ def ground_introduction(message: str, analyzed: dict[str, Any]) -> dict[str, Any
     intent = analyzed["intent"]
     if intent == "appointment_booking":
         purpose = _PURPOSE.fullmatch(match["body"])
-        if not purpose or re.search(r"오늘|내일|오전|오후|요일|말고|아니", purpose["purpose"]):
+        if not purpose or re.search(
+            r"오늘|내일|모레|글피|이번\s*(?:주|달)|다음\s*(?:주|달)|주말|오전|오후|요일|말고|아니",
+            purpose["purpose"],
+        ):
             return analyzed
         fields = {"appointment_purpose": purpose["purpose"]}
     elif intent in _OPENERS and match["role"] not in {"전공", "학과"}:

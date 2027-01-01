@@ -6,7 +6,8 @@ import re
 from datetime import date
 from typing import Any
 
-from services.flow.reservation.common.confirmation import _KOREAN_CLOCK, _clock_minutes
+from core.clock_evidence import KOREAN_CLOCK as _KOREAN_CLOCK
+from core.clock_evidence import clock_minutes as _clock_minutes
 
 _WHEN = re.compile(
     r"(?:안녕하세요[.!]?\s*)?(?P<year>[0-9]{4})년\s*(?P<month>[0-9]{1,2})월\s*"
@@ -64,7 +65,9 @@ def _explicit_fields(message: str, keys: set[str]) -> dict[str, str] | None:
 _HOURS = "한 두 세 네 다섯 여섯 일곱 여덟 아홉 열 열한 열두".split()
 _SPOKEN = re.compile(rf"(?P<spoken_period>오전|오후|저녁)\s*(?P<word>{'|'.join(_HOURS)})\s*시")
 _CLOCK = re.compile(rf"(?:{_KOREAN_CLOCK.pattern}|{_SPOKEN.pattern})(?!간)")
-_GUESTS = re.compile(r"(?:명|분|인|혼자|일행|둘|셋|넷|단체|사람|저만|나만|홀로)")
+_GUESTS = re.compile(
+    r"(?:명|분|인|혼자|일행|둘|셋|넷|단체|사람|저만|나만|홀로|(?:저|나|본인)\s*밖에|단독|일행\s*없)"
+)
 _SERVICE = re.compile(r"(?:전체|뿌리|부분|앞머리|남성|여성)\s*(?:염색|커트|컷|펌)")
 
 

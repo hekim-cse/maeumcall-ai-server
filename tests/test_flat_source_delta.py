@@ -101,3 +101,59 @@ def test_collection_does_not_replace_stored_slots_without_evidence(message, date
     assert result["date"] == date
     assert result["user_name"] == ("최가을" if "최가을" in message else None)
     assert old["date"] == "내일"
+
+
+@pytest.mark.parametrize(
+    "field,old,new,message",
+    [
+        ("time", "18:00", "19:00", "시간은 오후 7시로 바꾸고 이름은 최가을입니다."),
+        ("start_time", "18:00", "19:30", "오후 7시 반에 시작하고 이름은 최가을입니다."),
+        ("designer", "민지", "지정 없음", "디자이너는 지정하지 않겠습니다. 이름은 최가을입니다."),
+        (
+            "date",
+            "내일",
+            "오늘",
+            "날짜는 오늘로 바꾸고 이름은 최가을입니다. 진료과는 내과 말고 외과로 해 주세요.",
+        ),
+    ],
+)
+def test_mixed_turn_with_normalization_and_separate_contrast(field, old, new, message):
+    from llm.structured_output import apply_action_field_delta
+
+    current = {field: old, "user_name": None}
+    changes = {field: new, "user_name": "최가을"}
+    if field == "date":
+        current["department"] = "내과"
+        changes["department"] = "외과"
+    assert (
+        apply_action_field_delta(
+            current, changes, user_action="continue_collecting", source_message=message
+        )
+        == changes
+    )
+
+
+def test_temporal_introduction_is_not_rewritten():
+    raw = {
+        "intent": "appointment_booking",
+        "user_action": "provide_appointment_info",
+        "date": "모레",
+        "appointment_purpose": "취업",
+    }
+    assert (
+        ground_introduction("물리학과 박서윤입니다. 모레 취업에 대해 상담을 받고 싶어요.", raw)
+        is raw
+    )
+
+
+def test_explicit_solo_booking():
+    raw = {"user_action": "continue_collecting", "time": "19:00", "party_size": "1"}
+    assert (
+        ground_collection(
+            raw,
+            message="저녁 7시에 예약할게요. 저밖에 안 가요.",
+            state="greeting",
+            current={"time": None, "party_size": None},
+        )["party_size"]
+        == "1"
+    )
