@@ -13,11 +13,11 @@ Hazard = Literal["direct", "other", "uncertain", "negative", "hypothetical"]
 
 # Bind a sign to an occurrence predicate. Do not assume that an isolated part
 # name, a safety question, or a missing product field supplies that evidence.
-_SIGN = r"연기|스파크|불꽃|배터리|충전지|구리선|속선|전선|피복|(?:탄|타는)냄새|과열|불이|화재"
+_SIGN = r"연기|스파크|불꽃|배터리|충전지|건전지|누액|구리선|속선|전선|피복|(?:탄|타는)냄새|과열|불이|화재"
 _MENTION = re.compile(_SIGN)
 _OBSERVED = re.compile(
     r"연기(?:가|는|도)?(?:한줄기씩?|계속|조금씩)?"
-    r"(?:(?:뿜어져|새어|흘러)?나(?:와|왔|온|오고|옵니다|면서|는데|고있|요)|올라왔|피어올랐|보였)"
+    r"(?:(?:뿜어져|새어|흘러)?나(?:와|왔|온|오고|옵니다|면서|는데|고있|요)|났|올라왔|피어올랐|보였)"
     r"|(?:불꽃|스파크)(?:이|가|은|는|도)?(?:[가-힣0-9]{1,20}에서)?"
     r"(?:[한두세몇]번|계속)?(?:번쩍였|튀었|튀어|튄|튑니다|났)"
     r"|(?:충전지|배터리)(?:팩)?(?:이|가|는|도)?"
@@ -29,15 +29,19 @@ _OBSERVED = re.compile(
     r"|(?:전선|전원선|전원줄|코드)(?:의)?(?:겉|피복)(?:이|은)?(?:녹았|녹아|벗겨졌)"
     r"|(?:타는|탄)냄새(?:가|는)?났"
     r"|(?:충전지|배터리)(?:팩)?(?:가|는|도|이)?(?:터졌|폭발했)"
+    r"|(?:건전지|배터리|충전지)(?:팩)?(?:에서|의|가|는|도)?(?:전해액|액체|액)?(?:이|가)?"
+    r"(?:새고있|새는중|샜|흘러나왔|흘러나오고있)"
+    r"|누액(?:이|은|도)?(?:발생했|생겼|확인됐)"
     r"|(?<![등촛햇])불이(?:났|붙었)|화재(?:가|는)?발생했"
 )
 _UNCERTAIN_SOURCE = re.compile(
-    r"(?:어느쪽|어디서|어디에서|어디인지|(?:나온|튀어나온)건지|때문인지.{0,20}때문인지|줄인지|출처)"
+    r"(?:어느쪽|어디서|어디에서|어디인지|(?:에서난|나온|튀어나온)건지|때문인지.{0,20}때문인지|줄인지|출처)"
     r".{0,32}(?:모르|구별이안|구분이안|확인이안|못봤|불분명|알수없)"
 )
 _HYPOTHETICAL = re.compile(
     r"(?:나오|(?<!지)나|났으|발생하|튀|새|부풀|부풀어오르|벗겨지|녹으|팽창하)면(?!서)"
-    r"|(?:튈|날|부풀|발생할|팽창할)(?:경우|수도|수있)"
+    r"|누액(?:시(?:문의|신고|연락|주의)|이?생기면)"
+    r"|(?:튈|날|부풀|발생할|팽창할|보일|두꺼워질)(?:경우|수도|수있)"
 )
 _NONASSERTION = re.compile(
     r"(?:적|일|곳)(?:도|은|이)?없|지않|지는않|못봤|아니|아닙|아님|아닌|아닐|"
@@ -47,7 +51,7 @@ _NONASSERTION = re.compile(
 # A detached source requires attribution, not mere proximity to another
 # object. "옆에서" by itself does not identify a second appliance.
 _SECONDARY = re.compile(
-    r"(?:옆에있(?:던|는)|별도로쓰는|같이들고온|다른|별개|"
+    r"(?:옆에(?:있던|있는|둔)|별도로쓰는|같이들고온|다른(?:기기인)?|별개|"
     r"(?<=은)옆(?=[가-힣A-Za-z0-9]{2,10}의))"
     r"(?P<source>[가-힣A-Za-z0-9]{2,24}?)(?:에서|거예요|겁니다|이에요|예요|입니다)"
 )
@@ -111,6 +115,42 @@ def _asserted(clause: str) -> bool:
     )
 
 
+_IMPLICIT_REPORT = (
+    (re.compile(r"스파크|불꽃"), re.compile(r"튀었")),
+    (re.compile(r"배터리|충전지|건전지"), re.compile(r"부풀었|팽창했")),
+)
+_CURRENT = re.compile(r"방금|실제로|지금|이미|진짜")
+_REFERENCE = re.compile(r"(?:그런|이런)일이생기면")
+
+
+def _follow_on_report(clause: str) -> str | None:
+    """Bind a repeated predicate to the conditional sign only across a contrast.
+
+    A possibility quoted before '는데' must not erase a later observation.
+    Keep negation, questions and attribution in the second clause.
+    """
+    earlier, link, later = clause.rpartition("는데")
+    if not link or not _CURRENT.search(later) or _MENTION.search(later):
+        return None
+    for subject, predicate in _IMPLICIT_REPORT:
+        match = predicate.search(later)
+        if (
+            match
+            and subject.search(earlier)
+            and _HYPOTHETICAL.search(earlier)
+            and later[: match.start()].endswith(
+                ("진짜", "실제로", "방금", "지금", "이미", "만큼", "에서")
+            )
+            and not (
+                _NONASSERTION.search(later)
+                or _HYPOTHETICAL.search(later)
+                or re.search(r"[?？]", later)
+            )
+        ):
+            return later
+    return None
+
+
 def classify_hazard(
     message: str, product: str | None, prior_user: str | None = None
 ) -> Hazard | None:
@@ -120,17 +160,26 @@ def classify_hazard(
         return None
     target = _intake_target(product, prior_user)
     evidence: set[Hazard] = set()
-    for clause in _SPLIT.split(text):
+    clauses = [part for part in _SPLIT.split(text) if part]
+    for index, clause in enumerate(clauses):
         if not _MENTION.search(clause):
+            if index and _MENTION.search(clauses[index - 1]) and _REFERENCE.search(clause):
+                evidence.add("hypothetical")
             continue
-        if _UNCERTAIN_SOURCE.search(clause):
+        implied = _follow_on_report(clause)
+        following = clauses[index + 1] if index + 1 < len(clauses) else ""
+        if _UNCERTAIN_SOURCE.search(clause) or (
+            _OBSERVED.search(clause)
+            and not _MENTION.search(following)
+            and _UNCERTAIN_SOURCE.search(following)
+        ):
             evidence.add("uncertain")
             continue
-        if not _asserted(clause):
+        if not implied and not _asserted(clause):
             if _HYPOTHETICAL.search(clause):
                 evidence.add("hypothetical")
             continue
-        if _other_source(clause, target):
+        if _other_source(implied or clause, target):
             evidence.add("other")
         else:
             return "direct"

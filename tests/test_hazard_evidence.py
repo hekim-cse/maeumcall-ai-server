@@ -91,3 +91,27 @@ def test_separate_reports_do_not_suppress_actual_event(message):
 )
 def test_unresolved_reports_are_not_safety_clearance(message):
     assert classify_hazard(message, None) is None
+
+
+@pytest.mark.parametrize(
+    "message, expected",
+    [
+        ("건전지에서 액체가 흘러나왔는데 수리비가 얼마인가요?", "direct"),
+        ("배터리 누액이 발생했습니다. 무상 점검되나요?", "direct"),
+        ("건전지 액이 새고 있어요. 어디에 신고하죠?", "direct"),
+        ("건전지가 새면 교환해 주시나요?", "hypothetical"),
+        ("안내문에 누액 시 연락하라고 적혀 있네요.", "hypothetical"),
+        ("스파크가 튄 적은 없어요. 그런 일이 생기면 어디에 알리나요?", "hypothetical"),
+        ("불꽃이 튀면 전화하려 했는데 방금 단자에서 튀었어요.", "direct"),
+        ("불꽃이 튀면 전화하려 했는데 방금 물이 튀었어요.", "hypothetical"),
+        ("배터리가 부풀 수도 있다는데 이미 뒤가 열릴 만큼 부풀었어요.", "direct"),
+        ("배터리가 부풀 수도 있다는데 이미 부풀었는지 모르겠어요.", "hypothetical"),
+        ("속선이 보일 경우에는 어디에 연락하나요?", "hypothetical"),
+        ("옆에 둔 충전기에서 연기가 났습니다.", "other"),
+        ("연기가 났어요. 왜 연기가 난 건지 모르겠어요.", "direct"),
+        ("연기가 났어요. 어느 쪽에서 난 건지 확인이 안 돼요.", "uncertain"),
+        ("불꽃이 튀었어요. 어느 쪽인지는 못 봤어요. 이 기기에서는 연기가 났어요.", "direct"),
+    ],
+)
+def test_conditions_and_observations_are_scoped(message, expected):
+    assert classify_hazard(message, "스피커") == expected
