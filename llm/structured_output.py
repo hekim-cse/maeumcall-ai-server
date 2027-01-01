@@ -142,6 +142,20 @@ def validate_action_field_delta(
         )
 
 
+def _mentions_replacement(message: str, value: str) -> bool:
+    """Compare the actual replacement span, including normalized calendar dates."""
+    replacement = re.split(r"말고|아니라|대신", message)[-1]
+    literal = re.escape(value)
+    if day := re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", value):
+        year, month, date = map(int, day.groups())
+        literal = rf"(?:{literal}|{year}년\s*0?{month}월\s*0?{date}일)"
+    return any(
+        re.search(rf"(?<![0-9A-Za-z]){literal}(?![0-9A-Za-z])", clause)
+        and not re.search(r"고민|철회|보류|미정|않|말아|취소|할까|안\s*해", clause)
+        for clause in re.split(r"[.!?\n]", replacement)
+    )
+
+
 def apply_action_field_delta(
     current_fields: Mapping[str, str | None],
     current_turn_fields: Mapping[str, str | None],
@@ -174,21 +188,21 @@ def apply_action_field_delta(
         "provide_assignment_info",
         "provide_absence_info",
     }
+    # A correction-only turn may use a normalized date, name or count and
+    # belongs to the existing correction contract. Restrict mixed proposals.
+    adds_slot = any(
+        current_fields[k] is None and v is not None for k, v in current_turn_fields.items()
+    )
     for key, value in current_turn_fields.items():
         if (
-            collecting
+            adds_slot
+            and collecting
             and source_message is not None
             and current_fields[key] is not None
             and value != current_fields[key]
             and value not in (None, "")
         ):
-            # Text before a contrast is not evidence for the replacement.
-            replacement = re.split(r"말고|아니라|대신", source_message)[-1]
-            if (
-                value not in replacement
-                or not re.search(r"정정|수정|바꿔|변경|말고|아니라|대신", source_message)
-                or re.search(r"고민|철회|보류|미정|않|말아|취소|할까|안\s*해", source_message)
-            ):
+            if not _mentions_replacement(source_message, value):
                 continue
         if value is not None:
             next_fields[key] = value

@@ -83,9 +83,9 @@ def test_minutes_are_not_people():
     "message,date",
     [
         ("예약자는 최가을입니다.", "내일"),
-        ("오늘로 변경할지 고민입니다.", "내일"),
-        ("오늘로 변경해 주세요.", "오늘"),
-        ("오늘 말고 내일로 해 주세요.", "내일"),
+        ("최가을입니다. 오늘로 변경할지 고민입니다.", "내일"),
+        ("최가을입니다. 오늘로 변경해 주세요.", "오늘"),
+        ("최가을입니다. 오늘 말고 내일로 해 주세요.", "내일"),
     ],
 )
 def test_collection_does_not_replace_stored_slots_without_evidence(message, date):
