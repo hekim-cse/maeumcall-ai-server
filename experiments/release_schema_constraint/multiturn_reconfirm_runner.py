@@ -223,6 +223,8 @@ def _next_request(request: dict[str, Any], body: dict[str, Any], message: str) -
 
 
 def _post_turn(client, module, provider, arm: str, record: dict[str, Any]) -> bool:
+    from functools import partial
+
     from llm.structured_output import complete_validated_json
     from routes import chat_routes
     from schemas.chat_models import ChatResponse
@@ -289,6 +291,9 @@ def _post_turn(client, module, provider, arm: str, record: dict[str, Any]) -> bo
                 patch.object(module, "complete_validated_json", reconfirm_validated)
             )
             stack.enter_context(patch.object(chat_routes, "complete_graph_if_supported", respond))
+        # Reproduce the historical reservation protocol in all comparison arms.
+        frozen = partial(module.complete_validated_json, legacy_retry=True)
+        stack.enter_context(patch.object(module, "complete_validated_json", frozen))
         started = time.perf_counter()
         http = client.post("/chat", json=request)
         record["elapsed_seconds"] = time.perf_counter() - started

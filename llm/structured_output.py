@@ -44,23 +44,29 @@ def render_scope_contract(*, purpose: str, supported: str, outside: str) -> str:
     )
 
 
-class RepairableOutputError(ValueError):
+@dataclass
+class TurnRepair:
+    instruction: str | None = None
     retry_context: str | None = None
     use_turn_repair: bool = True
 
 
-class TurnContractError(RepairableOutputError):
-    """Attach a server-authored correction without including predicted values."""
+def turn_contract_error(reason: str, instruction: str) -> ValueError:
+    """Keep the exact public exception type consumed by frozen replay policies."""
+    error = ValueError(reason)
+    error.turn_repair = TurnRepair(instruction)
+    return error
 
-    def __init__(self, reason: str, instruction: str):
-        super().__init__(reason)
-        self.instruction = instruction
+
+def repair_for(error: Exception | None) -> TurnRepair | None:
+    return getattr(error, "turn_repair", None)
 
 
-class StructuredKeyError(RepairableOutputError):
+class StructuredKeyError(ValueError):
     """An output object has missing or unexpected schema keys."""
 
     def __init__(self, missing: set[str], unexpected: set[str]) -> None:
+        self.turn_repair = TurnRepair()
         self.missing = frozenset(missing)
         self.unexpected = frozenset(unexpected)
         super().__init__(
@@ -119,7 +125,7 @@ def validate_action_field_delta(
     present_fields = {key for key, value in fields.items() if value is not None}
     forbidden = present_fields - rule.allowed_fields
     if forbidden:
-        raise TurnContractError(
+        raise turn_contract_error(
             f"{user_action} must not include current-turn fields: {sorted(forbidden)}",
             f"{user_action} 행동에서 {sorted(forbidden)} 값은 null이어야 합니다. "
             "실제 변경이라면 허용된 변경 행동을 다시 고르세요. 서로 다른 값을 확인으로 처리하지 마세요.",
@@ -128,7 +134,7 @@ def validate_action_field_delta(
     if missing:
         raise ValueError(f"{user_action} requires current-turn fields: {sorted(missing)}")
     if rule.require_any and not present_fields:
-        raise TurnContractError(
+        raise turn_contract_error(
             f"{user_action} requires at least one current-turn field",
             f"{user_action}에는 현재 발화로 새로 채울 값이 필요합니다. "
             "이미 수집한 값과 추정값은 금지합니다. 새 정보가 없다면 다른 허용 행동을 선택하세요.",
@@ -219,7 +225,7 @@ def allowed_string_for_state(
     if field == "user_action" and (
         not isinstance(data.get(field), str) or data[field] not in allowed
     ):
-        raise TurnContractError(
+        raise turn_contract_error(
             f"{field} must be one of {sorted(allowed)}",
             f"현재 단계는 {conversation_state}입니다. user_action은 {sorted(allowed)} 중 하나만 가능합니다. "
             "다음 단계의 행동을 미리 선택하지 마세요.",
@@ -264,8 +270,9 @@ def action_field_rules_json_for_state(
 
 def _repair_prompt(messages: list[dict[str, str]], error: Exception) -> list[dict[str, str]]:
     """Rebuild the retry from the original request without replaying invalid model data."""
-    if isinstance(error, TurnContractError):
-        reason = error.instruction
+    repair = repair_for(error)
+    if repair and repair.instruction:
+        reason = repair.instruction
     elif isinstance(error, StructuredKeyError):
         reason = f"누락된 필수 키 {sorted(error.missing)}를 포함하고 스키마 밖의 키는 제외하세요."
     else:
@@ -279,8 +286,8 @@ def _repair_prompt(messages: list[dict[str, str]], error: Exception) -> list[dic
         "원래 스키마의 JSON 객체 하나만 출력하세요."
     )
     context = messages[-1]["content"]
-    if isinstance(error, RepairableOutputError) and error.retry_context:
-        context = error.retry_context
+    if repair and repair.retry_context:
+        context = repair.retry_context
     return [*messages[:-1], {**messages[-1], "content": context + note}]
 
 
@@ -306,6 +313,7 @@ def complete_validated_json(
     validator: Validator[ValidatedOutput],
     operation: str,
     max_attempts: int = 2,
+    legacy_retry: bool = False,
 ) -> ValidatedOutput:
     """Generate one strict JSON object and validate its domain contract.
 
@@ -332,7 +340,7 @@ def complete_validated_json(
             if any(parsed.get(k) != v for k, v in preserved.items()):
                 raise ValueError("schema repair changed a previously supplied value")
             result = validator(parsed)
-            if repair_turn and isinstance(last_error, RepairableOutputError):
+            if repair_turn and repair_for(last_error) is not None:
                 _validate_repaired_action(result)
             return result
         except (json.JSONDecodeError, TypeError, ValueError) as exc:
@@ -360,9 +368,11 @@ def complete_validated_json(
             )
             if attempt < max_attempts:
                 record_structured_output_retry(operation, failure_reason)
+                repair = repair_for(exc)
                 repair_turn = (
-                    operation.endswith("_extraction")
-                    and (not isinstance(exc, RepairableOutputError) or exc.use_turn_repair)
+                    not legacy_retry
+                    and operation.endswith("_extraction")
+                    and (repair is None or repair.use_turn_repair)
                     and bool(messages)
                     and messages[-1]["role"] == "user"
                 )
@@ -377,7 +387,7 @@ def complete_validated_json(
                         }
                     retry_messages = (
                         _repair_prompt(messages, exc)
-                        if isinstance(exc, RepairableOutputError)
+                        if repair is not None
                         else messages
                         + [
                             {

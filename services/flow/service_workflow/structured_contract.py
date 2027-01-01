@@ -6,8 +6,8 @@ from dataclasses import dataclass
 
 from llm.structured_output import (
     ActionFieldRule,
-    TurnContractError,
     build_action_field_contract,
+    turn_contract_error,
     validate_action_field_delta,
 )
 from services.flow.service_workflow.contracts import ServiceWorkflowSpec
@@ -66,7 +66,7 @@ class ServiceWorkflowTurnContract:
                 if current_fields[field_name] is not None
             }
             if already_collected:
-                raise TurnContractError(
+                raise turn_contract_error(
                     "provide_details may include only fields missing from current_fields: "
                     f"{sorted(already_collected)}",
                     f"provide_details에서는 기존 항목 {sorted(k for k, v in current_fields.items() if v is not None)}을 모두 null로 두세요. "

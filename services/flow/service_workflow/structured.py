@@ -5,12 +5,12 @@ from typing import Any
 
 from llm.huggingface_provider import complete_hf_json
 from llm.structured_output import (
-    RepairableOutputError,
     allowed_actions_json_for_state,
     allowed_string_for_state,
     complete_validated_json,
     optional_string,
     render_scope_contract,
+    repair_for,
     require_exact_keys,
 )
 from services.flow.service_workflow import intake_recovery
@@ -143,9 +143,12 @@ def analyze_service_workflow_message(
             )
         try:
             return normalize_turn(parsed)
-        except RepairableOutputError as exc:
+        except ValueError as exc:
+            repair = repair_for(exc)
+            if repair is None:
+                raise
             # Keep the original first-turn retry protocol for intake and archive replay.
-            exc.use_turn_repair = conversation_state != "greeting"
+            repair.use_turn_repair = conversation_state != "greeting"
             if conversation_state in {spec.collecting_state, spec.confirming_state}:
                 retry_keys = frozenset(k for k in spec.field_keys if current_fields[k] is None)
                 schema = "\n".join(
@@ -157,7 +160,7 @@ def analyze_service_workflow_message(
                     "user_action": "<행동>",
                     "change_field": None,
                 }
-                exc.retry_context = (
+                repair.retry_context = (
                     f"업무 {spec.title}. 현재 발화: {json.dumps(user_message, ensure_ascii=False)}\n"
                     f"빈 필드만 재검사합니다.\n{schema}\n"
                     "위 필드에 해당하는 새로운 값이 발화에 명시되면 provide_details, 아니면 unknown입니다. "
