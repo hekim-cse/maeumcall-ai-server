@@ -3,7 +3,12 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from services.flow.service_workflow import intake_recovery, intake_safety, structured
+from services.flow.service_workflow import (
+    intake_recovery,
+    intake_safety,
+    safety_questions,
+    structured,
+)
 from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
 from services.flow.service_workflow.hazard_evidence import classify_hazard
 from services.flow.service_workflow.safety import has_explicit_safety_issue
@@ -89,7 +94,12 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
             )
             and (
                 hazard == "direct"
-                or has_explicit_safety_issue(message)
+                or (
+                    has_explicit_safety_issue(message)
+                    and not (
+                        hazard == "other" and intake_safety.separate_smoke_question(message, target)
+                    )
+                )
                 or (initial and intake_recovery.explicit_fire(message))
                 or (followup and intake_safety.direct_hazard(message, target))
             )
@@ -119,7 +129,7 @@ def build_extract_node(spec: ServiceWorkflowSpec) -> Node:
                 or followup
                 or (
                     current_state in {spec.confirming_state, spec.ready_state}
-                    and (answer or hazard in {"uncertain", "other"})
+                    and (answer or hazard in {"uncertain", "other", "hypothetical"})
                 )
             )
             and hazard
@@ -353,6 +363,21 @@ def build_response_node(spec: ServiceWorkflowSpec) -> Node:
             if guard is None:
                 raise ValueError(f"unsupported workflow state: {conversation_state}")
             message = guard.message
+        # Keep the active workflow question last so its suggested replies still fit.
+        if spec.graph_name == "support_service_request" and conversation_state in {
+            spec.collecting_state,
+            spec.confirming_state,
+            spec.ready_state,
+        }:
+            query = state.get("user_message") or ""
+            if state.get("hazard_context") == "hypothetical":
+                message = f"{safety_questions.guidance(query)} {message}"
+            elif state.get("hazard_context") == "other" and (
+                advice := safety_questions.secondary_question(query)
+            ):
+                message = message.replace(
+                    intake_safety.OTHER_QUESTION, f"{advice} {intake_safety.OTHER_QUESTION}"
+                )
         return {"ai_message": message, "last_ai_message": message}
 
     return generate
