@@ -115,3 +115,15 @@ def test_unresolved_reports_are_not_safety_clearance(message):
 )
 def test_conditions_and_observations_are_scoped(message, expected):
     assert classify_hazard(message, "스피커") == expected
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "만약 연기가 났고 불까지 붙으면 어떡하죠?",
+        "만약 배터리가 부풀었고 덮개가 열렸다고 가정하면 어떻게 하나요.",
+        "연기가 났고 그런 건 아니에요",
+    ],
+)
+def test_joined_predicates_with_shared_scope(message):
+    assert classify_hazard(message, "녹음기") != "direct"

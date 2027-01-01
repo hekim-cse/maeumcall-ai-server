@@ -112,12 +112,15 @@ def _asserted(clause: str) -> bool:
     event = _OBSERVED.search(clause)
     if not event or "설명서" in clause:
         return False
-    # A completed observation joined by -고 has its own polarity. A later
-    # conditional question must not turn that completed event into a hypothesis.
-    if re.search(r"[었았왔였했났샜됐졌]$", event.group()) and clause[event.end() :].startswith(
-        "고"
+    # Only detach a complete, independent inquiry. A bare -고 can also
+    # join predicates governed by the same negation or hypothetical.
+    if re.search(r"만약|만일", clause[: event.start()]) or re.search(r"고가정(?:하|해)", clause):
+        return False
+    if re.fullmatch(
+        r"고(?:이런|그런)일이(?:생겼으면|생기면|발생하면)어디(?:로|에)(?:문의|연락|신고)(?:하나요|하죠|해야하나요)[?？]?",
+        clause[event.end() :],
     ):
-        return True
+        clause = clause[: event.end()]
     # Exclude the follow-up question from the polarity test. For instance
     # "튀었는데 어떻게 하는지" reports sparks before asking for instructions.
     report = re.split(r"는데|더니|아서|어서|니까|길래|했으니", clause[event.start() :], maxsplit=1)[
