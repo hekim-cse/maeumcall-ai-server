@@ -117,3 +117,112 @@ def negated_report(message: str, product: str | None) -> dict[str, str] | None:
     stem = found["symptom"]
     symptom = stem + ("어요" if stem.endswith("졌") else "는 증상")
     return {"symptom": symptom, "safety_status": "no_safety_issue"}
+
+
+# Only accept a bare device noun phrase and a complete repair request. Keep
+# fault reports, multiple devices and unrecognised clauses on the normal path.
+_REPAIR_REQUEST = re.compile(
+    r"(?P<name>(?:(?:전동|전기|전자|휴대용|탁상용|디지털|무선|문서)\s*)?"
+    r"(?:(?:물감|음식물|공기|문서|라벨|휴대용)\s+)?[가-힣]{1,10}?(?:기|계|칼|레|터|폰|북|판|등|대|장치))"
+    r"(?:(?:을|를)?\s*(?:(?:수리|점검|A/S)\s*(?:접수|문의|상담)?(?:를|을|로)?\s*"
+    r"(?:받으려고\s*전화드렸어요|맡기려는데요|맡기고\s*싶어\s*전화했어요|신청하려고(?:요|\s*합니다)"
+    r"|부탁드(?:립니다|려요)|전화했습니다)|고치고\s*싶(?:습니다|은데\s*접수할\s*수\s*있을까요)"
+    r"|맡기려고\s*하는데요)|(?:이|가)\s*고장\s*나서\s*수리\s*상담을\s*받고\s*싶습니다)[.?!]?"
+)
+_UNSAFE_NAME = re.compile(
+    r"녹아|녹은|깨진|부서진|탄내|타는|뜨거|망가진|꺼진|연기|화재|불꽃|스파크|냄새|배터리|부풀|열이|누전|감전|손상|고장|[와과랑]\s|하고\s"
+)
+
+
+def repair_product(message: str) -> str | None:
+    match = _REPAIR_REQUEST.fullmatch(message.strip())
+    if not match or _UNSAFE_NAME.search(match["name"]):
+        return None
+    return " ".join(match["name"].split())
+
+
+# Keep these prompts independent of a possibly incorrect device label.
+SOURCE_WARNING = (
+    "위험이 의심되는 기기를 사용하거나 충전하지 마세요. "
+    "연기나 화재 위험이 있다면 안전한 거리로 이동해 긴급기관에 연락해 주세요. "
+)
+SOURCE_QUESTION = "안전한 곳에서 이미 확인하신 범위만 말씀해 주세요. 어느 기기에서 발생했나요?"
+SOURCE_REPLIES = (
+    "접수할 기기에서 발생했습니다.",
+    "다른 기기에서 발생했습니다.",
+    "구분하기 어렵습니다.",
+)
+
+
+def safety_prompt(kind: str | None) -> str | None:
+    if kind == "uncertain":
+        return SOURCE_WARNING + SOURCE_QUESTION
+    if kind == "other":
+        return "다른 기기의 위험도 주의해 주세요. " + SOURCE_WARNING + OTHER_QUESTION
+    return None
+
+
+def source_answer(message: str, last_reply: str | None) -> str | None:
+    if last_reply == safety_prompt("other"):
+        answers = OTHER_REPLIES
+        meanings = ("direct", "negative", "uncertain")
+    elif last_reply == safety_prompt("uncertain"):
+        answers = SOURCE_REPLIES
+        meanings = ("direct", "other", "uncertain")
+    else:
+        return None
+    return dict(zip(answers, meanings, strict=True)).get(message.strip())
+
+
+_EXTRA_DETAIL = re.compile(
+    r"모델|품번|일련번호|제품번호|출장|방문|택배|수거|상담원|예약|취소|연결|종료|"
+    r"접수해|맡길게|고쳐|[0-9]+시|어제부터|오늘부터|전원[이가]?\s*안|터졌|폭발|누전|감전|불이\s*났"
+)
+
+
+def standalone_context(message: str, hazard: str) -> bool:
+    """A cue alone cannot consume an unrelated field, request or second event."""
+    if _EXTRA_DETAIL.search(message):
+        return False
+    sentences = [s.strip() for s in re.split(r"[.!?。！？\n]+", message) if s.strip()]
+    # A second clause may contain an independent symptom or request.
+    if hazard in {"hypothetical", "other"} and re.search(
+        r"(?:[,，;]|는데|지만|더니|고요|반면|그리고|면서|다가)(?!요?[s.!?。！？…]*$)\s*\S+", message
+    ):
+        return False
+    if len(sentences) <= 1:
+        return True
+    if len(sentences) != 2:
+        return False
+    first, second = sentences
+    if hazard == "negative" and re.fullmatch(
+        r"안전(?:에는|상)?\s*(?:아무\s*)?(?:문제|이상)(?:이|가|은|는|도)?\s*없습니다", second
+    ):
+        return True
+    return bool(
+        _ROUTINE_FAULT.fullmatch(first)
+        and re.search(r"연기|스파크|불꽃|배터리|전선|구리선|안전|충전지|과열|속선", second)
+    )
+
+
+_ROUTINE_FAULT = re.compile(
+    r"(?:(?P<target>[가-힣]{2,12})(?:은|는)\s+)?"
+    r"(?:[가-힣]{1,8}\s*){1,4}?(?:만\s*(?:안\s*(?:됩니다|돼요|눌려요)|느립니다|뻑뻑해요)"
+    r"|가\s*멈춰\s*있습니다)"
+)
+
+
+def routine_fault(message: str, product: str | None) -> str | None:
+    """Preserve a separately asserted ordinary fault, without inferring a new product."""
+    first, sep, _ = message.partition(".")
+    if not sep or not product or _UNSAFE_NAME.search(first) or "다른" in first:
+        return None
+    fault = _ROUTINE_FAULT.fullmatch(first.strip())
+    if not fault or (fault["target"] and not product.endswith(fault["target"])):
+        return None
+    if not fault["target"] and not (
+        first.startswith(product + " ")
+        or re.fullmatch(r"(?:측정|전원|시작|정지)\s*버튼만\s*안\s*눌려요", first)
+    ):
+        return None
+    return first.strip()

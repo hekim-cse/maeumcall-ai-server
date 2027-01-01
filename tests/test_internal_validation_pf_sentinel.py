@@ -145,7 +145,8 @@ def test_pf_worker_replays_saved_completion_without_http(tmp_path, monkeypatch):
         "commit": "ignored",
         "head": "ignored",
         "manifest": {},
-        "case_id": gate.IDS[0],
+        # PF01 now bypasses generation. PF09 still exercises the provider retry.
+        "case_id": gate.IDS[8],
         "private_dir": str(private),
         "request_policy": {
             "endpoint": "http://127.0.0.1:18081/v1/chat/completions",
@@ -192,7 +193,8 @@ def test_pf_worker_replay_preserves_exhausted_contract_error(tmp_path, monkeypat
         "commit": "ignored",
         "head": "ignored",
         "manifest": {},
-        "case_id": gate.IDS[0],
+        # PF01 now bypasses generation. PF09 still exercises the provider retry.
+        "case_id": gate.IDS[8],
         "private_dir": str(private),
         "request_policy": {
             "endpoint": "http://127.0.0.1:18081/v1/chat/completions",

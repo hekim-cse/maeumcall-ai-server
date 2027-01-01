@@ -89,6 +89,11 @@ def test_receipt_rejects_modified_raw_archive(tmp_path):
 
 
 def test_archive_validates_response_contract_after_hash_checks(tmp_path, monkeypatch):
+    # This synthetic archive predates the P0 evidence guard. Keep its failure counts fixed.
+    monkeypatch.setattr("services.flow.service_workflow.nodes.classify_hazard", lambda *_: None)
+    monkeypatch.setattr(
+        "services.flow.service_workflow.intake_safety.repair_product", lambda *_: None
+    )
     runner = scoring.runner
     protocol = json.loads(runner.PROTOCOL.read_bytes())
     checkout = "a" * 40
