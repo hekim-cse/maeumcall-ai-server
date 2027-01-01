@@ -149,3 +149,9 @@ def test_secondary_fees_not_overridden_by_report():
     )
     assert "출장비" in result["ai_message"]
     assert "다른 기기" in result["ai_message"]
+
+
+@pytest.mark.parametrize("report", ["배터리가 부풀었고", "건전지에서 액이 샜고", "불꽃이 튀었고"])
+def test_following_hypothesis_does_not_erase_observed_hazard(report):
+    result = invoke(f"{report} 이런 일이 생겼으면 어디로 문의하나요.")
+    assert result["fields"]["safety_status"] == "safety_issue"
