@@ -6,7 +6,7 @@ from pathlib import Path
 from evals.release_dialogue.runner import _validate_expected_contract, load_frozen_dataset
 from scripts.run_p0_safety import _worker
 
-DIGEST = "7162b9baa341e509f55f916236848ee8e7cdd4f3f4ee798da0ae920b5d959700"
+DIGEST = "1e099a94a302614950a7acee22b36cc39b76281cfa32c53ab4b48817e916927d"
 
 
 def main():
