@@ -30,7 +30,7 @@ _GENERAL = (
 _CONTACT = re.compile(r"신고|연락|전화|문의|번호|어디|어떡|어떻게")
 _COST = re.compile(r"무상|면제|점검비|수리비|출장비|비용|보증|얼마")
 _BATTERY = re.compile(r"배터리|충전지|건전지")
-_LEAK = re.compile(r"누액|새면|새는|샐경우")
+_LEAK = re.compile(r"누액|새면|새는|샐경우|샜으면|흘러나왔으면")
 _WIRE = re.compile(r"전선|전원선|케이블|피복|속선|구리선|전원줄")
 _FIRE = re.compile(r"연기|화재|불이|불꽃|스파크")
 
@@ -71,8 +71,8 @@ def secondary_question(message: str) -> str | None:
         return None
     if not _FIRE.search(report):
         return None
-    advice = guidance(message)
+    advice = guidance(question)
     # The other-device warning already explains evacuation and emergency contact.
-    if advice == _EMERGENCY:
+    if advice in {_EMERGENCY, _GENERAL}:
         return "이 통화 연습에서는 신고를 대신할 수 없으니 직접 신고해 주세요. 수리 문의는 안전이 확보된 뒤 제조사 서비스센터로 해 주세요."
     return advice

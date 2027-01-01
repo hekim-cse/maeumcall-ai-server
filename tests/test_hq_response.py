@@ -133,3 +133,19 @@ def test_real_fault_in_cost_question_keeps_extraction(monkeypatch):
         "휴대용 녹음기",
     )
     assert result["fields"]["symptom"] == "녹음 버튼이 안 눌려요"
+
+
+@pytest.mark.parametrize("verb", ["새면", "샜으면", "흘러나왔으면"])
+def test_conditional_leak_is_not_observed(verb):
+    result = invoke(f"만약 건전지에서 액이 {verb} 어떻게 하죠.")
+    assert result["fields"]["safety_status"] is None
+    assert "누액" in result["ai_message"]
+    assert invoke("건전지에서 액이 샜어요.")["fields"]["safety_status"] == "safety_issue"
+
+
+def test_secondary_fees_not_overridden_by_report():
+    result = invoke(
+        "다른 프린터에서 불꽃이 튀어 신고했어요. 면도기에도 이런 일이 생기면 출장비가 면제되나요?"
+    )
+    assert "출장비" in result["ai_message"]
+    assert "다른 기기" in result["ai_message"]
