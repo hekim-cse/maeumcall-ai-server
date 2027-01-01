@@ -66,3 +66,14 @@ def test_professor_vocative_is_not_a_course_or_absence_reason():
         "교수님, 회계 수강생 윤재희입니다. 결석하게 되어 연락드립니다.", raw
     )
     assert result == raw | {"class_name": "회계", "absence_reason": None}
+
+
+def test_minutes_are_not_people():
+    raw = {"user_action": "continue_collecting", "time": "18:30", "party_size": "1"}
+    result = ground_collection(
+        raw,
+        message="오후 6시 30분에 예약할게요.",
+        state="greeting",
+        current={"time": None, "party_size": None},
+    )
+    assert result["party_size"] is None

@@ -86,10 +86,13 @@ def _ground_initial_slots(parsed: dict[str, Any], message: str) -> dict[str, Any
     if minutes is None or minutes != _clock_minutes(parsed.get(key)):
         return parsed
     # Keep the resulting slot readable by the downstream confirmation parser.
+    surface = _KOREAN_CLOCK.fullmatch(normalized)
+    if surface and minutes % 60 == 0:
+        normalized = f"{surface['period']} {int(surface['hour'])}시"
     result = parsed | {key: normalized}
     if (
         parsed.get("party_size") in {"1", "1명", "한 명", "한명"}
-        and not _GUESTS.search(message)
+        and not _GUESTS.search(_CLOCK.sub("", message))
         and re.search(r"예약|빌리|이용", message)
     ):
         result["party_size"] = None

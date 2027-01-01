@@ -52,3 +52,34 @@ def test_choice_and_proof_need_independent_evidence(monkeypatch, text, status, c
 def test_change_is_outside_collection_policy():
     change = {"user_action": "change_detail", "fields": {"resolution_preference": None}}
     assert grounded_collection(spec, spec.collecting_state, "바꿀게요", change) is change
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ("사진을 찍어야 하나요?", None),
+        ("포장이 찢어져 있어요.", None),
+        ("사진이 필요해서 찍어뒀습니다.", "available"),
+        ("영수증을 가지고 있어요.", "available"),
+    ],
+)
+def test_proof_availability_requires_a_report(message, expected):
+    from services.flow.service_workflow.source_delta import _proof_status
+
+    assert _proof_status(message) == expected
+
+
+def test_unrelated_negation_is_not_a_withdrawal():
+    from services.flow.service_workflow.source_delta import _supported
+
+    assert _supported("resolution_preference", "refund", "음식이 오지 않아 환불해 주세요.")
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["환불해 주세요. 방금 요청은 철회합니다.", "환불은 안 할게요.", "환불도 재배달도 고민입니다."],
+)
+def test_no_approval_for_withdrawn_or_unresolved_choice(text):
+    from services.flow.service_workflow.source_delta import _supported
+
+    assert not _supported("resolution_preference", "refund", text)

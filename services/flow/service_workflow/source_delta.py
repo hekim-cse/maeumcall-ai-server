@@ -19,20 +19,27 @@ _CHOICE = {
     "redelivery": r"재배달|재배송|다시\s*(?:배달|배송|보내|받|가져)",
     "agent_review": r"상담[원사]|담당자|검토",
 }
-_REJECTED = re.compile(r"말고|대신|아니|아닌|않|취소|철회|미정|고민|보류|필요\s*없")
-_PROOF = re.compile(r"사진|영상|영수증|증빙|증거|자료|촬영|포장(?:지|재)?|찍[어었]")
+_REJECTED = re.compile(
+    r"말고|대신|아니|아닌|않|취소|철회|미정|고민|보류|안\s*(?:할|해|받|원)|필요\s*없"
+)
+_PROOF = re.compile(r"사진|영상|영수증|증빙|증거|자료|촬영|포장(?:지|재)?|(?:안\s*)?찍[어었]")
+_SPLIT = re.compile(r"[.!?,\n]|(?<=말고)|(?<=대신)|(?<=않아)|(?<=않아서)|지만|는데")
 
 
 def _proof_status(message: str) -> str | None:
     statuses = set()
-    for clause in re.split(r"[.!?,\n]|지만|는데", message):
-        if not _PROOF.search(clause) or re.search(
-            r"모르|할까요|필요|있나요|있어야|없나요|미정|있을까|없을까", clause
-        ):
+    for clause in _SPLIT.split(message):
+        proof = _PROOF.search(clause)
+        if not proof or re.search(r"모르|나요|까요|있어야|없어야|미정|[어해]야|을까", clause):
             continue
-        if re.search(r"없|못|않|불가능|버렸|안\s*찍", clause):
+        evidence = clause[proof.start() :]
+        if re.search(r"없|못|않|불가능|버렸|안\s*찍", evidence):
             statuses.add("unavailable")
-        elif re.search(r"있|보관|찍었|찍어|가능|남겨|갖고", clause):
+        elif re.search(
+            r"찍었|찍어\s*(?:뒀|두었|놨|놓았)|촬영했|보관(?:했|중|하고)|갖고\s*있|가지고\s*있|"
+            r"(?:사진|영상|영수증|증빙|증거|자료|포장지?)(?:은|는|이|가|도)?\s*있",
+            evidence,
+        ):
             statuses.add("available")
     return statuses.pop() if len(statuses) == 1 else None
 
@@ -41,14 +48,20 @@ def _supported(key: str, value: str, message: str) -> bool:
     if key in {"inquiry_goal", "inquiry_topic", "request_topic"} and value in _TOPIC:
         return any(
             re.search(_TOPIC[value], clause) and not _REJECTED.search(clause)
-            for clause in re.split(r"[.!?,\n]|(?<=말고)|(?<=대신)", message)
+            for clause in _SPLIT.split(message)
         )
     if key == "resolution_preference" and value in _CHOICE:
-        return any(
-            not _REJECTED.search(clause)
-            and {k for k, pattern in _CHOICE.items() if re.search(pattern, clause)} == {value}
-            for clause in re.split(r"[.!?,\n]|(?<=말고)|(?<=대신)", message)
-        )
+        choices = set()
+        for clause in _SPLIT.split(message):
+            mentioned = {k for k, pattern in _CHOICE.items() if re.search(pattern, clause)}
+            if _REJECTED.search(clause):
+                if mentioned:
+                    choices.difference_update(mentioned)
+                elif re.search(r"취소|철회|보류", clause):
+                    choices.clear()
+            else:
+                choices.update(mentioned)
+        return choices == {value}
     if key == "evidence_status":
         # Mentioning the damaged article says nothing about supporting evidence.
         return _proof_status(message) == value
