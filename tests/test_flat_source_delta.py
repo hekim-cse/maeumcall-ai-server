@@ -1,0 +1,68 @@
+import pytest
+
+from services.flow.professor.common.evidence import ground_introduction
+from services.flow.reservation.common.collection_evidence import ground_collection
+
+
+@pytest.mark.parametrize("key", ["time", "start_time"])
+def test_unique_clock_uses_original_surface_without_inferred_guests(key):
+    raw = {"user_action": "continue_collecting", key: "19:00", "party_size": "1"}
+    result = ground_collection(
+        raw,
+        message="저녁 일곱 시로 예약하려고요.",
+        state="greeting",
+        current={key: None, "party_size": None},
+    )
+    assert result == raw | {key: "저녁 7시", "party_size": None}
+    assert raw[key] == "19:00"
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["오후 7시 또는 저녁 8시에 예약합니다.", "오후 7시 반에 예약합니다.", "오후 7시에 예약할까요?"],
+)
+def test_ambiguous_or_unequal_clock_is_not_rewritten(message):
+    raw = {"user_action": "continue_collecting", "time": "19:00"}
+    assert ground_collection(raw, message=message, state="greeting", current={"time": None}) is raw
+
+
+def test_professor_opener_does_not_imply_specific_question():
+    raw = {
+        "intent": "assignment_inquiry",
+        "user_action": "provide_assignment_info",
+        "assignment_topic": "과제",
+        "question": "과제 제출",
+        "user_name": "박서윤",
+        "course_name": "현대 음악",
+    }
+    result = ground_introduction(
+        "현대 음악을 듣는 박서윤입니다. 과제 관련하여 질문해도 될까요?", raw
+    )
+    assert result == raw | {"question": None, "assignment_topic": None}
+
+
+def test_professor_purpose_without_schedule():
+    raw = {
+        "intent": "appointment_booking",
+        "user_action": "provide_appointment_info",
+        "appointment_purpose": "취업",
+        "date": "내일",
+        "time": "오후 5시",
+        "user_name": "박서윤",
+    }
+    result = ground_introduction("물리학과 박서윤입니다. 취업에 대해 상담을 받고 싶어요.", raw)
+    assert result == raw | {"date": None, "time": None}
+
+
+def test_professor_vocative_is_not_a_course_or_absence_reason():
+    raw = {
+        "intent": "absence_notice",
+        "user_action": "provide_absence_info",
+        "class_name": None,
+        "absence_reason": "개인 사정",
+        "user_name": "윤재희",
+    }
+    result = ground_introduction(
+        "교수님, 회계 수강생 윤재희입니다. 결석하게 되어 연락드립니다.", raw
+    )
+    assert result == raw | {"class_name": "회계", "absence_reason": None}

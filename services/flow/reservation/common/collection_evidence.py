@@ -61,6 +61,48 @@ def _explicit_fields(message: str, keys: set[str]) -> dict[str, str] | None:
     return None
 
 
+_HOURS = "한 두 세 네 다섯 여섯 일곱 여덟 아홉 열 열한 열두".split()
+_SPOKEN = re.compile(rf"(?P<spoken_period>오전|오후|저녁)\s*(?P<word>{'|'.join(_HOURS)})\s*시")
+_CLOCK = re.compile(rf"(?:{_KOREAN_CLOCK.pattern}|{_SPOKEN.pattern})(?!간)")
+_GUESTS = re.compile(r"(?:명|분|인|혼자|일행|둘|셋|넷|단체|사람|저만|나만|홀로)")
+_SERVICE = re.compile(r"(?:전체|뿌리|부분|앞머리|남성|여성)\s*(?:염색|커트|컷|펌)")
+
+
+def _ground_initial_slots(parsed: dict[str, Any], message: str) -> dict[str, Any]:
+    """Preserve a unique equivalent surface clock; a clock is not a guest count."""
+    if re.search(r"정정|취소|말고|아니|대신|미정|보류|혹은|또는|[?？]", message):
+        return parsed
+    clocks = list(_CLOCK.finditer(message))
+    if len(clocks) != 1:
+        return parsed
+    clock = clocks[0].group()
+    if re.match(r"\s*(?:반|[0-9]+\s*분|[가-힣]+\s*분)", message[clocks[0].end() :]):
+        return parsed
+    normalized = _SPOKEN.sub(
+        lambda m: f"{m['spoken_period']} {_HOURS.index(m['word']) + 1}시", clock
+    )
+    minutes = _clock_minutes(normalized)
+    key = "start_time" if "start_time" in parsed else "time"
+    if minutes is None or minutes != _clock_minutes(parsed.get(key)):
+        return parsed
+    # Keep the resulting slot readable by the downstream confirmation parser.
+    result = parsed | {key: normalized}
+    if (
+        parsed.get("party_size") in {"1", "1명", "한 명", "한명"}
+        and not _GUESTS.search(message)
+        and re.search(r"예약|빌리|이용", message)
+    ):
+        result["party_size"] = None
+    services = _SERVICE.findall(message)
+    if (
+        len(services) == 1
+        and parsed.get("service_type")
+        and services[0].endswith(parsed["service_type"])
+    ):
+        result["service_type"] = services[0]
+    return result
+
+
 def ground_collection(
     parsed: dict[str, Any], *, message: str, state: str, current: dict[str, Any]
 ) -> dict[str, Any]:
@@ -72,6 +114,8 @@ def ground_collection(
         return parsed
     evidence = _explicit_fields(message.strip(), set(current))
     if not evidence:
+        if state == "greeting" and not any(current.values()):
+            return _ground_initial_slots(parsed, message)
         return parsed
     # A new value for a populated slot can be an explicit correction.
     # Preserve the native interpretation of the entire turn in that case.
