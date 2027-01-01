@@ -319,6 +319,15 @@ def test_worker_uses_actual_registered_graph_retry_and_restores_bindings(
         )
     else:
         assert set(accounting["by_mode"]) == {"registered"}
+    private = path / "detailed_completions.jsonl"
+    if mode == "both":
+        assert private.stat().st_mode & 0o777 == 0o600
+        records = [json.loads(line) for line in private.read_text().splitlines()]
+        assert len(records) == detailed["generation_attempts"]
+        assert all(r["raw"] == "invalid detailed JSON" and r["mode"] == "detailed" for r in records)
+        assert all(set(r) == {"raw", "case_id", "turn", "mode"} for r in records)
+    else:
+        assert not private.exists()
     raw_completions = [
         json.loads(line)
         for line in (path / "registered_completions.jsonl").read_text().splitlines()

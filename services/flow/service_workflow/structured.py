@@ -5,6 +5,7 @@ from typing import Any
 
 from llm.huggingface_provider import complete_hf_json
 from llm.structured_output import (
+    RepairableOutputError,
     allowed_actions_json_for_state,
     allowed_string_for_state,
     complete_validated_json,
@@ -104,7 +105,7 @@ def analyze_service_workflow_message(
 - JSON 객체 외의 문장, markdown, 코드블록을 출력하지 않습니다.
 """
 
-    def validate_turn(parsed):
+    def normalize_turn(parsed):
         if is_initial_intake(spec, conversation_state, current_fields):
             parsed = intake_recovery.recover_first_turn(parsed, user_message, spec.field_keys)
         else:
@@ -114,6 +115,54 @@ def analyze_service_workflow_message(
         return _validate_analysis(
             spec, parsed, conversation_state=conversation_state, current_fields=current_fields
         )
+
+    retry_keys: frozenset[str] | None = None
+
+    def validate_turn(parsed):
+        nonlocal retry_keys
+        if retry_keys is not None:
+            # The compact contract exposes only unfilled keys. Reject surplus
+            # keys (including writes to existing fields) rather than slicing.
+            require_exact_keys(parsed, {"intent", "user_action", "fields", "change_field"})
+            if (
+                parsed["user_action"] not in ("provide_details", "unknown")
+                or parsed["change_field"] is not None
+            ):
+                raise ValueError("collection retry requires information or abstention")
+            fields = parsed["fields"]
+            if not isinstance(fields, dict):
+                raise ValueError("fields must be an object")
+            if set(fields) == retry_keys:
+                parsed = parsed | {"fields": dict.fromkeys(spec.field_keys) | fields}
+            else:
+                require_exact_keys(fields, spec.field_keys)
+                if any(fields[k] is not None for k in set(fields) - retry_keys):
+                    raise ValueError("retry cannot replace stored fields")
+            return _validate_analysis(
+                spec, parsed, conversation_state=conversation_state, current_fields=current_fields
+            )
+        try:
+            return normalize_turn(parsed)
+        except RepairableOutputError as exc:
+            if conversation_state in {spec.collecting_state, spec.confirming_state}:
+                retry_keys = frozenset(k for k in spec.field_keys if current_fields[k] is None)
+                schema = "\n".join(
+                    _field_instruction(f) for f in spec.fields if f.key in retry_keys
+                )
+                shape = {
+                    "intent": spec.intent,
+                    "fields": dict.fromkeys(sorted(retry_keys)),
+                    "user_action": "<행동>",
+                    "change_field": None,
+                }
+                exc.retry_context = (
+                    f"업무 {spec.title}. 현재 발화: {json.dumps(user_message, ensure_ascii=False)}\n"
+                    f"빈 필드만 재검사합니다.\n{schema}\n"
+                    "위 필드에 해당하는 새로운 값이 발화에 명시되면 provide_details, 아니면 unknown입니다. "
+                    "확인이나 변경을 진행하지 마세요. change_field는 null입니다. "
+                    f"이 JSON에서 필요한 값과 행동만 채워 출력하세요: {json.dumps(shape, ensure_ascii=False)}"
+                )
+            raise
 
     return complete_validated_json(
         [

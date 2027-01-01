@@ -44,7 +44,19 @@ def render_scope_contract(*, purpose: str, supported: str, outside: str) -> str:
     )
 
 
-class StructuredKeyError(ValueError):
+class RepairableOutputError(ValueError):
+    retry_context: str | None = None
+
+
+class TurnContractError(RepairableOutputError):
+    """Attach a server-authored correction without including predicted values."""
+
+    def __init__(self, reason: str, instruction: str):
+        super().__init__(reason)
+        self.instruction = instruction
+
+
+class StructuredKeyError(RepairableOutputError):
     """An output object has missing or unexpected schema keys."""
 
     def __init__(self, missing: set[str], unexpected: set[str]) -> None:
@@ -106,12 +118,20 @@ def validate_action_field_delta(
     present_fields = {key for key, value in fields.items() if value is not None}
     forbidden = present_fields - rule.allowed_fields
     if forbidden:
-        raise ValueError(f"{user_action} must not include current-turn fields: {sorted(forbidden)}")
+        raise TurnContractError(
+            f"{user_action} must not include current-turn fields: {sorted(forbidden)}",
+            f"{user_action} 행동에서 {sorted(forbidden)} 값은 null이어야 합니다. "
+            "실제 변경이라면 허용된 변경 행동을 다시 고르세요. 서로 다른 값을 확인으로 처리하지 마세요.",
+        )
     missing = rule.required_fields - present_fields
     if missing:
         raise ValueError(f"{user_action} requires current-turn fields: {sorted(missing)}")
     if rule.require_any and not present_fields:
-        raise ValueError(f"{user_action} requires at least one current-turn field")
+        raise TurnContractError(
+            f"{user_action} requires at least one current-turn field",
+            f"{user_action}에는 현재 발화로 새로 채울 값이 필요합니다. "
+            "이미 수집한 값과 추정값은 금지합니다. 새 정보가 없다면 다른 허용 행동을 선택하세요.",
+        )
 
 
 def apply_action_field_delta(
@@ -195,6 +215,14 @@ def allowed_string_for_state(
     allowed = allowed_by_state.get(conversation_state)
     if allowed is None:
         raise ValueError(f"unsupported conversation_state: {conversation_state}")
+    if field == "user_action" and (
+        not isinstance(data.get(field), str) or data[field] not in allowed
+    ):
+        raise TurnContractError(
+            f"{field} must be one of {sorted(allowed)}",
+            f"현재 단계는 {conversation_state}입니다. user_action은 {sorted(allowed)} 중 하나만 가능합니다. "
+            "다음 단계의 행동을 미리 선택하지 마세요.",
+        )
     return allowed_string(data, field, set(allowed))
 
 
@@ -233,6 +261,42 @@ def action_field_rules_json_for_state(
     return json.dumps(payload, ensure_ascii=False, sort_keys=True)
 
 
+def _repair_prompt(messages: list[dict[str, str]], error: Exception) -> list[dict[str, str]]:
+    """Rebuild the retry from the original request without replaying invalid model data."""
+    if isinstance(error, TurnContractError):
+        reason = error.instruction
+    elif isinstance(error, StructuredKeyError):
+        reason = f"누락된 필수 키 {sorted(error.missing)}를 포함하고 스키마 밖의 키는 제외하세요."
+    else:
+        reason = "모든 키의 이름, 값의 유형과 허용 코드를 확인하세요."
+    note = (
+        "\n\n계약 검증 실패. 원래 사용자 발화를 다시 분석하세요. "
+        + reason
+        + "\n현재 발화에 명시된 변경분만 기록하세요. 빈 필드는 생략하지 말고 null로 출력하세요. "
+        "재검증에서는 확인·취소·완료·변경을 실행하지 말고 불확실한 경우 unknown으로 원래 상태를 유지하세요. "
+        "허용 행동 중 일치하는 것이 없으면 unknown을 선택하고 모든 업무 필드를 null로 두세요. "
+        "원래 스키마의 JSON 객체 하나만 출력하세요."
+    )
+    context = messages[-1]["content"]
+    if isinstance(error, RepairableOutputError) and error.retry_context:
+        context = error.retry_context
+    return [*messages[:-1], {**messages[-1], "content": context + note}]
+
+
+def _validate_repaired_action(result: object) -> None:
+    """A retry is not independent evidence for a destructive or confirming action."""
+    if not isinstance(result, dict) or "user_action" not in result:
+        return
+    action = result["user_action"]
+    if not isinstance(action, str):
+        raise ValueError("invalid repaired action")
+    if action.startswith(("change_", "confirm", "cancel", "complete_")) or action in {
+        "go_closing",
+        "end_call",
+    }:
+        raise ValueError("retry cannot authorize a state-changing control action")
+
+
 def complete_validated_json(
     messages: list[dict[str, str]],
     *,
@@ -249,6 +313,7 @@ def complete_validated_json(
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least 1")
 
+    preserved: dict[str, object] = {}
     retry_messages = list(messages)
     last_error: Exception | None = None
 
@@ -261,7 +326,12 @@ def complete_validated_json(
             parsed = json.loads(raw)
             if not isinstance(parsed, dict):
                 raise ValueError("response must be a JSON object")
-            return validator(parsed)
+            if any(parsed.get(k) != v for k, v in preserved.items()):
+                raise ValueError("schema repair changed a previously supplied value")
+            result = validator(parsed)
+            if isinstance(last_error, RepairableOutputError) and operation.endswith("_extraction"):
+                _validate_repaired_action(result)
+            return result
         except (json.JSONDecodeError, TypeError, ValueError) as exc:
             last_error = exc
             failure_reason = (
@@ -287,6 +357,31 @@ def complete_validated_json(
             )
             if attempt < max_attempts:
                 record_structured_output_retry(operation, failure_reason)
+                if (
+                    operation.endswith("_extraction")
+                    and messages
+                    and messages[-1]["role"] == "user"
+                ):
+                    if isinstance(exc, StructuredKeyError) and not exc.unexpected:
+                        # A missing-key retry must not silently rewrite supplied scalar values.
+                        preserved = {
+                            k: v
+                            for k, v in parsed.items()
+                            if isinstance(v, (str, int, float))
+                            and k not in {"intent", "user_action"}
+                        }
+                    retry_messages = (
+                        _repair_prompt(messages, exc)
+                        if isinstance(exc, RepairableOutputError)
+                        else messages
+                        + [
+                            {
+                                "role": "user",
+                                "content": "JSON 형식과 허용 값을 재검토하고 원래 스키마의 JSON 객체 하나만 출력하세요.",
+                            }
+                        ]
+                    )
+                    continue
                 retry_messages.extend(
                     [
                         {"role": "assistant", "content": raw},
