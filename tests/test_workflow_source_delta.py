@@ -140,3 +140,36 @@ def test_refund_request_survives_negation_of_other_clause(message):
 
     assert _supported("resolution_preference", "refund", message)
     assert not _supported("resolution_preference", "redelivery", message)
+
+
+def test_elapsed_delay_is_not_arrival_estimate():
+    from services.flow.service_workflow.source_delta import _supported, explicit_topic
+
+    for check in (_supported, explicit_topic):
+        message = "왜 몇 분이나 늦었나요?"
+        assert not check("inquiry_goal", "estimated_arrival", message)
+        assert check("inquiry_goal", "delay_reason", message)
+
+
+def test_unresolved_choice_in_following_clause():
+    from services.flow.service_workflow.source_delta import _supported
+
+    assert not _supported(
+        "resolution_preference", "refund", "환불도 생각하고 있고 아직 고민 중이에요."
+    )
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ("사진은 있어요. 확인 자료는 전부 버려서 없어요.", "unavailable"),
+        ("사진은 있어요. 영수증은 전부 버려서 없어요.", "available"),
+        ("사진은 없고 영수증은 있는지 모르겠어요.", None),
+        ("사진은 있고 영수증은 있는지 모르겠어요.", "available"),
+        ("사진은 없고 영수증은 있는지 모르겠어요. 영수증을 가지고 있어요.", "available"),
+    ],
+)
+def test_global_denial_and_unknown_proof_are_distinct(message, expected):
+    from services.flow.service_workflow.source_delta import _proof_status
+
+    assert _proof_status(message) == expected

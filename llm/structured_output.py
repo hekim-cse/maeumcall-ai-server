@@ -2,15 +2,14 @@ from __future__ import annotations
 
 import json
 import logging
-import re
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, TypeVar
 
-from core.clock_evidence import KOREAN_CLOCK, clock_minutes
 from core.observability import record_contract_failure, record_structured_output_retry
 from llm.errors import AIResponseValidationError
+from llm.field_evidence import mentions_replacement
 
 logger = logging.getLogger(__name__)
 
@@ -143,39 +142,6 @@ def validate_action_field_delta(
         )
 
 
-def _mentions_replacement(message: str, key: str, value: str) -> bool:
-    """Look for a replacement within its own clause, not across unrelated contrasts."""
-    literal = re.escape(value)
-    if day := re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", value):
-        year, month, date = map(int, day.groups())
-        literal = rf"(?:{literal}|{year}년\s*0?{month}월\s*0?{date}일)"
-    minutes = clock_minutes(value) if key in {"time", "start_time"} else None
-    for fragment in re.split(r"[.!?,\n]|(?<=바꾸고)|(?<=변경하고)", message):
-        clause = re.split(r"말고|아니라|대신", fragment)[-1]
-        if re.search(r"고민|철회|보류|미정|말아|취소|할까|안\s*해", clause):
-            continue
-        if (
-            key == "designer"
-            and value == "지정 없음"
-            and re.search(
-                r"(?:담당자|디자이너)(?:는|를)?\s*지정하지\s*않(?:겠습니다|아요|을게요)", clause
-            )
-        ):
-            return True
-        if "않" in clause:
-            continue
-        if minutes is not None:
-            clocks = [m.group() for m in KOREAN_CLOCK.finditer(clause)]
-            clocks.extend(re.findall(r"(?<!\d)\d{1,2}:\d{2}(?!\d)", clause))
-            if clocks:
-                if len(clocks) == 1 and clock_minutes(clocks[0]) == minutes:
-                    return True
-                continue
-        if re.search(rf"(?<![0-9A-Za-z]){literal}(?![0-9A-Za-z])", clause):
-            return True
-    return False
-
-
 def apply_action_field_delta(
     current_fields: Mapping[str, str | None],
     current_turn_fields: Mapping[str, str | None],
@@ -222,7 +188,7 @@ def apply_action_field_delta(
             and value != current_fields[key]
             and value not in (None, "")
         ):
-            if not _mentions_replacement(source_message, key, value):
+            if not mentions_replacement(source_message, key, value):
                 continue
         if value is not None:
             next_fields[key] = value

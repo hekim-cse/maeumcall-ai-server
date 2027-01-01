@@ -157,3 +157,27 @@ def test_explicit_solo_booking():
         )["party_size"]
         == "1"
     )
+
+
+@pytest.mark.parametrize(
+    "field,proposal,text,accepted",
+    [
+        ("date", "오늘", "오늘로 바꾸고 싶지 않아요. 이름은 최가을입니다.", False),
+        ("time", "19:00", "시간은 19시로 바꾸고 이름은 최가을입니다.", True),
+        ("time", "19:30", "시간은 19시 반으로 변경하고 이름은 최가을입니다.", True),
+        ("time", "19:00", "시간은 19시 30분으로 변경하고 이름은 최가을입니다.", False),
+        ("party_size", "3명", "인원은 세 명으로 바꾸고 이름은 최가을입니다.", True),
+        ("party_size", "세 명", "인원은 3명으로 바꾸고 이름은 최가을입니다.", True),
+        ("party_size", "3명", "인원은 열세 명으로 바꾸고 이름은 최가을입니다.", False),
+    ],
+)
+def test_mixed_replacement_scope(field, proposal, text, accepted):
+    from llm.field_evidence import mentions_replacement
+
+    assert mentions_replacement(text, field, proposal) is accepted
+
+
+def test_time_minutes_do_not_authorize_a_party_size_change():
+    from llm.field_evidence import mentions_replacement
+
+    assert not mentions_replacement("시간을 19시 30분으로 바꿔 주세요.", "party_size", "30명")

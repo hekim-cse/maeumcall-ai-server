@@ -29,3 +29,16 @@ def clock_minutes(value: object) -> int | None:
         return None
     minute = 30 if match["half"] else int(match["minute"] or 0)
     return hour * 60 + minute
+
+
+def clock_mentions(clause: str) -> list[int | None]:
+    readings = []
+    for pattern in (KOREAN_CLOCK, _SERVER_CLOCK, _DIGITAL_CLOCK):
+        for match in pattern.finditer(clause):
+            if match.start() and clause[match.start() - 1].isdigit():
+                continue
+            tail = clause[match.end() :]
+            if re.match(r"간|\d|\s*(?:반|\d+\s*분)", tail):
+                continue
+            readings.append(clock_minutes(match.group()))
+    return readings

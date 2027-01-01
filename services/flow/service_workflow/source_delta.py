@@ -31,10 +31,10 @@ _SPLIT = re.compile(
 def _proof_status(message: str) -> str | None:
     # A later correction supersedes only the same item. Any remaining
     # available item is sufficient for the workflow's evidence field.
-    statuses: dict[str, bool] = {}
+    statuses: dict[str, bool | None] = {}
     for clause in _SPLIT.split(message):
         proof = _PROOF.search(clause)
-        if not proof or re.search(r"모르|나요|까요|있어야|없어야|미정|[어해]야|을까", clause):
+        if not proof:
             continue
         evidence = clause[proof.start() :]
         item = proof.group()
@@ -42,7 +42,15 @@ def _proof_status(message: str) -> str | None:
             item = "포장"
         elif "찍" in item or item == "촬영":
             item = "사진"
-        if re.search(r"없|못|않|불가능|버렸|안\s*찍", evidence):
+        if re.search(r"모르|나요|까요|있어야|없어야|미정|[어해]야|을까|불확실", clause):
+            statuses[item] = None
+        elif re.search(r"없|못|않|불가능|버렸|버려서|안\s*찍", evidence):
+            # A blanket correction invalidates earlier individual items, but
+            # discarding all photos does not imply discarding every receipt.
+            if item in {"자료", "증빙", "증거"} and re.search(
+                r"전부|모두|하나도|일절|다\s*버", clause
+            ):
+                statuses.clear()
             statuses[item] = False
         elif re.search(
             r"찍었|찍어\s*(?:뒀|두었|놨|놓았)|촬영했|보관(?:했|중|하고)|갖고\s*있|가지고\s*있|"
@@ -50,9 +58,27 @@ def _proof_status(message: str) -> str | None:
             evidence,
         ):
             statuses[item] = True
-    if not statuses:
+    if any(statuses.values()):
+        return "available"
+    if not statuses or None in statuses.values():
         return None
-    return "available" if any(statuses.values()) else "unavailable"
+    return "unavailable"
+
+
+def _topic_evidence(value: str, clause: str) -> bool:
+    if _REJECTED.search(clause) or not re.search(_TOPIC[value], clause):
+        return False
+    if value == "estimated_arrival":
+        # Elapsed delay is not a remaining-time question.
+        if re.search(r"도착했|도착한|늦었|지났|경과", clause):
+            return False
+        return bool(
+            re.search(
+                r"도착|남[아았은는음]|걸[리려릴]|오나요|올까|오죠|예상\s*시간|받을\s*수|배달되",
+                clause,
+            )
+        )
+    return True
 
 
 def explicit_topic(key: str, value: str, message: str) -> bool:
@@ -61,9 +87,8 @@ def explicit_topic(key: str, value: str, message: str) -> bool:
         key in {"inquiry_goal", "inquiry_topic", "request_topic"}
         and value in _TOPIC
         and any(
-            re.search(_TOPIC[value], clause)
-            and re.search(r"언제|어디|왜|몇\s*(?:분|시간?)|궁금|알려|문의|될까요", clause)
-            and not _REJECTED.search(clause)
+            _topic_evidence(value, clause)
+            and re.search(r"언제|어디|왜|몇\s*(?:분|시간?)|얼마나|궁금|알려|문의|될까요", clause)
             for clause in _SPLIT.split(message)
         )
     )
@@ -71,10 +96,7 @@ def explicit_topic(key: str, value: str, message: str) -> bool:
 
 def _supported(key: str, value: str, message: str) -> bool:
     if key in {"inquiry_goal", "inquiry_topic", "request_topic"} and value in _TOPIC:
-        return any(
-            re.search(_TOPIC[value], clause) and not _REJECTED.search(clause)
-            for clause in _SPLIT.split(message)
-        )
+        return any(_topic_evidence(value, clause) for clause in _SPLIT.split(message))
     if key == "resolution_preference" and value in _CHOICE:
         choices = set()
         for clause in _SPLIT.split(message):
@@ -82,7 +104,7 @@ def _supported(key: str, value: str, message: str) -> bool:
             if _REJECTED.search(clause):
                 if mentioned:
                     choices.difference_update(mentioned)
-                elif re.search(r"취소|철회|보류", clause):
+                elif re.search(r"취소|철회|보류|고민|미정", clause):
                     choices.clear()
             else:
                 choices.update(mentioned)
