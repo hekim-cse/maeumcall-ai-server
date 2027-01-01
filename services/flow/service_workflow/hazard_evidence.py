@@ -114,7 +114,7 @@ def _asserted(clause: str) -> bool:
         return False
     # Only detach a complete, independent inquiry. A bare -고 can also
     # join predicates governed by the same negation or hypothetical.
-    if re.search(r"만약|만일", clause[: event.start()]) or re.search(r"고가정(?:하|해)", clause):
+    if re.search(r"만약|만일", clause[: event.start()]):
         return False
     if re.fullmatch(
         r"고(?:이런|그런)일이(?:생겼으면|생기면|발생하면)어디(?:로|에)(?:문의|연락|신고)(?:하나요|하죠|해야하나요)[?？]?",
@@ -135,7 +135,7 @@ _IMPLICIT_REPORT = (
     (re.compile(r"스파크|불꽃"), re.compile(r"튀었")),
     (re.compile(r"배터리|충전지|건전지"), re.compile(r"부풀었|팽창했")),
 )
-_CURRENT = re.compile(r"방금|실제로|지금|이미|진짜")
+_CURRENT = re.compile(r"방금|실제로|지금|이미|진짜|(?:제|내)(?:것|거)(?:이|도|는|가|은)")
 _REFERENCE = re.compile(r"(?:그런|이런)일이생기면")
 
 
@@ -145,7 +145,7 @@ def _follow_on_report(clause: str) -> str | None:
     A possibility quoted before '는데' must not erase a later observation.
     Keep negation, questions and attribution in the second clause.
     """
-    earlier, link, later = clause.rpartition("는데")
+    earlier, link, later = clause.replace("던데", "는데").rpartition("는데")
     if not link or not _CURRENT.search(later) or _MENTION.search(later):
         return None
     for subject, predicate in _IMPLICIT_REPORT:
@@ -155,7 +155,21 @@ def _follow_on_report(clause: str) -> str | None:
             and subject.search(earlier)
             and _HYPOTHETICAL.search(earlier)
             and later[: match.start()].endswith(
-                ("진짜", "실제로", "방금", "지금", "이미", "만큼", "에서")
+                (
+                    "진짜",
+                    "실제로",
+                    "방금",
+                    "지금",
+                    "이미",
+                    "만큼",
+                    "에서",
+                    "것이",
+                    "것도",
+                    "것은",
+                    "거도",
+                    "거는",
+                    "거가",
+                )
             )
             and not (
                 _NONASSERTION.search(later)

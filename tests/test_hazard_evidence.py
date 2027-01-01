@@ -127,3 +127,22 @@ def test_conditions_and_observations_are_scoped(message, expected):
 )
 def test_joined_predicates_with_shared_scope(message):
     assert classify_hazard(message, "녹음기") != "direct"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "배터리가 부풀었는데 새 제품이라고 가정하면 보증 수리가 되나요?",
+        "배터리가 부풀면 위험하다던데 제 것이 부풀었어요",
+        "배터리가 부풀 수 있다던데 제 것도 부풀었어요",
+    ],
+)
+def test_current_report_with_assumed_condition(message):
+    assert classify_hazard(message, "녹음기") == "direct"
+
+
+@pytest.mark.parametrize(
+    "suffix", ["부풀었나요?", "부풀었으면", "부풀었다는 건 아니에요", "부풀었을 때 문의하나요?"]
+)
+def test_hearsay_followed_by_unconfirmed_report(suffix):
+    assert classify_hazard("배터리가 부풀 수 있다던데 제 것도 " + suffix, "녹음기") != "direct"
