@@ -224,3 +224,14 @@ def test_secondary_prior_mention_does_not_hide_current_product():
         )
         == "direct"
     )
+
+
+def test_scheduling_does_not_override_intake():
+    assert (
+        nodes.classify_hazard(
+            "옆에 있던 프린터에서 불꽃이 튀었어요.",
+            "전자 제품",
+            "프린터 수리 부탁드립니다. 날짜는 나중에 정할게요.",
+        )
+        == "direct"
+    )

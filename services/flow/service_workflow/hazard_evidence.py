@@ -74,9 +74,10 @@ _SPLIT = re.compile(
 
 def _intake_target(product: str | None, prior_user: str | None) -> str:
     # A mention elsewhere in the previous turn need not be the repair target.
-    if prior_user and not re.search(r"다른|별개|나중|다음에|아니|대신|말고", prior_user):
-        match = _INTAKE_TARGET.search("".join(prior_user.split()))
-        if match:
+    if prior_user:
+        first = re.split(r"[.!?。！？,，;\n]", prior_user.strip(), maxsplit=1)[0]
+        match = _INTAKE_TARGET.match("".join(first.split()))
+        if match and not re.search(r"다른|별개|나중|다음에|아니|대신|말고", match["name"]):
             return match["name"]
     return "".join((product or "").split())
 
