@@ -144,6 +144,8 @@ def analyze_service_workflow_message(
         try:
             return normalize_turn(parsed)
         except RepairableOutputError as exc:
+            # Keep the original first-turn retry protocol for intake and archive replay.
+            exc.use_turn_repair = conversation_state != "greeting"
             if conversation_state in {spec.collecting_state, spec.confirming_state}:
                 retry_keys = frozenset(k for k in spec.field_keys if current_fields[k] is None)
                 schema = "\n".join(
@@ -183,8 +185,6 @@ def analyze_service_workflow_message(
         completion=complete_hf_json,
         validator=validate_turn,
         operation=f"{spec.graph_name}_extraction",
-        # The dedicated first-turn intake already owns its recovery contract.
-        repair_turn=conversation_state != "greeting",
     )
 
 

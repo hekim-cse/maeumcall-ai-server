@@ -46,6 +46,7 @@ def render_scope_contract(*, purpose: str, supported: str, outside: str) -> str:
 
 class RepairableOutputError(ValueError):
     retry_context: str | None = None
+    use_turn_repair: bool = True
 
 
 class TurnContractError(RepairableOutputError):
@@ -305,7 +306,6 @@ def complete_validated_json(
     validator: Validator[ValidatedOutput],
     operation: str,
     max_attempts: int = 2,
-    repair_turn: bool = True,
 ) -> ValidatedOutput:
     """Generate one strict JSON object and validate its domain contract.
 
@@ -315,7 +315,7 @@ def complete_validated_json(
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least 1")
 
-    repair_turn = repair_turn and operation.endswith("_extraction")
+    repair_turn = False
     preserved: dict[str, object] = {}
     retry_messages = list(messages)
     last_error: Exception | None = None
@@ -360,7 +360,13 @@ def complete_validated_json(
             )
             if attempt < max_attempts:
                 record_structured_output_retry(operation, failure_reason)
-                if repair_turn and messages and messages[-1]["role"] == "user":
+                repair_turn = (
+                    operation.endswith("_extraction")
+                    and (not isinstance(exc, RepairableOutputError) or exc.use_turn_repair)
+                    and bool(messages)
+                    and messages[-1]["role"] == "user"
+                )
+                if repair_turn:
                     if isinstance(exc, StructuredKeyError) and not exc.unexpected:
                         # A missing-key retry must not silently rewrite supplied scalar values.
                         preserved = {

@@ -11,10 +11,38 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from llm import client, structured_output
+from llm.errors import AIResponseValidationError
 from llm.huggingface_provider import local_model_ready
 from scripts import run_release_dialogue as release
 
 SHA = "59d7141df504440d58431c1dce8792bef7312e7228de16128ca2243f290f8a27"
+
+
+def _trace_validation(original, attempts):
+    def trace(messages, *, completion, validator, **kwargs):
+        def generate(prompt):
+            raw = completion(prompt)
+            attempts.append({"raw": raw, "reason": "parse"})
+            return raw
+
+        def validate(parsed):
+            try:
+                result = validator(parsed)
+            except (ValueError, TypeError) as exc:
+                attempts[-1]["reason"] = str(exc)
+                raise
+            attempts[-1]["reason"] = None
+            return result
+
+        start = len(attempts)
+        try:
+            return original(messages, completion=generate, validator=validate, **kwargs)
+        except AIResponseValidationError as exc:
+            if len(attempts) > start:
+                attempts[-1]["reason"] = str(exc.__cause__ or exc)
+            raise
+
+    return trace
 
 
 def main():
@@ -34,22 +62,7 @@ def main():
     original = structured_output.complete_validated_json
     attempts = []
 
-    def trace(messages, *, completion, validator, **kwargs):
-        def generate(prompt):
-            raw = completion(prompt)
-            attempts.append({"raw": raw, "reason": "parse"})
-            return raw
-
-        def validate(parsed):
-            try:
-                result = validator(parsed)
-            except (ValueError, TypeError) as exc:
-                attempts[-1]["reason"] = str(exc)
-                raise
-            attempts[-1]["reason"] = None
-            return result
-
-        return original(messages, completion=generate, validator=validate, **kwargs)
+    trace = _trace_validation(original, attempts)
 
     with ExitStack() as stack:
         external = stack.enter_context(

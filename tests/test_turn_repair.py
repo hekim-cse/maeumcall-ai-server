@@ -101,3 +101,30 @@ def test_missing_key_repair_cannot_rewrite_topic():
             validator=validate,
             operation="test_extraction",
         )
+
+
+@pytest.mark.parametrize(
+    "raw,reason",
+    [
+        ('{"user_action":"confirm","name":"A"}', "retry cannot authorize"),
+        ('{"user_action":"unknown","name":"B"}', "schema repair changed"),
+    ],
+)
+def test_private_probe_records_final_guard_failure(raw, reason):
+    from scripts.probe_gn_contract import _trace_validation
+
+    attempts = []
+    outputs = iter(['{"name":"A"}', raw])
+
+    def validate(parsed):
+        require_exact_keys(parsed, {"user_action", "name"})
+        return parsed
+
+    with pytest.raises(AIResponseValidationError):
+        _trace_validation(complete_validated_json, attempts)(
+            [{"role": "user", "content": "original"}],
+            completion=lambda _: next(outputs),
+            validator=validate,
+            operation="test_extraction",
+        )
+    assert reason in attempts[-1]["reason"]
