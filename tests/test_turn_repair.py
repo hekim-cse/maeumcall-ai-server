@@ -68,7 +68,9 @@ def test_retry_hides_stored_values_and_revalidates_delta(monkeypatch, new_value)
     assert current["order_number"] == "K-PRIVATE"
 
 
-@pytest.mark.parametrize("action", ["confirm", "change_time", "cancel_reservation"])
+@pytest.mark.parametrize(
+    "action", ["confirm", "change_time", "cancel_reservation", "ask_other_time"]
+)
 def test_invalid_turn_cannot_authorize_control_on_retry(action):
     attempts = iter(["{}", json.dumps({"user_action": action})])
 

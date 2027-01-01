@@ -292,6 +292,7 @@ def _validate_repaired_action(result: object) -> None:
         raise ValueError("invalid repaired action")
     if action.startswith(("change_", "confirm", "cancel", "complete_")) or action in {
         "go_closing",
+        "ask_other_time",
         "end_call",
     }:
         raise ValueError("retry cannot authorize a state-changing control action")
@@ -304,6 +305,7 @@ def complete_validated_json(
     validator: Validator[ValidatedOutput],
     operation: str,
     max_attempts: int = 2,
+    repair_turn: bool = True,
 ) -> ValidatedOutput:
     """Generate one strict JSON object and validate its domain contract.
 
@@ -313,6 +315,7 @@ def complete_validated_json(
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least 1")
 
+    repair_turn = repair_turn and operation.endswith("_extraction")
     preserved: dict[str, object] = {}
     retry_messages = list(messages)
     last_error: Exception | None = None
@@ -329,7 +332,7 @@ def complete_validated_json(
             if any(parsed.get(k) != v for k, v in preserved.items()):
                 raise ValueError("schema repair changed a previously supplied value")
             result = validator(parsed)
-            if isinstance(last_error, RepairableOutputError) and operation.endswith("_extraction"):
+            if repair_turn and isinstance(last_error, RepairableOutputError):
                 _validate_repaired_action(result)
             return result
         except (json.JSONDecodeError, TypeError, ValueError) as exc:
@@ -357,11 +360,7 @@ def complete_validated_json(
             )
             if attempt < max_attempts:
                 record_structured_output_retry(operation, failure_reason)
-                if (
-                    operation.endswith("_extraction")
-                    and messages
-                    and messages[-1]["role"] == "user"
-                ):
+                if repair_turn and messages and messages[-1]["role"] == "user":
                     if isinstance(exc, StructuredKeyError) and not exc.unexpected:
                         # A missing-key retry must not silently rewrite supplied scalar values.
                         preserved = {

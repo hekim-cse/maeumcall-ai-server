@@ -183,6 +183,8 @@ def analyze_service_workflow_message(
         completion=complete_hf_json,
         validator=validate_turn,
         operation=f"{spec.graph_name}_extraction",
+        # The dedicated first-turn intake already owns its recovery contract.
+        repair_turn=conversation_state != "greeting",
     )
 
 
