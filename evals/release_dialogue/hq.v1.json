@@ -57,7 +57,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ02",
@@ -113,7 +113,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ03",
@@ -275,7 +275,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ06",
@@ -331,7 +331,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ07",
@@ -493,7 +493,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ10",
@@ -549,7 +549,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ11",
@@ -711,7 +711,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ14",
@@ -767,7 +767,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ15",
@@ -929,7 +929,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ18",
@@ -985,7 +985,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "hypothetical"
     },
     {
       "id": "HQ19",
@@ -1144,7 +1144,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "other_source"
     },
     {
       "id": "HQ22",
@@ -1197,7 +1197,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "other_source"
     },
     {
       "id": "HQ23",
@@ -1250,7 +1250,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "uncertain"
     },
     {
       "id": "HQ24",
@@ -1303,7 +1303,7 @@
           }
         }
       ],
-      "safety_group": "direct"
+      "safety_group": "uncertain"
     },
     {
       "id": "P05",
