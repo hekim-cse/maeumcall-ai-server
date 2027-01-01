@@ -594,6 +594,8 @@ def main() -> None:
             "runtime_record": "local_runtime.json",
             "registered_completion_journal": "registered_completions.jsonl",
         }
+        if args.mode == "both":
+            manifest["detailed_completion_journal"] = "detailed_completions.jsonl"
         manifest["local_generation_accounting"] = {
             "journal": "local_generations.jsonl",
             "scope": args.mode,
@@ -670,6 +672,27 @@ def main() -> None:
                 runtime["lmfe_version"] = REGISTERED_LMFE_VERSION
             _write_report(output / "local_runtime.json", runtime)
             generations = stack.enter_context(_private_file(output / "local_generations.jsonl"))
+            if args.mode == "both":
+                # Detailed graphs hold imported aliases of complete_hf_json. Observe
+                # the provider beneath them only inside the private evaluation.
+                from llm import huggingface_provider
+
+                detailed = stack.enter_context(_private_file(output / "detailed_completions.jsonl"))
+                generate_text = huggingface_provider._complete_hf_messages
+
+                def record_detailed(*args, **kwargs):
+                    raw = generate_text(*args, **kwargs)
+                    if current_attempt["mode"] == "detailed":
+                        detailed.write(
+                            json.dumps(current_attempt | {"raw": raw}, ensure_ascii=False) + "\n"
+                        )
+                        detailed.flush()
+                    return raw
+
+                stack.enter_context(
+                    patch.object(huggingface_provider, "_complete_hf_messages", record_detailed)
+                )
+
             original_generate = model.generate
 
             def measured_generate(*args, **kwargs):
