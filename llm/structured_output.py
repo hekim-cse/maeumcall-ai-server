@@ -9,6 +9,7 @@ from typing import Any, TypeVar
 
 from core.observability import record_contract_failure, record_structured_output_retry
 from llm.errors import AIResponseValidationError
+from llm.field_evidence import mentions_replacement
 
 logger = logging.getLogger(__name__)
 
@@ -148,6 +149,7 @@ def apply_action_field_delta(
     user_action: str,
     change_targets: Mapping[str, str] | None = None,
     reset_actions: Collection[str] = (),
+    source_message: str | None = None,
 ) -> dict[str, str | None]:
     """Apply a validated current-turn delta without inferring or rewriting an action."""
     if set(current_fields) != set(current_turn_fields):
@@ -164,7 +166,30 @@ def apply_action_field_delta(
         next_fields[target] = current_turn_fields[target]
         return next_fields
 
+    # A collection turn often repeats stale or default values for unrelated
+    # slots. Only explicit replacement actions above can clear a stored value.
+    collecting = user_action in {
+        "continue_collecting",
+        "provide_appointment_info",
+        "provide_assignment_info",
+        "provide_absence_info",
+    }
+    # A correction-only turn may use a normalized date, name or count and
+    # belongs to the existing correction contract. Restrict mixed proposals.
+    adds_slot = any(
+        current_fields[k] is None and v is not None for k, v in current_turn_fields.items()
+    )
     for key, value in current_turn_fields.items():
+        if (
+            adds_slot
+            and collecting
+            and source_message is not None
+            and current_fields[key] is not None
+            and value != current_fields[key]
+            and value not in (None, "")
+        ):
+            if not mentions_replacement(source_message, key, value):
+                continue
         if value is not None:
             next_fields[key] = value
     return next_fields

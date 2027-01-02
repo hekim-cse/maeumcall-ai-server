@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from llm.structured_output import apply_action_field_delta
+from services.flow.reservation.common.collection_evidence import ground_collection
 from services.flow.reservation.common.confirmation import explicit_confirmation
 from services.flow.reservation.hospital.availability import resolve_hospital_availability
 from services.flow.reservation.hospital.llm_structured import (
@@ -42,9 +43,19 @@ def extract_info_node(state: HospitalReservationState) -> dict:
         "user_name": state.get("user_name"),
         "selected_time": state.get("selected_time"),
     }
+    grounded = ground_collection(
+        analysis, message=user_message, state=current_state, current=current_fields
+    )
+    if grounded is not analysis:
+        analysis = _normalize_hospital_analysis_result(
+            grounded,
+            conversation_state=current_state,
+            alternative_times=state.get("alternative_times") or [],
+        )
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analysis.get(key) for key in current_fields},
+        source_message=user_message,
         user_action=analysis["user_action"],
         change_targets=HOSPITAL_CHANGE_TARGETS,
     )

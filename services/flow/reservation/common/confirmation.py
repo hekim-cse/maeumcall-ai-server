@@ -6,6 +6,9 @@ import re
 from collections.abc import Callable, Mapping
 from typing import Any
 
+from core.clock_evidence import KOREAN_CLOCK as _KOREAN_CLOCK
+from core.clock_evidence import clock_minutes as _clock_minutes
+
 _THANKS = re.compile(
     r"(?:(?:네|예)[,，.]?\s*)?(?:(?:확인했습니다|알겠습니다)[.,!]?\s*)?"
     r"(?:감사합니다|고맙습니다|감사해요|고마워요)[.!]?"
@@ -18,37 +21,10 @@ _LOOKUP = re.compile(
     r"(?:(?:네|예)[,，.]?\s*)?(?:맞습니다|맞아요|정확합니다)[.,!]?\s*"
     r"(?:예약\s*)?(?:가능한지|가능\s*여부를?)\s*(?:확인|조회)해\s*주세요[.!]?"
 )
-_KOREAN_CLOCK = re.compile(
-    r"(?P<period>오전|오후|저녁)\s*(?P<hour>1[0-2]|0?[1-9])시"
-    r"(?:\s*(?:(?P<half>반)|(?P<minute>[0-5]?[0-9])분))?"
-)
-_SERVER_CLOCK = re.compile(
-    r"(?P<hour>00?|1[3-9]|2[0-3])시"
-    r"(?:\s*(?:(?P<half>반)|(?P<minute>[0-5]?[0-9])분))?"
-)
-_DIGITAL_CLOCK = re.compile(r"(?P<hour>[01]?[0-9]|2[0-3]):(?P<minute>[0-5][0-9])")
 _BOOK = re.compile(
     rf"(?:(?:네|예)[,，.]?\s*)?(?P<time>{_KOREAN_CLOCK.pattern})"
     r"(?:로|에)\s*예약(?:해\s*주세요|하겠습니다|할게요)[.!]?"
 )
-
-
-def _clock_minutes(value: object) -> int | None:
-    """Compare only unambiguous clock readings, retaining the original server string."""
-    if not isinstance(value, str):
-        return None
-    if match := _DIGITAL_CLOCK.fullmatch(value.strip()):
-        return int(match["hour"]) * 60 + int(match["minute"])
-    if match := _SERVER_CLOCK.fullmatch(value.strip()):
-        hour = int(match["hour"])
-    elif match := _KOREAN_CLOCK.fullmatch(value.strip()):
-        if match["period"] == "저녁" and match["hour"] == "12":
-            return None
-        hour = int(match["hour"]) % 12 + (0 if match["period"] == "오전" else 12)
-    else:
-        return None
-    minute = 30 if match["half"] else int(match["minute"] or 0)
-    return hour * 60 + minute
 
 
 def explicit_confirmation(

@@ -56,6 +56,7 @@ def extract_restaurant_info_node(state: RestaurantReservationState) -> dict:
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},
+        source_message=user_message,
         user_action=analyzed["user_action"],
         change_targets=RESTAURANT_CHANGE_TARGETS,
         reset_actions={"change_info"},

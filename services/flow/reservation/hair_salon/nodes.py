@@ -55,6 +55,7 @@ def extract_hair_salon_info_node(state: HairSalonReservationState) -> dict:
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},
+        source_message=user_message,
         user_action=analyzed["user_action"],
         change_targets=HAIR_SALON_CHANGE_TARGETS,
         reset_actions={"change_info"},

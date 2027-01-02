@@ -6,6 +6,7 @@ from typing import Any
 from llm.output_recovery import complete_nullable_keys
 from llm.structured_output import optional_string
 from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
+from services.flow.service_workflow.source_delta import explicit_topic
 
 # Do not salvage a partial payload when a mention could be negated or withdrawn.
 _AMBIGUOUS = re.compile(
@@ -106,7 +107,9 @@ def recover_collection(
             return parsed
         if key in identifiers and not _single_identifier(value, message):
             return parsed
-        if not _mentioned(field.display_value(value), message):
+        if not _mentioned(field.display_value(value), message) and not (
+            field.options and explicit_topic(key, value, message)
+        ):
             delta[key] = None
     if pointer is not None and not delta.get(pointer):
         return parsed

@@ -22,6 +22,7 @@ from services.flow.service_workflow.contracts import (
 )
 from services.flow.service_workflow.control_turn import explicit_control
 from services.flow.service_workflow.output_recovery import recover_collection
+from services.flow.service_workflow.source_delta import grounded_collection
 from services.flow.service_workflow.structured_contract import (
     build_service_workflow_turn_contract,
     validate_service_workflow_turn_delta,
@@ -169,7 +170,7 @@ def analyze_service_workflow_message(
                 )
             raise
 
-    return complete_validated_json(
+    proposal = complete_validated_json(
         [
             {
                 "role": "system",
@@ -188,6 +189,15 @@ def analyze_service_workflow_message(
         completion=complete_hf_json,
         validator=validate_turn,
         operation=f"{spec.graph_name}_extraction",
+    )
+
+    grounded = grounded_collection(
+        spec, conversation_state, user_message, proposal, current=current_fields
+    )
+    if grounded is proposal:
+        return proposal
+    return _validate_analysis(
+        spec, grounded, conversation_state=conversation_state, current_fields=current_fields
     )
 
 

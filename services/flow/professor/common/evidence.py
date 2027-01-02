@@ -8,24 +8,33 @@ from datetime import date
 from typing import Any
 
 _INTRO = re.compile(
-    r"(?:(?:교수님[, ]*)?안녕(?:하세요|하십니까)[.!]?\s*)?(?:저는\s+)?"
+    r"(?:교수님[, ]+)?(?:안녕(?:하세요|하십니까)[.!]?\s*)?(?:저는\s+)?"
     r"(?!(?:저는|교수님|안녕하세요|안녕하십니까)\s)"
-    r"(?P<subject>[가-힣A-Za-z0-9]+(?: [가-힣A-Za-z0-9]+){0,4})\s+"
-    r"(?P<role>전공|수강생|수강 중인)\s+(?P<name>[가-힣]{2,5})입니다[.!]\s*(?P<body>[^.!?]+)[.!]?"
+    r"(?P<subject>[가-힣A-Za-z0-9]+(?: [가-힣A-Za-z0-9]+){0,4}?)"
+    r"(?:\s+|(?=학과|[을를] 듣는))"
+    r"(?P<role>전공|수강생|수강 중인|학과|[을를] 듣는)\s+(?P<name>[가-힣]{2,5})입니다[.!]\s*(?P<body>[^.!?]+)[.!?]?"
 )
 _PURPOSE = re.compile(
-    r"(?P<purpose>[가-힣A-Za-z]+(?: [가-힣A-Za-z]+){0,5}?)(?:을|를|에 대해)\s+"
-    r"(?:상담|면담)(?:드리|하)고\s*싶(?:습니다|어요)"
+    r"(?P<purpose>[가-힣A-Za-z]+(?: [가-힣A-Za-z]+){0,5}?)(?:을|를|에 대해|에 관해)\s+"
+    r"(?:상담|면담)(?:드리|하|을?\s*받)고\s*싶(?:습니다|어요)"
 )
 _CONTACT = r"(?:연락드렸습니다|연락드려요|전화드렸습니다|전화드려요)"
 _OPENERS = {
     "assignment_inquiry": (
         "course_name",
-        re.compile(r"과제\s*(?:관련\s*)?(?:질문|문의)(?:이|가)\s*있어서\s*" + _CONTACT),
+        re.compile(
+            r"과제\s*(?:(?:관련\s*)?(?:질문|문의)(?:이|가)\s*있어서\s*"
+            + _CONTACT
+            + r"|관련(?:해서|하여)\s*(?:여쭤봐도|질문해도|문의해도)\s*될까요)"
+        ),
     ),
     "absence_notice": (
         "class_name",
-        re.compile(r"(?:수업\s*)?결석\s*(?:관련해서|때문에|관련하여)\s*" + _CONTACT),
+        re.compile(
+            r"(?:이번에\s*)?(?:수업\s*)?결석\s*(?:(?:관련해서|때문에|관련하여)\s*"
+            + _CONTACT
+            + r"|하게\s*되어\s*(?:미리\s*)?(?:말씀드리려고요|연락드립니다))"
+        ),
     ),
 }
 _DATE = r"(?P<date>[0-9]{4}년\s*[0-9]{1,2}월\s*[0-9]{1,2}일)"
@@ -84,10 +93,13 @@ def ground_introduction(message: str, analyzed: dict[str, Any]) -> dict[str, Any
     intent = analyzed["intent"]
     if intent == "appointment_booking":
         purpose = _PURPOSE.fullmatch(match["body"])
-        if not purpose or re.search(r"오늘|내일|오전|오후|요일|말고|아니", purpose["purpose"]):
+        if not purpose or re.search(
+            r"오늘|내일|모레|글피|이번\s*(?:주|달)|다음\s*(?:주|달)|주말|오전|오후|요일|말고|아니",
+            purpose["purpose"],
+        ):
             return analyzed
         fields = {"appointment_purpose": purpose["purpose"]}
-    elif intent in _OPENERS and match["role"] != "전공":
+    elif intent in _OPENERS and match["role"] not in {"전공", "학과"}:
         key, opener = _OPENERS[intent]
         if not opener.fullmatch(match["body"]):
             return analyzed

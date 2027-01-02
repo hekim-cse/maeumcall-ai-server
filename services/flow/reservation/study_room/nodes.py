@@ -57,6 +57,7 @@ def extract_study_room_info_node(state: StudyRoomReservationState) -> dict:
     next_fields = apply_action_field_delta(
         current_fields,
         {key: analyzed.get(key) for key in current_fields},
+        source_message=user_message,
         user_action=analyzed["user_action"],
         change_targets=STUDY_ROOM_CHANGE_TARGETS,
         reset_actions={"change_info"},
