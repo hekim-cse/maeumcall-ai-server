@@ -31,9 +31,7 @@ def run_graph_case(
 
     attempts: list[dict] = []
 
-    def complete_wrapper(
-        messages, *, completion, validator, operation, max_attempts=2, restrict_format_retry=False
-    ):
+    def complete_wrapper(messages, *, completion, validator, operation, max_attempts=2):
         if max_attempts != 2:
             raise ValueError("live analyzer retry policy differs from frozen request policy")
 
@@ -62,7 +60,6 @@ def run_graph_case(
             completion=completion_wrapper,
             validator=validator_wrapper,
             operation=operation,
-            restrict_format_retry=restrict_format_retry,
             max_attempts=max_attempts,
         )
 

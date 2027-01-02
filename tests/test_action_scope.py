@@ -4,7 +4,7 @@ import pytest
 
 from llm.errors import AIResponseValidationError
 from llm.output_recovery import ActionScope
-from llm.structured_output import ActionFieldRule, complete_validated_json
+from llm.structured_output import ActionFieldRule, complete_validated_json, restrict_format_retries
 from services.flow.delivery.contracts import DELIVERY_DELAY_SPEC as delay
 from services.flow.professor.assignment import llm_structured as assignment
 from services.flow.service_workflow.control_turn import explicit_control
@@ -46,13 +46,12 @@ def test_retry_cannot_grant_consent(invalid):
             raise ValueError("missing user_action")
         return parsed
 
-    with pytest.raises(AIResponseValidationError):
+    with restrict_format_retries(), pytest.raises(AIResponseValidationError):
         complete_validated_json(
             [{"role": "user", "content": "test"}],
             completion=lambda _: next(responses),
             validator=validate,
             operation="test_extraction",
-            restrict_format_retry=True,
         )
 
 
@@ -159,3 +158,18 @@ def test_confirmation_is_independent_of_plan_type():
         )
         == "confirm_details"
     )
+
+
+def test_retry_policy_resets_on_error():
+    def run():
+        attempts = iter(["[]", '{"user_action":"confirm"}'])
+        return complete_validated_json(
+            [{"role": "user", "content": "test"}],
+            completion=lambda _: next(attempts),
+            validator=lambda p: p,
+            operation="test_extraction",
+        )
+
+    with pytest.raises(AIResponseValidationError), restrict_format_retries():
+        run()
+    assert run() == {"user_action": "confirm"}

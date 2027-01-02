@@ -13,6 +13,7 @@ from llm.structured_output import (
     render_scope_contract,
     repair_for,
     require_exact_keys,
+    restrict_format_retries,
 )
 from services.flow.service_workflow import intake_recovery
 from services.flow.service_workflow.collection_clauses import grounded_delta
@@ -30,6 +31,7 @@ from services.flow.service_workflow.structured_contract import (
 )
 
 
+@restrict_format_retries()
 def analyze_service_workflow_message(
     spec: ServiceWorkflowSpec,
     *,
@@ -200,7 +202,6 @@ def analyze_service_workflow_message(
             {"role": "user", "content": prompt},
         ],
         completion=complete_hf_json,
-        restrict_format_retry=True,
         validator=validate_turn,
         operation=f"{spec.graph_name}_extraction",
     )

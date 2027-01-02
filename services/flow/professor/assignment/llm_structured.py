@@ -16,6 +16,7 @@ from llm.structured_output import (
     optional_string,
     render_scope_contract,
     require_exact_keys,
+    restrict_format_retries,
     validate_action_field_delta,
 )
 
@@ -63,6 +64,7 @@ _RESOLVED = re.compile(
 )
 
 
+@restrict_format_retries()
 def analyze_professor_assignment_user_message(
     conversation_state: str,
     user_message: str,
@@ -121,7 +123,6 @@ def analyze_professor_assignment_user_message(
             {"role": "user", "content": prompt},
         ],
         completion=complete_hf_json,
-        restrict_format_retry=True,
         validator=validate,
         operation="professor_assignment_extraction",
     )
