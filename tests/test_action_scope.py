@@ -125,4 +125,23 @@ def test_missing_field_only_on_grounded_closing(monkeypatch, message, question, 
     ],
 )
 def test_explicit_workflow_commands(spec, stage, text, choice, expected):
-    assert explicit_control(spec, stage, text, next_action=choice) == expected
+    assert explicit_control(spec, stage, text, current={"next_action": choice}) == expected
+
+
+@pytest.mark.parametrize(
+    "kind,consent,expected",
+    [
+        ("contract_expiry", "authenticated_lookup", "complete_simulation"),
+        ("billing", "general_guidance", "unknown"),
+        ("contract_expiry", None, "unknown"),
+        ("contract_expiry", "general_guidance", "unknown"),
+    ],
+)
+def test_simulation_never_grants_its_own_consent(kind, consent, expected):
+    from services.flow.support.contracts import PLAN_CONTRACT_SPEC as plan
+
+    fields = {"inquiry_type": kind, "consent_scope": consent}
+    assert (
+        explicit_control(plan, plan.ready_state, "모의 조회 절차를 시작해 주세요.", current=fields)
+        == expected
+    )

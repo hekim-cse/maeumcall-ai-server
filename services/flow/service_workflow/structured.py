@@ -41,7 +41,7 @@ def analyze_service_workflow_message(
         spec,
         conversation_state,
         user_message,
-        next_action=current_fields.get("next_action"),
+        current=current_fields,
         resolution=current_fields.get("resolution_preference"),
     )
     if control:
