@@ -1,0 +1,71 @@
+import pytest
+
+from services.flow.delivery.contracts import REFUND_REDELIVERY_SPEC as spec
+from services.flow.service_workflow.output_recovery import recover_collection
+from services.flow.service_workflow.structured import _validate_analysis
+
+
+def _inputs():
+    current = dict.fromkeys(spec.field_keys) | {
+        "order_number": "K-329",
+        "issue_type": "damaged_or_quality",
+        "issue_detail": "국물이 쏟아졌어요",
+    }
+    raw = {
+        "intent": spec.intent,
+        "user_action": "provide_details",
+        "change_field": None,
+        "fields": current
+        | {"evidence_status": "unavailable", "resolution_preference": "redelivery"},
+    }
+    return current, raw
+
+
+@pytest.mark.parametrize(
+    "text,proof,choice",
+    [
+        (
+            "사진이나 영수증은 남아 있지 않습니다. 같은 상품을 다시 보내 주시면 좋겠어요.",
+            "unavailable",
+            "redelivery",
+        ),
+        ("사진은 없어요.", "unavailable", None),
+        ("재배달해주세요.", None, "redelivery"),
+    ],
+)
+def test_exact_echo_keeps_only_evidenced_new_fields(text, proof, choice):
+    current, raw = _inputs()
+    result = recover_collection(spec, raw, spec.collecting_state, current, text)
+    validated = _validate_analysis(
+        spec, result, conversation_state=spec.collecting_state, current_fields=current
+    )
+    assert validated["fields"] == dict.fromkeys(spec.field_keys) | {
+        "evidence_status": proof,
+        "resolution_preference": choice,
+    }
+    assert raw["fields"]["order_number"] == current["order_number"] == "K-329"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "주문번호 K-391입니다. 재배달해주세요.",
+        "사진은 없어요. 재배달은 취소할게요.",
+        "사진은 없어요. 재배달은 고민입니다.",
+        "재배달 가능한가요?",
+    ],
+)
+def test_ambiguous_echo_is_not_repaired(message):
+    current, raw = _inputs()
+    assert recover_collection(spec, raw, spec.collecting_state, current, message) is raw
+
+
+def test_conflicting_echo_rejected():
+    current, raw = _inputs()
+    raw["fields"]["issue_type"] = "wrong_item"
+    assert recover_collection(spec, raw, spec.collecting_state, current, "재배달해주세요.") is raw
+
+
+def test_no_evidence_does_not_hide_contract_failure():
+    current, raw = _inputs()
+    assert recover_collection(spec, raw, spec.collecting_state, current, "확인했습니다.") is raw

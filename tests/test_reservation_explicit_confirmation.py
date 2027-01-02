@@ -158,3 +158,88 @@ def test_catalog_clock_preserves_server_spelling():
     assert eligible_alternatives("오후 3시로 예약해 주세요.", ["15시", "3시", "15시 반"]) == [
         "15시"
     ]
+
+
+@pytest.mark.parametrize(
+    "message,extras,expected",
+    [
+        ("네, 그 시간에 진료 볼 수 있는지 확인해 주세요.", {}, "confirm_reservation_info"),
+        ("맞아요. 오전 네 시에 진료 볼 수 있는지 조회해 주세요.", {}, "unknown"),
+        ("네, 그 조건으로 방이 있는지 확인해 주세요.", {}, "unknown"),
+        ("네, 그 시간에 진료 볼 수 있는지 확인해 주세요. 취소합니다.", {}, "unknown"),
+    ],
+)
+def test_spoken_lookup_scope(monkeypatch, message, extras, expected):
+    from services.flow.reservation.hospital import nodes
+
+    monkeypatch.setattr(
+        nodes,
+        "analyze_hospital_reservation_user_message",
+        lambda *a, **kw: {"user_action": "unknown"},
+    )
+    result = extract_info_node(
+        {
+            "time": "오후 4시",
+            "conversation_state": "confirming_info",
+            "user_message": message,
+            **extras,
+        }
+    )
+    assert result["user_action"] == expected
+
+
+@pytest.mark.parametrize(
+    "message,extra,expected",
+    [
+        ("네, 네 시부터 두 시간으로 예약할게요.", {}, "confirm_reservation"),
+        ("네, 네 시부터 세 시간으로 예약할게요.", {}, "unknown"),
+        ("오전 네 시로 잡아 주세요.", {}, "unknown"),
+        ("네 시로 잡아 주세요.", {"alternative_times": ["오전 4시"]}, "unknown"),
+        ("네 시로 잡아 주세요.", {"available_time": None}, "unknown"),
+        ("네 시로 잡아 주세요.", {"availability_status": "unavailable"}, "unknown"),
+    ],
+)
+def test_offer_and_duration_are_binding(message, extra, expected):
+    result = extract_study_room_info_node(
+        {
+            "conversation_state": "reservation_available",
+            "availability_status": "available",
+            "available_time": "16:00",
+            "start_time": "오후 4시",
+            "duration": "2시간",
+            "user_message": message,
+            **extra,
+        }
+    )
+    assert result["user_action"] == expected
+    assert result["duration"] == "2시간"
+
+
+@pytest.mark.parametrize(
+    "designer,expected", [("해솔 선생님", "confirm"), ("한별 선생님", "unknown")]
+)
+def test_designer_must_match(monkeypatch, designer, expected):
+    from services.flow.reservation.hair_salon import nodes
+
+    monkeypatch.setattr(
+        nodes,
+        "analyze_hair_salon_reservation_user_message",
+        lambda *a, **kw: {"user_action": "unknown"},
+    )
+    result = extract_hair_salon_info_node(
+        {
+            "conversation_state": "confirming_info",
+            "designer": designer,
+            "time": "오후 4시",
+            "user_message": "맞아요. 그때 해솔 선생님 일정이 비어 있는지 확인해 주세요.",
+        }
+    )
+    assert result["user_action"] == expected
+
+
+def test_spoken_alternatives_never_allow_an_unmentioned_hour():
+    from services.flow.reservation.common.confirmation import eligible_alternatives
+
+    choices = ["오전 8시", "오후 8시", "오후 9시"]
+    assert eligible_alternatives("그럼 저녁 여덟 시로 예약 부탁드립니다.", choices) == ["오후 8시"]
+    assert eligible_alternatives("여덟 시로 예약 부탁드립니다.", choices) == []
