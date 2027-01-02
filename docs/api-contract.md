@@ -61,9 +61,9 @@
 ```json
 {
   "category": "예약",
-  "title": "🏥 병원 예약",
+  "title": "병원 예약",
   "description": "병원 진료 예약 전화 상황",
-  "userMessage": "내일 오후에 내과 진료 예약 가능할까요?",
+  "userMessage": "내일 내과 진료 예약 가능할까요?",
   "conversationState": "greeting",
   "scenarioState": {},
   "turns": []
@@ -86,12 +86,12 @@
 
 ```json
 {
-  "response": "내일 오후 내과 진료로 확인했습니다. 원하시는 시간을 말씀해 주세요.",
+  "response": "내일 예약으로 확인했습니다. 원하시는 시간대를 말씀해주시겠어요?",
   "etiquetteTip": null,
   "recommendedReplies": [
-    "오후 3시가 가능할까요?",
-    "가능한 오후 시간을 알려주세요.",
-    "가장 빠른 시간으로 부탁드립니다."
+    "오후 3시쯤 가능할까요?",
+    "가능한 오후 시간대를 알려주세요.",
+    "가장 빠른 오후 시간으로 예약하고 싶습니다."
   ],
   "conversationState": "asking_time",
   "shouldEndCall": false,
@@ -99,10 +99,21 @@
     "scenario_key": "예약:병원 예약",
     "state_version": 2,
     "intent": "reservation",
+    "service_name": "마음병원",
     "department": "내과",
     "date": "내일",
-    "time": "오후",
-    "conversation_state": "asking_time"
+    "time": null,
+    "user_name": null,
+    "conversation_state": "asking_time",
+    "last_ai_message": "내일 예약으로 확인했습니다. 원하시는 시간대를 말씀해주시겠어요?",
+    "user_action": "continue_collecting",
+    "selected_time": null,
+    "availability_status": null,
+    "availability_reason": null,
+    "available_time": null,
+    "alternative_times": [],
+    "availability_message_hint": null,
+    "reservation_confirmed": null
   },
   "simulation": {
     "mode": "simulation",
@@ -163,7 +174,7 @@
 
 성공 응답은 `audio/wav` 본문이다. 공통 헤더에 더해 운영 경로는 `X-TTS-Cast-Version`, URL 인코딩된 `X-TTS-Scenario-Key`, `X-TTS-Role`과 선택적 `X-TTS-Persona`를 반환한다.
 
-`POST /tts/synthesize`는 관리자가 허용된 Qwen 음색을 직접 비교하는 개발·청취 경로다.
+`POST /tts/synthesize`는 인증된 사용자가 허용된 Qwen 음색을 직접 비교하는 개발·청취 경로다.
 
 ```json
 {
