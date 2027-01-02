@@ -146,7 +146,8 @@ _RULES = {
     ),
     "plan_contract_consultation": (
         _clause(
-            r"(?P<consultation_goal>약정\s*(?:종료일|만료일)을?\s*확인하고\s*싶(?:습니다|어요))"
+            r"(?P<consultation_goal>약정\s*(?:종료일|만료일)을?\s*확인하고\s*싶(?:습니다|어요))",
+            inquiry_type="contract_expiry",
         ),
         _clause(
             r"본인\s*확인\s*후\s*제\s*(?:계정|정보)(?:을|를)\s*조회하는\s*데\s*동의합니다",

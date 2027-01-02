@@ -145,3 +145,17 @@ def test_simulation_never_grants_its_own_consent(kind, consent, expected):
         explicit_control(plan, plan.ready_state, "모의 조회 절차를 시작해 주세요.", current=fields)
         == expected
     )
+
+
+def test_confirmation_is_independent_of_plan_type():
+    from services.flow.support.contracts import PLAN_CONTRACT_SPEC as plan
+
+    assert (
+        explicit_control(
+            plan,
+            plan.confirming_state,
+            "약정 상담 내용이 맞습니다.",
+            current={"inquiry_type": "discount"},
+        )
+        == "confirm_details"
+    )

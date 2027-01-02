@@ -85,8 +85,6 @@ def explicit_control(
         fields = current or {}
         for key in _NAMED_COMMANDS:
             matches = key == spec.intent
-            if key == "plan_contract_consultation":
-                matches = matches and fields.get("inquiry_type") == "contract_expiry"
             if _SUMMARY[key].fullmatch(text):
                 return (
                     "confirm_details" if matches and state == spec.confirming_state else "unknown"

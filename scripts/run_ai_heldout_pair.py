@@ -189,7 +189,9 @@ def _run_case(
     attempts: list[dict] = []
     original_complete = complete_validated_json
 
-    def complete_wrapper(messages, *, completion, validator, operation, max_attempts=2):
+    def complete_wrapper(
+        messages, *, completion, validator, operation, max_attempts=2, restrict_format_retry=False
+    ):
         if max_attempts != 2:
             raise ValueError("live analyzer retry policy differs from frozen request policy")
 
@@ -230,6 +232,7 @@ def _run_case(
             completion=completion_wrapper,
             validator=validator_wrapper,
             operation=operation,
+            restrict_format_retry=restrict_format_retry,
             max_attempts=max_attempts,
         )
 

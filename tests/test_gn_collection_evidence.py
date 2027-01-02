@@ -88,3 +88,19 @@ def test_no_partial_recovery(spec, message):
 
 def test_never_replace_prior_choice():
     assert _recover(delay, "상담원 연결을 부탁합니다.", {"delay_resolution": "wait"}) is None
+
+
+def test_expiry_question_preserves_inquiry_and_cannot_grant_consent():
+    from services.flow.support.contracts import PLAN_CONTRACT_SPEC as plan
+
+    question = "약정 만료일을 확인하고 싶습니다"
+    result = _recover(plan, question + ".", {})
+    assert result == dict.fromkeys(plan.field_keys) | {
+        "inquiry_type": "contract_expiry",
+        "consultation_goal": question,
+    }
+    assert _recover(plan, question + ".", {"inquiry_type": "discount"}) is None
+    assert (
+        _recover(plan, question + ". 본인 확인 후 제 계정을 조회하는 데 동의하지 않습니다.", {})
+        is None
+    )
