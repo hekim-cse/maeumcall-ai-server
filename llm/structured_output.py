@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import Callable, Collection, Mapping
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, TypeVar
@@ -331,6 +333,19 @@ def _validate_repaired_action(result: object) -> None:
         raise ValueError("retry cannot authorize a state-changing control action")
 
 
+_restrict_format_retry = ContextVar("restrict_format_retry", default=False)
+
+
+@contextmanager
+def restrict_format_retries():
+    """Keep the retry policy local to one analysis, including instrumented completions."""
+    token = _restrict_format_retry.set(True)
+    try:
+        yield
+    finally:
+        _restrict_format_retry.reset(token)
+
+
 def complete_validated_json(
     messages: list[dict[str, str]],
     *,
@@ -365,7 +380,7 @@ def complete_validated_json(
             if any(parsed.get(k) != v for k, v in preserved.items()):
                 raise ValueError("schema repair changed a previously supplied value")
             result = validator(parsed)
-            if repair_turn and repair_for(last_error) is not None:
+            if repair_turn and (_restrict_format_retry.get() or repair_for(last_error) is not None):
                 _validate_repaired_action(result)
             return result
         except (json.JSONDecodeError, TypeError, ValueError) as exc:

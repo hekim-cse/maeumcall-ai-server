@@ -25,6 +25,10 @@ def _clause(pattern: str, **options: str) -> Clause:
 
 _ASK = r"(?:알고\s*싶(?:습니다|어요)|궁금(?:합니다|해요)|알려\s*주세요)"
 _WANT = r"(?:고\s*싶(?:습니다|어요)|려고\s*합니다|겠습니다|을게요)"
+_UNITS = r"(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉)"
+_MINUTES = rf"(?:[1-9][0-9]{{0,2}}|{_UNITS}|스무|(?:열|서른|마흔|쉰)\s*{_UNITS}?|스물\s*{_UNITS})"
+_SINCE = r"(?P<occurred_at>(?:오늘|어제|그제)(?:\s*(?:새벽|아침|오전|점심|오후|저녁|밤))?부터)"
+_REQUEST = r"(?:원합니다|원해요|요청합니다|부탁합니다|부탁드립니다|해\s*주세요)"
 _ORDER = _clause(
     r"주문\s*번호(?:는|가)?\s+(?P<order_number>(?:[가-힣]{1,8}-)?[A-Za-z0-9]+(?:[-./][A-Za-z0-9]+)*)(?:입니다|이에요|이고|예요)"
 )
@@ -42,6 +46,17 @@ _RULES = {
     ),
     "delivery_delay_inquiry": (
         _ORDER,
+        _clause(
+            rf"(?P<delay_detail>(?:배달|도착)\s*예정\s*(?:시각|시간)을?\s*{_MINUTES}\s*분\s*넘겼(?:어요|습니다))"
+        ),
+        _clause(
+            rf"도착\s*(?:예정|예상)\s*(?:시간|시각)(?:이|은)?\s*(?:몇\s*시인지|언제인지)\s*{_ASK}",
+            inquiry_goal="estimated_arrival",
+        ),
+        _clause(
+            rf"(?:더\s*(?:늦어지면|지연되면)\s*)?상담원\s*연결을?\s*{_REQUEST}",
+            delay_resolution="agent_handoff",
+        ),
         _clause(
             r"(?:앱에서(?:는)?\s*)?(?P<delay_detail>[0-9]+(?:분|시간)째\s*(?:조리|배달|준비)\s*중)(?:으로\s*표시(?:됩니다|돼요)|입니다|이에요)"
         ),
@@ -101,7 +116,18 @@ _RULES = {
     ),
     "network_call_issue": (
         _clause(
-            r"(?:집\s*)?(?:와이파이|무선 인터넷)(?:가|이)?\s*(?P<occurred_at>(?:오늘|어제|그제)(?:\s*(?:아침|오전|점심|오후|저녁|밤))?부터)\s*(?:계속\s*)?(?:느립니다|느려요)",
+            rf"{_SINCE}\s*(?:제\s*)?(?:휴대폰|휴대전화|스마트폰)\s*(?:한|1)\s*대에서만\s*"
+            r"(?:음성\s*)?통화\s*중에?\s*(?P<symptom>울림|잡음|끊김)이\s*(?:생깁니다|있어요|발생합니다)",
+            service_type="voice_call",
+            scope="single_device",
+        ),
+        _clause(
+            r"블루투스를?\s*(?:꺼\s*봤(?:습니다|어요)|껐(?:습니다|어요))",
+            troubleshooting_done="블루투스 끄기",
+        ),
+        _clause(rf"단계별\s*진단을?\s*{_REQUEST}", next_action="guided_diagnosis"),
+        _clause(
+            rf"(?:집\s*)?(?:와이파이|무선 인터넷)(?:가|이)?\s*{_SINCE}\s*(?:계속\s*)?(?:느립니다|느려요)",
             service_type="wifi",
             symptom="느림",
         ),
@@ -119,6 +145,14 @@ _RULES = {
         ),
     ),
     "plan_contract_consultation": (
+        _clause(
+            r"(?P<consultation_goal>약정\s*(?:종료일|만료일)을?\s*확인하고\s*싶(?:습니다|어요))",
+            inquiry_type="contract_expiry",
+        ),
+        _clause(
+            r"본인\s*확인\s*후\s*제\s*(?:계정|정보)(?:을|를)\s*조회하는\s*데\s*동의합니다",
+            consent_scope="authenticated_lookup",
+        ),
         _clause(
             rf"(?P<consultation_goal>데이터\s*(?:사용량|제공량|용량)을?\s*(?:늘리|줄이){_WANT})"
         ),

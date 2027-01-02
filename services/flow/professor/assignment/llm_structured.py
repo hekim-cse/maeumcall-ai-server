@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from llm.huggingface_provider import complete_hf_json
-from llm.output_recovery import complete_nullable_keys
+from llm.output_recovery import ActionScope, complete_nullable_keys
 from llm.structured_output import (
     ActionFieldRule,
     action_field_rules_json_for_state,
@@ -15,6 +16,7 @@ from llm.structured_output import (
     optional_string,
     render_scope_contract,
     require_exact_keys,
+    restrict_format_retries,
     validate_action_field_delta,
 )
 
@@ -56,6 +58,13 @@ PROFESSOR_ASSIGNMENT_ACTION_FIELD_CONTRACT = build_action_field_contract(
 )
 
 
+_RESOLVED = re.compile(
+    r"(?:궁금한\s*점|의문)(?:은|이)\s*(?:다|모두)?\s*(?:풀렸습니다|해결됐어요|해결됐습니다)"
+    r"[.!]?\s*(?:답변\s*)?(?:감사합니다|고맙습니다)[.!]?"
+)
+
+
+@restrict_format_retries()
 def analyze_professor_assignment_user_message(
     conversation_state: str,
     user_message: str,
@@ -75,6 +84,28 @@ def analyze_professor_assignment_user_message(
         user_message=user_message,
     )
 
+    def validate(parsed):
+        action = parsed.get("user_action")
+        if (
+            action == "go_closing"
+            and action in PROFESSOR_ASSIGNMENT_ACTIONS_BY_STATE.get(conversation_state, ())
+            and _RESOLVED.fullmatch(user_message.strip())
+            and set(parsed) < set(DEFAULT_ASSIGNMENT_STRUCTURED_RESULT)
+        ):
+            scope = ActionScope(
+                {action: PROFESSOR_ASSIGNMENT_ACTION_FIELD_CONTRACT[action]}, frozenset()
+            )
+            fields = {k: v for k, v in parsed.items() if k in PROFESSOR_ASSIGNMENT_FIELD_NAMES}
+            parsed = parsed | scope.restore(action, fields, PROFESSOR_ASSIGNMENT_FIELD_NAMES)
+        return _normalize_assignment_analysis_result(
+            complete_nullable_keys(
+                parsed,
+                expected=DEFAULT_ASSIGNMENT_STRUCTURED_RESULT,
+                nullable=PROFESSOR_ASSIGNMENT_FIELD_NAMES if action == "unknown" else (),
+            ),
+            conversation_state=conversation_state,
+        )
+
     return complete_validated_json(
         [
             {
@@ -92,16 +123,7 @@ def analyze_professor_assignment_user_message(
             {"role": "user", "content": prompt},
         ],
         completion=complete_hf_json,
-        validator=lambda parsed: _normalize_assignment_analysis_result(
-            complete_nullable_keys(
-                parsed,
-                expected=DEFAULT_ASSIGNMENT_STRUCTURED_RESULT,
-                nullable=PROFESSOR_ASSIGNMENT_FIELD_NAMES
-                if parsed.get("user_action") == "unknown"
-                else (),
-            ),
-            conversation_state=conversation_state,
-        ),
+        validator=validate,
         operation="professor_assignment_extraction",
     )
 

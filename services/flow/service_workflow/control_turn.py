@@ -1,6 +1,7 @@
 """State-gated, whole-utterance commands shared by service workflows."""
 
 import re
+from collections.abc import Mapping
 
 from services.flow.service_workflow.contracts import ServiceWorkflowSpec
 
@@ -40,10 +41,60 @@ _END = re.compile(
 )
 
 
+# Each named summary and simulation request belongs to a single workflow.
+_NAMED_COMMANDS = {
+    "delivery_delay_inquiry": (r"배달\s*지연\s*문의\s*내용", r"문의"),
+    "network_call_issue": (r"증상과\s*조치", r"진단"),
+    "plan_contract_consultation": (r"약정\s*상담\s*내용", r"조회\s*절차"),
+}
+_SUMMARY = {
+    key: re.compile(
+        _ACK + rf"(?:지금까지\s*)?(?:(?:말씀드린|정리하신)\s*)?{subject}"
+        r"(?:이|가)\s*(?:맞아요|맞습니다|정확합니다)"
+    )
+    for key, (subject, _) in _NAMED_COMMANDS.items()
+}
+_SIMULATION = {
+    key: re.compile(
+        rf"(?:그럼\s*)?(?:모의|가상으로)\s*{task}(?:를|을)?\s*(?:진행|시작)해\s*"
+        r"(?:주시겠어요[?？]?|주세요|주십시오)"
+    )
+    for key, (_, task) in _NAMED_COMMANDS.items()
+}
+_THANKS = re.compile(
+    _ACK
+    + r"(?:(?:연습\s*내용|점검\s*방법|안내)\s*잘\s*들었습니다|(?:일정|요금)\s*확인\s*방법\s*이해했습니다)"
+    r"[.!]?\s*(?:감사합니다|고맙습니다)"
+)
+_DISCONNECT = re.compile(
+    r"(?:(?:그럼|여기까지\s*하고)\s*)?(?:(?:지금|이만)\s*)?(?:전화|통화)를?\s*"
+    r"(?:마무리하겠습니다|끊을게요|마치겠습니다|끝내겠습니다)(?:[.!]?\s*(?:안녕히\s*계세요|수고하세요))?"
+)
+
+
 def explicit_control(
-    spec: ServiceWorkflowSpec, state: str, message: str, *, resolution: str | None = None
+    spec: ServiceWorkflowSpec,
+    state: str,
+    message: str,
+    *,
+    resolution: str | None = None,
+    current: Mapping[str, str | None] | None = None,
 ) -> str | None:
     text = message.strip().rstrip(".!。")
+    if spec.intent in _NAMED_COMMANDS:
+        fields = current or {}
+        for key in _NAMED_COMMANDS:
+            matches = key == spec.intent
+            if _SUMMARY[key].fullmatch(text):
+                return (
+                    "confirm_details" if matches and state == spec.confirming_state else "unknown"
+                )
+            if _SIMULATION[key].fullmatch(text):
+                if key == "network_call_issue":
+                    matches = matches and fields.get("next_action") == "guided_diagnosis"
+                if key == "plan_contract_consultation":
+                    matches = matches and fields.get("consent_scope") == "authenticated_lookup"
+                return "complete_simulation" if matches and state == spec.ready_state else "unknown"
     if spec.graph_name == "delivery_refund_redelivery":
         for pattern, stage, action in (
             (_RESOLUTION_CONFIRM, spec.confirming_state, "confirm_details"),
@@ -53,6 +104,8 @@ def explicit_control(
                 expected = {"환불": "refund", "재배달": "redelivery"}[match[1]]
                 return action if state == stage and resolution == expected else "unknown"
     for pattern, stage, action in (
+        (_THANKS, spec.completed_state, "go_closing"),
+        (_DISCONNECT, "closing", "end_call"),
         (_RECEIVED, spec.completed_state, "go_closing"),
         (_END, "closing", "end_call"),
         (_CONFIRM, spec.confirming_state, "confirm_details"),
