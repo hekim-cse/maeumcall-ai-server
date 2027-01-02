@@ -9,6 +9,8 @@ from typing import Any
 from core.clock_evidence import KOREAN_CLOCK as _KOREAN_CLOCK
 from core.clock_evidence import clock_minutes as _clock_minutes
 
+from .spoken_confirmation import ACK, GOODBYE, duration_selection, spoken_action, spoken_offers
+
 _THANKS = re.compile(
     r"(?:(?:네|예)[,，.]?\s*)?(?:(?:확인했습니다|알겠습니다)[.,!]?\s*)?"
     r"(?:감사합니다|고맙습니다|감사해요|고마워요)[.!]?"
@@ -40,9 +42,10 @@ def explicit_confirmation(
     message = (state.get("user_message") or "").strip()
     alternatives = state.get("alternative_times") or []
     selected = None
-    if stage == "reservation_confirmed" and _THANKS.fullmatch(message):
+    compact = re.sub(r"\s+", "", message)
+    if stage == "reservation_confirmed" and (_THANKS.fullmatch(message) or ACK.fullmatch(compact)):
         action = "go_closing"
-    elif stage == "closing" and _HANGUP.fullmatch(message):
+    elif stage == "closing" and (_HANGUP.fullmatch(message) or GOODBYE.fullmatch(compact)):
         action = "end_call"
     elif stage == "confirming_info" and _LOOKUP.fullmatch(message):
         action = lookup_action
@@ -79,8 +82,13 @@ def explicit_confirmation(
                 if requested is not None and requested == _clock_minutes(reference)
                 else "unknown"
             )
+    elif stage == "reservation_unavailable" and (choice := duration_selection(state, compact)):
+        selected = None if choice == "unknown" else choice
+        action = "select_alternative_time" if selected else "unknown"
     else:
-        return None
+        action = spoken_action(state, compact, lookup_action, accept_action)
+        if action is None:
+            return None
 
     return validator(
         {**schema, "intent": "reservation", "user_action": action, "selected_time": selected},
@@ -92,8 +100,10 @@ def explicit_confirmation(
 def eligible_alternatives(message: str, offers: list[str] | None) -> list[str] | None:
     """For explicit booking requests, validate model choices against the named time too."""
     match = _BOOK.fullmatch(message.strip())
-    if not match or not offers:
+    if not offers:
         return offers
+    if not match:
+        return spoken_offers(message, offers)
     requested = _clock_minutes(match["time"])
     if requested is None:
         return []

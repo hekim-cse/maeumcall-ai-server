@@ -6,7 +6,7 @@ from typing import Any
 from llm.output_recovery import complete_nullable_keys
 from llm.structured_output import optional_string
 from services.flow.service_workflow.contracts import MAX_WORKFLOW_FIELD_LENGTH, ServiceWorkflowSpec
-from services.flow.service_workflow.source_delta import explicit_topic
+from services.flow.service_workflow.source_delta import explicit_topic, grounded_collection
 
 # Do not salvage a partial payload when a mention could be negated or withdrawn.
 _AMBIGUOUS = re.compile(
@@ -42,6 +42,56 @@ def _single_identifier(value: str, message: str) -> bool:
     return not re.search(r"[A-Za-z0-9]", rest)
 
 
+_PROOF_ITEM = r"(?:사진|영상|영수증|증빙|확인\s*자료|포장지?)"
+_PROOF_DENIAL = re.compile(
+    rf"{_PROOF_ITEM}(?:\s*(?:이나|나|과|와|도)\s*{_PROOF_ITEM})*"
+    r"(?:은|는|이|가|도)?\s*(?:남아\s*)?(?:없|있지\s*않)(?:습니다|아요|어요)"
+)
+
+
+def _ground_echoed_followup(
+    spec: ServiceWorkflowSpec, parsed: dict[str, Any], current: dict[str, str | None], message: str
+) -> dict[str, Any] | None:
+    """Remove exact echoes only when the remaining proposal has independent evidence."""
+    roles = {"evidence_status", "resolution_preference"}
+    fields = parsed["fields"]
+    if (
+        spec.guards
+        or not roles.issubset(spec.field_keys)
+        or set(fields) != set(spec.field_keys)
+        or set(parsed) != {"intent", "fields", "user_action", "change_field"}
+        or parsed["change_field"] is not None
+        or not current.get("order_number")
+        or re.search(
+            r"[a-zA-Z0-9]|주문\s*번호|바꾸|바꿔|변경|모르|할까|생각|"
+            r"검토(?!\s*(?:를\s*)?(?:원해요|원합니다|요청합니다|부탁드립니다|해주세요)[.!]?\s*$)|"
+            r"결정|고려|망설|아직|나중|미루|미룰|만약|다면|[?？]",
+            message,
+        )
+    ):
+        return None
+    # Local proof denial must never waive rejection of a withdrawal elsewhere.
+    for clause in re.split(r"[.!，,\n]", message):
+        if _AMBIGUOUS.search(clause) and not _PROOF_DENIAL.fullmatch(clause.strip()):
+            return None
+    allowed = {f.key: {o.value for o in f.options} for f in spec.fields if f.key in roles}
+    delta = dict.fromkeys(spec.field_keys)
+    for key, value in fields.items():
+        if value is None:
+            continue
+        if current.get(key) is not None:
+            if current[key] != value:
+                return None
+        elif key in roles and isinstance(value, str) and value in allowed[key]:
+            delta[key] = value
+        else:
+            return None
+    grounded = grounded_collection(
+        spec, spec.collecting_state, message, parsed | {"fields": delta}, current=current
+    )
+    return grounded if grounded["user_action"] == "provide_details" else parsed
+
+
 def recover_collection(
     spec: ServiceWorkflowSpec,
     parsed: dict[str, Any],
@@ -68,6 +118,10 @@ def recover_collection(
         and not any(current.get(k) and v for k, v in fields.items())
     ):
         return parsed
+    if state == spec.collecting_state and any(current.get(k) and v for k, v in fields.items()):
+        grounded = _ground_echoed_followup(spec, parsed, current, message)
+        if grounded is not None:
+            return grounded
     if _AMBIGUOUS.search(message):
         return parsed
     candidate = complete_nullable_keys(

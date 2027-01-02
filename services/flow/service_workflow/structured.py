@@ -36,7 +36,12 @@ def analyze_service_workflow_message(
     current_fields: dict[str, str | None],
     user_message: str,
 ) -> dict[str, Any]:
-    control = explicit_control(spec, conversation_state, user_message)
+    control = explicit_control(
+        spec,
+        conversation_state,
+        user_message,
+        resolution=current_fields.get("resolution_preference"),
+    )
     if control:
         return _validate_analysis(
             spec,
