@@ -9,7 +9,7 @@ from typing import Any
 from core.clock_evidence import KOREAN_CLOCK as _KOREAN_CLOCK
 from core.clock_evidence import clock_minutes as _clock_minutes
 
-from .spoken_confirmation import ACK, GOODBYE, spoken_action, spoken_offers
+from .spoken_confirmation import ACK, GOODBYE, duration_selection, spoken_action, spoken_offers
 
 _THANKS = re.compile(
     r"(?:(?:네|예)[,，.]?\s*)?(?:(?:확인했습니다|알겠습니다)[.,!]?\s*)?"
@@ -82,6 +82,9 @@ def explicit_confirmation(
                 if requested is not None and requested == _clock_minutes(reference)
                 else "unknown"
             )
+    elif stage == "reservation_unavailable" and (choice := duration_selection(state, compact)):
+        selected = None if choice == "unknown" else choice
+        action = "select_alternative_time" if selected else "unknown"
     else:
         action = spoken_action(state, compact, lookup_action, accept_action)
         if action is None:

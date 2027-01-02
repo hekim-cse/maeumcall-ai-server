@@ -243,3 +243,25 @@ def test_spoken_alternatives_never_allow_an_unmentioned_hour():
     choices = ["오전 8시", "오후 8시", "오후 9시"]
     assert eligible_alternatives("그럼 저녁 여덟 시로 예약 부탁드립니다.", choices) == ["오후 8시"]
     assert eligible_alternatives("여덟 시로 예약 부탁드립니다.", choices) == []
+
+
+@pytest.mark.parametrize(
+    "stored,ok", [("60분", True), ("한 시간", True), ("90분", False), (None, False)]
+)
+@pytest.mark.parametrize("status", ["available", "unavailable"])
+def test_duration_unit_and_alternative(stored, ok, status):
+    available = status == "available"
+    result = extract_study_room_info_node(
+        {
+            "conversation_state": "reservation_" + status,
+            "availability_status": status,
+            "available_time": "16:00" if available else None,
+            "alternative_times": [] if available else ["오후 4시", "오후 5시"],
+            "start_time": "오후 4시" if available else "오후 3시",
+            "duration": stored,
+            "user_message": "오후 네 시부터 한 시간으로 예약할게요.",
+        }
+    )
+    expected = "confirm_reservation" if available else "select_alternative_time"
+    assert result["user_action"] == (expected if ok else "unknown")
+    assert result["selected_time"] == ("오후 4시" if ok and not available else None)

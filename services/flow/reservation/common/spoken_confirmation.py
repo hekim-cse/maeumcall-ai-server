@@ -37,6 +37,30 @@ def _number(word: str) -> int:
     return int(word) if word.isdigit() else _HOURS.index(word) + 1
 
 
+def _duration_minutes(value: object) -> int | None:
+    if not isinstance(value, str):
+        return None
+    match = re.fullmatch(rf"({_NUMBER}|[1-9][0-9]{{0,3}})\s*(시간|분)", value.strip())
+    return _number(match[1]) * (60 if match[2] == "시간" else 1) if match else None
+
+
+def duration_selection(state: Mapping[str, Any], message: str) -> str | None:
+    """Check repeated duration before forwarding an alternative to model validation."""
+    request = _REQUEST.fullmatch(message)
+    if not request or not request["duration"]:
+        return None
+    if (
+        not request["period"]
+        or state.get("availability_status") != "unavailable"
+        or _duration_minutes(request["duration"]) != _duration_minutes(state.get("duration"))
+    ):
+        return "unknown"
+    matches = [v for v in state.get("alternative_times") or [] if _same_time(request, v)]
+    if not matches:
+        return None
+    return matches[0] if len(matches) == 1 else "unknown"
+
+
 def _same_time(match: re.Match[str], reference: object) -> bool:
     value = clock_minutes(reference)
     if value is None:
@@ -80,8 +104,7 @@ def spoken_action(state: Mapping[str, Any], message: str, lookup: str, accept: s
     ):
         return "unknown"
     if duration := request["duration"]:
-        stored = re.fullmatch(rf"({_NUMBER})시간", re.sub(r"\s+", "", state.get("duration") or ""))
-        if not stored or _number(stored[1]) != _number(duration[:-2]):
+        if _duration_minutes(duration) != _duration_minutes(state.get("duration")):
             return "unknown"
     return accept
 
