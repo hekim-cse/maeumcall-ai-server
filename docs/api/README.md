@@ -12,26 +12,34 @@
 import json
 from urllib.request import Request, urlopen
 
+
 def chat(payload):
-    req = Request("http://127.0.0.1:8000/chat",
-                  data=json.dumps(payload).encode(),
-                  headers={"Content-Type": "application/json"})
+    req = Request(
+        "http://127.0.0.1:8000/chat",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
     with urlopen(req, timeout=120) as response:
         return json.load(response)
+
 
 call = {"category": "예약", "title": "병원 예약", "description": "병원 진료 예약 전화 상황"}
 message = "내일 내과 진료 예약 가능할까요?"
 first = chat(dict(call, userMessage=message, turns=[]))
 print(first["response"])
 if not first["shouldEndCall"] and first["conversationState"] == "asking_time":
-    second = chat(dict(
-        call,
-        userMessage="오후 3시로 부탁드려요.",
-        conversationState=first["conversationState"],
-        scenarioState=first["scenarioState"],
-        turns=[{"role": "user", "text": message},
-               {"role": "assistant", "text": first["response"]}],
-    ))
+    second = chat(
+        dict(
+            call,
+            userMessage="오후 3시로 부탁드려요.",
+            conversationState=first["conversationState"],
+            scenarioState=first["scenarioState"],
+            turns=[
+                {"role": "user", "text": message},
+                {"role": "assistant", "text": first["response"]},
+            ],
+        )
+    )
     print(second["conversationState"], second["response"])
 ```
 

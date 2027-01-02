@@ -40,10 +40,46 @@ _END = re.compile(
 )
 
 
+_SUMMARY = re.compile(
+    _ACK + r"(?:지금까지\s*)?(?:말씀드린\s*)?(?P<subject>배달\s*지연\s*문의\s*내용|증상과\s*조치)"
+    r"(?:이|가)\s*(?:맞아요|맞습니다|정확합니다)"
+)
+_SIMULATION = re.compile(
+    r"(?:그럼\s*)?모의\s*(?P<task>문의|진단)(?:를|을)?\s*(?:진행|시작)해\s*"
+    r"(?:주시겠어요[?？]?|주세요|주십시오)"
+)
+_THANKS = re.compile(
+    _ACK + r"(?:연습\s*내용|점검\s*방법|안내)\s*잘\s*들었습니다[.!]?\s*(?:감사합니다|고맙습니다)"
+)
+_DISCONNECT = re.compile(
+    r"(?:(?:그럼|여기까지\s*하고)\s*)?(?:(?:지금|이만)\s*)?(?:전화|통화)를?\s*"
+    r"(?:마무리하겠습니다|끊을게요|마치겠습니다)(?:[.!]?\s*안녕히\s*계세요)?"
+)
+
+
 def explicit_control(
-    spec: ServiceWorkflowSpec, state: str, message: str, *, resolution: str | None = None
+    spec: ServiceWorkflowSpec,
+    state: str,
+    message: str,
+    *,
+    resolution: str | None = None,
+    next_action: str | None = None,
 ) -> str | None:
     text = message.strip().rstrip(".!。")
+    if spec.intent in {"delivery_delay_inquiry", "network_call_issue"}:
+        network = spec.intent == "network_call_issue"
+        if summary := _SUMMARY.fullmatch(text):
+            same_task = summary["subject"].startswith("증상") == network
+            return "confirm_details" if same_task and state == spec.confirming_state else "unknown"
+        if request := _SIMULATION.fullmatch(text):
+            same_task = request["task"] == ("진단" if network else "문의")
+            if (
+                state == spec.ready_state
+                and same_task
+                and (not network or next_action == "guided_diagnosis")
+            ):
+                return "complete_simulation"
+            return "unknown"
     if spec.graph_name == "delivery_refund_redelivery":
         for pattern, stage, action in (
             (_RESOLUTION_CONFIRM, spec.confirming_state, "confirm_details"),
@@ -53,6 +89,8 @@ def explicit_control(
                 expected = {"환불": "refund", "재배달": "redelivery"}[match[1]]
                 return action if state == stage and resolution == expected else "unknown"
     for pattern, stage, action in (
+        (_THANKS, spec.completed_state, "go_closing"),
+        (_DISCONNECT, "closing", "end_call"),
         (_RECEIVED, spec.completed_state, "go_closing"),
         (_END, "closing", "end_call"),
         (_CONFIRM, spec.confirming_state, "confirm_details"),

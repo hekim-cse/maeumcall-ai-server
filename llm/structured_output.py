@@ -339,6 +339,7 @@ def complete_validated_json(
     operation: str,
     max_attempts: int = 2,
     legacy_retry: bool = False,
+    restrict_format_retry: bool = False,
 ) -> ValidatedOutput:
     """Generate one strict JSON object and validate its domain contract.
 
@@ -365,7 +366,7 @@ def complete_validated_json(
             if any(parsed.get(k) != v for k, v in preserved.items()):
                 raise ValueError("schema repair changed a previously supplied value")
             result = validator(parsed)
-            if repair_turn and repair_for(last_error) is not None:
+            if repair_turn and (restrict_format_retry or repair_for(last_error) is not None):
                 _validate_repaired_action(result)
             return result
         except (json.JSONDecodeError, TypeError, ValueError) as exc:

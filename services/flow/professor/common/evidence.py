@@ -39,7 +39,7 @@ _OPENERS = {
 }
 _DATE = r"(?P<date>[0-9]{4}년\s*[0-9]{1,2}월\s*[0-9]{1,2}일)"
 # The topic before "과제인데" alone does not establish the scope of a question.
-# Require a complete submission question. Delegate other wordings to normal analysis.
+# Require a complete question about submission or joint work.
 _ASSIGNMENT_QUESTION = (
     r"(?P<question>(?:"
     r"(?:실험\s*사진|참고\s*(?:문헌|자료)|출처|표지|원본\s*파일|소스\s*코드|첨부\s*파일)"
@@ -47,6 +47,8 @@ _ASSIGNMENT_QUESTION = (
     r"(?:하나요|할까요|합니까)|필요(?:한가요|할까요|합니까))"
     r"|(?:제출\s*(?:기한|마감일)|마감일)(?:이|은)?\s*언제(?:인가요|입니까)"
     r"|언제까지\s*제출해야\s*(?:하나요|할까요|합니까)"
+    r"|(?:인터뷰|조사|발표|실험)(?:를|을)?\s*(?:두|세|네|[2-9])\s*명이\s*(?:함께|같이)\s*"
+    r"(?:진행해도|해도)\s*될까요"
     r")[?？])"
 )
 _DETAILS = {
@@ -81,6 +83,7 @@ _FINISH = re.compile(
     r"(?:질문|문의)(?:은|는)\s*(?:여기까지입니다|이상입니다)[.!]?"
 )
 _END = re.compile(
+    r"(?:그럼\s*)?(?:전화|통화)를?\s*마치겠습니다[.!]?\s*(?:교수님[, ]+)?안녕히\s*계(?:세요|십시오)[.!]?|"
     r"(?:안녕히\s*계세요[.!]?\s*)?(?:이제\s*)?(?:통화|전화)(?:를)?\s*(?:마치겠습니다|끊겠습니다)[.!]?"
 )
 

@@ -4,6 +4,7 @@ import json
 from typing import Any
 
 from llm.huggingface_provider import complete_hf_json
+from llm.output_recovery import ActionScope
 from llm.structured_output import (
     allowed_actions_json_for_state,
     allowed_string_for_state,
@@ -40,6 +41,7 @@ def analyze_service_workflow_message(
         spec,
         conversation_state,
         user_message,
+        next_action=current_fields.get("next_action"),
         resolution=current_fields.get("resolution_preference"),
     )
     if control:
@@ -65,7 +67,8 @@ def analyze_service_workflow_message(
         conversation_state,
         spec.actions_by_state,
     )
-    turn_contract_json = build_service_workflow_turn_contract(spec).canonical_payload
+    contract = build_service_workflow_turn_contract(spec)
+    turn_contract_json = contract.canonical_payload
     prompt = f"""
 다음은 '{spec.category} / {spec.title}' 전화 시뮬레이션의 업무 상태 분석입니다.
 현재 발화에 명시된 정보와 행동만 구조화하세요. 추측하거나 값을 만들어내지 마세요.
@@ -122,28 +125,20 @@ def analyze_service_workflow_message(
             spec, parsed, conversation_state=conversation_state, current_fields=current_fields
         )
 
-    retry_keys: frozenset[str] | None = None
+    retry_scope: ActionScope | None = None
 
     def validate_turn(parsed):
-        nonlocal retry_keys
-        if retry_keys is not None:
-            # The compact contract exposes only unfilled keys. Reject surplus
-            # keys (including writes to existing fields) rather than slicing.
+        nonlocal retry_scope
+        if retry_scope is not None:
             require_exact_keys(parsed, {"intent", "user_action", "fields", "change_field"})
-            if (
-                parsed["user_action"] not in ("provide_details", "unknown")
-                or parsed["change_field"] is not None
-            ):
-                raise ValueError("collection retry requires information or abstention")
             fields = parsed["fields"]
-            if not isinstance(fields, dict):
-                raise ValueError("fields must be an object")
-            if set(fields) == retry_keys:
-                parsed = parsed | {"fields": dict.fromkeys(spec.field_keys) | fields}
-            else:
+            if parsed["change_field"] is not None or not isinstance(fields, dict):
+                raise ValueError("collection retry requires a field object and no edit")
+            if set(fields) != retry_scope.writable:
                 require_exact_keys(fields, spec.field_keys)
-                if any(fields[k] is not None for k in set(fields) - retry_keys):
-                    raise ValueError("retry cannot replace stored fields")
+            parsed = parsed | {
+                "fields": retry_scope.restore(parsed["user_action"], fields, spec.field_keys)
+            }
             return _validate_analysis(
                 spec, parsed, conversation_state=conversation_state, current_fields=current_fields
             )
@@ -157,6 +152,18 @@ def analyze_service_workflow_message(
             repair.use_turn_repair = conversation_state != "greeting"
             if conversation_state in {spec.collecting_state, spec.confirming_state}:
                 retry_keys = frozenset(k for k in spec.field_keys if current_fields[k] is None)
+                retry_scope = ActionScope(
+                    {
+                        a: contract.action_field_contract[a]
+                        for a in spec.actions_by_state[conversation_state]
+                        if a == "unknown" or (a == contract.provide_action and retry_keys)
+                    },
+                    retry_keys,
+                )
+                allowed = json.dumps(
+                    {a: sorted(retry_scope.allowed(a)) for a in sorted(retry_scope.rules)},
+                    ensure_ascii=False,
+                )
                 schema = "\n".join(
                     _field_instruction(f) for f in spec.fields if f.key in retry_keys
                 )
@@ -169,7 +176,8 @@ def analyze_service_workflow_message(
                 repair.retry_context = (
                     f"업무 {spec.title}. 현재 발화: {json.dumps(user_message, ensure_ascii=False)}\n"
                     f"빈 필드만 재검사합니다.\n{schema}\n"
-                    "위 필드에 해당하는 새로운 값이 발화에 명시되면 provide_details, 아니면 unknown입니다. "
+                    f"행동별 허용 필드: {allowed}. "
+                    "새 값이 하나 이상 명시된 경우에만 정보 제공 행동을 고르세요. 그 외에는 unknown입니다. "
                     "확인이나 변경을 진행하지 마세요. change_field는 null입니다. "
                     f"이 JSON에서 필요한 값과 행동만 채워 출력하세요: {json.dumps(shape, ensure_ascii=False)}"
                 )
@@ -192,6 +200,7 @@ def analyze_service_workflow_message(
             {"role": "user", "content": prompt},
         ],
         completion=complete_hf_json,
+        restrict_format_retry=True,
         validator=validate_turn,
         operation=f"{spec.graph_name}_extraction",
     )
