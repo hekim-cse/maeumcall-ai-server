@@ -9,7 +9,7 @@ _NUMBERS = {
 }
 _NUMBERS.update({"하나": 1, "둘": 2, "셋": 3, "넷": 4})
 _PARTY = re.compile(
-    rf"(?<![가-힣0-9])(?P<count>[0-9]+|{'|'.join(_NUMBERS)})\s*(?P<unit>명|인(?!분)|분(?!간|뒤|후))"
+    rf"(?<![가-힣0-9])(?P<count>[0-9]+|{'|'.join(_NUMBERS)})\s*(?P<unit>명|인(?!분)|분(?!\s*(?:간|뒤|후|전|동안|가량|늦|일찍)))"
 )
 
 
@@ -42,6 +42,10 @@ def mentions_replacement(message: str, key: str, value: str) -> bool:
             return True
         if "않" in clause:
             continue
+        if (minutes is not None or key == "party_size") and re.search(
+            r"(?:시|명|인|분|반|:\d{2})\s*에서\s*.+(?:으로|로)", clause
+        ):
+            clause = re.split(r"(?:시|명|인|분|반|:\d{2})\s*에서\s*", clause)[-1]
         if minutes is not None:
             clocks = clock_mentions(clause)
             if clocks == [minutes]:

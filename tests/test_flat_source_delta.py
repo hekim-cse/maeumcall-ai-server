@@ -181,3 +181,20 @@ def test_time_minutes_do_not_authorize_a_party_size_change():
     from llm.field_evidence import mentions_replacement
 
     assert not mentions_replacement("시간을 19시 30분으로 바꿔 주세요.", "party_size", "30명")
+
+
+@pytest.mark.parametrize(
+    "key,value,message,expected",
+    [
+        ("time", "19:00", "시간은 19시 삼십 분으로 바꾸고 이름은 최가을입니다.", False),
+        ("time", "19:00", "시간은 오후 6시에서 오후 7시로 바꾸고 이름은 최가을입니다.", True),
+        ("time", "18:00", "시간은 오후 6시에서 오후 7시로 바꾸고 이름은 최가을입니다.", False),
+        ("party_size", "3명", "인원은 2명에서 3명으로 바꾸고 이름은 최가을입니다.", True),
+        ("party_size", "30명", "인원은 그대로 두고 시간을 30분 뒤로 미뤄 주세요.", False),
+        ("party_size", "3명", "인원은 세 분으로 변경해 주세요.", True),
+    ],
+)
+def test_explicit_target_and_units(key, value, message, expected):
+    from llm.field_evidence import mentions_replacement
+
+    assert mentions_replacement(message, key, value) is expected

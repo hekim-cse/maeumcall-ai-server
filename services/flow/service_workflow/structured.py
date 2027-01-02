@@ -191,7 +191,9 @@ def analyze_service_workflow_message(
         operation=f"{spec.graph_name}_extraction",
     )
 
-    grounded = grounded_collection(spec, conversation_state, user_message, proposal)
+    grounded = grounded_collection(
+        spec, conversation_state, user_message, proposal, current=current_fields
+    )
     if grounded is proposal:
         return proposal
     return _validate_analysis(

@@ -173,3 +173,56 @@ def test_global_denial_and_unknown_proof_are_distinct(message, expected):
     from services.flow.service_workflow.source_delta import _proof_status
 
     assert _proof_status(message) == expected
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "예정 시간이 지났으니 언제 도착하나요?",
+        "언제 와요?",
+        "도착 예정 시간이 몇 시인지 알고 싶어요.",
+    ],
+)
+def test_explicit_arrival_question(message):
+    from services.flow.service_workflow.source_delta import _supported
+
+    assert _supported("inquiry_goal", "estimated_arrival", message)
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ("주문 취소하고 환불해 주세요", True),
+        ("배달이 안 와서 취소하고 환불 부탁드려요", True),
+        ("음식을 받지 않았으니 환불해 주세요", True),
+        ("환불은 취소할게요", False),
+    ],
+)
+def test_cancellation_target(message, expected):
+    from services.flow.service_workflow.source_delta import _supported
+
+    assert _supported("resolution_preference", "refund", message) is expected
+
+
+@pytest.mark.parametrize(
+    "text,expected", [("네 있어요.", "available"), ("없습니다.", "unavailable"), ("네", None)]
+)
+def test_short_reply_only_for_active_evidence_prompt(text, expected):
+    current = dict.fromkeys(spec.field_keys, "known") | {"evidence_status": None}
+    proposal = {
+        "user_action": "provide_details",
+        "fields": {"evidence_status": expected or "available"},
+    }
+    assert (
+        grounded_collection(spec, spec.collecting_state, text, proposal, current=current)["fields"][
+            "evidence_status"
+        ]
+        == expected
+    )
+    current["order_number"] = None
+    assert (
+        grounded_collection(spec, spec.collecting_state, text, proposal, current=current)["fields"][
+            "evidence_status"
+        ]
+        is None
+    )

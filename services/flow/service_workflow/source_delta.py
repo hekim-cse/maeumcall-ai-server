@@ -24,7 +24,7 @@ _REJECTED = re.compile(
 )
 _PROOF = re.compile(r"사진|영상|영수증|증빙|증거|자료|촬영|포장(?:지|재)?|(?:안\s*)?찍[어었]")
 _SPLIT = re.compile(
-    r"[.!?,\n]|(?<=말고)|(?<=대신)|(?<=않아)|(?<=않아서)|(?<=않으니)|(?<=않고)|(?<=없고)|(?<=있고)|지만|는데"
+    r"[.!?,\n]|(?<=말고)|(?<=대신)|(?<=않아)|(?<=않아서)|(?<=않으니)|(?<=않았으니)|(?<=취소하고)|(?<=취소해서)|(?<=않고)|(?<=없고)|(?<=있고)|지만|는데"
 )
 
 
@@ -70,11 +70,18 @@ def _topic_evidence(value: str, clause: str) -> bool:
         return False
     if value == "estimated_arrival":
         # Elapsed delay is not a remaining-time question.
+        question = re.search(r"언제|몇\s*(?:분|시간?)|얼마나", clause)
+        if question:
+            # Ignore only a completed event before the question, not its topic.
+            clause = (
+                re.split(r"도착했|도착한|늦었|지났|경과", clause[: question.start()])[-1]
+                + clause[question.start() :]
+            )
         if re.search(r"도착했|도착한|늦었|지났|경과", clause):
             return False
         return bool(
             re.search(
-                r"도착|남[아았은는음]|걸[리려릴]|오나요|올까|오죠|예상\s*시간|받을\s*수|배달되",
+                r"도착|남[아았은는음]|걸[리려릴]|와요|오나요|올까|오죠|예상\s*시간|받을\s*수|배달되",
                 clause,
             )
         )
@@ -116,17 +123,31 @@ def _supported(key: str, value: str, message: str) -> bool:
 
 
 def grounded_collection(
-    spec: ServiceWorkflowSpec, state: str, message: str, proposal: dict[str, Any]
+    spec: ServiceWorkflowSpec,
+    state: str,
+    message: str,
+    proposal: dict[str, Any],
+    *,
+    current: dict[str, str | None] | None = None,
 ) -> dict[str, Any]:
     if (
         state not in {"greeting", spec.collecting_state}
         or proposal["user_action"] != "provide_details"
     ):
         return proposal
+    # The graph asks for the first missing field. Accept elliptical replies
+    # only for that question, never from a generic acknowledgement.
+    active = next((k for k in spec.field_keys if not current or not current.get(k)), None)
     fields = proposal["fields"].copy()
     for key, value in fields.items():
         if value is None:
             continue
+        if state == spec.collecting_state and active == key == "evidence_status":
+            answer = re.fullmatch(
+                r"(?:(?:네|예|아니요|아뇨)[, ]*)?(있|없)(?:어요|습니다)[.!]?", message.strip()
+            )
+            if answer and value == ("available" if answer[1] == "있" else "unavailable"):
+                continue
         if not _supported(key, value, message):
             fields[key] = None
         elif (

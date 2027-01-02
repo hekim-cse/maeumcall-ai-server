@@ -38,7 +38,7 @@ def clock_mentions(clause: str) -> list[int | None]:
             if match.start() and clause[match.start() - 1].isdigit():
                 continue
             tail = clause[match.end() :]
-            if re.match(r"간|\d|\s*(?:반|\d+\s*분)", tail):
+            if re.match(r"간|\d|\s*(?:반|(?:\d+|[영공일이삼사오육칠팔구십]+)\s*분)", tail):
                 continue
             readings.append(clock_minutes(match.group()))
     return readings
