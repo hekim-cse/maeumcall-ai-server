@@ -265,3 +265,21 @@ def test_duration_unit_and_alternative(stored, ok, status):
     expected = "confirm_reservation" if available else "select_alternative_time"
     assert result["user_action"] == (expected if ok else "unknown")
     assert result["selected_time"] == ("오후 4시" if ok and not available else None)
+
+
+@pytest.mark.parametrize("other,accepted", [("오후 5시", True), ("오전 4시", False)])
+def test_retained_alternatives_after_choice(extract, other, accepted):
+    key = "start_time" if extract is extract_study_room_info_node else "time"
+    result = extract(
+        {
+            "conversation_state": "reservation_available",
+            "availability_status": "available",
+            "selected_time": "오후 4시",
+            "available_time": "오후 4시",
+            key: "오후 4시",
+            "alternative_times": ["오후 4시", other],
+            "user_message": "네 시로 잡아 주세요.",
+        }
+    )
+    action = "confirm_available_time" if extract is extract_info_node else "confirm_reservation"
+    assert result["user_action"] == (action if accepted else "unknown")

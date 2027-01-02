@@ -88,3 +88,21 @@ def test_named_resolution_requires_matching_stage_and_choice(stage, choice, text
     from services.flow.service_workflow.control_turn import explicit_control
 
     assert explicit_control(spec, stage, text, resolution=choice) == action
+
+
+def test_named_agent_review_is_a_resolution():
+    current, raw = _inputs()
+    raw["fields"]["resolution_preference"] = "agent_review"
+    result = recover_collection(
+        spec, raw, spec.collecting_state, current, "사진은 없어요. 상담원 검토를 원해요."
+    )
+    assert result["fields"] == dict.fromkeys(spec.field_keys) | {
+        "resolution_preference": "agent_review",
+        "evidence_status": "unavailable",
+    }
+    assert (
+        recover_collection(
+            spec, raw, spec.collecting_state, current, "사진은 없어요. 상담원 검토는 검토 중이에요."
+        )
+        is raw
+    )

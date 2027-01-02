@@ -72,6 +72,23 @@ def _same_time(match: re.Match[str], reference: object) -> bool:
     return value % 720 == hour % 12 * 60 + (30 if match["half"] else 0)
 
 
+def _single_offer(state: Mapping[str, Any], reference: object, offer: object) -> bool:
+    minutes = clock_minutes(offer)
+    if minutes is None or clock_minutes(reference) != minutes:
+        return False
+    alternatives = state.get("alternative_times") or []
+    selected = state.get("selected_time")
+    if not alternatives:
+        return selected is None or clock_minutes(selected) == minutes
+    if selected not in alternatives or clock_minutes(selected) != minutes:
+        return False
+    for value in alternatives:
+        other = clock_minutes(value)
+        if other is None or (other != minutes and other % 720 == minutes % 720):
+            return False
+    return True
+
+
 def spoken_action(state: Mapping[str, Any], message: str, lookup: str, accept: str) -> str | None:
     stage = state.get("conversation_state")
     reference = state.get("start_time") or state.get("time")
@@ -97,10 +114,7 @@ def spoken_action(state: Mapping[str, Any], message: str, lookup: str, accept: s
         or not _same_time(request, offer)
         or (request["doctor"] and lookup != "confirm_reservation_info")
         or (request["table"] and not state.get("party_size"))
-        or (
-            not request["period"]
-            and (state.get("alternative_times") or clock_minutes(reference) != clock_minutes(offer))
-        )
+        or (not request["period"] and not _single_offer(state, reference, offer))
     ):
         return "unknown"
     if duration := request["duration"]:

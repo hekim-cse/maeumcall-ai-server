@@ -63,7 +63,9 @@ def _ground_echoed_followup(
         or parsed["change_field"] is not None
         or not current.get("order_number")
         or re.search(
-            r"[a-zA-Z0-9]|주문\s*번호|바꾸|바꿔|변경|모르|할까|생각|검토|결정|고려|망설|아직|나중|미루|미룰|만약|다면|[?？]",
+            r"[a-zA-Z0-9]|주문\s*번호|바꾸|바꿔|변경|모르|할까|생각|"
+            r"검토(?!\s*(?:를\s*)?(?:원해요|원합니다|요청합니다|부탁드립니다|해주세요)[.!]?\s*$)|"
+            r"결정|고려|망설|아직|나중|미루|미룰|만약|다면|[?？]",
             message,
         )
     ):
