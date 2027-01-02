@@ -69,3 +69,20 @@ def test_conflicting_echo_rejected():
 def test_no_evidence_does_not_hide_contract_failure():
     current, raw = _inputs()
     assert recover_collection(spec, raw, spec.collecting_state, current, "확인했습니다.") is raw
+
+
+@pytest.mark.parametrize(
+    "stage,choice,text,action",
+    [
+        (spec.confirming_state, "refund", "문제 내용과 환불 요청이 맞습니다.", "confirm_details"),
+        (spec.confirming_state, "refund", "문제 내용과 재배달 요청이 맞습니다.", "unknown"),
+        (spec.ready_state, "refund", "모의 환불 요청을 진행해 주세요.", "complete_simulation"),
+        (spec.ready_state, None, "모의 환불 요청을 진행해 주세요.", "unknown"),
+        (spec.confirming_state, "refund", "모의 환불 요청을 진행해 주세요.", "unknown"),
+        (spec.ready_state, "refund", "모의 환불 요청을 진행해 주세요. 아뇨, 보류할게요.", None),
+    ],
+)
+def test_named_resolution_requires_matching_stage_and_choice(stage, choice, text, action):
+    from services.flow.service_workflow.control_turn import explicit_control
+
+    assert explicit_control(spec, stage, text, resolution=choice) == action
