@@ -44,7 +44,7 @@ def _proof_status(message: str) -> str | None:
             item = "사진"
         if re.search(r"모르|나요|까요|있어야|없어야|미정|[어해]야|을까|불확실", clause):
             statuses[item] = None
-        elif re.search(r"없|못|않|불가능|버렸|버려서|안\s*찍", evidence):
+        elif re.search(r"없|못|않|불가능|버렸|버려서|안\s*(?:찍|가지고|갖고|보관|촬영)", evidence):
             # A blanket correction invalidates earlier individual items, but
             # discarding all photos does not imply discarding every receipt.
             if item in {"자료", "증빙", "증거"} and re.search(
@@ -54,7 +54,7 @@ def _proof_status(message: str) -> str | None:
             statuses[item] = False
         elif re.search(
             r"찍었|찍어\s*(?:뒀|두었|놨|놓았)|촬영했|보관(?:했|중|하고)|갖고\s*있|가지고\s*있|"
-            r"(?:사진|영상|영수증|증빙|증거|자료|포장지?)(?:은|는|이|가|도)?\s*있",
+            rf"(?:{_PROOF.pattern})(?:은|는|이|가|도)?\s*있",
             evidence,
         ):
             statuses[item] = True

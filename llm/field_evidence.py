@@ -9,7 +9,7 @@ _NUMBERS = {
 }
 _NUMBERS.update({"하나": 1, "둘": 2, "셋": 3, "넷": 4})
 _PARTY = re.compile(
-    rf"(?<![가-힣0-9])(?P<count>[0-9]+|{'|'.join(_NUMBERS)})\s*(?P<unit>명|인(?!분)|분(?!\s*(?:간|뒤|후|전|동안|가량|늦|일찍)))"
+    rf"(?<![가-힣0-9])(?P<count>[0-9]+|{'|'.join(_NUMBERS)})\s*(?P<unit>명|인(?!분)|분(?!\s*(?:간|뒤|후|전(?!부|원)|동안|가량|늦|일찍)))"
 )
 
 
@@ -42,12 +42,17 @@ def mentions_replacement(message: str, key: str, value: str) -> bool:
             return True
         if "않" in clause:
             continue
-        if (minutes is not None or key == "party_size") and re.search(
-            r"(?:시|명|인|분|반|:\d{2})\s*에서\s*.+(?:으로|로)", clause
-        ):
-            clause = re.split(r"(?:시|명|인|분|반|:\d{2})\s*에서\s*", clause)[-1]
         if minutes is not None:
+            # Only a pair of clock expressions can delimit a time correction.
             clocks = clock_mentions(clause)
+            if len(clocks) == 2 and "에서" in clause:
+                before, after = clause.rsplit("에서", 1)
+                if (
+                    len(clock_mentions(before)) == 1
+                    and re.match(r"\s*(?:오전|오후|저녁|[0-9])", after)
+                    and re.search(r"(?:시|분|반|:\d{2})\s*(?:으로|로)", after)
+                ):
+                    clocks = clock_mentions(after)
             if clocks == [minutes]:
                 return True
             continue
@@ -56,6 +61,8 @@ def mentions_replacement(message: str, key: str, value: str) -> bool:
             counts = [
                 _quantity(m["count"])
                 for m in _PARTY.finditer(clause)
+                if not re.match(r"\s*에서\s*", clause[m.end() :])
+                or not _PARTY.match(clause[m.end() :].split("에서", 1)[1].lstrip())
                 if m["unit"] != "분"
                 or (
                     re.search(r"인원|일행|손님|참석", clause)

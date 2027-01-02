@@ -226,3 +226,18 @@ def test_short_reply_only_for_active_evidence_prompt(text, expected):
         ]
         is None
     )
+
+
+@pytest.mark.parametrize(
+    "text,value",
+    [
+        ("사진은 안 가지고 있어요.", "unavailable"),
+        ("사진은 안 갖고 있습니다.", "unavailable"),
+        ("포장재가 있습니다.", "available"),
+        ("포장재가 없습니다.", "unavailable"),
+    ],
+)
+def test_negated_possession_and_packaging_material(text, value):
+    from services.flow.service_workflow.source_delta import _proof_status
+
+    assert _proof_status(text) == value

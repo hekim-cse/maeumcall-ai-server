@@ -198,3 +198,25 @@ def test_explicit_target_and_units(key, value, message, expected):
     from llm.field_evidence import mentions_replacement
 
     assert mentions_replacement(message, key, value) is expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "인원은 세 분 전부 참석합니다.",
+        "인원은 세 분 전원 참석합니다.",
+        "인원은 세 명이고 시간은 오후 6시에서 오후 7시로 바꾸고 이름은 최가을입니다.",
+    ],
+)
+def test_unrelated_time_range_keeps_party_evidence(text):
+    from llm.field_evidence import mentions_replacement
+
+    assert mentions_replacement(text, "party_size", "3명")
+
+
+def test_party_change_does_not_hide_clock():
+    from llm.field_evidence import mentions_replacement
+
+    assert mentions_replacement(
+        "시간은 오후 7시, 인원은 2명에서 3명으로 변경해 주세요.", "time", "19:00"
+    )
